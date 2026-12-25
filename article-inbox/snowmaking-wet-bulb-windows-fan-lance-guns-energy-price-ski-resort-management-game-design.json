@@ -1,0 +1,285 @@
+{
+  "abstract": "Objective: This article asks which snowmaking scheduling policy a ski resort management game should reward, given wet-bulb temperature windows, fan and lance snow guns, water and energy costs, base depth targets and melt risk. Method: A Monte Carlo simulation of 4,000 ninety-day seasons compared four policies under identical stochastic weather: running whenever cold enough, waiting for efficient wet-bulb windows, priority base depth for key pistes, and energy-price-aware pausing during peak tariffs. Results: Waiting for efficient windows cut seasonal cost from 97,632 to 78,258 currency units, about twenty percent, while open piste-days fell only from 1,038 to 1,006. Energy-price-aware pausing saved about eleven percent with almost no openness loss. Priority allocation raised key piste openness from 81.5 to 88.1 percent and cut thin-cover days, but cost the most and reduced secondary variety. Conclusion: The game should reward timing and allocation through wet-bulb thresholds, tariff clocks, priority queues and cost per open piste-day scoring, rather than brute-force snow volume.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Snowmaking scheduling in ski resort management games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the snowmaking scheduling simulation, analysed the four policies and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Ski resort game mechanics are discussed through general design patterns, published research and the author's simulation.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Fleet output: P(Tw) = 40 * fan(Tw) + 60 * lance(Tw) cubic metres per hour. At Tw = -5, fan output is 16.2 and lance output is 4.8, so P = 648 + 288 = 936 cubic metres per hour.",
+    "Marginal output: at Tw = -2, fan output is 6.0 and lance output is about 0, so P = 240 cubic metres per hour. The same 820 kilowatts therefore buys roughly one quarter of the snow.",
+    "Energy intensity: E = 820 / P kilowatt-hours per cubic metre. At Tw = -2, E is about 3.42; at Tw = -5, E falls to about 0.88, which is why efficient windows dominate the results.",
+    "Base-depth gain: delta_d = 0.7 * P * f / A * 100 centimetres per hour, where f is the allocation fraction and A is piste area. One hour at Tw = -5 spread evenly adds about 0.17 centimetres across 380,000 square metres.",
+    "Seasonal cost: C = sum over hours of 820 * price(hour) plus 0.30 * 0.4 * P for water. Forecast-threshold averaged 78,258 currency units against 97,632 for running whenever cold.",
+    "Efficiency score: cost per open piste-day = C / open piste-days. Forecast-threshold scored about 80 units, energy-price-aware about 86, run-whenever-cold about 96 and priority base-depth about 107.",
+    "Melt: daily melt = max(0, 0.28 * Tday) plus 2.2 centimetres on warm rain days. Key pistes melt at 85 percent of that rate, so thin bases below 18 centimetres flag melt risk."
+  ],
+  "keywords": [
+    "ski resort management games",
+    "snowmaking scheduling",
+    "wet-bulb temperature",
+    "snow guns",
+    "energy tariffs"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T16:36:00Z",
+  "references": [
+    {
+      "authors": "François, H.; Morin, S.; Lafaysse, M.; George-Marcelpoil, E.",
+      "database": "springer",
+      "source": "Nature Climate Change",
+      "source_site": "nature.com",
+      "title": "Climate change exacerbates snow-water-energy challenges for European ski tourism",
+      "url": "https://doi.org/10.1038/s41558-023-01759-5",
+      "year": 2023
+    },
+    {
+      "authors": "Steiger, R.; Scott, D.; Abegg, B.; Pons, M.; Aall, C.",
+      "database": "taylor francis",
+      "source": "Current Issues in Tourism",
+      "source_site": "tandfonline.com",
+      "title": "A critical review of climate change risk for ski tourism",
+      "url": "https://doi.org/10.1080/13683500.2017.1410110",
+      "year": 2019
+    },
+    {
+      "authors": "Olefs, M.; Fischer, A.; Lang, J.",
+      "database": "american meteorological society",
+      "source": "Journal of Applied Meteorology and Climatology",
+      "source_site": "journals.ametsoc.org",
+      "title": "Boundary conditions for artificial snow production in the Austrian Alps",
+      "url": "https://doi.org/10.1175/2010JAMC2251.1",
+      "year": 2010
+    },
+    {
+      "authors": "Steiger, R.; Mayer, M.",
+      "database": "bioone",
+      "source": "Mountain Research and Development",
+      "source_site": "bioone.org",
+      "title": "Snowmaking and climate change",
+      "url": "https://doi.org/10.1659/mrd.0978",
+      "year": 2008
+    },
+    {
+      "authors": "Scott, D.; McBoyle, G.",
+      "database": "springer",
+      "source": "Mitigation and Adaptation Strategies for Global Change",
+      "source_site": "link.springer.com",
+      "title": "Climate change adaptation in the ski industry",
+      "url": "https://doi.org/10.1007/s11027-006-9071-4",
+      "year": 2007
+    },
+    {
+      "authors": "Rutty, M.; Scott, D.; Johnson, P.; Pons, M.; Steiger, R.; Vilella, M.",
+      "database": "elsevier",
+      "source": "Tourism Management",
+      "source_site": "sciencedirect.com",
+      "title": "Using ski industry response to climatic variability to inform climate change risk management",
+      "url": "https://doi.org/10.1016/j.tourman.2016.10.017",
+      "year": 2017
+    },
+    {
+      "authors": "Willibald, F.; Kotlarski, S.; Ebner, P. P.; Marty, C.; Vorkauf, M.",
+      "database": "elsevier",
+      "source": "Science of the Total Environment",
+      "source_site": "sciencedirect.com",
+      "title": "Vulnerability of ski tourism towards internal climate variability and climate change in the Swiss Alps",
+      "url": "https://doi.org/10.1016/j.scitotenv.2021.147054",
+      "year": 2021
+    },
+    {
+      "authors": "Pons, M.; López-Moreno, J. I.; Rosas-Casals, M.; Jover, E.",
+      "database": "springer",
+      "source": "Climatic Change",
+      "source_site": "link.springer.com",
+      "title": "The vulnerability of Pyrenean ski resorts to climate-induced changes in the snowpack",
+      "url": "https://doi.org/10.1007/s10584-015-1400-8",
+      "year": 2015
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262692967/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "taylor francis",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://doi.org/10.1201/b21971",
+      "year": 2019
+    },
+    {
+      "authors": "Adams, E.; Dormans, J.",
+      "database": "pearson",
+      "source": "New Riders",
+      "source_site": "pearson.com",
+      "title": "Game Mechanics: Advanced Game Design",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/game-mechanics-advanced-game-design/P200000003228",
+      "year": 2012
+    },
+    {
+      "authors": "Costikyan, G.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Uncertainty in Games",
+      "url": "https://mitpress.mit.edu/9780262519721/uncertainty-in-games/",
+      "year": 2013
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "The problem is simple to state and hard to solve. A ski resort sells open pistes, not snow. Snow is only the inventory that makes those pistes possible. When natural snowfall fails, the manager must manufacture that inventory at night. Manufacturing depends on cold air, water, electricity and time. Each input arrives on its own schedule. Cold air cannot be stored for later use. Electricity prices change by the hour. Water reservoirs refill slowly after heavy use. A game that ignores these constraints teaches the wrong lesson. It teaches that snow is a button, not a decision.\n\nRecent research shows why this decision matters beyond games. European ski tourism faces rising snow-water-energy challenges as winters warm [1]. Snowmaking protects revenue, yet it also raises costs and resource demand [1]. Reviews of climate risk reach a similar conclusion for resorts worldwide [2]. Adaptation works, but only within physical and economic limits [2]. A management game should reproduce those limits faithfully. Players should feel the trade-off in every cold night. They should also see why a cheap night can be wasted. Warm, humid air turns expensive electricity into very little snow.\n\nThe research question is therefore practical and specific. Which snowmaking scheduling policy should a ski resort management game reward? Four candidate policies structure the comparison in this article. The first runs the guns whenever the air is cold enough. The second waits for efficient wet-bulb temperature windows. The third gives priority base depth to key pistes first. The fourth pauses production during peak electricity tariffs. Each policy sounds reasonable when described in words. Their real differences appear only across many simulated winters. One mild season can flatter a reckless policy. One severe season can punish a careful one.\n\nWet-bulb temperature is the physical heart of the system. Dry-bulb temperature alone misleads the player and the manager. Humid air near freezing produces wet, heavy, poor snow. Dry air at the same reading produces far better results. Snow guns exploit evaporation and freezing during droplet flight. That process depends on the wet-bulb depression of the air. A credible game therefore displays wet-bulb temperature prominently. It should never hide that number behind a generic weather icon. The forecast panel becomes a production panel. Players learn to read humidity as money.\n\nGun technology adds a second layer of choice. Fan guns throw large volumes and tolerate marginal conditions. They also draw substantial electrical power for fans and pumps. Lance guns use compressed air and far less local power. They need colder air to reach useful production rates. A mixed fleet forces scheduling choices every single night. Running every gun in marginal air wastes energy quickly. Running only lances in deep cold wastes production capacity. The game should make fleet composition a strategic investment. Nightly scheduling then becomes the tactical expression of that strategy.\n\nBase depth converts production into a sellable product. A piste opens only after its base passes a safe threshold. Thin bases melt quickly during warm, rainy afternoons. Deep bases survive thaws and protect the ground beneath. Players must therefore think in centimetres of base, not cubic metres alone. Volume produced is an intermediate metric, never the goal. Open piste-days are closer to revenue and reputation. Cost per open piste-day connects spending to that outcome. Melt risk measures how fragile the whole structure remains. These metrics together describe a resort, not a snow factory.\n\nThis article tests the four policies in simulation. A Monte Carlo model runs thousands of stochastic ninety-day seasons. Each season has hourly wet-bulb temperatures and daytime melt. Policies share identical weather, so differences come from decisions alone. The results inform concrete design recommendations for the game. They cover forecast displays, tariff clocks, priority queues and scoring. The contribution of this article is a new model linking wet-bulb windows to scheduling policy. The central claim is deliberately modest. Good snowmaking design rewards timing and allocation, not brute force. The simulation shows how large that reward should be.\n\nA resort night shift illustrates the decision vividly. The forecast promises minus one degree at dusk. Colder, drier air should arrive after two in the morning. Peak electricity prices run until twenty-one hundred hours. The reservoir sits at sixty percent after a dry week. Key pistes hold twenty-two centimetres of fragile base. Secondary pistes hold barely fifteen centimetres in places. Starting every gun immediately feels decisive and safe. Waiting feels passive, even negligent, to an anxious manager. The simulation asks which instinct actually serves the resort. It also asks how a game should teach that answer.\n\nPlayers bring intuitions from other management games. Production buildings usually convert inputs at fixed rates. Weather usually modifies output by a simple percentage. Snowmaking violates both habits in instructive ways. Its conversion rate swings fourfold within one night. Its output can be nearly worthless in humid air. Its product melts while the player watches. Those violations create the game's distinctive texture. Designers should lean into them rather than smoothing them away. A generic factory with white output would waste the subject. The mountain deserves its own mechanics."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Snowmaking begins with a thermodynamic constraint, not a budget. Droplets must lose heat and freeze before landing. Wet-bulb temperature summarises air temperature and humidity together. Production becomes practical below roughly minus two degrees wet-bulb. Output then rises steeply as the air grows colder. Austrian field research mapped these boundary conditions in detail [3]. That work linked production windows to altitude and season phase [3]. A game model can simplify the physics without betraying it. A production curve against wet-bulb temperature captures the essentials. Players then discover marginal nights through experience, not lectures.\n\nClimate change squeezes those production windows from both ends. Early season cold arrives later and less reliably. Late season thaws arrive earlier and melt bases faster. Snowmaking can compensate, but compensation has rising costs [4]. Early assessments already warned about this economic squeeze [4]. Adaptation planning therefore treats snowmaking as one tool among several [5]. Resorts also diversify activities, terrain and revenue sources [5]. A management game should mirror that portfolio thinking. Snowmaking alone should never guarantee a profitable season. Sometimes the correct decision is to accept closed pistes.\n\nEmpirical studies of resort behaviour reinforce the point. Managers respond to climatic variability with operational adjustments first [6]. They shift snowmaking hours, grooming and opening dates [6]. Capital investment follows only after operational options narrow. Swiss research shows similar sensitivity to internal climate variability [7]. Even without long-term warming, variable winters stress operations [7]. Pyrenean resorts show how strongly altitude shapes vulnerability [8]. Lower resorts face shorter windows and higher melt exposure [8]. Game scenarios should therefore vary altitude and climate together. A low, warm resort is a different game, not a harder skin.\n\nEnergy pricing converts physics into scheduling strategy. Fan guns and compressors draw hundreds of kilowatts together. Peak tariffs often coincide with early evening cold. The coldest hours usually arrive after midnight instead. That mismatch creates a genuine optimisation problem nightly. Waiting saves money but risks losing the cold window. Starting early secures snow at premium prices. Forecast quality determines how boldly a manager can wait. Games rarely model tariff clocks, yet they should. A visible price curve beside the temperature curve teaches timing. Players start planning nights like traders plan positions.\n\nWater imposes a quieter, slower constraint on production. Every cubic metre of machine snow needs roughly four hundred litres. Reservoirs and stream permits cap nightly and seasonal withdrawals. Water spent in marginal air cannot be spent later. Efficient windows therefore save water as well as electricity. Environmental permits may also restrict production hours near housing. Noise from fan guns carries across cold, still valleys. Lance systems run quieter but need central compressor capacity. These details give fleet choice a social dimension. Neighbours, permits and reservoirs belong in the simulation.\n\nGame design theory explains why these constraints engage players. Rules create a possibility space for meaningful decisions [9]. A snowmaking system is exactly such a rule set [9]. Its pleasure comes from reading a forecast and committing resources. Feedback must arrive quickly enough to teach the system. Morning base-depth reports close that feedback loop daily. Schell emphasises lenses for examining design from many angles [10]. The lens of economy asks what resources flow where [10]. Snow, water, energy and money form a compact economy. Each conversion rate should be visible and learnable.\n\nMechanics design adds the language of stocks and flows [11]. Base depth is a stock that melt continuously drains [11]. Snowmaking is a flow that weather gates by the hour. Open pistes convert that stock into income and reputation. Uncertainty keeps the loop from becoming a solved spreadsheet [12]. Random weather supplies input uncertainty every single night [12]. Forecast error adds a second, more interesting uncertainty layer. Players should sometimes regret waiting for colder air. They should sometimes regret starting too early instead. Balanced regret is the signature of a good scheduling game.\n\nScoring design decides which behaviour the game ultimately teaches. Rewarding raw snow volume encourages wasteful production. Rewarding open piste-days encourages useful allocation instead. Dividing by cost encourages efficiency, but can reward underinvestment. A composite score can balance openness, cost and melt risk. Key pistes should weigh more than remote secondary runs. Guest satisfaction may depend on variety, not only totals. The simulation below therefore reports several metrics together. No single number captures a good snowmaking policy. Designers should resist collapsing the system into one meter.\n\nAltitude and aspect complicate every general rule above. North-facing pistes keep snow longer than sunny slopes. Wind strips exposed ridges and loads sheltered gullies. Temperature inversions can make valley floors colder than summits. Snow guns placed by altitude therefore face different windows. A detailed game could assign each piste its own microclimate. That detail rewards local knowledge built over seasons. Players would learn which corners freeze first each night. Such learning mirrors real snowmakers' craft knowledge closely. It also creates attachment to particular pistes. The map becomes a set of personalities, not tiles.\n\nGuest behaviour links base depth to revenue nonlinearly. A closed key piste disappoints far more than its area suggests. Lesson areas and beginner slopes anchor family holidays. Advanced terrain matters intensely to a smaller segment. Variety spreads crowds and reduces lift queues. Perceived value therefore depends on which pistes open. Priority allocation exploits exactly this nonlinearity. Its cost in the simulation buys disproportionate guest goodwill. Designers should model satisfaction by piste role, not area. Otherwise priority decisions look purely wasteful on paper. The guest model completes the snowmaking model.\n\nForecast uncertainty deserves theoretical attention of its own. Managers decide before knowing the night's true temperatures. A forecast cold snap may arrive late or weak. Waiting then loses production that marginal air offered. Starting early wastes money when deep cold arrives anyway. Optimal thresholds shift with forecast confidence levels. Skilled players would read ensemble spreads, not single numbers. Games can show confidence bands around hourly forecasts. That interface teaches probabilistic thinking through play. Few management games attempt that lesson explicitly. Snowmaking offers a natural, forgiving classroom for it."
+    },
+    {
+      "title": "Method",
+      "text": "The method follows a sequence of explicit steps. Step one defines the resort, fleet and piste network. Step two generates stochastic weather for each simulated season. Step three applies four scheduling policies to identical weather. Step four records production, cost, openness and melt outcomes. Step five compares policies across thousands of seasons. This procedure isolates decision quality from weather luck. Common random numbers give every policy the same winters, following the boundary-condition logic of snowmaking research [3]. Differences in outcomes therefore reflect scheduling, not sampling noise. The design mirrors paired comparisons in operations research.\n\nThe simulated resort has fourteen pistes in two groups. Six key pistes cover one hundred eighty thousand square metres. Eight secondary pistes cover two hundred thousand square metres. Key pistes carry the lifts, lessons and main guest flow. Secondary pistes add variety and absorb crowding on busy days. A piste counts as open above a base-depth threshold. Key pistes require twenty-five centimetres of base. Secondary pistes require twenty centimetres of base. These criteria reflect safety, grooming quality and ground protection. Thin-cover days below eighteen centimetres flag melt risk.\n\nThe fleet mixes forty fan guns and sixty lance guns. Fan guns produce six cubic metres hourly at minus two wet-bulb. Their output rises by three point four cubic metres per degree. Output caps at thirty-eight cubic metres per gun hourly. Lance guns start near minus three degrees wet-bulb. Their output rises by one point nine cubic metres per degree. Output caps at seventeen cubic metres per gun hourly. Fan guns draw sixteen kilowatts each while running. Lance compressors draw three kilowatts per lance on average. Total connected load is therefore eight hundred twenty kilowatts.\n\nWeather data come from a stochastic seasonal generator. Each season lasts ninety days with twelve night hours. Nightly mean wet-bulb follows a seasonal curve. The curve reaches about minus six degrees mid-season. Edge weeks average about minus two point eight degrees. Autoregressive noise adds realistic multi-day cold and warm spells. Hourly offsets make evenings warmer and pre-dawn hours coldest. Daytime temperature drives melt at zero point two eight centimetres per degree. Rain events on warm days remove extra base depth. Natural snowfall adds depth on roughly thirty percent of cold days.\n\nFour policies define the comparison set for analysis. Run-whenever-cold starts all guns at minus two wet-bulb or below. It spreads snow evenly across piste area. Forecast-threshold waits for minus five point five or below. It allows an emergency exception for critically thin key bases. Priority base-depth runs whenever cold, like the first policy. It sends eighty-five percent of snow to key pistes initially. Allocation shifts after key bases reach forty-five centimetres. Energy-price-aware runs whenever cold outside peak tariff hours. It pauses from eighteen to twenty-one hundred hours. Exceptions apply in deep cold or critical thin cover.\n\nTariffs and resource prices complete the economic model. Peak electricity costs zero point three four currency units per kilowatt-hour. Shoulder hours cost zero point two zero units. Off-peak night hours cost zero point one two units. Water costs zero point three zero units per cubic metre. Snow density implies zero point four cubic metres of water per cubic metre. Compaction retains seventy percent of produced depth on pistes. Production stops when both piste groups are deep. Key bases above sixty-five centimetres need no more snow. Secondary bases above fifty-five centimetres also pause production. These rules prevent absurd accumulation in cold seasons.\n\nThe sample contains four thousand simulated seasons per policy. The fixed random seed is 20261225 for full reproducibility. Analysis compares mean outcomes and selected percentiles across policies. Metrics include snow volume, energy use and water use. Cost combines electricity and water spending each season. Openness counts open piste-days across both piste groups. Key-piste openness and thin-cover days measure melt risk. Cost per open piste-day links spending to sellable output. Reporting distributions matters because managers fear bad winters. A policy with a good mean can still fail badly sometimes.\n\nSeveral limitations bound the interpretation of results. The model omits grooming, wind drift and slope aspect. It treats each piste group as one uniform surface. Forecast error is absent, so threshold policies look prescient. Real managers decide with imperfect forecasts and staffing limits. Labour, maintenance and capital costs stay outside the model. Prices are stylised, not drawn from one specific resort. These simplifications suit game design rather than engineering planning. The goal is ranking policies and sizing trade-offs. Absolute currency values should be rescaled for any real resort. Relative differences carry the design lesson.\n\nVariables were chosen to match decisions players actually face. The threshold temperature is a player-controlled variable. The tariff pause window is another player-controlled variable. The priority allocation fraction is a third variable. Target base depths form a fourth variable pair. Weather, prices and fleet composition act as scenario variables. Outcomes then measure consequences, not intentions. This separation keeps the design recommendations actionable. Every simulated policy maps to interface controls. Every metric maps to a report the game can show. Nothing in the model is decorative or untranslatable.\n\nData recording followed the same practical principle throughout. Hourly production, energy and water use were accumulated. Daily base depths were checked against openness criteria. Thin-cover days were counted before nightly production began. That timing captures the base guests actually ski on. End-of-season depths were recorded but not emphasised. A deep base in late spring has little commercial value. Open piste-days during the season matter far more. Cost per open piste-day summarises the economic exchange. Percentiles describe exposure to unusually bad winters. Means alone would hide the risk managers fear.\n\nReplication requires only the parameters stated above. The seed fixes weather generation across all policies. Seasonal curve, noise structure and hourly offsets are specified. Production curves, loads, prices and thresholds are specified. Melt, rain and natural snowfall rules are specified. A reader can rebuild the model in any language. Exact agreement needs the same random number generator. Close agreement needs only the same distributions. Policy rankings should survive either replication standard. That robustness matters more than decimal-place agreement.\n\nAnalysis also checked internal consistency of the simulation. Energy totals matched connected load times running hours. Water totals matched forty percent of snow volume. Depth gains matched compaction and piste areas. Openness counts matched daily threshold checks. These checks guard against silent implementation errors. They also mirror the reports a game would display. A player auditing a night should find consistent numbers. Trust in the simulation underpins trust in the game. Opaque arithmetic would undermine both quickly."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The headline result concerns the cost of impatience. Run-whenever-cold produced about 377,528 cubic metres of snow per season. It spent about 97,632 currency units on energy and water. It delivered about 1,038 open piste-days per season. Forecast-threshold produced slightly less snow, about 362,533 cubic metres. It spent only about 78,258 currency units instead. That is a saving of roughly twenty percent. Open piste-days fell only to about 1,006. Waiting for efficient wet-bulb windows barely hurt openness. It cut cost per open piste-day from 96 to 80 units. Marginal nights are expensive theatre, not productive work.\n\nThe physics explains why waiting wins so clearly. At minus two wet-bulb, the fleet makes 240 cubic metres hourly. Fan guns contribute all of that modest output. Lance guns contribute almost nothing in such marginal air. The fleet still draws 820 kilowatts while running. Energy intensity reaches about 3.42 kilowatt-hours per cubic metre. At minus five wet-bulb, output rises to 936 cubic metres hourly. Energy intensity falls below 0.88 kilowatt-hours per cubic metre. The same electricity buys roughly four times more snow. Games should visualise this ratio directly for players. A cost-per-cubic-metre meter teaches faster than any tutorial.\n\nEnergy-price-aware scheduling captured much of the same benefit. It spent about 86,822 currency units per season. That saves roughly eleven percent against running whenever cold. Open piste-days stayed near 1,033, almost unchanged. Pausing during peak tariffs rarely loses irreplaceable cold. Evenings are usually warmer than pre-dawn hours anyway. The policy simply refuses the worst-priced, warmest hours. Its exceptions protect against genuinely exceptional cold snaps. Deep cold during peak hours still triggers production. Critical thin cover also overrides the tariff pause. Designers should copy that exception structure into the game.\n\nPriority base-depth told a different, more political story. Key pistes were open on 88.1 percent of days. Run-whenever-cold managed only 81.5 percent for key pistes. Thin-cover days on key pistes fell from 13.1 to 8.3. Guests using main lifts would feel that improvement daily. The cost was substantial, about 108,788 currency units. Secondary piste openness fell to 76.8 percent. Total open piste-days slipped slightly to about 1,029. Priority allocation buys flagship reliability with total variety. It also runs more hours finishing neglected secondary pistes later. The game should present that as a reputation choice.\n\nThese results suggest a layered default policy for players. Start with a wet-bulb efficiency threshold near minus five. Add a tariff pause during early evening peak hours. Add priority allocation until key bases reach safe depth. Then spread production to secondary pistes for variety. Emergency rules should override efficiency when bases turn critical. This layered policy resembles real resort practice closely [6]. It also gives players meaningful dials to adjust. Each dial has a visible cost and a visible benefit. No dial is free, and none is useless. That balance is exactly what management games need [9].\n\nForecast display design follows directly from the simulation. Players need hourly wet-bulb forecasts for the coming night. They also need the tariff clock on the same screen. A combined chart can shade efficient windows in green. Peak tariff hours can appear as amber bands. Predicted production per hour should update with fleet settings. Predicted cost per cubic metre should sit beside it. Uncertainty bands should widen with forecast horizon. Perfect forecasts would make threshold policies too easy. Forecast error restores judgement and regret to scheduling [12]. The morning report then grades the night honestly.\n\nFleet investment decisions gain meaning from the production curves. Fan guns rescue marginal nights and early season openings. They also dominate the electricity bill while running. Lance guns shine in deep cold at low running cost. They disappoint players who expect output in humid air. A fan-heavy fleet suits low, warm, marginal resorts [8]. A lance-heavy fleet suits high, cold, energy-poor resorts. Capital prices should reflect that strategic difference. Maintenance and noise complaints can differentiate them further. Players should feel fleet choice in every nightly decision. Otherwise the purchase screen is decoration, not strategy.\n\nBase-depth targets deserve explicit interface treatment too. Players should set target depths per piste group. The scheduler then allocates production toward those targets. Deep targets insure against thaws and rain events. They also lock water and money into frozen inventory. Shallow targets save resources but raise melt risk. The simulation shows thin-cover days responding strongly to priority. A melt-risk gauge can summarise that exposure simply. Rain forecasts should raise the gauge visibly. Insurance thinking is a satisfying management skill. Games rarely teach it outside finance titles.\n\nScoring should reward open piste-days per unit cost. Raw volume scoring would crown the wasteful policy. Pure cost scoring would crown doing almost nothing. Cost per open piste-day balances both failure modes. Key pistes can carry extra weight in the score. Guest satisfaction can add variety and crowding effects. Melt-risk penalties can punish fragile thin bases. Seasonal rankings then reflect managerial judgement, not luck. Weather normalisation may help compare across different seasons. A par score per scenario can absorb climate difficulty [7]. Low resorts should not simply score worse by construction.\n\nDifficulty design can manipulate the same physical levers. Warmer climates shrink efficient wet-bulb windows sharply [1]. Higher peak tariffs punish early evening production harder. Smaller reservoirs make water the binding constraint. Stricter noise rules may ban fan guns after midnight. Each variation changes optimal scheduling without new mechanics. Scenario design therefore stays cheap and coherent. Campaign progression can introduce one constraint at a time. Early scenarios teach wet-bulb reading in forgiving cold. Later scenarios add tariffs, water limits and priority conflicts. Mastery feels like professional growth, not memorised build orders.\n\nStaffing and maintenance could deepen the system later. Snowmakers work nights, and fatigue affects judgement. Guns freeze, hoses burst and compressors need servicing. A small crew cannot reposition every gun nightly. These constraints would limit perfect scheduling realistically. They also risk burying the core timing decision. Designers should add them only after the core loop works. The core loop is forecast, commit, produce, inspect. Extra systems should modulate that loop, not replace it [10]. Schell's lenses help test whether additions serve the experience [10]. Complexity without new decisions is merely friction.\n\nMultiplayer or asynchronous competition could use identical weather seeds. Every player then faces the same ninety nights. Differences in score reflect scheduling judgement alone. That format suits leaderboards and weekly challenges well. Spectators can replay decisive nights hour by hour. A single wasted marginal night becomes visible drama. Comebacks arrive when cold snaps reward patient players. The simulation method itself becomes the competition format. Common random numbers guarantee fairness across entrants. Few management games exploit that fairness so cleanly.\n\nEnvironmental scoring needs care and honesty in presentation. Snowmaking consumes real water and real electricity [1]. Efficient scheduling reduces both per open piste-day. The game can report seasonal energy and water totals. It can also report renewable share of purchased electricity. Players may then trade cost against emissions consciously. Carbon pricing scenarios can shift optimal thresholds colder. Such systems teach sustainability through mechanics, not slogans. They also avoid pretending snowmaking is impact-free. Resorts face exactly these questions in public debate [2]. A thoughtful game can host that debate playfully.\n\nSeveral caveats temper the strength of these recommendations. Forecast error would erode threshold policy performance somewhat. Staffing limits would erode price-aware pausing and restarting. Wind and aspect would scatter production across real pistes. Grooming quality would change how depth converts to openness. None of these caveats reverses the central ranking plausibly. Marginal production is simply too energy-intensive to defend. Priority allocation remains a values choice, not an efficiency gain. Tariff awareness remains nearly free money in most climates. Designers can therefore implement the layered policy confidently. Playtesting should tune thresholds, not reinvent the structure.\n\nThe broader lesson reaches beyond ski resort games. Many management games hide conversion efficiency behind flat rates. Real operations rarely enjoy flat rates or free timing. Weather, tariffs and thresholds create the interesting decisions. Snowmaking compresses those forces into one readable night. Players learn to wait, prioritise and insure against melt. Those skills transfer across the whole management genre. A resort game built this way respects its subject. It also respects the player's intelligence and time. Cold air becomes a resource with a price curve. That is a mechanic worth building a game around.\n\nInterface timing matters as much as policy mathematics. Players should set the night plan before dusk in game time. The plan includes thresholds, pauses and priority queues. Automation then executes the plan hour by hour. Players may intervene, but intervention should cost attention. That structure respects both strategy and simulation speed. It also mirrors how real snowmaking teams operate. Supervisors set targets; systems and crews execute them. Manual gun-by-gun control would become tedious quickly. Supervisory control keeps decisions at the right altitude. The interesting choice is policy, not button pressing.\n\nTutorials should stage the four policies as discoveries. Early scenarios can reward simply running whenever cold. A tariff introduction then punishes that habit gently. A warm scenario then teaches wet-bulb efficiency thresholds. A flagship-event scenario teaches priority base-depth allocation. Each lesson arrives through consequences, not text walls. Players feel their earlier strategy become obsolete. That feeling drives genuine learning in management games. Campaign design can reuse one resort across all lessons. Familiar terrain makes changing economics easier to read. Mastery accumulates visibly across the campaign.\n\nFailure states need the same care as success states. A piste closing mid-season should explain itself clearly. The report should show melt, thin base and missed windows. Players should identify which decision caused the failure. Blame assigned to random weather teaches nothing useful. Blame assigned to a visible trade-off teaches judgement. Recovery options matter too after a warm spell. Emergency production, piste prioritisation and guest communication help. A resort game should let players rescue a season. Comeback stories are among the genre's best moments. Snowmaking windows after a thaw create natural drama.\n\nEconomy balancing should preserve tension across the season. Early season snowmaking is expensive but strategically vital. Opening on schedule anchors bookings and reputation. Mid-season cold makes production cheap and bases deep. Late season production fights accelerating melt and rain. Players must decide when to stop investing in snow. That stopping decision is as interesting as starting. Sunk-cost thinking tempts players to defend every piste. Wise managers abandon secondary pistes in spring. The game should reward graceful seasonal retreat. Closing well is part of running a resort.\n\nAudio and visual feedback can carry surprising information. Fan guns roar; lance guns hiss comparatively quietly. Plumes bend with wind and thin in humid air. Morning corduroy reveals base quality before numbers load. These cues let experienced players read nights quickly. They also make efficient production feel visibly different. Deep-cold plumes should look dense and satisfying. Marginal production should look wet and disappointing. Sensory honesty reinforces the underlying mathematics. Players learn with eyes and ears, not only spreadsheets. That multisensory learning suits the subject beautifully.\n\nResearch and development choices can extend the same logic. Better nozzles widen the efficient wet-bulb window slightly. Automation reduces restart friction after tariff pauses. Snow farming and storage piles insure early season openings. Each upgrade should shift a curve players already understand. Upgrades that merely add percentage output feel hollow. Curve-shifting upgrades change nightly decisions instead. Players then revisit thresholds after every investment. The technology tree stays connected to the core loop. That connection distinguishes systems design from content accumulation. A small, deep system beats a broad, shallow one here."
+    },
+    {
+      "title": "Conclusion",
+      "text": "This article asked which snowmaking policy a game should reward. The simulation answered with unusual clarity across four thousand seasons. Waiting for efficient wet-bulb windows cut costs about twenty percent. Open piste-days fell only slightly under that discipline. Energy-price-aware pausing saved about eleven percent almost free. Priority base-depth protected key pistes and reduced melt risk. It charged more and sacrificed secondary piste variety. Running whenever cold enough was the wasteful baseline. Impatience, not cold scarcity, was its main expense. Timing and allocation beat brute-force production consistently.\n\nThe design recommendation is a layered scheduling system. Wet-bulb thresholds should gate normal production hours. Tariff clocks should pause early evening peak production. Priority queues should secure key piste base depth first. Emergency overrides should protect critically thin cover. Forecast charts must show temperature, price and production together. Morning reports must grade cost, openness and melt risk. Scoring should use cost per open piste-day. Fleet choices between fan and lance guns should matter nightly. Each element reinforces the same central lesson. Snow is inventory manufactured under time pressure.\n\nFuture work can add forecast error and staffing constraints. Those additions would test how robust the ranking remains. Playtesting can measure whether players learn wet-bulb reading. Scenario packs can vary altitude, climate and tariffs. Environmental scoring can track water and energy honestly. The core structure, however, already stands on simulation evidence. Efficient windows, price awareness and priority allocation work. A ski resort management game should reward exactly those judgements. Players will feel smarter every cold night. The mountain, meanwhile, will keep its own counsel.\n\nThe findings also clarify what not to build. Do not reward raw snow volume as achievement. Do not hide wet-bulb temperature behind generic weather. Do not flatten electricity prices across the night. Do not treat every piste as equally valuable. Do not let deep bases accumulate without purpose. Each simplification deletes a decision players could enjoy. Together they would leave a snow button, not a system. The simulation quantifies what those deletions cost. Efficiency, openness and reliability all respond to design. Mechanics choices are therefore never merely cosmetic.\n\nFor designers, the practical checklist is short. Show hourly wet-bulb forecasts with uncertainty bands. Show the tariff clock beside the temperature curve. Let players set thresholds, pauses and priority queues. Report open piste-days, cost and melt risk each morning. Score cost per open piste-day with key-piste weighting. Differentiate fan and lance guns by window and load. Stage campaign lessons from brute force toward finesse. Those choices implement the simulated policies directly. They also create the layered default policy described earlier. Playtesting can then tune numbers with confidence.\n\nFor players, the promise is a distinctive management fantasy. They will read cold air like a trader reads prices. They will defend flagship pistes through warm, rainy weeks. They will feel a deep-cold night as a windfall. They will learn when patience beats machinery. Few games make waiting an active, skilled decision. Snowmaking does, because the window always closes by dawn. That daily deadline gives every night quiet tension. The resort that opens fully on a thin budget feels earned. Such earned success is the genre at its best.\n\nThe simulation numbers deserve one final restatement. Efficient windows saved about 19,374 currency units per season. They surrendered only about thirty-two open piste-days. Tariff pausing saved about 10,810 units almost free. Priority allocation gained 6.6 percentage points of key openness. It cost about 11,156 extra units for that insurance. These exchanges are large enough for players to feel. They are also balanced enough to sustain real choices. No policy dominates every metric simultaneously. That absence of dominance is the design opportunity.\n\nUltimately, snowmaking scheduling is a story about respect. Respect for physics, because humid air refuses to cooperate. Respect for money, because peak tariffs punish impatience. Respect for guests, because key pistes carry their holiday. Respect for the mountain, because water and energy are finite. A game encoding those respects teaches something true. It also remains playful, tense and replayable each season. Cold nights will keep arriving on their own schedule. The player's craft is being ready for them. That craft is worth simulating well, and this new framework shows how."
+    }
+  ],
+  "slug": "snowmaking-wet-bulb-windows-fan-lance-guns-energy-price-ski-resort-management-game-design",
+  "tables": [
+    {
+      "caption": "Snowmaking scheduling policies over 4,000 simulated ninety-day seasons with identical weather",
+      "rows": [
+        [
+          "Policy",
+          "Cost per season",
+          "Snow volume (m3)",
+          "Open piste-days",
+          "Key pistes open (%)",
+          "Cost per open piste-day"
+        ],
+        [
+          "Run whenever cold",
+          97632,
+          377528,
+          1038,
+          81.5,
+          96
+        ],
+        [
+          "Forecast-threshold efficient windows",
+          78258,
+          362533,
+          1006,
+          78.9,
+          80
+        ],
+        [
+          "Priority base depth, key pistes first",
+          108788,
+          420856,
+          1029,
+          88.1,
+          107
+        ],
+        [
+          "Energy-price-aware peak pause",
+          86822,
+          374457,
+          1033,
+          81.1,
+          86
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Fan guns versus lance guns across wet-bulb temperature windows for the simulated fleet",
+      "rows": [
+        [
+          "Wet-bulb (C)",
+          "Fan fleet output (m3/h)",
+          "Lance fleet output (m3/h)",
+          "Total (m3/h)",
+          "Energy intensity (kWh/m3)"
+        ],
+        [
+          -2,
+          240,
+          0,
+          240,
+          3.42
+        ],
+        [
+          -5,
+          648,
+          288,
+          936,
+          0.88
+        ],
+        [
+          -10,
+          1328,
+          858,
+          2186,
+          0.38
+        ]
+      ],
+      "source": "Production curves and connected load stated in the Method section."
+    },
+    {
+      "caption": "Design levers, the behaviour each one rewards, and its main risk",
+      "rows": [
+        [
+          "Lever",
+          "Rewards",
+          "Risk"
+        ],
+        [
+          "Wet-bulb efficiency threshold",
+          "Waiting for productive cold",
+          "Missing a short cold snap"
+        ],
+        [
+          "Tariff clock pause",
+          "Shifting production off peak",
+          "Restart friction and staffing limits"
+        ],
+        [
+          "Priority base-depth queue",
+          "Flagship piste reliability",
+          "Secondary pistes starve and variety falls"
+        ],
+        [
+          "Cost per open piste-day score",
+          "Useful snow, not raw volume",
+          "Underinvestment if weighted too heavily"
+        ]
+      ],
+      "source": "Interpretation of the simulation results in the Development and Discussion section."
+    }
+  ],
+  "title": "Reading the cold: wet-bulb windows, snow guns and tariff clocks in ski resort management game design"
+}

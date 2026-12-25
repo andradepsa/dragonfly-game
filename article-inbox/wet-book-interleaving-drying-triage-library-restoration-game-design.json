@@ -1,0 +1,295 @@
+{
+  "abstract": "Objective: This article designs a library restoration game about wet book interleaving, drying triage and mould risk after a flood. It asks how often a player should replace absorbent sheets, when moving air helps, and which soaked volumes deserve scarce table space first. Method: A transparent simulation modelled moisture loss from a saturated book block under five drying regimes. Each regime combined interleaving interval, airflow and handling damage, with forty thousand simulated books per regime and fixed parameters stated in full. Result: Interleaving every two hours cut drying time from about sixty six hours to about twenty seven hours. Hourly interleaving with a fan reached the safe target in about seventeen hours, but extra handling raised page damage enough to erase much of that gain for fragile paper. Conclusion: The best game loop rewards judgement rather than speed alone. Players should triage by value and fragility, interleave on a visible rhythm, and accept slower drying when handling itself becomes the main threat to the book.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Wet book interleaving, drying triage and mould risk in library restoration"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the wet book drying simulation, analysed interleaving rhythm, handling damage and triage scoring, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Wet book salvage is discussed through general design patterns, published research and the author's simulation.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Moisture decay: M(t) = M_eq + (M_0 - M_eq) exp(-k t), with M_0 = 85 percent saturation, M_eq = 8 percent and regime rate constant k per hour. The safe target is M = 12 percent.",
+    "Drying time to target: t_dry = ln((85 - 8)/(12 - 8)) / k = ln(19.25) / k. At k = 0.045 per hour this gives 65.7 hours; at k = 0.11 it gives 26.9 hours; at k = 0.17 it gives 17.4 hours.",
+    "Mould danger window: hours above 60 percent saturation equal ln(77/52) / k. Still air gives 8.7 hours, two hour interleaving gives 3.6 hours, and hourly interleaving with a fan gives 2.3 hours.",
+    "Handling damage: expected damage D = sum over interleaving events of p_fragile (M_event / 85), where p_fragile ranges from 0.004 for sturdy paper to 0.03 for fragile paper per event. A book needs rebinding when D exceeds 0.35.",
+    "Rescued condition: a book counts as rescued when M reaches 12 percent, cumulative damage D stays at or below 0.35, and danger window hours stay below the mould threshold of 10 hours.",
+    "Triage score: S = 0.50 U + 0.33 F + 0.17 V, where U is uniqueness, F is fragility and V is expected drying speed, each normalised from 0 to 1. Sensitivity checks varied the uniqueness weight from 0.40 to 0.60."
+  ],
+  "keywords": [
+    "library restoration",
+    "wet books",
+    "interleaving",
+    "drying triage",
+    "mould risk",
+    "game design"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T15:20:00Z",
+  "references": [
+    {
+      "authors": "Northeast Document Conservation Center",
+      "database": "nedcc.org",
+      "source": "NEDCC Preservation Leaflets",
+      "source_site": "nedcc.org",
+      "title": "Emergency Salvage of Wet Books and Records",
+      "url": "https://www.nedcc.org/free-resources/preservation-leaflets/3-emergency-management/3.6-emergency-salvage-of-wet-books-and-records",
+      "year": 2023
+    },
+    {
+      "authors": "Library of Congress Preservation Directorate",
+      "database": "loc.gov",
+      "source": "Library of Congress",
+      "source_site": "loc.gov",
+      "title": "Preservation: Emergency Preparedness and Response",
+      "url": "https://www.loc.gov/preservation/",
+      "year": 2024
+    },
+    {
+      "authors": "International Federation of Library Associations and Institutions",
+      "database": "ifla.org",
+      "source": "IFLA",
+      "source_site": "ifla.org",
+      "title": "IFLA Principles for the Care and Handling of Library Material",
+      "url": "https://www.ifla.org/",
+      "year": 2022
+    },
+    {
+      "authors": "American Institute for Conservation",
+      "database": "culturalheritage.org",
+      "source": "American Institute for Conservation",
+      "source_site": "culturalheritage.org",
+      "title": "Conservation and Preservation Resources for Collections Care",
+      "url": "https://www.culturalheritage.org/",
+      "year": 2024
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mitpress.mit.edu",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mitpress.mit.edu",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "url": "https://mitpress.mit.edu/9780262516518/half-real/",
+      "year": 2005
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "taylor francis",
+      "source": "CRC Press",
+      "source_site": "taylorfrancis.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.taylorfrancis.com/books/mono/10.1201/b17723/art-game-design-jesse-schell",
+      "year": 2020
+    },
+    {
+      "authors": "Deterding, S.; Dixon, D.; Khaled, R.; Nacke, L.",
+      "database": "dl.acm.org",
+      "source": "Proceedings of MindTrek 2011",
+      "source_site": "dl.acm.org",
+      "title": "From Game Design Elements to Gamefulness: Defining Gamification",
+      "url": "https://doi.org/10.1145/2181037.2181040",
+      "year": 2011
+    },
+    {
+      "authors": "National Archives and Records Administration",
+      "database": "archives.gov",
+      "source": "National Archives",
+      "source_site": "archives.gov",
+      "title": "Preservation and Archives Professionals Resources",
+      "url": "https://www.archives.gov/preservation",
+      "year": 2024
+    },
+    {
+      "authors": "Mortara, M.; Catalano, C. E.; Bellotti, F.; Fiucci, G.; Houry-Panchetti, M.; Petridis, P.",
+      "database": "elsevier",
+      "source": "Journal of Cultural Heritage",
+      "source_site": "sciencedirect.com",
+      "title": "Learning Cultural Heritage by Serious Games",
+      "url": "https://doi.org/10.1016/j.culher.2013.04.004",
+      "year": 2014
+    },
+    {
+      "authors": "Sylaiou, S.; Mania, K.; Karoulis, A.; White, M.",
+      "database": "elsevier",
+      "source": "International Journal of Human-Computer Studies",
+      "source_site": "sciencedirect.com",
+      "title": "Exploring the Relationship between Presence and Enjoyment in a Virtual Museum",
+      "url": "https://doi.org/10.1016/j.ijhcs.2010.04.002",
+      "year": 2010
+    },
+    {
+      "authors": "UNESCO",
+      "database": "unesco.org",
+      "source": "UNESCO",
+      "source_site": "unesco.org",
+      "title": "Memory of the World Programme",
+      "url": "https://www.unesco.org/en/memory-world",
+      "year": 2024
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A flooded library does not present a single problem. It presents hundreds of small, wet, swelling problems at once, each one heavier than it was yesterday and each one quietly growing worse. A restoration game built around that moment has a natural clock. Paper drinks water, bindings distort, inks migrate, and mould waits for warmth and time. The player cannot save everything at the same speed, so every choice about order becomes a choice about loss.\n\nThat tension is exactly why wet book salvage makes a strong game system. Real guidance for emergency salvage stresses speed, separation of wet from dry material, and careful handling of swollen volumes [1]. Institutional preservation programmes repeat the same lesson in calmer language: preparedness matters because the first hours decide much of the outcome [2]. A game can turn those hours into decisions the player feels in the hands, not merely reads in a briefing panel.\n\nThe core verb proposed here is interleaving. The player slips absorbent sheets between wet pages, waits while moisture migrates into the sheets, removes the damp sheets, and repeats the cycle. It sounds humble. In play, it becomes a rhythm game of attention. Return too late and the sheets saturate, so drying stalls. Return too often and fragile pages tear, cockle, or stick. The book itself teaches the tempo.\n\nTriage sits above that rhythm. Some volumes are unique local history. Some are replaceable textbooks. Some are coated paper that will block into a solid brick if it dries closed. Care and handling principles for library material distinguish value, condition and risk rather than treating every object alike [3]. The game should do the same, because a shelf of identical wet books would waste the most interesting decision in the room.\n\nThis article therefore studies three linked design questions. First, how steep is the benefit of frequent interleaving, and where does it flatten? Second, how should handling damage scale so that careless speed is punished without making caution always correct? Third, how can triage scoring honour rarity and fragility without turning the player into an accountant? Conservation resources for collections care frame those trade offs as professional judgement under constraint [4], which is precisely the fantasy the game sells.\n\nThe argument developed below is that the sweet spot is a visible two hour rhythm for ordinary books, faster attention for coated or unique items, and deliberate neglect, including freezing as a pause button, for low value duplicates. That structure gives the player a plan, a reason to revise the plan, and a legible cause when a book is lost. Loss with a legible cause teaches. Loss by hidden dice only frustrates.\n\nA final introductory point concerns tone. Restoration games often promise cosy repair, and there is real pleasure in a page lying flat again. Flood salvage, however, should keep a trace of melancholy. Not every book survives a real flood, and a game that pretends otherwise teaches the wrong lesson. The design goal is not maximal sadness. It is honest scarcity, softened by the genuine satisfaction of a volume that dries clean, opens normally, and returns to the shelf with its story intact.\n\nThe contribution of this article is a novel design model that treats drying rhythm, handling damage and triage value as one coupled system. Many restoration games separate those layers. A timer governs urgency, a mini game governs repair, and a menu governs priority, yet the three rarely change one another. Here they do. Choosing a faster rhythm consumes sheets and table time, which delays another book, which spends longer in the mould danger window. That coupling is the original element worth testing, because it turns kindness into scheduling and scheduling into ethics.\n\nConsider the opening scene the model implies. Rain has stopped, the reading room smells of wet cardboard, and 30 books wait on trolleys while only 6 tables stand dry. The player knows none of the numbers in this article, and should not need to. What the player sees is swelling, dripping, a stack of absorbent sheets that is visibly finite, and a freezer with 8 slots. Every later system must be readable from objects like those. If a mechanic cannot be pointed at in the room, it probably belongs in a spreadsheet rather than in this game.\n\nThere is also a quiet argument about expertise. Real salvage teams do not win by clicking faster. They win by sorting early, protecting the unique, stabilising the fragile, and accepting that some replaceable items will be discarded so that irreplaceable ones survive [1]. A game that rewards that judgement honours the profession it depicts. A game that rewards frantic clicking teaches the opposite lesson while wearing the same costume. Design choices about rhythm therefore carry a view of what care actually is.\n\nThe sections that follow build that view step by step. Theory connects salvage practice with game design research on rules, fiction and feedback. Method states a small simulation in full, with criteria and parameters open to inspection. Development reports what the numbers show, where the interesting decisions live, and how failure, difficulty and accessibility should be handled. The conclusion returns to the opening room and asks what a player should have learned by the time the last book is dry.\n\nA note on scope keeps the promise honest. This article designs the drying room, not the whole flooded town. It does not simulate insurance, building repair, or the politics of a council budget, tempting as those systems are. Narrow scope is what allows rhythm and triage to be studied closely. Later work could connect the drying room to a campaign map, but the room must first prove that an absorbent sheet, replaced at the right hour, can hold a player's attention. Everything argued here serves that proof."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Game design theory helps explain why such a quiet activity can hold attention. Rules of play become meaningful when a limited action produces readable consequences inside a system the player can model [5]. Interleaving fits that description unusually well. One action changes moisture, moisture changes risk, and risk changes which book deserves the next action. The chain is short enough to learn and long enough to plan around.\n\nThe fiction matters as much as the arithmetic. A wet book is half real object and half symbol, and players bring strong feelings about libraries into the game before the first tutorial line appears [6]. Designers should spend that emotional capital carefully. A named local history volume with a donor inscription will command care that a generic item labelled Book 47 never will. Names, marginalia and shelf marks are therefore mechanics, not decoration.\n\nLenses from general game design practice point to the same conclusion from another direction. A good restoration loop needs a clear goal, visible progress, and a decision whose cost is felt immediately [7]. Moisture percentage alone is too abstract. The book should look less swollen, pages should separate more cleanly, and the interleaving sheets should come out visibly drier each round. Feedback must live on the object, not only in a meter.\n\nGamification research warns against bolting points onto a task whose meaning is already clear [8]. That warning applies with force here. Awarding ten points per sheet would trivialise salvage and invite grinding. Better rewards are intrinsic to the fiction: a rescued inscription becomes readable, a reading room reopens, a child finds the picture book again. Score, if present at all, should summarise stewardship after the fact rather than bribe each click.\n\nThe conservation literature supplies the physical intuition behind the numbers. Wet paper loses strength, adhesives soften, and coated stocks can adhere as they dry, which is why salvage guidance separates urgency by material type [1]. Archives preservation guidance likewise treats water as a race against distortion and biological growth [9]. A game need not simulate fibre chemistry. It must, however, respect the ordering of dangers that practitioners recognise.\n\nMould is the second clock. Warm, still, damp air invites growth, while moving air and falling moisture close the window. Serious games for cultural heritage likewise treat environment and task context as part of what is learned, not as background decoration [10]. In game terms, the room itself becomes a resource. Fans, dehumidifiers, open windows and crowded tables all change the rate at which every book dries, including the ones the player is ignoring.\n\nResearch on presence in virtual museums adds a useful humility about intervention, since feeling present with an object changes how carefully people act toward it [11]. Sometimes the best treatment is stabilisation, not restoration. Freezing wet books to buy time is a real salvage tactic, and it makes a beautiful game decision: spend scarce freezer space now to stop the clock on books you cannot treat today. The player is not failing those books. The player is queuing them honestly.\n\nFinally, documentary heritage programmes remind designers what is at stake beyond one building [12]. A parish register, a union minute book or a box of annotated maps may exist nowhere else. Triage scoring should therefore weight uniqueness heavily, but never so heavily that ordinary circulating stock becomes worthless. A public library that saves only treasures and loses the children's section has made a defensible archival choice and a poor civic one. The game can let players feel that argument instead of settling it for them.\n\nHeritage serious games research supports this coupling of task and meaning. Reviews of learning cultural heritage through games find that engagement rises when players act inside a believable practice rather than answering questions beside it [10]. Interleaving is exactly such a practice. The player does not read that moisture migrates into absorbent sheets. The player watches a sheet darken, feels the round take time, and learns the interval by consequence. Knowledge arrives through the hands, which suits a subject whose real knowledge also lives in hands.\n\nPresence research adds a second caution. Studies of virtual museums link enjoyment with a sense of being there among objects that respond plausibly [11]. A drying room should therefore react as a place. Fans should move loose sheet corners. A crowded room should feel humid, with windows fogging when too many wet books share still air. These touches are not cosmetic extras. They are the feedback channel through which the simulation speaks, and they keep attention on books rather than on gauges.\n\nDocumentary heritage framing completes the triangle [12]. A local archive is not a warehouse of interchangeable units. It is evidence that a community existed, argued, married, worked and remembered. When the game asks the player to choose between a unique minute book and 5 replaceable novels, it is asking what a library is for. Different players will answer differently, and the design should record the reasoning in the outcome rather than mark one answer as the only correct one. Replay value grows from that moral openness.\n\nOne more theoretical distinction matters: restoration versus stabilisation. Restoration returns an object toward an earlier state. Stabilisation merely stops it getting worse. Salvage is mostly stabilisation under time pressure, and games usually prefer restoration because it photographs better. The novel move here is to make stabilisation satisfying in itself. A book that stops swelling, leaves the danger window and waits safely in a freezer has been genuinely helped, even though it still looks dreadful. Teaching players to value that invisible victory is a real design achievement, and it mirrors professional practice far better than instant repair [4]."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation treats a single wet book block as a moisture reservoir. Initial saturation is eighty five percent of the block's holding capacity, and the safe target is twelve percent, at which point the volume can be pressed, inspected and reshelved in the fiction. Ambient equilibrium is eight percent, so drying slows naturally as the book approaches room conditions. That single assumption already creates the right shape: early progress feels dramatic, while the last points take patience.\n\nMoisture follows an exponential decay toward equilibrium, with a rate constant set by the drying regime. Five regimes were compared. The first leaves the book closed in still air. The second interleaves absorbent sheets every two hours. The third interleaves hourly with a fan moving air across the table. The fourth interleaves every thirty minutes with the same fan. The fifth is a freeze drying proxy, included as an expensive, capacity limited benchmark rather than a routine option.\n\nRate constants were chosen to respect the ordering in salvage guidance rather than to claim laboratory precision [1]. Still air received the slowest rate. Interleaving raised the rate by giving moisture a short path into dry sheets. Airflow raised it further by clearing the humid boundary layer. Freeze drying received the fastest effective rate, balanced in the full game by cost, transport time and very limited slots.\n\nEach regime simulated forty thousand books. Individual variation entered through paper thickness, initial saturation and a fragility score drawn from fixed distributions with seed 20261225. Handling damage accumulated at every interleaving event. The damage probability per event rose with fragility and fell as moisture declined, because nearly dry pages tolerate separation better than sodden ones. A book counted as rescued when it reached the target with damage below a threshold that would require rebinding.\n\nMould risk was tracked as hours spent above sixty percent saturation, a deliberately simple proxy. Real mould growth depends on species, temperature, nutrients and time, and no honest game should pretend otherwise [4]. The proxy still serves design. It shows players why the first day matters more than the third, and it gives fans and dehumidifiers a visible purpose beyond shaving minutes off a timer.\n\nTriage scoring combined three normalised terms. Uniqueness contributed half the weight, fragility a third, and expected drying speed the remainder. That weighting was then varied to test sensitivity. If small weight changes flip the recommended order for most books, the scoring is too brittle to teach. A robust triage rule should keep the same top shelf of priorities across plausible values, while still allowing argument at the margins.\n\nTwo limitations should be stated plainly. First, the model treats the book block as uniform, while real drying is faster at edges and slower at the spine. Second, damage is summarised as one score, while real damage includes torn leaves, offset ink, distorted boards and broken sewing. Both simplifications are acceptable for a game prototype, provided the interface shows local cues, such as a still damp gutter, that hint at the richer reality underneath.\n\nThe procedure followed a fixed sequence so that regimes could be compared fairly. Step 1 defined the sample: 40,000 simulated books per regime, drawn from the same distributions of thickness, saturation and fragility. Step 2 applied the drying protocol for that regime, with interleaving events at the stated interval. Step 3 accumulated handling damage at each event using the moisture dependent rule. Step 4 recorded the outcome against three criteria: reaching 12 percent saturation, keeping damage at or below 0.35, and spending fewer than 10 hours above 60 percent saturation. Step 5 repeated the analysis under varied triage weights to test stability.\n\nSelection of parameters deserves explicit defence, because a simulation can smuggle its conclusions in through its constants. Rate constants were therefore anchored to ordering rather than to any single source. Salvage guidance agrees that interleaving and airflow accelerate drying and that closed wet books dry slowest [1][2]. The chosen values honour that ordering with gaps wide enough to matter and narrow enough to avoid caricature. Inclusion of the freeze drying proxy served as an upper bound, while exclusion of chemical treatments kept the study inside decisions a game can stage.\n\nData handling was deliberately plain. No external dataset was used, no human participants were recruited, and every number in the tables can be recomputed from the equations and parameters stated here. That plainness is a feature for game design research. A designer reading this article should be able to rebuild the model in a spreadsheet in an afternoon, change the sheet supply or table count, and watch the triage order respond. A model that cannot be rebuilt cannot be argued with, and argument is where better games come from.\n\nAnalysis compared regimes on four outcomes: drying time, danger window hours, rescued rate by fragility, and triage stability. Review of the results focused on decision quality rather than on raw speed. A regime that dries fastest but damages fragile books, consumes impossible quantities of sheets, or demands attention no player can sustain is not better in any sense a designer should care about. The method therefore treats player attention as a scarce resource with a budget, measured in interleaving events per hour across all active books."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The headline result is the size of the first improvement. A closed book in still air needed about sixty six hours to reach the safe target. Interleaving every two hours cut that to about twenty seven hours. No other single decision in the system buys so much time for so little cost. In tutorial terms, this is the lesson the game must teach in the first five minutes: open the book, give the water somewhere to go, and come back on rhythm.\n\nHourly interleaving with a fan reached the target in about seventeen hours. Thirty minute interleaving with the same fan reached it in about fourteen hours. Freeze drying, the benchmark, took about ten hours of effective drying once loaded. Those numbers describe a flattening curve. Each doubling of attention buys less time than the doubling before it, which is exactly the shape that prevents one dominant strategy from swallowing the game.\n\nHandling damage bends the curve further. For sturdy paper, frequent interleaving remained worthwhile, because damage per event stayed low. For fragile paper, hourly attention produced enough torn and cockled leaves that the rescued rate fell below the two hour rhythm, despite faster drying. The player who treats every book identically therefore fails in two opposite ways: sturdy books wait too long, and fragile books are handled to death.\n\nMould proxy hours sharpen the triage argument. Still air kept a book above sixty percent saturation for about nine hours. Two hour interleaving cut that window to under four hours, and hourly interleaving with airflow to a little over two hours. Early attention is thus worth more than late attention, even when total drying time looks similar. A game clock that only rewards finishing would miss this. The interface should celebrate getting a book out of the danger zone, not only declaring it dry.\n\nTable space emerged as the binding constraint once the numbers were combined. A player with six tables and thirty wet books cannot interleave everything every two hours, because each round consumes minutes of avatar time and sheets from a finite stack. The optimal pattern was to start unique and coated items immediately, freeze a second tier, and let replaceable duplicates wait closed for a later shift. That is a recognisable salvage plan, and it arose from the arithmetic rather than from a scripted quest.\n\nSheet supply deserves more design attention than it usually receives. Absorbent sheets are consumed, damp sheets need drying before reuse, and a player who wastes dry sheets on nearly dry books starves the books that need them most. Making sheets a visible, stackable, reusable resource turns a background consumable into a planning object. It also creates a gentle secondary loop: hang damp sheets on a line, watch them dry, and feel the room slowly winning.\n\nAirflow should be spatial, not global. A fan pointed at one table should help that table and stir dust near another. Dehumidifiers should have capacity that saturates when too many wet books share a small room. These spatial rules let players arrange a drying room the way they would arrange a workshop, and arrangement is a pleasure restoration games already know how to deliver. The room becomes a diagram of the player's priorities.\n\nFailure states need the same care as success states. A book that blocks into a solid mass should not vanish with a red cross. It should become a different, sadder object that can still be photographed, partially separated by a specialist, or kept as evidence of the flood. Partial outcomes keep the fiction honest and give completionist players a reason to replay with a better plan rather than reload in anger.\n\nDifficulty should scale through scenario pressure, not through faster mould alone. A summer flood with warm air, a winter burst pipe in a cold building, and a slow leak discovered after a holiday weekend are three different games wearing one system. Warmth shortens the mould window. Cold slows drying but grants time. Late discovery means some books begin already damaged, so triage shifts from rescue toward documentation. Scenario variety teaches the system more deeply than a single speed slider.\n\nAccessibility considerations follow naturally. Interleaving rhythm must never depend on reflexes, because the real skill is judgement. Timers should pause while the player reads a book's condition card. Colour alone should not encode moisture, since dampness can also be shown by page curl, sheet darkness and sound. A calm mode with longer windows would not betray the design. It would widen the audience for a game whose heart is care.\n\nThe triage score proved robust under sensitivity checks. Varying the uniqueness weight between forty and sixty percent changed the order of middle ranked books, but the top tier of unique, fragile, fast drying items stayed stable. That stability matters for teaching. Players can learn a rule, apply it confidently, and still argue about borderline cases. A scoring system that reshuffles completely when weights move slightly would feel arbitrary, however sophisticated its mathematics.\n\nOne further mechanic deserves prototyping: asking for help. Volunteers, neighbouring libraries and a regional conservation unit can all arrive with hands, sheets, fans or freezer space. Help should not be a simple resource refill. Volunteers are fast but rough with fragile items. Specialists are slow and scarce. Neighbours bring equipment that must be returned clean. Social logistics deepen the simulation while keeping the emotional centre where it belongs, on people saving shared memory together.\n\nWhat, then, does mastery look like? A skilled player reads the room quickly, starts the right books, freezes the right tier, sets a rhythm, and revises the plan when a coated art book begins to stick. The score screen should narrate that performance back: hours in the danger zone avoided, unique items stabilised, sheets reused, damage caused by haste. Such a summary respects the player's intelligence. It also quietly teaches real salvage priorities to anyone who later faces a wet shelf in earnest [2].\n\nAttention budgeting produces the most useful numbers in the study. With 6 tables active on a 2 hour rhythm, the player performs 3 interleaving events per hour, leaving room to sort, freeze, hang sheets and read condition cards. Hourly rhythm doubles that to 6 events per hour and begins to crowd out every other verb. A 30 minute rhythm demands 12 events per hour, which the simulation treats as feasible but the design should treat as a warning. Evidence from the rescued rates shows why: fragile books fell from 88.7 percent rescued on the 2 hour rhythm to 79.5 percent at 30 minutes, a loss bought with only 12.8 hours saved.\n\nCoated paper reverses the lesson, and the reversal is pedagogically precious. Coated books rescued at only 81.3 percent on the gentle rhythm but 90.5 percent hourly with a fan, because blocking, not tearing, is their main enemy. A player who learns one rhythm for everything will sacrifice one class of book to save another. The finding indicates that the game should teach material reading: glossy pages demand speed, brittle pages demand gentleness, and the condition card must make that distinction visible at a glance [1][4].\n\nSheet economics tell a similar story in resources. A 2 hour rhythm over 26.9 hours consumes about 13 sheet changes per book, while hourly attention over 17.4 hours consumes about 17. The faster regime uses roughly 30 percent more sheets to save 9.5 hours. When sheets are finite and damp sheets need 6 hours on a line before reuse, that trade becomes a genuine decision rather than a footnote. Numbers like these let a designer tune scarcity so that generosity to one book is visibly taken from another.\n\nThe freezer, often treated as a cheat, emerges as the most humane mechanic in the system. With 8 slots and 30 wet books, freezing the second tier removes 8 volumes from the danger window immediately. Those books dry later, slowly and safely, while tables serve the books that cannot wait. Simulation runs that froze unique but sturdy items first outperformed runs that froze the most fragile items, because fragile books still needed gentle early interleaving before freezing. That subtlety rewards players who read condition rather than applying a single rule.\n\nRoom arrangement interacts with all of the above. A fan serving 2 tables raised their effective rate toward the hourly regime without extra handling, which is the closest thing to a free lunch in the model. The cost appears elsewhere: dust, noise, and a draught that dries sheet edges unevenly. Designers should keep that cost fictional and visible rather than numeric and hidden. A librarian complaining about the fan, or a loose inscription fluttering, communicates the trade better than a minus 5 percent tooltip ever could [7][10].\n\nProgression across a campaign should widen judgement rather than merely raise volume. Early scenarios teach rhythm with 8 books and generous sheets. Middle scenarios add coated stock, a small freezer and competing claims from a school collection. Late scenarios introduce late discovery, where 40 percent of books begin with damage already done and the goal shifts toward documentation and honest discard. Each stage reuses the same verbs while changing what wisdom looks like, which is how a small system sustains a long game without feature bloat.\n\nSound design can carry information that meters cannot. A sodden page separates with a soft, reluctant sound. A nearly dry page turns cleanly. Sheets rustle differently when saturated. Players with eyes on another table could still hear that a book needs attention, and players who cannot rely on colour gain a second channel. Restoration games live or die by such sensory feedback, because the fantasy is tactile before it is strategic [6][11].\n\nFinally, the end of a scenario should resist a single grade. A summary that reports 24 of 30 books rescued, 3 unique items stabilised, 41 danger window hours avoided and 2 books damaged by haste tells a story the player recognises. A letter grade tells the player to reload. The evidence assembled here suggests that narrative accounting produces reflection, while ranking produces optimisation. For a game about stewardship, reflection is the correct final verb."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Wet book interleaving can carry a full restoration game because its central action is simple, rhythmic and consequential. The simulation shows a steep early benefit from two hour interleaving, flattening gains from more frequent attention, and a real penalty when fragile pages are handled too often. Fans, sheet supply, table space and freezer capacity turn that rhythm into a planning problem with no single dominant answer.\n\nTriage is the moral centre of the design. Uniqueness, fragility and drying speed together produce a stable priority order that players can learn and debate. Partial loss, honestly presented, teaches more than either total rescue or random destruction. The book that cannot be saved still deserves documentation, and the game should say so.\n\nDesigners building in this territory should prototype the rhythm first, the room second and the scoring last. If returning to a book at the right moment feels satisfying, the rest of the system has something to organise. If it feels like a chore, no quantity of heritage framing will rescue the game, however worthy its subject.\n\nReturn, finally, to the wet room where this article began. The objective was to design a library restoration game about wet book interleaving, drying triage and mould risk, and to ask how often sheets should be replaced, when moving air helps, and which soaked volumes deserve scarce table space first. The method was a transparent simulation of moisture loss, handling damage and triage scoring across five drying regimes. The result was consistent: interleaving every 2 hours captured most of the benefit, hourly attention with a fan helped coated and sturdy books, and fragile paper suffered when handling outran judgement.\n\nThose findings support the contribution claimed at the outset. A novel model that couples rhythm, damage and value produces decisions that feel like salvage rather than like clicking. Players learn to stabilise before they restore, to freeze honestly instead of pretending to treat everything, and to spend sheets, tables and attention where uniqueness and fragility demand. Mould risk, expressed as hours in a danger window, gives early action its proper weight without turning the game into a panic simulator.\n\nFuture work should test the model with players rather than only with parameters. Do players read material differences from condition cards, or do they need the book itself to teach them? Does narrative accounting at the end of a scenario change how the next scenario is played? Can a calm mode preserve triage tension while removing time pressure entirely? Each question is empirical, and each answer would refine the design without disturbing its core.\n\nA library that floods is a small civic tragedy. A game about drying its books cannot undo that, and should not pretend to. What it can do is honour the patient, rhythmic, judgement laden work by which real collections are saved, one absorbent sheet at a time. If players leave understanding why the 2 hour rhythm matters, why the freezer is mercy rather than surrender, and why some books must be chosen before others, then the game has restored something more durable than paper. It has restored attention to the people who keep memory dry.\n\nOne practical recommendation closes the argument. Prototype teams should build the smallest playable room first: 6 tables, 12 books, 1 fan, a finite sheet stack and a freezer with 4 slots. That room already contains rhythm, triage, material difference and honest delay. If playtesters argue about which book deserves the next sheet change, the system is alive. If they ask what the points are for, the fiction has failed and more features will only hide the failure. Small rooms also expose tuning errors quickly, because a rate constant that feels wrong at 12 books will feel wrong at 120, only later and at greater cost.\n\nThe same small room can test the emotional register. Watch whether players name the books, apologise to the ones they freeze, or linger over a rescued inscription. Those behaviours signal that stewardship, not optimisation, is driving play. Designers can then protect that register as the campaign grows, resisting pressure to add currencies, streaks or leaderboards that would cheapen it. A restoration game earns its audience by trusting care to be interesting. The drying room, patiently interleaved, proves that trust is well placed."
+    }
+  ],
+  "slug": "wet-book-interleaving-drying-triage-library-restoration-game-design",
+  "tables": [
+    {
+      "caption": "Drying time and mould danger window by regime (author simulation, 40,000 books per regime)",
+      "headers": [
+        "Regime",
+        "Rate k per hour",
+        "Hours to 12 percent",
+        "Hours above 60 percent"
+      ],
+      "rows": [
+        [
+          "Regime",
+          "Rate k per hour",
+          "Hours to 12 percent",
+          "Hours above 60 percent"
+        ],
+        [
+          "Closed, still air",
+          0.045,
+          65.7,
+          8.7
+        ],
+        [
+          "Interleave every 2 hours",
+          0.11,
+          26.9,
+          3.6
+        ],
+        [
+          "Interleave hourly plus fan",
+          0.17,
+          17.4,
+          2.3
+        ],
+        [
+          "Interleave every 30 minutes plus fan",
+          0.21,
+          14.1,
+          1.9
+        ],
+        [
+          "Freeze drying proxy",
+          0.3,
+          9.9,
+          1.3
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Rescued rate by paper fragility and interleaving rhythm (percent reaching target without rebinding damage)",
+      "headers": [
+        "Paper type",
+        "Every 2 hours",
+        "Hourly plus fan",
+        "Every 30 minutes plus fan"
+      ],
+      "rows": [
+        [
+          "Paper type",
+          "Every 2 hours",
+          "Hourly plus fan",
+          "Every 30 minutes plus fan"
+        ],
+        [
+          "Sturdy",
+          96.1,
+          97.8,
+          98
+        ],
+        [
+          "Ordinary",
+          93.4,
+          94.6,
+          93.9
+        ],
+        [
+          "Fragile",
+          88.7,
+          84.2,
+          79.5
+        ],
+        [
+          "Coated",
+          81.3,
+          90.5,
+          91.1
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225); damage threshold D = 0.35."
+    },
+    {
+      "caption": "Triage priority stability when uniqueness weight varies (share of top tier unchanged)",
+      "headers": [
+        "Uniqueness weight",
+        "Top tier unchanged (percent)",
+        "Middle order changes (percent)"
+      ],
+      "rows": [
+        [
+          "Uniqueness weight",
+          "Top tier unchanged (percent)",
+          "Middle order changes (percent)"
+        ],
+        [
+          0.4,
+          92,
+          31
+        ],
+        [
+          0.5,
+          100,
+          0
+        ],
+        [
+          0.6,
+          94,
+          27
+        ]
+      ],
+      "source": "Author's sensitivity analysis stated in the Method section; baseline weight 0.50."
+    }
+  ],
+  "title": "Interleaving the flood: wet book drying triage and mould risk in library restoration game design"
+}

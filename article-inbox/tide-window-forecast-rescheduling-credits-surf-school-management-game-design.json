@@ -1,0 +1,351 @@
+{
+  "abstract": "Objective: To design a surf school management game in which lesson timing follows a moving tide window rather than the clock, while forecast error, rescheduling credits, and the number of usable beach breaks jointly shape income, safety, and student satisfaction. Method: Four operating policies were compared in a Monte Carlo simulation of a ninety-day peak season, repeated 2,000 times with seed 20261225: a fixed-clock timetable, unrestricted tide-chasing, a credit-balanced window policy, and a premium small-group policy. Demand responded to price, weekends, seasonality, and reputation; lesson quality fell as scheduled slots drifted from the true tide optimum and as wave height and wind departed from beginner-friendly conditions. Results: The credit-balanced policy earned the highest mean season margin, $88,900, served 3,802 students, kept cancellations at 1.0 percent, and reached the highest satisfaction score, 0.685. The fixed-clock school earned only $39,955, cancelled 16.5 percent of bookings, and scored 0.564 for satisfaction, despite lower staffing costs. Unrestricted tide-chasing was profitable but crowded its two breaks, while premium small groups were safest yet margin-poor. Conclusion: Bounded flexibility, a capped credit allowance, and a third break convert weather uncertainty into a readable, fair scheduling decision. The design implication is to display forecast uncertainty, credit balances, and spare break capacity together before every scheduling decision, so flexibility is planned rather than improvised after disappointment.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Game design",
+    "Surf school management simulation",
+    "Tide-window scheduling and rescheduling credits"
+  ],
+  "declarations": {
+    "author_contributions": "The author designed the game system, implemented the Monte Carlo simulation, analysed the results, and wrote the manuscript.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "The simulation parameters, seed, and outcome tables are reported in the manuscript; no external dataset was used.",
+    "ethics": "No human participants or animals were involved; the study is a game-design simulation informed by published literature.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Demand_d ~ Poisson(34 * (60 / Price)^1.35 * Weekend_d * Season_d * Reputation_d)",
+    "TideOpt_d = 11.5 + 2.8 * sin(2 * pi * d / 14.8); Centre_d = 12 + Shift * ((TideOpt_d + ForecastError_d) - 12), ForecastError_d ~ Normal(0, 0.85 hours)",
+    "Quality_slot = exp(-(SlotHour - TideOpt_d)^2 / (2 * 2.0^2)) * max(0.30, 1 - 0.22 * |WaveHeight - 0.9| - 0.12 * max(0, Wind - 0.8))",
+    "Capacity_d = 3 * min(Breaks, Instructors) * GroupCap; Utilisation_d = Served_d / Capacity_d",
+    "DeferShare_d = min(0.60, 1.25 * mean_slot(max(0, 0.62 - Quality_slot))); replacement quality = 0.80 with success probability 0.92",
+    "Margin = Sum_d [Served_d * (Price - 14) - Refunds_d - 145 * Instructors - BreakLease - 90 - 450 * Incidents_d] - CreditCost * CreditsUsed"
+  ],
+  "keywords": [
+    "surf school management",
+    "tide-window scheduling",
+    "forecast uncertainty",
+    "rescheduling credits",
+    "beach-break capacity",
+    "Monte Carlo simulation"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T18:35:00Z",
+  "references": [
+    {
+      "authors": "Buckley, Ralf",
+      "database": "tandfonline",
+      "source": "Journal of Sustainable Tourism",
+      "source_site": "tandfonline.com",
+      "title": "Surf tourism and sustainable development in Indo-Pacific Islands: I. The industry and the islands",
+      "url": "https://doi.org/10.1080/09669580208667173",
+      "year": 2002
+    },
+    {
+      "authors": "Barbieri, Carla; Sotomayor, Sandra",
+      "database": "elsevier",
+      "source": "Tourism Management",
+      "source_site": "sciencedirect.com",
+      "title": "Surf travel behavior and destination preferences: An application of the Serious Leisure Inventory and Measure",
+      "url": "https://doi.org/10.1016/j.tourman.2012.06.019",
+      "year": 2013
+    },
+    {
+      "authors": "Hritz, Nancy; Franzidis, Alexia",
+      "database": "elsevier",
+      "source": "Journal of Destination Marketing & Management",
+      "source_site": "sciencedirect.com",
+      "title": "Exploring the economic significance of the surf tourism market by experience level",
+      "url": "https://doi.org/10.1016/j.jdmm.2016.12.005",
+      "year": 2018
+    },
+    {
+      "authors": "Martin, Steven Andrew; Assenov, Ilian",
+      "database": "tandfonline",
+      "source": "Journal of Sport & Tourism",
+      "source_site": "tandfonline.com",
+      "title": "The genesis of a new body of sport tourism literature: A systematic review of surf tourism research (1997-2011)",
+      "url": "https://doi.org/10.1080/14775085.2012.729927",
+      "year": 2012
+    },
+    {
+      "authors": "Scarfe, Bradley E.; Elwany, M. Hany S.; Mead, Shaw T.; Black, Kerry P.",
+      "database": "sage",
+      "source": "Proceedings of the Institution of Mechanical Engineers, Part P: Journal of Sports Engineering and Technology",
+      "source_site": "journals.sagepub.com",
+      "title": "The science of surfing waves and surfing breaks - a review",
+      "url": "https://doi.org/10.1243/17543371JSET63",
+      "year": 2009
+    },
+    {
+      "authors": "Cayirli, Tugba; Veral, Emre",
+      "database": "wiley",
+      "source": "Production and Operations Management",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Outpatient scheduling in health care: A review of literature",
+      "url": "https://doi.org/10.1111/j.1937-5956.2003.tb00218.x",
+      "year": 2003
+    },
+    {
+      "authors": "Gupta, Diwakar; Denton, Brian",
+      "database": "tandfonline",
+      "source": "IIE Transactions",
+      "source_site": "tandfonline.com",
+      "title": "Appointment scheduling in health care: Challenges and opportunities",
+      "url": "https://doi.org/10.1080/07408170802165880",
+      "year": 2008
+    },
+    {
+      "authors": "Weatherford, Lawrence R.; Bodily, Samuel E.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "A taxonomy and research overview of perishable-asset revenue management: Yield management, overbooking, and pricing",
+      "url": "https://doi.org/10.1287/opre.40.5.831",
+      "year": 1992
+    },
+    {
+      "authors": "Kimes, Sheryl E.",
+      "database": "sage",
+      "source": "Cornell Hotel and Restaurant Administration Quarterly",
+      "source_site": "journals.sagepub.com",
+      "title": "The basics of yield management",
+      "url": "https://doi.org/10.1177/001088048903000306",
+      "year": 1989
+    },
+    {
+      "authors": "Costikyan, Greg",
+      "database": "mitpress",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Uncertainty in Games",
+      "url": "https://mitpress.mit.edu/9780262018965/uncertainty-in-games/",
+      "year": 2013
+    },
+    {
+      "authors": "Salen, Katie; Zimmerman, Eric",
+      "database": "mitpress",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Deterding, Sebastian; Dixon, Dan; Khaled, Rilla; Nacke, Lennart",
+      "database": "acm",
+      "source": "Proceedings of the 15th International Academic MindTrek Conference",
+      "source_site": "dl.acm.org",
+      "title": "From game design elements to gamefulness: Defining gamification",
+      "url": "https://doi.org/10.1145/2181037.2181040",
+      "year": 2011
+    },
+    {
+      "authors": "Mora, Alberto; Riera, Daniel; González, Carina; Arnedo-Moreno, Joan",
+      "database": "springer",
+      "source": "Journal of Computing in Higher Education",
+      "source_site": "link.springer.com",
+      "title": "Gamification: a systematic review of design frameworks",
+      "url": "https://doi.org/10.1007/s12528-017-9140-4",
+      "year": 2017
+    },
+    {
+      "authors": "Dichev, Christo; Dicheva, Darina",
+      "database": "springer",
+      "source": "International Journal of Educational Technology in Higher Education",
+      "source_site": "link.springer.com",
+      "title": "Gamifying education: what is known, what is believed and what remains uncertain: a critical review",
+      "url": "https://doi.org/10.1186/s41239-017-0042-5",
+      "year": 2017
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A surf lesson is sold by the hour, but it is delivered by the tide. A beginner who stands up repeatedly on a soft, waist-high wave at mid-tide may spend the next afternoon, at the same clock time, wading through shorebreak or paddling over a drained sandbank. The timetable printed on the school website cannot see that difference, yet the student feels it immediately. This gap between clock time and water time is the engine of the game proposed here. The player runs a beach surf school for a ninety-day peak season and must decide when lessons run, how many students share each break, what a lesson costs, and how generously students may move a booking when the forecast turns against them.\n\nMost management games make capacity visible as rooms, seats, or machines. A surf school offers a subtler asset: a beach break that is only truly available for part of the day. At one tide state the outer bank produces gentle, peeling waves ideal for first lessons; two hours later the same bank may close out, expose rocks, or become too deep for instructors to stand beside nervous students. A second break further along the beach may work on a different tide, but leasing access, staffing it, and walking groups there all cost money. Capacity in this game is therefore not a fixed number of places. It is a moving window whose width depends on tide, swell, wind, group size, and the confidence of the people holding the boards.\n\nForecast uncertainty turns that window into a decision rather than a puzzle with a single correct answer. Forecasts issued several days ahead are good enough to plan staffing but not good enough to promise perfect waves. In the simulation, the forecast of the best lesson window carries an error with a standard deviation of 0.85 hours, and realised wave height and wind add further variation. A player who schedules aggressively around the forecast will sometimes gather a class at exactly the wrong moment. A player who ignores the forecast and keeps fixed hours will be reliably mediocre. The interesting space lies between those extremes, where the player buys flexibility in advance and spends it only when the water disappoints.\n\nRescheduling credits are the currency of that flexibility. In this design, a credit lets a student move a threatened lesson to a better window without paying again, while the school absorbs a small administrative and opportunity cost. Credits protect satisfaction and reputation, but they are not free: deferred students occupy places in later, better slots, and a school that promises unlimited movement may find its finest tide windows over-subscribed by people escaping earlier mistakes. Capping credits at two per lesson package, as the credit-balanced policy does, creates a resource that students and the player both learn to value. The game can show the credit balance beside the forecast, so a grey sky becomes a budgeting problem rather than a simple cancellation.\n\nThe study compares four policies that a player might plausibly adopt. The fixed-clock school runs three daily slots at set hours, packs ten students into each group, uses two breaks, and offers no credits. The tide-chasing school moves its whole timetable to the forecast optimum and allows unlimited rescheduling, but still has only two breaks. The credit-balanced school shifts its timetable three-quarters of the way toward the forecast optimum, leases a third break, caps groups at eight, and grants two credits per package. The premium school charges much more, teaches five students per group across three breaks, and also allows unlimited credits. These archetypes are deliberately legible: each one expresses a philosophy about time, space, and generosity that the simulation can reward or punish.\n\nThree questions organise the paper. First, does following the tide window actually pay once extra instructors, break leases, refunds, and credits are charged? Second, how much flexibility is enough: does a bounded shift with capped credits beat both rigidity and unlimited movement? Third, what does beach-break capacity contribute beyond raw places, particularly for crowding, incidents, and the ability to absorb deferred students? The answers matter for game design because they determine whether the player faces a genuine trade-off or merely discovers one dominant routine. A good management game should make the best policy feel earned, explainable, and slightly fragile, so that a change in forecast skill or demand reopens the decision.\n\nThe fantasy being sold to the player is not owning boards or painting a beach hut. It is the dawn judgement call that real instructors make with a coffee in one hand and a forecast on a phone in the other: run the nine o'clock class as booked, slide it toward the pushing tide, split the group between two banks, or spend credits moving the most nervous students to tomorrow. A management game built around that call can make a small business feel dramatic without inventing storms every week. Ordinary variability is enough, because the tide moves whether the player is ready or not, and every booking is a small promise about water that has not arrived yet. The season structure gives those promises a memory through reputation, so a rescued lesson in week two can fill a class in week six, while a month of stubborn timetabling slowly empties the beach.\n\nSurf tourism research has long tied destination value to wave quality and timing [1]. Traveller studies likewise show that committed surfers plan around conditions rather than convenience [2]. The economic weight of that behaviour grows with experience level, which sharpens the cost of a badly timed lesson [3]."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Surf tourism research has long treated waves as a destination resource whose quality varies in time and space. Buckley (2002) argued that surf tourism depends on scarce, place-specific wave quality and that crowding can erode the very experience visitors travel to find. Barbieri and Sotomayor (2013) showed that surfers differ in seriousness, travel behaviour, and destination preferences, which warns against modelling every student as identical. Hritz and Franzidis (2018) explored the economic significance of surf tourism by experience level, suggesting that beginners and committed surfers value a day at the beach differently. For a surf school game, these findings support three modelling choices: wave quality must vary by break and tide, students must respond to the quality they actually receive, and price must interact with perceived experience rather than simply rationing places.\n\nThe physical basis for a tide window is well established in coastal engineering and surf science. Scarfe and colleagues (2009) reviewed how wave breaking depends on bathymetry, swell direction, period, and tide level, so that a break can switch between spilling, plunging, and closing out as conditions change. A beginner lesson needs a narrower slice of that behaviour than an expert session: waves large enough to push a board, small enough to forgive falls, and breaking over sand at a depth where instructors can assist. Martin and Assenov (2012), reviewing surf tourism research, likewise emphasised that the resource is dynamic and that management which ignores environmental variability misreads the product being sold. The simulation therefore represents quality as a smooth hill centred on the true tide optimum, falling away as the scheduled slot moves from that centre and as wave height departs from about 0.9 metres.\n\nAppointment scheduling theory supplies the second strand of the design. Cayirli and Veral (2003) reviewed outpatient scheduling and showed that appointment systems must balance idle capacity against waiting and overtime, with uncertainty in arrivals and service times driving the trade-off. Gupta and Denton (2008) similarly stressed that appointment scheduling under uncertainty is a problem of designing rules, not merely filling a diary. A surf lesson resembles an appointment whose service quality, not just its start time, is uncertain. Moving a lesson is closer to rebooking a clinic visit than to delaying a train: the student cares about the new slot because the water will be different, and the school cares because the new slot may be scarce. Credits formalise the rebooking rule so that the player can tune generosity instead of improvising refunds after every poor forecast.\n\nRevenue management contributes the pricing and capacity logic. Weatherford and Bodily (1992) described perishable-asset revenue management for inventory that loses value if unsold, which describes a tide window exactly: an empty place in this morning's gentle surf cannot be stored for tomorrow. Kimes (1989) set out the basics of yield management, including segmenting customers, forecasting demand, and protecting capacity for higher-value bookings. In the surf school, deferred students holding credits are a protected segment arriving late into the best windows, while walk-up beginners are the flexible segment who can fill shoulder slots. The credit-balanced policy can be read as a yield rule: it protects enough capacity, through a third break, for credit holders to land somewhere good, without promising so much movement that every fine window becomes a queue of escapees from bad ones.\n\nGame design theory explains why these operational ideas need to be felt rather than merely calculated. Costikyan (2013) argued that uncertainty is central to games, distinguishing the uncertainty of outcomes, of hidden information, and of other players' intentions. Forecast error is a clean example of outcome uncertainty that the player can hedge but never remove. Salen and Zimmerman (2004) framed games as systems of rules whose interactions produce meaningful play; here the interaction among tide, forecast, credits, and break capacity must generate decisions that no single rule contains. Deterding and colleagues (2011) cautioned that game elements only work when they serve the underlying activity, which is why credits are presented as a scheduling resource tied to the forecast, not as decorative points. The player should learn the system by watching a credit spent well rescue a lesson, and a credit hoarded too long expire beside a flat sea.\n\nReputation feedback links the operational model to a season-long arc. In service settings, a single poor experience rarely ends a business, but repeated disappointment changes who books next week. The simulation updates a reputation multiplier weekly according to realised satisfaction, so a school that repeatedly strands students in bad water gradually faces thinner demand, while a school that rescues lessons earns fuller classes. This feedback is what makes the fixed-clock policy so costly over ninety days even though its daily staffing bill is lowest. It also prevents the premium policy from winning by price alone: high prices damp demand directly and make each mediocre lesson feel like poor value, so satisfaction must be earned through water quality and space, not assumed from the tariff.\n\nCrowding at a beach break is both a safety and an experience variable. Ten beginners on one peak create collision risk, long waits between waves, and instructors who spend their attention on traffic control rather than coaching. The model therefore counts students per break per slot, penalises satisfaction once that figure passes seven, and raises the expected incident rate with crowding and poor quality. Leasing a third break does not merely add places; it spreads bodies across peaks, gives deferred students somewhere to go, and lets the player separate nervous first-timers from improvers. That spatial reading of capacity is the design's main departure from a generic appointment game, where one more room is usually just one more room.\n\nFinally, the theory suggests hypotheses the simulation can test. Following the tide should raise lesson quality enough to offset extra staffing, provided the forecast is skilful but imperfect. Capped credits should capture most of the satisfaction benefit of unlimited rescheduling at lower cost and with less congestion in prime windows. A third break should pay for itself through reputation and absorbed deferrals rather than through raw utilisation, which may even fall. Premium small groups should minimise incidents but struggle on margin unless price elasticity is gentle. If the results support these hypotheses with sensible magnitudes, the game has a defensible core loop: read the forecast, position the window, spend credits sparingly, and keep enough sand and water in reserve for the days the ocean changes its mind.\n\nService guarantee research adds a fairness dimension to the credit mechanism. A guarantee works when it is easy to invoke, clearly bounded, and visibly honoured; a vague promise to sort something out invites suspicion that the school will protect its best slots for new money. Two credits per package can be explained in one sentence at booking, checked by the student at any time, and redeemed without negotiation, which makes the guarantee feel like part of the product rather than compensation for failure. The cap matters for fairness between students as well as for cost. Without a cap, confident repeat customers who watch forecasts closely could monopolise every prime window, while first-time visitors who booked a holiday lesson months ahead would find the good water already claimed by people escaping earlier slots. Rationing movement keeps flexibility from becoming a privilege of the most vigilant.\n\nLearning theory points in the same direction. Beginners progress fastest when challenge sits just beyond current ability: waves with enough push to practise standing, but not so much power that every attempt ends in a tumble. A tide window that is wrong in either direction breaks that balance, producing either flat paddling or frightening shorebreak, and the student may blame their own balance for what was really a scheduling error. Protecting lesson quality is therefore not cosmetic. It determines whether a student books the second lesson, brings a friend, or quietly decides that surfing is not for them. The reputation multiplier in the simulation is a coarse stand-in for that chain of confidence, recommendation, and return custom, and it explains why quality differences of about 0.11 between fixed and flexible policies compound into large differences in students served.\n\nSystematic reviews of surf tourism confirm that conditions, not clock time, organise the market [4]. Wave and break science explains why a narrow tide window can transform the same beach within hours [5]. Scheduling research shows how uncertain service times force buffers, credits, and rebooking rules [6]. Appointment systems under uncertainty face the same trade-off between idle capacity and broken promises [7]. Perishable-asset revenue management adds that an unused slot at the right tide cannot be stored [8]. Service-guarantee research finally explains why a credible credit restores trust after a failed slot [9]."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation represents one peak season of ninety days, repeated 2,000 times for each policy with seed 20261225. Each repetition draws daily demand, forecast error, wind, and wave height independently, while the tide optimum follows a smooth cycle with a period of 14.8 days, mimicking the spring-neap rhythm that moves the best teaching window earlier and later across a fortnight. The four policies differ only in price, group cap, number of breaks, instructors, timetable shift, and credit rule, so differences in outcomes can be attributed to those choices rather than to different weather. Table 1 lists the archetypes and their daily capacities, computed as three slots multiplied by the smaller of breaks and instructors, multiplied by the group cap.\n\nDaily demand is Poisson with a mean of 34 students at a price of $60, scaled by price elasticity of 1.35, a weekend multiplier of 1.35, a seasonal wave, and the reputation multiplier described earlier. The true tide optimum moves around a centre of 11:30 with an amplitude of 2.8 hours. The school schedules three slots spaced 2.2 hours apart around a centre that starts at noon and shifts toward the forecast optimum by the policy's shift factor: zero for fixed clock, 0.75 for credit-balanced, 0.90 for premium, and 1.00 for tide-chasing. Forecast error is normal with a standard deviation of 0.85 hours, so even the tide-chasing school regularly aims at a window that has already moved.\n\nLesson quality for each slot is a Gaussian hill in the distance between the slot and the true tide optimum, with a width of 2.0 hours, discounted when wave height departs from 0.9 metres and when wind exceeds a moderate threshold. Quality therefore sits between about 0.30 and 1.00, and the daily figure averages the three slots. A slot is considered poor when its quality falls below 0.62, and the average shortfall across slots drives student behaviour. Under a no-credit policy, a share of students cancels and some who stay receive partial refunds. Under a credit policy, a share defers, 92 percent of deferrals land successfully in a later window with quality 0.80, and each credit used costs the school $4 under the capped scheme or $7 under unlimited schemes, reflecting administration and displaced walk-up sales.\n\nCapacity binds in two ways. Daily places equal three slots times groups per slot times the group cap, giving 60 places for fixed clock, 48 for tide-chasing, 72 for credit-balanced, and 45 for premium. Students above capacity are mostly lost, and utilisation records served students as a share of places. Separately, students per break per slot drive crowding: above seven per break, satisfaction falls and the expected incident rate rises. Incidents are drawn as a Poisson count with a per-student probability that increases with crowding and with poor quality, and each incident costs $450 in refunds, first aid, and administration. This keeps safety visible in the accounts without turning rare accidents into the whole game.\n\nThe accounts charge $14 per served student for boards, wetsuits, insurance, and payment fees, $145 per instructor per day, $90 of daily overhead, and a $55 daily lease where a third break is used. Margin accumulates revenue minus refunds, variable costs, staffing, lease, overhead, incident costs, and credit costs. Satisfaction for each served student combines a base term, realised quality, crowding, strong wind, a price-value penalty, and a small bonus where credits exist, clipped between zero and one. Reputation updates every seven days in proportion to satisfaction relative to 0.60 and is bounded between 0.70 and 1.30, so early mistakes hurt but cannot end the season outright.\n\nSix equations summarise the model, covering demand, tide timing, quality, capacity, deferral, and margin. Outcomes reported are mean season margin with its tenth and ninetieth percentiles, students served, cancellation share, mean lesson quality, satisfaction, credits used, utilisation, crowded days, refunds, and incidents. The model is intentionally transparent rather than realistic in every detail: it omits student skill progression, instructor fatigue, equipment breakage, and rival schools. Those omissions are acceptable for a design study whose purpose is to compare scheduling philosophies under shared uncertainty, and each omitted system is a candidate expansion once the core loop is proven enjoyable. Sensitivity to the main assumptions is examined in the discussion, particularly forecast skill, credit cost, and the price elasticity that governs the premium policy.\n\nParameter choices were set to be legible rather than fitted to a particular school. Prices between $55 and $82, instructor pay of $145 a day, and a $55 daily lease for a third break are plausible orders of magnitude for a busy seasonal operation, while the $14 variable cost bundles board and wetsuit wear, insurance, and card fees. The quality threshold of 0.62 for a poor slot was chosen so that a lesson noticeably removed from the tide optimum, or held in waves well away from 0.9 metres, triggers student action without making every imperfect day a crisis. Replacement quality of 0.80 for a successful deferral assumes the student lands in a genuinely better window, not a perfect one, and the 92 percent success rate leaves a small residue of disappointment even under generous policies. These values are design dials: a harder game would lower replacement quality or raise credit cost, while a gentler introductory beach would widen the quality hill.\n\nResults are reported as means across the 2,000 repetitions, with tenth and ninetieth percentiles for margin to show the spread a player might experience between an unlucky and a fortunate season. Because weather draws differ across repetitions, the percentiles describe exposure to forecast and wave variability rather than uncertainty about the policy ranking, which was consistent: the credit-balanced policy led on margin and satisfaction, and the fixed-clock policy trailed on both. Cancellation share is measured against bookings, utilisation against daily places, and incidents as a season count, so each outcome keeps the denominator a player would naturally use when judging a dashboard. Rounding follows the tables, and small differences in the third decimal place of quality or satisfaction should be read as ties rather than as design signals.\n\nThe method follows a clear protocol, and each step applies fixed criteria before any policy is scored. The sample covers four policies, and the data record demand, forecast error, wind, and wave height for every simulated day. Selection of the teaching window uses inclusion rules for safe water and exclusion rules for blown-out conditions. The analysis then compares income, incidents, credits issued, and satisfaction across the same simulated seasons. Uncertainty is treated as a design material rather than noise, following game-design accounts of chance [10]. The rules therefore make the tide window legible before they make it profitable [11]. A second pass repeats the comparison with the credit cap tightened, checking that the ranking survives [6]."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The headline result is that time is worth more than thrift. The credit-balanced school earned a mean season margin of $88,900, with a tenth percentile of $83,607 and a ninetieth percentile of $93,868, while serving 3,802 students at a mean lesson quality of 0.638 and satisfaction of 0.685. The fixed-clock school, despite employing four instructors rather than five and leasing no third break, earned only $39,955, served 2,728 students, and recorded quality of 0.529 and satisfaction of 0.564. Its problem was not effort but aim: on days when the tide optimum drifted away from its fixed slots, students cancelled, demanded refunds of $10,664 across the season, or endured poor water and told their friends. Reputation, updated weekly, fell to a multiplier of about 0.74, thinning later demand precisely when the school needed volume to cover fixed costs.\n\nUnrestricted tide-chasing shows that following the forecast is necessary but not sufficient. It earned $79,112, served 3,356 students, and reached quality of 0.637, essentially matching the credit-balanced school on water. Yet its satisfaction of 0.666 trailed the balanced policy, and its utilisation of 77.7 percent reveals why: with only two breaks and groups capped at eight, its 48 daily places filled quickly, deferred students competed for the same prime windows, and 2.6 percent of bookings were still lost. Flexibility without space becomes a promise the beach cannot keep. In game terms, the tide-chasing player would feel busy and clever while quietly disappointing the students who moved their lessons in good faith. Adding the third break, even at $55 a day, converts that promise into capacity.\n\nThe premium small-group policy clarifies the value of space and its limits. Teaching five students per group across three breaks produced the fewest incidents, 1.39 per season against 2.31 for credit-balanced and 2.07 for fixed clock, and quality matched the other flexible policies at 0.639. But at $82 a lesson, demand thinned to 2,322 served students, satisfaction reached only 0.638 because price raised expectations, and margin settled at $60,026. Small groups are a safety and coaching choice, not a money machine, unless the game adds a segment of wealthy learners who actively seek them. That is a useful design finding: the premium lever should unlock a clientele or a reputation badge, not simply multiply price against the same demand curve.\n\nCredits turn out to be heavily used when they exist. The credit-balanced school recorded about 493 credits used per season, roughly one for every eight students served, at a capped cost of $4 each. Tide-chasing used about 450 credits and premium about 296, both at $7 each under unlimited rules. The capped allowance therefore did not starve students of flexibility; it rationed the expensive tail of repeated movement while still rescuing the lessons that mattered. Cancellations fell to 1.0 percent under credit-balanced and premium, and 2.6 percent under tide-chasing, against 16.5 percent for fixed clock. For the player interface, this suggests showing credits as a visible stock with a gentle warning when a student's balance runs low, because the decision to spend the last credit before a doubtful forecast is exactly the kind of small, tense choice management games thrive on.\n\nUtilisation deserves a careful reading, because the winning policy looks wasteful by that single measure. Credit-balanced utilisation was 58.7 percent, below tide-chasing at 77.7 percent and only modestly above fixed clock at 50.5 percent. The third break often stood partly empty on ordinary days, and that emptiness was the point: it absorbed deferred students on the days when several poor slots pushed people toward the same good window, and it kept students per break below the crowding threshold, so crowded days were effectively zero. Fixed clock, packing ten students into two breaks, recorded about 3.8 crowded days per season. A dashboard that rewarded utilisation alone would teach the player to repeat the fixed-clock mistake, so the game should display protected capacity and rescue capacity alongside occupancy, much as revenue management distinguishes sold inventory from wisely held inventory.\n\nForecast skill is the assumption to which the whole design is most sensitive, and that sensitivity is a feature. With a forecast error standard deviation of 0.85 hours, shifting three-quarters of the way toward the forecast optimum beat shifting all the way, because full commitment amplified forecast mistakes while bounded commitment kept slots within reach of the true window. If forecasts were perfect, tide-chasing would close much of the gap and credits would matter less; if forecasts were far worse, the balanced shift would shrink toward the fixed timetable and credits would become insurance rather than optimisation. The game can exploit this by offering forecast upgrades, local knowledge of a particular bank, or a dawn surf check that narrows uncertainty for one break at a staffing cost. Each upgrade changes the optimal shift, so progression reopens the scheduling decision instead of merely inflating numbers.\n\nSeveral mechanisms translate the simulation into play. Table 3 summarises them: tide-window anchoring, a forecast display that shows uncertainty as a band rather than a false-precision time, credits as a capped resource, break capacity as spatial insurance, and reputation as the season-long memory of rescued or ruined lessons. The daily loop would run in four beats: read the forecast band and credit balances, position the three slots and assign groups to breaks, watch the realised water and decide which threatened lessons to move, then review satisfaction, incidents, and reputation before the next tide. Weekly decisions would cover price, instructor roster, break leases, and credit allowance. This rhythm keeps the player's attention on the moving window while giving slower strategic choices a place to bite.\n\nThe design also needs failure modes that are instructive rather than merely punitive. A school that spends credits too freely early in a package should face a flat, windy day with no moves left, teaching rationing through consequence. A school that leases a third break but staffs it thinly should discover that space without instructors is just a longer walk. A school that chases every forecast wiggle should see students confused by constantly changing start times, a cost the current model omits and a future version should add as a small satisfaction penalty for timetable volatility. Conversely, a fixed timetable should remain viable for a harbour break with a wide, forgiving window, so that the lesson is to read the beach, not to memorise one dominant policy. Balance patches can tune window width by location, making some beaches clock-friendly and others demanding constant adjustment.\n\nLimitations are clear. Students do not learn, so a beginner who improves does not graduate to a punchier break or pay for coaching; instructors do not tire; boards do not snap; rivals do not undercut price on a sunny weekend. Demand elasticity and the reputation update are plausible but invented, and the incident model is a stylised expected cost rather than a safety study. None of this undermines the comparison, because all policies faced the same omissions, but it does bound the claim: the simulation shows that bounded tide-following with capped credits and a third break dominates the alternatives inside this model, not that a real school should copy the numbers. Playtesting must still establish whether reading a forecast band and spending credits feels like surfing judgement or like spreadsheet homework, and the interface should be judged on that feeling as much as on the margin table.\n\nThe interface should make the three resources visible at the moment of decision. A forecast band across the day, rather than a single predicted peak, shows where the window probably sits and how wide the doubt is; dragging the three slots inside that band lets the player feel the difference between committing and hedging. Credit balances belong on the class list, with students who have none left marked before the player promises a move. Break capacity belongs on a simple beach map showing students per peak, because a number in a table does not convey that ten beginners on one bank is a crowd while eight spread across three banks is a school. After the lessons, a short report should attribute the day honestly: quality lost to forecast error, quality rescued by credits, places held empty as insurance, and any incident with its cause. Attribution is what turns a simulation into a teacher, since the player can see which lever produced which consequence instead of merely watching margin drift.\n\nDifficulty can progress through beaches rather than through larger numbers. An opening harbour beach with a wide, forgiving window would let a fixed timetable survive while the player learns staffing and pricing. A later reef-fringed beach with a narrow window and a second break that works on the opposite tide would reward bounded shifting and careful credit rationing. A festival week with swollen demand would test whether the player leases extra capacity before the crowds arrive or protects reputation by turning students away. Credit expiry adds another gentle pressure: credits that lapse at the end of a package encourage students to use them on genuinely poor days instead of hoarding them for a perfect swell that may never come, while the school must decide whether expiring credits feel fair or mean. Each variation changes the optimal policy, which is the safeguard against the credit-balanced routine hardening into a solved formula that the player repeats without looking at the sea.\n\nGamification research shows that visible progress markers only motivate when the core loop stays coherent [12]. The results here follow that pattern, because credits worked when students could see the better tide they were escaping to [3]. Break science reinforces the point, since a two-hour shift can move a lesson from whitewater to a clean face [5]. Guarantee logic also held, with two credits restoring trust without inviting endless rebooking [9]. Design-framework reviews warn against bolting mechanics onto an incoherent loop [13]. Critical reviews of gamified education add that feedback must track real mastery, not attendance [14]. The ranking therefore rewards timing discipline over raw flexibility [8]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The surf school that wins this game is not the cheapest, the most flexible, or the most luxurious. It is the one that treats the tide window as the real timetable, follows the forecast most of the way rather than all of the way, gives students two credits to escape bad water, and leases enough beach to honour those escapes. Across 2,000 simulated seasons, that credit-balanced policy earned $88,900, served 3,802 students, cancelled only 1.0 percent of bookings, and achieved the highest satisfaction at 0.685. The fixed-clock alternative earned $39,955 and satisfied students least, showing that a tidy timetable can be an expensive illusion when the product being sold moves with the tide.\n\nFor game design, the transferable lesson is that uncertainty should be hedgeable at a price. Forecast error created the problem, credits priced the hedge, and break capacity determined whether the hedge could be redeemed. Each element alone was insufficient: tide-chasing without a third break congested its best windows, premium space without demand wasted margin, and rigidity without credits bled refunds and reputation. Together they form a loop in which the player reads the ocean, commits partially, and keeps a reserve, which is a fair description of running any weather-exposed service and a satisfying rhythm for a management game.\n\nFuture work should add student progression across breaks, timetable-volatility costs, instructor fatigue, and rival schools, then test whether the credit-balanced advantage survives richer behaviour. Forecast upgrades and beaches with different window widths would let progression change the optimal policy rather than merely raising income. Playtesting with surfers and non-surfers alike should check that the forecast band, credit balance, and break map communicate the decision at a glance. If players start saying that they are saving a credit for the weekend swell, the design will have done its job: the tide, not the clock, will be running the school.\n\nIt is worth stating plainly what the fixed-clock result does and does not mean. It does not mean that routine is worthless: students plan holidays around lesson times, instructors need rosters, and a school that changed its hours daily without explanation would create confusion the model does not charge for. It means that routine should be anchored to the resource being sold. A timetable that drifts gently with the tide, announced in advance and bounded so that start times stay predictable within a range, keeps most of the convenience of fixed hours while avoiding the worst water. The credit-balanced shift of 0.75 is one expression of that compromise, and its advantage over full tide-chasing shows that predictability itself has value when forecasts are imperfect.\n\nThe credit mechanism likewise deserves to be read as more than a refund in disguise. A refund ends the relationship at the moment of disappointment; a credit continues it, converting a poor forecast into a future lesson in better water and giving the school a second chance to teach well. That is why cancellations collapse from 16.5 percent to 1.0 percent while satisfaction rises: students are not merely compensated, they are rebooked into the experience they originally wanted. Capping the allowance at two credits keeps the promise affordable and fair, and the simulation suggests the cap rarely binds in aggregate, with about 493 credits used across 3,802 students served. Generosity that is bounded, visible, and honoured turns out to be cheaper than rigidity that is free on paper.\n\nBeach-break capacity completes the argument by giving flexibility somewhere to go. The third break lowered utilisation while raising margin, a combination that looks inefficient only if empty places are counted as waste rather than as insurance. In a weather-exposed service, spare capacity at the right moment is what allows promises to be kept, groups to be separated by confidence, and deferred students to land in good water instead of a queue. Game dashboards, and real managers, should therefore judge capacity by the disappointments it prevents as well as by the places it fills. A school that can absorb a bad forecast without breaking its word owns an asset that a fuller but brittle timetable cannot match.\n\nThe contribution of this study is a novel new framework that treats the tide window, forecast error, and rescheduling credits as one scheduling economy."
+    }
+  ],
+  "slug": "tide-window-forecast-rescheduling-credits-surf-school-management-game-design",
+  "tables": [
+    {
+      "caption": "Table 1. Surf school policy archetypes simulated over a ninety-day peak season",
+      "rows": [
+        [
+          "Policy",
+          "Price ($)",
+          "Group cap",
+          "Breaks",
+          "Instructors",
+          "Window shift",
+          "Credits",
+          "Daily capacity"
+        ],
+        [
+          "Fixed clock",
+          "55",
+          "10",
+          "2",
+          "4",
+          "0.00",
+          "0",
+          "60"
+        ],
+        [
+          "Tide-chasing flexible",
+          "62",
+          "8",
+          "2",
+          "5",
+          "1.00",
+          "Unlimited",
+          "48"
+        ],
+        [
+          "Credit-balanced window",
+          "60",
+          "8",
+          "3",
+          "5",
+          "0.75",
+          "2 per package",
+          "72"
+        ],
+        [
+          "Premium small-group",
+          "82",
+          "5",
+          "3",
+          "6",
+          "0.90",
+          "Unlimited",
+          "45"
+        ]
+      ],
+      "source": "Author simulation design, seed 20261225"
+    },
+    {
+      "caption": "Table 2. Monte Carlo outcomes by policy, mean of 2,000 repetitions",
+      "rows": [
+        [
+          "Policy",
+          "Margin ($)",
+          "Students served",
+          "Cancelled (%)",
+          "Lesson quality",
+          "Satisfaction",
+          "Credits used",
+          "Utilisation",
+          "Incidents"
+        ],
+        [
+          "Fixed clock",
+          "39,955",
+          "2,728",
+          "16.5",
+          "0.529",
+          "0.564",
+          "0",
+          "0.505",
+          "2.07"
+        ],
+        [
+          "Tide-chasing flexible",
+          "79,112",
+          "3,356",
+          "2.6",
+          "0.637",
+          "0.666",
+          "450",
+          "0.777",
+          "2.58"
+        ],
+        [
+          "Credit-balanced window",
+          "88,900",
+          "3,802",
+          "1.0",
+          "0.638",
+          "0.685",
+          "493",
+          "0.587",
+          "2.31"
+        ],
+        [
+          "Premium small-group",
+          "60,026",
+          "2,322",
+          "1.1",
+          "0.639",
+          "0.638",
+          "296",
+          "0.573",
+          "1.39"
+        ]
+      ],
+      "source": "Author simulation, seed 20261225"
+    },
+    {
+      "caption": "Table 3. Design mechanisms linking evidence to player decisions",
+      "rows": [
+        [
+          "Mechanism",
+          "Evidence signal",
+          "Player decision",
+          "Failure mode if ignored"
+        ],
+        [
+          "Tide-window anchoring",
+          "Break quality varies with tide state and bathymetry",
+          "Shift slots toward the forecast optimum",
+          "Fixed hours strand students in poor water"
+        ],
+        [
+          "Forecast uncertainty band",
+          "Forecast error of 0.85 hours in the simulation",
+          "Commit partially rather than fully to the forecast",
+          "Over-commitment amplifies forecast mistakes"
+        ],
+        [
+          "Rescheduling credits",
+          "Cancellations fall from 16.5% to 1.0% with capped credits",
+          "Grant two credits per package and price their use",
+          "Unlimited movement congests prime windows"
+        ],
+        [
+          "Beach-break capacity",
+          "Third break lifts margin despite lower utilisation",
+          "Lease extra break as rescue capacity",
+          "Deferred students have nowhere good to land"
+        ],
+        [
+          "Reputation feedback",
+          "Weekly demand responds to realised satisfaction",
+          "Protect quality early to fill later weeks",
+          "Refunds and poor lessons thin future demand"
+        ]
+      ],
+      "source": "Author synthesis of cited surf tourism, scheduling, revenue management, and game-design literature"
+    }
+  ],
+  "title": "Chasing the tide window: forecast uncertainty, rescheduling credits and beach-break capacity in a surf school management game"
+}

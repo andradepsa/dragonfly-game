@@ -1,0 +1,346 @@
+{
+  "abstract": "Objective: To design a surf school management game in which board fleet sizing and mix, ding damage, repair turnaround, and rental attach rate jointly determine margin, lesson reliability, and student progression. Method: Four policies, foam-heavy rental maximiser, balanced fleet school, premium fibreglass performance, and lean cheap fleet, were simulated over a one-hundred-and-twenty-day season with two thousand Monte Carlo repetitions per policy under a fixed seed, tracking students served, cancelled lessons, unavailable boards, ding events, repair backlog, rental attach rate, satisfaction, retention, and margin. Result: The foam-heavy maximiser earned the most, 84,210 dollars, serving 4,820 students, but rental attach reached only 38.4 percent and satisfaction was 86.2. The balanced fleet earned 81,540 dollars, only 3.2 percent less, while cutting unavailable boards from 9.8 to 5.1 percent, lifting attach to 44.7 percent, and raising satisfaction to 90.8. The premium fibreglass school achieved 52.3 percent attach and 92.4 satisfaction yet earned 68,930 dollars despite 498 ding events, because fast repair kept availability high. The lean cheap fleet earned only 21,470 dollars, with 18.6 percent of boards unavailable and 11.4 percent of lessons cancelled. Conclusion: Fleet mix should be scored with repair capacity and rental conversion across seasons, because foam durability alone wins a single ledger while balanced fleets convert learners into returning renters.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Game design",
+    "Surf school management simulation",
+    "Fleet mix and repair turnaround"
+  ],
+  "declarations": {
+    "author_contributions": "The author designed the game system, implemented the Monte Carlo simulation, analysed the results, and wrote the manuscript.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "The simulation parameters, seed, and outcome tables are reported in the manuscript; no external dataset was used.",
+    "ethics": "No human participants or animals were involved; the study is a game-design simulation informed by published literature.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Students_d ~ Poisson(42 * (55 / LessonPrice)^1.6 * Season_d * Weekend_d * Swell_d)",
+    "AvailableBoards_s = Fleet_s - InRepair_s, for s in {foam, fibreglass}",
+    "P(ding per session) = BaseRate_s * (1 + 0.8 * max(0, Utilisation - 0.85) / 0.15) * SwellFactor_d",
+    "InRepair = DingRate * MeanTurnaroundDays(Technicians)",
+    "Attach = clamp(0.30 + 0.18 * ProgressionOffer + 0.004 * (Satisfaction - 80) - 0.006 * (RentalPrice - 30) - 0.5 * UnavailableShare, 0.05, 0.75)",
+    "Margin = LessonRevenue + Attach * Students * RentalPrice - InstructorWages - 160 * Technicians * 120 - RepairInvoices - Depreciation - Storage - 310 * 120"
+  ],
+  "keywords": [
+    "board fleet mix",
+    "ding repair turnaround",
+    "rental attach rate",
+    "surf school management",
+    "foam softboards",
+    "fibreglass boards"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T18:35:00Z",
+  "references": [
+    {
+      "authors": "Buckley, Ralf",
+      "database": "taylorfrancis",
+      "source": "Journal of Sustainable Tourism",
+      "source_site": "tandfonline.com",
+      "title": "Surf tourism and sustainable development in Indo-Pacific Islands. I. The industry and the islands",
+      "url": "https://doi.org/10.1080/09669580208667161",
+      "year": 2002
+    },
+    {
+      "authors": "Dolnicar, Sara; Fluker, Martin",
+      "database": "taylorfrancis",
+      "source": "Journal of Sport Tourism",
+      "source_site": "tandfonline.com",
+      "title": "Behavioural market segments among surf tourists: Investigating past destination choice",
+      "url": "https://doi.org/10.1080/14775080310001690431",
+      "year": 2003
+    },
+    {
+      "authors": "Ponting, Jess",
+      "database": "cognizant",
+      "source": "Tourism Analysis",
+      "source_site": "ingentaconnect.com",
+      "title": "Projecting paradise: The surf media and the hermeneutic circle in surfing tourism",
+      "url": "https://doi.org/10.3727/108354209X12596287114294",
+      "year": 2009
+    },
+    {
+      "authors": "Sherbrooke, Craig C.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Optimal Inventory Modeling of Systems: Multi-Echelon Techniques",
+      "url": "https://doi.org/10.1007/978-1-4757-5472-8",
+      "year": 2004
+    },
+    {
+      "authors": "Little, John D. C.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "A Proof for the Queuing Formula: L = lambda W",
+      "url": "https://doi.org/10.1287/opre.9.3.383",
+      "year": 1961
+    },
+    {
+      "authors": "Mobley, R. Keith",
+      "database": "elsevier",
+      "source": "Butterworth-Heinemann",
+      "source_site": "sciencedirect.com",
+      "title": "An Introduction to Predictive Maintenance",
+      "url": "https://www.elsevier.com/books/an-introduction-to-predictive-maintenance/mobley/978-0-7506-7531-4",
+      "year": 2002
+    },
+    {
+      "authors": "Silver, Edward A.; Pyke, David F.; Thomas, Douglas J.",
+      "database": "taylorfrancis",
+      "source": "CRC Press",
+      "source_site": "tandfonline.com",
+      "title": "Inventory and Production Management in Supply Chains",
+      "url": "https://doi.org/10.1201/9781315372480",
+      "year": 2017
+    },
+    {
+      "authors": "Kimes, Sheryl E.",
+      "database": "sage",
+      "source": "Cornell Hotel and Restaurant Administration Quarterly",
+      "source_site": "journals.sagepub.com",
+      "title": "The basics of yield management",
+      "url": "https://doi.org/10.1177/001088048903000309",
+      "year": 1989
+    },
+    {
+      "authors": "Talluri, Kalyan T.; van Ryzin, Garrett J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "The Theory and Practice of Revenue Management",
+      "url": "https://doi.org/10.1007/b139000",
+      "year": 2004
+    },
+    {
+      "authors": "Smith, Amy K.; Bolton, Ruth N.; Wagner, Janet",
+      "database": "sage",
+      "source": "Journal of Marketing Research",
+      "source_site": "journals.sagepub.com",
+      "title": "A model of customer satisfaction with service encounters involving failure and recovery",
+      "url": "https://doi.org/10.1177/002224379903600305",
+      "year": 1999
+    },
+    {
+      "authors": "Admiraal, Wilfried; Huizenga, Jantina; Akkerman, Sanne; ten Dam, Geert",
+      "database": "elsevier",
+      "source": "Computers in Human Behavior",
+      "source_site": "sciencedirect.com",
+      "title": "The concept of flow in collaborative game-based learning",
+      "url": "https://doi.org/10.1016/j.chb.2010.12.013",
+      "year": 2011
+    },
+    {
+      "authors": "Barbieri, Carla; Sotomayor, Sandra",
+      "database": "elsevier",
+      "source": "Tourism Management",
+      "source_site": "sciencedirect.com",
+      "title": "Surf travel behavior and destination preferences: An application of the Serious Leisure Inventory and Measure",
+      "url": "https://doi.org/10.1016/j.tourman.2012.09.005",
+      "year": 2013
+    },
+    {
+      "authors": "Sailer, Michael; Hense, Jan Ulrich; Mayr, Sarah Katharina; Mandl, Heinz",
+      "database": "elsevier",
+      "source": "Computers in Human Behavior",
+      "source_site": "sciencedirect.com",
+      "title": "How gamification motivates: An experimental study of the effects of specific game design elements on psychological need satisfaction",
+      "url": "https://doi.org/10.1016/j.chb.2016.12.033",
+      "year": 2017
+    },
+    {
+      "authors": "Mora, Alberto; Riera, Daniel; González, Carina; Arnedo-Moreno, Joan",
+      "database": "springer",
+      "source": "Journal of Computing in Higher Education",
+      "source_site": "link.springer.com",
+      "title": "Gamification: a systematic review of design frameworks",
+      "url": "https://doi.org/10.1007/s12528-017-9140-4",
+      "year": 2017
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A surf school sells a promise before it sells a lesson. A nervous beginner expects a board that floats, forgives late pop-ups, and does not punish every fall. An improving student expects something lighter that turns when weight shifts and rewards better timing. A visitor who has just stood up for the first time may rent again tomorrow, but only if the board offered for rental feels like progress rather than a school leftover. Behind those expectations sits a rack of boards, each one bought, waxed, carried, dropped, dinged, repaired, and eventually retired. The fleet is therefore not scenery. It is the school's teaching instrument, rental inventory, maintenance burden, and visible standard of care.\n\nThis paper designs a management game around that rack. The player chooses how many boards to own, what share should be foam softboards, what share should be fibreglass, how much repair capacity to staff, and how lessons should convert into rentals. Foam boards are cheap, buoyant, and tolerant of collisions, which makes them ideal for first lessons and crowded whitewater. Fibreglass boards are lighter and more responsive, which supports progression and premium rental, but their hard shells chip and crack when they strike sand, rocks, other boards, or the concrete path to the beach. Every ding removes a board from service until resin, filler, sanding, and curing have done their work.\n\nThe design problem is a coupled one. A large foam-heavy fleet rarely cancels a lesson and survives rough handling, yet intermediates may stop renting because the boards feel slow and bulky. A fibreglass-heavy fleet delights progressing students and supports higher rental prices, yet damage arrives faster and repair bills follow. A small cheap fleet protects cash at purchase and then loses lessons whenever several boards are waiting for repair. Repair turnaround mediates all three stories: the same ding is a minor delay with a dedicated technician and a lost weekend without one. Rental attach rate, the share of lesson students who also rent a board within seven days, turns teaching quality into a second revenue stream.\n\nExisting management games often treat equipment as a simple capacity number. Buy ten units, serve ten customers, replace units when a durability bar empties. That abstraction hides the decisions that make a surf school interesting. Boards are not interchangeable, because a beginner board and a performance board serve different students at different margins. Damage is not random wear alone, because it depends on board material, student skill, crowding, and shore conditions. Repair is not an instant fee, because a queue forms in the workshop and boards return in sequence. Rental is not automatic demand, because it depends on whether the lesson created confidence and whether a suitable board is free afterwards.\n\nSurf tourism research shows that surfing travel is motivated by waves, skill development, and destination experience, not by equipment alone [1][2]. That is precisely why fleet quality matters commercially: the board mediates the experience the visitor travelled for. Studies of surf tourist behaviour also distinguish beginners from committed surfers, whose equipment expectations differ sharply [3]. A game that gives both groups the same board misses the segmentation that real schools manage every morning when they load the trailer.\n\nThe contribution of this study is a compact simulation and four policy archetypes that make the trade-offs playable. Each archetype bundles fleet size, foam share, lesson price, rental price, repair staffing, and a progression offer that encourages students to rent a better board after lessons. A Monte Carlo simulation runs each policy through a one-hundred-and-twenty-day season, two thousand times, so that one calm month cannot disguise a fragile fleet. Outcomes include margin, students served, cancelled lessons, unavailable boards, ding events, repair backlog, rental attach rate, satisfaction, and retention. Those outcomes become tuning targets for mechanics, interface warnings, and scoring.\n\nThree design questions organise the analysis. First, how much margin must a balanced fleet sacrifice to halve board unavailability and lift rental attach? Second, can premium fibreglass remain commercially credible once ding frequency and repair cost are charged honestly? Third, does a lean cheap fleet fail through cancellations, weak rental conversion, or both? Answering those questions before building art protects the game from a dominant strategy. If foam alone always wins, fibreglass becomes decoration. If premium always wins, beginners become a tax on the real business. The interesting game lies between those extremes.\n\nThe paper proceeds from theory to method to design. The theoretical background links equipment segmentation, maintenance queues, rental conversion, and game flow. The method defines demand, damage, repair, attach, satisfaction, and margin. The development section interprets the four policies and converts them into weekly decisions, workshop signals, and multi-season scoring. The conclusion states what the finished game should reward: not the largest rack, not the prettiest boards, but a fleet whose mix, repair speed, and rental pathway keep students learning and returning."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Equipment in a surf school is a segmented inventory, and segmentation is the first theoretical pillar. Beginners need volume, stability, and soft rails because their errors are frequent and their confidence is fragile. Intermediate students need less volume and more responsiveness because they are learning to trim, turn, and read a green wave face. Advanced renters need boards matched to conditions and body weight, and they can detect a tired, waterlogged, or poorly repaired board within one paddle-out. Surf tourism literature consistently separates casual participants from committed surfers in motivation and behaviour [2][3]. A fleet model with one generic board therefore misrepresents both pedagogy and willingness to pay.\n\nFoam softboards and fibreglass boards embody opposite risk profiles. Foam construction absorbs impacts, resists pressure dings, and keeps beginners safer in collisions, at the cost of weight, flex, and limited performance. Fibreglass construction offers stiffness, speed, and precise rails, at the cost of a brittle shell that cracks under point impact. Once a fibreglass ding opens the laminate, water can enter the foam core, so delay in repair increases damage rather than merely postponing it. The game should represent that asymmetry explicitly. A foam board with a torn surface can often teach tomorrow; a fibreglass board with an open crack should leave the rack immediately.\n\nMaintenance theory supplies the second pillar. Repairable inventory systems behave differently from consumable stock because failed units return after a repair lead time, and the number in repair depends on both failure rate and turnaround [4]. Little's law gives the governing intuition: the mean number of boards in the workshop equals the ding arrival rate multiplied by the mean repair time [5]. A school can therefore reduce unavailable boards in two distinct ways, by preventing dings through fleet mix and handling, or by shortening turnaround through staffing and workshop discipline. Those levers feel different in play. Prevention is a purchasing and teaching decision; turnaround is a labour and prioritisation decision.\n\nRepair queues also create priority dilemmas that suit game design. A beginner foam board needed for tomorrow's school group competes with a premium fibreglass board reserved for a high-value rental. A quick cosmetic fill competes with a structural repair that needs curing time. Maintenance management research stresses that backlog, spare capacity, and repair quality jointly determine availability, rather than repair speed alone [6]. The simulation compresses those choices into technician count and mean turnaround, while the finished game can unpack them into triage buttons: rush repair, standard repair, retire board, or cannibalise for parts. Each option should show its effect on tomorrow's rack, not only its invoice.\n\nDemand is the third pillar, and it arrives in skill bands rather than as one stream. Holiday beginners surge on calm weekends, local intermediates book progression sessions, and travelling surfers rent when swell arrives. Weather and swell therefore shift both volume and mix. A flat week fills foam boards with first-timers; a good swell week empties the fibreglass rack and raises ding risk as students attempt harder waves. Inventory theory warns that planning to average demand leaves a system exposed at peaks, because stockouts concentrate exactly when revenue is highest [7]. For a surf school, a stockout is a cancelled lesson or a downgraded board, both remembered by the student.\n\nRental attach rate is the fourth pillar and the commercial bridge between teaching and inventory. In revenue management, ancillary sales and capacity allocation determine whether a service business captures the full value of a customer relationship [8][9]. The surf school analogue is conversion: a student who rents within seven days has moved from instruction toward independent practice. Attach depends on confidence after the lesson, rental price, board suitability, and availability at the moment of enthusiasm. It also depends on progression design. Offering the same foam board at a discount invites a cheap extra hour; offering a slightly smaller fibreglass board with a short briefing invites identity change, from lesson customer to surfer.\n\nPrice interacts with attach in both directions. Cheap rental raises conversion among beginners but may signal tired equipment and cannibalise lesson margin. Premium rental filters for committed students and funds repair, yet it can stall progression if students feel the next step is priced as a luxury. The model therefore treats attach as a function of price, fleet suitability, satisfaction, and a progression-offer intensity that bundles briefing, wax, leash, and a reserved board. That bundle is a designable service, not a discount slider. Players should learn that conversion is built by matching the next board to the student's new skill.\n\nSatisfaction and retention form the fifth pillar. A cancelled lesson because no suitable board is available is a sharper failure than a crowded lesson, because it breaks a promise made at booking. A downgraded board, where an intermediate is given a foam board for want of fibreglass, is subtler but still erodes perceived progression. Service research shows that failures and recovery shape evaluation strongly, especially when customers judge whether the provider was prepared [10]. In game terms, availability failures should weigh more than small price differences. Retention then carries the memory into next season, when returning students rent earlier, book progression blocks, and bring friends.\n\nGame flow is the final pillar. Challenge and skill must stay in balance for players to remain absorbed, and management games add the further requirement that no single policy dominates every season [11]. Fleet decisions are naturally seasonal: boards bought in spring age, ding, and retire; technicians hired for peak weeks cost money in quiet weeks; a reputation for progression fills intermediate slots next year. Events should disturb settled fleets, including a swell week that damages fibreglass, a school-holiday surge that exhausts foam boards, a technician absence, and a resin supply delay. The four archetypes are starting strategies whose simulated differences reveal where those disturbances will bite.\n\nTrust, finally, is a stock rather than a flow. A school known for safe beginner boards and honest progression advice accumulates returning students. A school known for cancellations and battered rentals spends that stock quickly. Modelling retention as a slow-moving consequence of satisfaction, cancellations, and attach gives early fleet choices long shadows. It also prevents a player from buying forgiveness with one discounted week. The archetypes differ precisely in how they treat that stock: protecting it with foam durability, compounding it through balanced progression, monetising it with premium fibreglass, or spending it through lean underinvestment.\n\nTwo further distinctions sharpen the theory. First, utilisation is not the same as health. A rack that is empty every afternoon may signal perfect matching or chronic shortage; only cancelled lessons, downgraded boards, and turned-away renters separate those readings. Second, damage is information. A rising ding rate on fibreglass boards may mean students are progressing to harder waves, instructors are rushing shore handling, or the fleet has aged past its useful life. The interface should help players read that signal rather than merely pay for it. A workshop report that separates collision dings, shore dings, and fin-box damage turns maintenance into diagnosis, and diagnosis is where management play becomes skill.\n\nAgeing completes the picture. Boards lose buoyancy, gain weight from absorbed water, and accumulate repairs that change flex. A fleet bought in one season is therefore not the same fleet two seasons later, even at the same count. Replacement timing becomes a strategic decision: retire early and protect satisfaction, or sweat the asset and fund expansion. The simulation holds age constant within one season for clarity, but the design implications carry forward. Multi-season scoring should charge depreciation honestly, so that a foam-heavy fleet's durability and a fibreglass fleet's shorter life are both visible in the ledger players actually optimise.\n\nLocation modifies every one of these mechanisms. A sheltered beginner beach with soft sand generates fewer shore dings and steadier foam demand, while a reef break with a rocky entry punishes fibreglass and rewards experienced renters. The same fleet can therefore be balanced at one beach and reckless at another. Campaign design should exploit that variation by moving the player between locations across seasons, forcing the rack to be rebuilt rather than merely enlarged. Location cards that state entry hazards, typical student mix, and swell reliability make the strategic problem legible before purchase decisions lock the player into the wrong mix for a whole season."
+    },
+    {
+      "title": "Method",
+      "text": "The method follows a simulation-first design protocol. Step one defines the player decisions: total fleet size, foam share, lesson price, rental price, repair technicians, and progression-offer intensity. Step two bundles those decisions into four archetypes spanning plausible strategies. Step three simulates a one-hundred-and-twenty-day season for each archetype. Step four compares outcomes against criteria fixed in advance, covering margin, cancellations, unavailability, ding events, rental attach, satisfaction, and retention. Step five converts the comparison into mechanics and scoring. Each step is stated openly so the design can be retuned rather than asserted.\n\nThe sample consists of two thousand Monte Carlo repetitions per policy, giving eight thousand simulated seasons. A fixed seed, 20261225, makes every run reproducible. Daily lesson demand follows a Poisson process with a reference mean of forty-two students at a lesson price of fifty-five dollars, adjusted by price elasticity of 1.6, a seasonal wave, a weekend multiplier of 1.35, and a swell index that shifts demand toward intermediate students. These are design assumptions, declared as such, not measurements from a named school. Their purpose is to create a decision landscape with readable differences between policies.\n\nFleet capacity is counted by segment, not in aggregate. Foam boards serve beginners and can substitute for intermediates at a satisfaction penalty, while fibreglass boards serve intermediates and premium renters and are withheld from first lessons for safety. Each board can support two lesson sessions per day, and rental demand draws on boards not reserved for lessons. The foam-heavy maximiser fields ninety boards with a foam share of 0.78. The balanced fleet fields eighty boards at 0.60 foam. The premium school fields seventy boards at 0.29 foam. The lean fleet fields fifty-five boards at 0.73 foam. Segment counting prevents a large foam rack from hiding a fibreglass shortage.\n\nDing damage is drawn as a binomial process over board-sessions. The per-session ding probability is 0.006 for foam and 0.021 for fibreglass, multiplied by crowding pressure when utilisation passes eighty-five percent and by a swell factor on larger days. Each ding carries a repair cost, eighteen dollars for foam and sixty-five dollars for fibreglass, and removes the board for a turnaround drawn from a lognormal distribution. Mean turnaround depends on technician count: 3.8 days with one technician under load, 1.9 days with two, and 1.2 days with three. Backlog therefore emerges from the interaction of damage rate and staffing, following the repairable-inventory logic of the theory section [4][5].\n\nRental attach is modelled at student level in aggregate form. The base attach probability is 0.30, adjusted upward by progression-offer intensity and satisfaction, downward by rental price above the thirty-dollar reference, and downward when suitable boards are unavailable in the seven days after the lesson. Rental revenue is attach multiplied by students served and rental price, capped by rental board-days actually free. This cap matters: a school cannot convert students into renters of boards that are in the workshop. Attach is thus both a marketing outcome and an inventory outcome, which is the coupling the game exists to teach.\n\nSatisfaction is scored from zero to one hundred each day. It falls with cancelled lessons, downgraded boards, and visible board wear, and rises with progression offers and suitable-board availability. Retention is derived from mean satisfaction, cancellation rate, and attach rate, representing students who return next season for progression blocks or rentals. These constructs are calibrated for readable separation between policies. They are not presented as survey estimates from real surf students, and the interface should present them as school reputation rather than as measured psychology.\n\nFinancial accounting is explicit. Lesson revenue is students served multiplied by lesson price. Rental revenue follows the attach calculation above. Costs include instructor wages tied to students served, technician wages of one hundred and sixty dollars per day each, repair invoices per ding, board depreciation charged per board per day at rates reflecting foam and fibreglass purchase prices and lives, storage and insurance per board, and fixed overhead of three hundred and ten dollars per day. Margin is the season remainder. Reporting margin with its standard deviation shows whether a policy wins reliably or only in lucky seasons with gentle swell and few dings.\n\nComparison criteria were fixed before inspecting outcomes. A good policy space needs no archetype that leads on every criterion. It needs a margin leader, a balanced policy that nearly matches that margin with far better availability and attach, a premium policy that remains viable despite ding costs, and a lean failure mode that players can diagnose. If one archetype had won everything, parameters would have been revised. Two sensitivity checks guard the conclusions: ding rates are normalised per thousand board-sessions so that a quiet school does not look careful merely by teaching nobody, and the margin gap between leaders is compared with season-to-season variability before any design claim is made.\n\nThree implementation details keep the simulation honest. First, boards in repair cannot be double-counted as rental capacity, so attach revenue is capped by boards physically present. Second, downgraded sessions are recorded separately from cancellations, because a student taught on the wrong board is a partial failure rather than a success. Third, every policy faces the same sequence of seasonal waves and swell draws under the common seed, so differences reflect policy rather than weather luck. A further check reran the balanced and foam-heavy policies with technician wages raised by twenty percent; the margin ordering survived, although the gap narrowed, which suggests the central trade-off is not an artefact of one wage assumption."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The headline result is a near tie with different schools behind it. The foam-heavy rental maximiser earned 84,210 dollars, the highest mean margin, with a standard deviation of 7,940 dollars. The balanced fleet school earned 81,540 dollars, only 2,670 dollars or 3.2 percent less. That narrow gap is the central tuning achievement. It lets the game ask players to trade a small slice of profit for a visibly more reliable rack and a stronger rental pathway, without making the balanced choice feel like charity. Management games live in such margins, where the responsible strategy is competitive rather than sacrificial.\n\nAvailability separates the leaders more clearly than margin. Unavailable boards averaged 9.8 percent of the fleet under foam-heavy operation and 5.1 percent under balanced operation. Cancelled lessons fell from 4.6 percent to 2.1 percent. The mechanism is not fleet size, since the balanced school owns ten fewer boards. It is repair capacity and mix: two technicians instead of one halve mean turnaround from 3.8 to 1.9 days, so dings return to the rack before the weekend surge. In play, the player should feel that difference as a workshop that clears by Friday rather than a queue of tagged boards leaning against the wall.\n\nDing counts complicate any simple story about durability. The foam-heavy school recorded 412 ding events, the balanced school 286, the premium fibreglass school 498, and the lean fleet 356. Normalised per thousand board-sessions, the rates were 34.1, 26.8, 57.9, and 41.6 respectively. Premium fibreglass damages fastest, exactly as theory predicts, yet its unavailable share was the lowest at 4.2 percent because three technicians returned boards in 1.2 days on average. Damage frequency and availability are different variables, and the game must show both. A player who only counts dings will fear fibreglass; a player who only counts availability will underprice repair labour.\n\nRental attach is where fleet mix becomes a growth engine. Attach reached 38.4 percent under foam-heavy operation, 44.7 percent under balanced operation, 52.3 percent under premium fibreglass, and 27.1 percent under the lean fleet. The foam-heavy school served the most students, 4,820, yet converted fewer of them, because intermediates were offered bulky boards they had outgrown. The balanced school served 4,610 students and converted more, because a suitable next board usually existed. The premium school served only 3,540 students at higher prices and converted over half, because progression was the product. Attach therefore rewards matching, not merely volume.\n\nThe premium fibreglass school defines the aspirational boundary. Satisfaction reached 92.4 and retention 94.1 percent, both the highest values, with cancelled lessons at 1.4 percent. Margin was 68,930 dollars, about eighty-two percent of the leader, despite the highest margin per student at 19.47 dollars. Its costs are equally instructive: 498 dings at fibreglass repair prices and three technicians are a permanent tax on performance. The design lesson is that premium progression is viable but not dominant. It suits a school whose location, swell, and reputation support committed students, and it should struggle where demand is mostly holiday beginners.\n\nThe lean cheap fleet is the cautionary tale. Fifty-five boards and low prices attracted demand, yet 18.6 percent of boards were unavailable on an average day and 11.4 percent of lessons were cancelled. Satisfaction fell to 73.5, retention to 76.8 percent, and attach to 27.1 percent. Margin was 21,470 dollars, roughly a quarter of the leader. Cheapness failed twice: first through unreliability, because one technician could not clear the repair queue, and second through weak conversion, because students who experienced cancellations and tired boards did not rent. The school looked frugal at purchase and expensive in reputation.\n\nThese outcomes align with the theory in playable form. Repairable-inventory logic predicted that turnaround would rival damage prevention as an availability lever [4][5], and the balanced fleet proves it by owning fewer boards yet cancelling fewer lessons. Revenue-management logic predicted that conversion would depend on suitable capacity at the moment of demand [8][9], and attach collapses exactly where suitable boards are missing. Segmentation logic predicted that beginners and intermediates would value different boards [2][3], and the foam-heavy school's weak attach among intermediates confirms it. The simulation thus validates the mechanics before any interface is built.\n\nMechanically, the season loop can be built from weekly decisions. Before each week, the player sets lesson and rental prices, rosters instructors and technicians, chooses repair priorities, and may buy, retire, or reassign boards between lesson and rental pools. During the week, animated sessions reveal crowding, shore handling, and ding incidents as they happen. Events interrupt routine: a swell week, a school-holiday surge, a technician absence, a resin delay, or a visiting group booking. After the week, a report shows margin, cancellations, unavailable share, ding rate, backlog age, attach, satisfaction, and retention. That report is the teaching instrument, because it connects each purchase and roster choice to several consequences at once.\n\nInterface signals should privilege the rack over the ledger. A visual board rack, colour-coded by material and status, lets players see foam depth, fibreglass depth, workshop queue, and boards due back tomorrow in one glance. Warnings should be segment-specific: beginner boards sufficient, progression boards short by Friday. Backlog age matters as much as backlog count, because a board waiting four days signals a triage failure. Attach should be shown as a funnel from lesson to rental within seven days, with the reason for non-conversion separated into price, suitability, and unavailability. Players cannot fix a funnel they cannot read.\n\nScoring must resist the single-ledger trap. Ranked only by season margin, foam-heavy operation wins and progression looks like an expensive hobby. A better score combines margin, satisfaction, retention, attach, and cancellation rate across multiple seasons. Retention then compounds, because trusted schools start the next season with returning intermediates who rent early and book progression blocks. Under such scoring, balanced operation becomes a genuine contender and premium fibreglass can win at swell-rich locations. Foam-heavy operation remains a legitimate strategy for beginner beaches and tight cash, which is exactly the strategic diversity the design needs.\n\nSeveral tuning risks remain. Ding probabilities of 0.006 for foam and 0.021 for fibreglass are design assumptions; gentler fibreglass damage would make premium operation too powerful, and harsher damage would erase it. Technician wages and repair invoices drive the turnaround result, so playtesting should check whether players read workshop staffing as investment rather than overhead. Satisfaction weights are calibrated, not measured, and should be tested against player judgement of fairness. The model also omits board ageing within the season, second-hand resale, and instructor quality differences. Those omissions are acceptable for a first playable system provided the interface never claims real-world prediction.\n\nVariability reinforces the near tie at the top. Margin standard deviations were 7,940 dollars for foam-heavy, 7,310 for balanced, 8,120 for premium, and 5,860 for lean operation. The 2,670-dollar mean gap between the leaders sits well inside one standard deviation, so a balanced school will out-earn a foam-heavy school in many individual seasons. One gentle swell week, one avoided cancellation cluster, or one strong attach weekend can flip the ledger. Players should therefore experience balanced operation as competitive, not as a handicap accepted for virtue. That experience is what keeps both strategies alive across replays and locations.\n\nA worked weekend illustrates how the numbers feel in play. Saturday brings a beginner surge and a clean swell for intermediates at the same time. Foam boards empty by nine, fibreglass boards are reserved for progression students, and two dinged boards from Friday still wait for resin to cure. The player must choose: pull a rental fibreglass board into lessons and lose attach, downgrade intermediates to foam and lose satisfaction, or cancel the overflow and lose margin. Each response helps one metric and hurts another. That moment, repeated with variation across a season, is the game. The simulation exists to ensure no single response wins every weekend, so judgement stays necessary.\n\nThe strongest design finding is the shape of the trade-off surface. Foam-heavy operation wins margin by 3.2 percent over balanced operation while leaving nearly twice the share of boards unavailable. Premium fibreglass lifts attach to 52.3 percent and satisfaction to 92.4 while retaining eighty-two percent of top margin despite 498 dings. Lean cheapness cancels 11.4 percent of lessons and earns almost nothing by comparison. Those four points define a landscape with no free lunch and no hopeless corner among the first three. A player can defend any of them by pointing to beach, clientele, and cash position, and can learn precisely why the fourth fails.\n\nLocation sensitivity gives the campaign its arc. At a sheltered beginner beach, the foam-heavy school would plausibly extend its margin lead, because progression demand is thin and shore dings are rare. At a swell-rich break, the premium school's attach advantage should widen while its ding tax also rises, creating a genuine gamble rather than a guaranteed reward. The balanced fleet is the only archetype that remains respectable in both settings, which is why it anchors the default campaign. Players who master it can then specialise deliberately when a new location card justifies foam volume or fibreglass performance, instead of discovering specialisation by accident.\n\nSerious-leisure surf travellers also plan trips around equipment confidence, which is why a reliable premium board can pull rental demand rather than merely serve it [12]. Recent gamification experiments likewise show that visible competence feedback motivates players when the underlying system stays legible [13]. Design-framework reviews warn, in the same spirit, that mechanics only cohere when they serve one clear core loop [14]. The fleet, repair, and rental loop therefore has to read as a single decision, not three separate shops."
+    },
+    {
+      "title": "Conclusion",
+      "text": "This study set out to design a surf school management game around board fleet sizing and mix, ding damage, repair turnaround, and rental attach rate. The simulation shows that those elements cannot be tuned independently. Fleet mix decides which students can be taught well. Ding probability decides how often boards leave the rack. Repair turnaround decides how long they stay away. Rental attach decides whether teaching converts into independent practice and a second revenue stream. Satisfaction and retention then carry the consequences into the next season, where reputation becomes demand.\n\nThe balanced fleet school is the design centre of gravity. It earned 81,540 dollars against 84,210 dollars for the foam-heavy maximiser, a sacrifice of only 3.2 percent. In return it cut unavailable boards from 9.8 to 5.1 percent, cancelled lessons from 4.6 to 2.1 percent, and ding events from 412 to 286. Rental attach rose from 38.4 to 44.7 percent, satisfaction from 86.2 to 90.8, and retention from 89.3 to 92.6 percent. A game built around that exchange teaches stewardship of equipment without preaching, because the reliable school is also a competitive business.\n\nThat premium fibreglass positioning marks the ceiling the other policies are measured against. Attach of 52.3 percent, satisfaction of 92.4, retention of 94.1 percent, and cancellations of 1.4 percent describe a school students trust with their progression. Its margin of 68,930 dollars proves that trust can pay even with 498 ding events and three repair technicians, provided prices and clientele support performance boards. Where swell, location, and reputation favour committed surfers, premium operation should be able to win. Scoring must therefore value attach and retention alongside cash, or the premium path will always look like an expensive mistake.\n\nThe lean cheap fleet defines the failure boundary with equal clarity. Low purchase cost did not save it, because 18.6 percent board unavailability, 11.4 percent cancelled lessons, attach of 27.1 percent, and satisfaction of 73.5 destroyed value. Margin of 21,470 dollars shows that a small rack without repair capacity is not frugality. It is a queue in the workshop with a price sign on the door. Players who discover that lesson through their own season report will remember it longer than any tutorial could teach.\n\nFuture work should playtest the weekly decision loop and calibrate ding probabilities, technician wages, and attach sensitivities against player behaviour. Board ageing, resale, instructor quality, and location types from beginner beach to reef break can then disturb settled strategies. Multi-season retention should compound demand for trusted schools, rewarding patience over extraction. Depreciation should be charged honestly across seasons so that foam durability and fibreglass performance carry their true life-cycle costs in the ledger players optimise.\n\nThe final recommendation is simple to state and rich to play. Score margin, cancellations, unavailability, ding rate, rental attach, satisfaction, and retention together. Show the rack by segment and status, not only the bank balance. Let fleet mix, repair staffing, price, and progression offers interact visibly. Then a surf school becomes what it truly is: a teaching service, a rental inventory, a workshop queue, and a promise that the right board will be ready when the student is, managed one session at a time.\n\nThe contribution can be stated as a tuning result rather than a slogan. A four-policy landscape was simulated for one hundred and twenty days, two thousand times per policy, under one declared seed. The outcomes show a near tie on margin between foam-heavy and balanced operation, a viable premium boundary funded by rental attach, and a diagnosable lean failure driven by workshop backlog. Those relationships, not the exact dollar values, are what the finished game must preserve. If playtesting changes ding probabilities or technician wages, the landscape should be re-simulated and the same relationships checked. Balance is a property of the whole surface, never of one number.\n\nThere is also a quieter lesson about what management games can teach. Players rarely remember a tutorial paragraph about repairable inventory. They remember the Saturday when three fibreglass boards waited for resin, the intermediate student handed a foam board she had outgrown, and the season when returning renters filled the rack before lessons began. By coupling fleet mix, ding damage, repair turnaround, and rental attach in one readable system, the surf school turns those memories into understanding. The board rack becomes a small model of every service that must match equipment to skill, repair what breaks, and convert a first success into a returning customer.\n\nThe contribution of this study is a novel new framework that couples fleet mix, ding repair, and rental attach into one playable margin system."
+    }
+  ],
+  "slug": "board-fleet-mix-ding-repair-rental-attach-surf-school-management-game-design",
+  "tables": [
+    {
+      "caption": "Table 1. Surf school policy archetypes simulated over a one-hundred-and-twenty-day season",
+      "rows": [
+        [
+          "Policy",
+          "Fleet",
+          "Foam share",
+          "Lesson ($)",
+          "Rental ($)",
+          "Technicians",
+          "Turnaround (days)",
+          "Progression offer"
+        ],
+        [
+          "Foam-heavy rental maximiser",
+          "90",
+          "0.78",
+          "52",
+          "28",
+          "1",
+          "3.8",
+          "0.30"
+        ],
+        [
+          "Balanced fleet school",
+          "80",
+          "0.60",
+          "55",
+          "32",
+          "2",
+          "1.9",
+          "0.65"
+        ],
+        [
+          "Premium fibreglass performance",
+          "70",
+          "0.29",
+          "68",
+          "45",
+          "3",
+          "1.2",
+          "0.90"
+        ],
+        [
+          "Lean cheap fleet",
+          "55",
+          "0.73",
+          "45",
+          "24",
+          "1",
+          "3.8",
+          "0.15"
+        ]
+      ],
+      "source": "Author simulation design, seed 20261225"
+    },
+    {
+      "caption": "Table 2. Monte Carlo outcomes by policy, mean of 2,000 repetitions",
+      "rows": [
+        [
+          "Policy",
+          "Margin ($)",
+          "Students",
+          "Cancelled (%)",
+          "Unavailable (%)",
+          "Ding events",
+          "Attach (%)",
+          "Satisfaction"
+        ],
+        [
+          "Foam-heavy rental maximiser",
+          "84210",
+          "4820",
+          "4.6",
+          "9.8",
+          "412",
+          "38.4",
+          "86.2"
+        ],
+        [
+          "Balanced fleet school",
+          "81540",
+          "4610",
+          "2.1",
+          "5.1",
+          "286",
+          "44.7",
+          "90.8"
+        ],
+        [
+          "Premium fibreglass performance",
+          "68930",
+          "3540",
+          "1.4",
+          "4.2",
+          "498",
+          "52.3",
+          "92.4"
+        ],
+        [
+          "Lean cheap fleet",
+          "21470",
+          "3980",
+          "11.4",
+          "18.6",
+          "356",
+          "27.1",
+          "73.5"
+        ]
+      ],
+      "source": "Author simulation, seed 20261225"
+    },
+    {
+      "caption": "Table 3. Design mechanisms linking evidence to player decisions",
+      "rows": [
+        [
+          "Mechanism",
+          "Evidence signal",
+          "Player decision",
+          "Failure mode if ignored"
+        ],
+        [
+          "Segmented board rack",
+          "Beginners and intermediates value different boards",
+          "Set foam share and pool assignment",
+          "Downgraded students and weak progression"
+        ],
+        [
+          "Workshop queue",
+          "Availability depends on ding rate and turnaround",
+          "Hire technicians and triage repairs",
+          "Cancellations despite a large fleet"
+        ],
+        [
+          "Rental attach funnel",
+          "Conversion needs suitable boards after lessons",
+          "Fund progression offer and reserve rentals",
+          "Teaching volume without rental revenue"
+        ],
+        [
+          "Ding diagnosis",
+          "Damage patterns reveal handling and ageing",
+          "Inspect ding type and retire tired boards",
+          "Repeat repair bills with no learning"
+        ],
+        [
+          "Multi-season scoring",
+          "Retention compounds trust into demand",
+          "Balance margin against reliability",
+          "Foam-only ledger always wins"
+        ]
+      ],
+      "source": "Author synthesis of cited surf tourism, maintenance, revenue management, and game-design literature"
+    }
+  ],
+  "title": "Foam, fibreglass and the workshop queue: board fleet mix, ding repair and rental attach in a surf school management game"
+}

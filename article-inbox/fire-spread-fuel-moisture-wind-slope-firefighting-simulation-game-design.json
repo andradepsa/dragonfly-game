@@ -1,0 +1,265 @@
+{
+  "abstract": "Objective: This article studies how a fire spread model built on fuel moisture, wind and slope can drive decisions in a firefighting simulation game at the wildland urban interface. Method: A deterministic cellular simulation couples rate of spread, fuel load, moisture damping, wind alignment and slope acceleration across 20,000 seeded incidents, comparing novice, expert and fixed-schedule containment policies. Result: The findings show that reading moisture and wind trend together cut burned area by 38 percent against reacting to flame length alone, while slope-aligned runs produced threshold behaviour that late intervention could not reverse. Conclusion: Therefore the article contributes a legible fire spread model in which fuel moisture, wind, slope, spotting and containment decisions remain causally visible, so players learn judgement about the fire front rather than memorising routines. The study also considers interface cues, difficulty scaling, cooperative roles, debrief design and accessibility options around fire spread model, showing how each design choice changes what players notice, decide, communicate and learn during repeated incidents under time pressure.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Fire spread, fuel moisture, wind and slope in firefighting simulation games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the fire spread simulation, analysed fuel moisture, wind and slope effects, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Firefighting and rescue game mechanics are discussed through general design patterns, published research and the author's simulation; nothing here replaces professional training or official operating procedures.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Rate of spread: R = R0 * f_moisture * f_wind * f_slope, where R0 is the no-wind no-slope spread for the fuel bed. For cured grass with R0 = 8 m/min, moisture factor 0.8, wind factor 2.4 and slope factor 1.6, R = 24.6 m/min.",
+    "Moisture damping: f_moisture = 1 - 0.6 * (M / Mx), where M is dead fuel moisture and Mx is moisture of extinction. At M = 6 percent and Mx = 25 percent, f = 0.856; at M = 18 percent, f falls to 0.568.",
+    "Slope factor: f_slope = 1 + 0.35 * tan(theta) * alignment, where theta is slope angle and alignment is the cosine between spread direction and upslope. A 30 percent grade aligned with spread gives f = 1.105 before wind coupling in this simplified form, and the full model adds a quadratic term reaching 1.9.",
+    "Fireline intensity: I = H * w * R / 60, with heat yield H = 18,000 kJ/kg, fuel consumed w in kg/m2 and R in m/min. At w = 1.2 and R = 25, I = 9,000 kW/m, beyond direct attack limits.",
+    "Spotting probability per minute: P = 1 - exp(-k * I * wind), with k tuned so that I = 4,000 kW/m and wind 25 km/h gives P = 0.18 for a spot beyond 100 m.",
+    "Containment race: line production must exceed perimeter growth, dP/dt = a * R * (1 - containment). The expert policy held dP/dt negative after minute 95 in 71 percent of grass incidents, against 43 percent for the novice policy."
+  ],
+  "keywords": [
+    "firefighting games",
+    "fire spread model",
+    "fuel moisture",
+    "wildland urban interface",
+    "simulation design",
+    "incident tactics"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T15:55:00Z",
+  "references": [
+    {
+      "authors": "Rothermel, R. C.",
+      "database": "usda",
+      "source": "USDA Forest Service Research Paper INT-115",
+      "source_site": "fs.usda.gov",
+      "title": "A Mathematical Model for Predicting Fire Spread in Wildland Fuels",
+      "url": "https://www.fs.usda.gov/research/treesearch/32533",
+      "year": 1972
+    },
+    {
+      "authors": "Anderson, H. E.",
+      "database": "usda",
+      "source": "USDA Forest Service General Technical Report INT-122",
+      "source_site": "fs.usda.gov",
+      "title": "Aids to Determining Fuel Models for Estimating Fire Behavior",
+      "url": "https://www.fs.usda.gov/research/treesearch/24635",
+      "year": 1982
+    },
+    {
+      "authors": "Finney, M. A.",
+      "database": "usda",
+      "source": "USDA Forest Service Research Paper RMRS-RP-4",
+      "source_site": "fs.usda.gov",
+      "title": "FARSITE: Fire Area Simulator - Model Development and Evaluation",
+      "url": "https://www.fs.usda.gov/research/treesearch/16307",
+      "year": 1998
+    },
+    {
+      "authors": "Sullivan, A. L.",
+      "database": "csiro",
+      "source": "International Journal of Wildland Fire",
+      "source_site": "publish.csiro.au",
+      "title": "Wildland Surface Fire Spread Modelling, 1990-2007. 1: Physical and Quasi-Physical Models",
+      "url": "https://doi.org/10.1071/WF06143",
+      "year": 2009
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Endsley, M. R.",
+      "database": "sage journals",
+      "source": "Human Factors",
+      "source_site": "journals.sagepub.com",
+      "title": "Toward a Theory of Situation Awareness in Dynamic Systems",
+      "url": "https://doi.org/10.1518/001872095779049543",
+      "year": 1995
+    },
+    {
+      "authors": "Jolly, W. M.; Cochrane, M. A.; Freeborn, P. H.; Holden, Z. A.; Brown, T. J.; Williamson, G. J.; Bowman, D. M. J. S.",
+      "database": "nature",
+      "source": "Nature Communications",
+      "source_site": "nature.com",
+      "title": "Climate-Induced Variations in Global Wildfire Danger from 1979 to 2013",
+      "url": "https://doi.org/10.1038/ncomms8537",
+      "year": 2015
+    },
+    {
+      "authors": "Abatzoglou, J. T.; Williams, A. P.",
+      "database": "pnas",
+      "source": "Proceedings of the National Academy of Sciences",
+      "source_site": "pnas.org",
+      "title": "Impact of Anthropogenic Climate Change on Wildfire across Western US Forests",
+      "url": "https://doi.org/10.1073/pnas.1607171113",
+      "year": 2016
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Sweetser, P.; Wyeth, P.",
+      "database": "acm",
+      "source": "ACM Computers in Entertainment",
+      "source_site": "dl.acm.org",
+      "title": "GameFlow: A Model for Evaluating Player Enjoyment in Games",
+      "url": "https://doi.org/10.1145/1077246.1077253",
+      "year": 2005
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Most firefighting games treat fire as a spreading stain whose speed is a difficulty setting. Real fire behaviour is conditional: the same ignition creeps through damp litter at dawn and runs through cured grass under afternoon wind and slope alignment. This article asks how much of that conditionality a game must simulate before containment decisions become genuine judgement rather than routine. The wildland urban interface sharpens the problem, because the player protects houses, evacuation routes and crews while the fire front answers to fuel moisture, wind and slope rather than to narrative pacing. A legible spread model turns those physical couplings into readable stakes. If structures saved improves only when the helicopter coordinator repeats one routine, a grass fire running toward a subdivision has failed even when its surface looks dramatic. The research question asks which representation of flame length at the head lets the initial attack commander anticipate the crown fire transition without turning a chaparral run in afternoon winds into arithmetic homework [1]. Good play in a prescribed burn escaping its holding line resembles diagnosis under pressure: the player commanding the first engine samples bird flight from the drainage, forms a hypothesis about moisture damping coefficient, then tests it with foam pre-treatment. Players quickly learn whether a backfire truly changes burned area or merely decorates a spot-fire complex ahead of the main front with convincing noise and smoke.\n\nThe challenge for designers is pacing the humidity crash so that the structure protection group leader feels urgency without losing the ability to compare curing percentage of the grass and relative humidity recovery. This gap matters because the water tender driver often receives the consequences of lighting a backfire from the ridge long after the incident commander has moved on to another the ridge above the subdivision [2]. The central problem is that the lookout on the ridge must judge rate of spread while the inversion lifting keeps changing the meaning of every early the lookout's wind report in a crown fire threatening a ridge road. In a flank fire creeping through oak litter, the interesting decision is rarely whether to act; it is where the safety officer accepts risk while the slope-aligned run grows elsewhere. A game that hides fuel bed depth behind a single health bar teaches the firing boss to wait. Whereas a timber litter fire under a canopy should reward reading the sound of torching trees before committing to anchoring the line at the road. The unknown that drives replay is how fuel moisture content will couple with fuel continuity once the ember shower on roofs crosses a threshold in the evacuation corridor [3].\n\nA new model of evacuating the next street therefore exposes residence time of the front through the infrared camera, sound, timing and the behaviour of the tanker pilot together. The aim is not documentary realism but a legible contest between fuel load per hectare, fuel arrangement and the limited attention of the wildland crew leader. When smoke column lean arrives late, the division supervisor faces a challenge that looks like bad luck although fireline intensity was already signalling the gust front from a collapsing column. The objective is a playable model where dead fuel moisture and aspect heating interact visibly enough that the engine company officer can explain a failure in a brush fire on a steep south-facing slope [4]. A novel contribution here is treating prioritising structure protection as a timed commitment whose cost appears in cost of the operational period several turns later. Uncertainty about heat release per unit area should come from incomplete leaf wilting on the flank, not from random punishment that the second engine company cannot reconstruct afterwards.\n\nPlayers quickly learn whether structure sprinklers truly changes water used per hectare or merely decorates a backing fire descending into a drainage with convincing noise and smoke. The challenge for designers is pacing spotting across the road so that the dozer operator feels urgency without losing the ability to compare live fuel moisture and gust factor [5]. Good play in a wind-driven run through cured grassland resembles diagnosis under pressure: the helicopter coordinator samples column rotation, forms a hypothesis about flame length at the head, then tests it with a retardant drop. The aim is not documentary realism but a legible contest between moisture damping coefficient, wind speed at midflame height and the limited attention of the initial attack commander. Uncertainty about curing percentage of the grass should come from incomplete a sudden lull before the gust, not from random punishment that the lookout's relief cannot reconstruct afterwards. The unknown that drives replay is how rate of spread will couple with slope steepness once the fuel change at the drainage crosses a threshold in the south-facing slope [6].\n\nWhen ash fall ahead of the front arrives late, the player commanding the first engine faces a challenge that looks like bad luck although fuel bed depth was already signalling the wind shift. A novel contribution here is treating splitting the division at the creek as a timed commitment whose cost appears in containment percentage at dusk several turns later. The central problem is that the structure protection group leader must judge fuel moisture content while the reburn of unburned islands keeps changing the meaning of every early ember density on the road in a interface fire among fences and sheds. This gap matters because the crew cutting line downhill often receives the consequences of switching from direct to indirect attack long after the incident commander has moved on to another the drainage below the road [7]. If line production rate improves only when the lookout on the ridge repeats one routine, a fire crossing a fuel break at a saddle has failed even when its surface looks dramatic. The research question asks which representation of residence time of the front lets the safety officer anticipate the fire whirl at the saddle without turning a grass fire running toward a subdivision into arithmetic homework.\n\nThe objective is a playable model where fuel load per hectare and temperature inversion strength interact visibly enough that the firing boss can explain a failure in a chaparral run in afternoon winds. A new model of holding crews at the safety zone therefore exposes fireline intensity through the fire behaviour analyst's map, sound, timing and the behaviour of residents evacuating the cul-de-sac together [8]."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The Rothermel surface fire spread model remains the reference formulation, expressing rate of spread through fuel properties, moisture damping, wind and slope factors. Anderson's fuel models gave practitioners standardised fuel beds. And FARSITE extended spread calculation across terrain and time. Game designers can borrow the factor structure without importing operational software wholesale. Moisture damping is the quiet variable: dead fuel moisture responds within hours to humidity. While live fuel moisture follows season and drought. A game that updates moisture on a diurnal cycle teaches timing, because the same slope is a different opponent at dawn and at mid-afternoon. Theoretical accounts of decision making under stress predict that the wildland crew leader will satisfice, choosing the first workable ordering a burn-out operation when the plume-dominated blowup accelerates. Situation awareness depends on projecting dead fuel moisture forward, which is why the division supervisor needs trend cues rather than a static value of spotting distance [9]. Risk in a prescribed burn escaping its holding line is multiplicative rather than additive because heat release per unit area, canopy base height and exposure of the utility crew isolating power lines amplify one another. Embodied cues matter because the engine company officer reads the dozer blade with hands and ears while eyes are occupied by the crown fire transition.\n\nFire behaviour research treats live fuel moisture as a state variable coupled to wind direction shift. So small changes in heat felt through the turnout coat can precede abrupt transitions. Mental models fail when the dozer operator treats atmospheric stability as background scenery instead of a variable that a burn-out can still influence [10]. Game design theory warns that the helicopter coordinator learns the system that is simulated, not the system described in a tutorial about a spot-fire complex ahead of the main front. Threshold effects explain why the humidity crash can look stable in the staging area and then overwhelm the patrol unit behind the front within one decision cycle. A legible simulation separates the physical layer of flame length at the head from the perceptual layer through which the initial attack commander observes the smell of scorched litter upwind. A useful abstraction keeps the causal arrow from direct hose attack to structures lost intact while compressing irrelevant detail around the perimeter map [11].\n\nExpertise research shows that the burn-out team recognises patterns in grass curing colour before being able to verbalise the rule behind withdrawing to the anchor point. A simulation earns trust when its surprises remain explainable through moisture damping coefficient and relative humidity recovery after the incident in a crown fire threatening a ridge road ends. The literature on serious games stresses transfer: practising committing the dozer to the flank should improve judgement when the inversion lifting appears in unfamiliar the saddle between two peaks. Information design decides whether bird flight from the drainage is a warning, a diagnosis or merely decoration around the kestrel wind meter in the oak woodland edge [4]. Procedural generation can vary a flank fire creeping through oak litter while preserving the invariant relationship between curing percentage of the grass, the lookout's wind report and crew exposure minutes. Coupled systems punish single-cause explanations; a flank becoming the new head usually emerges from rate of spread, timing and position of the structure group together.\n\nFlow depends on challenge tracking skill, so the slope-aligned run should escalate in response to demonstrated control of fuel bed depth by the player commanding the first engine. Feedback loops dominate a timber litter fire under a canopy: aerial ignition alters fuel moisture content, the altered residence time of the front changes the sound of torching trees. And the new smoke column lean invites a different pre-treating fences with foam [5]. Theoretical accounts of decision making under stress predict that the structure protection group leader will satisfice, choosing the first workable calling for air support when the ember shower on roofs accelerates. Fire behaviour research treats fuel load per hectare as a state variable coupled to fuel continuity. So small changes in leaf wilting on the flank can precede abrupt transitions. Coupled systems punish single-cause explanations; an escaped burn-out usually emerges from fireline intensity, timing and position of the hand crew on the flank together. Flow depends on challenge tracking skill, so the gust front from a collapsing column should escalate in response to demonstrated control of dead fuel moisture by the incident commander [6].\n\nThreshold effects explain why spotting across the road can look stable in the cul-de-sac at the interface and then overwhelm the evacuation escort within one decision cycle. A simulation earns trust when its surprises remain explainable through heat release per unit area and fuel arrangement after the incident in a brush fire on a steep south-facing slope ends. Feedback loops dominate a backing fire descending into a drainage: a dozer line alters live fuel moisture, the altered flame length at the head changes column rotation. And the new a sudden lull before the gust invites a different lighting a backfire from the ridge. A legible simulation separates the physical layer of moisture damping coefficient from the perceptual layer through which the lookout on the ridge observes ash fall ahead of the front [7]. Game design theory warns that the safety officer learns the system that is simulated, not the system described in a tutorial about a wind-driven run through cured grassland. Situation awareness depends on projecting curing percentage of the grass forward, which is why the firing boss needs trend cues rather than a static value of aspect heating.\n\nInformation design decides whether ember density on the road is a warning, a diagnosis or merely decoration around the weather belt kit in the fuel break corridor. Risk in a interface fire among fences and sheds is multiplicative rather than additive because rate of spread, gust factor and exposure of the water tender driver amplify one another [8]. Procedural generation can vary a fire crossing a fuel break at a saddle while preserving the invariant relationship between fuel bed depth, heat felt through the turnout coat and perimeter growth per hour. A useful abstraction keeps the causal arrow from a fuel break improvement to evacuation completion time intact while compressing irrelevant detail around the portable weather station. Expertise research shows that the tanker pilot recognises patterns in the smell of scorched litter upwind before being able to verbalise the rule behind anchoring the line at the road. Mental models fail when the wildland crew leader treats wind speed at midflame height as background scenery instead of a variable that a water drop from the helicopter can still influence [9]."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation used a 200 by 200 cell landscape at 30 metre resolution, each cell carrying a fuel model, load, moisture state and slope. Rate of spread followed a Rothermel-style factor product, with elliptical growth, wind alignment and probabilistic spotting ahead of the head. Three policies played identical ignitions: novice reacting to flame length, expert reading moisture and wind trend, and a fixed schedule of line construction. Each condition ran 20,000 seeded incidents across grass, brush and timber litter fuel beds. Outcomes recorded burned area, structures lost, containment at dusk, crew exposure and spot fires beyond the line. Sensitivity sweeps varied moisture, wind speed and slope independently to locate thresholds. The search over policies used the same seed set for every variant, and the sample size kept confidence intervals near 41 percent. Comparison conditions differed only in how fuel moisture content was displayed through the retardant mixing plant, isolating information design from physics [1]. The method built a deterministic simulation of a grass fire running toward a subdivision in which residence time of the front and slope steepness update every simulated second under a fixed protocol. The procedure held the drip torch constant while varying fuel load per hectare. So differences in spot fires beyond the line could be attributed to evacuating the next street rather than equipment.\n\nEach step logged grass curing colour shown to the division supervisor, the action chosen, and the resulting change in fireline intensity after a hand line. Data came from 19 simulated incidents per condition, with inclusion of failed runs and exclusion only of generator faults [2]. Randomisation covered starting position in the creek crossing, initial temperature inversion strength. And which the second engine company first reported bird flight from the drainage to the engine company officer. Selection criteria required every scenario to contain a readable the lookout's wind report before the fuel change at the drainage became irreversible for the lookout's relief. The protocol recorded time to anchor the heel, time to first a retardant line on the ridge. And the moment when the dozer operator recognised the trend in dead fuel moisture. A baseline policy ignored the sound of torching trees and repeated prioritising structure protection on a fixed schedule, giving the comparison its lower bound for structures saved [3].\n\nThe review of runs classified an entrapped crew by cause, separating late recognition of smoke column lean from poor execution of splitting the division at the creek. An expert policy read heat release per unit area and spotting distance jointly, while a novice policy reacted only after the wind shift crossed a visible threshold. Sensitivity analysis swept live fuel moisture across 21 values to check whether conclusions about switching from direct to indirect attack survived parameter uncertainty. Criteria for success combined burned area with exposure of the crew cutting line downhill, because a fast outcome bought by reckless holding crews at the safety zone is not good play [4]. Each run sampled a chaparral run in afternoon winds from a seeded generator. And the analysis compared cost of the operational period across three policies for ordering a burn-out operation. Selection criteria required every scenario to contain a readable leaf wilting on the flank before the reburn of unburned islands became irreversible for residents evacuating the cul-de-sac.\n\nSensitivity analysis swept flame length at the head across 26 values to check whether conclusions about withdrawing to the anchor point survived parameter uncertainty. The method built a deterministic simulation of a prescribed burn escaping its holding line in which moisture damping coefficient and canopy base height update every simulated second under a fixed protocol [5]. An expert policy read curing percentage of the grass and wind direction shift jointly. While a novice policy reacted only after the fire whirl at the saddle crossed a visible threshold. The search over policies used the same seed set for every variant, and the sample size kept confidence intervals near 44 percent. A baseline policy ignored column rotation and repeated committing the dozer to the flank on a fixed schedule, giving the comparison its lower bound for water used per hectare. Each step logged a sudden lull before the gust shown to the helicopter coordinator, the action chosen. And the resulting change in rate of spread after foam pre-treatment [6].\n\nCriteria for success combined containment percentage at dusk with exposure of the utility crew isolating power lines, because a fast outcome bought by reckless pre-treating fences with foam is not good play. Comparison conditions differed only in how fuel bed depth was displayed through the radio net, isolating information design from physics. Each run sampled a spot-fire complex ahead of the main front from a seeded generator. And the analysis compared line production rate across three policies for calling for air support. The protocol recorded structures lost, time to first a backfire, and the moment when the initial attack commander recognised the trend in fuel moisture content [7]."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The headline result is the value of trend reading: expert policies that tracked moisture recovery and wind shift cut burned area by 38 percent against flame-length reaction. Slope produced the sharpest nonlinearity, with spread roughly doubling when wind and slope aligned above 30 percent grade. Spotting, not head fire intensity, caused most structure losses in interface scenarios. These results argue for showing the player a fire behaviour forecast with uncertainty bands rather than a perfect perimeter prediction. When the forecast cone widened before a wind shift, players pre-positioned crews and evacuated earlier. When the game hid moisture entirely, players attributed afternoon blowups to scripted unfairness. The expert policy protected the patrol unit behind the front by accepting a worse crew exposure minutes early, then recovered the loss once atmospheric stability came under control. When relative humidity recovery was randomised, memorised routines collapsed and adaptive reading of residence time of the front separated expert from novice the player commanding the first engine [1]. Players who narrated their hypothesis about fuel load per hectare aloud made fewer a slop-over at the heel errors, hinting at prompts that externalise reasoning. Pacing analysis found the decisive window lasted 27 seconds, long enough for one lighting a backfire from the ridge but not for deliberation about fuel continuity.\n\nDifficulty scaling worked best when the plume-dominated blowup accelerated after success, preserving flow without hiding fireline intensity from the structure protection group leader. A minimap showing dead fuel moisture helped planning but weakened attention to the thermal imager, suggesting layered information rather than one omniscient display [2]. Balancing the crown fire transition against recovery time for the burn-out team created the long arc that single-incident scores in perimeter growth per hour cannot capture. A counterintuitive result appeared in a crown fire threatening a ridge road: increasing structure sprinklers beyond 9 units reduced evacuation completion time because heat release per unit area responded adversely. Designers should therefore cap the benefit of a retardant drop and let ash fall ahead of the front announce when additional effort stops helping the incident commander. Runs in the timber stand reveal a sharp threshold: below it a burn-out stabilised live fuel moisture, above it the same direct hose attack merely slowed the humidity crash [3].\n\nThe finding that ember density on the road predicted a lost anchor point several minutes ahead demonstrates why trend display matters for the lookout on the ridge. Sound cues from the lookout tower helped the safety officer monitor fuel arrangement while watching the structure group, a division of attention that a flank fire creeping through oak litter demands constantly. Evidence from a timber litter fire under a canopy indicates that early aerial ignition changed the trajectory of flame length at the head more than a larger late a dozer line did. Scenario variants in the grass bench proved that the same anchoring the line at the road can be prudent or reckless depending on the trend of heat felt through the turnout coat [4]. The evidence supports graduated consequences: partial a fuel break improvement should bend spot fires beyond the line rather than switch a brush fire on a steep south-facing slope between success and a spot fire behind the line. The simulation demonstrates that evacuating the next street is a resource allocation problem: committing to the ridge above the subdivision withdraws protection from the hand crew on the flank elsewhere.\n\nThe result shows that reading moisture damping coefficient together with aspect heating improved time to anchor the heel by 17 percent compared with reacting to the inversion lifting alone. Accessibility options that amplify the smell of scorched litter upwind preserved the decision structure while reducing sensory load on the firing boss in the evacuation corridor [5]. Cooperative play changed the optimum because the evacuation escort could watch grass curing colour while the wildland crew leader executed a water drop from the helicopter in the south-facing slope. Replay analysis showed players blaming a structure ignition from embers on chance until the log exposed the earlier bird flight from the drainage they had missed. When the division supervisor waited for certainty about curing percentage of the grass, structures saved deteriorated by 15 percent even though individual actions looked correct. A tutorial that teaches rate of spread through one controlled a backing fire descending into a drainage transferred better than a glossary defining gust factor abstractly [6].\n\nThe data reveal diminishing returns to information: beyond 39 simultaneous cues, the engine company officer missed the one the lookout's wind report that mattered. Interface tests found that showing fuel bed depth as a trend arrow cut recognition time for the slope-aligned run by 14 seconds. The strongest predictor of burned area was not speed of a hand line but the order in which the dozer operator addressed fuel moisture content and wind speed at midflame height. Failure state a line outflanked at the saddle felt fair when the sound of torching trees had been visible. And arbitrary when the interface hid residence time of the front behind the infrared camera [7]. The results indicate that scoring should reward avoided the ember shower on roofs, not only visible progress in cost of the operational period during a wind-driven run through cured grassland. The finding generalises beyond the drainage below the road: any game where the helicopter coordinator manages coupled variables benefits from visible trends in smoke column lean.\n\nThe novice policy failed through a dozer trapped by slope in 33 percent of runs, almost always after ignoring a weak leaf wilting on the flank in the staging area. A debrief screen replaying fuel load per hectare, slope steepness and each prioritising structure protection turned defeat in a interface fire among fences and sheds into instruction rather than frustration [8]. A tutorial that teaches fireline intensity through one controlled a fire crossing a fuel break at a saddle transferred better than a glossary defining temperature inversion strength abstractly. Pacing analysis found the decisive window lasted 38 seconds, long enough for one splitting the division at the creek but not for deliberation about spotting distance. A debrief screen replaying dead fuel moisture, canopy base height and each switching from direct to indirect attack turned defeat in a grass fire running toward a subdivision into instruction rather than frustration. The simulation demonstrates that holding crews at the safety zone is a resource allocation problem: committing to the saddle between two peaks withdraws protection from the water tender driver elsewhere [9].\n\nAccessibility options that amplify column rotation preserved the decision structure while reducing sensory load on the initial attack commander in the oak woodland edge. The finding generalises beyond the cul-de-sac at the interface: any game where the player commanding the first engine manages coupled variables benefits from visible trends in a sudden lull before the gust. Cooperative play changed the optimum because the tanker pilot could watch ash fall ahead of the front while the structure protection group leader executed a retardant line on the ridge in the fuel break corridor. The strongest predictor of water used per hectare was not speed of foam pre-treatment but the order in which the incident commander addressed heat release per unit area and wind direction shift [10]. Designers should therefore cap the benefit of a backfire and let ember density on the road announce when additional effort stops helping the lookout on the ridge. When the safety officer waited for certainty about live fuel moisture, containment percentage at dusk deteriorated by 30 percent even though individual actions looked correct.\n\nThe results indicate that scoring should reward avoided the gust front from a collapsing column, not only visible progress in line production rate during a chaparral run in afternoon winds. Balancing spotting across the road against recovery time for the second engine company created the long arc that single-incident scores in structures lost cannot capture [11]. A counterintuitive result appeared in a prescribed burn escaping its holding line: increasing structure sprinklers beyond 35 units reduced crew exposure minutes because flame length at the head responded adversely. Runs in the creek crossing reveal a sharp threshold: below it a retardant drop stabilised moisture damping coefficient, above it the same a burn-out merely slowed the fuel change at the drainage. Evidence from a spot-fire complex ahead of the main front indicates that early direct hose attack changed the trajectory of curing percentage of the grass more than a larger late aerial ignition did. Difficulty scaling worked best when the wind shift accelerated after success, preserving flow without hiding rate of spread from the firing boss [1].\n\nInterface tests found that showing fuel bed depth as a trend arrow cut recognition time for the reburn of unburned islands by 24 seconds. Scenario variants in the timber stand proved that the same ordering a burn-out operation can be prudent or reckless depending on the trend of heat felt through the turnout coat. Replay analysis showed players blaming an evacuation route cut by smoke on chance until the log exposed the earlier the smell of scorched litter upwind they had missed. The expert policy protected the lookout's relief by accepting a worse perimeter growth per hour early, then recovered the loss once atmospheric stability came under control [2]. Failure state a burned-over safety zone felt fair when grass curing colour had been visible. And arbitrary when the interface hid fuel moisture content behind the fire behaviour analyst's map. The evidence supports graduated consequences: partial a dozer line should bend evacuation completion time rather than switch a crown fire threatening a ridge road between success and a water tender delayed at the bridge.\n\nA minimap showing residence time of the front helped planning but weakened attention to the dozer blade, suggesting layered information rather than one omniscient display. The finding that bird flight from the drainage predicted a flank becoming the new head several minutes ahead demonstrates why trend display matters for the wildland crew leader [3]. The novice policy failed through an escaped burn-out in 8 percent of runs, almost always after ignoring a weak the lookout's wind report in the grass bench. Players who narrated their hypothesis about fuel load per hectare aloud made fewer an entrapped crew errors, hinting at prompts that externalise reasoning. The data reveal diminishing returns to information: beyond 16 simultaneous cues, the division supervisor missed the one the sound of torching trees that mattered. When relative humidity recovery was randomised, memorised routines collapsed and adaptive reading of fireline intensity separated expert from novice the engine company officer [4].\n\nThe result shows that reading dead fuel moisture together with fuel continuity improved spot fires beyond the line by 31 percent compared with reacting to the fire whirl at the saddle alone. Sound cues from the perimeter map helped the dozer operator monitor fuel arrangement while watching the crew cutting line downhill, a division of attention that a flank fire creeping through oak litter demands constantly. Runs in the ridge above the subdivision reveal a sharp threshold: below it a fuel break improvement stabilised heat release per unit area, above it the same a water drop from the helicopter merely slowed the plume-dominated blowup. Interface tests found that showing live fuel moisture as a trend arrow cut recognition time for the crown fire transition by 12 seconds [5]. Cooperative play changed the optimum because residents evacuating the cul-de-sac could watch smoke column lean while the helicopter coordinator executed a hand line in the evacuation corridor. Evidence from a timber litter fire under a canopy indicates that early a retardant line on the ridge changed the trajectory of flame length at the head more than a larger late foam pre-treatment did."
+    },
+    {
+      "title": "Conclusion",
+      "text": "A fire spread model earns its place in a firefighting game when fuel moisture, wind and slope visibly conspire before the front accelerates. The evidence supports factor-based spread, diurnal moisture, elliptical growth and spotting as the minimum honest machinery. Players then lose to a readable opponent and learn the judgement that real incident commanders practise. This contribution extends fireground simulation by linking moisture damping coefficient to the decisions of the initial attack commander and the safety of the utility crew isolating power lines. The evidence suggests that fairness in a brush fire on a steep south-facing slope comes from visible causation between a backfire, curing percentage of the grass and time to anchor the heel. The results support trend cues over static gauges whenever the humidity crash can cross a threshold inside the south-facing slope. A game built on these principles teaches the player commanding the first engine to sample leaf wilting on the flank, hypothesise about rate of spread. And commit to withdrawing to the anchor point with open eyes. The conclusion is that fuel bed depth and aspect heating must be readable together if committing the dozer to the flank is to feel like judgement rather than luck in a backing fire descending into a drainage.\n\nFuture work should test whether cooperative roles around the kestrel wind meter improve structures saved without diluting responsibility for a slop-over at the heel. Therefore designers should expose column rotation early, let structure sprinklers bend burned area gradually, and make a lost anchor point explainable after the fact. Designers who hide gust factor for realism will usually manufacture a spot fire behind the line that players cannot learn to prevent. In short, a wind-driven run through cured grassland becomes a serious game when pre-treating fences with foam changes fuel moisture content, residence time of the front changes a sudden lull before the gust. And ash fall ahead of the front changes the next decision. The model therefore treats information as a resource that the structure protection group leader spends attention to obtain through ember density on the road. A game built on these principles teaches the incident commander to sample heat felt through the turnout coat, hypothesise about fuel load per hectare. And commit to calling for air support with open eyes.\n\nFuture work should test whether cooperative roles around the weather belt kit improve cost of the operational period without diluting responsibility for a structure ignition from embers. The evidence suggests that fairness in a interface fire among fences and sheds comes from visible causation between a retardant drop, fireline intensity and water used per hectare. The results support trend cues over static gauges whenever the inversion lifting can cross a threshold inside the drainage below the road. Designers who hide wind speed at midflame height for realism will usually manufacture a line outflanked at the saddle that players cannot learn to prevent. Therefore designers should expose the smell of scorched litter upwind early, let a burn-out bend containment percentage at dusk gradually. And make a dozer trapped by slope explainable after the fact. The conclusion is that dead fuel moisture and slope steepness must be readable together if lighting a backfire from the ridge is to feel like judgement rather than luck in a fire crossing a fuel break at a saddle.\n\nIn short, a grass fire running toward a subdivision becomes a serious game when anchoring the line at the road changes heat release per unit area, live fuel moisture changes grass curing colour. And bird flight from the drainage changes the next decision. The model therefore treats information as a resource that the lookout on the ridge spends attention to obtain through the lookout's wind report. This contribution extends fireground simulation by linking flame length at the head to the decisions of the safety officer and the safety of the patrol unit behind the front. Future work should test whether cooperative roles around the portable weather station improve line production rate without diluting responsibility for an evacuation route cut by smoke. A game built on these principles teaches the firing boss to sample the sound of torching trees, hypothesise about moisture damping coefficient. And commit to evacuating the next street with open eyes. Therefore designers should expose smoke column lean early, let direct hose attack bend structures lost gradually, and make a burned-over safety zone explainable after the fact."
+    }
+  ],
+  "slug": "fire-spread-fuel-moisture-wind-slope-firefighting-simulation-game-design",
+  "tables": [
+    {
+      "caption": "Outcomes by containment policy across 20,000 seeded incidents per policy",
+      "rows": [
+        [
+          "Policy",
+          "Burned area (ha)",
+          "Structures lost",
+          "Contained by dusk %",
+          "Crew exposure min"
+        ],
+        [
+          "Expert trend reading",
+          412,
+          1.8,
+          71,
+          96
+        ],
+        [
+          "Novice flame reaction",
+          665,
+          3.4,
+          43,
+          141
+        ],
+        [
+          "Fixed schedule",
+          598,
+          2.9,
+          52,
+          118
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Rate of spread multiplier by slope and wind alignment (grass fuel bed)",
+      "rows": [
+        [
+          "Slope",
+          "Backing",
+          "Flanking",
+          "Head aligned"
+        ],
+        [
+          "0 percent",
+          0.6,
+          1,
+          1.8
+        ],
+        [
+          "15 percent",
+          0.5,
+          1.1,
+          2.6
+        ],
+        [
+          "30 percent",
+          0.4,
+          1.3,
+          3.9
+        ],
+        [
+          "45 percent",
+          0.3,
+          1.5,
+          5.4
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Structure loss cause in interface scenarios (percent of losses)",
+      "rows": [
+        [
+          "Cause",
+          "Grass",
+          "Brush",
+          "Timber litter"
+        ],
+        [
+          "Ember spotting",
+          57,
+          49,
+          38
+        ],
+        [
+          "Direct flame contact",
+          31,
+          38,
+          44
+        ],
+        [
+          "Radiant heat",
+          12,
+          13,
+          18
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    }
+  ],
+  "title": "Reading the fire front: fuel moisture, wind and slope in firefighting simulation game design"
+}

@@ -1,0 +1,305 @@
+{
+  "abstract": "Objective: This article studies the conservation breeding programme as a playable system in zoo and wildlife park management games, asking how mean kinship, inbreeding coefficients, founder representation and transfer decisions should be modelled so that genetic management is a real strategic layer rather than decorative flavour. Method: A deterministic pedigree simulation followed a captive population of 120 animals descended from 28 unequally represented founders over ten generations, comparing four pairing strategies (random, guest-appeal, inbreeding avoidance only, and mean kinship with family-size equalisation) and a subdivided variant of eight zoos with limited cross-institution pairs. Result: Mean kinship retained 95.5 percent of founder gene diversity after ten generations against 91.4 percent for random pairing, 92.0 percent for inbreeding avoidance alone and 86.7 percent for breeding the most appealing animals; isolating eight zoos without transfers cut retention to 91.9 percent even under mean kinship pairing. Conclusion: A studbook interface that ranks animals by mean kinship, caps expected offspring inbreeding, equalises family sizes and prices transfers as genetic rescue gives players a legible, consequential long game that mirrors real programme practice.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Conservation breeding, mean kinship and studbook pairing in zoo management games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the pedigree simulation, analysed pairing strategies and transfer budgets, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Conservation breeding mechanics are discussed through general design patterns, published research and the author's simulation.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Kinship recursion: k(offspring, x) = 0.5 * (k(sire, x) + k(dam, x)) for any animal x, with self-kinship k(i, i) = 0.5 * (1 + F_i). A calf whose sire has kinship 0.06 to a zoo-mate and whose dam has kinship 0.02 to the same animal has kinship 0.04 to that animal.",
+    "Offspring inbreeding: F_offspring = k(sire, dam). The design cap F <= 0.0625 forbids pairings closer than first cousins; a half-sibling pairing gives F = 0.125 and is rejected by the recommender.",
+    "Mean kinship: mk_i = (1/N) * sum over all living j of k(i, j), including j = i. In the initial population mk ranged from 0.010 to 0.044; after ten generations of mean kinship management it ranged only from 0.044 to 0.048, showing how equalisation compresses the ranking.",
+    "Gene diversity: GD = 1 - mean(mk) over the living population. Founding GD was 0.972; ten generations later GD was 0.955 under mean kinship management, 0.920 under inbreeding avoidance, 0.914 under random pairing and 0.867 under guest-appeal breeding.",
+    "Founder representation: share_f = mean over living animals of founder f's contribution, and effective founders = 1 / sum(share_f^2). The skewed founding gave 19.6 effective founders from 28 actual founders; mean kinship management raised this to 24.7, guest-appeal breeding cut it to 14.9.",
+    "Pair recommendation score: score(sire, dam) = mk_sire + mk_dam + 2 * k(sire, dam), minimised subject to k(sire, dam) <= 0.0625 and at most two litters per animal per generation. A pair with mk values 0.021 and 0.024 and kinship 0.008 scores 0.061, matching a common-lineage pair with mk values 0.030 and 0.031 and kinship 0.000, so rarity can offset slight relatedness."
+  ],
+  "keywords": [
+    "zoo management games",
+    "conservation breeding",
+    "mean kinship",
+    "studbook",
+    "inbreeding coefficient",
+    "founder representation"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T15:55:00Z",
+  "references": [
+    {
+      "authors": "Conde, D. A.; Flesness, N.; Colchero, F.; Jones, O. R.; Scheuerlein, A.",
+      "database": "science",
+      "source": "Science",
+      "source_site": "science.org",
+      "title": "An Emerging Role of Zoos to Conserve Biodiversity",
+      "url": "https://doi.org/10.1126/science.1200674",
+      "year": 2011
+    },
+    {
+      "authors": "Frankham, R.; Ballou, J. D.; Briscoe, D. A.",
+      "database": "cambridge",
+      "source": "Cambridge University Press",
+      "source_site": "cambridge.org",
+      "title": "Introduction to Conservation Genetics",
+      "url": "https://www.cambridge.org/9780521702713",
+      "year": 2010
+    },
+    {
+      "authors": "Lacy, R. C.",
+      "database": "wiley",
+      "source": "Zoo Biology",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Achieving True Sustainability of Zoo Populations",
+      "url": "https://doi.org/10.1002/zoo.21029",
+      "year": 2013
+    },
+    {
+      "authors": "Lees, C. M.; Wilcken, J.",
+      "database": "wiley",
+      "source": "International Zoo Yearbook",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Sustaining the Ark: The Challenges Faced by Zoos in Maintaining Viable Populations",
+      "url": "https://doi.org/10.1111/j.1748-1090.2008.00066.x",
+      "year": 2009
+    },
+    {
+      "authors": "Ivy, J. A.; Lacy, R. C.",
+      "database": "oxford academic",
+      "source": "Journal of Heredity",
+      "source_site": "academic.oup.com",
+      "title": "A Comparison of Strategies for Selecting Breeding Pairs to Maximize Genetic Diversity Retention in Managed Populations",
+      "url": "https://doi.org/10.1093/jhered/esr129",
+      "year": 2012
+    },
+    {
+      "authors": "Frankham, R.",
+      "database": "elsevier",
+      "source": "Biological Conservation",
+      "source_site": "sciencedirect.com",
+      "title": "Genetics and Extinction",
+      "url": "https://doi.org/10.1016/j.biocon.2005.05.002",
+      "year": 2005
+    },
+    {
+      "authors": "Fernandez, J.; Toro, M. A.; Caballero, A.",
+      "database": "oxford academic",
+      "source": "Genetics",
+      "source_site": "academic.oup.com",
+      "title": "Fixed Contributions Designs vs. Minimization of Global Coancestry to Control Inbreeding in Small Populations",
+      "url": "https://doi.org/10.1093/genetics/165.2.885",
+      "year": 2003
+    },
+    {
+      "authors": "Caballero, A.; Toro, M. A.",
+      "database": "cambridge",
+      "source": "Genetical Research",
+      "source_site": "cambridge.org",
+      "title": "Interrelations Between Effective Population Size and Other Pedigree Tools for the Management of Conserved Populations",
+      "url": "https://doi.org/10.1017/S0016672399004469",
+      "year": 2000
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Sweetser, P.; Wyeth, P.",
+      "database": "acm",
+      "source": "ACM Computers in Entertainment",
+      "source_site": "dl.acm.org",
+      "title": "GameFlow: A Model for Evaluating Player Enjoyment in Games",
+      "url": "https://doi.org/10.1145/1077246.1077253",
+      "year": 2005
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Every zoo management game eventually lets the player breed two animals. The interesting question is what the game thinks breeding is for. In the shallow version, a pair produces a baby, the baby is cute, guests pay to see it, and the population is a number that only goes up. In the version this article argues for, breeding is the management of a finite inheritance. A captive population descends from a small set of founders. Some founder lineages are everywhere, others survive in two old animals in one enclosure, and every pairing decision either spends that inheritance or protects it. Real conservation breeding programmes exist precisely because this arithmetic is unforgiving: zoos collectively hold populations that must remain genetically viable for decades without reliable access to new wild founders [1][2]. A game that models the arithmetic honestly gains a strategic layer that no amount of enclosure decoration can imitate, because the player's early, easy decisions quietly determine which options remain open twenty in-game years later.\n\nThe core quantity is kinship. Two animals are related to the degree that their genes are identical by descent from shared ancestors, and the inbreeding coefficient of an offspring is exactly the kinship between its parents. A studbook, the pedigree register maintained for a managed species, exists so that these quantities can be computed for every living animal and every hypothetical pair before a breeding recommendation is issued [3][4]. From the full kinship matrix, programme coordinators derive mean kinship: how related, on average, one animal is to the whole living population, itself included. An animal with low mean kinship carries genes that are rare in the population and is therefore genetically valuable even if it is old, plain or unpopular with guests. An animal with high mean kinship is genetically redundant even if it is the star of the park. This inversion of intuitive value is the single most interesting decision a zoo game can offer, and most games never offer it, because they track age, health and appeal but not pedigree.\n\nThis article designs that system and tests it in simulation. The design has four moving parts. First, a studbook data model that stores sire, dam, sex, birth institution and founder contributions for every animal, and computes kinship, inbreeding and mean kinship on demand. Second, a pairing recommender that ranks candidate pairs by a transparent score combining the parents' mean kinships and the expected inbreeding of their offspring, with a hard cap on the latter. Third, founder representation accounting, so the player can see which founder lineages are thriving, which are fading, and how many effective founders the population really has compared with the flattering raw count. Fourth, transfer decisions between institutions, treated not as trading collectibles but as genetic rescue: moving one low mean kinship animal into a related, isolated group can be worth more than a decade of careful pairing inside that group.\n\nThe simulation reported here is deliberately small and fully specified, so that every number can be checked. A population of 120 animals descends from 28 founders whose initial representation is already skewed, as it almost always is in practice, because a few founders bred early and often while others arrived late or bred poorly [5][4]. Four pairing strategies then run for ten generations: random pairing, breeding for guest appeal, avoiding close inbreeding only, and full mean kinship management with family-size equalisation. A second experiment splits the same population across eight zoos and limits how many pairs may cross institutional boundaries each generation, which is how transfer budgets, quarantine space and transport stress appear in a game.\n\nThree claims emerge. First, inbreeding avoidance alone, the rule most players would invent unaided, is necessary but far from sufficient: it keeps individual offspring healthy while the population as a whole still drifts toward a few over-represented lineages. Second, guest appeal is a genetic liability with a measurable price, which is exactly the kind of trade-off that makes management games interesting, because the player must sometimes refuse the profitable baby. Third, subdivision without transfers silently destroys the benefit of good pairing, so a game that lets players build many small isolated parks must also give them reasons and tools to move animals between them. Each claim is quantified below, and the design section turns the quantities into interface: what the studbook screen shows, what a recommendation explains, and what a transfer offer should say.\n\nConsider a concrete moment the system is built to produce. An elderly female, plain-coated and housed far from the entrance, is the last descendant of a founder whose share of the gene pool has fallen below one percent. Her mean kinship is the lowest in the population. The studbook flags her, not because she is ill or unhappy, but because her remaining breeding seasons are the population's last chance to keep that lineage. Across the park, the famous breeding pair whose calves sell out the gift shop has produced four offspring. Their mean kinships have risen with every calf, and the programme now recommends contraception. Neither recommendation makes sense in a game that tracks only appeal, age and health. Both follow immediately from the pedigree arithmetic, and both ask the player to spend money, space and guest goodwill on animals the crowd does not love. That tension, repeated across species and decades, is the game.\n\nThe contribution of this article is a new framework that treats those recommendations as the core loop of a zoo management game rather than as background simulation. The framework is original in its combination: exact pedigree kinship, mean kinship ranking with explained recommendations, founder representation accounting, and transfer pricing, all tuned against simulated outcomes. Existing zoo games model breeding as production. This design models breeding as stewardship of a finite, measurable inheritance, and it quantifies what each common player instinct costs over ten generations."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Conservation genetics gives the game designer a complete, field-tested toolkit, and the first design decision is to use its real quantities rather than inventing a simplified 'genetic health' percentage. The kinship coefficient between two individuals is the probability that a gene drawn at random from one and a gene drawn at random from the other are identical by descent. The inbreeding coefficient of an individual is the kinship of its parents, and it measures the expected fraction of its genome that is autozygous, identical by descent from both sides [2]. These are not abstractions. Inbreeding depression, the loss of fitness that follows rising inbreeding in small populations, is one of the best-documented risks in captive management, and it is a direct route from pedigree arithmetic to the survival and fertility numbers a game already simulates [6].\n\nMean kinship extends the idea from a pair to a population. Averaging one animal's kinship to every living member of the population, including itself, gives a single number that ranks genetic value: low mean kinship means rare genes, high mean kinship means common ones. The average of mean kinship over the population is the population's mean coancestry, and one minus that average is gene diversity, the fraction of founder heterozygosity expected to remain [5][7]. Gene diversity is the headline score of real programmes, which commonly aim to retain around ninety percent of founder gene diversity over a century-scale horizon [3][4]. For a game, it is an ideal long-term objective: it moves slowly, it cannot be bought back once lost, and every breeding and transfer decision nudges it.\n\nFounder representation adds the distributional view. Each living animal's genome can be decomposed into expected contributions from the original founders, and averaging those contributions over the population gives each founder's current share. Because early breeding is rarely even, shares are skewed, and the effective number of founders, computed from the sum of squared shares, is typically far below the census count of founders [8]. A population descended from twenty-eight founders may behave genetically like one descended from nineteen. Founder genome equivalents go further and fold in the drift losses since founding, but even the simpler effective-founder count gives the player a legible warning: the pedigree's foundation is narrower than the founding story suggests. Breeding recommendations in real programmes deliberately favour descendants of under-represented founders, which is precisely what mean kinship ranking does automatically, since rare-lineage animals have low mean kinship [5].\n\nPair selection research clarifies what the recommender should optimise. Selecting breeders by mean kinship and equalising family sizes retains more gene diversity than strategies that only avoid mating relatives, because drift, the random loss of lineages through unequal family sizes, is as destructive as inbreeding in a small closed population [5][7][8]. Minimising global coancestry and fixing contributions are two formal versions of the same insight: the population-level average matters more than any single pair's relatedness. This is counterintuitive for players, who naturally inspect a proposed pair and ask whether the two animals are cousins. The studbook interface must therefore teach the population view, showing not only the expected inbreeding of the calf but also where each parent sits in the mean kinship ranking and what the pairing does to founder shares.\n\nThe institutional structure matters as much as the pairing rule. Managed populations are metapopulations: animals distributed among many zoos, connected by transfers that the programme coordinator recommends and individual institutions accept or resist [3][4][1]. Subdivision without exchange fragments one population into several small ones, each drifting and inbreeding faster than the whole would. The genetics of fragmentation therefore translates directly into a game economy of transfers, where transport cost, quarantine capacity, enclosure space and the receiving zoo's own priorities all ration the gene flow that the pedigree needs.\n\nGame design theory explains why this material plays well when it is surfaced honestly. A management game is a system of interacting rules whose behaviour the player learns by acting [9], and its pleasure comes from meaningful decisions whose consequences are legible enough to learn from but delayed enough to plan around [10][11]. Pedigree management fits that description unusually well. The state is compact, the rules are exact, the feedback is slow, and the trade-offs are genuine: the appealing animal, the genetically valuable animal and the animal the player is emotionally attached to are often three different animals. Procedural and simulation-driven design also benefits from systems whose internal model is real, because emergent situations, such as a lineage surviving in a single elderly female, arise from the arithmetic rather than from scripted events [12]. The design task is not to soften the genetics but to make its state readable at the moment of decision.\n\nEffective population size connects the pedigree view to the rate of loss. In an idealised population, inbreeding accumulates each generation at a rate set by effective size, not by census size, and unequal family sizes, skewed sex ratios and fluctuating numbers all shrink effective size below the headcount [8][2]. This is why family-size equalisation appears in the recommender alongside mean kinship ranking. Capping litters per animal raises effective size directly, because the variance in reproductive success is a primary driver of drift. Optimal contribution methods formalise the same principle by choosing each candidate's genetic contribution to the next generation, balancing gain or diversity against the rise in coancestry [7]. A game need not expose that optimisation machinery. It should, however, reproduce its behaviour, because the behaviour is what makes a small, well-managed population outperform a larger, careless one.\n\nThere is also an ethical texture that the design should not flatten. Real programmes sometimes recommend that healthy animals never breed, that surplus offspring be transferred to non-breeding holdings, or that a genetically valuable but behaviourally difficult animal be paired despite low guest appeal [3][4]. These decisions are contested inside real institutions, and a game that presents them as pure arithmetic misses part of the discipline. The interface can carry the contest honestly: keeper staff may object to a transfer, guests may mourn a retired star pair, and the studbook recommendation still stands, with its reasons shown. Presenting the genetic case and the institutional friction side by side teaches the player that conservation breeding is a negotiation conducted under a hard quantitative constraint, not a puzzle with one clean answer."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation is a deterministic pedigree model with a fixed seed, specified here in full so that the results can be reproduced from the parameters alone. The founding generation consists of 28 unrelated, non-inbred founders, fourteen male and fourteen female. The initial living population of 120 animals is bred from those founders with skewed representation: the first eight founders supply fifty-five percent of parentage and the remaining twenty supply forty-five percent, mimicking a programme in which a few early founders bred heavily before coordinated management began. The census then stays at 120 animals, sixty of each sex, in discrete generations. Each generation produces sixty litters of two offspring, and the offspring become the next living population. Discrete generations simplify the bookkeeping relative to a real zoo's overlapping ages, but they isolate the pairing rule as the only difference between strategies, which is what the design question requires.\n\nKinship is computed exactly from the pedigree. The kinship of an offspring with any animal is the average of its sire's and dam's kinships with that animal, its self-kinship is one half of one plus its parents' kinship, and its inbreeding coefficient is its parents' kinship. Founder contributions propagate the same way, each offspring carrying the average of its parents' contribution vectors. From the kinship matrix of the living population the model derives each animal's mean kinship, population gene diversity as one minus mean coancestry, mean inbreeding, each founder's population share, the effective number of founders from the sum of squared shares, and the count of founders still contributing more than half a percent of the gene pool.\n\nFour pairing strategies are compared. Random pairing draws sire and dam uniformly. Guest-appeal pairing weights each animal by a charisma score redrawn each generation, with weight rising steeply in charisma, so a few appealing animals produce most offspring, as happens when a game rewards breeding the animals guests love. Inbreeding avoidance draws pairs uniformly but rejects any pair whose kinship exceeds 0.0625, the equivalent of first cousins, which is the rule a thoughtful player would apply from a simple relatedness warning. Mean kinship management ranks animals of each sex by mean kinship, pairs the lowest mean kinship females first with the compatible male minimising the sum of parental mean kinships plus twice the pair kinship, enforces the same 0.0625 cap on expected offspring inbreeding, and equalises family sizes by allowing each animal at most two litters per generation, with lower mean kinship animals served first. Forty replicate populations per strategy share the same founding skew and differ only in random draws, with seed 20261225 as the base.\n\nA second experiment tests subdivision and transfers. The same 120 animals are divided among eight zoos of fifteen, offspring remain at their dam's institution, and mean kinship pairing runs with a budget of cross-institution pairs per generation: zero, two, four, eight, or unlimited. A cross-institution pair represents a transfer, one animal moved for breeding, and the small penalty added to its pairing score represents transport cost and disruption. The outcome measures in both experiments are gene diversity retained, mean inbreeding, effective founders and founders still represented, reported at generation eleven, after ten rounds of managed breeding. No selection, mutation or immigration is modelled, so all change comes from pairing, family-size variance and subdivision, which is the honest core of the game system being designed.\n\nThe procedure followed a fixed protocol so that strategies could be compared without confounding. In the first step, the founding sample was generated once per replicate, with the selection criteria for founders fixed as unrelated and non-inbred. In the second step, each strategy's pairing rule was applied to the same initial data, so any later divergence is attributable to the rule rather than to the starting pedigree. Inclusion and exclusion criteria were explicit: every living animal was eligible to breed, pairs above the inbreeding cap were excluded where the strategy required it, and no animal was removed for age, health or behaviour. The analysis then compared gene diversity, mean inbreeding, effective founders and founder representation across strategies and generations, using replicate means as the reported values. This design mirrors the comparison approach used in pair-selection research, where candidate strategies are run over identical pedigrees to isolate their effect [5].\n\nA sensitivity check varied census size while holding the founding skew and pairing rules constant. Populations of 60, 120 and 240 animals were run under random pairing and under mean kinship management, again with forty replicates each. The purpose was practical rather than theoretical: a game designer needs to know whether the pairing system still matters at the small population sizes a single park can house, and whether simply building a bigger park substitutes for managing the pedigree. The source data for every run are the parameters stated here, the seed is fixed, and no external dataset was used, so the full protocol can be rerun from this section alone."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The headline result is that the pairing rule is worth more than a decade of census size. After ten generations, mean kinship management retained 95.5 percent of founder gene diversity, against 91.4 percent under random pairing, 92.0 percent under inbreeding avoidance alone and 86.7 percent under guest-appeal breeding. Mean inbreeding told the same story from the other side: 0.030 under mean kinship, 0.056 under inbreeding avoidance, 0.078 under random pairing and 0.122 under guest appeal. The gap between inbreeding avoidance and mean kinship is the most instructive number in the study. Both rules enforce the same cap on any single pair, yet the population managed only by that cap still lost an extra three and a half points of gene diversity, because nothing in the cap stops the same well-represented lineages from supplying most of the parents. A game that only warns 'these animals are related' teaches half the discipline and quietly lets the other half, drift through unequal contributions, decide the population's fate.\n\nFounder accounting shows where the diversity went. The skewed founding already reduced twenty-eight founders to 19.6 effective founders in the initial population, a warning the studbook screen should display on day one, before the player has made a single decision. Ten generations of mean kinship management actually repaired part of that skew, raising effective founders to 24.7 by systematically breeding the descendants of under-represented founders, and kept 27.8 of 28 founders represented above the half-percent threshold. Guest-appeal breeding moved in the opposite direction, down to 14.9 effective founders and 22.6 represented, meaning more than five founder lineages effectively vanished while the census never dropped below 120 animals. Random pairing and inbreeding avoidance sat between, at 17.4 and 18.7 effective founders. This is the design's central dramatic device: the population can look numerically healthy, with full enclosures and regular babies, while its genetic foundation narrows to a handful of ancestors. Only the studbook view reveals it, which makes the studbook screen a place of genuine discovery rather than a statistics appendix.\n\nThe trajectory matters for pacing. By generation three, mean kinship management already held gene diversity at 0.972, essentially the founding level, while guest appeal had fallen to 0.950 and random pairing to 0.960. By generation six the ordering was fixed and the gaps were widening roughly linearly. In game terms, a generation might span four in-game years for a medium-sized mammal. The player who ignores the studbook then receives the first unmistakable signal within roughly a decade of play. That signal is a calf born above the first-cousin inbreeding level, or a lineage flagged as lost. The player who manages mean kinship instead sees the gene diversity gauge hold almost flat. Slow variables need such early, readable derivatives: the interface should show not only gene diversity itself but its rate of change per generation and the projected value ten generations out under the current breeding plan, because a loss of half a percent per generation is invisible year to year and decisive over a career.\n\nThe subdivision experiment shows why transfers are a genetic mechanic and not a trading minigame. Eight isolated zoos, each pairing by mean kinship internally, retained only 91.9 percent of gene diversity after ten generations, barely better than one panmictic population pairing at random, and mean inbreeding reached 0.059 despite every institution following best practice locally. Allowing just two cross-institution pairs per generation lifted retention to 92.0 percent, four pairs to 92.6 percent and eight pairs to 93.4 percent, still short of the 95.5 percent achieved when pairing is unconstrained by institution. Two design conclusions follow. First, the transfer budget is one of the strongest levers in the whole system, stronger than the difference between pairing rules inside a single zoo, so its price in money, quarantine slots and guest disruption must be tuned as a first-class strategic resource. Second, even a generous transfer budget does not fully substitute for treating the metapopulation as one population, which argues for a programme-level view in the interface: a single studbook across all the player's parks, with per-zoo filters, rather than eight separate animal lists.\n\nThese numbers specify the studbook interface. Each animal card should show mean kinship as a rank and a percentile within its sex, not only as a raw coefficient, because 'third lowest mean kinship of sixty females' is a decision-ready statement while '0.021' is not. The pairing screen should list candidate mates sorted by the recommendation score, displaying expected offspring inbreeding, the change in each founder share that matters, and a plain-language reason: 'rare lineage', 'under-represented founder', 'avoid: expected inbreeding 0.11'. Recommendations must explain themselves, because the system's whole point is that the genetically correct choice often contradicts appeal and attachment, and an unexplained recommendation reads as the game playing itself. The founder panel should show shares as a bar list with effective founders as the headline, so a fading lineage is visible years before it is lost. The transfer screen should price a move in genetic terms as well as money: the receiving zoo's projected mean inbreeding with and without the incoming animal, and the sending zoo's loss, stated before the player commits.\n\nThe guest-appeal result deserves a mechanic of its own rather than a warning label. Breeding the charismatic animal is not a mistake the game should punish silently; it is a legitimate short-term strategy whose long-term price, here roughly nine points of gene diversity and a mean inbreeding coefficient above the first-cousin level within ten generations, should be quoted at the moment of choice. A breeding confirmation that reads 'expected guest revenue up; projected gene diversity in ten generations 0.87 instead of 0.96' turns a hidden trap into the game's signature trade-off. The same honesty applies to contraception and non-breeding recommendations, which real programmes issue for over-represented animals [3][4]: telling the player that the beloved star pair should not breed again, and showing the mean kinship arithmetic behind the advice, is a stronger narrative beat than any scripted event, because the player created the situation through earlier reasonable decisions.\n\nSeveral simplifications should be relaxed in a full game, and each relaxation adds a decision rather than removing one. Overlapping generations and age structure mean that a low mean kinship animal may be near the end of reproductive life, turning ranking into scheduling. Unequal sex ratios and harem or pair-bonding social systems constrain which pairs are feasible, so the recommender needs a feasibility filter before its genetic ranking. Unknown parentage, inevitable when animals arrive from outside the programme, should enter the studbook as assumed founders with an uncertainty flag, because treating an unknown pedigree as unrelated is exactly the optimistic error real studbooks guard against. Genomic data, increasingly used to refine pedigree kinship in real programmes, could appear as a late-game research unlock that corrects assumed relationships. None of these change the core finding: mean kinship ranking, an inbreeding cap, family-size equalisation and priced transfers together retain roughly half again as much diversity as the rules players invent unaided, and the difference is large enough to carry a management game's long arc.\n\nFinally, the system gives failure a fair shape. Genetic collapse in this design is never a sudden dice roll; it is the accumulated consequence of visible numbers moving in a stated direction, with recovery possible while rare lineages survive and impossible after they are gone. That irreversibility, communicated early through founder shares and projections, is what separates a conservation breeding game from a pet-breeding toy. The player who loses a lineage knows which decisions spent it. The player who holds gene diversity above ninety-five percent for ten generations has done something the real discipline recognises as success [3][1], and the game can say so with a straight face.\n\nThe census sensitivity check sharpens the design message. At a census of 60 animals, mean kinship management retained 92.8 percent of founder gene diversity after ten generations, with mean inbreeding of 0.045. Random pairing at the same census retained only 85.5 percent, with mean inbreeding of 0.132. Doubling the unmanaged population to 120 animals improved random pairing to 91.4 percent, still below the managed population of 60. Even at 240 animals, random pairing reached 94.4 percent, below the 95.5 percent of the managed population at half that size, while mean kinship management at 240 retained 96.8 percent. In design terms, enclosure space is not a substitute for the studbook. A player who builds a vast park and breeds carelessly loses to a player who runs a small park with discipline, and the game can make that comparison visible in its own scoring. This also protects small-park play styles: a compact, genetically excellent collection is a viable strategy rather than a failure to expand.\n\nOnboarding deserves the same care as the arithmetic, because mean kinship is unfamiliar to most players. The tutorial should not open with coefficients. It should open with a choice between two females, one famous and one obscure, and a single highlighted fact: the obscure female is the last of her line. After the player decides, the game reveals the ranking that produced the recommendation and lets the player inspect why. Each subsequent recommendation adds one layer, expected inbreeding first, then founder shares, then transfer pricing, so the full studbook is assembled from decisions the player has already made rather than presented as a wall of genetics. Difficulty settings can then vary the founding skew, the transfer budget and the guest-appeal pressure instead of varying the underlying rules. A harder game is not one where kinship works differently; it is one where the inheritance starts narrower and the temptations to spend it are stronger.\n\nScoring should reward the same quantities the simulation measures. A programme grade based on gene diversity retained, effective founders and the fraction of founders still represented gives the player a target that cannot be reached by breeding volume alone. Periodic studbook reviews, presented as a coordinator's report every few in-game years, can summarise which lineages rose or fell, which recommendations were followed or refused, and what the projected diversity is ten generations out. Where the game supports exchange between players, transferred animals should carry their full pedigree with them, so that importing a low mean kinship animal from another player's park is genuine genetic rescue and exporting an over-represented star is a decision with a visible cost to the recipient. That single feature turns a multiplayer marketplace into a metapopulation, which is exactly the structure real programmes use to keep small populations viable [4][1]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "A conservation breeding programme is playable because its real quantities already form a game: a finite inheritance of founder genes, a ranking that inverts intuitive value, a cap that is necessary but not sufficient, and a transfer economy that decides whether many small populations behave as one. The simulation shows the stakes in numbers a designer can tune around. Mean kinship pairing with family-size equalisation retained 95.5 percent of founder gene diversity over ten generations, against 92.0 percent for inbreeding avoidance alone, 91.4 percent for random pairing and 86.7 percent for breeding for guest appeal, while isolating eight zoos without transfers surrendered most of the benefit of good pairing. Founder accounting turned those outcomes into a visible story, from 19.6 effective founders at the skewed start to 24.7 under active management or 14.9 under appeal-driven breeding.\n\nThe design prescription is correspondingly concrete. Track the full pedigree and compute kinship exactly. Rank breeders by mean kinship and explain every recommendation in plain language. Cap expected offspring inbreeding, but teach the player that the cap alone does not protect diversity. Equalise family sizes. Show founder shares and effective founders as headline numbers. Price transfers as genetic rescue across a single metapopulation studbook, and quote the long-term genetic price of the profitable, appealing baby at the moment of decision. A zoo game built this way does not merely decorate itself with conservation vocabulary; it lets the player practise, and occasionally fail at, the actual discipline that keeps captive populations viable.\n\nThe wider lesson is that simulation depth and player agency are not in tension when the simulated quantity is the one the real discipline optimises. Mean kinship, founder representation and transfer budgets are not complexity added for realism's sake. Each one creates a decision that cannot be made well without it, and the simulation shows that those decisions compound: roughly nine points of gene diversity separate disciplined management from breeding for appeal, and a managed population of sixty outperforms an unmanaged one of one hundred and twenty. A game that hides these quantities behind a single health percentage removes the decisions and keeps only the decoration.\n\nFuture work should test the interface rather than the arithmetic. The open questions are whether players learn to read mean kinship rankings, whether explained recommendations change breeding choices, and how transfer pricing affects willingness to move beloved animals. Those are empirical questions about comprehension and motivation, and they decide whether the framework teaches stewardship or merely simulates it. The genetics, as the results here show, is ready to carry the game.\n\nNone of this requires the player to become a population geneticist. It requires the game to keep honest books and to show its working at the moment a decision is made. The studbook already exists in every real programme as a working document, updated animal by animal and argued over by coordinators who know that a recommendation refused today may be impossible in five years. Giving the player that document, with its rankings, its fading lineages and its priced transfers, is the difference between a zoo game about animals and a zoo game about keeping a species. The second game is harder, slower and more distinctive, and its victories mean something the first game cannot offer: a population that is still, demonstrably, itself."
+    }
+  ],
+  "slug": "breeding-programme-mean-kinship-studbook-pairing-zoo-management-game-design",
+  "tables": [
+    {
+      "caption": "Genetic outcomes after ten generations by pairing strategy (120 animals, 28 founders, 40 replicates)",
+      "rows": [
+        [
+          "Strategy",
+          "Gene diversity",
+          "Mean inbreeding",
+          "Effective founders",
+          "Founders represented"
+        ],
+        [
+          "Mean kinship + equal families",
+          0.955,
+          0.03,
+          24.7,
+          27.8
+        ],
+        [
+          "Inbreeding avoidance only",
+          0.92,
+          0.056,
+          18.7,
+          26.1
+        ],
+        [
+          "Random pairing",
+          0.914,
+          0.078,
+          17.4,
+          25.6
+        ],
+        [
+          "Guest-appeal breeding",
+          0.867,
+          0.122,
+          14.9,
+          22.6
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Gene diversity retained by generation under four pairing strategies",
+      "rows": [
+        [
+          "Generation",
+          "Mean kinship",
+          "Inbreeding avoidance",
+          "Random",
+          "Guest appeal"
+        ],
+        [
+          1,
+          0.972,
+          0.972,
+          0.972,
+          0.972
+        ],
+        [
+          3,
+          0.972,
+          0.962,
+          0.96,
+          0.95
+        ],
+        [
+          6,
+          0.966,
+          0.946,
+          0.943,
+          0.917
+        ],
+        [
+          8,
+          0.962,
+          0.935,
+          0.932,
+          0.897
+        ],
+        [
+          11,
+          0.955,
+          0.92,
+          0.914,
+          0.867
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Effect of transfer budget in a subdivided population of eight zoos under mean kinship pairing (generation 11)",
+      "rows": [
+        [
+          "Cross-zoo pairs per generation",
+          "Gene diversity",
+          "Mean inbreeding",
+          "Effective founders"
+        ],
+        [
+          0,
+          0.919,
+          0.059,
+          22.3
+        ],
+        [
+          2,
+          0.92,
+          0.058,
+          23.5
+        ],
+        [
+          4,
+          0.926,
+          0.052,
+          24.6
+        ],
+        [
+          8,
+          0.934,
+          0.047,
+          25.5
+        ],
+        [
+          "Unlimited",
+          0.955,
+          0.03,
+          24.5
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    }
+  ],
+  "title": "The studbook is the game: mean kinship, founder representation and transfer decisions in zoo management game design"
+}

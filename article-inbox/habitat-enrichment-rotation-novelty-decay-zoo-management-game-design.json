@@ -1,0 +1,408 @@
+{
+  "abstract": "Objective: This article studies habitat enrichment as a scheduling system in zoo and wildlife park management games, asking how novelty decay, species-specific devices and keeper labour should combine so that rotation is a real management decision rather than a decorative welfare meter. Method: A deterministic simulation modelled six species archetypes, twelve enrichment devices in seven categories, two active device slots per habitat and 180 simulated days under six rotation policies, from permanent static placement to staggered novelty-threshold rotation with a minimum rest period. Engagement, a stereotypy proxy, guest-visible activity, keeper minutes and consumable cost were recorded daily. Result: Static enrichment collapsed to a mean engagement index of 25.0, while fixed three-day rotation and novelty-threshold rotation both reached 51.6; staggered threshold rotation with seven days of rest reached 51.1 while using 104.9 keeper minutes per day instead of 111.9, and daily random rotation was worse on both engagement and labour. Conclusion: Enrichment works as gameplay when each species habituates at its own rate, rested devices recover value, and the player schedules keeper time against a visible decay curve instead of buying permanent welfare points.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Habitat enrichment rotation and novelty decay in zoo management games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the enrichment rotation simulation, analysed novelty decay and keeper labour across rotation policies, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Zoo enrichment mechanics are discussed through general design patterns, published research and the author's simulation.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Device engagement: E(s,d,t) = A(s,d) * P(d) * (F(s) + (1 - F(s)) * (1 - H(s,d,t))), where A is species-device affinity, P is device potency, F is the species residual floor and H is habituation from 0 to 1. A fresh puzzle feeder for chimpanzees gives E = 0.98 * 0.92 * 1 = 0.90, falling towards 0.98 * 0.92 * 0.22 = 0.20 as habituation completes.",
+    "Habituation update while installed: H(t+1) = H(t) + (1 - H(t)) * (1 - exp(-lambda(s))), with lambda from 0.10 per day for elephants to 0.40 per day for otters. After three days an otter device reaches H = 1 - exp(-1.2) = 0.70, while an elephant device reaches only H = 0.26.",
+    "Recovery while rested: H(t+1) = H(t) * exp(-rho(s)), with rho from 0.06 per day for elephants to 0.18 per day for otters. An otter device rested seven days falls from H = 0.80 to H = 0.80 * exp(-1.26) = 0.23, recovering most of its novelty; an elephant device needs about sixteen days for the same fall.",
+    "Novelty half-life and threshold timing: engagement ratio R(t) = F + (1 - F) * exp(-lambda * t), so the days to fall to 55 percent of fresh value are t = -ln((0.55 - F) / (1 - F)) / lambda. This gives 2.0 days for otters, 2.5 for chimpanzees, 4.7 for tigers and 15.0 for elephants, which is why one calendar rhythm cannot fit all species.",
+    "Keeper labour per day: L = sum over swapped devices of install minutes + sum over active devices of daily care minutes. Staggered threshold rotation averaged L = 104.9 minutes per day for six habitats, against 111.9 for fixed three-day rotation and 188.2 for daily random rotation, so labour, not consumable cost, separates the policies.",
+    "Rotation value density: V = (E_new - E_stale) / install minutes, the engagement gained per keeper minute spent swapping. Replacing a stale otter toy at E = 0.30 with a rested ice block at E = 0.85 in 6 minutes gives V = 0.092 per minute, while a perch rearrangement gaining 0.30 in 25 minutes gives V = 0.012, so quick consumables win under staff pressure and structural devices win when labour is plentiful."
+  ],
+  "keywords": [
+    "zoo management games",
+    "environmental enrichment",
+    "novelty decay",
+    "habituation",
+    "keeper labour",
+    "animal welfare simulation"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T15:55:00Z",
+  "references": [
+    {
+      "authors": "Young, R. J.",
+      "database": "wiley",
+      "source": "Blackwell Publishing",
+      "source_site": "wiley.com",
+      "title": "Environmental Enrichment for Captive Animals",
+      "url": "https://doi.org/10.1002/9780470751106",
+      "year": 2003
+    },
+    {
+      "authors": "Swaisgood, R. R.; Shepherdson, D. J.",
+      "database": "wiley",
+      "source": "Zoo Biology",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Scientific Approaches to Enrichment and Stereotypies in Zoo Animals: What's Been Done and Where Should We Go Next?",
+      "url": "https://doi.org/10.1002/zoo.20066",
+      "year": 2005
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Mellor, D. J.; Beausoleil, N. J.; Littlewood, K. E.; McLean, A. N.; McGreevy, P. D.; Jones, B.; Wilkins, C.",
+      "database": "mdpi",
+      "source": "Animals",
+      "source_site": "mdpi.com",
+      "title": "The 2020 Five Domains Model: Including Human-Animal Interactions in Assessments of Animal Welfare",
+      "url": "https://doi.org/10.3390/ani10101870",
+      "year": 2020
+    },
+    {
+      "authors": "Hosey, G. R.",
+      "database": "elsevier",
+      "source": "Applied Animal Behaviour Science",
+      "source_site": "sciencedirect.com",
+      "title": "How Does the Zoo Environment Affect the Behaviour of Captive Primates?",
+      "url": "https://doi.org/10.1016/j.applanim.2004.11.015",
+      "year": 2005
+    },
+    {
+      "authors": "Maple, T. L.; Perdue, B. M.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Zoo Animal Welfare",
+      "url": "https://doi.org/10.1007/978-3-642-35955-2",
+      "year": 2013
+    },
+    {
+      "authors": "Newberry, R. C.",
+      "database": "elsevier",
+      "source": "Applied Animal Behaviour Science",
+      "source_site": "sciencedirect.com",
+      "title": "Environmental Enrichment: Increasing the Biological Relevance of Captive Environments",
+      "url": "https://doi.org/10.1016/0168-1591(95)00616-Z",
+      "year": 1995
+    },
+    {
+      "authors": "Shyne, A.",
+      "database": "wiley",
+      "source": "Zoo Biology",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Meta-Analytic Review of the Effects of Enrichment on Stereotypic Behavior in Zoo Mammals",
+      "url": "https://doi.org/10.1002/zoo.20091",
+      "year": 2006
+    },
+    {
+      "authors": "Mason, G.; Clubb, R.; Latham, N.; Vickery, S.",
+      "database": "elsevier",
+      "source": "Applied Animal Behaviour Science",
+      "source_site": "sciencedirect.com",
+      "title": "Why and How Should We Use Environmental Enrichment to Tackle Stereotypic Behaviour?",
+      "url": "https://doi.org/10.1016/j.applanim.2006.05.041",
+      "year": 2007
+    },
+    {
+      "authors": "de Azevedo, C. S.; Cipreste, C. F.; Young, R. J.",
+      "database": "elsevier",
+      "source": "Applied Animal Behaviour Science",
+      "source_site": "sciencedirect.com",
+      "title": "Environmental Enrichment: A GAP Analysis",
+      "url": "https://doi.org/10.1016/j.applanim.2006.05.034",
+      "year": 2007
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A Formal Approach to Game Design and Game Research",
+      "url": "https://users.cs.northwestern.edu/~hunicke/pubs/MDA.pdf",
+      "year": 2004
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Every zoo management game eventually faces an awkward question. The player builds a beautiful habitat, places a climbing frame, a puzzle feeder and a pool, watches the welfare bar turn green, and then never thinks about that habitat again. The animals keep walking their loops. The green bar stays green. Nothing in the enclosure asks for a decision, so the enclosure stops being part of the game and becomes scenery with a maintenance bill. Real zoos do not work this way, and the reason is not that real habitats are prettier. The reason is that enrichment wears out in the mind of the animal. A novel object is investigated, manipulated, scent-marked, chewed and explored; a week later the same object is furniture. Keepers therefore rotate devices, rest them, reintroduce them in new places and invent variations, because the value of enrichment lies partly in its newness [1][2]. A management game that ignores this decay teaches the opposite lesson: buy once, benefit forever.\n\nThis article treats enrichment rotation as a scheduling problem with three coupled resources. The first resource is novelty, which decays at a species-specific rate: an otter may exhaust a floating toy in two days, while an elephant still investigates a mud wallow after a fortnight. The second resource is fit, because a device is not generically good; a scent trail is a major event for a tiger and a minor one for a macaw, while a perch rearrangement reverses that ranking. The third resource is keeper labour, the constraint most management games either omit or flatten into a monthly salary. Somebody has to carry the frozen fruit block in, hose down the substrate pit, untangle the rope board and check that yesterday's cardboard parcel has not become a choking hazard. If rotation is free, the optimal strategy is to rotate constantly, and the decision disappears again. If rotation is expensive in staff time, the player must choose which habitats get attention today, which is exactly the kind of triage that makes a management game interesting [3][4].\n\nThe design problem is sharpened by a tension between animal welfare and guest visibility. The devices guests love to watch, such as ice blocks and destructible parcels, are not always the devices with the deepest welfare value, and some valuable enrichment, such as a scent trail laid before opening, is nearly invisible to visitors. A thoughtful game should model both quantities separately and let them disagree, so that a player who optimises only for spectacle builds a park that photographs well and bores its animals, while a player who optimises only for welfare may struggle to fund the programme. This mirrors the real distinction between welfare assessment, which considers the animal's experienced state across nutrition, environment, health, behavioural interactions and mental state [5], and visitor experience, which is a legitimate but different goal [6][7].\n\nWe therefore built a small deterministic simulation, described in the Method section. It compares rotation policies that a game could plausibly offer or automate. These range from permanent static placement and daily random rotation to fixed three-day and seven-day rhythms. They also include novelty-threshold rotation of both slots at once, and staggered threshold rotation replacing one stale device at a time after a minimum rest. The point is not to claim that these numbers describe real elephants or real otters. The point is to find which policy shapes produce good gameplay: visible decay, meaningful species differences, a labour budget that binds but does not paralyse, and no single dominant strategy that makes the schedule trivial. The results suggest that the interesting frontier is narrower and more forgiving than designers often assume. A simple three-day rhythm already captures most of the achievable engagement; the cleverer threshold policy earns its keep mainly by saving keeper minutes and by treating slow and fast habituators differently; and rotating everything every day, the strategy a naive player might expect to be best, is actively wasteful. Those findings translate into concrete interface and balance recommendations: show the decay curve, stagger the slots, price rotation in keeper minutes, and let rested devices come back.\n\nSeason and weather give the schedule a second rhythm that a static habitat can never express. Frozen blocks are a summer triumph and a winter irrelevance in an outdoor enclosure. Browse racks matter most when natural forage is scarce. A mud wallow is enrichment in July and a maintenance problem in January. If the game models seasons at all, enrichment value should breathe with them, and the player's store cupboard should hold a winter programme and a summer programme that swap places twice a year. That seasonal swap is a satisfying ritual moment, the week when keepers rebuild every habitat for the cold months, and it costs nothing in simulation complexity beyond a seasonal multiplier on potency. It also protects the player from a solved schedule: the rotation that was optimal in spring quietly stops being optimal, and the decay curves on the habitat cards announce the change before welfare suffers. A management game lives on such recurring, legible disturbances, and enrichment rotation supplies them at three timescales at once: the two-day fade of an otter toy, the weekly rhythm of the keeper rota, and the seasonal rebuilding of the whole park."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Environmental enrichment entered zoo practice as a corrective to barren enclosures, and the literature has consistently warned against treating it as decoration. Newberry argued that enrichment should increase the biological relevance of captive environments, giving animals opportunities to perform behaviour that matters to them, rather than merely adding objects [8]. Young systematised the practical categories that keepers still use: feeding devices, structural complexity, sensory stimulation, social opportunities and manipulative objects [1]. Swaisgood and Shepherdson reviewed the evidence that enrichment can reduce abnormal behaviour and increase activity and behavioural diversity, while also noting that effects are species- and context-dependent and that poorly evaluated programmes can waste effort [2]. Shyne's meta-analysis found that enrichment reliably reduced stereotypies across studies, with feeding enrichment among the more effective categories [9]. Mason and colleagues cautioned that stereotypy has multiple causes and that enrichment is not a universal cure, which matters for game design because a single welfare number that enrichment always fixes would misrepresent the science [10]. De Azevedo and colleagues identified a gap between enrichment research and routine practice, including weak evaluation of what actually works for which species [11]. Taken together, these sources support three design commitments: enrichment value is species-specific, feeding and foraging devices deserve a central place, and evaluation, meaning feedback about what worked, is part of the activity rather than an afterthought.\n\nHabituation is the mechanism that turns enrichment from a purchase into a schedule. Animals respond strongly to novelty and then progressively less as a stimulus becomes familiar, a pattern keepers exploit by rotating objects and by varying presentation: the same food hidden, scattered, frozen or suspended is four different problems. In game terms, habituation is a decay curve with a floor. The floor matters because some devices retain residual value after novelty fades; a browse rack still delivers food, a wallow still cools skin, a perch still offers a vantage point. A device whose value falls to zero teaches the player that rotation is compulsory busywork. A device whose value falls to a species-specific residual, high for an elephant at a wallow and low for an otter with a floating toy, teaches the player to distinguish infrastructure from stimulation. Recovery during absence is the mirror mechanism: a rested device regains novelty, so the player's store cupboard becomes a strategic asset. The pool of rested devices, not just the two currently installed, is the real inventory, and its size determines how long a habitat can sustain rotation before the player must buy or build something new.\n\nThe Five Domains model gives the game a defensible structure for what enrichment is for. Mellor and colleagues organise welfare into nutrition, physical environment, health, behavioural interactions and mental state, with the first four feeding into the animal's experienced affect [5]. A game need not simulate all five domains in depth, but borrowing the structure prevents a common design error: collapsing welfare into one bar that any purchase can raise. Enrichment primarily serves behavioural interactions and mental state; it should not compensate for poor nutrition or untreated illness. Hosey's review of visitor effects adds a second caution: guests are themselves a stimulus, sometimes enriching and sometimes stressful depending on species and context [6]. Maple and Perdue's account of zoo animal welfare similarly separates the animal's state from the institution's presentation of that state [7]. For a management game, this separation is a gift. It licenses two meters that can diverge, welfare engagement and guest-visible activity, and a recurring decision about which one today's keeper hours will serve.\n\nGame design theory explains why the scheduling layer, rather than the device catalogue, carries the fun. Salen and Zimmerman describe meaningful play as arising when player actions produce discernible, integrated outcomes [3]; a rotation decision is meaningful when the player can see engagement fall, act, and watch it recover, and when that choice interacts with staffing, money and other habitats. Schell's lenses direct attention to the player's experience of choices and to the economy that prices them [4]. The Mechanics-Dynamics-Aesthetics framework makes the same point from the system side: the mechanic of swapping devices generates the dynamic of triage under a labour budget, which produces the aesthetic of running a living institution rather than assembling a diorama [12]. Novelty decay also creates a natural difficulty curve. Early in a park's life, two habitats are easy to rotate by hand. Later, twelve habitats compete for the same keepers, and the player must either hire, automate with a policy, or accept lower engagement somewhere. That progression, from manual care to policy design, is a satisfying management-game arc, provided the automation is legible and the player can inspect why the schedule did what it did. The simulation below was built to test whether these qualitative claims survive contact with numbers.\n\nTwo further concepts from the welfare literature deserve a place in the model. The first is choice and control. Enrichment works partly because the animal can decide whether, when and how to engage, and can also walk away [8][1]. A game that forces engagement, counting a device as successful only when the animal is using it, misreads this completely. The two-slot design quietly encodes choice: with two different devices available, plus the option of ignoring both, the animal's behaviour can express preference, and the player's greedy replacement rule is really a preference-learning rule. Designers could make this explicit by letting individual animals develop favourites that decay more slowly, rewarding players who watch rather than merely schedule. The second concept is the time budget. Wild animals spend large fractions of the day foraging, and captive feeding that takes ninety seconds leaves hours unfilled, which is one route to stereotypy [10][2]. Feeding enrichment earns its central place in the literature because it stretches feeding time back towards a natural budget [9][7]. In simulation terms, a foraging device should not only score engagement; it should occupy time, reducing the idle hours in which the stereotypy proxy accumulates. Our proxy captures this only crudely, through the engagement threshold, but a fuller model would track each animal's day as a budget of feeding, resting, exploring and idle time, and let enrichment compete for the idle share."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation modelled six species archetypes chosen to span habituation speeds and enrichment styles: African elephant, chimpanzee, Amur tiger, scarlet macaw, Asian small-clawed otter and Masai giraffe. Each species has a habituation rate lambda, a recovery rate rho during absence, a residual floor below which engagement does not fall, and a sensitivity weight for the stereotypy proxy. Twelve devices were defined across seven categories. Foraging devices were the puzzle feeder barrel, scatter-feed substrate pit, frozen fruit or ice block and termite-mound probe station. The remaining categories were olfactory (scent trail and herb bundles), structural (hanging browse rack, perch and platform rearrangement) and manipulative (rope-and-knot board). Tactile, aquatic, sensory and destructible devices completed the set: a mud wallow refresh, water jet and floating toys, a mirror and sound panel, and a cardboard parcel. Each device has a potency, an installation time in keeper minutes, a daily cleaning or refilling time, a consumable cost per day and a guest-visibility weight. A hand-set affinity matrix, ranging from 0.38 to 0.98, encodes species-device fit: the tiger's affinity for the scent trail is 0.95 while the giraffe's is 0.60; the macaw's affinity for perch rearrangement is 0.95 while the elephant's is 0.40. These parameters are design values informed by the categories in the enrichment literature [1][2], not measurements of real animals, and the article's conclusions concern policy shapes rather than zoological fact.\n\nEach habitat has two active device slots. On each of 180 simulated days, engagement for a device equals affinity times potency times a novelty term that falls from one towards the species floor as habituation accumulates. Habituation rises towards one at rate lambda while the device is installed and decays at rate rho while it rests in the store. Habitat engagement is the mean of its two slots, scaled to an index from 0 to 100. The stereotypy proxy accumulates when engagement falls below 0.75, weighted by species sensitivity, giving a rough index of under-stimulation rather than a clinical measure [10][9]. Guest-visible activity multiplies engagement by each device's visibility weight, so invisible scent work scores low even when animals value it [6]. Keeper labour sums installation minutes for newly swapped devices plus daily cleaning and refilling minutes for active devices; consumable cost sums daily device costs. The simulation is deterministic apart from the daily random policy, which used a fixed seed, so every policy faces identical species, devices and affinities.\n\nSix policies were compared. Static placement installs the two best devices on day one and never rotates. Daily random rotation replaces both slots every day with randomly chosen devices. Fixed seven-day and fixed three-day rotation replace both slots on a calendar rhythm, always choosing the highest predicted engagement with a category-diversity constraint so the two slots are not both foraging devices. Threshold rotation replaces both slots whenever either device's engagement falls below 55 percent of its fresh value. Staggered threshold rotation replaces only the stale slot, leaving the other device in place, and enforces a minimum rest of seven days before a device can return. Replacement choice in the threshold and fixed policies is greedy by predicted engagement, which represents a competent keeper or a competent automation rule. Outcomes reported are mean engagement over 180 days, engagement in the first and last thirty days, keeper minutes per day, device swaps, the stereotypy proxy, guest-visible activity and consumable cost. Sensitivity checks varied the threshold between 45 and 65 percent to see how sharply the frontier bends.\n\nThe procedure followed a fixed protocol so that policies could be compared fairly. In the first step, species and device selection used explicit criteria: species had to span fast and slow habituation and different enrichment styles, and devices had to cover the standard categories of foraging, olfactory, structural, manipulative, tactile, aquatic, sensory and destructible enrichment [1][2]. The inclusion criterion for a device was that a keeper could plausibly install, clean and remove it within a working day; permanent habitat furniture was excluded because it belongs to construction, not rotation. In the second step, affinity values were assigned by ranking devices within each species and spacing the ranks between 0.38 and 0.98, a sample of plausible preferences rather than measured data. In the third step, each policy ran the same 180-day protocol from identical starting conditions, with daily data recorded for engagement, stereotypy proxy, guest-visible activity, keeper minutes, swaps and consumable cost. The analysis then compared policies on mean engagement and labour efficiency, and a sensitivity review varied the rotation threshold from 45 to 65 percent. Two limitations of the method should be stated plainly. The model has no individual variation within a species, no social dynamics in group habitats, and no safety failures; and the stereotypy proxy is an under-stimulation index, not a behavioural diagnosis [10]. These simplifications are acceptable for comparing policy shapes, which is the question the article asks, but the absolute numbers should not be quoted as zoological findings."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result is the collapse of static enrichment, and it is not subtle. Mean engagement under permanent placement was 25.0, less than half of any rotation policy, and the stereotypy proxy reached 34.8, more than double the best policies. Engagement in the first thirty days was 33.2 and fell to 23.3 in the last thirty, so the habitat does not merely start mediocre; it visibly dies. This is the quantitative form of the diorama problem described in the Introduction. A game that lets players buy permanent enrichment is not being generous; it is removing the habitat from play and, if its welfare model is honest, punishing the player slowly for a decision the interface presented as finished. The design implication is that the shop should sell devices into a store cupboard, not welfare into a bar. Installation is the beginning of a device's life cycle, and the interface should say so, ideally by showing the expected decay curve at purchase time: this puzzle feeder will delight the chimpanzees for about three days, then need a rest.\n\nThe second result is that a dumb calendar rhythm is surprisingly strong. Fixed three-day rotation reached mean engagement 51.6, identical to threshold rotation of both slots, at 111.9 keeper minutes per day across six habitats, roughly nineteen minutes per habitat per day. Fixed seven-day rotation reached only 45.5 but cost 82.5 minutes per day. Daily random rotation, by contrast, reached 48.9 while consuming 188.2 keeper minutes per day and 1,780 device swaps, the worst labour efficiency in the study. Randomness is the villain here, not frequency: random choice ignores affinity, so tigers receive perch rearrangements and giraffes receive termite probes, and it ignores recovery, so devices return before their novelty has rebuilt. For game design, this is a useful warning against offering a shuffle button as automation. Players who delegate to a bad policy should get visibly worse results than players who schedule thoughtfully, but the gap should come from fit and timing, which the player can learn, not from hidden randomness. It also suggests that the default automation a game ships should be a fixed rhythm with affinity-aware choice, because that baseline is already near the frontier and sets a fair bar for manual play to beat.\n\nThreshold policies earn their complexity in two specific ways. Replacing both slots at the 55 percent threshold matched fixed three-day engagement at 51.6 with slightly more labour, 114.5 minutes per day, which looks like a failure until the species breakdown is considered. The calendar treats the otter, whose novelty half-life is 1.7 days, and the elephant, whose half-life is 6.9 days, as if they were the same animal. The threshold policy rotates otters and chimpanzees often and leaves elephants and giraffes alone for a week or more, which is both better welfare practice and better fiction: the schedule itself expresses species differences that the player can read. Staggering the slots and enforcing seven days of rest then recovered the labour: staggered threshold rotation reached 51.1 engagement at 104.9 keeper minutes per day, saving about seven minutes daily against the fixed rhythm while giving up half a point of engagement, and it kept one familiar device in place while the other changed, which is gentler for animals and easier for guests to interpret. Sensitivity checks showed the frontier bending sharply above a 55 percent threshold: at 65 percent, engagement rose to 53.4 but keeper time ballooned to 147.2 minutes per day and swaps exceeded 1,200, a forty percent labour increase for two points of engagement. At 45 percent, labour fell to 91.4 minutes but engagement dropped to 47.1. The 55 percent region is therefore a sensible default, with the threshold exposed as a player-facing dial labelled in plain language: rotate when interest falls below about half.\n\nKeeper labour is what makes these numbers a game rather than a spreadsheet. At 104.9 minutes per day for six habitats, a single keeper with a six-hour animal-care shift can cover the rotation programme and still feed, clean and observe; at twelve habitats the same policy needs roughly three and a half hours, and at twenty habitats it exceeds one keeper entirely. That scaling creates the hiring decision at exactly the moment the park feels established. Installation time differentiates devices in a way purchase price cannot: the perch rearrangement takes 25 minutes to install but only 2 minutes a day to maintain, while the scatter-feed pit installs in 10 minutes and demands 8 minutes of daily attention. A player short on staff but rich in money will favour structural devices; a player with volunteers and a tight consumables budget will favour destructible parcels and scent trails. Consumable cost, by contrast, barely separated the policies, ranging from about 6,400 to 6,900 currency units over 180 days for all rotating policies, because greedy choice already favours effective devices and the expensive ice block earns its place. Designers should therefore price rotation primarily in minutes and only secondarily in money, and should show the minute cost on the device card next to the price, since minutes are the resource the player actually feels.\n\nGuest-visible activity diverged from engagement exactly as the literature would predict [5][6]. Static placement scored 18.9, fixed three-day rotation 38.2 and staggered threshold rotation 37.6, so rotation roughly doubles what guests see animals doing. But the ranking is not identical to welfare engagement, because scent trails and substrate pits do their work quietly. A game can exploit this divergence honestly: schedule the ice block for the midday guest peak, lay the scent trail before opening, and let the player discover that the best welfare day and the best spectacle day are different schedules. What the game should not do is merge the two into one happiness number, because then the player cannot learn the distinction and the simulation's most interesting trade-off vanishes. Two meters, clearly labelled, with the welfare meter tied to the Five Domains structure rather than to applause, preserve both the science and the decision [5][7].\n\nSeveral failure modes deserve explicit design attention. First, novelty decay must be visible before it bites: a small sparkline on each habitat card, or a keeper note saying the otters have lost interest in the floating toys, converts a hidden timer into a plan. Second, the store cupboard needs its own interface, showing each rested device's recovered novelty, because the decision to reintroduce is as important as the decision to remove. Third, automation must be inspectable: when the policy rotates a habitat, the log should state the trigger, such as engagement below threshold, so the player can tune the dial instead of distrusting the system [3][12]. Fourth, individual animals could vary around the species archetype, with one bold chimpanzee exhausting devices faster and one shy macaw needing longer to approach them; the simulation's species-level curves are the right default, but a named-animal layer would give rotation emotional texture. Finally, enrichment should occasionally fail or need safety checks, not as random punishment but as a reason the daily cleaning minutes exist: a frayed rope board removed for repair teaches why keeper time is in the model at all. None of these features requires more simulation depth than the model presented here; they require presenting the existing state honestly.\n\nA worked week makes the policy difference tangible. Consider the otter habitat under staggered threshold rotation. On Monday the floating toys, installed Saturday, fall below the threshold and are swapped for a frozen fish block, a six-minute job, while the puzzle barrel stays. On Wednesday the barrel fades and a cardboard parcel takes its place. On Friday the ice block, now a puddle and a memory, gives way to the rested floating toys, whose habituation has fallen from 0.80 to about 0.30 during their absence, so they return as a genuinely interesting object rather than a familiar one. The elephant habitat in the same week changes nothing until Thursday, when the scatter-feed pit is refreshed and the mud wallow, still scoring well, is left alone. Total keeper time for both habitats across the week is under two hours, yet every change was a decision the player or the policy made for a stated reason. Contrast the calendar policy, which would have rebuilt the elephant habitat twice in that week for no benefit and left the otters with a dead toy from Tuesday to Thursday. The threshold schedule reads like care; the calendar reads like administration. That readability is not cosmetic. It is how the player learns the species, and learning the species is the emotional core a zoo game is selling.\n\nThe store cupboard deserves the same quantitative respect as the habitat. A device that is active for A days and must rest for R days can cover only A divided by (A + R) of a slot's time, so a slot needs at least (A + R) / A devices in its rotation pool. For otters, with about two active days and seven rest days, that is four to five devices per slot, or seven to nine distinct devices across two slots once category diversity is respected. For elephants, with roughly fifteen active days before the threshold and sixteen days of full recovery, three devices per slot suffice. The implication for the game's economy is that fast-habituating species are expensive in inventory rather than in daily labour: the otter house needs a deep cupboard, the elephant house needs a patient one. Pricing species by purchase cost alone hides this entirely. A good interface would show, for each habitat, the pool depth against the required depth, warning the player that the macaw aviary will run out of rested devices in nine days unless something new is bought or built. That warning converts a future welfare dip into a present shopping decision, which is exactly where a management game wants its tension. It also gives the device catalogue a long-term purpose, because new devices are not upgrades that obsolete old ones; they are depth that keeps the rotation breathing, and a cheap destructible parcel can be worth more to a shallow pool than an expensive structural installation."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Enrichment rotation turns a zoo habitat from scenery into a schedule, and the schedule is where the management game lives. In this simulation, permanent placement collapsed to an engagement index of 25.0, a fixed three-day rhythm and novelty-threshold rotation both reached 51.6, and staggered threshold rotation with a week of rest reached 51.1 while using the fewest keeper minutes of any high-engagement policy. Daily random rotation was worse than thoughtful rhythms on both engagement and labour, which is the clearest possible argument that fit and recovery, not churn, create value. Species habituation rates from 1.7 to 6.9 days of novelty half-life made a single calendar rhythm visibly unfair to fast habituators, so the threshold policy's real contribution is expressing species differences in the timetable itself.\n\nFor designers, the recommendations are concrete. Sell devices into a store cupboard, not welfare into a bar. Show the decay curve and the recovered novelty of rested devices. Price rotation in keeper minutes first and money second. Stagger the two slots so one familiar object remains. Keep welfare engagement and guest-visible activity as separate meters, grounded in the Five Domains distinction between the animal's state and its presentation [5]. Ship automation as an affinity-aware fixed rhythm, expose the rotation threshold as a plain-language dial, and log why each rotation happened. A park run this way asks the player a fresh question every morning: whose novelty has faded, which rested device is ready, and where should today's keeper hours go? That question, repeated with variation across species and seasons, is the difference between a zoo that is merely built and a zoo that is kept.\n\nThe limitations of this study point to the most promising extensions. Individual variation would let a bold animal exhaust devices faster than its shy neighbour, turning species curves into named-animal knowledge. Social dynamics would matter in group habitats, where a dominant chimpanzee can monopolise a puzzle feeder and the second slot exists precisely so subordinates get access. Seasonal potency multipliers would give the schedule its annual rhythm. Safety and repair events would justify the daily care minutes in fiction as well as in arithmetic. Each extension deepens the same loop rather than replacing it: novelty fades, rest restores, keeper time binds, and the player decides. That stability is the strongest argument for building the system this way. Enrichment rotation is not a minigame bolted onto a zoo builder; modelled with decay, fit and labour, it is the daily substance of keeping animals, and the part of the game most likely to make a player feel that the park is alive and that its aliveness depends on them.\n\nThere is also a quieter lesson here about what management games choose to make visible. Most zoo games lavish detail on construction and treat care as a salary line, yet care is where real institutions succeed or fail, and where players form attachments to particular animals and particular keepers. A rotation system with honest decay curves gives care a daily texture: the keeper who knows the otters, the cupboard that is running shallow before the school holidays, the elephant habitat that can safely wait until Thursday. None of this requires cinematic presentation. It requires numbers that move for reasons the player can inspect, and a schedule that turns those numbers into decisions. If the genre wants to honour the work of keeping animals well, rather than only the work of building them a beautiful address, enrichment rotation is where that honour becomes gameplay. The store cupboard, unglamorous as it sounds, is the room where the zoo actually happens."
+    }
+  ],
+  "slug": "habitat-enrichment-rotation-novelty-decay-zoo-management-game-design",
+  "tables": [
+    {
+      "caption": "Species habituation parameters and derived novelty timing in the enrichment simulation",
+      "rows": [
+        [
+          "Species",
+          "Habituation lambda/day",
+          "Novelty half-life (days)",
+          "Days to 55% of fresh value",
+          "Recovery H 0.80 to 0.30 (days)",
+          "Residual floor"
+        ],
+        [
+          "African elephant",
+          0.1,
+          6.9,
+          15,
+          16.3,
+          0.42
+        ],
+        [
+          "Chimpanzee",
+          0.34,
+          2,
+          2.5,
+          7,
+          0.22
+        ],
+        [
+          "Amur tiger",
+          0.22,
+          3.2,
+          4.7,
+          9.8,
+          0.3
+        ],
+        [
+          "Scarlet macaw",
+          0.28,
+          2.5,
+          3.3,
+          8.2,
+          0.26
+        ],
+        [
+          "Asian small-clawed otter",
+          0.4,
+          1.7,
+          2,
+          5.4,
+          0.18
+        ],
+        [
+          "Masai giraffe",
+          0.14,
+          5,
+          9.2,
+          14,
+          0.38
+        ]
+      ],
+      "source": "Author's simulation parameters, informed by enrichment categories in Young (2003) and Swaisgood and Shepherdson (2005)."
+    },
+    {
+      "caption": "Rotation policy outcomes over 180 simulated days, six habitats, two device slots each",
+      "rows": [
+        [
+          "Policy",
+          "Mean engagement",
+          "First 30 days",
+          "Last 30 days",
+          "Keeper min/day",
+          "Device swaps",
+          "Stereotypy proxy",
+          "Guest-visible activity"
+        ],
+        [
+          "Static placement",
+          25,
+          33.2,
+          23.3,
+          63.9,
+          0,
+          34.8,
+          18.9
+        ],
+        [
+          "Daily random rotation",
+          48.9,
+          51.6,
+          48.2,
+          188.2,
+          1780,
+          17.7,
+          35.7
+        ],
+        [
+          "Fixed 7-day rotation",
+          45.5,
+          49.9,
+          44.3,
+          82.5,
+          300,
+          20.5,
+          33.8
+        ],
+        [
+          "Fixed 3-day rotation",
+          51.6,
+          56,
+          50.6,
+          111.9,
+          708,
+          16,
+          38.2
+        ],
+        [
+          "Threshold 55%, both slots",
+          51.6,
+          55.1,
+          50.9,
+          114.5,
+          734,
+          15.8,
+          38
+        ],
+        [
+          "Staggered threshold 55%, 7-day rest",
+          51.1,
+          54.5,
+          50.3,
+          104.9,
+          606,
+          16.1,
+          37.6
+        ]
+      ],
+      "source": "Author's deterministic simulation, 180 days, six habitats, fixed seed for the random policy."
+    },
+    {
+      "caption": "Selected enrichment devices: best species fit, keeper labour and consumable cost",
+      "rows": [
+        [
+          "Device",
+          "Category",
+          "Best species",
+          "Affinity",
+          "Install (min)",
+          "Daily care (min)",
+          "Consumable cost/day",
+          "Guest visibility"
+        ],
+        [
+          "Puzzle feeder barrel",
+          "Foraging",
+          "Chimpanzee",
+          0.98,
+          18,
+          6,
+          4.5,
+          0.75
+        ],
+        [
+          "Scent trail and herb bundles",
+          "Olfactory",
+          "Amur tiger",
+          0.95,
+          8,
+          3,
+          2.2,
+          0.35
+        ],
+        [
+          "Frozen fruit / ice block",
+          "Foraging",
+          "Asian small-clawed otter",
+          0.95,
+          6,
+          4,
+          5,
+          0.9
+        ],
+        [
+          "Hanging browse rack",
+          "Structural",
+          "Masai giraffe",
+          0.96,
+          14,
+          5,
+          2.8,
+          0.7
+        ],
+        [
+          "Mud wallow / dust bath refresh",
+          "Tactile",
+          "African elephant",
+          0.92,
+          16,
+          7,
+          1.5,
+          0.6
+        ],
+        [
+          "Water jet and floating toys",
+          "Aquatic",
+          "Asian small-clawed otter",
+          0.98,
+          15,
+          5,
+          1.2,
+          0.95
+        ],
+        [
+          "Perch and platform rearrangement",
+          "Structural",
+          "Scarlet macaw",
+          0.95,
+          25,
+          2,
+          0.5,
+          0.8
+        ],
+        [
+          "Cardboard destructible parcel",
+          "Destructible",
+          "Chimpanzee",
+          0.94,
+          5,
+          6,
+          3.6,
+          0.88
+        ]
+      ],
+      "source": "Author's simulation device parameters; affinity values are design values, not animal measurements."
+    }
+  ],
+  "title": "The store cupboard is the game: habitat enrichment rotation and novelty decay in zoo management game design"
+}

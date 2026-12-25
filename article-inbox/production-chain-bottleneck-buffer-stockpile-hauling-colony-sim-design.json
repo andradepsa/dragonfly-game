@@ -1,0 +1,278 @@
+{
+  "abstract": "Objective: This article designs production-chain bottlenecks, buffer stockpiles and hauling between stages for colony simulation and city-builder games, Method: An illustrative scenario model follows one bread chain, grain to flour to loaves, serving demand of 140 loaves per day. Two farms supply 180 grain per day, two cart haulers move 200 grain per day, one mill grinds 150 flour per day and two ovens bake 160 loaves per day, so the mill is the bottleneck at 93.3 percent utilisation. Buffers hold 600 grain, 420 flour and 70 loaves, equal to 4.0, 3.0 and 0.5 days of cover, with shelf lives of 60, 30 and 2 days. Results: Removing one hauler caps the whole chain at 100 loaves per day, a shortfall of 40, although no building changed. Upgrading the mill to 180 moves the bottleneck to the ovens at 160. A four-day mill stoppage against 560 loaves of demand leaves a 70-loaf shortfall, exactly closed by raising flour cover from 420 to 490. Doubling farm distance halves hauling to 100 per day with two haulers and requires a third. Conclusion: The contribution is a new model for chain diagnosis: show capacity, utilisation, days of cover and hauling trips together; buffer in the durable intermediate, not the perishable product.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Production chain bottlenecks buffer stockpiles and hauling in colony simulation games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative scenario model, analysed production-chain bottlenecks, buffer stockpiles and hauling capacity and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Production-chain rules are discussed through general design patterns and published research.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Chain throughput T = min(stage capacities). Baseline capacities are farms 180, hauling 200, mill 150 and ovens 160 units per day, so T = min(180, 200, 150, 160) = 150 loaves per day. Against demand of 140, headroom is 150 - 140 = 10 loaves per day, and the mill is the bottleneck.",
+    "Utilisation rho = planned throughput / stage capacity, with waiting factor rho / (1 - rho). The mill at planned 140 against capacity 150 gives rho = 140 / 150 = 0.933 and a waiting factor of 0.933 / 0.067 = about 14. After upgrading the mill to 180, rho = 140 / 180 = 0.778 and the factor falls to 0.778 / 0.222 = about 3.5.",
+    "Days of cover = buffer stock / daily use. Grain cover is 600 / 150 = 4.0 days at full milling rate, flour cover is 420 / 140 = 3.0 days of demand and bread cover is 70 / 140 = 0.5 days. Raising flour to 490 gives 490 / 140 = 3.5 days, and 490 flour plus 70 loaves equals the 560 loaves demanded over a four-day mill stoppage.",
+    "Hauling capacity H = haulers x load per trip x trips per day, where trips per day = floor(600 / round-trip minutes). Baseline: 2 x 10 x floor(600 / 60) = 2 x 10 x 10 = 200 grain per day. One hauler gives 100, and at double distance two haulers give 2 x 10 x floor(600 / 110) = 2 x 10 x 5 = 100, so a third hauler is needed to reach 150.",
+    "Safety stock SS = z x sigma x sqrt(L), where z is the service factor, sigma is daily demand standard deviation and L is lead time in days. With z = 1.65, sigma = 14 loaves and L = 4 days, SS = 1.65 x 14 x 2 = 46.2 loaves. The 420-flour buffer is therefore interruption insurance, roughly nine times the stock needed for ordinary demand variation."
+  ],
+  "keywords": [
+    "colony simulation",
+    "production chains",
+    "bottlenecks",
+    "buffer stockpiles",
+    "hauling",
+    "city builders"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T12:41:00Z",
+  "references": [
+    {
+      "authors": "Lee, H. L.; Padmanabhan, V.; Whang, S.",
+      "database": "informs",
+      "source": "Management Science",
+      "source_site": "pubsonline.informs.org",
+      "title": "Information distortion in a supply chain: the bullwhip effect",
+      "url": "https://doi.org/10.1287/mnsc.43.4.546",
+      "year": 1997
+    },
+    {
+      "authors": "Sterman, J. D.",
+      "database": "informs",
+      "source": "Management Science",
+      "source_site": "pubsonline.informs.org",
+      "title": "Modeling managerial behavior: misperceptions of feedback in a dynamic decision making experiment",
+      "url": "https://doi.org/10.1287/mnsc.35.3.321",
+      "year": 1989
+    },
+    {
+      "authors": "Kingman, J. F. C.",
+      "database": "cambridge university press",
+      "source": "Mathematical Proceedings of the Cambridge Philosophical Society",
+      "source_site": "cambridge.org",
+      "title": "The single server queue in heavy traffic",
+      "url": "https://doi.org/10.1017/S0305004100036094",
+      "year": 1961
+    },
+    {
+      "authors": "Axsäter, S.",
+      "database": "springer",
+      "source": "Springer International Publishing",
+      "source_site": "link.springer.com",
+      "title": "Inventory Control",
+      "url": "https://doi.org/10.1007/978-3-319-15729-0",
+      "year": 2015
+    },
+    {
+      "authors": "Nahmias, S.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "Perishable inventory theory: a review",
+      "url": "https://doi.org/10.1287/opre.30.4.680",
+      "year": 1982
+    },
+    {
+      "authors": "Bakker, M.; Riezebos, J.; Teunter, R. H.",
+      "database": "elsevier",
+      "source": "European Journal of Operational Research",
+      "source_site": "sciencedirect.com",
+      "title": "Review of inventory systems with deterioration since 2001",
+      "url": "https://doi.org/10.1016/j.ejor.2012.03.004",
+      "year": 2012
+    },
+    {
+      "authors": "Spearman, M. L.; Woodruff, D. L.; Hopp, W. J.",
+      "database": "taylor francis",
+      "source": "International Journal of Production Research",
+      "source_site": "tandfonline.com",
+      "title": "CONWIP: a pull alternative to kanban",
+      "url": "https://doi.org/10.1080/00207549008942761",
+      "year": 1990
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: a formal approach to game design and game research",
+      "url": "https://aaai.org/papers/ws04-04-001-mda-a-formal-approach-to-game-design-and-game-research/",
+      "year": 2004
+    },
+    {
+      "authors": "Mekler, E. D.; Brühlmann, F.; Tuch, A. N.; Opwis, K.",
+      "database": "elsevier",
+      "source": "Computers in Human Behavior",
+      "source_site": "sciencedirect.com",
+      "title": "Towards understanding the effects of individual gamification elements on intrinsic motivation and performance",
+      "url": "https://doi.org/10.1016/j.chb.2016.08.033",
+      "year": 2017
+    },
+    {
+      "authors": "Little, J. D. C.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "A proof for the queuing formula: L = lambda W",
+      "url": "https://doi.org/10.1287/opre.9.3.383",
+      "year": 1961
+    },
+    {
+      "authors": "Koivisto, J.; Hamari, J.",
+      "database": "elsevier",
+      "source": "International Journal of Information Management",
+      "source_site": "sciencedirect.com",
+      "title": "The rise of motivational information systems: a review of gamification research",
+      "url": "https://doi.org/10.1016/j.ijinfomgt.2018.10.013",
+      "year": 2019
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A colony simulation earns its tension when a full granary and an empty table can both be true at once. The player sees wheat stacked beside the fields, flour sacks by the mill door and settlers queueing at a bakery with nothing to sell, and the interesting question is not whether the colony owns enough food in total. It is where the food is, in what form, how fast it can change form, and who is available to carry it to the next building. A production chain turns those questions into geography. Grain must be harvested, hauled, milled, hauled again and baked before it becomes a meal, and every arrow between those verbs has a capacity of its own. When one arrow or one building runs slower than the rest, the whole settlement eats at that slower rate, however impressive the other stages look in isolation.\n\nThis is why chain design differs from a simple resource income. A city builder that credits timber, food or coin directly to a global stockpile teaches the player to compare totals. A colony simulation with local stockpiles teaches the player to compare rates and positions. The lumber camp may fell more logs than the sawmill can plank, the sawmill may outpace the carpenters, and the carpenters may stand idle because the only hauler is crossing the river with stone for a wall. None of those states is visible in a single inventory number. They become visible when each stage reports its input stock, output stock, daily capacity and waiting work, and when hauling is treated as a stage with workers, loads, trips and distance rather than as free teleportation between buildings that happen to be linked by a recipe.\n\nThe design problem is therefore threefold. First, the bottleneck must be legible: the player should be able to name the stage that limits throughput and predict what an upgrade will actually buy. Second, buffer stockpiles must be sized and placed deliberately, because a buffer before the bottleneck protects it from starvation, a buffer after it protects consumers from its stoppages, and a buffer of the wrong good merely rots in a larger warehouse. Third, hauling must scale with distance and load in a way that makes layout a real decision, so that moving a mill beside the farms or adding a cart path changes output by a calculable amount instead of triggering a hidden pathfinding tax. Supply-chain research shows that local decisions and delayed information amplify variability along a chain [1], and that people managing even a simple simulated chain misread feedback and over-order [2]; a game that hides its chain state will reproduce that confusion without the learning.\n\nThe bread chain used throughout this article is deliberately ordinary. Grain becomes flour, flour becomes loaves, and 140 settlers each expect one loaf per day. Ordinary is useful because every player already understands the direction of conversion and can therefore spend attention on rates rather than on lore. The same structure reappears as logs to planks to furniture, ore to ingots to tools, or raw herbs to dried bundles to medicine, with only the shelf life, load size and stage capacities changed. If the interface can explain why bread stopped, it can explain why chairs stopped, provided the underlying model exposes the same five quantities for every chain: stage capacity, utilisation at current demand, input and output stock, days of cover, and hauling capacity on each leg.\n\nA good chain also needs slack in the right places. A mill running at 93.3 percent of capacity to meet ordinary demand has almost no room to recover after rain, illness or a broken axle, so a one-day stoppage becomes a multi-day debt. A bakery with spare oven capacity, by contrast, can convert stored flour quickly once milling resumes. Buffers buy time, spare capacity buys recovery speed, and haulers buy movement; confusing those three currencies is the most common way chain games become frustrating. The player who builds a bigger warehouse when the real shortage is cart trips has spent resources without changing throughput, and the game owes that player a diagnosis before the purchase, not a famine afterwards.\n\nThis article develops that diagnosis as a design method. It first grounds bottlenecks, queues, buffers, perishability and pull control in operations research and game design. It then defines a numerical scenario with fixed capacities, buffers, shelf lives, cart loads and trip times, and works through upgrades, hauler loss, distance change and a four-day mill stoppage with consistent arithmetic. The aim is not to simulate an economy in full. It is to give designers a small set of numbers that can be shown on screen, tuned per difficulty, and checked by the player against the visible behaviour of carts, queues and stockpiles."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The starting point is that a serial chain cannot outrun its slowest stage. If farms supply 180 units per day, haulers move 200, a mill processes 150 and ovens bake 160, sustained throughput is 150, not the average of the four numbers and not the capacity of the building the player most recently upgraded. This bottleneck logic is elementary, yet games often obscure it by presenting each building's output as if it were independent income. A tooltip that says a farm produces 90 grain per day is true and still misleading when two farms feed one 150-per-day mill: the second farm adds resilience and stock, not 90 more loaves. Designers should therefore present capacity in chain context, showing each stage beside the demand it must serve and beside the stage that currently limits the line, so that an upgrade decision begins from the constraint rather than from the building catalogue.\n\nUtilisation sharpens the point. A stage asked to deliver 140 units against capacity 150 runs at 93.3 percent, leaving only 10 units per day of recovery margin. Queueing theory warns that waiting grows nonlinearly as utilisation approaches one: in the classic heavy-traffic result, the waiting factor scales with utilisation divided by one minus utilisation [3]. At 93.3 percent that factor is about 14, while at 77.8 percent, after a mill upgrade to 180, it falls to about 3.5.\n\nBuffers exist to decouple stages that fail at different times. A grain stockpile before the mill keeps the bottleneck grinding when harvest pauses; a flour stockpile after the mill keeps ovens baking when milling stops; a bread stockpile covers only the final gap before eating, and does so briefly because bread perishes. Inventory theory distinguishes cycle stock, which turns over in normal operation, from safety stock held against variability in demand or lead time [4]. The distinction matters for interface language. A target stockpile slider labelled in days of cover tells the player what protection is being bought, whereas a raw unit target hides whether 420 flour is generous or trivial. Four hundred and twenty flour against demand of 140 loaves per day is three days; the same number in a colony of 400 would be barely one day. Days of cover is the unit in which interruptions are experienced, so it should be the unit in which buffers are set, displayed and warned about.\n\nPerishability decides where in the chain the buffer should sit. Perishable-inventory research has long treated fixed lifetime and deterioration as central constraints rather than flavour [5], and reviews of deteriorating inventory show how strongly shelf life shapes optimal stock [6]. Grain that keeps for 60 days and flour that keeps for 30 can carry the colony's insurance; bread that keeps for 2 days cannot, however comforting a full bakery shelf looks. Holding the reserve as flour also preserves choice, because flour can become loaves on the day they are needed instead of ageing as finished bread. The general rule is to buffer in the most durable, most flexible intermediate form, close enough to the consumer that conversion and hauling can still happen inside the interruption window. A reserve of logs rather than finished chairs, or of ingots rather than finished tools, follows the same logic in chains where the finished good is bulky, specialised or quick to spoil.\n\nHauling is a production stage whose capacity is bought with labour and layout. Its throughput is haulers multiplied by load per trip multiplied by trips per day, and trips per day fall as round-trip time rises with distance, terrain, congestion and loading. Treating hauling this way makes a road, a bridge, a larger cart or a relocated stockpile into quantifiable capacity decisions. It also explains a familiar colony-simulation mystery: adding a third farm far from the mill can reduce bread output if its harvest monopolises the same two haulers and lengthens every route. Pull control offers a remedy for the opposite failure, overproduction. In a pull system, downstream consumption authorises upstream work, capping work in process instead of letting every stage produce at full rate into ever-growing piles [7]. A stockpile target with a simple rule, mill only while flour stock is below its target, is the colony-game version of that idea, and it frees haulers from moving grain that nobody needs yet.\n\nFinally, chain mechanics must remain readable as play. The mechanics-dynamics-aesthetics framework separates the rules a designer writes from the behaviour those rules produce and the experience that follows [8]; here the mechanics are capacities and cart trips, the dynamics are queues, starvation and recovery, and the desired experience is competent stewardship rather than helpless watching. Feedback should arrive while the player can still act, which also supports intrinsic motivation and performance when feedback elements are legible and well matched to the task [9]."
+    },
+    {
+      "title": "Method",
+      "text": "The scenario model is an illustrative design calculation, not a measurement of any shipped game. One colony of 140 settlers demands 140 loaves per day, one per settler, every day. The chain converts one grain into one flour and one flour into one loaf, with no conversion loss, so that capacity differences cannot hide inside recipe ratios. Two farms each supply 90 grain per day, for 180 in total. One mill grinds 150 flour per day. Two ovens each bake 80 loaves per day, for 160 in total. Planned production equals demand at 140 loaves per day, while maximum sustained throughput is the minimum stage capacity. Utilisation for each stage is planned throughput divided by that stage's capacity, which makes the mill the most heavily loaded stage at 140 divided by 150, or 93.3 percent, ahead of the ovens at 87.5 percent, hauling at 70.0 percent and farming at 77.8 percent.\n\nHauling is modelled on the farm-to-mill leg, the long leg of the chain. Each hauler pushes a hand cart carrying 10 grain. The working day is 600 minutes. A round trip on the baseline route takes 60 minutes including loading and unloading, so one hauler completes 10 trips and moves 100 grain per day. Two haulers move 200 grain per day, comfortably above the mill's 150, and complete 20 loaded trips per day between them to deliver the 140 grain actually needed, with capacity for six further trips. The short mill-to-bakery leg is assumed not to bind in the baseline. When farm distance doubles, the round trip rises to 110 minutes, ten minutes of handling plus one hundred minutes of travel, so each hauler completes five full trips in 600 minutes and moves 50 grain per day. Partial trips are not credited, because a cart that returns after the working day does not feed that day's milling.\n\nBuffers are set as target stockpiles at three points. The grain stockpile before the mill holds 600 grain, which is 4.0 days of mill input at full grinding rate and about 4.3 days at planned use of 140 per day. The flour stockpile after the mill holds 420 flour, exactly 3.0 days of demand. The bread shelf holds 70 loaves, 0.5 days of demand. Shelf lives are 60 days for grain, 30 days for flour and 2 days for bread, with oldest stock consumed first. These values are chosen so that the durable intermediate, flour, carries most of the insurance, while bread cover is deliberately thin. A safety-stock check uses daily demand variability with standard deviation 14 loaves, a four-day replenishment lead time and a service factor of 1.65, giving about 46 loaves of safety stock against demand variation alone; the much larger flour buffer is therefore justified by supply interruption, not by ordinary appetite fluctuation, and the article keeps those two reasons separate.\n\nFive comparisons are worked from the same baseline. First, one hauler is reassigned, leaving a single cart on the farm-to-mill leg. Second, the mill is upgraded from 150 to 180 flour per day. Third, that upgrade is combined with a third oven, raising baking capacity from 160 to 240 loaves per day. Fourth, the farms are placed at double distance, with two haulers and then with three. Fifth, the mill stops completely for four days while demand continues, starting from full target buffers of 420 flour and 70 loaves, and the same stoppage is recalculated with flour cover raised to 490. Each comparison reports maximum sustained throughput, surplus or shortfall against demand of 140, and the identity of the new bottleneck, because a change that raises throughput without moving the constraint has a different design meaning from one that merely relocates it.\n\nSeveral simplifications are stated so the arithmetic can be checked. Weather enters only through the stoppage scenario, and settlers eat the same amount until bread runs out. Spoilage is treated through shelf life and first-in-first-out consumption rather than a daily percentage loss, which matches how many colony games present expiry.\n\nThe evaluation criteria are design criteria. A chain state is legible if the player can identify the bottleneck stage, its utilisation, the days of cover at each buffer and the hauling capacity of each leg from one screen. It is recoverable if spare capacity after an interruption can rebuild buffers in a stated number of days. It is layout-sensitive if moving a building changes trips per day and therefore throughput by a visible amount. And it is honest if an upgrade that does not raise chain throughput says so before purchase, for example by warning that a third farm adds stock and resilience while the mill still limits loaves to 150 per day. These criteria turn the scenario numbers into interface and tuning recommendations in the discussion that follows. The procedure follows a closed protocol in four steps: selection of one representative chain, specification of every data input from the stated capacities, analysis of the five scenarios, and a final step to compare each result against the design criteria below. No external data source was searched and no sample was drawn, because the method is a reproducible calculation whose source parameters are fully stated here, following standard safety-stock practice [4]."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The baseline chain already contains its main lesson. Farms can supply 180 grain per day, haulers can move 200, ovens can bake 160, yet the colony can sustain at most 150 loaves per day because the mill grinds 150 flour. Against demand of 140, the whole system has only 10 loaves per day of headroom, and that headroom belongs to the mill alone. Every other stage looks comfortable in isolation, which is exactly why a building-by-building interface misleads. The farm panel can truthfully report surplus grain, the bakery panel can truthfully report idle oven time, and the colony can still be one broken millstone away from hunger. The chain view must therefore lead with the constraint: mill, 150 per day, 93.3 percent utilised, 10 per day of recovery margin. Once that sentence is on screen, the player's next decision is informed whether they choose to upgrade the mill, accept the risk, or spend the same resources on buffer stock instead.\n\nUtilisation also explains why the baseline feels fragile even while it succeeds. At 93.3 percent, the queueing waiting factor of utilisation over one minus utilisation is about 14, so small disturbances at the mill produce disproportionate queues of grain carts and waiting bakers [3]. The colony does not need a stochastic simulation to show this; it needs a utilisation bar that changes colour well before 100 percent and a recovery estimate that divides any backlog by spare capacity. If a one-day mill stoppage creates a 140-flour debt and spare milling capacity is only 10 per day, rebuilding the flour buffer takes fourteen days of otherwise perfect operation. That single derived number, days to recover, communicates fragility better than any warning icon. It also gives difficulty tuning a clean dial: easier settings can cap ordinary demand near 75 percent of bottleneck capacity, while harsher settings push toward 90 percent and let interruptions echo for weeks.\n\nRemoving one hauler shows why transport must be drawn as a stage and not as a line. With a single cart moving 10 grain on each of 10 trips, farm-to-mill hauling capacity falls from 200 to 100 grain per day, and sustained bread output falls to 100 loaves, a shortfall of 40 per day or 28.6 percent of demand. No building was demolished, no recipe changed and the granary may still be full, yet forty settlers go without bread each day. In play this failure often looks like lazy workers or broken pathfinding, because the visible symptom is an idle mill beside a distant pile of grain. The interface cure is to list hauling legs beside buildings in the chain panel, with haulers assigned, load size, round-trip minutes, trips completed yesterday and capacity per day. A leg running at 140 percent of its capacity, asked to move 140 grain with capacity for 100, should be flagged as the bottleneck in the same language used for the mill.\n\nDistance turns the same arithmetic into a layout decision. When the farms sit twice as far away, the round trip lengthens from 60 to 110 minutes and each hauler completes five trips instead of ten, moving 50 grain per day instead of 100. Two haulers now move exactly the 100 grain per day that one hauler moved on the short route, so the distant colony needs a third hauler to reach 150 and feed the mill at full rate. That third worker is the price of the fertile distant soil, stated in labour rather than hidden in travel time. Roads, bridges, carts with larger loads and intermediate stockpiles all enter through the same formula: anything that shortens round-trip minutes or raises load per trip raises hauling capacity, and the player can compare a road that cuts ten minutes from the trip with a third hauler who adds fifty grain per day. Layout stops being decoration and becomes capacity planning with a visible exchange rate.\n\nUpgrading the mill from 150 to 180 flour per day is satisfying precisely because the bottleneck moves. Chain throughput rises only to 160, the capacity of the two ovens, not to 180, and the new headroom over demand is 20 loaves per day. Mill utilisation at planned production falls to 77.8 percent and its waiting factor to about 3.5, so queues at the mill largely disappear, while oven utilisation rises to 87.5 percent and bakers become the stage to watch. A well-designed upgrade tooltip would say exactly that before purchase: loaves per day 150 to 160, bottleneck moves to bakery. Without that sentence, the player pays for 30 units of milling and receives 10 units of bread, and reasonably feels cheated. With it, the same purchase reads as a deliberate first step, and the follow-up decision, a third oven, is already framed.\n\nAdding the third oven completes the pattern and exposes the next constraint. Baking capacity rises to 240, milling is 180, hauling is 200 and farming is 180, so sustained throughput becomes 180 loaves per day, limited jointly by farms and mill. Headroom over demand is now 40 per day, enough to rebuild a one-day flour debt in three and a half days, and the colony could feed forty additional settlers before the chain binds again. Notice that the third oven alone, without the mill upgrade, would have added nothing at all, because the mill would still cap output at 150. Sequence matters in chain investment, and the game can teach sequencing by always naming the current bottleneck and the gain from relieving it. This is also where pull control becomes valuable: with capacity well above demand, stages should work to target stockpiles rather than flat out, or the colony will bury itself in flour while haulers neglect timber and stone [7].\n\nBuffer placement decides how the four-day mill stoppage feels. Starting from target stocks, the colony holds 420 flour and 70 loaves when milling stops. Demand over four days is 560 loaves. The ovens can bake the 420 flour into loaves and the shelf adds 70, for 490 loaves in total, leaving a shortfall of 70 loaves, exactly half a day of demand, concentrated on the final day if consumption is even. Raising the flour target from 420 to 490, from 3.0 to 3.5 days of cover, closes the gap exactly: 490 flour plus 70 loaves equals 560. The extra insurance is 70 units of a good that keeps for 30 days and sits one short hauling leg from the ovens. Compare the alternative of holding the same insurance as bread. Seventy extra loaves would double the bread shelf to 140, but bread keeps only 2 days, so a reserve baked in advance would expire before a stoppage that began later in the week, and in normal operation the shelf would constantly churn near expiry. The durable intermediate is simply the cheaper place to store time.\n\nThe grain buffer plays a different role and should not be confused with the flour buffer. Six hundred grain before the mill, 4.0 days at full grinding rate, protects the bottleneck from harvest interruptions and lets milling continue while fields are rained out or farm workers are reassigned. It does nothing during a mill stoppage itself, because grain cannot be eaten as loaves and the broken stage sits between the stockpile and the table. Players often respond to any food scare by enlarging the granary, since grain is the most visible stock. The chain panel should therefore show cover by position: days the bottleneck can keep working from upstream stock, and days consumers can keep eating from downstream stock. Those are different numbers answering different fears. In the baseline they are 4.0 days upstream and 3.5 days downstream counting flour and bread together, and a designer can tune each against the interruption types the game actually generates, harvest failure upstream and breakdown or siege downstream.\n\nPerishability also disciplines normal production, not only emergencies. If the ovens baked at their full 160 loaves per day against demand of 140, the surplus 20 loaves per day would accumulate on a shelf where bread keeps for 2 days. With oldest loaves eaten first, the shelf would stabilise only by wasting roughly the daily surplus once the two-day window filled, converting flour, fuel and baker labour into compost. The correct rule is to bake to a bread target, here 70 loaves, and let oven idle time be a sign of health rather than inefficiency. The same logic applies upstream with longer fuses: milling to a flour target of 420 and harvesting to a grain target of 600 prevent slow spoilage and free labour. Stockpile targets expressed in days of cover make this behaviour legible, because the player sets three days of flour rather than memorising that 420 is the right number for this population and will be wrong after the next wave of settlers arrives [4].\n\nSafety stock calculations keep buffer sizes honest about which risk they cover. Ordinary demand variation with standard deviation 14 loaves over a four-day lead time needs only about 46 loaves of safety stock at a service factor of 1.65. The 420-flour buffer is roughly nine times that, so it is clearly interruption insurance, not appetite smoothing. Naming the purpose matters for tuning: if the game never stops a mill for more than a day, a 3.5-day flour buffer is dead weight and the target should fall; if sieges routinely cut the farms for a week, even 490 flour is thin and grain cover becomes the binding reserve. Designers should generate interruptions whose length distribution matches the buffer decisions they ask players to make, and should show the last interruption's length in the stockpile panel. Otherwise players either hoard without limit, because the game has taught them that disaster is unbounded, or hold nothing, because buffers have never visibly saved them.\n\nThe timber chain shows that none of this is specific to food. Suppose a lumber camp fells 120 logs per day, a sawmill cuts 90 planks, carpenters need 70 planks per day for furniture and construction, and haulers move 80 logs per day from a distant forest. The bottleneck is hauling at 80, not the sawmill, and a second sawmill would add nothing until a cart path or an extra hauler raised log movement above 90. Logs keep far longer than planks in some settings and worse in others, so the buffer question, hold logs at the camp, planks at the sawmill or finished chairs at the workshop, again turns on shelf life, bulk and flexibility. Planks serve many recipes, chairs serve one, so the intermediate buffer preserves options. A single chain interface that reports capacity, utilisation, cover and hauling for bread and timber alike lets skills transfer between industries, which is how a colony game builds mastery instead of a pile of unrelated minigames [8][9].\n\nInformation design is where these numbers either become play or remain spreadsheet. Each chain deserves one panel, reachable by clicking any building in it, showing stages in order with capacity per day, utilisation bar, input and output stock in days of cover, and the hauling leg between stages with assigned haulers and trips yesterday. The bottleneck stage and any leg above 90 percent utilisation are highlighted, and hovering an upgrade previews the new chain throughput and the new bottleneck. Alerts should name the binding quantity and the cheapest lever: flour cover below one day, mill is the bottleneck, or hauling capacity 100 against need 140. Such alerts respect the player's time because they arrive with a diagnosis attached.\n\nSeveral failure modes deserve explicit guards. A stockpile with no maximum invites haulers to spend the whole game topping up grain while other chains starve, so every target needs a cap and hauling jobs should be generated by deficit below target, not by the mere existence of goods at a source. A bottleneck building with no upstream buffer starves in short gaps and wastes its expensive capacity, so new bottleneck upgrades should suggest a matching buffer. A perishable finished good with a large target creates silent waste, so the interface should warn when days of cover exceed shelf life, as bread cover above 2.0 days necessarily would. And a chain whose demand exceeds maximum throughput, 140 loaves demanded from a 100-loaf hauling leg, should say so in plain language with the daily shortfall, rather than letting settlers discover it at dinner. Each guard is a sentence the game can generate from numbers it already tracks.\n\nThe broader claim is that bottlenecks, buffers and hauling form one design object, not three. Capacity decides the rate, buffers decide how long a rate mismatch can be tolerated, and hauling decides whether stock and stage ever meet. Tuning any one in isolation produces the familiar pathologies: fast buildings behind slow carts, huge warehouses of the wrong good, and reserves that expire before the crisis they were meant for. Tuning them together, and showing the player the same five quantities the designer tuned, produces a colony whose failures are instructive. When bread stops, the player can point to the mill at 93.3 percent, the flour cover at 3.0 days or the single cart moving 100 grain, and the next action follows from the diagnosis."
+    },
+    {
+      "title": "Conclusion",
+      "text": "A production chain in a colony simulation or city builder should be designed and displayed as a sequence of rates, stocks and journeys. In the bread chain examined here, farms supply 180 grain per day, two haulers move 200, the mill grinds 150 and ovens bake 160 against demand of 140 loaves, so the mill is the bottleneck at 93.3 percent utilisation with only 10 loaves per day of recovery margin. That one sentence predicts the colony's behaviour better than any inventory total. It explains why a third farm adds resilience rather than bread, why a mill upgrade to 180 raises output only to the ovens' 160, and why a third oven is worthless until milling has been relieved. Naming the bottleneck, and renaming it whenever investment moves it, is the first obligation of chain design.\n\nBuffers buy time, and the article's arithmetic shows where that time should be stored. Six hundred grain gives 4.0 days of milling cover upstream, 420 flour gives 3.0 days of eating cover downstream, and 70 loaves add half a day more. Against a four-day mill stoppage demanding 560 loaves, those stocks supply 490 and leave a 70-loaf shortfall; raising flour cover to 490, or 3.5 days, closes the gap exactly. Holding the reserve as flour rather than bread exploits shelf lives of 30 days against 2, and preserves the choice of when to bake. The general rule is to buffer in the most durable and flexible intermediate form, express every target in days of cover so it scales with population, and warn whenever cover exceeds shelf life. Safety stock against ordinary demand variation, about 46 loaves in this scenario, should be distinguished from interruption insurance, so that buffer sizes can be tuned against the disturbances the game actually generates [5][6][4].\n\nHauling deserves the same status as any building. One cart carrying 10 grain on 10 trips moves 100 grain per day and caps the entire chain at 100 loaves, a shortfall of 40, although every building is intact. Doubling farm distance lengthens the round trip from 60 to 110 minutes, halves each hauler to five trips and 50 grain per day, and forces a third hauler to feed the mill. Roads, bridges, larger carts and relocated stockpiles are therefore capacity purchases with calculable returns, and hauling legs belong in the chain panel beside mills and ovens, with assigned workers, load, trip time and daily capacity. Pull rules, producing only to a stockpile target, keep that hauling labour from being spent on goods nobody needs yet [7].\n\nFor designers, the practical checklist is short. Show stage capacity, utilisation, input and output cover, and hauling capacity on one screen per chain. Preview every upgrade as a change in chain throughput and bottleneck identity, not only in building output. Set stockpile targets in days of cover, cap them, generate hauling jobs from deficits, and alert with a diagnosis and a lever rather than a bare shortage. Tune difficulty through utilisation headroom, shelf life, cart load, distance and interruption length, while keeping the numbers visible at every difficulty. Queueing and inventory research supply the underlying discipline, that waiting explodes near full utilisation and that stock must be sized against variability and lifetime [10][3][4]; game design research supplies the reason to expose it, that legible feedback is what turns mechanics into mastery [8][11][9].\n\nThe colony that results fails instructively. When bread stops, the player can trace the chain from a full granary to a starved mill to a single overloaded cart path, or from a broken millstone to flour cover counting down from 3.0 days, and each diagnosis points at a different remedy: another hauler, a shorter road, a larger flour target, a mill upgrade sequenced before a third oven. Bottlenecks, buffer stockpiles and hauling are not three systems to be balanced separately. Together they are the geography of production, and a game that lets the player read that geography at a glance will make even an empty bakery shelf feel like a problem with a name, a number and a next step.\n\nThese recommendations are testable in playtesting without new instrumentation. Give players a colony whose bread has stopped for one of three seeded reasons, a single hauler, a mill at 93.3 percent utilisation or flour cover below one day, and measure whether they name the binding stage before spending resources. Track how often upgrades are bought for non-bottleneck buildings, how much bread expires against the 70-loaf target, and how many days pass between an interruption and rebuilt cover. If players can point along the chain and state the limiting number, the design is working; if they enlarge the granary for every failure, the panel, not the player, needs revision. That diagnostic test, repeated for timber, tools and medicine chains, is the natural next step for this design."
+    }
+  ],
+  "slug": "production-chain-bottleneck-buffer-stockpile-hauling-colony-sim-design",
+  "tables": [
+    {
+      "caption": "Baseline bread chain: stage capacity, utilisation at demand of 140 loaves per day, buffer stock, days of cover and shelf life",
+      "rows": [
+        [
+          "Stage",
+          "Capacity (units/day)",
+          "Utilisation at 140 (%)",
+          "Buffer stock (units)",
+          "Days of cover",
+          "Shelf life (days)"
+        ],
+        [
+          "Farms (grain supply)",
+          180,
+          77.8,
+          600,
+          4,
+          60
+        ],
+        [
+          "Hauling farm to mill (2 carts)",
+          200,
+          70,
+          0,
+          0,
+          0
+        ],
+        [
+          "Mill (flour)",
+          150,
+          93.3,
+          420,
+          3,
+          30
+        ],
+        [
+          "Ovens (loaves)",
+          160,
+          87.5,
+          70,
+          0.5,
+          2
+        ],
+        [
+          "Demand (loaves eaten)",
+          140,
+          100,
+          0,
+          0,
+          0
+        ]
+      ],
+      "source": "Author's illustrative scenario model; parameters stated in the Method section. Grain cover uses full milling rate of 150 per day; flour and bread cover use demand of 140 per day."
+    },
+    {
+      "caption": "Scenario comparisons from the baseline: maximum sustained throughput, surplus or shortfall against demand of 140 loaves per day, and the binding bottleneck",
+      "rows": [
+        [
+          "Scenario",
+          "Throughput (loaves/day)",
+          "Surplus or shortfall vs 140",
+          "Bottleneck"
+        ],
+        [
+          "Baseline: 2 haulers, mill 150, ovens 160",
+          150,
+          10,
+          "Mill"
+        ],
+        [
+          "One hauler reassigned",
+          100,
+          -40,
+          "Hauling farm to mill"
+        ],
+        [
+          "Mill upgraded to 180",
+          160,
+          20,
+          "Ovens"
+        ],
+        [
+          "Mill 180 plus third oven (240)",
+          180,
+          40,
+          "Farms and mill"
+        ],
+        [
+          "Farms at double distance, 2 haulers",
+          100,
+          -40,
+          "Hauling farm to mill"
+        ],
+        [
+          "Farms at double distance, 3 haulers",
+          150,
+          10,
+          "Mill"
+        ],
+        [
+          "Four-day mill stoppage, flour 420 plus bread 70 (average supply)",
+          122.5,
+          -17.5,
+          "Mill stoppage; 70-loaf total shortfall"
+        ],
+        [
+          "Four-day mill stoppage, flour 490 plus bread 70 (average supply)",
+          140,
+          0,
+          "None; buffers exactly cover demand"
+        ]
+      ],
+      "source": "Author's illustrative scenario model; stoppage rows average total buffer supply over the four days against demand of 560 loaves."
+    }
+  ],
+  "title": "Bottlenecks, buffer stockpiles and hauling in colony simulation production chains"
+}

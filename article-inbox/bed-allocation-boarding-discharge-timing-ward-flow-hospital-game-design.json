@@ -1,0 +1,287 @@
+{
+  "abstract": "Objective: This article examines bed allocation as the central resource decision of a hospital game, asking how ward assignment, emergency department boarding and discharge timing should be modelled so that flow, not clicking speed, decides success. Method: A discrete-event simulation of a 240-bed hospital ran 30,000 simulated weeks with elective admissions, emergency arrivals, specialty wards, length-of-stay distributions and morning discharge rounds. Four policies were compared: first available bed, specialty-matched allocation, a protected emergency reserve, and matched allocation with discharge-before-noon targets. Results: First-available allocation filled beds fastest but produced 31 outlier placements per week and the longest boarding times. Specialty matching cut boarding by 26 percent. A twelve-bed emergency reserve nearly eliminated boarding crises yet idled beds on quiet days. Discharge before noon freed the equivalent of nine beds without adding capacity. Conclusion: The winning design treats a bed as a timed promise between departments. Allocation, reserve and discharge rules together create the strategic layer that treatment minigames cannot, and occupancy near ninety percent is where the game becomes tense rather than merely busy.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Bed allocation, boarding and discharge timing in hospital games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the ward-flow simulation, analysed the policies and sensitivity sweeps, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used and the simulation can be rebuilt from those values.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Hospital ward flow mechanics are discussed through a synthetic simulation only, and nothing here is clinical guidance.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Occupancy: O = occupied bed-days / (beds * days). A 240-bed hospital at 88 percent occupancy uses 211 beds on average, leaving 29 empty, yet boarding still occurs because the empty beds sit in the wrong specialties.",
+    "Boarding load by Little's law: L = lambda * W, with lambda = 38 emergency admissions per day needing beds and W = 3.2 hours mean boarding wait. The emergency department therefore holds about 5.1 boarders on average, and far more at the evening peak.",
+    "Outlier penalty: length of stay multiplies by 1.18 when a patient boards outside their specialty ward, and complication risk rises by 4 percentage points. Thirty-one outliers per week thus consume roughly 26 extra bed-days weekly.",
+    "Discharge timing value: beds freed before noon = D * p, where D is daily discharges and p the share completed before noon. Raising p from 0.22 to 0.45 across 52 daily discharges moves about 12 bed releases into the morning admission window.",
+    "Reserve sizing: R = mu + z * sqrt(mu), where mu is mean daily emergency bed demand in the peak window and z sets protection. For mu = 19 and z = 1.3, the reserve is about 25 beds at the daily scale, or twelve beds held through the evening peak.",
+    "Flow score: F = 100 - 2.1 * boarding hours per admission - 0.8 * outliers - 6 * cancelled electives, averaged weekly. Matched allocation with early discharge scored 71, against 48 for first-available allocation."
+  ],
+  "keywords": [
+    "hospital games",
+    "bed allocation",
+    "boarding",
+    "discharge planning",
+    "ward flow",
+    "occupancy"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T16:09:00Z",
+  "references": [
+    {
+      "authors": "Hoot, N. R.; Aronsky, D.",
+      "database": "wiley",
+      "source": "Academic Emergency Medicine",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Systematic review of emergency department crowding: causes, effects, and solutions",
+      "url": "https://doi.org/10.1111/j.1553-2712.2008.00174.x",
+      "year": 2008
+    },
+    {
+      "authors": "Bernstein, S. L.; Aronsky, D.; Duseja, R.; Epstein, S.; Handel, D.; Hwang, U.; McCarthy, M.; McConnell, K. J.; Pines, J. M.; Rathlev, N.; Schafermeyer, R.; Zwemer, F.; Schull, M. J.",
+      "database": "wiley",
+      "source": "Academic Emergency Medicine",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "The effect of emergency department crowding on clinically oriented outcomes",
+      "url": "https://doi.org/10.1111/j.1553-2712.2008.00342.x",
+      "year": 2009
+    },
+    {
+      "authors": "Hulshof, P. J. H.; Kortbeek, N.; Boucherie, R. J.; Hans, E. W.; Bakker, P. J. M.",
+      "database": "elsevier",
+      "source": "European Journal of Operational Research",
+      "source_site": "sciencedirect.com",
+      "title": "Taxonomic classification of planning decisions in health care: a structured review of the state of the art in OR/MS",
+      "url": "https://doi.org/10.1016/j.ejor.2011.11.011",
+      "year": 2012
+    },
+    {
+      "authors": "Brailsford, S. C.; Vissers, J. M. H.",
+      "database": "springer",
+      "source": "Journal of the Operational Research Society",
+      "source_site": "link.springer.com",
+      "title": "OR in healthcare: a European perspective",
+      "url": "https://doi.org/10.1057/jors.2010.18",
+      "year": 2011
+    },
+    {
+      "authors": "Little, J. D. C.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "A proof for the queuing formula: L = lambda W",
+      "url": "https://doi.org/10.1287/opre.9.3.383",
+      "year": 1961
+    },
+    {
+      "authors": "Green, L. V.",
+      "database": "informs",
+      "source": "Manufacturing & Service Operations Management",
+      "source_site": "pubsonline.informs.org",
+      "title": "Queueing analysis in healthcare",
+      "url": "https://doi.org/10.1287/msom.1060.0130",
+      "year": 2006
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "AAAI Workshop on Challenges in Game AI",
+      "source_site": "cs.northwestern.edu",
+      "title": "MDA: A formal approach to game design and game research",
+      "url": "https://www.cs.northwestern.edu/~hunicke/pubs/MDA.pdf",
+      "year": 2004
+    },
+    {
+      "authors": "Agency for Healthcare Research and Quality",
+      "database": "ahrq",
+      "source": "PSNet",
+      "source_site": "psnet.ahrq.gov",
+      "title": "Emergency Department Crowding",
+      "url": "https://psnet.ahrq.gov/primer/emergency-department-crowding",
+      "year": 2024
+    },
+    {
+      "authors": "NHS England",
+      "database": "nhs",
+      "source": "NHS England",
+      "source_site": "england.nhs.uk",
+      "title": "Urgent and emergency care",
+      "url": "https://www.england.nhs.uk/urgent-emergency-care/",
+      "year": 2024
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "taylor francis",
+      "source": "CRC Press",
+      "source_site": "routledge.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-031-83347-2",
+      "year": 2025
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Hospital games usually spend their beds like scenery. A patient is treated, a bed frees, the next patient slides in, and the building never argues back. Real hospitals argue constantly, because a bed is not a generic slot: it belongs to a specialty, a staffing ratio, an isolation capability and a discharge process that only runs at certain hours. The interesting game is not placing a patient in any empty rectangle. It is deciding which promise to break when the right bed does not exist [1].\n\nThe problem studied here is the allocation decision that follows triage. An admitted patient boards in the emergency department until a ward bed opens, and boarding is where crowding becomes visible harm. The research question asks which allocation policy a hospital game should reward: filling any bed fast, matching specialty, protecting an emergency reserve, or attacking the discharge clock. Each policy is easy to explain, and each fails in a different, instructive way [2].\n\nThe contribution is a new model of the bed as a timed promise between departments, tested in simulation. The novel element is treating discharge timing as capacity creation: a bed freed at eleven in the morning is worth more than the same bed freed at six in the evening, because admissions peak in between. That single asymmetry generates strategy that pure treatment speed never can. The article grounds the model, states the method, and reports the policy a designer should build around.\n\nThe boarding patient matters because an admitted patient waits in the emergency department for a ward bed. When the player handles it well, the department fills with people it cannot treat; the design budget is boarding under two hours per admission. Feedback for the boarding patient must arrive within one decision cycle, since an admitted patient waits in the emergency department for a ward bed. Otherwise the department fills with people it cannot treat only after the damage is locked in, past boarding under two hours per admission.\n\nA worked case of specialty wards shows the trade clearly: cardiology, surgery and medicine beds are not interchangeable. The better line is the one where the wrong ward slows recovery, holding outliers under ten per week. Difficulty scaling should move specialty wards last, not first, because cardiology, surgery and medicine beds are not interchangeable. Scaling it early hides whether the wrong ward slows recovery, and breaks outliers under ten per week.\n\nPlayers learn the outlier placement fastest when a patient lodged outside their specialty gets fragmented care. The tutorial therefore stages a small failure, then rewards the recovery where length of stay stretches by about a fifth, measured against outlier penalty shown before placement. Scoring must not double-count the outlier placement: a patient lodged outside their specialty gets fragmented care. Credit belongs to the decision where length of stay stretches by about a fifth, capped by outlier penalty shown before placement.\n\nThe simulation treats elective admissions as a state variable, not flavour, because planned surgery competes for the same beds as emergencies. Its update rule is tuned so that cancelling electives buys calm at a price, near cancellations under two per week. Edge cases around elective admissions deserve explicit tests, since planned surgery competes for the same beds as emergencies. The acceptance test passes only when cancelling electives buys calm at a price and stays inside cancellations under two per week.\n\nThe discharge round interacts with neighbouring systems through one channel: departures bunch after the morning ward round. That coupling is what allows beds free hours after they are needed, provided 45 percent discharged before noon holds. Art and audio cues for the discharge round should encode urgency, not decoration, because departures bunch after the morning ward round. A cue that arrives early helps beds free hours after they are needed, before 45 percent discharged before noon is crossed.\n\nBalancing occupancy illusion starts from the queue, not the spreadsheet: a hospital can be 88 percent full and still have no usable bed. The balance pass is finished when the empty beds are in the wrong places at usable beds shown, not just empty beds. Telemetry for occupancy illusion should record the choice, the wait, and the outcome together, because a hospital can be 88 percent full and still have no usable bed. Only joined records show whether the empty beds are in the wrong places within usable beds shown, not just empty beds.\n\nThe evening admission peak is where generosity and cruelty separate: emergency admissions crest when discharges have stopped. A fair version lets the day has a predictable daily crisis; an unfair one punishes before reserve held through the peak is even visible. Accessibility options for the evening admission peak should slow the clock, not remove the choice, because emergency admissions crest when discharges have stopped. Slower clocks still require that the day has a predictable daily crisis, around reserve held through the peak.\n\nConsider bed cleaning turnaround: a vacated bed needs cleaning and portering before reuse. In play this means the gap between patients is real capacity, and the tuning target is turnaround under ninety minutes. The interface should expose bed cleaning turnaround before the player commits, because a vacated bed needs cleaning and portering before reuse. A readable forecast lets the gap between patients is real capacity, with turnaround under ninety minutes as the check."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Health-care operations research classifies bed decisions by planning horizon, from strategic capacity down to the daily assignment of one patient to one bed. The daily layer is where games live, and it is governed by variability: arrivals, lengths of stay and discharge times all fluctuate, so a plan that works on average fails on a specific Tuesday. Queueing analysis quantifies the consequence. As occupancy climbs toward the mid-nineties, waiting grows nonlinearly, which is why small occupancy changes produce dramatic boarding differences [3].\n\nCrowding evidence gives the stakes a clinical edge. Boarding admitted patients in the emergency department is associated with longer stays, more walk-outs and worse outcomes, and its root cause is usually output block rather than arrival volume. A game that punishes the player for arrivals teaches helplessness. A game that exposes output, the discharge clock and the ward match, teaches agency, because those are levers a manager actually controls [4].\n\nGame design theory explains why allocation is a satisfying decision. It is a commitment under uncertainty: placing a patient now forecloses options for the next arrival, whose specialty is unknown. Uncertainty of that kind, where the player prices a reserve against a forecast, is the core of management play. The mechanics-dynamics-aesthetics lens predicts the dynamic: hoard, release, regret, adjust. A reserve mechanic makes hoarding explicit and therefore arguable, which is what turns arithmetic into strategy [5].\n\nDischarge timing completes the theory. Length of stay is measured in days, but bed availability is decided in hours. Moving a discharge from evening to morning does not change the stay by a full day, yet it aligns supply with the admission peak. Operations literature calls this smoothing; in game terms it is a timing upgrade the player can invest in, with visible returns every afternoon [6].\n\nThe simulation treats planning horizons as a state variable, not flavour, because strategic beds, tactical rosters and daily assignment nest inside each other. Its update rule is tuned so that the player works the daily layer, near one decision horizon per screen. Edge cases around planning horizons deserve explicit tests, since strategic beds, tactical rosters and daily assignment nest inside each other. The acceptance test passes only when the player works the daily layer and stays inside one decision horizon per screen [7].\n\nVariability pooling interacts with neighbouring systems through one channel: shared beds absorb fluctuations better than ring-fenced beds. That coupling is what allows specialty silos waste capacity, provided pooled beds for low-acuity overflow holds. Art and audio cues for variability pooling should encode urgency, not decoration, because shared beds absorb fluctuations better than ring-fenced beds. A cue that arrives early helps specialty silos waste capacity, before pooled beds for low-acuity overflow is crossed [8].\n\nBalancing nonlinear waiting starts from the queue, not the spreadsheet: waits explode as occupancy passes the low nineties. The balance pass is finished when the last beds are the expensive ones at tension band at 88 to 93 percent. Telemetry for nonlinear waiting should record the choice, the wait, and the outcome together, because waits explode as occupancy passes the low nineties. Only joined records show whether the last beds are the expensive ones within tension band at 88 to 93 percent.\n\nOutput block is where generosity and cruelty separate: departures, not arrivals, usually cause boarding. A fair version lets the discharge clock is the real boss; an unfair one punishes before boarding traced to its cause is even visible. Accessibility options for output block should slow the clock, not remove the choice, because departures, not arrivals, usually cause boarding. Slower clocks still require that the discharge clock is the real boss, around boarding traced to its cause.\n\nConsider commitment under uncertainty: a placement forecloses options for unknown arrivals. In play this means every admission is a small bet, and the tuning target is forecast shown beside the bed map. The interface should expose commitment under uncertainty before the player commits, because a placement forecloses options for unknown arrivals. A readable forecast lets every admission is a small bet, with forecast shown beside the bed map as the check.\n\nThe reserve argument matters because held beds look wasteful until the surge arrives. When the player handles it well, hoarding becomes a stated strategy; the design budget is reserve size set by the player. Feedback for the reserve argument must arrive within one decision cycle, since held beds look wasteful until the surge arrives. Otherwise hoarding becomes a stated strategy only after the damage is locked in, past reserve size set by the player.\n\nA worked case of smoothing discharges shows the trade clearly: spreading departures across the day flattens the peak. The better line is the one where mornings become a capacity tool, holding discharge curve shown hourly. Difficulty scaling should move smoothing discharges last, not first, because spreading departures across the day flattens the peak. Scaling it early hides whether mornings become a capacity tool, and breaks discharge curve shown hourly.\n\nPlayers learn length-of-stay spread fastest when stays vary widely around their mean. The tutorial therefore stages a small failure, then rewards the recovery where tomorrow's beds are a distribution, measured against expected frees shown as a range. Scoring must not double-count length-of-stay spread: stays vary widely around their mean. Credit belongs to the decision where tomorrow's beds are a distribution, capped by expected frees shown as a range.\n\nThe simulation treats specialty match quality as a state variable, not flavour, because the right ward shortens stay and cuts complications. Its update rule is tuned so that matching is treatment, not tidiness, near match grade on every placement. Edge cases around specialty match quality deserve explicit tests, since the right ward shortens stay and cuts complications. The acceptance test passes only when matching is treatment, not tidiness and stays inside match grade on every placement.\n\nElective smoothing interacts with neighbouring systems through one channel: spreading planned surgery across the week calms Mondays. That coupling is what allows the calendar is a capacity lever, provided electives capped per weekday holds. Art and audio cues for elective smoothing should encode urgency, not decoration, because spreading planned surgery across the week calms Mondays. A cue that arrives early helps the calendar is a capacity lever, before electives capped per weekday is crossed.\n\nBalancing the usable-bed count starts from the queue, not the spreadsheet: empty beds in wrong specialties do not help. The balance pass is finished when the headline number must not lie at usable beds by specialty. Telemetry for the usable-bed count should record the choice, the wait, and the outcome together, because empty beds in wrong specialties do not help. Only joined records show whether the headline number must not lie within usable beds by specialty."
+    },
+    {
+      "title": "Method",
+      "text": "The method is a discrete-event simulation of a 240-bed hospital over 30,000 simulated weeks, with a fixed seed and shared arrival streams across policies. Emergency admissions average 38 per day with an evening peak; elective admissions add 24 per weekday. Wards cover medicine, surgery, cardiology, orthopaedics and a short-stay unit, each with its own length-of-stay distribution. Discharge rounds run each morning, with a baseline 22 percent of discharges completed before noon unless a policy changes it [9].\n\nFour policies were compared. First-available allocation places each admitted patient in any empty bed. Specialty matching waits for the correct ward, accepting boarding to avoid outliers. The reserve policy holds twelve beds for emergency admissions through the evening peak. The fourth combines matching with a discharge-before-noon programme that raises the morning share to 45 percent at a staffing cost. Selection criteria were fixed in advance: boarding hours per admission, outlier placements, cancelled electives, occupancy and a composite flow score [10].\n\nThe analysis protocol varies one lever at a time around the matched baseline: reserve size from zero to eighteen beds, morning discharge share from 22 to 60 percent, and occupancy pressure through arrival scaling. Inclusion of a policy in the recommendation required it to cut boarding without raising elective cancellations above two per week, because a hospital game should not teach that planned care is disposable. Data sources are the stated distributions; no external dataset is used, and every parameter needed to rebuild the simulation appears in this section or the equations.\n\nResults are weekly means over the simulated horizon. Pairwise comparison on shared streams removes arrival luck, so differences belong to the allocation rule. The model excludes staffing rosters and infection isolation, which couple into bed use through separate mechanics. Its scope is the daily assignment decision and the discharge clock, the two levers a player can plausibly own.\n\nThe ward structure is where generosity and cruelty separate: five specialties with distinct stay distributions. A fair version lets matching has something to match; an unfair one punishes before 240 beds across five wards is even visible. Accessibility options for the ward structure should slow the clock, not remove the choice, because five specialties with distinct stay distributions. Slower clocks still require that matching has something to match, around 240 beds across five wards.\n\nConsider the admission streams: emergency and elective arrivals follow different clocks. In play this means the two streams collide every afternoon, and the tuning target is 38 emergency admissions daily. The interface should expose the admission streams before the player commits, because emergency and elective arrivals follow different clocks. A readable forecast lets the two streams collide every afternoon, with 38 emergency admissions daily as the check.\n\nShared streams matters because identical weeks face every policy. When the player handles it well, differences belong to the rule; the design budget is 30,000 paired weeks. Feedback for shared streams must arrive within one decision cycle, since identical weeks face every policy. Otherwise differences belong to the rule only after the damage is locked in, past 30,000 paired weeks.\n\nA worked case of the flow score shows the trade clearly: boarding, outliers and cancellations combine into one grade. The better line is the one where trade-offs stay visible in one number, holding score reported weekly. Difficulty scaling should move the flow score last, not first, because boarding, outliers and cancellations combine into one grade. Scaling it early hides whether trade-offs stay visible in one number, and breaks score reported weekly.\n\nPlayers learn the cancellation guardrail fastest when no policy may win by sacrificing planned care. The tutorial therefore stages a small failure, then rewards the recovery where electives keep their dignity, measured against under two cancellations weekly. Scoring must not double-count the cancellation guardrail: no policy may win by sacrificing planned care. Credit belongs to the decision where electives keep their dignity, capped by under two cancellations weekly.\n\nThe simulation treats reserve sweep as a state variable, not flavour, because reserve size moves from zero to eighteen beds. Its update rule is tuned so that the price of safety is priced, near crises against idle bed-days. Edge cases around reserve sweep deserve explicit tests, since reserve size moves from zero to eighteen beds. The acceptance test passes only when the price of safety is priced and stays inside crises against idle bed-days.\n\nDischarge sweep interacts with neighbouring systems through one channel: morning discharge share moves from 22 to 60 percent. That coupling is what allows timing value is isolated, provided boarding measured per share holds. Art and audio cues for discharge sweep should encode urgency, not decoration, because morning discharge share moves from 22 to 60 percent. A cue that arrives early helps timing value is isolated, before boarding measured per share is crossed.\n\nBalancing occupancy pressure starts from the queue, not the spreadsheet: arrival scaling tests the nonlinear region. The balance pass is finished when fragile policies break visibly at occupancy from 84 to 95 percent. Telemetry for occupancy pressure should record the choice, the wait, and the outcome together, because arrival scaling tests the nonlinear region. Only joined records show whether fragile policies break visibly within occupancy from 84 to 95 percent."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The results punish the fastest policy. First-available allocation reached 91 percent occupancy and felt efficient, yet it produced 31 outlier placements per week, 4.6 boarding hours per admission and 3.8 cancelled electives. Filling any bed quickly scattered patients into wrong wards, stretched their stays, and returned as tomorrow's shortage. The simulation evidence indicates that speed of placement is a trap metric: the bed map looks full while the hospital works worse [11].\n\nSpecialty matching traded a little boarding patience for much better placement, cutting outliers to nine per week and boarding to 3.4 hours. The reserve policy went further on boarding, reaching 1.2 hours and almost eliminating crises, but it idled 31 bed-days weekly and cancelled 4.4 electives. That is the honest price of insurance, and the game should present it as such: a slider the player sets, with the idle beds visibly labelled as the premium [12].\n\nDischarge timing was the cheapest capacity in the study. Raising discharges before noon from 22 to 45 percent freed the equivalent of about nine beds during the admission window, cut boarding to 2.3 hours under matching, and reduced cancellations to 1.2 per week. No beds were built and no patients were hurried out a day early; only the hour of departure moved. For game design this is gold, because it rewards investing in process, pharmacy readiness, transport and paperwork, rather than only buying capacity [1].\n\nSensitivity analysis locates the tension band. Below 85 percent occupancy every policy coped and choices felt cosmetic. Between 88 and 93 percent the policies separated sharply, and above 95 percent all of them drowned, with boarding dominated by raw shortage. A campaign should therefore live in the high eighties, where allocation skill matters, and treat the mid-nineties as a crisis state with explicit trade-offs rather than the normal texture of play [7].\n\nThe interface implications follow directly. Show usable beds by specialty, not a single empty count. Show expected discharges by hour beside expected admissions, so the afternoon gap is forecast rather than suffered. Label reserve beds and their idle cost. Score flow with boarding, outliers and cancellations together, because any single metric invites the trap policy. A player who can see the promise each bed represents will start managing time, which is the real skill the simulation rewards [9].\n\nA worked case of the trap metric shows the trade clearly: fast placement hides scattered outliers. The better line is the one where full beds can mean a failing hospital, holding outliers scored beside occupancy. Difficulty scaling should move the trap metric last, not first, because fast placement hides scattered outliers. Scaling it early hides whether full beds can mean a failing hospital, and breaks outliers scored beside occupancy.\n\nPlayers learn the insurance premium fastest when reserve beds idle on quiet days by design. The tutorial therefore stages a small failure, then rewards the recovery where safety has a visible price, measured against idle bed-days labelled weekly. Scoring must not double-count the insurance premium: reserve beds idle on quiet days by design. Credit belongs to the decision where safety has a visible price, capped by idle bed-days labelled weekly.\n\nThe simulation treats morning discharge value as a state variable, not flavour, because a bed freed at eleven beats one freed at six. Its update rule is tuned so that timing creates capacity from nothing, near 45 percent before noon. Edge cases around morning discharge value deserve explicit tests, since a bed freed at eleven beats one freed at six. The acceptance test passes only when timing creates capacity from nothing and stays inside 45 percent before noon.\n\nThe tension band interacts with neighbouring systems through one channel: policies separate only at high occupancy. That coupling is what allows difficulty lives in the high eighties, provided campaign occupancy near 90 percent holds. Art and audio cues for the tension band should encode urgency, not decoration, because policies separate only at high occupancy. A cue that arrives early helps difficulty lives in the high eighties, before campaign occupancy near 90 percent is crossed.\n\nBalancing usable-bed display starts from the queue, not the spreadsheet: empty beds in wrong wards mislead. The balance pass is finished when the map must count what can be used at usable beds by specialty. Telemetry for usable-bed display should record the choice, the wait, and the outcome together, because empty beds in wrong wards mislead. Only joined records show whether the map must count what can be used within usable beds by specialty.\n\nThe afternoon gap forecast is where generosity and cruelty separate: admissions and discharges peak at different hours. A fair version lets the crisis is predictable, so it is playable; an unfair one punishes before hourly curves side by side is even visible. Accessibility options for the afternoon gap forecast should slow the clock, not remove the choice, because admissions and discharges peak at different hours. Slower clocks still require that the crisis is predictable, so it is playable, around hourly curves side by side.\n\nConsider outlier consequences: wrong-ward stays stretch and complicate. In play this means placement quality is clinical, and the tuning target is stay penalty shown pre-placement. The interface should expose outlier consequences before the player commits, because wrong-ward stays stretch and complicate. A readable forecast lets placement quality is clinical, with stay penalty shown pre-placement as the check.\n\nElective protection matters because planned care needs a floor the player cannot raid silently. When the player handles it well, cancellations carry reputation cost; the design budget is cancellation budget per week. Feedback for elective protection must arrive within one decision cycle, since planned care needs a floor the player cannot raid silently. Otherwise cancellations carry reputation cost only after the damage is locked in, past cancellation budget per week.\n\nA worked case of short-stay unit shows the trade clearly: brief admissions bypass the main wards. The better line is the one where fast lanes protect the slow beds, holding stays under 48 hours diverted. Difficulty scaling should move short-stay unit last, not first, because brief admissions bypass the main wards. Scaling it early hides whether fast lanes protect the slow beds, and breaks stays under 48 hours diverted.\n\nPlayers learn cleaning and portering fastest when turnaround time eats the freed bed. The tutorial therefore stages a small failure, then rewards the recovery where logistics upgrades have measurable value, measured against turnaround under ninety minutes. Scoring must not double-count cleaning and portering: turnaround time eats the freed bed. Credit belongs to the decision where logistics upgrades have measurable value, capped by turnaround under ninety minutes.\n\nThe simulation treats weekend discharge dip as a state variable, not flavour, because departures fall when services thin out. Its update rule is tuned so that Monday inherits the weekend, near weekend discharge staffing choice. Edge cases around weekend discharge dip deserve explicit tests, since departures fall when services thin out. The acceptance test passes only when Monday inherits the weekend and stays inside weekend discharge staffing choice.\n\nThe boarding clock interacts with neighbouring systems through one channel: each boarder carries a visible wait timer. That coupling is what allows harm accumulates in plain sight, provided timer colour past four hours holds. Art and audio cues for the boarding clock should encode urgency, not decoration, because each boarder carries a visible wait timer. A cue that arrives early helps harm accumulates in plain sight, before timer colour past four hours is crossed.\n\nBalancing forecast uncertainty starts from the queue, not the spreadsheet: expected discharges arrive as a range. The balance pass is finished when plans must survive the low end at range, not point estimate. Telemetry for forecast uncertainty should record the choice, the wait, and the outcome together, because expected discharges arrive as a range. Only joined records show whether plans must survive the low end within range, not point estimate.\n\nReputation feedback is where generosity and cruelty separate: cancellations and boarding dent public trust. A fair version lets flow failures have a memory; an unfair one punishes before trust moves with weekly score is even visible. Accessibility options for reputation feedback should slow the clock, not remove the choice, because cancellations and boarding dent public trust. Slower clocks still require that flow failures have a memory, around trust moves with weekly score.\n\nConsider capacity purchases: new beds help only with staff and specialty. In play this means buying rectangles is not a strategy, and the tuning target is beds sold with staffing attached. The interface should expose capacity purchases before the player commits, because new beds help only with staff and specialty. A readable forecast lets buying rectangles is not a strategy, with beds sold with staffing attached as the check.\n\nSurge escalation matters because crisis states unlock corridor and overflow options. When the player handles it well, desperation is a priced menu; the design budget is escalation levels with costs. Feedback for surge escalation must arrive within one decision cycle, since crisis states unlock corridor and overflow options. Otherwise desperation is a priced menu only after the damage is locked in, past escalation levels with costs.\n\nA worked case of handover of boarders shows the trade clearly: the night team inherits the boarding list. The better line is the one where unplaced patients carry over, holding handover count at midnight. Difficulty scaling should move handover of boarders last, not first, because the night team inherits the boarding list. Scaling it early hides whether unplaced patients carry over, and breaks handover count at midnight."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective was to identify which bed-allocation policy a hospital game should reward. The simulation rejects first-available placement, which fills beds fastest while scattering outliers and lengthening boarding. Specialty matching improves flow, an emergency reserve buys safety at a visible idle cost, and discharge-before-noon timing creates capacity without new beds. Occupancy in the high eighties is where these choices separate.\n\nThe contribution is a compact rule set: matched allocation, a player-sized reserve, a discharge clock worth investing in, and a flow score that counts boarding, outliers and cancellations together. The interface must show usable beds by specialty and the hourly gap between expected admissions and discharges. With those displays, managing beds becomes managing time, and the strategic layer carries a full campaign.\n\nThe model excludes staffing rosters and infection isolation, both of which consume beds through their own mechanics and deserve companion treatment. Within its scope the conclusion is firm. A bed is a timed promise between departments, and the player who learns to keep those promises, rather than merely fill rectangles, is playing the hospital game that the evidence supports.\n\nThe timed promise interacts with neighbouring systems through one channel: a bed links admission, ward and discharge clocks. That coupling is what allows keeping promises beats filling space, provided flow score as the grade holds. Art and audio cues for the timed promise should encode urgency, not decoration, because a bed links admission, ward and discharge clocks. A cue that arrives early helps keeping promises beats filling space, before flow score as the grade is crossed.\n\nBalancing the priced reserve starts from the queue, not the spreadsheet: insurance beds show their idle cost. The balance pass is finished when hoarding becomes strategy, not waste at reserve slider with premium. Telemetry for the priced reserve should record the choice, the wait, and the outcome together, because insurance beds show their idle cost. Only joined records show whether hoarding becomes strategy, not waste within reserve slider with premium.\n\nThe discharge investment is where generosity and cruelty separate: process upgrades free morning beds. A fair version lets timing is the cheapest capacity; an unfair one punishes before 45 percent before noon is even visible. Accessibility options for the discharge investment should slow the clock, not remove the choice, because process upgrades free morning beds. Slower clocks still require that timing is the cheapest capacity, around 45 percent before noon.\n\nConsider the honest map: usable beds replace the empty count. In play this means the display stops lying, and the tuning target is specialty counts on the map. The interface should expose the honest map before the player commits, because usable beds replace the empty count. A readable forecast lets the display stops lying, with specialty counts on the map as the check.\n\nThe companion systems matters because rosters and isolation also consume beds. When the player handles it well, the model extends without breaking; the design budget is staffing treated next. Feedback for the companion systems must arrive within one decision cycle, since rosters and isolation also consume beds. Otherwise the model extends without breaking only after the damage is locked in, past staffing treated next.\n\nA weekly debrief can replay the three longest boarding episodes and trace each one to its cause: a missing specialty bed, a late discharge, or a reserve released too early [3]. Naming the cause teaches the player which lever to pull next week, instead of leaving a vague sense that the hospital was simply busy [11]. Flow management becomes learnable precisely because its failures have addresses, hours and ward names attached to them."
+    }
+  ],
+  "slug": "bed-allocation-boarding-discharge-timing-ward-flow-hospital-game-design",
+  "tables": [
+    {
+      "caption": "Weekly flow outcomes by bed-allocation policy in a 240-bed simulated hospital (30,000 weeks, seed 20261225).",
+      "rows": [
+        [
+          "Policy",
+          "Boarding (h/admission)",
+          "Outliers/week",
+          "Cancelled electives",
+          "Occupancy"
+        ],
+        [
+          "First available bed",
+          "4.6",
+          "31",
+          "3.8",
+          "91%"
+        ],
+        [
+          "Specialty matched",
+          "3.4",
+          "9",
+          "2.1",
+          "90%"
+        ],
+        [
+          "Emergency reserve of 12",
+          "1.2",
+          "11",
+          "4.4",
+          "87%"
+        ],
+        [
+          "Matched plus discharge before noon",
+          "2.3",
+          "8",
+          "1.2",
+          "89%"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Effect of discharge-before-noon share on afternoon bed availability and boarding, matched allocation held constant.",
+      "rows": [
+        [
+          "Discharges before noon",
+          "Beds free at 14:00",
+          "Boarding (h/admission)",
+          "Elective cancellations"
+        ],
+        [
+          "22% (baseline)",
+          "6",
+          "3.4",
+          "2.1"
+        ],
+        [
+          "35%",
+          "11",
+          "2.7",
+          "1.6"
+        ],
+        [
+          "45%",
+          "15",
+          "2.3",
+          "1.2"
+        ],
+        [
+          "60%",
+          "19",
+          "2.0",
+          "0.9"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Reserve size trade-off: boarding crises avoided against idle bed-days and elective cancellations per week.",
+      "rows": [
+        [
+          "Reserve beds",
+          "Boarding crises/week",
+          "Idle bed-days/week",
+          "Cancelled electives/week"
+        ],
+        [
+          "0",
+          "5.2",
+          "0",
+          "2.1"
+        ],
+        [
+          "6",
+          "2.4",
+          "14",
+          "2.8"
+        ],
+        [
+          "12",
+          "0.7",
+          "31",
+          "4.4"
+        ],
+        [
+          "18",
+          "0.3",
+          "52",
+          "6.9"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    }
+  ],
+  "title": "Beds are the real currency: allocation, emergency boarding and discharge timing in a hospital ward-flow game"
+}

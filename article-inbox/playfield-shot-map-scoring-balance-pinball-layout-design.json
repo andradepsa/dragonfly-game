@@ -1,0 +1,417 @@
+{
+  "abstract": "Objective: This article designs the playfield shot map of a pinball layout: which shots exist, where orbits, ramps, loops and scoops sit, and how scoring should balance expected value against difficulty and drain risk for each shot. Method: An illustrative expected-value model prices eight shots for a skilled player. Each shot has a make probability, a drain probability per attempt, a cycle time and a points value. Net expected value subtracts drain risk, priced through the value of the remaining ball, and divides by cycle time. Result: In the unbalanced map, net rates range from 32.5 thousand points per second on the left orbit to minus 70.9 on the captive ball. Three shots are strictly losing plays. Rebalancing every shot to a common target rate of 30 thousand points per second requires values from 330 thousand on the spinner lane to 3.35 million on the captive ball. Conclusion: Geometry creates difficulty, but scoring must repay it. The contribution is a new model that turns shot-map balance into arithmetic a layout team can audit before cutting wood.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Playfield shot map and scoring balance in pinball layout"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative expected-value model of playfield shot-map balance, priced eight shots, rebalanced their scoring values, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Pinball layout design is discussed through general design patterns, level-design research and published game-design literature.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Net expected value per attempt = p x V - r x B, with B = 6,000 (thousand points) for the remaining ball. Net rate = net expected value / cycle time t, in thousand points per second.",
+    "Unbalanced map, gross value p x V and drain cost r x B: left orbit 310 vs 180 (net 130, rate 32.5); right orbit 290 vs 240 (net 50, rate 11.9); left ramp 413 vs 300 (net 113, rate 31.3); right ramp 330 vs 540 (net -210, rate -55.3); centre scoop 480 vs 420 (net 60, rate 12.0); drop-target bank 456 vs 720 (net -264, rate -58.7); spinner lane 198 vs 120 (net 78, rate 24.4); captive ball 450 vs 840 (net -390, rate -70.9).",
+    "Rebalanced value for target rate R = 30: V = (R x t + r x B) / p. Left orbit (120 + 180)/0.62 = 484, rounded to 480; right orbit (126 + 240)/0.58 = 631, rounded to 630; left ramp (108 + 300)/0.55 = 742, rounded to 740; right ramp (114 + 540)/0.44 = 1,486, rounded to 1,490.",
+    "Rebalanced values continued: centre scoop (150 + 420)/0.48 = 1,188, rounded to 1,190; drop-target bank (135 + 720)/0.38 = 2,250; spinner lane (96 + 120)/0.66 = 327, rounded to 330; captive ball (165 + 840)/0.30 = 3,350. Rounded values return net rates between 29.4 and 30.6 thousand points per second.",
+    "Geometry check: make probability from angular window w against aim dispersion 7 degrees is erf((w/2)/(7 x sqrt(2))). Window 9 degrees gives 0.48; 7 degrees gives 0.38; 6 degrees gives 0.33; 4 degrees gives 0.23. Lane width therefore prices directly into p.",
+    "Novice check with p scaled by 0.65 and r by 1.6, at rebalanced values: spinner lane -15.8, left orbit -23.6, right orbit -34.9, left ramp -59.8, centre scoop -60.1, right ramp -115.2, captive ball -125.6 and drop-target bank -132.5 thousand points per second. Every shot is negative for novices on expert geometry."
+  ],
+  "keywords": [
+    "pinball layout",
+    "shot map",
+    "scoring balance",
+    "expected value",
+    "drain risk",
+    "level design"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:40:00Z",
+  "references": [
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Artificial Intelligence and Games",
+      "source_site": "doi.org",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    },
+    {
+      "authors": "Shaker, N.; Togelius, J.; Nelson, M. J.",
+      "database": "springer",
+      "source": "Procedural Content Generation in Games",
+      "source_site": "doi.org",
+      "title": "Procedural Content Generation in Games",
+      "url": "https://doi.org/10.1007/978-3-319-42716-4",
+      "year": 2016
+    },
+    {
+      "authors": "Togelius, J.; Yannakakis, G. N.; Stanley, K. O.; Browne, C.",
+      "database": "springer",
+      "source": "Applications of Evolutionary Computation",
+      "source_site": "doi.org",
+      "title": "Search-based procedural content generation",
+      "url": "https://doi.org/10.1007/978-3-642-21554-1_3",
+      "year": 2011
+    },
+    {
+      "authors": "Summerville, A.; Snodgrass, S.; Guzdial, M.; Holmgard, C.; Hoover, A. K.; Isaksen, A.; Nealen, A.; Togelius, J.",
+      "database": "ieee",
+      "source": "IEEE Transactions on Games",
+      "source_site": "doi.org",
+      "title": "Procedural content generation via machine learning (PCGML)",
+      "url": "https://doi.org/10.1109/TG.2018.2846639",
+      "year": 2018
+    },
+    {
+      "authors": "Dormans, J.",
+      "database": "acm",
+      "source": "Proceedings of the 6th International Conference on Foundations of Digital Games",
+      "source_site": "doi.org",
+      "title": "Level design as model transformation",
+      "url": "https://doi.org/10.1145/2159365.2159391",
+      "year": 2011
+    },
+    {
+      "authors": "Deterding, S.; Dixon, D.; Khaled, R.; Nacke, L.",
+      "database": "acm",
+      "source": "Proceedings of the 15th International Academic MindTrek Conference",
+      "source_site": "doi.org",
+      "title": "From game design elements to gamefulness: Defining gamification",
+      "url": "https://doi.org/10.1145/2181037.2181040",
+      "year": 2011
+    },
+    {
+      "authors": "Hamari, J.; Koivisto, J.; Sarsa, H.",
+      "database": "ieee",
+      "source": "47th Hawaii International Conference on System Sciences",
+      "source_site": "doi.org",
+      "title": "Does gamification work? A literature review of empirical studies on gamification",
+      "url": "https://doi.org/10.1109/HICSS.2014.377",
+      "year": 2014
+    },
+    {
+      "authors": "Mekler, E. D.; Brühlmann, F.; Tuch, A. N.; Opwis, K.",
+      "database": "elsevier",
+      "source": "Computers in Human Behavior",
+      "source_site": "doi.org",
+      "title": "Towards understanding the effects of individual gamification elements on intrinsic motivation and performance",
+      "url": "https://doi.org/10.1016/j.chb.2016.08.033",
+      "year": 2017
+    },
+    {
+      "authors": "Kahneman, D.; Tversky, A.",
+      "database": "wiley",
+      "source": "Econometrica",
+      "source_site": "doi.org",
+      "title": "Prospect theory: An analysis of decision under risk",
+      "url": "https://doi.org/10.2307/1914185",
+      "year": 1979
+    },
+    {
+      "authors": "Chen, J.",
+      "database": "acm",
+      "source": "Communications of the ACM",
+      "source_site": "doi.org",
+      "title": "Flow in games (and everything else)",
+      "url": "https://doi.org/10.1145/1232743.1232769",
+      "year": 2007
+    },
+    {
+      "authors": "Sailer, M.; Hense, J. U.; Mayr, S. K.; Mandl, H.",
+      "database": "elsevier",
+      "source": "Computers in Human Behavior",
+      "source_site": "doi.org",
+      "title": "How gamification motivates: An experimental study of the effects of specific game design elements on psychological need satisfaction",
+      "url": "https://doi.org/10.1016/j.chb.2016.12.033",
+      "year": 2017
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "routledge",
+      "source": "The Art of Game Design: A Book of Lenses",
+      "source_site": "doi.org",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://doi.org/10.1201/9780429278411",
+      "year": 2020
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A pinball playfield is a map of invitations. Every orbit, ramp, loop and scoop asks the player a question. Can you make this shot, and is it worth trying? The first half of the question is geometry. Lane width, entry angle, distance from the flipper and rebound behaviour set the difficulty. The second half is scoring. Points, multipliers and mode progress set the reward. Layout design fails when the two halves disagree. A beautiful ramp that no rational player should shoot is furniture, not gameplay.\n\nPlayers discover disagreement quickly. Within a few games, regulars learn which shots pay and which shots punish. They route their play through the paying shots and ignore the rest. The playfield then shrinks to two or three lanes, whatever the artwork promises. Designers call this a dominant strategy problem. It is really an accounting problem. The shot map was never priced as a whole, so the players price it themselves. Their price list is ruthless and usually correct.\n\nThis article prices the shot map explicitly. Eight representative shots are modelled: two orbits, two ramps, a centre scoop, a drop-target bank, a spinner lane and a captive ball. Each shot carries a make probability, a drain probability, a cycle time and a points value. Net expected value per second combines all four. The result is a single comparable number per shot. Balance then has a definition. A balanced map is one where no shot dominates and none is a trap, for the intended player.\n\nThe contribution is a new model for that audit, built to be used before a whitewood exists. Artificial intelligence research on games stresses that design spaces should be explored systematically, not only by intuition [1]. A shot map is a small design space with large consequences. Pricing it early is cheap. Repricing it after tooling is expensive. The model also separates two kinds of fix. A shot can be rebalanced by changing its points, or by changing its geometry. The arithmetic shows which lever a given imbalance needs.\n\nTwo boundaries define the scope. First, mode rules and timers are outside the model. Modes change shot values temporarily, and that interaction is discussed, but no mode ladder is designed here. Second, the model prices scoring balance, not theme or art. A shot can be balanced and boring, or unbalanced and beloved. The claim is narrower. If a shot is meant to be shot, its price should not forbid it.\n\nRisk is the ingredient most often missing from informal balance talk. A shot that pays a million points sounds generous. If one attempt in seven drains the ball, the generosity may be an illusion. The remaining ball has value: future points, mode progress, multiball locks. Spending that value on a low-probability shot is a real cost. Expected value accounting forces the cost into the open. Players feel it intuitively as danger. The model writes it as a number.\n\nCycle time is the second missing ingredient. A safe shot that returns the ball slowly earns less per minute than its points suggest. A fast loop can be worth more than a rich scoop. Tournament players already think in points per minute. Layout teams should too. Dividing by cycle time converts every shot to the same currency: points per second of play.\n\nThe article proceeds from theory to arithmetic. The background connects level design, procedural generation, game patterns and risk perception. The method states all parameters before results. The development section prices the unbalanced map, rebalances it, and tests novice play and mode multipliers. The conclusion lists rules a layout team can pin above the whitewood.\n\nOne caution belongs at the start. Expected value is not the whole of fun. Players chase long shots for glory, variety and story. A map where every shot returns exactly the same rate could feel flat. Balance here means a band, not a point. Inside the band, shots differ in feel, risk and spectacle. Outside the band, rational play abandons them. The designer's job is to keep every intended shot inside the band, then make them feel different.\n\nGeometry still leads. Points cannot rescue a shot that cannot be made, and geometry cannot rescue a shot that should not be attempted. The shot map is where the two crafts meet. This article gives that meeting a ledger.\n\nConsider a familiar location scene. A new machine arrives with a striking captive ball in the upper playfield. For two weeks, everyone shoots at it. Then the regulars stop. New players still try, drain, and learn the local lesson. The mechanism that sold the machine becomes the mechanism nobody touches. Nothing broke. The price was simply wrong, and the crowd performed the audit the design team skipped. This article exists so that audit happens on paper first.\n\nThe same scene plays out with ramps and scoops. A ramp that returns the ball to a slingshot teaches avoidance. A scoop that ejects toward an outlane teaches the same. Each lesson shrinks the effective playfield. Designers sometimes blame player conservatism. The arithmetic below suggests a fairer reading. Players are responding correctly to prices nobody computed. Fix the prices, or the geometry behind them, and the shots return to play.\n\nThe stakes are visible in score distributions too. When two shots dominate, high scores measure repetition of those shots. The rest of the ruleset becomes garnish. Designers then add modes to force variety, patching with software what pricing broke in geometry. Forced variety feels like homework. Priced variety feels like freedom. The audit aims at the second feeling, which is why it belongs before mode design, not after it. Readers pressed for time can take the tables as the argument in miniature: eight shots, their honest prices, and the values that would make each worth attempting."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Game artificial intelligence research treats design as a space to be searched and evaluated [1]. A playfield layout is exactly such a space. Shot positions, angles and values form parameters. Player behaviour forms the evaluation. The expected-value model in this article is a hand-built evaluator for that space. It is simpler than a learned model. Its virtue is transparency. Every assumption can be argued with, which is what a design team needs.\n\nProcedural content generation research makes a related point about structure. Generated levels need constraints that keep them playable, not merely novel [2]. Search-based generation evaluates candidates against fitness functions [3]. A shot map can be read the same way. Geometry proposes shots. A fitness function, here net expected value per second, judges them. Machine-learning approaches to generation still depend on such judgements [4]. The judgement cannot be automated away. It can only be made explicit.\n\nLevel design as model transformation offers a useful mental image [5]. A level is a set of connected spaces with costs and rewards. A playfield is a graph whose nodes are shots and whose edges are ball paths. Flippers are the hub. Each shot is a loop out and back, with a success branch and a failure branch. Pricing the loops prices the graph. A layout with one profitable loop and seven losing loops is a corridor wearing a costume.\n\nGame design elements research warns against treating points as motivation by themselves [6]. Points work when they signal progress, mastery or status. Gamification studies find mixed effects when points are detached from meaningful action [7]. Individual elements such as points, badges and leaderboards motivate through different mechanisms [8]. For shot-map design, the lesson is that value must be legible. A player should sense why the captive ball pays millions. Difficulty visible in the geometry makes the price believable.\n\nRisk perception completes the theoretical frame. Prospect theory shows that losses weigh more than equivalent gains [9]. A drained ball is a salient loss. Players therefore over-avoid risky shots relative to pure expected value, unless the reward is vivid. Balance targets should respect that asymmetry. A risky shot may need a rate slightly above the band centre to feel worth attempting. The model computes the neutral price. The designer then adds a courage premium where the theme demands bravery.\n\nFlow research adds the skill dimension. Challenge must track ability for engagement to hold [10]. A shot map balanced for experts can be a minefield for novices. Make probabilities fall and drain probabilities rise together. The same prices then produce negative rates everywhere. Designers need either skill-segmented pricing, through modes and handicaps, or geometry that forgives beginners. Safe return lanes and generous outlane posts are pricing decisions in wooden form.\n\nNeed-satisfaction research supports variety inside the band. Players value competence feedback and meaningful choice [11]. A map with several viable shots offers choice. A map with one viable shot offers obedience. Competence feedback also improves when different skills are rewarded. Orbit timing, ramp accuracy and drop-target nerve are different skills. Balanced pricing lets each skill find its shot. The map becomes a set of examinations, each passable, none compulsory.\n\nCraft literature on game design emphasises iteration with real players [12]. Models propose, playtests dispose. The expected-value audit belongs early in that loop. It catches traps and dominant shots before they are carved. Playtesting then measures the parameters the model assumed. Make probabilities and drain rates are directly observable. The ledger and the whitewood correct each other.\n\nTogether, the theory predicts three design needs. Prices must repay geometry, including risk and time. Variety must survive inside a balance band. Skill segments need separate checks. The method now builds the smallest model that can test all three.\n\nBalance research in game studies often speaks of fairness between options. A choice is interesting when several options are defensible and none is obviously correct. Shot maps embody that principle physically. Each flipper decision is a small portfolio choice. If one shot dominates, decisions collapse into routine. If all shots punish, decisions collapse into fatalism. The band between dominance and fatalism is where play lives. Expected value per second measures position inside that band.\n\nThere is also a learning argument for priced variety. Players improve by attempting shots slightly beyond their current reliability. A map with one safe shot and seven traps offers no ladder. A balanced map offers graded attempts, each survivable enough to repeat. Repetition builds aim, and aim raises make probability. The parameters in the model are therefore not fixed traits. Good pricing moves them over time, in the player's favour [10][11].\n\nSpectacle belongs in the theory too, honestly weighed. Some shots exist to be seen, not farmed. A collapsing bridge, a spinning disc or a captive ball under glass draws the eye. Spectacle shots can sit below the balance band if everyone understands their role. The danger is accidental spectacle: a shot meant for regular play that pricing quietly exiles. Intention is the difference. The ledger cannot choose intentions. It can reveal when outcomes betray them [6][12].\n\nEconomic language fits this problem without strain. Shots are assets with return, risk and liquidity, where cycle time is liquidity. Players hold a portfolio under time pressure. Diversification across shots reduces variance, just as it does in finance. A map that punishes diversification forces concentrated bets. Some players love concentrated bets. Most prefer a portfolio they can rebalance as the ball develops. Balance bands are, in this reading, an invitation to diversify. The band, not the point, is the theoretical unit throughout what follows."
+    },
+    {
+      "title": "Method",
+      "text": "The model prices eight shots for a skilled player on a generic modern playfield. The shots are a left orbit, a right orbit, a left ramp, a right ramp, a centre scoop, a drop-target bank, a spinner lane and a captive ball. Each shot has four parameters. Make probability p is the chance an aimed attempt succeeds. Drain probability r is the chance an attempt ends the ball, through an outlane, a centre drain or a dangerous rebound. Cycle time t is the seconds from flipper to flipper, including ball return and re-aiming. Value V is the points awarded for a make, in thousands.\n\nParameter values are illustrative design assumptions for skilled play. Orbits are makeable and fairly safe. Ramps differ by side, because flipper geometry is rarely symmetric. The scoop is accurate but slow. Drop targets pay well and rebound dangerously. The spinner lane is easy, fast and cheap. The captive ball is the hardest and riskiest shot on the map. These profiles mirror common layout experience. A prototype would replace them with logged attempt data.\n\nNet expected value per attempt is p times V minus r times B. The term B is the value of the remaining ball, set at 6,000 thousand points. It represents future scoring, mode progress and lock potential forgone when the ball drains. Net rate divides net expected value by cycle time. Rates are reported in thousand points per second. A negative rate means the shot loses points in expectation, however large its headline value looks.\n\nThe procedure follows five steps. Step one states the eight shot profiles. Step two computes gross value, drain cost, net value and net rate for the unbalanced map. Step three rebalances values to a common target rate of 30 thousand points per second. Step four checks novice play, with make probabilities scaled by 0.65 and drain probabilities by 1.6. Step five examines interactions: mode multipliers, geometry changes and the value of B. This protocol keeps every number traceable to a stated input.\n\nSelection criteria for the eight shots were coverage and contrast. The sample spans orbits, ramps, a scoop, targets, a spinner and a captive ball. It includes safe and dangerous shots, fast and slow cycles, cheap and rich values. Shots defined mainly by mode rules were excluded. The analysis compares rates, not raw points, because time and risk differ. Data sources are the design and behavioural literature cited in the background. No machine logs were available, so no log data enters the calculations.\n\nGeometry enters through make probability. As a sanity check, angular window models were computed. A shot with a nine-degree acceptance window against seven-degree aim dispersion succeeds about 48 percent of the time. A seven-degree window succeeds about 38 percent. A four-degree window, captive-ball territory, succeeds about 23 percent. These figures bracket the assumed make probabilities. They show how lane width and entry angle translate into price. Widening a lane is economically equivalent to raising its points.\n\nTwo assumptions deserve explicit defence. First, attempts are treated as independent. Real play has rhythm, fatigue and learning. Independence keeps the audit simple and slightly conservative. Second, B is a single number for all game states. In truth, a ball with multiball lit is worth more. Sensitivity to B is examined in the development section. The review criterion is ranking robustness. If trap shots stay traps across plausible B values, the design conclusion stands [1][3].\n\nA worked example fixes the arithmetic before the full map appears. Take the left orbit: p equals 0.62, V equals 500, r equals 0.03 and B equals 6,000. Gross value is 310 thousand points per attempt. Drain cost is 180 thousand. Net value is 130 thousand, and dividing by the 4.0-second cycle gives 32.5 per second. Every other shot follows the identical calculation. No hidden weighting favours any lane. The comparison is deliberately plain, so disagreements must name a parameter.\n\nParameter estimation on a prototype would follow a simple protocol. Log every aimed attempt by shot, outcome and drain. A few hundred attempts per shot estimate p and r usefully. Cycle time comes from flipper-to-flipper timestamps. Skill segments come from score history or league division. The inclusion criterion is an aimed attempt, judged by flipper timing and ball trajectory. Exclusion covers accidental entries and multiball chaos. This procedure is within reach of modern machine telemetry. Until it is run, the assumed profiles stand as explicit placeholders [1][4].\n\nRounding follows display practice on real machines. Rebalanced values are rounded to the nearest ten thousand points. Rates are then recomputed from the rounded values, not the exact ones. The tables report those recomputed rates. Small deviations from the target, between 29.4 and 30.6, are therefore honest rounding residue. A team with finer score granularity could land closer. The band philosophy makes exact landing unnecessary. All monetary metaphors aside, the units remain points, seconds and probabilities, exactly as a playfield presents them."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The unbalanced map fails in an instructive way. The left orbit returns 32.5 thousand points per second. The left ramp returns 31.3, and the spinner lane 24.4. Those three shots form the rational player's whole game. The right orbit and centre scoop return only about 12 each. They are playable but dominated. The right ramp, drop-target bank and captive ball return negative rates: minus 55.3, minus 58.7 and minus 70.9. Shooting them is, in expectation, paying points for the privilege. A third of the playfield is a trap [1][5].\n\nHeadline values hide the failure. The captive ball advertises 1.5 million points, the richest shot on the map. Its gross expected value is 450 thousand per attempt. Its drain cost is 840 thousand, because a 14 percent drain chance spends a six-million-point ball. Net value is minus 390 thousand per attempt. The richest shot is the worst play. Players who chase it are subsidising the machine. Players who learn avoid it, and the mechanism becomes decoration [9].\n\nDrop targets tell the same story at smaller scale. Gross value is 456 thousand per attempt. Drain cost is 720 thousand. The bank nets minus 264 thousand, or minus 58.7 per second. Rebound risk, not difficulty, is the killer. A make probability of 0.38 is respectable. A drain probability of 0.12 is not. Designers who only tune make probability miss the term that matters. Drain probability deserves equal billing in every shot profile [9][12].\n\nRebalancing to a common target rate exposes the required prices. Holding geometry fixed, a target of 30 thousand points per second requires 480 thousand on the left orbit and 630 on the right. The left ramp needs 740, close to its current 750. The right ramp needs 1.49 million, double its current value. The scoop needs 1.19 million. Drop targets need 2.25 million. The spinner lane needs only 330 thousand. The captive ball needs 3.35 million, more than double its advertised price. Risky shots must pay like jackpots, because they cost like jackpots [6][8].\n\nThose numbers look extreme until the alternative is priced. A designer unwilling to pay 3.35 million for the captive ball has three honest options. Make the shot safer, cutting drain probability. Make it easier, raising make probability. Or accept that it is a glory shot, attempted for story rather than score. The dishonest option is leaving the price at 1.5 million and calling the shot balanced. The ledger forces the choice into the open [12].\n\nGeometry changes can substitute for points, and the exchange rate is computable. Halving captive-ball drain probability from 0.14 to 0.07 cuts drain cost from 840 to 420 thousand. The required value at target rate falls from 3.35 million to about 1.95 million. A safer rebound, a post, or a return lane buys the same balance as 1.4 million points. Layout teams often prefer the wooden fix. It also feels better, because the shot stops punishing attempts so harshly [5][10].\n\nNovice play breaks the rebalanced map, as theory predicts. Scaling make probability by 0.65 and drain probability by 1.6 turns every rate negative. The spinner lane falls to minus 15.8 per second. The left orbit falls to minus 23.6. Drop targets collapse to minus 132.5, and the captive ball to minus 125.6. Novices are not choosing badly. On this geometry, every aimed shot loses in expectation. Their best strategy is survival and luck. That is a layout verdict, not a player verdict [10][11].\n\nThe novice result argues for forgiving geometry at the map's edges. Safe shots should return the ball to a flipper even on a miss. Outlane posts, generous inlanes and centre posts all cut drain probability. Cutting r helps novices more than raising V, because r is where their deficit concentrates. A beginner-friendly map is not one with bigger numbers. It is one where misses are survivable while aim develops [10][12].\n\nMode multipliers interact dangerously with balance. A mode that triples one shot's value triples its gross term but not its drain cost. A balanced shot at 30 per second can jump past 100. That may be intended drama. It also teaches players to ignore everything else until the mode ends. Designers should check multiplied rates, not only base rates. The same ledger applies, with V replaced by its multiplied value. Temporary imbalance is a tool. Unnoticed imbalance is a leak [6][7].\n\nSensitivity to B, the remaining-ball value, is reassuring. Halving B to three million softens drain costs but keeps the ranking. The captive ball and drop targets remain the worst plays. Doubling B to twelve million makes safe shots dominate harder. The identity of trap shots does not change. Their required prices scale, but the design conclusion is stable. Late in a ball, when B is genuinely high, rational players should indeed shoot safer. The model agrees with tournament instinct [9].\n\nCycle time quietly governs more than designers expect. The scoop and captive ball take five seconds or more per attempt. Even at fair prices, they offer few attempts per ball. Variance therefore stays high. A player may attempt the captive ball twice and drain once, never seeing the make. Fair expectation with brutal variance still feels unfair. Fast shots smooth luck by repetition. Slow, risky shots concentrate it. Balance bands should widen for slow shots, or their prices should include a variance premium [8][9].\n\nShot-map balance also has a spatial reading. The two orbits differ by 150 thousand points of required value. Asymmetry is normal, because flippers, lanes and rebounds differ by side. Pricing both orbits equally, for tidiness, creates a dominant side. Players will camp the better orbit. The map then plays smaller than it looks. Equal prices are not equal balance. Equal rates are [1][5].\n\nPractical audit steps follow. Profile every shot with p, r, t and V before whitewood. Compute net rates and mark traps and dominants. Rebalance by points, geometry or both, and record which lever was used. Recheck under novice scaling and mode multipliers. Then playtest to replace assumed parameters with logged ones. The audit takes an afternoon. The traps it catches would otherwise take a production run to fix.\n\nLimits remain. The model ignores ball control skill, nudging and flipper technique. It treats shots as independent, missing combinations and flow between lanes. It prices points, not mode progress or lock value, except through B. These omissions suit a first audit. They would not suit a final tuning pass. Logged attempt data, split by skill segment, is the natural next step. The ledger gives that data a structure to fill [2][4].\n\nThe results show a pattern worth naming: unpaid risk. Every trap shot in the map shares it. The finding is not that risky shots exist. Risky shots are essential. The evidence indicates that their prices were set by headline intuition, not by cost accounting. A million-point award feels like payment. Against a six-million-point ball at risk, it is a partial payment at best. Designers anchor on the award. Players learn from the cost. The gap between those anchors is where traps form [8][9].\n\nA second finding concerns the dominated middle. The right orbit and centre scoop are not traps. Their rates near 12 per second are positive. Yet rational players will still abandon them, because the left orbit pays nearly triple. Dominated shots waste playfield area more quietly than traps. They look used in casual play and vanish in serious play. Tournament footage reveals them instantly. The audit reveals them earlier, which is the point [1][5].\n\nWhat does a balance band look like in practice? Suppose the team accepts rates between 24 and 36 per second for skilled play. The left orbit, left ramp and spinner lane already sit inside it. The right orbit needs a modest raise or a safer return. The scoop needs its cycle shortened or its value raised. The three traps need structural work, not tweaks. Band thinking prevents overcorrection. Not every shot must hit 30. Every shot must escape exile.\n\nCombo and flow considerations soften the independence assumption usefully. Some shots feed the next shot: an orbit return sets up the opposite ramp. Such pairs earn more together than apart. A full model would price sequences, not only shots. The single-shot audit remains the right first pass. It finds traps that no combo can redeem. A shot losing 70 per second needs a miraculous sequel. Sequence pricing belongs to the second pass, with logged transition data [2][3].\n\nPhysical layout constraints bound the fixes. Widening a lane steals width from its neighbours. Moving a post changes rebound angles elsewhere. Every geometry fix is a small redesign. Points fixes are free, instant and reversible in software. That asymmetry tempts teams to fix everything with points. The temptation should be resisted where drain risk is the problem. Huge awards for dangerous shots raise variance and jackpot inflation. Safer geometry calms both. The ledger shows the exchange rate; craft chooses the currency [12].\n\nScore inflation deserves its own warning. Rebalancing by points alone pushed the captive ball to 3.35 million. A few such awards dominate total scores. Replay thresholds, high-score tables and mode values must then be rescaled. None of that is fatal. All of it is work the audit should trigger consciously. Alternatively, the team caps headline values and fixes geometry until rates fit under the cap. Either path is coherent. Drifting between them is not.\n\nAccessibility overlays can reuse the same arithmetic. A novice mode might raise safe-shot values, spot drop targets, or widen outlane saves in software-controlled posts. Each intervention maps to a parameter: V, p or r. The novice table shows which parameter each shot needs. Spinner and orbit shots need survivable misses. Target and captive shots need risk reduction before any price talk. Accessibility becomes engineering, not charity [10][11].\n\nFinally, the audit should be repeated after every layout change. Moving one ramp alters two shots' profiles and several rebounds. Rates drift silently. A standing spreadsheet, updated with playtest logs, keeps the map honest. The cost is minutes per change. The benefit is a playfield that stays the size it looks.\n\nA brief comparison with video-game level pricing may sharpen the point. Digital levels can patch prices overnight, after telemetry arrives. Pinball geometry cannot be patched, and location machines update rarely. The cost of an unpriced map is therefore higher in pinball. It is also more visible, because the whole map sits under glass at once. Players literally see the shots they have learned to ignore. That visibility is an argument for auditing early and in public, inside the team.\n\nThere is a hopeful corollary. Because the map is visible, fixing it is visible too. A repriced captive ball, lit and calling, changes behaviour within days. Regulars test the new price, find it honest, and return the shot to their routes. Few design interventions show results so quickly. The ledger thus supports iteration, not only prevention. Even a shipped machine can be repriced in software, and its geometry forgiven where posts and rubbers allow adjustment.\n\nOne last result deserves emphasis because it reverses a common intuition. The safest shot on the map, the spinner lane, needed almost no correction. The most exciting shot needed the largest. Excitement and fairness pull in opposite directions unless prices mediate. That mediation is the layout designer's quiet masterpiece. When it works, nobody notices the arithmetic. Players simply find that every lane they try was worth trying. The map feels generous because it was audited."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Objective restated plainly: a pinball shot map should repay each shot's difficulty and drain risk, so that orbits, ramps, loops and scoops all remain worth attempting. The method priced eight shots by net expected value per second, subtracting drain risk through the value of the remaining ball. The result is a clear verdict on the unbalanced map. Rates ran from 32.5 thousand points per second down to minus 70.9. Three shots were losing plays despite rich headline values. Rebalancing to a common target rate required values from 330 thousand to 3.35 million.\n\nThe contribution is a new model that makes shot-map scoring balance auditable before wood is cut. Its central lesson is that geometry creates difficulty, but scoring must repay it, including risk and cycle time. Drain probability matters as much as make probability. Equal prices are not equal balance. Equal rates, inside a band, are.\n\nFour rules follow for layout teams. First, profile every shot with make probability, drain probability, cycle time and value. Second, compute net rates and eliminate traps and dominant shots by points, geometry or both. Third, recheck the map under novice scaling and mode multipliers, where balance often breaks. Fourth, replace assumed parameters with logged attempt data during playtesting, and rerun the audit.\n\nNovice results deserve the final emphasis. On expert geometry, every shot lost money for beginners. Forgiving misses, through safer returns and posts, helps novices more than bigger numbers. A map that teaches aim while sparing the ball builds the players who will later chase the captive ball. Balance, in the end, is hospitality with arithmetic attached.\n\nFor the design wall, the summary fits on one card. Price every shot by net expected value per second. Subtract drain risk at the value of the remaining ball. Divide by cycle time. Mark traps below zero and dominants far above the band. Rebalance with points where difficulty is honest, and with geometry where drain risk is the disease. Recheck for novices and under mode multipliers. Then log real attempts and replace every assumption with evidence.\n\nThe playfield is a promise about where fun lives. Shot-map balance keeps that promise in every lane, not only the profitable ones. Geometry invites. Scoring must not contradict the invitation. When both agree, players use the whole map, and the machine plays as large as it looks.\n\nTwo closing qualifications keep the claim honest. First, the parameters here are illustrative, and a real audit must measure its own machine. The structure travels; the numbers must be earned locally. Second, balance is a band with room for glory, spectacle and deliberate temptation. The model marks exile, not character. A shot may sit below the band by intention, as a story waiting for a brave player. What it may not do is sit there by accident, while the design document calls it a feature.\n\nIf the team remembers one equation, let it be the net rate: make probability times value, minus drain probability times the remaining ball, divided by cycle time. That single line, computed for every lane, would have caught every trap in this article's map. It costs an afternoon and a spreadsheet. The playfield it protects will be played whole, which is the finest compliment a layout can earn.\n\nFuture audits can extend the ledger in three directions. Sequence pricing would value shot pairs and combos directly. Skill-segmented tables would price the same map for league divisions. Telemetry fitting would replace assumed profiles with measured ones, machine by machine. Each extension keeps the same core: return, risk and time, honestly divided. A layout team that adopts the core now will find the extensions easy to add later. The map, the prices and the players will finally be describing the same game. That is the whole proposal: audit the invitations, repay the geometry, and let every shot on the glass earn its place in play. Teams that run this audit before cutting wood will spend their iteration budget on feel, theme and spectacle, where it belongs, instead of discovering traps after the playfield is already carved and priced. The ledger is small. Its effect on the finished machine is not. Price the map honestly, and players will repay the honesty with their whole attention, shot after shot, ball after ball, game after game. That repayment is the balance this article set out to design."
+    }
+  ],
+  "slug": "playfield-shot-map-scoring-balance-pinball-layout-design",
+  "tables": [
+    {
+      "caption": "Shot profiles and net rates in the unbalanced playfield map (values in thousand points)",
+      "rows": [
+        [
+          "Shot",
+          "Make p",
+          "Drain r",
+          "Value V",
+          "Cycle t (s)",
+          "Gross pV",
+          "Drain cost rB",
+          "Net rate (/s)"
+        ],
+        [
+          "Left orbit",
+          0.62,
+          0.03,
+          500,
+          4,
+          310,
+          180,
+          32.5
+        ],
+        [
+          "Right orbit",
+          0.58,
+          0.04,
+          500,
+          4.2,
+          290,
+          240,
+          11.9
+        ],
+        [
+          "Left ramp",
+          0.55,
+          0.05,
+          750,
+          3.6,
+          413,
+          300,
+          31.3
+        ],
+        [
+          "Right ramp",
+          0.44,
+          0.09,
+          750,
+          3.8,
+          330,
+          540,
+          -55.3
+        ],
+        [
+          "Centre scoop",
+          0.48,
+          0.07,
+          1000,
+          5,
+          480,
+          420,
+          12
+        ],
+        [
+          "Drop-target bank",
+          0.38,
+          0.12,
+          1200,
+          4.5,
+          456,
+          720,
+          -58.7
+        ],
+        [
+          "Spinner lane",
+          0.66,
+          0.02,
+          300,
+          3.2,
+          198,
+          120,
+          24.4
+        ],
+        [
+          "Captive ball",
+          0.3,
+          0.14,
+          1500,
+          5.5,
+          450,
+          840,
+          -70.9
+        ]
+      ],
+      "source": "Author's illustrative expected-value model; B = 6,000, parameters in the Method section."
+    },
+    {
+      "caption": "Rebalanced shot values for a common target net rate of 30 thousand points per second",
+      "rows": [
+        [
+          "Shot",
+          "Current value",
+          "Rebalanced value",
+          "Change",
+          "Rebalanced net rate (/s)",
+          "Reading"
+        ],
+        [
+          "Left orbit",
+          500,
+          480,
+          "-4%",
+          29.4,
+          "Nearly fair already"
+        ],
+        [
+          "Right orbit",
+          500,
+          630,
+          "+26%",
+          29.9,
+          "Asymmetry must be priced"
+        ],
+        [
+          "Left ramp",
+          750,
+          740,
+          "-1%",
+          29.7,
+          "Fair as designed"
+        ],
+        [
+          "Right ramp",
+          750,
+          1490,
+          "+99%",
+          30.4,
+          "Risk was unpaid"
+        ],
+        [
+          "Centre scoop",
+          1000,
+          1190,
+          "+19%",
+          30.2,
+          "Slow cycle taxed it"
+        ],
+        [
+          "Drop-target bank",
+          1200,
+          2250,
+          "+88%",
+          30,
+          "Rebound risk dominates"
+        ],
+        [
+          "Spinner lane",
+          300,
+          330,
+          "+10%",
+          30.6,
+          "Easy and fast, stays cheap"
+        ],
+        [
+          "Captive ball",
+          1500,
+          3350,
+          "+123%",
+          30,
+          "Glory shot or jackpot price"
+        ]
+      ],
+      "source": "Author's illustrative expected-value model; geometry held fixed."
+    },
+    {
+      "caption": "Novice net rates at rebalanced values, and the design lever each shot needs",
+      "rows": [
+        [
+          "Shot",
+          "Skilled rate (/s)",
+          "Novice rate (/s)",
+          "Main novice problem",
+          "Preferred lever"
+        ],
+        [
+          "Spinner lane",
+          30.6,
+          -15.8,
+          "Low make rate",
+          "Safe return lane"
+        ],
+        [
+          "Left orbit",
+          29.4,
+          -23.6,
+          "Drain on miss",
+          "Inlane generosity"
+        ],
+        [
+          "Right orbit",
+          29.9,
+          -34.9,
+          "Drain on miss",
+          "Post and return geometry"
+        ],
+        [
+          "Left ramp",
+          29.7,
+          -59.8,
+          "Rebound drains",
+          "Ramp entrance guide"
+        ],
+        [
+          "Centre scoop",
+          30.2,
+          -60.1,
+          "Slow, risky rebound",
+          "Scoop surround posts"
+        ],
+        [
+          "Right ramp",
+          30.4,
+          -115.2,
+          "High drain risk",
+          "Widen entry, cut r"
+        ],
+        [
+          "Captive ball",
+          30,
+          -125.6,
+          "Hard and dangerous",
+          "Glory shot; protect rebound"
+        ],
+        [
+          "Drop-target bank",
+          30,
+          -132.5,
+          "Rebound drains",
+          "Target angle and posts"
+        ]
+      ],
+      "source": "Author's illustrative scenario model; novice p x 0.65, r x 1.6."
+    }
+  ],
+  "title": "Playfield shot map and scoring balance in pinball layout design: expected value, difficulty and drain risk by shot"
+}

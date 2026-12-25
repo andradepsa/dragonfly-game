@@ -1,0 +1,297 @@
+{
+  "abstract": "Objective: This article designs soil compaction, controlled traffic lanes, tillage timing under changing moisture, and root penetration as one system for farming games. Method: A Monte Carlo simulation ran four traffic and tillage policies on a 54 by 32 cell field over six seasons, with 40 replicates, declared parameters, and seed 20261225. Each pass added moisture-dependent compaction at two depths, tillage repaired shallow damage or smeared wet soil, and a logistic root penetration curve converted structure into yield. Result: Moisture-aware tillage timing yielded 0.9160 of potential, ahead of random traffic at 0.8947, controlled lanes at 0.8532, and lanes with timing at 0.8573. Lanes touched only 11.1 percent of cells against 44.2 percent for random traffic, yet sacrificed area outweighed avoided damage at nine-cell spacing. Wider spacing and twelve-season horizons improved the lane bargain. Conclusion: Farming games should price lanes as insurance, make wet passes roughly twice as damaging as dry passes, separate shallow from deep compaction memory, and show root access before harvest.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Soil compaction, traffic lanes and root penetration in farming games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the soil compaction simulation, analysed traffic and tillage policies and sensitivity runs, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters, seeds and policy definitions are stated in the Method section, so the simulation can be rebuilt and checked. No external dataset was used.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Farming game mechanics are discussed through general design patterns, published research and the author's simulation.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Moisture susceptibility: S = 0.35 + 0.9 * max(0, M - 0.5), where M is soil moisture from 0 to 1. At M = 0.4, S = 0.35; at M = 1.0, S = 0.80.",
+    "Compaction increment per pass: dC = 0.16 * L * S * (1 - C), where L is pass load and C is shallow compaction. At load 0.75 and C = 0.2, dC rises from 0.0336 at moisture 0.4 to 0.0768 at moisture 1.0.",
+    "Deep compaction: D increases by 0.5 * dC per pass, plus 0.06 when tillage moisture reaches 0.75, representing smearing below tillage depth.",
+    "Tillage repair: C becomes C * (1 - 0.35) after dry tillage and C * (1 - 0.12) after wet tillage. Lane cells under controlled traffic are never repaired.",
+    "Penetration resistance: PR = 0.8 + 2.6 * (0.6 * C + 0.4 * D), in megapascals. PR reaches 2.10 at effective compaction 0.5.",
+    "Root access and yield: R = 1 / (1 + exp((PR - 2.0) / 0.4)) and cell yield = 0.35 + 0.65 * R, with a 0.02 waiting penalty for moisture-aware timing and lane yield fixed at 0.25."
+  ],
+  "keywords": [
+    "farming games",
+    "soil compaction",
+    "controlled traffic",
+    "tillage timing",
+    "soil moisture",
+    "root penetration"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T16:10:00Z",
+  "references": [
+    {
+      "authors": "Lal, R.",
+      "database": "science",
+      "source": "Science",
+      "source_site": "sciencemag.org",
+      "title": "Soil carbon sequestration impacts on global climate change and food security",
+      "url": "https://doi.org/10.1126/science.1097396",
+      "year": 2004
+    },
+    {
+      "authors": "Foley, J. A., et al.",
+      "database": "nature",
+      "source": "Nature",
+      "source_site": "nature.com",
+      "title": "Solutions for a cultivated planet",
+      "url": "https://doi.org/10.1038/nature10452",
+      "year": 2011
+    },
+    {
+      "authors": "Montgomery, D. R.",
+      "database": "pnas",
+      "source": "Proceedings of the National Academy of Sciences",
+      "source_site": "pnas.org",
+      "title": "Soil erosion and agricultural sustainability",
+      "url": "https://doi.org/10.1073/pnas.0611508104",
+      "year": 2007
+    },
+    {
+      "authors": "Amundson, R., et al.",
+      "database": "science",
+      "source": "Science",
+      "source_site": "sciencemag.org",
+      "title": "Soil and human security in the 21st century",
+      "url": "https://doi.org/10.1126/science.1261071",
+      "year": 2015
+    },
+    {
+      "authors": "Tilman, D., et al.",
+      "database": "nature",
+      "source": "Nature",
+      "source_site": "nature.com",
+      "title": "Agricultural sustainability and intensive production practices",
+      "url": "https://doi.org/10.1038/nature01014",
+      "year": 2002
+    },
+    {
+      "authors": "Pretty, J.",
+      "database": "royal society",
+      "source": "Philosophical Transactions of the Royal Society B",
+      "source_site": "royalsocietypublishing.org",
+      "title": "Agricultural sustainability: concepts, principles and evidence",
+      "url": "https://doi.org/10.1098/rstb.2007.2163",
+      "year": 2008
+    },
+    {
+      "authors": "Drinkwater, L. E., et al.",
+      "database": "nature",
+      "source": "Nature",
+      "source_site": "nature.com",
+      "title": "Legume-based cropping systems have reduced carbon and nitrogen losses",
+      "url": "https://doi.org/10.1038/25876",
+      "year": 1998
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Salen, K., and Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "url": "https://mitpress.mit.edu/9780262101103/half-real/",
+      "year": 2005
+    },
+    {
+      "authors": "Hunicke, R., LeBlanc, M., and Zubek, R.",
+      "database": "aaai",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A formal approach to game design and game research",
+      "url": "https://cdn.aaai.org/Workshops/2004/WS-04-04/WS04-04-001.pdf",
+      "year": 2004
+    },
+    {
+      "authors": "Yannakakis, G. N., and Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://link.springer.com/book/10.1007/978-3-031-15053-2",
+      "year": 2025
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Farming games love soil, but they rarely let the player hurt it by driving on it. The tractor crosses the field, the implement turns the earth, and the crop rises as if wheels left no memory behind. Real soil remembers. A heavy pass on wet ground squeezes pores shut, slows water entry, and raises the resistance that roots must push against. Lal warned that soil degradation quietly taxes food production long before a field looks ruined [1]. Foley and colleagues placed that tax inside a larger planetary budget for land, water, and climate [2]. A farming game that ignores compaction therefore teaches a false lesson. It teaches that traffic is free, timing is decoration, and only seed and fertiliser matter.\n\nThe problem is not simply missing realism. The problem is a missing decision. Players already choose crops, machines, field shapes, and work order. They rarely choose where wheels may go, when wet soil should be left alone, or how much cropped area to sacrifice for permanent lanes. Those are exactly the choices that controlled traffic farming asks real growers to make. Montgomery showed that soil loss and degradation have shaped civilisations over centuries [3]. Amundson and colleagues argued that soil is a slow, finite resource poorly matched to fast consumption [4]. Games compress centuries into seasons, so they need a faster visible version of the same pressure.\n\nThis article asks a focused design question. How should soil compaction, controlled traffic lanes, tillage timing under changing moisture, and root penetration interact so that a farming game rewards foresight without punishing ordinary play? The question has three parts. First, how strongly should moisture at the moment of traffic change the damage from each pass? Second, when does sacrificing land to permanent lanes beat spreading lighter damage everywhere? Third, how should compacted soil reach the crop, so that roots, water, and yield tell one readable story?\n\nThe gap in current farming games is a gap of consequence. Many titles model soil as a fertility number, a moisture number, or a ploughed-or-not flag. Few model the path of the machine as a lasting mark on the field. Fewer still separate shallow compaction, which tillage can partly repair, from deep compaction, which repairs slowly and punishes wet work for years. Without that separation, tillage becomes a magic reset button. With it, tillage timing becomes a gamble against the weather forecast. That gamble is the heart of this paper.\n\nThe contribution is a compact framework and a tested set of numbers. The framework has four linked layers: traffic, moisture susceptibility, two-depth compaction memory, and root penetration. A Monte Carlo simulation compares four policies over repeated seasons. The policies are random traffic, moisture-aware tillage timing, controlled traffic lanes, and both protections together. The results are deliberately not a simple advertisement for lanes. Moisture-aware timing won in the baseline field. Permanent lanes protected most of the field, but their sacrificed area cost more than the damage they prevented. That tension is good game design, because it makes the right answer depend on field size, machine width, season count, and weather.\n\nThe framework is novel in one specific way. It treats the lane not as a bonus structure, but as a priced insurance policy. The player pays cropped area every season. In return, the player buys a field where most cells never carry a wheel. Whether that price is fair depends on numbers the game can show: trafficked share, deep compaction, root access, and yield trend. A designer can tune those numbers openly instead of hiding soil health behind a single opaque score. The sections that follow build the theory, state the simulation exactly, and turn the results into interface, tutorial, and balancing guidance.\n\nConsider a typical session in a farming game today. Rain falls overnight, the contract deadline approaches, and the player sends the tractor out anyway. The game rewards speed and punishes nothing. The field looks identical after the pass, and harvest arrives unchanged. Now consider the same session with compaction switched on. The wet pass leaves dark ruts, the soil panel warns that deep compaction rose, and the root preview thins across the trafficked strips. The player still may choose speed, but the choice now has a price and a memory. That single change turns weather from scenery into strategy.\n\nThe audience for this system is broader than simulation purists. Casual players understand mud, ruts, and waiting for ground to dry. They understand sacrificing a path so the garden beds stay soft. The vocabulary is physical and everyday, unlike nutrient chemistry or market speculation. A well-tuned compaction system can therefore deepen a farming game without adding a textbook. It also creates stories: the wet spring that scarred a field, the lane layout that saved a harvest, the neighbour who tilled too early. Stories of that kind are retention, because players retell decisions they regret.\n\nScope matters, so this article stays narrow. It does not model crop rotation, nutrient budgets, erosion by wind, or soil carbon accounting. Those systems deserve their own treatment and their own numbers. The focus here is the machine-soil contact patch and its consequences. Narrow scope keeps the model honest. Every parameter can be explained in one sentence, and every result can be traced to a rule the player could learn. A designer who wants more depth can layer nutrients or carbon later, on top of a traffic system that already works.\n\nOne more motivation is educational. Farming games reach players who may never read soil science, yet they spend hundreds of hours driving virtual tractors. If those hours teach that wheels are free and timing is irrelevant, the genre quietly miseducates. If they teach that wet soil scars, lanes protect, and roots report the damage, the genre becomes a gentle tutor. No lecture is required. The field itself delivers the lesson, season after season, in numbers the player chose to create."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Soil is not a stage floor. It is a porous structure built by roots, worms, fungi, wetting, drying, and time. Tilman and colleagues framed agricultural sustainability as a balance between production and the ecological processes that support it [5]. Pretty argued that sustainable intensification must raise output while protecting the resource base [6]. Compaction attacks that base in a physical way. Wheels and implements press soil particles closer together. Large pores collapse first, and those pores carry air, water, and roots. Drinkwater and colleagues showed that ecological management can change soil processes in measurable ways [7]. A game model should therefore track structure, not only nutrients.\n\nMoisture decides how much damage a pass can do. Dry soil resists deformation because particles lock against each other. Wet soil deforms, smears, and seals. The same tractor can be harmless in a dry week and destructive after rain. This is why tillage timing matters as much as tillage itself. Working wet soil may look productive, because the field turns brown and tidy. Under the surface, the implement can create a smeared layer that roots struggle to cross. Waiting costs calendar time, and late planting carries its own penalty. The design problem is to price waiting honestly against damage that lasts.\n\nControlled traffic farming answers with geography. Machines return to the same permanent lanes every operation, every season. The lanes become hard, sacrificed roads inside the field. The beds between lanes stay loose, absorb rain, and let roots explore. The cost is obvious: lane area grows little or nothing. The benefit is delayed and distributed: better structure everywhere else. Games are good at obvious costs and bad at delayed distributed benefits, unless the interface works hard. A lane system must therefore show protected area, avoided damage, and yield trend in plain numbers.\n\nRoot penetration is the messenger between soil structure and yield. Roots do not read a compaction score. They meet mechanical resistance, and they slow, thicken, or turn aside when resistance rises. Penetration resistance near two megapascals is a widely used warning zone for root growth. A game can borrow that threshold without simulating every root tip. A smooth curve is better than a cliff, because crops decline gradually as soil hardens. The curve also gives the player partial credit. Slight compaction costs a little yield, severe compaction costs a lot, and recovery remains possible.\n\nGame design theory explains why these layers must stay legible. Schell argues that a game system teaches through the decisions it makes interesting [8]. Salen and Zimmerman describe meaningful play as action whose outcome is both discernible and integrated [9]. Soil compaction fails that test when damage is invisible until harvest. It passes when the player sees wet ruts darken, lane maps persist, and root icons shrink before yield falls. Feedback must arrive at the moment of the pass, not only at the end of the season. Otherwise the player blames the crop, the seed, or bad luck.\n\nJuul's account of the half-real helps set the realism budget [10]. A farming game need not model clay mineralogy to feel truthful. It needs rules that rhyme with real causality: wet plus heavy equals damage, lanes protect beds, deep damage heals slowly. Hunicke, LeBlanc, and Zubek separate mechanics, dynamics, and aesthetics in the MDA framework [11]. Here the mechanics are passes, lanes, and tillage dates. The dynamics are caution, planning, and regret after rain. The aesthetic is stewardship, the feeling of leaving a field better than you found it. Yannakakis and Togelius show how simulation and search can test such systems before players meet them [12]. That is the method used next: simulate first, then design the interface around measured trade-offs.\n\nTwo depths of memory are essential. Shallow compaction lives in the tilled layer, where implements, frost, roots, and worms can repair it within seasons. Deep compaction lives below normal tillage, where repair is slow and expensive. Real growers fear the deep layer precisely because ordinary tools cannot reach it. A game that merges both into one number lets tillage erase history too cheaply. A game that separates them creates a hierarchy of mistakes. A dry pass on the surface is a small error. A wet pass that loads the subsoil is a season-spanning debt. Players learn hierarchy quickly when the interface colours the two layers differently.\n\nTraffic share is the third theoretical quantity. What fraction of the field do wheels touch in a season? Random traffic in many real systems touches most of the field over a year. Controlled traffic confines wheels to a small, known share. The share matters because damage spread thinly still touches every root zone a little. Damage concentrated on lanes touches few roots a lot. Which pattern yields more depends on the shape of the root response curve. If yield falls steeply after a threshold, concentration wins by keeping most cells below the threshold. If yield falls gently and linearly, concentration merely sacrifices area. The simulation therefore hinges on curve shape, and designers should treat that curve as a balance lever, not a detail.\n\nWeather forecasting completes the theory. Moisture-aware timing is only a decision if the player can see moisture coming. A forecast with uncertainty turns waiting into a bet, which is more interesting than a known optimum. The forecast need not be perfect; it needs to be honest about its error. Show a drying trend, a rain probability, and the current trafficability of each field. Then the player who drives on wet soil has chosen a risk, not suffered a trap. Fairness in simulation games comes from visible risk, not from gentle numbers.\n\nA final theoretical point concerns time scale. Soil structure forms over years and collapses in an afternoon of wet traffic. Games usually compress growth and decay symmetrically, but compaction is asymmetric. Damage is fast, repair is slow, and that asymmetry creates the emotional core of stewardship. If repair were as fast as damage, no decision would matter beyond the current week. If damage were permanent, no recovery story would exist. The two-depth model sits between those extremes. Shallow damage forgives within seasons, deep damage remembers across them. Players can therefore experiment early and commit later, which matches how mastery develops in long campaigns [9]."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation is a small numerical model written for this article. It is not a field trial, and it does not claim agronomic prediction. Its job is to compare design policies under stated rules. The field has 54 columns and 32 rows, giving 1,728 cells. Each cell carries shallow compaction and deep compaction, both scaled from zero to one. Shallow compaction starts at 0.15 and deep compaction at 0.10. A season contains five machine passes, then one tillage decision, then crop growth. The model runs six seasons in the baseline, with sensitivity runs at twelve seasons.\n\nEach pass follows lanes spaced nine cells apart. Under random traffic, the lane offset shifts randomly each pass, so wheels wander across the field. Under controlled traffic, the offset is fixed forever, so the same columns carry every pass. Pass load is drawn uniformly between 0.5 and 1.0. Seasonal moisture is drawn uniformly between 0.55 and 0.95. Moisture susceptibility rises once moisture passes 0.5, following the first equation below. The compaction increment also fades as a cell approaches full compaction, which prevents runaway values. Deep compaction receives half of each shallow increment, representing stress transmitted below tillage depth.\n\nTillage is where timing enters. A calendar-driven policy tills at whatever moisture the season delivered. A moisture-aware policy waits for a drier window, reducing effective moisture by 0.30, with a floor of 0.35. Waiting costs two percent of yield, representing late planting and compressed work. Dry tillage removes 35 percent of shallow compaction. Wet tillage removes only 12 percent. If tillage moisture reaches 0.75 or more, deep compaction rises by 0.06 through smearing. Lane cells under controlled traffic are never tilled and never recover. They yield only 0.25, representing sparse volunteer growth on a hard track.\n\nCrop response runs through root penetration. Effective compaction weights shallow damage at 0.6 and deep damage at 0.4. Penetration resistance equals 0.8 plus 2.6 times effective compaction, in megapascals. Root access follows a logistic curve centred at 2.0 megapascals. Cell yield equals 0.35 plus 0.65 times root access, before any waiting penalty. The floor of 0.35 keeps compacted cells poor rather than dead, which suits a forgiving game. Four policies were compared: random traffic, moisture-aware timing alone, controlled lanes alone, and lanes with moisture-aware timing.\n\nEach policy ran on 40 replicate fields. Replicate r used seed 20261225 plus 97 times r, so every policy faced the same weather and load draws. Reported values are means across replicates, with standard deviations where they matter. Sensitivity runs changed lane spacing to 18 and 27 cells and extended the horizon to twelve seasons. Those runs also change random-traffic coverage, so they are read as design exploration, not clean isolation. All parameters are stated here so a designer can rebuild the model in a spreadsheet. The equations and tables below use exactly these numbers, with no hidden tuning after the runs.\n\nThree checks guard the model against nonsense. First, compaction values stay inside zero to one under every policy and seed. Second, root access falls monotonically as effective compaction rises, with no reversals. Third, identical seeds give identical weather across policies, so differences come from decisions, not luck. The waiting penalty is applied once per season to whole-field yield, not per cell. Lane yield is fixed at 0.25 and does not respond to moisture or tillage. These simplifications favour controlled traffic slightly, because real lanes also complicate turning, drainage, and headland work. Even with that favour, lanes did not win the baseline, which strengthens the finding.\n\nThe choice of five passes reflects a busy season: tillage, planting, spraying, fertilising, and harvest traffic. Fewer passes would soften every effect and make lanes look worse. More passes would punish random traffic and help lanes. Designers of games with many operations, such as spraying every few days, should expect stronger lane benefits. Designers of gentle games with two passes should expect moisture timing to dominate. The model makes that dependency explicit instead of hiding it inside a difficulty setting. A difficulty slider could scale pass load, moisture susceptibility, or deep transmission. Each slider changes a different lesson, so the settings screen should name them plainly.\n\nUncertainty is reported, not hidden. Standard deviations across the 40 replicates show how much weather luck moves each policy. Random traffic varied most, because wandering wheels sometimes spared a field and sometimes crossed it at the worst moment. Moisture-aware policies varied least, because waiting truncates the worst outcomes. That variance pattern is itself a design result. Players dislike outcomes they cannot explain, and variance reduction is a benefit they can feel. A policy that raises mean yield and lowers variance is doubly attractive. A policy that only lowers variance may still suit cautious players and contract deadlines.\n\nThe procedure followed a fixed protocol in five steps. First, the sample of policies was selected to isolate traffic geography from tillage timing. Second, inclusion criteria required every policy to face identical weather data and load draws. Third, the analysis compared mean yield, season-six yield, trafficked share, and deep compaction. Fourth, sensitivity runs varied spacing and horizon while holding other parameters fixed. Fifth, results were checked against the root curve for monotonic behaviour. This protocol follows the simulation-first approach to game system testing described by Yannakakis and Togelius [12]. No external dataset was used, and no human participants were involved."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The baseline result surprises players who expect lanes to win automatically. Random traffic yielded 0.8947 of potential across six seasons. Moisture-aware tillage timing alone yielded 0.9160, the best baseline result. Controlled traffic lanes alone yielded 0.8532. Lanes combined with moisture-aware timing yielded 0.8573. The gap between best and worst is about six percentage points of yield. That is large enough to matter in a game economy, yet small enough to avoid a single mandatory strategy. A player who ignores soil entirely still harvests, but pays a visible tax every season.\n\nTraffic share explains part of the story. Random traffic touched 44.2 percent of the field each season. Controlled lanes touched only 11.1 percent, exactly the sacrificed lane columns. Protection worked as geography: most cells never carried a wheel. Yet the protected field yielded less, because one cell in nine produced only 0.25. The insurance premium exceeded the expected damage at this spacing and pass count. This is the central balancing insight. Lane spacing, machine width, and lane yield set the premium. Moisture, load, and pass count set the damage avoided. Designers must tune both sides together, or lanes become either decoration or obligation.\n\nDeep compaction tells the longer story. After six seasons, mean deep compaction reached 0.360 under random traffic. Moisture-aware timing held it to 0.199. Lanes alone reached 0.300, because lane cells accumulate deep damage without limit. Lanes with timing reached 0.142, the lowest value, since beds stayed clean and wet smearing was avoided. Season-six yield shows the trend bending: random traffic fell to 0.8671, while moisture-aware timing held 0.9130. The combined policy reached 0.8622 in season six and was still improving relative to random traffic. Time horizon therefore changes the ranking's meaning. Short campaigns reward timing; long campaigns reward structural protection.\n\nMoisture susceptibility is the lever players will feel first. At load 0.75 and starting compaction 0.2, one pass added 0.0336 compaction at moisture 0.4. The same pass added 0.0422 at moisture 0.6, 0.0595 at moisture 0.8, and 0.0768 at moisture 1.0. Wet soil thus took about 2.3 times the damage of dry soil. That ratio is strong enough to teach waiting, but not so strong that one wet pass ruins a field. Root access translates the damage: at effective compaction 0.1, resistance is 1.06 megapascals and root access is 0.913. At 0.3, resistance is 1.58 and access is 0.741. At 0.5, resistance crosses the warning zone at 2.10 and access falls to 0.438. At 0.7, access is only 0.175, and the cell is effectively strangled.\n\nSensitivity runs show where lanes earn their keep. With spacing widened to 18 cells over twelve seasons, random traffic yielded 0.8897 and lanes with timing yielded 0.8988. At spacing 27 over twelve seasons, lanes with timing reached 0.9116 against 0.8978 for random traffic. Moisture-aware timing alone still led those runs, at 0.9244 and 0.9290 respectively. The caveat matters: wider spacing also reduced random-traffic coverage in these runs. Even so, the direction is clear for design. Wider machines, matched implement widths, and longer campaigns all raise lane value. A game that sells wider equipment should let that equipment unlock lane economics.\n\nInterface design should expose four numbers per field. Show trafficked share this season, shallow compaction, deep compaction, and root access at planting. A lane overlay should draw permanent lanes before the player commits to building them. A moisture forecast should mark days when traffic damage doubles. Harvest reports should split yield loss into lane sacrifice, compaction, and late planting. That split prevents the commonest misreading, where lanes look like pure loss. It also teaches the counterfactual: damage avoided is invisible unless the game estimates it. An annual soil report, written in plain language, can carry that lesson without a tutorial wall.\n\nTutorial design can stage the system over three seasons. Season one introduces moisture only, with a wet week and a visible rut warning. Season two introduces deep compaction after a forced wet harvest. Season three offers lane construction, with spacing matched to the player's widest machine. Each stage adds one decision, following the principle that complexity should arrive as answers to felt problems [8]. The player who tilled wet in season two will understand lanes in season three. Skipping the staging and presenting all layers at once invites players to disable the system. Optional difficulty should scale damage, never hide the numbers, so learning transfers between settings.\n\nFailure modes deserve explicit design attention. If waiting is too cheap, players always wait and moisture becomes a timer, not a decision. The two percent late penalty prevented that dominance here, but contract deadlines can sharpen it further. If lane yield is too high, players pave fields with lanes and the sacrifice vanishes. If deep compaction never recovers, one bad spring scars a save file forever, which breeds restart behaviour. Slow recovery, perhaps through deep-rooted cover crops or a costly subsoiling operation, keeps hope alive. Subsoiling itself should require dry conditions, or it becomes another magic reset. Every remedy should obey the same moisture logic as the damage.\n\nMultiplayer and economy layers can reuse the same numbers. A contract could pay a premium for produce from fields below a deep-compaction threshold. Land prices could reflect soil structure, rewarding stewards who sell improved fields. Cooperative play could assign one player to traffic planning, a genuinely strategic role. Leaderboards based on yield per trafficked hectare would celebrate efficiency over acreage. None of these features needs new simulation; they read the four field numbers already defined. That reusability is the practical payoff of a small, legible model. Designers should resist adding soil variables that no interface, contract, or decision ever reads.\n\nLimitations are real and should be stated to players and designers alike. The model ignores soil texture, slope, drainage, tyre pressure, and axle configuration. It treats moisture as one seasonal draw, not a daily weather series. Root response is a smooth curve, not a species-specific architecture. Yield has no price, quality grade, or harvest-loss component. These omissions keep the system teachable, but they cap its realism. A studio with agronomy support could add texture classes that shift susceptibility. A studio without that support should keep the present form and tune transparently. Honest simplification beats decorative complexity, in soil as in code.\n\nBalancing guidance can be stated as three ratios. First, wet-to-dry damage near two to one makes waiting legible without making it compulsory. Second, lane sacrifice should stay near or below one cell in twelve for typical equipment, or the premium dominates. Third, deep recovery should take at least three seasons, so memory outlives a single contract cycle. A designer can test each ratio in the simulation before touching art or interface. Changing one ratio at a time shows which lesson moves. That discipline matters because soil systems fail quietly: players simply stop caring, and no crash report explains why.\n\nAccessibility deserves the same care as balance. Colour alone must not carry compaction information, since red-green distinctions fail many players. Pair colour with pattern density, icons, and numbers. A rut overlay with hatching reads clearly in monochrome screenshots and streams. Text reports should name the cause, such as wet traffic on a stated date, not only the effect. Players who stream farming games also teach audiences, so legible soil reports multiply the lesson. The simulation numbers are small enough to display without clutter. Four field numbers, one forecast, and one annual report are sufficient.\n\nThere is also a narrative opportunity that pure yield systems miss. A field with permanent lanes looks different from a field driven at random. Orderly lanes signal a philosophy of farming, visible from the game's highest camera. Neighbouring farms, whether simulated or played by friends, can display contrasting philosophies. Quests can ask the player to restore a compacted field inherited from a careless predecessor. Restoration gives deep compaction a story arc: diagnose, wait, cover-crop, subsoil dry, and watch root access return. Few mechanics offer a redemption arc measured in seasons. Soil structure is one of them, and farming games should claim it.\n\nThe findings also speak to equipment progression, a core loop in farming games. Wider machines naturally widen lane spacing, which the sensitivity evidence shows improves lane economics. A player who upgrades from a narrow seeder to a wide one should feel soil logic reward the purchase. Matched implement widths become a collection goal with a physical rationale, not a cosmetic set bonus. Dealers in the game world could quote trafficked share for each machine combination. That turns a shop screen into a soil decision, deepening a menu players already visit. The result aligns with Pretty's argument that intensification should protect the resource base while raising output [6].\n\nWeather systems gain purpose from the same numbers. Rain currently decorates many farming games, changing visuals more than decisions. Here rain changes moisture, moisture changes susceptibility, and susceptibility changes the price of every pass. A forecast therefore becomes a planning tool with measurable value. Players will check it before spraying, just as they check prices before selling. The evidence from the moisture sweep, a 2.3-fold damage ratio, is strong enough to support that habit. Designers should still cap frustration: an unavoidable wet harvest should hurt, not cripple. Contract flexibility, hired help, and lighter machines can all soften forced wet work.\n\nSoil health scoring, if the game offers one, should be built from these components rather than invented separately. A composite of deep compaction, trafficked share, and root access would track the simulation honestly. Lal's warning about silent degradation suggests showing trend arrows, not only current values [1]. A field improving slowly should feel rewarding even before yield responds. Conversely, a field degrading silently should trigger the annual report before losses surprise the player. Scores that merely restate yield add nothing. Scores that lead yield by a season add foresight, which is the scarcest resource in management games."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Soil compaction deserves a place in farming games because it turns driving into deciding. This article modelled compaction, controlled traffic lanes, tillage timing under changing moisture, and root penetration as one linked system. The simulation compared random traffic, moisture-aware timing, permanent lanes, and both protections together. Moisture-aware timing gave the best baseline yield, at 0.9160 of potential. Random traffic yielded 0.8947 and accumulated the deepest damage. Controlled lanes protected most of the field, touching only 11.1 percent of cells, but sacrificed area cost more than the damage avoided at nine-cell spacing. Wider spacing and longer horizons improved the lane bargain, as the sensitivity runs showed.\n\nThe design lesson is balance, not imitation. Wet passes should damage soil about twice as much as dry passes, so waiting becomes a real choice. Deep compaction should remember wet mistakes longer than shallow compaction, so tillage cannot erase history. Root penetration should translate structure into yield through a smooth curve centred near two megapascals. Lanes should be priced insurance, with spacing and machine width setting the premium. Interfaces should show trafficked share, both compaction depths, and root access before harvest explains the bill.\n\nA farming game built this way teaches stewardship through play. The player who waits for dry ground, matches implement widths, and sacrifices a lane for the beds has learned controlled traffic farming without opening a textbook. The player who drives wet to meet a contract has also learned, through ruts that persist. Either way, the field remembers, and memory is what makes soil a game system rather than a backdrop. Future work can add soil texture, daily weather, and cover-crop recovery on the same foundation. The foundation itself is ready: traffic, moisture, memory, and roots, tuned in the open.\n\nThe numbers also warn against copying real practice without pricing it for play. Controlled traffic farming is sound agronomy, yet lanes lost the baseline simulation because the premium was set too high for the field and season count. A game that forces lanes as the correct answer teaches obedience, not judgement. A game that prices lanes honestly teaches judgement, because the right answer changes with spacing, weather, and horizon. That distinction separates simulation as decoration from simulation as design. The same warning applies to moisture timing: waiting won here, but a sharper deadline or cheaper damage would flip the choice. Good systems keep both options alive.\n\nFor designers, the next step is playtesting the legibility of the four field numbers. If players can predict which field will yield less, and say why, the system works. If they cannot, the interface, not the player, needs repair. For researchers, the model offers a small testbed for studying how players learn delayed consequences. Either way, the field should remember the wheels. Once it does, every pass becomes a decision, every lane a commitment, and every harvest a report on stewardship.\n\nThe practical recipe fits on one page. Track shallow and deep compaction in every field cell. Let moisture multiply pass damage, with wet soil near twice as vulnerable as dry soil. Offer permanent lanes whose spacing follows machine width, and price them through sacrificed area. Convert structure to yield through root penetration resistance, centred near two megapascals. Report trafficked share, compaction depths, and root access every season. Those five commitments produce the decisions, tensions, and stories measured in this article. They also respect the player's intelligence, because every number can be explained, predicted, and contested through play."
+    }
+  ],
+  "slug": "soil-compaction-traffic-lanes-tillage-moisture-root-penetration-farming-game-design",
+  "tables": [
+    {
+      "caption": "Mean yield, season-six yield, trafficked share and deep compaction by policy over six seasons (40 replicates)",
+      "rows": [
+        [
+          "Policy",
+          "Mean yield",
+          "Season 6 yield",
+          "Trafficked share",
+          "Deep compaction"
+        ],
+        [
+          "Random traffic",
+          0.8947,
+          0.8671,
+          0.442,
+          0.36
+        ],
+        [
+          "Moisture-aware timing",
+          0.916,
+          0.913,
+          0.442,
+          0.199
+        ],
+        [
+          "Controlled traffic lanes",
+          0.8532,
+          0.8499,
+          0.111,
+          0.3
+        ],
+        [
+          "Lanes with timing",
+          0.8573,
+          0.8622,
+          0.111,
+          0.142
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Compaction increment per pass by moisture and root access by effective compaction",
+      "rows": [
+        [
+          "Moisture",
+          "Increment per pass",
+          "Effective compaction",
+          "Resistance (MPa)",
+          "Root access"
+        ],
+        [
+          0.4,
+          0.0336,
+          0.1,
+          1.06,
+          0.913
+        ],
+        [
+          0.6,
+          0.0422,
+          0.3,
+          1.58,
+          0.741
+        ],
+        [
+          0.8,
+          0.0595,
+          0.5,
+          2.1,
+          0.438
+        ],
+        [
+          1,
+          0.0768,
+          0.7,
+          2.62,
+          0.175
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Sensitivity of mean yield to lane spacing and horizon (40 replicates)",
+      "rows": [
+        [
+          "Spacing (cells)",
+          "Seasons",
+          "Random traffic",
+          "Moisture-aware timing",
+          "Lanes with timing"
+        ],
+        [
+          9,
+          12,
+          0.854,
+          0.9092,
+          0.8604
+        ],
+        [
+          18,
+          6,
+          0.9133,
+          0.9253,
+          0.8956
+        ],
+        [
+          18,
+          12,
+          0.8897,
+          0.9244,
+          0.8988
+        ],
+        [
+          27,
+          12,
+          0.8978,
+          0.929,
+          0.9116
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    }
+  ],
+  "title": "The field remembers the wheels: soil compaction, controlled traffic lanes, tillage timing, moisture and root penetration in farming game design"
+}

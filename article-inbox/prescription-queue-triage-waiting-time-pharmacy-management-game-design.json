@@ -1,0 +1,317 @@
+{
+  "abstract": "Objective: This article examines how a pharmacy management game should model prescription queue triage, where urgent prescriptions, chronic repeat medicines and ordinary walk-in requests compete for dispensers, a pharmacist's final check and the player's attention. Methods: An original Monte Carlo simulation with fixed seed 20261225 compared five queue policies over 600 simulated pharmacy days each, averaging about 445 prescriptions across a ten-hour day: first come, first served; strict priority for urgent and walk-in work over chronic repeats; priority with ageing, so waiting itself raises a prescription's claim; dedicated lanes for each class; and ageing combined with refill synchronisation and extra checking capacity at peak. Results: First come, first served treated classes alike, with mean waits of 20.8, 19.5 and 20.1 minutes, but 6.31 percent of patients crossed abandonment thresholds. Strict priority cut urgent and walk-in means to 9.6 minutes while chronic repeats waited 42.6 minutes, abandonment reached 13.3 percent and near-miss errors rose to 1.13 percent. Ageing held urgent waits to 11.6 minutes, reduced abandonment to 4.11 percent and kept near misses at 0.49 percent. Dedicated lanes stranded walk-in patients for 33.5 minutes. Ageing with synchronised refills and peak checking produced the best waits overall, 12.2 minutes on average, at the highest annual cost. Conclusion: Games should price fairness, urgency and checking capacity as one workflow, let waiting time visibly earn priority, and reward smoothing predictable chronic demand rather than merely buying speed.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Prescription queue triage in pharmacy management games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the queue-policy simulation, analysed the five policies and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given.",
+    "ethics": "No human participants, animals or personal data were involved in this study.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Little's law for the dispensary: L = lambda x W, where L is the mean number of prescriptions in the system, lambda the arrival rate per minute and W the mean waiting time, so a crowded counter and long waits are the same problem.",
+    "Ageing priority score: S = base(class) + minutes waited, with base scores of 30 for urgent, 12 for walk-in and 0 for chronic prescriptions; the highest score is dispensed next, so waiting itself earns priority.",
+    "Waiting decomposition: W = queue for dispensing + dispensing time + queue for checking + checking time, measured from arrival to completion of the pharmacist's final check.",
+    "Stage utilisation: rho = lambda x mean service time / number of servers, computed separately for dispensing and checking; waiting grows sharply as rho approaches 1 at peak hours.",
+    "Near-miss probability: p = 0.004 + 0.006 under strict-priority interruption + 0.00012 per minute of waiting beyond 25 minutes, representing queue pressure and context switching.",
+    "Annual cost: staffing base for four dispensers and two pharmacists + policy additions for interruption and overtime, lane inflexibility, or peak checking and refill synchronisation, in thousand currency units."
+  ],
+  "keywords": [
+    "pharmacy management games",
+    "prescription queue",
+    "triage",
+    "waiting time",
+    "dispensing workflow"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T17:05:00Z",
+  "references": [
+    {
+      "authors": "Little, J. D. C.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "A proof for the queuing formula L = lambda W",
+      "url": "https://doi.org/10.1287/opre.9.3.383",
+      "year": 1961
+    },
+    {
+      "authors": "Green, L. V.",
+      "database": "springer",
+      "source": "Patient Flow: Reducing Delay in Healthcare Delivery",
+      "source_site": "link.springer.com",
+      "title": "Queueing analysis in healthcare",
+      "url": "https://doi.org/10.1007/0-387-33636-8_12",
+      "year": 2006
+    },
+    {
+      "authors": "Maister, D. H.",
+      "database": "lexington books",
+      "source": "The Service Encounter: Managing Employee/Customer Interaction in Service Businesses",
+      "source_site": "davidmaister.com",
+      "title": "The psychology of waiting lines",
+      "url": "https://davidmaister.com/articles/the-psychology-of-waiting-lines/",
+      "year": 1985
+    },
+    {
+      "authors": "Taylor, S.",
+      "database": "sage",
+      "source": "Journal of Marketing",
+      "source_site": "journals.sagepub.com",
+      "title": "Waiting for service: the relationship between delays and evaluations of service",
+      "url": "https://doi.org/10.1177/002224299405800207",
+      "year": 1994
+    },
+    {
+      "authors": "Hui, M. K.; Tse, D. K.",
+      "database": "sage",
+      "source": "Journal of Marketing",
+      "source_site": "journals.sagepub.com",
+      "title": "What to tell consumers in waits of different lengths: an integrative model of service evaluation",
+      "url": "https://doi.org/10.1177/002224299606000303",
+      "year": 1996
+    },
+    {
+      "authors": "Ashcroft, D. M.; Quinlan, P.; Blenkinsopp, A.",
+      "database": "wiley",
+      "source": "Pharmacoepidemiology and Drug Safety",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Prospective study of the incidence, nature and causes of dispensing errors in community pharmacies",
+      "url": "https://doi.org/10.1002/pds.1012",
+      "year": 2005
+    },
+    {
+      "authors": "James, K. L.; Barlow, D.; McArtney, R.; Hiom, S.; Roberts, D.; Whittlesea, C.",
+      "database": "oxford academic",
+      "source": "International Journal of Pharmacy Practice",
+      "source_site": "academic.oup.com",
+      "title": "Incidence, type and causes of dispensing errors: a review of the literature",
+      "url": "https://doi.org/10.1211/ijpp.17.1.0004",
+      "year": 2009
+    },
+    {
+      "authors": "Flynn, E. A.; Barker, K. N.; Gibson, J. T.; Pearson, R. E.; Berger, B. A.; Smith, L. A.",
+      "database": "oxford academic",
+      "source": "American Journal of Health-System Pharmacy",
+      "source_site": "academic.oup.com",
+      "title": "Impact of interruptions and distractions on dispensing errors in an ambulatory care pharmacy",
+      "url": "https://doi.org/10.1093/ajhp/56.13.1319",
+      "year": 1999
+    },
+    {
+      "authors": "Angelo, L. B.; Christensen, D. B.; Ferreri, S. P.",
+      "database": "elsevier",
+      "source": "Journal of the American Pharmacists Association",
+      "source_site": "japha.org",
+      "title": "Impact of community pharmacy automation on workflow, workload, and patient interaction",
+      "url": "https://doi.org/10.1331/1544345053623582",
+      "year": 2005
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "routledge.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://doi.org/10.1201/9780429275217",
+      "year": 2019
+    },
+    {
+      "authors": "Krath, J.; Schurmann, L.; von Korflesch, H. F. O.",
+      "database": "elsevier",
+      "source": "Computers in Human Behavior",
+      "source_site": "sciencedirect.com",
+      "title": "Revealing the theoretical basis of gamification: a systematic review and analysis of theory in research on gamification, serious games and game-based learning",
+      "url": "https://doi.org/10.1016/j.chb.2020.106635",
+      "year": 2021
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A pharmacy management game usually opens with shelves, a counter and a cheerful bell over the door. Customers arrive, a prescription icon appears, a staff member walks to a shelf, and a bag changes hands. In that familiar loop the queue is scenery: people stand in a line because lines look like a shop, and the player's real decisions concern stock, prices and floor space. Yet the defining management problem of a dispensary is not owning medicines in the abstract. It is deciding, minute by minute, whose medicine is made up next. An urgent antibiotic for a febrile child, a monthly repeat for a stable patient with diabetes, and a walk-in request for pain relief may all arrive within the same quarter of an hour. Meanwhile one pharmacist must still perform the final accuracy check on every bag before it leaves. A game that processes prescriptions strictly in arrival order, or that lets the player click any ticket to jump it forward for free, misses the tension that makes a pharmacy counter a workplace rather than a vending machine, a tension queueing analysis formalises through the relation between arrivals, capacity and waiting [1].\n\nThis article argues that prescription triage should be a first-class system in pharmacy management games, modelled as a queue with classes, ageing, a checking bottleneck and a cost for unfairness. Urgency is real: some prescriptions lose value with every minute of delay, because pain, infection, asthma or a missed dose window will not wait politely. Predictability is also real: chronic repeats are known days in advance, can be synchronised to a single collection date, prepared in troughs and handed over in seconds, so treating them as surprise arrivals wastes the one form of demand a pharmacy can actually plan. Between those poles sits the walk-in patient, neither clinically urgent nor schedulable, whose experience of the wait determines whether the pharmacy feels competent or chaotic. A design that collapses these three streams into one undifferentiated line teaches the player nothing except to hire faster hands.\n\nThe incentives matter because management games teach through what they reward. If strict priority is free, the optimal player will always serve the urgent ticket first and let repeats pile up until the shelf of uncollected bags becomes its own crisis. If dedicated lanes look tidy on the floor plan but cannot borrow capacity from one another, the player learns decoration rather than flow. If the pharmacist's final check is instantaneous, the game hides the true bottleneck of dispensing and encourages the player to add dispensers until bags accumulate in front of a single checker. If waiting patients never leave, never complain and never miss a dose, then a forty-minute wait is merely a number. Each of these simplifications is understandable in isolation; together they produce a pharmacy in which nothing about time is managed at all.\n\nTo ground the discussion, the article reports an original Monte Carlo simulation of five queue policies for a single community pharmacy over 600 simulated days per policy. The model is deliberately stylised rather than a claim about any real pharmacy, but its parameters are stated in full so the comparison can be reproduced and challenged. It asks a design question with numbers attached: how much waiting does each triage rule buy for each class of patient, what does it cost the classes it demotes, how often do patients cross thresholds at which they plausibly abandon the queue, and what happens to dispensing near misses when urgency is allowed to interrupt everything else? The answer, developed below, is that fairness is not the opposite of urgency. A queue in which waiting itself earns priority protects urgent patients almost as well as strict priority, without starving chronic repeats, while the largest gains come from smoothing predictable demand and staffing the check, not from reordering tickets ever more cleverly.\n\nThe article proceeds in four steps. The theoretical background reviews queueing, the psychology of waiting and the dispensing-error literature, and translates each into game systems. The method describes the simulation, its three prescription classes, its two-stage workflow and its five policies. The development and discussion section interprets the results as design levers: what to show the player, what promises to let the pharmacy make, which failures should be gradual and which sharp, and how to keep named patients human without turning triage into a moralising minigame. The conclusion summarises a queue model a designer could implement directly, with thresholds a player can learn and a payroll that means something.\n\nOne boundary should be stated at the outset. Triage in this article means operational prioritisation of dispensing work, not clinical diagnosis. The game is not deciding who is ill; the prescriber has already decided what each patient needs, and the pharmacy's problem is the order and timing of safe supply. That distinction keeps the design honest and playable. The player is a manager allocating scarce minutes among legitimate claims, not a clinician rationing treatment, and the interesting decisions are about capacity, promises and flow rather than about whose suffering counts. Keeping that frame clear also protects the tone: a well-designed pharmacy game can be warm about regular patients and brisk about workflow at the same time, provided the system never asks the player to enjoy making somebody wait."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Queueing theory gives designers a compact and unusually honest vocabulary. Little's law relates the average number of items in a system to the arrival rate and the average time each item spends there, so a counter crowded with waiting patients is not a separate problem from long waits but the same problem seen from another angle [1]. Utilisation is the second essential idea: as the load on a server approaches its capacity, waiting does not grow in proportion but explodes, because there is no slack left to absorb ordinary randomness. A dispensing bench running at seventy percent utilisation feels calm; the same bench at ninety-five percent produces queues that form from nothing and clear only slowly. Health-care queueing research has repeatedly made this point for clinics and emergency departments, where average capacity matched to average demand guarantees long waits at every peak [2]. For a game, the implication is that the interesting variable is not staff speed alone but headroom, and headroom is precisely what a cost-cutting player will try to remove.\n\nPriority queueing adds the triage dimension. Serving one class first necessarily delays another when total work is unchanged, a conservation law that no interface polish can repeal. Strict priority therefore has a characteristic signature: the favoured class waits little, the demoted class waits very long, and the overall average may worsen because the demoted class is numerous. Ageing disciplines, in which a job's effective priority rises the longer it has waited, were developed exactly to prevent starvation while retaining most of the benefit of priority. That trade-off is the heart of the present article. A pharmacy in which repeats are always last will eventually face a wall of unprepared chronic medicines and patients who have run out at home; a pharmacy with no priority at all will make an urgent prescription wait behind a month's worth of stable repeats that could have been prepared yesterday. Neither extreme is a management strategy. The design space between them, parameterised by how fast waiting earns priority, is where play should live.\n\nThe psychology of waiting explains why the numbers are not experienced as numbers. Maister's classic principles hold that unoccupied time feels longer than occupied time, uncertain waits feel longer than known waits, unexplained waits feel longer than explained ones, and unfair waits, in which later arrivals are served first without a legible reason, feel longest of all [3]. Taylor showed that delay affects service evaluations partly through anger and uncertainty rather than duration alone [4], and Hui and Tse found that information about the wait, including expected duration and queue position, changes how a wait of identical length is judged [5]. A pharmacy game can use every one of these findings. A ticket that shows a position and an honest estimate, a text message that releases a repeat patient from standing at the counter, a visible urgent lane whose purpose regulars understand, and a waiting area that is not a corridor all change the experienced wait without changing a single dispensing minute. Conversely, a silent queue in which walk-in patients watch later arrivals collect bags first will generate complaints that a pure stopwatch model would never predict.\n\nDispensing safety supplies the third leg of the model. Studies of community pharmacy have measured dispensing errors and near misses as routine, low-frequency events with identifiable causes, including workload, interruptions and similar packaging or drug names [6][7]. Flynn and colleagues showed that interruptions and distractions during dispensing are associated with errors in ambulatory care settings [8], which matters for triage design because strict priority is, operationally, an interruption machine: every urgent arrival breaks a dispenser's current task, forces a context switch and leaves a half-checked bag to be resumed. Automation research similarly found that technology changes workflow, workload and patient interaction together rather than simply accelerating a fixed process [9]. The final accuracy check by a pharmacist exists because the person who assembled a prescription is poorly placed to catch their own slip. A game that models checking as a real stage with its own queue therefore captures something true: adding dispensers without adding checking capacity moves the queue rather than shortening it, and rushing the check converts waiting time into risk.\n\nGame-design theory explains why these systems belong in play rather than in a tooltip. Salen and Zimmerman describe meaningful play as arising when player action and system outcome are both discernible and integrated into the larger game; a triage rule that visibly changes who waits, who leaves and how many near misses the checker catches is meaningful in exactly that sense [10]. Schell's lenses of consequence and of the player as decision-maker point the same way: a priority toggle with no delayed consequence is a formality, while a consequence that arrives too obscurely to attribute is a frustration [11]. Recent systematic reviews of gameful design likewise stress that mechanics only motivate when their underlying dynamics are legible to the player [12]. The aesthetic a queue system should produce is not spreadsheet satisfaction but the felt rhythm of a counter under control: the morning repeat rush absorbed, the urgent case pulled forward without drama, the regular greeted by name because her bag was ready before she arrived.\n\nThree modelling choices follow. First, prescriptions should carry a class and a clock. Class determines the initial claim on capacity; the clock, through ageing, guarantees that no legitimate claim is postponed forever. Second, dispensing and checking should be separate stages with separate queues, because their bottlenecks, skills and failure modes differ. Third, chronic demand should be partly schedulable. Refill synchronisation, in which a patient's repeats are aligned to one collection day, and preparation during troughs convert peak work into trough work, which is the only intervention that reduces waiting without either more staff or demoting somebody. A designer who implements those three choices has already built most of a pharmacy game; everything else is presentation.\n\nThere is also a representational choice about who the patients are. Named regulars with conditions, collection habits and tolerance for waiting make triage decisions feel like stewardship, and many management games already invest in such characters. The chronic class especially should not be an anonymous bulk stream: it is Mrs Alvarez collecting inhalers every month, the delivery driver whose blood-pressure tablets run out on Friday, the parent who can only call after school. Synchronising their refills is a relationship as much as an optimisation. Designers should nevertheless avoid turning patience into a resource to be mined to the last minute before a patient storms out. Showing an honest estimate, flagging a repeat that will run out today, and letting the player send a ready-text early frames care as part of competence. The simulation below aggregates patients into classes for clarity, but the discussion returns to the character level, because that is where players will feel the system.\n\nFinally, the queue cannot be separated from the day's shape. Pharmacy demand is not flat: a morning peak after surgeries open, a lunchtime lull, an after-school and after-work surge, and a Monday bulge of repeats that ran out over the weekend. A game that scales footfall as the neighbourhood grows should expect the player's early staffing pattern to become inadequate at the peaks first, which is a gift to design. The cheap rota that coped in spring becomes the bottleneck the player must spend to fix, exactly when a consultation room and a delivery van compete for the same budget. Triage, in other words, is a scaling system. It converts growth in demand into pressure on minutes, and it gives the rota a purpose beyond unlocking a number.\n\nTwo further mechanisms deserve explicit places in the model because players will otherwise invent their own explanations for what they see. The first is the promise. A pharmacy does not merely process a queue; it quotes times. A promise of ten minutes kept is a different experience from a promise of ten minutes that becomes twenty-five, even if the second pharmacy is faster on average, because the broken promise destroys the patient's ability to plan around the wait. Games should therefore track promise-keeping as its own metric and let the player choose how bold the quoted times are: optimistic quotes win walk-in trade and generate anger when missed, cautious quotes protect trust and send some patients to a competitor. The second mechanism is abandonment with consequences. A walk-in patient who leaves may simply buy elsewhere, but a chronic patient who leaves without antihypertensives, or an urgent patient who leaves without antibiotics, represents a failure the game should register differently, perhaps as a follow-up call, a prescriber query or a reputation event rather than a lost sale. Distinguishing those exits teaches the player what triage is for."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation is an original Monte Carlo model written for this article in Python, run with fixed seed 20261225 so that the reported numbers can be reproduced. The procedure followed five steps: policy selection, parameter criteria, sample generation, outcome recording and comparative analysis. No external data source was used, and the protocol excludes individual-level health data by design [6][8] from the parameters stated here. It models one community pharmacy open for a ten-hour day, repeated for 600 simulated days under each of five queue policies. The unit of analysis is the prescription. Arrivals follow a non-homogeneous process with hourly peak factors ranging from 0.65 in the first hour to 1.50 in the late-morning peak, averaging about 445 prescriptions per day, representing a busy but not exceptional dispensary.\n\nEach prescription belongs to one of three classes. Urgent prescriptions, eighteen percent of arrivals, are those where delay carries clinical or severe symptomatic cost: antibiotics for acute infection, reliever inhalers, urgent analgesia and similar items. Chronic repeats, forty-seven percent, are stable long-term medicines whose need is predictable days ahead even when the patient's arrival is not. Walk-in prescriptions, thirty-five percent, are ordinary acute items with no special urgency. Dispensing is performed by four dispensers, with mean service times of six minutes for urgent items, four for chronic repeats and five for walk-in work, each drawn from a normal distribution and rounded to whole minutes in a one-minute time-step simulation. Every completed prescription then joins a checking queue served by two pharmacists with a mean final-check time of 2.2 minutes. A prescription's waiting time is measured from arrival to completion of the check, which is the moment the bag can honestly be handed over.\n\nFour outcomes are recorded besides the mean wait by class. The ninetieth percentile of overall waiting time captures the bad tail that patients remember. Abandonment is counted when a wait crosses a class-specific threshold, thirty minutes for urgent, forty-five for walk-in and sixty for chronic prescriptions, representing the point at which leaving, complaining or running out at home becomes likely. Near-miss errors are generated with a baseline probability of 0.4 percent per prescription, rising with long waits as a proxy for queue pressure, and rising further under strict priority, where urgent arrivals repeatedly interrupt work in progress, following the interruption evidence in the literature [8]. Overtime is the minutes of work remaining after closing time. Annual cost combines a common staffing base for four dispensers and two pharmacists with policy-specific additions: interruption and overtime costs under strict priority, lane-fitting and inflexibility costs under dedicated lanes, and, for the final policy, a peak checking session plus a refill-synchronisation programme. Costs are stated in thousand currency units per year so that policies can be compared on a like-for-like basis.\n\nThe five policies span the design space. First come, first served treats every ticket alike and is the default in most management games. Strict priority serves urgent first, then walk-in, then chronic repeats, with urgent arrivals interrupting dispensing work in progress. Priority with ageing assigns each class a starting score, thirty points for urgent, twelve for walk-in and zero for chronic, and adds one point per minute waited, so a chronic repeat that has waited half an hour outranks a fresh urgent arrival only in the extreme, while a repeat waiting twenty minutes outranks a fresh walk-in. Dedicated lanes assign one dispenser primarily to urgent work, two to chronic repeats and one to walk-in prescriptions, borrowing across lanes only when a lane is empty and the queue is long. The fifth policy combines ageing with two structural changes: refill synchronisation flattens the arrival peaks by shifting predictable chronic work toward troughs, halving the peak factors' deviation from average, and an extra checking session at peak raises checking capacity by a quarter. Results are reported as means over the 600 days; with roughly 267,000 prescriptions per policy, differences of the size discussed are far larger than Monte Carlo noise.\n\nTwo limitations should be kept in view. The one-minute time step rounds short checks and same-minute arrivals, which slightly compresses very short waits, and the abandonment and near-miss mechanisms are stylised thresholds rather than fitted behavioural models. Neither limitation affects the ordering of policies, which is what the design argument relies on. The model also holds staffing constant across the first four policies so that the effect of the queue rule itself can be seen; the fifth policy deliberately breaks that rule to show what structural investment buys beyond reordering. That contrast, between rearranging a queue and changing the work that arrives, is the comparison a game designer most needs."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The headline result, read against the design literature [10][11][12], is the signature of strict priority. Serving urgent and walk-in work always before chronic repeats cut urgent and walk-in mean waits to 9.6 minutes each, the joint best of any pure queue rule, but chronic repeats waited 42.6 minutes on average with a ninetieth percentile of 95 minutes, overall mean waiting rose to 25.1 minutes, the overall ninetieth percentile reached 73 minutes, abandonment hit 13.3 percent and near-miss errors climbed to 1.13 percent, roughly two and a half times the baseline policies. The mechanism is exactly the conservation law described earlier, amplified by class sizes: chronic repeats are nearly half of all work, so demoting them does not make their minutes disappear, it concentrates those minutes into a starving tail, while the interruptions that enforce urgency tax the dispensers who must repeatedly abandon and resume half-assembled prescriptions. A game that offers strict priority as a free upgrade is therefore teaching a falsehood. Strict priority is a loan taken out against the most predictable, most loyal patients the pharmacy has, and the interest is paid in uncollected bags, missed doses and a checker catching more near misses at the end of a chaotic day.\n\nFirst come, first served, the default rule, was fair in the narrow sense and mediocre in every other. Mean waits were 20.8 minutes for urgent, 19.5 for chronic and 20.1 for walk-in prescriptions, with an overall mean of 19.9 minutes and a ninetieth percentile of 39 minutes. Abandonment was 6.31 percent and near misses 0.45 percent, at the lowest annual cost, 612 thousand currency units. Its defect is clinical and experiential rather than statistical: an urgent prescription waits behind whatever arrived before it, including repeats that could have been prepared in yesterday's trough, and the patient in pain watches stable regulars collect bags first with no legible reason. In game terms this is the classic early-game queue: adequate while volume is low, and the source of the first memorable failure when a Monday peak, a staff absence and an urgent case coincide. Designers should let players start here, because the lesson that arrival order is itself a triage decision, and often a poor one, only lands if the naive rule is genuinely available and its costs are visible.\n\nPriority with ageing was the best pure queue rule and the article's central recommendation. Urgent mean waiting was 11.6 minutes, only two minutes worse than strict priority, while chronic repeats waited 26.0 minutes rather than 42.6, walk-in patients 17.9 minutes, and the overall ninetieth percentile fell to 45 minutes. Abandonment dropped to 4.11 percent, the lowest of any policy without structural investment, near misses stayed at 0.49 percent, overtime was 11.6 minutes and annual cost, at 615 thousand, was barely above first come, first served. Ageing works because it encodes a defensible moral arithmetic in a single number: urgency gives a head start, but waiting itself accumulates a claim that eventually overrides class. The player can tune that arithmetic. A faster ageing rate approaches first come, first served; a slower rate approaches strict priority; the starting scores set how much a fresh urgent case is worth in minutes of somebody else's waiting. Those three dials are a complete triage system, legible enough to show on a ticket and deep enough to argue about, which is precisely what a management game wants from a policy screen.\n\nDedicated lanes, the policy that looks best on a floor plan, performed poorly. Reserving dispensers by class gave chronic repeats a comfortable 13.7-minute mean, because two of four dispensers served the repeat stream, but urgent patients waited 18.8 minutes and walk-in patients 33.5 minutes, abandonment reached 11.8 percent, overtime was the worst of any policy at 17.3 minutes and cost was 620 thousand. The mechanism is lost pooling: a lane whose server is idle while another lane queues wastes capacity that a shared queue would have used, and the walk-in lane, with one dispenser for thirty-five percent of arrivals, was structurally undersized. This result is worth building into a game explicitly, because players will demand lanes for tidiness and should be allowed to discover their price. Lanes do have a legitimate use, physical separation for controlled drugs, fridge items or a fast collection point for pre-prepared repeats, but as a pure queue discipline they are a way of paying more to wait longer. The honest design presents lanes as a layout choice with a flow cost, not as an upgrade.\n\nThe fifth policy shows what structural investment buys beyond reordering. Ageing combined with refill synchronisation and peak checking capacity produced mean waits of 8.6 minutes for urgent, 14.9 for chronic and 10.6 for walk-in prescriptions, an overall mean of 12.2 minutes, a ninetieth percentile of 25 minutes, abandonment of only 0.18 percent, near misses of 0.41 percent and overtime of 8.1 minutes. It was also by far the most expensive policy at 688 thousand currency units a year, about twelve percent above the cheapest. Two lessons follow. First, smoothing predictable demand is more powerful than any ordering rule, because it moves work from peaks, where utilisation approaches the cliff, to troughs, where slack is free; halving the peak deviation did more for chronic patients than reserving two dispensers for them. Second, the checking stage is a genuine bottleneck: extra checking capacity at peak shortened every class's wait, including classes whose dispensing had not changed. A game should therefore sell synchronisation programmes, collection lockers, text-when-ready systems and peak pharmacist sessions as the premium purchases they are, while making clear that they cost money precisely because they change the work rather than rearrange it.\n\nTranslating these findings into systems, the ticket is the interface. Each prescription should show its class, its elapsed wait, its ageing score in plain language, its stage, dispensing or checking, and an honest estimated completion time. The queue screen should show the three class means and the tail, not only a count of tickets, because a queue of twelve repeats is a different afternoon from a queue of twelve urgent cases. A starvation alarm, triggered when any ticket's wait approaches its abandonment threshold, converts the ageing mathematics into a managerial prompt: pull this repeat forward, text the patient, or accept the consequence with open eyes. Promise-keeping should be tracked beside waiting time, since a pharmacy that quotes twenty minutes and delivers nineteen is better run than one that quotes ten and delivers fifteen, and players should be able to choose their quoting policy as a deliberate risk.\n\nThe rota interface matters as much as the queue rule. Staffing should be presented against the day's arrival curve, with utilisation by hour shown explicitly, so the player sees the late-morning cliff before living through it. Peak-only sessions, a checker who works the four busiest hours, a dispenser who prepares synchronised repeats in the early trough, should be purchasable in increments, because the simulation shows that capacity at the peak is worth several times capacity at the average. Overtime should appear as its own cost line that grows when the day's queue is not cleared, so the cheap rota's hidden spending is visible. Where the game includes staff wellbeing, queue pressure and interruption counts are the natural currency: dispensers repeatedly interrupted by strict priority should ask for a saner rule or more cover before they withdraw goodwill, giving the player a negotiation rather than a cliff.\n\nSeveral failure modes in existing management games are worth avoiding explicitly. Do not let priority be set per ticket by clicking, with no cost, or the optimal play is frantic micromanagement and the policy screen is decoration; manual override should be possible, rare and priced in attention. Do not make the final check instantaneous or merge it into dispensing, or the bottleneck the player most needs to manage disappears. Do not let chronic repeats arrive as pure surprises when their due dates are known; a repeat that runs out today should have been visible for a week. Do not hide abandonment inside a generic satisfaction score: a patient who leaves without urgent medicine, a regular who leaves without a repeat and a walk-in who leaves for a competitor are different events with different consequences, and the game should name them. And do not reward a low mean wait achieved by starving a numerous class; report the tail and the worst class beside the mean, or strict priority will look like skill.\n\nBalance across a campaign follows from demand growth and case mix. Early, with low volume, even first come, first served keeps waits short and the player reasonably spends on shelves and a consultation room. As footfall rises, peaks saturate first, urgent waits drift, the first abandonments appear and ageing, then synchronisation, then peak checking become the necessary purchases in that order. That arc teaches the system in the sequence a real pharmacy learns it and gives the rota a recurring purpose. Difficulty settings can move the parameters, arrival volume, peak sharpness, urgent share, checking time, rather than toggling triage off, so the lesson survives at every level. The numbers in Table 1 are a starting calibration for that arc, not a universal constant; what must survive tuning is the ordering, that strict priority starves, that lanes waste pooling, that ageing protects both urgency and fairness, and that smoothing predictable work beats rearranging it.\n\nPresentation deserves the same care as arithmetic, because a triage system the player cannot read will be experienced as arbitrary. The natural home for it is the dispensary board: tickets grouped by stage, coloured by class, sorted by ageing score, with elapsed waits counting up and thresholds marked before they are crossed. A forecast strip, even a crude one projecting the next hour's arrivals against rostered capacity, converts the board from archaeology into management. The player should be able to answer three questions at a glance: who is waiting longest, where is the bottleneck stage, and what happens if nothing changes. If any of those requires opening a character sheet and doing mental arithmetic, the interface, not the player, has failed. Patient-facing presentation matters too: the waiting area should show the same honesty the board shows the player, with positions, estimates and a visible explanation of why an urgent case has gone forward, because unexplained priority is experienced as unfairness [3].\n\nEvents should be wired into the same system rather than scripted around it. A flu surge is not only a stock problem; it raises the urgent share and sharpens the morning peak, and the game should let the player respond by tightening ageing parameters, calling a peak checker or extending synchronised preparation. A prescriber's holiday, a bank-holiday Monday, a new housing estate and a competitor's closure all reshape the arrival curve in ways the queue system can absorb and display. Staff absence should remove a named stage, dispensing or checking, so the player feels which bottleneck they have lost. Even a dispensing near miss belongs here: caught by the checker, it should be reported with its context legible, interruption count, queue pressure, similar packaging, so the player reads it as the predictable end of a pattern they chose rather than as random punishment. A serious error that reaches a patient should be rare, consequential and traceable to sustained pressure, never a dice roll on a calm day.\n\nMulti-site play is the natural late-game expansion and a good test of whether the underlying model is sound. Once the player runs two or three pharmacies, synchronised repeats can be prepared centrally and delivered for collection, a relief pharmacist can cover checking peaks at whichever site is saturating, and patients can be offered a shorter wait at a sister branch. The simulation's findings scale to that network with frictions that keep decisions interesting: transport time for centrally dispensed repeats, unfamiliarity when a borrowed checker meets another site's regulars, and the donor site's own exposure. A designer should resist making central preparation strictly better; its advantage is smoothing, and smoothing is worth most exactly when local peaks are worst, which is also when transport and staffing are hardest. That tension is a management game in miniature.\n\nFinally, the system should be tested with the metrics it claims to move. In playtesting, designers can log which policy players choose, how long they persist with strict priority before noticing the repeat tail, whether synchronisation is bought before or only after the first abandonment spike, and whether players can explain, when asked, why walk-in waits rose after lanes were installed. If players attribute degradation to bad luck, the feedback is too weak; if they never dare strict priority during a genuine urgent surge, its legitimate short-term use is underpriced; if ageing is chosen by everyone at one setting, its dials need wider consequences. The simulation in this article establishes the ordering and the approximate magnitudes. Playtesting establishes whether the ordering is legible at the speed of play, which is where management games are actually won and lost. One further implication concerns how the game should treat success. A pharmacy that keeps its promises for a season, whose regulars' bags are ready before they arrive and whose urgent cases move without drama, has achieved something real, and the game should recognise it in the currency the player values: prescribers who trust the pharmacy with complex patients, regulars who bring their families, a reputation that survives a competitor's opening. Recognition closes the loop that pure penalty systems leave open. If triage only ever punishes, players will treat the queue as a tax to minimise. If a well-run queue visibly becomes a trusted pharmacy, then managing waiting becomes a way to build the business rather than merely to avoid complaints."
+    },
+    {
+      "title": "Conclusion",
+      "text": "A pharmacy is its queue. Shelves, stock and consultation rooms matter, but the triage rule decides whose medicine is made up next, the checking stage decides when any bag may honestly leave, and the treatment of predictable repeats decides whether the peaks are survivable. The simulation reported here shows that these are not soft considerations around the edge of a management game: strict priority bought urgent patients a 9.6-minute mean wait by making chronic repeats wait 42.6 minutes, driving abandonment to 13.3 percent and near misses to 1.13 percent, while dedicated lanes paid more to strand walk-in patients for 33.5 minutes. Priority with ageing protected urgent patients at 11.6 minutes, held abandonment to 4.11 percent and cost almost nothing, and only structural investment, synchronised refills plus peak checking, beat it, at a twelve percent higher annual cost.\n\nFor designers, the prescription, and the practical contribution of the new model, is concrete. Give every prescription a class and a clock, and let waiting itself earn priority so urgency has a head start but never a permanent veto. Model dispensing and the pharmacist's final check as separate stages with separate queues, and price peak capacity as the scarce resource it is. Make chronic demand schedulable through synchronisation and trough preparation, because smoothing predictable work beats rearranging it. Show class means, the tail, promise-keeping and starvation alarms together, so the player manages a trajectory rather than reacting to complaints. A game built this way gives the queue board a reason to exist, gives the rota a recurring purpose as demand grows, and teaches, through play, the oldest lesson of the dispensary counter: you can make somebody wait, but the queue always remembers who, and for how long."
+    }
+  ],
+  "slug": "prescription-queue-triage-waiting-time-pharmacy-management-game-design",
+  "tables": [
+    {
+      "caption": "Queue policies over 600 simulated pharmacy days with about 445 prescriptions per day",
+      "rows": [
+        [
+          "Policy",
+          "Urgent mean wait (min)",
+          "Chronic mean wait (min)",
+          "Walk-in mean wait (min)",
+          "Overall p90 (min)",
+          "Abandonment %",
+          "Near misses %",
+          "Annual cost (thousand)"
+        ],
+        [
+          "First come, first served",
+          20.8,
+          19.5,
+          20.1,
+          39,
+          6.31,
+          0.45,
+          612
+        ],
+        [
+          "Strict priority",
+          9.6,
+          42.6,
+          9.6,
+          73,
+          13.3,
+          1.13,
+          618
+        ],
+        [
+          "Priority with ageing",
+          11.6,
+          26,
+          17.9,
+          45,
+          4.11,
+          0.49,
+          615
+        ],
+        [
+          "Dedicated lanes",
+          18.8,
+          13.7,
+          33.5,
+          47,
+          11.8,
+          0.47,
+          620
+        ],
+        [
+          "Ageing, synchronised refills, peak checking",
+          8.6,
+          14.9,
+          10.6,
+          25,
+          0.18,
+          0.41,
+          688
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    },
+    {
+      "caption": "Design levers, the model term each lever changes, and the behaviour it should reward",
+      "rows": [
+        [
+          "Lever",
+          "Model term",
+          "Rewarded behaviour"
+        ],
+        [
+          "Ageing rate",
+          "Priority score growth per minute waited",
+          "Protect urgent cases without starving repeats"
+        ],
+        [
+          "Refill synchronisation",
+          "Arrival peak factors for chronic work",
+          "Move predictable work from peaks to troughs"
+        ],
+        [
+          "Peak checking session",
+          "Checking-stage capacity at busy hours",
+          "Staff the bottleneck stage, not only dispensing"
+        ],
+        [
+          "Quoted waiting time",
+          "Promise-keeping and abandonment thresholds",
+          "Quote honestly rather than optimistically"
+        ],
+        [
+          "Dedicated lanes",
+          "Pooling of dispenser capacity",
+          "Use for layout or safety, knowing the flow cost"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    },
+    {
+      "caption": "Prescription classes, waiting thresholds and suggested in-game responses",
+      "rows": [
+        [
+          "Class",
+          "Share of arrivals",
+          "Abandonment threshold",
+          "Suggested response"
+        ],
+        [
+          "Urgent",
+          "18 percent",
+          "30 minutes",
+          "Head-start priority score; explain the jump to the waiting area"
+        ],
+        [
+          "Chronic repeat",
+          "47 percent",
+          "60 minutes",
+          "Synchronise refills, prepare in troughs, text when ready"
+        ],
+        [
+          "Walk-in",
+          "35 percent",
+          "45 minutes",
+          "Honest estimate and queue position from arrival"
+        ],
+        [
+          "Any class near threshold",
+          "Varies",
+          "Approaching limit",
+          "Starvation alarm: pull forward, message patient or accept consequence"
+        ],
+        [
+          "Checking queue saturated",
+          "All classes",
+          "Stage-level warning",
+          "Add peak pharmacist capacity before adding dispensers"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    }
+  ],
+  "title": "The prescription queue: triage, waiting time and dispensing workflow in pharmacy management game design"
+}

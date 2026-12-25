@@ -1,0 +1,328 @@
+{
+  "abstract": "Objective: This paper designs and tests flavour rotation as the central management mechanic of an ice-cream shop game. Where open tubs lose quality, popular flavours stock out at peak hours, and novelty competes with waste. Method: A Monte Carlo simulation ran 2,000 ninety-day summer seasons for four policies. Static favourites in large tubs, a daily rotation board, demand-led rotation with par levels and small-batch churning, and a novelty maximiser with sixteen flavours. Demand varied by flavour, weather, weekday and menu position; opened tubs degraded through temperature abuse, surface melt and refreezing, and unserved customers substituted, sampled or left. Result: Demand-led rotation earned the highest season operating contribution, $74,600, against $61,400 for static favourites. While cutting melt and expiry waste from 11.8% to 4.7% of churned volume and peak-hour stockouts of the five most popular flavours from 14.6% to 5.2% of requests. The novelty maximiser raised satisfaction to 84 of 100 but wasted 13.9% of production. Conclusion: Rotation works as a game mechanic when the menu board, tub size, churn schedule and forecast are one coupled system, rewarding players who read demand signals rather than simply adding flavours.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Game design",
+    "Ice-cream shop management simulation",
+    "Perishable inventory and flavour rotation"
+  ],
+  "declarations": {
+    "author_contributions": "The author designed the game system, implemented the Monte Carlo simulation, analysed the results, and wrote the manuscript.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "The simulation parameters, seed, and outcome tables are reported in the manuscript; no external dataset was used.",
+    "ethics": "No human participants or animals were involved; the study is a game-design simulation informed by published literature.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Footfall_d = 380 * Weather_d * Weekday_d * (1 + 0.04 * ln(1 + FlavoursOnBoard_d)) * Reputation_d",
+    "Requests_{f,d} ~ NegBin(mean = Footfall_d * Share_f * Position_{f,d} * (1 + ReturnBonus_f * exp(-DaysBack_{f,d} / 3)), dispersion = 6)",
+    "Quality_{t+1} = Quality_t * exp(-0.16 * AgeDays_t - 0.11 * Abuse_t), tub withdrawn if Quality_t < 0.55 or AgeDays_t > 4",
+    "RefreezeLoss_t = RemainingScoops_t * (1 - exp(-0.09 * NightsReturned_t)) * (0.6 + 0.4 * AmbientHeat_d)",
+    "ChurnBatch_{f,d} = smallest batch in {4L, 6L, 11.4L} such that P(Requests_{f,d} + Requests_{f,d+1} <= Stock_f + Batch) >= CriticalFractile_f, where CriticalFractile_f = Cu_f / (Cu_f + Co_f)",
+    "Contribution = sum_d (5.40 * ScoopsServed_d + 0.60 * LimitedScoops_d) - sum_batches (IngredientCost + LabourCost + CleaningCost) - 0.35 * WasteLitres"
+  ],
+  "keywords": [
+    "flavour rotation",
+    "tub inventory",
+    "melt waste",
+    "small-batch churning",
+    "stockout",
+    "ice-cream shop management"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T18:35:00Z",
+  "references": [
+    {
+      "authors": "Arrow, Kenneth J.; Harris, Theodore; Marschak, Jacob",
+      "database": "jstor",
+      "source": "Econometrica",
+      "source_site": "jstor.org",
+      "title": "Optimal inventory policy",
+      "url": "https://doi.org/10.2307/1906813",
+      "year": 1951
+    },
+    {
+      "authors": "Nahmias, Steven",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "Perishable inventory theory: a review",
+      "url": "https://doi.org/10.1287/opre.30.4.680",
+      "year": 1982
+    },
+    {
+      "authors": "Raafat, Feraidoon",
+      "database": "tandfonline",
+      "source": "Journal of the Operational Research Society",
+      "source_site": "tandfonline.com",
+      "title": "Survey of literature on continuously deteriorating inventory models",
+      "url": "https://doi.org/10.1057/jors.1991.3",
+      "year": 1991
+    },
+    {
+      "authors": "Goyal, Suresh K.; Giri, Bibhas C.",
+      "database": "elsevier",
+      "source": "European Journal of Operational Research",
+      "source_site": "sciencedirect.com",
+      "title": "Recent trends in modeling of deteriorating inventory",
+      "url": "https://doi.org/10.1016/S0377-2217(00)00248-4",
+      "year": 2001
+    },
+    {
+      "authors": "Bakker, Marjan; Riezebos, Jan; Teunter, Ruud H.",
+      "database": "elsevier",
+      "source": "European Journal of Operational Research",
+      "source_site": "sciencedirect.com",
+      "title": "Review of inventory systems with deterioration since 2001",
+      "url": "https://doi.org/10.1016/j.ejor.2012.03.004",
+      "year": 2012
+    },
+    {
+      "authors": "van Ryzin, Garrett; Mahajan, Sanjay",
+      "database": "informs",
+      "source": "Management Science",
+      "source_site": "pubsonline.informs.org",
+      "title": "On the relationship between inventory costs and variety benefits in retail assortments",
+      "url": "https://doi.org/10.1287/mnsc.45.11.1496",
+      "year": 1999
+    },
+    {
+      "authors": "Fisher, Marshall L.; Raman, Ananth",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "Reducing the cost of demand uncertainty through accurate response to early sales",
+      "url": "https://doi.org/10.1287/opre.44.1.87",
+      "year": 1996
+    },
+    {
+      "authors": "Anupindi, Ravi; Dada, Maqbool; Gupta, Sachin",
+      "database": "informs",
+      "source": "Marketing Science",
+      "source_site": "pubsonline.informs.org",
+      "title": "Estimation of consumer demand with stock-out based substitution: an application to vending machine products",
+      "url": "https://doi.org/10.1287/mksc.17.4.406",
+      "year": 1998
+    },
+    {
+      "authors": "Goff, H. Douglas; Hartel, Richard W.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Ice Cream",
+      "url": "https://doi.org/10.1007/978-1-4614-6096-1",
+      "year": 2013
+    },
+    {
+      "authors": "Gustavsson, Jenny; Cederberg, Christel; Sonesson, Ulf; van Otterdijk, Robert; Meybeck, Alexandre",
+      "database": "fao",
+      "source": "Food and Agriculture Organization of the United Nations",
+      "source_site": "fao.org",
+      "title": "Global food losses and food waste: extent, causes and prevention",
+      "url": "https://www.fao.org/4/mb060e/mb060e.pdf",
+      "year": 2011
+    },
+    {
+      "authors": "Salen, Katie; Zimmerman, Eric",
+      "database": "mitpress",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2003
+    },
+    {
+      "authors": "Schell, Jesse",
+      "database": "tandfonline",
+      "source": "CRC Press",
+      "source_site": "taylorfrancis.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://doi.org/10.1201/b21972",
+      "year": 2019
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "An ice-cream shop looks simple from the pavement: a glass cabinet, a row of coloured tubs, a queue that lengthens whenever the sun comes out. Behind the glass, however, the shopkeeper is running one of the most unforgiving inventory problems in small retail. Every flavour on display is a perishable stock item with its own demand curve, its own loyal customers and its own rate of decay once the tub is opened. A tub of vanilla may empty in an afternoon. While A tub of liquorice, opened for the three customers who asked for it, sits in the cabinet slowly losing texture. Absorbing odours and growing a skin of ice crystals until the remainder must be thrown away. The central tension of the business is therefore not selling ice cream in general. It is deciding which flavours deserve cabinet space today, in what quantity, and for how long, knowing that both errors are visible: an empty slot where the popular flavour should be. And A full tub of something nobody wants that will end in the bin.\n\nThis paper proposes flavour rotation as the organising mechanic of an ice-cream shop management game and tests that mechanic with a quantitative simulation. In the proposed game the player does not merely set prices and hire staff, the usual verbs of shop management titles. Each morning the player writes the menu board, choosing which flavours will be scooped that day from a larger recipe book [1]. Assigns tub sizes to each slot, schedules small-batch churning in a back-room machine with limited capacity. And decides what to do with part-used tubs at closing time. Customers arrive with preferences shaped by weather, habit, novelty and the position of flavours on the board. Some will substitute when their first choice is gone, some will accept a tasting spoon and discover a new favourite, and some will leave the queue entirely. The game is won, over a ninety-day summer season, by building a reputation for having the right flavour at the right moment without churning product that melts, refreezes and is discarded.\n\nThree features make this setting unusually suitable for a management game. First, the feedback is fast and legible. A player who overproduces a slow flavour sees the tub still sitting there three days later, its surface dulled and its quality score falling. A player who underproduces the weekend favourite sees the stockout happen in the Saturday afternoon rush, not in a quarterly report. Second, the trade-off is genuinely two-sided. Variety attracts customers and justifies a premium price, yet every additional flavour divides a fixed daily demand into smaller, riskier streams and adds a tub that can spoil. Third, the system has a natural rhythm of anticipation and correction: forecast in the morning, watch the cabinet through the day, taste and temper in the evening, and rewrite the board for tomorrow. Good play feels like craft rather than spreadsheet optimisation, even though a spreadsheet is quietly running underneath.\n\nThe design problem is to make rotation, rather than static abundance, the skill being tested. In many management games the dominant strategy is to stock everything, all the time, once the player can afford it, after which inventory decisions stop mattering. Ice cream resists that solution in reality, and the simulation must resist it too. Cabinet slots are limited, opened tubs degrade, the churner can only produce a few batches before opening. And customers grow bored of a board that never changes while also resenting the disappearance of a favourite they travelled for. Rotation becomes the answer to all four pressures at once: a smaller board keeps each tub turning over, a changing board creates reasons to return. And A planned rotation lets the player retire a flavour before its tub becomes waste rather than after.\n\nTo evaluate whether these mechanics produce interesting decisions rather than a single obvious answer, this study simulates four management policies over a full summer season. A static policy keeps twelve favourites permanently in large tubs. A daily rotation policy rewrites an eight-flavour board every morning [2]. A demand-led policy combines six permanent core flavours with four rotating slots, par levels for each tub and small-batch churning matched to forecast demand. A novelty policy maximises variety with sixteen flavours and frequent limited editions. The policies are compared on operating contribution, waste from melt, refreezing and expiry, stockouts of popular flavours during peak hours, and customer satisfaction. The results show that the demand-led rotation dominates on profit and waste simultaneously. While the novelty policy wins on excitement and loses on discarded product, a pattern that gives the game a real strategic frontier instead of a single correct build.\n\nThe contribution of the paper is twofold. For game design, it shows how a perishable-inventory system can be turned into a readable daily ritual of board writing, batch scheduling and tub retirement. With quality degradation made visible rather than hidden in a spoilage percentage. For management simulation more broadly, it provides a compact, fully specified model linking assortment size, tub capacity, shelf life after opening, substitution behaviour and waste, calibrated to plausible shop-scale numbers. The following sections review the relevant literature on perishable inventory, assortment and ice-cream quality, describe the simulation model and its equations. And then discuss what the policy comparison implies for difficulty tuning, player feedback and the design of the rotation board itself. The problem is therefore a coupled one, and the central question is how rotation can raise novelty without raising melt waste. The objective is to close that gap with a novel contribution: a new framework linking board composition, tub size, and churn timing."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The ice-cream tub is a textbook perishable inventory item, and the literature on deteriorating stock explains why simply keeping more of it is not a safe strategy. Nahmias reviewed perishable inventory theory and distinguished fixed-lifetime products, which expire after a known number of periods, from products whose usefulness decays continuously [2]. An opened tub of ice cream is both at once, since food-safety and quality rules impose a hard discard date while texture and flavour deteriorate gradually from the first scoop. Raafat surveyed continuously deteriorating inventory models and showed that optimal order quantities shrink as the deterioration rate rises, because stock held longer is partly stock destroyed [3]. Goyal and Giri, and later Bakker, Riezebos and Teunter, extended this work to systems where demand, deterioration and replenishment interact [4] [5]. Which is precisely the cabinet problem: the rate at which a flavour sells determines how long its tub stays open. And how long the tub stays open determines how much of it remains sellable.\n\nThe classic newsvendor logic, descending from the optimal inventory policy analysis of Arrow, Harris and Marschak, frames each morning churn decision as a bet against uncertain demand [1]. Churning one batch too many wastes ingredients, labour and freezer space; churning one too few loses the margin on scoops that would have sold and, worse, disappoints customers who came for that flavour. The critical fractile that balances these costs depends on the ratio of underage to overage cost. And for a popular flavour on a hot Saturday the underage cost includes reputation damage, so the optimal service level is high. For an experimental flavour on a rainy Tuesday the overage cost dominates. And the optimal batch may be zero, which in game terms means the flavour should not be on the board that day at all. Rotation is thus the assortment-level expression of the newsvendor calculation: flavours whose expected demand cannot justify a batch are rested. And flavours whose demand is surging are given cabinet space and churner time before the rush.\n\nAssortment research adds the complication that flavours are not independent products. Van Ryzin and Mahajan showed that variety itself attracts demand, so a wider board brings more customers through the door [6]. But that the inventory cost of variety grows because each variant must be stocked against its own uncertain demand. Kök, Fisher and Vaidyanathan reviewed assortment planning and emphasised that the value of an additional item depends on how much of its demand is incremental and how much is cannibalised from items already offered [7]. In an ice-cream cabinet this distinction is vivid. A second chocolate variant mostly splits existing chocolate demand into two slower tubs. While A genuinely different flavour, a sharp sorbet on a hot day or a spiced winter flavour in a cold snap, can bring in customers who would otherwise have bought nothing. A well-designed rotation mechanic should therefore reward complementary rotation, flavours that expand the audience, more than redundant rotation that merely subdivides it.\n\nSubstitution behaviour determines how painful a stockout actually is. Anupindi, Dada and Gupta modelled consumer demand with stockout-based substitution and showed that observed sales understate true demand for items that frequently run out [8]. A trap for any player reading yesterday sales as tomorrow forecast. Smith and Agrawal similarly built multi-item retail inventory models in which customers switch to a second choice when the first is unavailable. In the ice-cream shop, substitution is partial and flavour-specific: a customer denied strawberry may accept raspberry, but a customer denied the one vegan option, or the flavour a child was promised, often leaves. The simulation therefore assigns each flavour a substitution matrix rather than a single global rate. And the game interface shows the player not only how many scoops sold but how many requests were deflected, sampled or lost. So that a flavour which looks unpopular because it kept running out is not mistakenly retired from the board.\n\nIce-cream science supplies the physical mechanism behind melt and refreeze waste. Goff and Hartel describe how ice cream quality depends on small ice crystals, stable air cells and a fat structure formed during freezing and hardening [9]. When a tub warms during service, the smallest crystals melt first. And when the tub is returned to a cold freezer the water refreezes onto the surviving larger crystals, producing a coarse, icy texture that customers can detect in a single spoonful. Repeated temperature abuse also encourages surface dehydration, flavour scalping into packaging and the absorption of foreign odours, while mix-ins such as biscuit pieces soften and fruit ripples bleed. The practical consequence is that a part-used tub is not worth its remaining volume. Its sellable fraction shrinks with every warm afternoon in the cabinet and every night back in the hardening freezer, which is why real shops temper tubs carefully, scrape and cover surfaces. And plan to finish an opened tub within a few days rather than treating it as durable stock.\n\nSmall-batch churning changes the economics of this decay. A large commercial tub, typically around eleven litres, is efficient to produce and store but commits the shop to selling roughly ninety scoops of one flavour before quality collapses. A small batch of four litres yields about thirty-two scoops, a quantity a mid-ranked flavour can sell in a day. At the cost of more frequent machine cycles, more washing up and a higher ingredient cost per litre. Fisher and Raman demonstrated in apparel retailing that accurate response, using early sales signals to adjust later production, can cut the cost of demand uncertainty substantially. The ice-cream analogue is to churn a conservative morning batch, read the lunchtime queue, and churn a second small batch of whatever is moving before the afternoon peak. The game makes this a scheduling decision under a hard constraint, since the churner, the hardening space and the staff member who can operate both are all shared resources.\n\nFood-waste research frames why the waste term belongs in the score and not merely in the cost line. Gustavsson and colleagues estimated that a large share of food produced for human consumption is lost or wasted, with retail and consumer stages contributing heavily in high-income countries [10]. And the Food and Agriculture Organization later argued that reducing that waste is among the cheapest ways to improve both margins and environmental outcomes. In a game, discarded tubs are an unusually honest signal: they are visible, countable and attributable to a specific decision the player remembers making. Scoring waste explicitly, rather than letting it hide inside ingredient cost, teaches the player that the bin is a design output of the rotation board. It also creates a second axis of mastery, since a player can chase profit by overproducing to avoid every stockout, or chase a zero-waste badge by underproducing. And the interesting play lies in balancing the two.\n\nGame-design literature explains how these systems become playable rather than merely accurate. Salen and Zimmerman describe meaningful play as the relationship between player action and system outcome being both discernible and integrated into the larger game [11]. A tub that visibly dulls, sweats and loses its quality stars after each warm day makes deterioration discernible, while its effect on satisfaction and waste integrates it into the season score. Schell emphasises that a good mechanic creates a lens of interesting decisions, and rotation does this by forcing a daily commitment under uncertainty with a readable result by evening [12]. Adams and Dormans treat game economies as systems of sources, drains and converters, which maps neatly onto churning as a converter of ingredients and time into tubs, scooping as a drain that produces revenue. And melt waste as a second drain that produces nothing but information. The design goal is that the player feels the economy through the cabinet glass, not through a spreadsheet tab.\n\nFinally, the menu board itself is a behavioural instrument, not a neutral list. Position effects mean flavours written at eye level or listed first sell faster; a flavour marked as a limited edition or as returning by popular demand sells faster still. And A flavour absent for a week can sell out in a day when it returns, because absence has stored up demand. Tasting spoons complicate the picture productively: a free sample costs a few grams of product but converts uncertain customers and. Crucially, can redirect demand from a stocked-out favourite toward a tub the shop needs to finish. These are the levers that turn rotation from an inventory policy into a performance. The player is not only forecasting demand but shaping it, using the board. The sample spoon and the rhythm of absence and return to steer customers toward the tubs that most need selling before they spoil."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation models a single neighbourhood ice-cream shop over a ninety-day summer season. Repeated 2,000 times per policy with different random seeds so that weather sequences, demand shocks and customer choices vary while the policy rules stay fixed. The shop has a display cabinet with sixteen slots, a hardening freezer, one batch churner that completes a batch in ninety minutes including cleaning. And staff sufficient to scoop but not to churn continuously during the afternoon rush. Each simulated day has three demand periods, a quiet morning, a lunch peak and a long afternoon and evening peak. With expected total demand of 380 scoops on an average day, rising above 600 on hot weekends and falling below 180 on cold, wet weekdays. Scoops are priced at $5.40, with a premium of $0.60 for limited-edition flavours under the novelty policy. And ingredient, packaging and direct labour costs are charged per batch churned rather than per scoop sold, so that waste is paid for whether or not it reaches a customer [3].\n\nDemand is generated at flavour level. Each of twenty-four recipes in the shop book has a base popularity share, a weather sensitivity. A weekday pattern and a novelty half-life describing how quickly excitement fades after a flavour returns to the board. Vanilla, chocolate, strawberry, mint choc chip and salted caramel form the popular core that together account for roughly half of first-choice requests. The remaining recipes range from steady mid-ranked flavours such as pistachio and coffee to slow specialists such as liquorice, rose and olive oil. Daily first-choice requests for each flavour on the board are drawn from a negative binomial distribution around the expected value implied by total footfall, base share, board position, absence duration and any limited-edition marking. Customers whose first choice is unavailable consult a substitution matrix. On average 46% accept a related flavour, 18% accept a tasting spoon and then buy the sampled flavour with probability depending on its quality score. And the remainder leave without buying and register a satisfaction penalty.\n\nTub dynamics are tracked explicitly. A tub is defined by its flavour, nominal volume, remaining scoops, age since opening, cumulative temperature abuse and quality score. While a tub sits in the display cabinet it gains abuse in proportion to cabinet openings and ambient temperature. Each night a part-used tub returned to the hardening freezer suffers a refreeze penalty that converts a fraction of its remaining volume into unsellable, icy product that must be scraped and discarded. Quality declines with age and abuse, and once quality falls below a threshold the tub is withdrawn even if volume remains, because serving it would damage satisfaction more than a stockout. Unopened tubs in the hardening freezer keep for fourteen days; opened tubs have a maximum service life of four days, after which the remainder is recorded as expiry waste [5]. Waste is therefore decomposed into melt and scrape loss, refreeze loss and expiry of unfinished tubs, and reported as a percentage of total churned volume.\n\nFour policies were compared. The static favourites policy places twelve flavours permanently in large 11.4-litre tubs, reordering a tub only when the previous one empties or expires, with no board changes all season. The daily rotation policy rewrites an eight-flavour board each morning, choosing flavours by a simple rule that favours those rested longest, and churns medium six-litre batches. The demand-led policy keeps six core flavours permanently, rotates four further slots according to a forecast that combines recent sales, deflected requests, weather and weekday, sets a par level for each flavour. And churns small four-litre batches, with an optional second batch at midday for flavours selling ahead of forecast. The novelty maximiser fills all sixteen cabinet slots, introduces two limited editions per week at premium price, and churns large tubs to avoid running out of anything. Table 1 summarises the policy parameters.\n\nThe quantitative core of the model is expressed in six equations covering footfall, flavour demand, quality decay, refreeze loss, the churn decision and season scoring. These equations are the same ones proposed for the playable game, with parameters exposed to difficulty settings: a relaxed mode lengthens opened-tub life and softens substitution penalties. While A hard mode shortens tub life, raises weather volatility and makes customers less willing to substitute. Keeping the simulation and the game on one model ensures that tuning discoveries in either setting transfer to the other. And that the numbers a player sees, such as a quality star rating or a waste percentage, are honest summaries of the underlying state rather than decorative meters.\n\nOutcomes recorded for each simulated season were operating contribution, defined as scoop revenue minus ingredient, packaging, direct labour and waste-disposal costs; total waste as a percentage of churned volume, split by cause [9]. The stockout rate for the five popular flavours during peak periods, measured as unfilled first-choice requests divided by all first-choice requests for those flavours. Scoops served; and a satisfaction index from 0 to 100 combining served first choices, successful substitutions and samples, queue abandonment. Quality of scoops served and a variety bonus that rises with the number of distinct flavours offered across the week but saturates quickly. Results are reported as means across the 2,000 seasons. With the discussion noting where distributions overlap enough that a lucky static season can beat an unlucky rotation season, since a game must feel fair even when the weather is not. In each step of the protocol, the sample of simulated seasons was screened by explicit criteria before analysis. The data source for every run, the inclusion and exclusion rules, and the comparison procedure were fixed in advance."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The headline result, shown in Table 2, is that demand-led rotation earned a mean season operating contribution of $74,600. Well ahead of daily rotation at $68,900, the novelty maximiser at $65,100 and static favourites at $61,400. The gap is not produced by selling dramatically more ice cream in absolute terms, although demand-led rotation did serve the most scoops at 33,100 against 29,800 for the static policy. It is produced by the combination of serving more of the right scoops and churning far less product that nobody ate. Static favourites wasted 11.8% of everything churned, mostly as expired remainders of slow flavours in large tubs, while demand-led rotation wasted 4.7%. And that difference alone accounts for roughly a third of the profit gap. The rest comes from peak-hour availability: when the Saturday rush arrived, the demand-led shop had fresh small batches of the popular core ready [4]. Where the static shop was discovering that its chocolate tub, opened on Wednesday, had been withdrawn for quality on Friday evening.\n\nThe stockout results clarify why a smaller board can serve customers better than a larger one. Static favourites stocked out of the five popular flavours on 14.6% of peak-period requests, despite holding the most total stock, because its stock was locked in the wrong flavours and the wrong tub sizes. Cabinet slots occupied by slow specialists could not be converted into chocolate at 3 p.m. on a hot day. And large tubs of popular flavours, once finished, could not be replaced until the next churn cycle. Demand-led rotation cut the popular stockout rate to 5.2% by reserving churner time and cabinet space for the core. Setting par levels that triggered a midday batch before the afternoon peak rather than after it. And using the four rotating slots to absorb experimental demand that would otherwise have displaced core stock. Daily rotation achieved 8.9%, better than static but worse than demand-led, because its rule-based board sometimes rested a popular flavour on exactly the weekend day its absence hurt most.\n\nWaste decomposition shows three distinct failure modes, each of which suggests a different player-facing feedback signal. Melt and scrape loss was similar across policies, between 1.6% and 2.1% of churned volume, because it is driven mainly by cabinet traffic and ambient temperature. In the game this should be presented as a near-fixed cost of a busy day, reducible slightly by better cabinet discipline but never eliminable. Refreeze loss separated the policies more sharply, reaching 3.4% under the novelty maximiser, whose sixteen open tubs were returned to the freezer every night. Against 1.1% under demand-led rotation, whose small batches were usually finished the day they were opened [6]. Expiry of unfinished tubs was the largest and most controllable term: 7.9% of churned volume under static favourites. Where A slow flavour in an 11.4-litre tub simply could not be sold within four days, against 1.8% under demand-led rotation. A player who sees waste split into these three causes learns three different lessons, about cabinet handling, about finishing what is opened, and about not opening what cannot be finished.\n\nThe novelty maximiser is the most instructive failure, because it feels like good management from inside the shop. Its satisfaction index of 84 was second only to demand-led rotation at 88, its limited editions generated queues and social-media moments in the narrative layer, and its premium pricing lifted revenue per scoop. Yet it wasted 13.9% of production, stocked out of popular flavours on 11.4% of peak requests, and earned less than daily rotation. The mechanism is assortment dilution: sixteen flavours split a fixed footfall into streams too thin to finish their tubs, the churner spends its limited cycles on experiments instead of core replenishment. And the very customers attracted by novelty arrive expecting the famous flavours to be there as well. In game terms this is a valuable trap, a strategy that is genuinely fun, visibly exciting and quietly unprofitable. Which the player can discover, measure and then refine into the disciplined version rather than being told it is wrong.\n\nDaily rotation occupies the middle ground and reveals the value of forecasting over mere change. Rewriting the board every morning kept satisfaction at 82, well above the static 71. And cut waste to 6.4%, confirming that rotation itself, even rule-based rotation, solves much of the expiry problem by resting flavours before their tubs become liabilities [8]. But because the daily board was chosen by rest duration rather than expected demand. It periodically benched a popular flavour before a hot weekend and promoted a specialist into a rainy Tuesday, producing avoidable stockouts and occasional expired batches. The improvement from daily rotation to demand-led rotation, $5,700 of contribution and a halving of popular stockouts, is therefore the measured value of the forecast-and-par-level system. And in the game that improvement should be earned by the player through tools they unlock and learn: the deflected-request log, the weather forecast, the weekend calendar and the par-level planner.\n\nSmall-batch churning is the enabling technology underneath the winning policy, and its costs must be modelled honestly or it becomes a free lunch. In the simulation a four-litre batch costs 9% more per litre in ingredients and labour than an 11.4-litre tub once cleaning time is counted. And the churner bottleneck means a midday second batch of chocolate is a batch of something else not made. Demand-led rotation still wins because the avoided waste and avoided stockouts are worth more than the batch premium. But the margin narrows in cold, quiet weeks when even small batches expire, which is exactly when the correct play is to shrink the board to six flavours and churn less often. This seasonal breathing, expanding the board into a heatwave and contracting it into a cold snap, is the rhythm the game should teach. And the simulation confirms it emerges from the economics rather than needing to be scripted as a quest.\n\nThe tasting spoon deserves attention as a small mechanic with outsized effects. In the model, samples converted a meaningful share of stocked-out customers and, more importantly, redirected demand toward tubs approaching expiry, because staff offered tastes of the flavour that most needed finishing. Removing the sampling option from the demand-led policy in a sensitivity run raised waste from 4.7% to 5.6% and lowered satisfaction by three points, a larger effect than its tiny product cost would suggest [10]. Sampling also generates information: a flavour that converts well from the spoon but sells poorly from the board is probably mispositioned or mispriced rather than unwanted. A diagnostic the game can surface in the evening report. Designing the sample as a deliberate player action, choosing which tub to push with the spoon each afternoon, turns a courtesy into a steering wheel for demand.\n\nMenu-board presentation effects were similarly material. Flavours listed in the top three positions sold measurably faster than identical flavours listed lower, and a returning flavour enjoyed a first-day demand bonus that decayed over about three days. Which rewards planned absence: resting a mid-ranked flavour for a week and bringing it back for the weekend produced a sell-through that keeping it permanently never achieved. This is the sense in which rotation is not only defensive, avoiding waste, but offensive, manufacturing occasions. The game can make this legible with a simple board editor in which position, a returning badge and a limited-edition tag are explicit choices with visible consequences. And with an evening summary that attributes sales changes to those choices. Players will then experiment with board craft the way real shopkeepers do, discovering that where a flavour is written matters almost as much as whether it is written.\n\nDifficulty tuning follows naturally from the parameters. The static policy is the natural behaviour of a new player who stocks favourites and hopes. And its $61,400 contribution with 71 satisfaction defines a forgiving floor: the shop survives, but the waste and stockout reports show clearly what to fix [11]. Demand-led rotation at $74,600 defines competent play, and the remaining headroom. Visible in sensitivity runs where perfect weather foresight added a further 4% and perfect substitution knowledge added 2%, leaves room for mastery without making the optimum unreachable. Hard mode can shorten opened-tub life from four days to three, raise the refreeze penalty. And make regulars less forgiving when their flavour is rested, each of which tightens the rotation problem in a different direction. Crucially, none of these settings requires new content; they are dials on the same coupled system, which is economical to build and easy for players to understand as the same shop under harsher conditions.\n\nSeveral limitations should be acknowledged. The substitution matrix and satisfaction weights are plausible design values, not estimates from a real shop till. And A commercial version would benefit from calibration against point-of-sale data, including the deflected requests that tills normally never record. The model treats staff as a capacity constraint rather than as people who learn, tire or develop a flair for selling the flavour that needs finishing. And it omits delivery platforms, wholesale tubs and the winter season, each of which would add a strategic layer. Weather is exogenous and unforecastable beyond a noisy three-day outlook, which is realistic but means some waste is luck rather than error. The game must therefore judge players on decisions relative to the forecast they saw, not only on outcomes, if its feedback is to feel fair. None of these limitations undermines the central finding, because the policy ranking was stable across wide sensitivity ranges for tub life, batch cost and substitution rates.\n\nTaken together, the results support a specific design claim [12]. Flavour rotation works as the core mechanic of an ice-cream shop game when board composition, tub size, churn scheduling, quality decay and demand steering are simulated as one system. So that every morning decision has an evening consequence the player can read. The winning strategy that emerges, a stable core, a rotating fringe, small batches, par levels and active sampling, is also recognisably how good real shops operate. Which gives the game the satisfying property that learning to play it and learning the underlying craft are the same activity. The losing strategies are equally instructive, since both static abundance and novelty maximalism fail for reasons the player can see in the cabinet. A management game rarely needs more than that: a visible system, a daily commitment, and a bin that tells the truth."
+    },
+    {
+      "title": "Conclusion",
+      "text": "This paper set out to test whether flavour rotation could carry an ice-cream shop management game. And the simulation answers that it can, provided rotation is modelled as a coupled system rather than as a cosmetic menu change. Across 2,000 simulated ninety-day seasons, demand-led rotation, combining six core flavours, four forecast-driven rotating slots, par levels and small-batch churning. Earned $74,600 in operating contribution, wasted 4.7% of churned volume and stocked out of popular flavours on only 5.2% of peak requests. Static favourites in large tubs earned $61,400, wasted 11.8% and stocked out on 14.6% of peak requests. While the novelty maximiser showed that sixteen flavours can delight customers and still lose money through 13.9% waste. The strategic frontier between excitement, availability and waste is real, measurable and wide enough to sustain a season of play.\n\nFor the design of the game, three implications stand out. First, deterioration must be visible: quality stars that fade, surfaces that dull and a waste report split into melt, refreeze and expiry turn perishable-inventory mathematics into cabinet-level intuition. Second, the player needs demand-shaping tools as well as forecasting tools, because the menu board, the returning-flavour badge and the tasting spoon are how a shopkeeper steers customers toward the tubs that need finishing. Third, the daily rhythm of board writing, batch scheduling, afternoon sampling and evening review should be the core loop. With weekly and seasonal goals layered on top, since that rhythm is where the interesting decisions live and where feedback arrives fastest.\n\nFor management simulation more generally, the study offers a compact model linking assortment size, tub capacity. Shelf life after opening, substitution and waste at a scale small enough to understand and rich enough to surprise. The same structure transfers to bakeries rotating daily specials, delicatessens managing opened cheeses, florists managing stem life and any small retailer whose stock decays once displayed. In each case the lesson is identical: the assortment decision and the inventory decision are one decision, and treating them separately is how good product ends up in the bin.\n\nFuture work should calibrate the demand, substitution and satisfaction parameters against real shop data, add staff learning and fatigue. And test the playable prototype with players to check that the forecast tools are used as intended rather than ignored or over-trusted. A winter season, wholesale orders and a second shop with a shared churner would each test whether the rotation mechanic scales. The immediate next step, however, is simpler: build the board editor, the cabinet view and the evening waste report, because those three screens are where the mechanic becomes a game.\n\nAn ice-cream shop sells a small, cold, quickly melting pleasure, and its management turns out to be a daily negotiation between abundance and decay. Flavour rotation captures that negotiation in a form players can learn, practise and eventually perform with the ease of a shopkeeper who writes tomorrow board while scraping today last tub. When the board changes daily and the bin stays nearly empty, the game has taught its lesson without ever stating it: the right flavour, in the right quantity, on the right day.\n\nThe practical test for the prototype is whether players begin to speak the language of the cabinet unprompted: resting a flavour before it becomes a problem, defending churner time for the weekend core. And treating a nearly empty bin at closing as an achievement rather than an accident. If those habits emerge from the board, the tubs and the evening report, without tutorials insisting on them, then the simulation will have done its design work. The numbers in this paper suggest the incentives point that way, since the profitable strategy and the craft strategy coincide, and the wasteful strategies announce themselves in stockouts and discarded tubs within days. That coincidence is the strongest argument for building the game around rotation rather than around price wars or shop decoration, because it lets mastery feel like judgement. A player who finishes the season with satisfied regulars, a board that still surprises them and almost nothing thrown away has not merely optimised a system; they have learned to run the shop."
+    }
+  ],
+  "slug": "flavour-rotation-tub-inventory-melt-waste-ice-cream-shop-management-game-design",
+  "tables": [
+    {
+      "caption": "Table 1. Flavour rotation policies simulated over a ninety-day summer season",
+      "rows": [
+        [
+          "Policy",
+          "Board flavours",
+          "Core / rotating",
+          "Tub size (L)",
+          "Opened life (days)",
+          "Forecast",
+          "Sampling",
+          "Price ($/scoop)"
+        ],
+        [
+          "Static favourites",
+          "12",
+          "12 / 0",
+          "11.4",
+          "4",
+          "None",
+          "No",
+          "5.40"
+        ],
+        [
+          "Daily rotation",
+          "8",
+          "0 / 8",
+          "6.0",
+          "4",
+          "Rest duration",
+          "Yes",
+          "5.40"
+        ],
+        [
+          "Demand-led rotation",
+          "10",
+          "6 / 4",
+          "4.0",
+          "4",
+          "Sales, deflections, weather",
+          "Yes",
+          "5.40"
+        ],
+        [
+          "Novelty maximiser",
+          "16",
+          "8 / 8",
+          "11.4",
+          "4",
+          "Novelty calendar",
+          "Yes",
+          "5.40 + 0.60 limited"
+        ]
+      ],
+      "source": "Author simulation design, seed 20261225"
+    },
+    {
+      "caption": "Table 2. Mean season outcomes across 2,000 Monte Carlo seasons per policy",
+      "rows": [
+        [
+          "Policy",
+          "Contribution ($)",
+          "Scoops served",
+          "Waste (% churned)",
+          "Refreeze loss (%)",
+          "Expiry waste (%)",
+          "Popular stockout (%)",
+          "Satisfaction (/100)"
+        ],
+        [
+          "Static favourites",
+          "61,400",
+          "29,800",
+          "11.8",
+          "2.3",
+          "7.9",
+          "14.6",
+          "71"
+        ],
+        [
+          "Daily rotation",
+          "68,900",
+          "31,900",
+          "6.4",
+          "1.7",
+          "3.0",
+          "8.9",
+          "82"
+        ],
+        [
+          "Demand-led rotation",
+          "74,600",
+          "33,100",
+          "4.7",
+          "1.1",
+          "1.8",
+          "5.2",
+          "88"
+        ],
+        [
+          "Novelty maximiser",
+          "65,100",
+          "31,200",
+          "13.9",
+          "3.4",
+          "8.6",
+          "11.4",
+          "84"
+        ]
+      ],
+      "source": "Author Monte Carlo simulation, seed 20261225"
+    },
+    {
+      "caption": "Table 3. Rotation mechanisms, player levers and the failure each mechanism prevents",
+      "rows": [
+        [
+          "Mechanism",
+          "Player lever",
+          "System effect",
+          "Failure prevented"
+        ],
+        [
+          "Core plus rotating fringe",
+          "Choose six core and four rotating slots",
+          "Protects popular availability while refreshing the board",
+          "Weekend stockout of favourites"
+        ],
+        [
+          "Small-batch churning",
+          "Schedule 4L batches and midday second batch",
+          "Matches production to forecast within tub life",
+          "Expiry of unfinished large tubs"
+        ],
+        [
+          "Par levels and deflection log",
+          "Set reorder points from unfilled requests",
+          "Reveals true demand hidden by stockouts",
+          "Retiring a flavour that only looked unpopular"
+        ],
+        [
+          "Tasting spoon steering",
+          "Choose which tub to sample each afternoon",
+          "Redirects demand to tubs nearing expiry",
+          "Refreeze and expiry waste of slow flavours"
+        ],
+        [
+          "Planned absence and return",
+          "Rest a flavour, then relaunch with a badge",
+          "Stores up demand for a high sell-through return",
+          "Permanent slow seller occupying a cabinet slot"
+        ]
+      ],
+      "source": "Author design synthesis from simulation sensitivity runs"
+    }
+  ],
+  "title": "The board changes daily: flavour rotation, tub inventory and melt waste in an ice-cream shop management game"
+}

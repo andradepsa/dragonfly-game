@@ -1,0 +1,299 @@
+{
+  "abstract": "Objective: This article examines how a fire-station management game should model crew rosters and fatigue, where shift length, night calls, rest days, overtime and relief cover interact while the appliance must leave with a safe crew. Method: An original Monte Carlo simulation with fixed seed 20261225 compared five rostering policies over 2,000 station-years of 365 days, averaging 6.5 calls per day: fixed 24-hour shifts with minimum crew, 12-hour shifts with minimum crew, 12-hour shifts plus a relief pool, 24-hour shifts with protected rest and a fifth firefighter, and fatigue-aware dynamic rostering. Results: Fixed 24-hour minimum-crew rostering produced errors on 11.6 percent of calls, mean turnout of 129.0 seconds, 8.06 sickness days per year and full crew on only 89.2 percent of days, at 846.5 thousand currency units annually. Twelve-hour minimum crew cut errors to 1.43 percent and turnout to 78.4 seconds at the lowest cost, 812.9 thousand, but left full crew on 94.0 percent of days. Adding a relief pool raised full-crew days to 97.6 percent for 852.7 thousand. Protected-rest 24-hour shifts and dynamic rostering both reached full crew every day, with errors of 1.21 and 1.19 percent, but cost 1,053.8 and 925.6 thousand respectively. Conclusion: Games should model fatigue as a slow stock that night work fills and rest drains, make relief cover a purchasable resilience rather than a free roster slot, and show players the coming fatigue cliff before errors, sickness and short crewing make it visible.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Crew rostering and fatigue in fire-station management games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the rostering-policy simulation, analysed the five policies and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given.",
+    "ethics": "No human participants, animals or personal data were involved in this study.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Fatigue stock: F(t+1) = clamp(F(t) + 0.055 x load x (shift hours / 12) - 0.09 x (rest hours / 48) - 0.05 if relief rotation applies + noise, 0, 1), where load is calls divided by 6.5 plus 0.35 on night-disrupted days.",
+    "Procedural error probability per call: p = 0.012 + 0.11 F^2 + 0.03 if crew is below four riders, so impairment accelerates as fatigue saturates.",
+    "Turnout time: T = 75 + 55F + 18 if short-crewed, in seconds, with standard deviation 14 seconds.",
+    "Sickness absence: daily probability = 0.004 + 0.02 F^2, making absence partly endogenous to roster load.",
+    "Continuous-cover cost: annual payroll = riders x 8,760 hours x 22 currency units + 65,000 if a relief pool is funded + 420,000 x overtime dependence.",
+    "Full-crew reliability: share of days on which effective crew, rostered riders minus uncovered absence, is at least the four-rider minimum."
+  ],
+  "keywords": [
+    "fire-station management games",
+    "crew roster",
+    "fatigue",
+    "shift patterns",
+    "relief cover"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T16:50:00Z",
+  "references": [
+    {
+      "authors": "Van Dongen, H. P. A.; Maislin, G.; Mullington, J. M.; Dinges, D. F.",
+      "database": "oxford academic",
+      "source": "Sleep",
+      "source_site": "academic.oup.com",
+      "title": "The cumulative cost of additional wakefulness: dose-response effects on neurobehavioral functions and sleep physiology from chronic sleep restriction and total sleep deprivation",
+      "url": "https://doi.org/10.1093/sleep/26.2.117",
+      "year": 2003
+    },
+    {
+      "authors": "Belenky, G.; Wesensten, N. J.; Thorne, D. R.; et al.",
+      "database": "wiley",
+      "source": "Journal of Sleep Research",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Patterns of performance degradation and restoration during sleep restriction and subsequent recovery: a sleep dose-response study",
+      "url": "https://doi.org/10.1046/j.1365-2869.2003.00337.x",
+      "year": 2003
+    },
+    {
+      "authors": "Dawson, D.; Reid, K.",
+      "database": "nature",
+      "source": "Nature",
+      "source_site": "nature.com",
+      "title": "Fatigue, alcohol and performance impairment",
+      "url": "https://doi.org/10.1038/388235a0",
+      "year": 1997
+    },
+    {
+      "authors": "Folkard, S.; Tucker, P.",
+      "database": "bmj",
+      "source": "Occupational and Environmental Medicine",
+      "source_site": "oem.bmj.com",
+      "title": "Shift work, safety and productivity",
+      "url": "https://doi.org/10.1136/oem.60.1.68",
+      "year": 2003
+    },
+    {
+      "authors": "Akerstedt, T.",
+      "database": "elsevier",
+      "source": "Sleep Medicine Reviews",
+      "source_site": "sciencedirect.com",
+      "title": "Shift work and disturbed sleep/wakefulness",
+      "url": "https://doi.org/10.1016/S1087-0792(02)00116-1",
+      "year": 2003
+    },
+    {
+      "authors": "Caruso, C. C.",
+      "database": "sage",
+      "source": "American Journal of Health Promotion",
+      "source_site": "journals.sagepub.com",
+      "title": "Negative impacts of shiftwork and long work hours",
+      "url": "https://doi.org/10.4278/ajhp.130201-LIT-053",
+      "year": 2014
+    },
+    {
+      "authors": "Kales, S. N.; Soteriades, E. S.; Christophi, C. A.; Christiani, D. C.",
+      "database": "springer",
+      "source": "Environmental Health",
+      "source_site": "ehjournal.biomedcentral.com",
+      "title": "Emergency duties and deaths from heart disease among firefighters in the United States",
+      "url": "https://doi.org/10.1186/1476-069X-6-14",
+      "year": 2007
+    },
+    {
+      "authors": "National Fire Protection Association",
+      "database": "nfpa",
+      "source": "NFPA 1710: Standard for the Organization and Deployment of Fire Suppression Operations",
+      "source_site": "nfpa.org",
+      "title": "NFPA 1710 standard overview",
+      "url": "https://www.nfpa.org/codes-and-standards/nfpa-1710-standard-development/1710",
+      "year": 2020
+    },
+    {
+      "authors": "Soteriades, E. S.; Smith, D. L.; Tsismenakis, A. J.; Baur, D. M.; Kales, S. N.",
+      "database": "elsevier",
+      "source": "Cardiology in Review",
+      "source_site": "journals.lww.com",
+      "title": "Cardiovascular disease in US firefighters: a systematic review",
+      "url": "https://doi.org/10.1097/CRD.0b013e318215c105",
+      "year": 2011
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "routledge.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://doi.org/10.1201/9780429275217",
+      "year": 2019
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A formal approach to game design and game research",
+      "url": "https://www.aaai.org/Papers/Workshops/2004/WS-04-04/WS04-04-001.pdf",
+      "year": 2004
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A fire-station management game usually begins with an appliance bay, a watch room and a map that lights up with incidents. The player buys a faster pump, unlocks a ladder platform, hires another firefighter and watches crews roll out of the doors. People, in that familiar loop, are a headcount: four names fill four seats, and the only question is whether the seats are occupied when the bells go down. Real rostering is less forgiving. The same four people who turned out crisply on Monday morning may, after three disturbed nights and a long road-traffic collision, dress more slowly, mishear an address, forget a piece of equipment or make the small procedural slip that turns a routine job into an inquiry. A game that treats crew as interchangeable tokens misses the central management problem of a fire station, which is not owning enough people in the abstract but having rested, competent people at the moment of the call [1]. The contribution of this article is a new model of rostering for management games. It treats fatigue, relief and establishment as one priced system rather than three separate features.\n\nThis article argues that fatigue should be a first-class system in fire-station management games, modelled as a stock that accumulates with shift length, call volume and night disruption, and drains with genuine rest. The roster is then not a scheduling puzzle solved once and forgotten, but a continuing wager about the future: a cheap pattern that relies on overtime and minimum crewing borrows performance from next week, while a relief pool, a fifth rider or protected rest after nights buys resilience at a visible payroll cost. The design interest lies in the delay. Fatigue rarely announces itself as a single dramatic failure. It creeps through slower turnout, thinner patience, more sickness absence and a rising chance that the appliance leaves short-handed, each effect small enough to rationalise and large enough, in aggregate, to define the station the player is actually running.\n\nThe question matters because management games teach through their incentives. If overtime is free, players will run a station on overtime forever. If a 24-hour shift costs the same as two 12-hour shifts and carries no penalty, the long shift dominates and the roster screen becomes decoration. If sickness is a random event unconnected to workload, players learn to resent luck rather than to manage load. A better model makes the trade-off legible: every pattern has a payroll, a fatigue trajectory, an error risk and a probability of turning out below safe crewing, and the player chooses which risk to carry. That is a recognisably managerial decision, closer to running a watch than to filling slots in an inventory.\n\nTo ground the discussion, the article reports an original Monte Carlo simulation of five rostering policies for a single wholetime appliance over 2,000 station-years. The simulation is deliberately stylised rather than a claim about any real fire and rescue service, but its parameters are stated in full so that the comparison can be reproduced and challenged. It asks a design question with numbers attached: how much performance does each roster buy, what does it cost, and where does the cheap option stop being cheap? The answer, developed below, is that minimum-crew 24-hour shifts without protected rest are a trap that looks economical on the payroll line and expensive everywhere else, while relief cover is the purchase that converts a fragile roster into a robust one.\n\nThe article proceeds in four steps. The theoretical background reviews what is known about sleep, shift work and performance, and translates it into game systems. The method describes the simulation, its fatigue dynamics and its five policies. The development and discussion section interprets the results as design levers: what to show the player, what to charge for, which failures to make gradual and which to make sharp, and how to keep named firefighters human without turning welfare into a hidden punishment. The conclusion summarises a roster model that a designer could implement directly, with thresholds a player can learn and a payroll that means something."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Fatigue research gives game designers a unusually usable set of facts. Performance does not fall off a cliff after one bad night; it degrades with cumulative sleep restriction, and people are poor judges of their own impairment [1]. Van Dongen and colleagues showed that chronic restriction to six hours of sleep or less produced cognitive deficits comparable to one or two nights of total deprivation, while participants reported feeling only moderately sleepy. Belenky and colleagues found a dose-response relationship between time in bed and performance, with recovery taking longer than a single good night [2]. Dawson and Reid famously compared the impairment from sustained wakefulness with alcohol intoxication, a comparison that should be used carefully but that captures the design point: tiredness is not a mood, it is a measurable reduction in capability [3]. A game that only subtracts a morale point for a night shift understates both the size and the persistence of the effect.\n\nShift-work research adds the roster dimension. Folkard and Tucker reviewed evidence that accident risk rises over successive night shifts and with shift length, and that risk in the later hours of a long shift is materially higher than at its start [4]. Akerstedt's work on shift work and disturbed sleep emphasises that recovery is not simply hours off the clock; the timing of sleep, the number of consecutive disturbed nights and the chance to obtain consolidated rest all matter [5]. Caruso's review for occupational health practice stresses long working hours as a hazard in their own right, interacting with workload and job control [6]. For a fire station, where the work is intermittent but unpredictable and where the worst call of the year can arrive at the worst hour of the roster, these findings translate into a simple system: load should accumulate, night load should count extra, and recovery should require protected time rather than merely the absence of a scheduled shift.\n\nThe fire-service context sharpens the problem. Firefighters combine physical exertion, heat, emotional exposure and sudden transitions from rest to maximal effort. Studies of firefighter health have long noted cardiovascular strain around alarm response and fire suppression [7][8], and the operational literature treats minimum crewing as a safety floor rather than an efficiency target [9]: below four riders, tasks that should happen in parallel, such as breathing-apparatus entry control, water supply and command, must be sequenced or omitted. A game does not need to simulate physiology to respect that floor. It needs a hard distinction between a full crew, which can do the job as designed, and a short crew, which is slower, less safe and sometimes unable to commit to interior firefighting at all. That distinction is what makes relief cover valuable, because relief is what stands between ordinary absence and a short appliance.\n\nGame-design theory explains why such a system belongs in play rather than in a tooltip. Salen and Zimmerman describe meaningful play as arising when player action and system outcome are both discernible and integrated into the larger game; a roster choice that visibly changes next week's turnout times and error rates is meaningful in exactly that sense. Schell's lenses of consequence and of the player as decision-maker point the same way: a decision with no delayed consequence is a formality, while a decision whose consequence arrives too late or too obscurely to attribute is a frustration. Hunicke, LeBlanc and Zubek's mechanics-dynamics-aesthetics framework is useful here because the aesthetic a roster system should produce is not spreadsheet satisfaction but the felt tension of command: pride in a well-rested watch, unease at a thinning bench, and the temptation to save money this month by spending the crew.\n\nThree modelling choices follow. First, fatigue should be a stock with memory, not a daily dice roll. A stock lets a quiet week genuinely repair a hard one, lets the player see a trend, and prevents the common exploit of alternating brutal and trivial shifts to reset a counter. Second, the effects of fatigue should be distributed across several observable outputs, turnout time, procedural errors, sickness and availability, rather than concentrated in a single catastrophic accident. Distributed effects are how real degradation looks, they give the player early warnings, and they avoid the moral and tonal problem of a game that punishes tired crews mainly by killing them. Third, recovery and cover should be purchasable in distinct forms, because they solve different problems: rest drains the stock, relief absorbs absence, and a fifth rider raises the floor so that one absence does not breach minimum crewing.\n\nThere is also a representational choice about who the firefighters are. Named characters with skills, experience and relationships make roster decisions feel like leadership, and many management games already invest heavily in such characters. Fatigue interacts with that investment in both directions. A veteran crew may absorb load better and mentor newer firefighters, which rewards retention; the same veterans, if run into the ground, become the sickness and resignation risk that hurts most. Designers should be careful, however, not to make welfare a purely instrumental resource that the optimal player mines to the last point before collapse. Showing a firefighter's accumulated load, flagging repeated disturbed nights and letting the player grant rest before the system forces absence frames care as part of competence. The simulation below keeps individuals aggregated into a watch-level fatigue stock for clarity, but the design discussion returns to the character level, because that is where players will feel the system.\n\nFinally, the roster cannot be separated from demand. A station with two calls a day can sustain patterns that would break a busy urban watch, and a game that scales incident volume as the city grows should expect the player's early roster to become inadequate. That progression is a gift to design: the cheap pattern that worked for a quiet station becomes the bottleneck the player must spend to fix, exactly when new appliances and districts compete for the same budget. Fatigue, in other words, is a scaling system. It converts growth in demand into pressure on people, and it gives payroll a purpose beyond unlocking a number.Two further mechanisms deserve explicit places in the model because players will otherwise invent their own explanations for what they see. The first is circadian timing. A call at three in the morning is not merely a call that happens to be dark; it interrupts the deepest part of the sleep cycle and demands maximal physical and cognitive output during the circadian trough, when alertness, reaction time and mood are at their lowest. Sleep inertia, the grogginess and impaired judgement in the minutes after abrupt waking, is precisely the state in which a firefighter must dress, board, absorb an address and begin forming a plan. A game can represent this without cruelty. Night-disrupted days add more to the fatigue stock than equivalent daytime load, as the simulation does. Station design can mitigate it at the margin: quiet dormitories, graduated alarm tones and turnout lighting that wakes without blinding are real interventions in real stations, and they make attractive, humane upgrades in a building tree that otherwise offers only bigger bays and faster doors. The player who invests in the dormitory is investing in the watch, and the game should say so.\n\nThe second mechanism is experience. Fatigue does not fall evenly on a crew. A firefighter with fifteen years on the watch has automated much of the turnout routine and can compensate for tiredness on familiar tasks, while a probationer relies on conscious attention for exactly the steps that fatigue degrades first. Mentoring runs the other way: the veteran who carries the probationer through a hard night absorbs load that never appears as a call statistic. A character-level model can capture this by letting experience damp the error effect of fatigue while raising the fatigue cost of supervising others, which creates a genuine rostering decision about watch composition rather than only watch size. Putting all the veterans on one watch produces a superb crew and a fragile one; spreading them raises every watch's floor. That is the kind of decision management games exist to offer, and it is invisible if firefighters are interchangeable tokens with a single skill number.\n\nThe contrast with on-call and volunteer crewing is also instructive, because many fire-station games include a retained station as an early or rural option. On-call firefighters carry a different fatigue profile: their primary employment, family life and sleep are all interrupted by the pager, and availability rather than rostered presence is the binding constraint. A designer who models wholetime fatigue as a stock can model on-call availability as a probability that decays with recent call-outs and with the time of night, which produces the characteristic retained-station problem of the appliance that cannot crew at midday or after a busy weekend. The two systems share a moral: people are not a tap. Whether the constraint is a roster, a pager or a relief pool, cover is produced by human beings whose capacity is finite, variable and partly created by how the organisation treats them."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation is an original Monte Carlo model written for this article in Python, run with fixed seed 20261225 so that the reported numbers can be reproduced. The procedure followed five steps: policy selection, parameter criteria, sample generation, outcome recording and comparative analysis. No external data source was used, and the protocol excludes individual-level health data by design [1][4] from the parameters stated here. It models one wholetime appliance crewed around the clock for 365 days, repeated for 2,000 station-years under each of five rostering policies. The unit of analysis is the station-day. Each day draws a call volume from a normal distribution with mean 6.5 calls and standard deviation 2.4, truncated at zero, representing a busy but not exceptional urban watch. Each day also has a 38 percent probability of significant night disruption, meaning calls that break the watch's sleep rather than merely occurring after dark.\n\nFatigue is a watch-level stock bounded between 0 and 1, starting at 0.15. Each day it rises with workload: the increment is 0.055 multiplied by the ratio of calls to the mean of 6.5, multiplied by shift length divided by 12, with night disruption adding 0.35 to the load ratio before scaling. It falls with recovery: 0.09 multiplied by rostered rest divided by 48 hours, plus a further 0.05 per day where a relief pool allows disturbed firefighters to be rotated off the appliance. A small normal noise term with standard deviation 0.02 represents everything the model does not name, from a difficult incident that stays with the crew to a quiet day that restores more than expected. The parameters are chosen so that a sustainable roster holds fatigue in a low band, while a roster whose daily increment systematically exceeds its recovery saturates towards the top of the scale, which is the behaviour the design discussion relies on.\n\nFour outcomes are recorded. Procedural error probability per call is 0.012 plus 0.11 times fatigue squared, plus 0.03 when the appliance turns out below four riders; the quadratic term makes errors rare at low fatigue and common at high fatigue, matching the research finding that impairment accelerates rather than growing linearly. Turnout time, from alarm to wheels rolling, is drawn around a mean of 75 seconds plus 55 times fatigue, plus 18 seconds when short-crewed, with standard deviation 14 seconds. Sickness absence occurs on a day with probability 0.004 plus 0.02 times fatigue squared. Effective crew each day is the rostered crew minus one with probability equal to 0.6 times the policy's overtime dependence, representing the absence that overtime was supposed to cover and sometimes does not; days below four riders are counted as short-crewed, and their complement is reported as full-crew days.\n\nAnnual cost is computed on a like-for-like coverage basis so that shift length alone does not fake a saving: staffing one appliance continuously requires 8,760 crew-hours per rider position per year, charged at 22 currency units per hour, so a four-rider establishment costs 770.9 thousand before additions. A relief pool adds 65 thousand per year. Overtime dependence adds 420 thousand multiplied by the policy's overtime rate. This costing is the honest comparison a game should present, because the player is buying continuous cover, not a number of shifts; a pattern that looks cheaper only because it quietly leaves hours uncovered or leans on unpaid endurance is mispriced.\n\nThe five policies span the design space. Fixed 24-hour shifts with minimum crew roster four riders, 48 hours of rest between shifts, no relief pool and overtime dependence of 0.18. Twelve-hour shifts with minimum crew roster four riders, 36 hours of rest, no relief and overtime dependence of 0.10. Twelve-hour shifts plus a relief pool keep the same pattern but add relief and cut overtime dependence to 0.04. Twenty-four-hour shifts with protected rest roster five riders, guarantee 72 hours of rest, include relief and hold overtime dependence to 0.06. Fatigue-aware dynamic rostering averages 4.4 riders, schedules 48 hours of rest, includes relief, holds overtime dependence to 0.03 and, in design terms, represents a watch manager who moves people before the fatigue stock peaks rather than after absence forces the issue. Results are reported as means over the 2,000 station-years; with this sample size, differences of the size discussed are far larger than Monte Carlo noise."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The headline result, read against the design literature [10][11][12], is the collapse of the apparently economical option. Fixed 24-hour shifts with minimum crew and no relief produced procedural errors on 11.6 percent of calls, roughly eight times the rate of any other policy, with mean turnout of 129.0 seconds against a rested benchmark near 75, sickness absence of 8.06 days per year and full crew on only 89.2 percent of days. Its annual cost, 846.5 thousand currency units, was not even the lowest: it spent more than bare 12-hour shifts while delivering a slower, error-prone and frequently short appliance. The mechanism is the fatigue stock saturating. A 24-hour shift doubles the daily fatigue increment in the model, night disruption adds to it, and 48 hours of rest without relief does not drain what a busy watch accumulates, so the stock climbs to the top of the scale and stays there, converting every outcome quadratic in fatigue into a standing penalty. That is the single most important behaviour for a designer to reproduce: an unsustainable roster should not be slightly worse, it should fall into a different regime, because that regime change is what the player must learn to avoid.\n\nTwelve-hour shifts with minimum crew were the cheapest policy at 812.9 thousand and, on performance, surprisingly respectable: errors on 1.43 percent of calls, turnout of 78.4 seconds and 1.53 sickness days. Their weakness was fragility rather than fatigue. With no relief pool and overtime dependence of 0.10, full crew was achieved on only 94.0 percent of days, meaning roughly twenty-two days a year the appliance turned out short or the watch scrambled to cover. In game terms this is the classic early-game roster: adequate while nothing goes wrong, and the source of the first memorable failure when sickness, leave and a major incident coincide. Designers should let players discover that fragility through play rather than forbidding the pattern, because the lesson, that cover is a separate purchase from headcount, only lands if the cheap option is genuinely available and genuinely tempting.\n\nAdding a relief pool to the same 12-hour pattern cost 39.8 thousand more per year, about five percent on payroll, and bought a disproportionate improvement in robustness: full-crew days rose to 97.6 percent, errors fell to 1.27 percent and turnout improved to 75.5 seconds, because relief both absorbs absence and lets disturbed firefighters rotate off, draining fatigue faster. This is the purchase a well-designed game should make satisfying. It is not a bigger number on the appliance; it is the absence of bad days, which is harder to sell and therefore needs deliberate presentation: a relief firefighter visibly stepping in, a short-crew warning that stops appearing, a watch board that shows cover depth rather than only today's four names. Games are good at celebrating acquisitions and poor at celebrating avoided failures, so the interface must do the work of making resilience legible.\n\nThe two premium policies show the ceiling and its price. Twenty-four-hour shifts with protected rest, a fifth rider and relief achieved full crew every day, errors of 1.21 percent and turnout of 75.2 seconds, but cost 1,053.8 thousand, thirty percent above the cheapest pattern. Fatigue-aware dynamic rostering, averaging 4.4 riders with relief and active management of the fatigue stock, matched that performance, full crew daily, errors of 1.19 percent, turnout of 75.0 seconds, for 925.6 thousand. The comparison carries a design moral: money can buy safety outright through establishment size, but management attention can buy much of the same safety more cheaply. A game should reward both routes, the capital route for players who prefer building and the attention route for players who enjoy operating, while ensuring neither is free. Dynamic rostering in particular should consume a scarce resource, manager time, watch-officer skill or player actions per week, or it becomes the dominant strategy that makes establishment size irrelevant.\n\nTranslating these findings into systems, the fatigue stock should be visible but not perfectly precise. A watch-level indicator with bands, rested, loaded, strained, exhausted, plus a trend arrow, gives the player the information a good watch manager would have without turning people into a fuel gauge. Individual firefighters can carry their own load histories, with repeated disturbed nights flagged, so that the player can rest a specific person before absence decides for them. Turnout time is the ideal early-warning metric because it is measured on every call, responds quickly to fatigue and is already a number fire services watch; a rolling average drifting from the mid-seventies towards ninety seconds tells the story before errors do. Error events themselves should mostly be small and recoverable, a wrong street initially taken, a ladder pitched twice, breathing-apparatus checks repeated, escalating in consequence only when fatigue and short crewing combine, so that the player reads them as symptoms rather than as random punishment.\n\nThe payroll interface matters as much as the simulation underneath. Costs should be presented as the price of continuous cover, with overtime shown as its own line that grows when the roster leans on it, so the player sees the cheap pattern's hidden spending. Relief should be purchasable in increments, a shared pool across two stations being an attractive mid-game step, and its effect should be stated in the units the player cares about: expected short-crew days avoided. Protected rest after nights should be a policy toggle with an immediate, honest price in cover, not a hidden modifier. Where the game includes labour relations, fatigue is also the natural currency of dispute: a watch repeatedly run into the strained band should ask for establishment or rest before it withdraws goodwill, giving the player a negotiation rather than a cliff.\n\nSeveral failure modes in existing management games are worth avoiding explicitly. Do not let fatigue reset at midnight; the stock must carry across days or the roster puzzle trivialises. Do not make a single rest day fully restore a saturated watch; recovery in the research and in the model is gradual, and instant reset removes the reason to plan ahead. Do not charge for relief while also making absence purely random and rare, or relief will never pay; absence must be partly endogenous, rising with fatigue, so that the player who runs the crew hard manufactures their own cover problem. And do not hide short crewing inside an average performance penalty: turning out with three riders should change what the crew can attempt at an incident, visibly, because that operational consequence is what minimum crewing means.\n\nBalance across a campaign follows from demand growth. Early, with few calls, even minimum-crew patterns hold fatigue low and the player reasonably spends on appliances and buildings. As call volume rises, the same roster's fatigue increment grows until recovery no longer matches it, turnout drifts, sickness appears and the relief pool or fifth rider becomes the necessary purchase. That arc teaches the system in the order a real station learns it and gives payroll a recurring purpose. Difficulty settings can move the parameters, call volume, night disruption probability, the quadratic error coefficient, rather than toggling the system off, so that the lesson survives at every level. The numbers in Table 1 are a starting calibration for that arc, not a universal constant; what must survive tuning is the ordering, that unsustainable long shifts collapse, that bare minimum crew is fragile, that relief is cheap resilience and that active management substitutes for some, but not all, establishment.Presentation deserves the same care as arithmetic, because a fatigue system the player cannot read will be experienced as arbitrary punishment. The natural home for it is the watch board: today's crew with their individual load indicators, the next seven days of rostered cover with thin days highlighted, relief depth shown as a number of spare riders rather than a binary, and the rolling turnout average plotted against its rested baseline. A forecast strip, even a crude one that projects the fatigue band a week ahead under the current pattern and expected demand, converts the system from archaeology into management. The player should be able to answer three questions at a glance: how tired is the watch, how thin is cover, and what happens if nothing changes. If any of those requires opening a character sheet and doing mental arithmetic, the interface, not the player, has failed.\n\nEvents should be wired into the same system rather than scripted around it. A major incident that runs through the night is not only a test of tactics; it is a fatigue shock that the following days must absorb, and the game should let the player respond by calling relief, standing a watch down or accepting a strained band with open eyes. Seasonal demand, summer grass fires, winter road collisions, festive-period dwelling fires, gives the roster a calendar to plan against, so that leave approval becomes a decision with a visible price rather than a button that always says yes. Sickness should arrive as the model produces it, more likely after sustained load, and should be reported with its cause legible in retrospect: not a random punishment, but the predictable end of a pattern the player chose. Even resignation belongs here. A firefighter repeatedly run into exhaustion who leaves for a neighbouring service is a sharper and more instructive consequence than a morale number reaching zero, and it makes retention, training investment and roster kindness part of one economy.\n\nShared relief across stations is the natural mid-game expansion of the system and a good test of whether the underlying model is sound. Once the player runs two or three stations, a single relief pool that can be dispatched to whichever watch is thin, travelling at a cost in time and money, creates network decisions that a per-station pool cannot: which station's risk is acceptable tonight, whether to pre-position relief before a forecast storm, how much slack the whole service carries. The simulation's finding that relief is cheap resilience scales to that network, but with diminishing returns and coordination costs that keep the decision interesting. A designer should resist making the shared pool strictly better; travel time, unfamiliarity with a borrowed watch's ground and the donor station's own exposure are the frictions that keep it a decision rather than an upgrade.\n\nDifficulty and accessibility should adjust parameters, not remove the system. A gentler game can lower call volume, soften the quadratic error term and make relief cheaper, while a demanding game can raise night disruption and make sickness more endogenous. What should not change is the ordering of policies, because the ordering is the lesson. Players who find people-management stressful should be offered a competent automatic roster manager as an explicit, priced option, an officer who runs dynamic rostering at a salary, rather than a hidden assist that makes the system invisible. That respects both audiences: the player who wants the watch board and the player who wants to delegate it, with delegation itself becoming part of the management fantasy.\n\nFinally, the system should be tested with the metrics it claims to move. In playtesting, designers can log how often players choose each pattern, how long they persist with a collapsing roster before intervening, whether relief is bought before or only after the first short turnout, and whether players can explain, when asked, why their turnout times drifted. If players attribute degradation to bad luck, the feedback is too weak; if they never dare the cheap pattern, its early-game value is too low; if dynamic rostering is chosen by everyone at no felt cost, its price in attention is too low. The simulation in this article establishes the ordering and the approximate magnitudes. Playtesting establishes whether the ordering is legible at the speed of play, which is where management games are actually won and lost. One further implication concerns how the game should treat success. A station that runs a sustainable roster for a year has achieved something real, and the game should recognise it in the currency the player values: a watch that requests a training course rather than a transfer, a chief officer who trusts the station with a specialist appliance, a community that notices the same familiar faces at incidents. Recognition closes the loop that pure penalty systems leave open. If fatigue only ever punishes, players will treat the roster as a tax to minimise. If a rested, stable watch visibly becomes a better watch, with deeper local knowledge, smoother drills and stronger retention, then rostering becomes a way to build the station rather than merely to avoid breaking it. That positive arc also solves a pacing problem. Early play is dominated by acquisition, and a system that only bites later can feel like a trap sprung on the unwary. A system that rewards stability from the first month, while still punishing sustained overload, teaches its lesson through both hands. The numbers reported here describe the cost of getting rostering wrong. The design opportunity is to make getting it right feel like command."
+    },
+    {
+      "title": "Conclusion",
+      "text": "A fire station is its watch. Appliances, buildings and equipment matter, but the roster decides whether rested and sufficient people are sitting in the cab when the bells go down, and fatigue decides how well those people perform in the first minutes that shape an incident. The simulation reported here shows that these are not soft considerations around the edge of a management game: an unsustainable 24-hour minimum-crew pattern produced eight times the error rate of sustainable alternatives, turnout more than fifty seconds slower and a short appliance on more than one day in ten, while costing more than the cheapest sustainable pattern. Relief cover, by contrast, bought most of the robustness of a larger establishment for about five percent of payroll, and fatigue-aware management matched premium performance at a materially lower price.\n\nFor designers, the prescription, and the practical contribution of the new model, is concrete. Model fatigue as a stock filled by shift length, call volume and night disruption, and drained by protected rest and rotation. Let its effects appear gradually and observably, in turnout drift, small procedural errors, sickness and short crewing, before they appear as disaster. Price continuous cover honestly, show overtime as a growing line rather than a free resource, and sell relief and establishment as distinct purchases with distinct effects. Present the watch's state in bands with a trend, so the player manages a trajectory instead of reacting to collapses. A game built this way gives the roster screen a reason to exist, gives payroll a recurring purpose as demand grows, and teaches, through play, the oldest lesson of the watch room: you can spend the crew, but the bill always arrives."
+    }
+  ],
+  "slug": "crew-roster-fatigue-shift-pattern-fire-station-management-game-design",
+  "tables": [
+    {
+      "caption": "Rostering policies over 2,000 simulated station-years with 6.5 calls per day",
+      "rows": [
+        [
+          "Policy",
+          "Annual cost (thousand)",
+          "Errors % of calls",
+          "Mean turnout (s)",
+          "Sickness days/year",
+          "Full-crew days %"
+        ],
+        [
+          "Fixed 24-hour shifts, minimum crew",
+          846.5,
+          11.6,
+          129,
+          8.06,
+          89.2
+        ],
+        [
+          "12-hour shifts, minimum crew",
+          812.9,
+          1.43,
+          78.4,
+          1.53,
+          94
+        ],
+        [
+          "12-hour shifts plus relief pool",
+          852.7,
+          1.27,
+          75.5,
+          1.41,
+          97.6
+        ],
+        [
+          "24-hour shifts plus protected rest",
+          1053.8,
+          1.21,
+          75.2,
+          1.47,
+          100
+        ],
+        [
+          "Fatigue-aware dynamic rostering",
+          925.6,
+          1.19,
+          75,
+          1.46,
+          100
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    },
+    {
+      "caption": "Design levers, the model term each lever changes, and the behaviour it should reward",
+      "rows": [
+        [
+          "Lever",
+          "Model term",
+          "Rewarded behaviour"
+        ],
+        [
+          "Relief pool",
+          "Uncovered absence and fatigue recovery",
+          "Buy resilience before absence forces short crewing"
+        ],
+        [
+          "Protected rest after nights",
+          "Fatigue stock drainage",
+          "Trade immediate cover for a sustainable watch"
+        ],
+        [
+          "Fifth rider",
+          "Crew floor above minimum",
+          "Pay establishment to absorb one absence safely"
+        ],
+        [
+          "Overtime",
+          "Cost line and absence risk",
+          "Use sparingly for peaks, not as the roster itself"
+        ],
+        [
+          "Dynamic rostering",
+          "Timing of rest and rotation",
+          "Spend manager attention to substitute for establishment"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    },
+    {
+      "caption": "Suggested in-game fatigue bands, signals and responses",
+      "rows": [
+        [
+          "Watch band",
+          "Signal",
+          "Suggested response"
+        ],
+        [
+          "Rested",
+          "Turnout near 75 s, errors rare",
+          "Normal operations; bank goodwill and training time"
+        ],
+        [
+          "Loaded",
+          "Turnout drifting to 85 s",
+          "Watch the trend; plan rest before the next night block"
+        ],
+        [
+          "Strained",
+          "Repeated disturbed nights, first sickness",
+          "Rotate relief in, protect rest, cut overtime dependence"
+        ],
+        [
+          "Exhausted",
+          "Turnout over 100 s, errors frequent",
+          "Establishment or pattern change; the roster is unsustainable"
+        ],
+        [
+          "Short-crewed",
+          "Fewer than four riders at turnout",
+          "Restrict interior commitment and treat cover as urgent"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    }
+  ],
+  "title": "The tired watch: crew rosters, fatigue accumulation and relief cover in fire-station management game design"
+}

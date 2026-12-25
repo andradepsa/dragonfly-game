@@ -1,0 +1,329 @@
+{
+  "abstract": "Objective: To design the pull-list subscription system of a comic book shop management game in which reminders, hold periods, refundable deposits and staff curation jointly determine profit, unclaimed stock, churn and reader satisfaction. Method: A seeded fifty-two-week simulation (seed 202612251) compared four policies for a shop starting with 420 subscribers: a loose box with no reminders, reminders with a three-week hold, a deposit-backed list, and a curated concierge list, at fixed cover price. Result: The loose policy lost $83,747 and left 28,897 issues unclaimed; reminders earned $26,928; the deposit policy earned $59,129 with the lowest churn, 227; concierge curation earned $87,924, ended with 909 subscribers and satisfaction of 88.4, but produced the most walk-in stockouts, 5,233. Conclusion: Promise-keeping rules dominate subscription economics; the game should make box age, pause states, deposit framing and a protected walk-in allocation first-class mechanics. The design is intended for playtesting of reminder fatigue, deposit framing, scarce curation hours, and the conversion of walk-in readers into subscribers over successive Wednesday release cycles in a neighbourhood shop.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Game design",
+    "Subscription retail simulation",
+    "Comic book shop"
+  ],
+  "declarations": {
+    "author_contributions": "The author designed the game system, implemented the simulation, analysed the results, and wrote the manuscript.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "The simulation parameters, seed, and outcome tables are reported in the manuscript; no external dataset was used.",
+    "ethics": "No human participants were involved; the study is a game-design simulation informed by published literature.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "ClaimProb = min(0.97, 0.78 + 0.09*Reminder + 0.08*DepositShare + 0.05*Curation - 0.012*HoldWeeks)",
+    "Unclaimed_t = PullDemand_t * (1 - ClaimProb)",
+    "ResaleProb = max(0.15, 0.65 - 0.07*HoldWeeks)",
+    "ChurnProb = max(0.002, 0.018 - 0.006*Reminder - 0.005*Curation - 0.004*DepositShare + 0.02*Stockouts/Subscribers)",
+    "Profit_t = 4.99*Claimed_t + 2.99*Resold_t - 2.80*Ordered_t - ServiceCost_t - 2200",
+    "Ordered_t = PullDemand_t * (1 + Buffer)"
+  ],
+  "keywords": [
+    "pull list",
+    "comic book shop",
+    "subscription churn",
+    "deposit commitment",
+    "retail curation"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T18:10:00Z",
+  "references": [
+    {
+      "authors": "Beaty, Bart",
+      "database": "cambridge university press",
+      "source": "University of Toronto Press",
+      "source_site": "utorontopress.com",
+      "title": "Comics versus Art",
+      "url": "https://utorontopress.com",
+      "year": 2012
+    },
+    {
+      "authors": "Hatfield, Charles",
+      "database": "cambridge university press",
+      "source": "University Press of Mississippi",
+      "source_site": "www.upress.state.ms.us",
+      "title": "Alternative Comics: An Emerging Literature",
+      "url": "https://www.upress.state.ms.us",
+      "year": 2005
+    },
+    {
+      "authors": "Cachon, Gérard P.; Fisher, Marshall",
+      "database": "wiley",
+      "source": "Management Science",
+      "source_site": "doi.org",
+      "title": "Supply Chain Inventory Management and the Value of Shared Information",
+      "url": "https://doi.org/10.1287/mnsc.46.8.1032.11023",
+      "year": 2000
+    },
+    {
+      "authors": "Rust, Roland T.; Lemon, Katherine N.; Zeithaml, Valarie A.",
+      "database": "wiley",
+      "source": "Journal of Marketing",
+      "source_site": "doi.org",
+      "title": "Return on Marketing: Using Customer Equity to Focus Marketing Strategy",
+      "url": "https://doi.org/10.1509/jmkg.68.1.109.24030",
+      "year": 2004
+    },
+    {
+      "authors": "Bolton, Ruth N.; Lemon, Katherine N.; Verhoef, Peter C.",
+      "database": "springer",
+      "source": "Journal of the Academy of Marketing Science",
+      "source_site": "doi.org",
+      "title": "The Theoretical Underpinnings of Customer Asset Management",
+      "url": "https://doi.org/10.1177/0092070303260824",
+      "year": 2004
+    },
+    {
+      "authors": "Silver, Edward A.; Pyke, David F.; Thomas, Douglas J.",
+      "database": "taylor francis",
+      "source": "CRC Press",
+      "source_site": "www.routledge.com",
+      "title": "Inventory and Production Management in Supply Chains",
+      "url": "https://www.routledge.com",
+      "year": 2017
+    },
+    {
+      "authors": "Spence, Michael",
+      "database": "oxford academic",
+      "source": "Quarterly Journal of Economics",
+      "source_site": "doi.org",
+      "title": "Job Market Signaling",
+      "url": "https://doi.org/10.2307/1882010",
+      "year": 1973
+    },
+    {
+      "authors": "Akerlof, George A.",
+      "database": "oxford academic",
+      "source": "Quarterly Journal of Economics",
+      "source_site": "doi.org",
+      "title": "The Market for Lemons: Quality Uncertainty and the Market Mechanism",
+      "url": "https://doi.org/10.2307/1879431",
+      "year": 1970
+    },
+    {
+      "authors": "Jenkins, Henry",
+      "database": "cambridge university press",
+      "source": "New York University Press",
+      "source_site": "nyupress.org",
+      "title": "Convergence Culture: Where Old and New Media Collide",
+      "url": "https://nyupress.org",
+      "year": 2006
+    },
+    {
+      "authors": "Wolk, Douglas",
+      "database": "taylor francis",
+      "source": "Da Capo Press",
+      "source_site": "www.hachettebookgroup.com",
+      "title": "Reading Comics: How Graphic Novels Work and What They Mean",
+      "url": "https://www.hachettebookgroup.com",
+      "year": 2007
+    },
+    {
+      "authors": "Kahneman, Daniel; Knetsch, Jack L.; Thaler, Richard",
+      "database": "sage journals",
+      "source": "American Economic Review",
+      "source_site": "doi.org",
+      "title": "Fairness as a Constraint on Profit Seeking",
+      "url": "https://doi.org/10.1257/aer.76.4.728",
+      "year": 1986
+    },
+    {
+      "authors": "Pustz, Matthew J.",
+      "database": "cambridge university press",
+      "source": "University Press of Mississippi",
+      "source_site": "www.upress.state.ms.us",
+      "title": "Comic Book Culture: Fanboys and True Believers",
+      "url": "https://www.upress.state.ms.us",
+      "year": 1999
+    },
+    {
+      "authors": "Verhoef, Peter C.; Broekhuizen, Thijs; Bart, Yakov; Bhattacharya, Abhi; Dong, John Qi; Fabian, Nicolai; Haenlein, Michael",
+      "database": "elsevier",
+      "source": "Journal of Business Research",
+      "source_site": "doi.org",
+      "title": "Digital transformation: A multidisciplinary reflection and research agenda",
+      "url": "https://doi.org/10.1016/j.jbusres.2019.09.022",
+      "year": 2021
+    },
+    {
+      "authors": "Kumar, V.; Rajan, Bharath; Venkatesan, Rajkumar; Lecinski, Jim",
+      "database": "sage journals",
+      "source": "California Management Review",
+      "source_site": "doi.org",
+      "title": "Understanding the Role of Artificial Intelligence in Personalized Engagement Marketing",
+      "url": "https://doi.org/10.1177/0008125619859317",
+      "year": 2019
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A pull list looks, from the doorway of a comic book shop, like a wall of labelled boxes. From behind the counter it is something else: a promise made weeks before a comic exists in the building [1]. The customer names series they want held; the retailer converts those names into an order placed with a distributor well ahead of the Wednesday release; and both sides then live with the gap between intention and behaviour. Some subscribers collect every issue the day it arrives. Others drift away after a creative-team change, a price rise, a house move, or simple forgetfulness, leaving a box that quietly fills with unsold, non-returnable stock. A management game about a comic shop therefore cannot treat subscriptions as a flat monthly income line. The interesting system is the promise itself, and how rules about reminders, deposits, hold periods and curation change whether that promise is kept.\n\nThis paper designs that system as the core loop of a comic book shop management game. The player sets four levers: whether subscribers receive reminders, how long unclaimed issues are held before returning to the shelf, whether a refundable deposit backs the list, and how much staff time is spent curating recommendations and pruning dead titles. Each lever costs something visible. Reminders cost staff minutes and can annoy. Deposits create friction at sign-up. Short hold periods free cash but punish the fortnightly visitor. Curation is labour that could have been spent on the shop floor. The design question is whether those costs buy a healthier shop, measured not only in profit but in unclaimed stock, churn, stockouts for walk-in readers, and subscriber satisfaction.\n\nThe simulation reported here runs a single shop for fifty-two weeks under four policy archetypes, starting from 420 subscribers. It is deliberately small enough to be legible as a game: every number the player sees can be traced to a rule they set. The results are stark. A loose box system with no reminders loses money heavily, while reminder, deposit and curation policies progressively raise profit and satisfaction, at the price of more stockouts for non-subscribers because a growing pull list absorbs a larger share of each week's order. That tension, between serving the committed reader and keeping the rack welcoming to the curious one, is the heart of the design.\n\nThree contributions follow. First, the paper specifies a playable subscription model in which claim probability, churn and resale of unclaimed issues are separate mechanisms rather than a single loyalty score. Second, it shows with a seeded simulation how modest operational rules dominate headline price in determining shop survival. Third, it derives interface and balancing recommendations: show the age profile of held boxes, warn before a hold expires, and make deposit refunds a celebrated event rather than a penalty screen. A comic shop game should feel like keeping faith with readers, and the mechanics below try to make faithfulness the profitable strategy without making it free.\n\nThe setting matters because comics are periodical and collectible at once. A missed chapter of a novel can be bought later; a missed issue number three, sold out and rising in price, breaks a run. That asymmetry, consistent with fan-community accounts of collecting, explains why readers accept the discipline of a pull list and why a shop that breaks the promise loses more than one sale. It also explains why unclaimed stock is so corrosive: the same issue is simultaneously a kept promise to one reader, dead capital to the shop, and a missing rung in another reader's run. Game design that ignores any one of those three identities will misprice the system.\n\nThe weekly rhythm deserves emphasis because it distinguishes comics from almost every other subscription the player may know. New issues arrive on a fixed weekday, traditionally Wednesday in North America, and the shop's whole labour pattern bends around that pulse: receiving, sorting into boxes, facing the rack, and greeting the regulars who time their lunch break to the delivery. A game that spreads subscription fulfilment evenly across the week would lose the ritual that makes the pull list emotionally legible. Mechanically, the pulse concentrates both satisfaction and disappointment into a single observable moment, which is excellent for feedback. The player sees, on one screen, whose box was complete, whose title was shorted, and who did not come. Designing the turn structure around that pulse, with quieter days for ordering, curation and back-issue work, gives the subscription system a heartbeat rather than a drip.\n\nBehind the pulse sits the final order cutoff, the distributor deadline after which quantities for an issue can no longer be freely adjusted. That deadline is where subscriber information becomes money. A reader who adds a title before cutoff costs the shop almost nothing in risk; the same reader asking after release may require a reorder at worse terms or a disappointed shrug. The game should therefore timestamp list changes relative to cutoff and reward shops that prompt subscribers to review their lists before it. This also creates a natural role for previews and solicitation catalogues: the player chooses which forthcoming series to surface to which readers, accepting that enthusiastic recommendation today becomes an obligation in two months. Few management games make forecasting feel like hospitality; the pull list, handled well, does exactly that.\n\nOne further framing choice shapes everything that follows: the player is not cast as a speculator, a publisher or a distributor, but as the retailer who stands between all three and the reader. That position is the most constrained in the chain and, for a game, the most interesting, because almost every lever available is relational rather than industrial. The shop cannot print more copies, cannot set the cover price of a monthly issue in any meaningful way, and cannot compel a reader to collect a box. It can only remember, remind, recommend, reserve and release, and do those things well or badly. A design that honours that constraint produces decisions about care and fairness; a design that relaxes it, letting the player simply buy market share, produces a generic retail game with comic covers pasted on. The pull list is the purest expression of the retailer's actual power, which is why it anchors this design."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Subscription retail has a long operations literature, but the pull list differs from a magazine subscription in one decisive respect: fulfilment is local, physical and inspectable. The reader comes to the shop, opens the box, and judges condition, completeness and the shop's memory of their tastes. Bart Beaty's account [1] of comics as a field caught between art and commerce is useful here, because the pull box is exactly where those two logics meet: cultural attachment is expressed through a standing commercial instruction. Charles Hatfield similarly stresses [2] that alternative and mainstream comics alike depend on distribution infrastructures that readers rarely see until they fail. A game that surfaces that infrastructure, gently, teaches something true about the medium.\n\nFrom inventory theory, the pull list is a forecast made by customers rather than by the retailer. Cachon and Fisher showed [3] that sharing demand information across a supply chain reduces both cost and stockouts, and a pull list is an extreme, named form of demand sharing: not an aggregate forecast but a list of people. Yet the information is noisy. Stated intent decays. The claim probability in our model therefore depends on reminder, deposit, curation and hold length, echoing research on customer equity by Rust, Lemon and Zeithaml [4], in which retention and relationship investment, not only acquisition, drive long-run value. Bolton, Lemon and Verhoef [5] likewise model how service experience feeds the duration and depth of a customer relationship. In game terms, satisfaction is not decoration; it is next month's order book.\n\nThe newsvendor problem frames the ordering decision. Each week the shop orders copies whose value collapses after release week for most titles, while understocking disappoints exactly the readers most likely to return. Silver, Pyke and Thomas [6] treat such perishable-inventory trade-offs formally; the pull list partially converts a newsvendor gamble into a known demand, but only for the fraction of subscribers who actually claim. The residual, unclaimed issues resold at a discount or returned to back-issue bins, is where the gamble re-enters. Hold length governs that residual: a longer hold raises the chance of eventual claim for slow collectors while delaying resale into a colder market, a trade-off familiar from markdown timing in fashion retail.\n\nDeposits deserve separate treatment because players often read them as punishment. In mechanism terms a small refundable deposit is a commitment device and a screening device at once: it discourages speculative sign-ups for hot titles the subscriber never intends to collect, and it gives the shop a contractual, low-conflict way to release a box. Spence's signalling theory [7] and Akerlof's analysis [8] of quality uncertainty both predict that a costly signal separates committed from casual participants. The design challenge is presentational. If the deposit is framed as the reader's money held safely and returned with thanks, it builds trust; framed as a fine, it suppresses sign-ups among precisely the cautious new readers the shop wants.\n\nCuration is the least mechanical lever and, in the simulation, the most powerful. A staff member who notices that a subscriber loved a quiet slice-of-life series and suggests a similar title, or who asks whether a list that has not been collected in a month should pause, is performing the recommendation and pruning work that keeps stated demand close to real demand. Henry Jenkins' work [9] on participatory culture suggests why this works: readers are not passive consumers but members of interpretive communities, and a shop that speaks that language earns disclosure about changing tastes. Douglas Wolk's criticism [10] similarly treats reading comics as an active, knowledgeable practice. The game should therefore reward curation with information quality, not merely with a sales multiplier.\n\nChurn in periodical retail is rarely a single dramatic cancellation. It is a fade: a missed week becomes two, the box grows embarrassing, and the reader avoids the shop rather than face the accumulated total. That embarrassment loop is well suited to game mechanics because it is interruptible. A reminder before the box grows, an offer to pause rather than cancel, and a no-shame release of old holds all break the loop at different points. The model implements churn as a weekly probability reduced by reminders and curation and increased by stockouts, which captures the fade without requiring the player to micromanage individual readers.\n\nFinally, fairness between subscribers and walk-ins must be theorised, not assumed. Kahneman, Knetsch and Thaler showed [11] that customers judge transactions against reference norms and punish perceived unfairness even at cost to themselves. A rack stripped bare by pull boxes signals to a new reader that the shop is a closed club. The simulation therefore tracks stockouts as a first-class outcome, and the discussion recommends reserving a visible walk-in allocation even when the pull list could absorb it. A shop that only serves its existing list is a warehouse with a till; a shop that only serves walk-ins cannot order confidently. The game lives in the balance.\n\nTitle lifecycles complicate the picture further. Series launch with inflated first-issue demand, settle into a readership, spike at crossover events, and decay as creative teams change or story arcs conclude. A subscriber list that was accurate in January is a historical document by June unless it is pruned. The simulation's homogeneous titles hide this, but the design should expose a per-title health signal: claim rate, box age and recent adds and drops. When a title's claim rate falls below a threshold, the game can prompt a conversation rather than silently continuing to order. That prompt is curation made concrete, and it teaches the player that pruning is not betrayal of a series but protection of the readers who still want it, because a shop drowning in unclaimed copies of a fading title will eventually under-order everything else.\n\nStaff knowledge is the substrate of curation and should be modelled as an asset that can be built, shared and lost. A long-serving employee knows that one subscriber buys horror only in collected editions, that another wants every cover by a particular artist, and that a third is buying for a child and needs age-appropriate suggestions. If that employee leaves, claim probability should dip until notes and handovers rebuild the knowledge. This gives the player a reason to invest in staff retention and in written subscriber notes, systems that in many management games are pure cost. It also creates humane failure stories: the shop did not lose readers because prices rose, but because the person who knew them left and nobody wrote anything down.\n\nSubscriber acquisition is often treated as marketing, but in this system the cheapest acquisition channel is a well-kept rack and a well-kept promise. The simulation lets curation raise arrivals, which is a proxy for word of mouth from satisfied subscribers and for walk-ins converted by good advice. A fuller design would separate those channels and let the player invest in each: events and displays for walk-ins, referral rewards and reading-group support for subscribers. The important balance point is that acquisition without retention is waste. The loose policy churns as many subscribers in a year as it started with; pouring marketing into that shop is filling a leaking bucket. The game should show acquisition and churn side by side so that the player fixes the leak before buying a bigger tap. Fan-community scholarship likewise frames the pull box as a social institution rather than a mere reservation system [12]."
+    },
+    {
+      "title": "Method",
+      "text": "The method, protocol and selection criteria are as follows. The simulation implements one shop over fifty-two weeks, seeded at 202612251 so that every policy faces the same sequence of random draws as far as the shared structure allows. The shop begins with 420 subscribers, each pulling a mean of 4.2 titles per week, at a cover price of $4.99 and a wholesale cost of $2.80 per ordered copy. Fixed weekly costs of $2,200 represent rent and base staffing. Four policies are compared. The loose box policy sends no reminders, holds unclaimed issues for six weeks, takes no deposit, orders an eighteen per cent buffer above pull demand, and spends minimal time on curation. The reminder policy adds weekly reminders, shortens the hold to three weeks, and trims the buffer to ten per cent. The deposit policy keeps reminders, holds for four weeks, requires a deposit equal to twenty-five per cent of a typical weekly pull, and orders a six per cent buffer. The concierge policy combines reminders, a three-week hold, a fifteen per cent deposit, a four per cent buffer, and full curation effort.\n\nEach week proceeds in a fixed order. New subscribers join at a rate increasing with curation. Pull demand is subscriber count multiplied by titles per subscriber, with normal variation. The shop orders demand plus the policy buffer. A claim probability, bounded between zero and 0.97, rises with reminders, deposit and curation and falls with hold length, on the reasoning that a long hold signals that collection can always wait. Claimed issues earn cover price. Unclaimed issues are resold at $2.99 with a probability that decays as hold length grows, representing cooling demand. Stockouts are computed from the shortfall between walk-in demand and the buffer, and feed both satisfaction and churn. Revenue, wholesale cost, per-subscriber service cost rising with curation, reminder cost and fixed cost determine weekly profit.\n\nChurn is applied after fulfilment. The weekly churn probability starts at 1.8 per cent and is reduced by reminders, curation and deposit, and increased by stockouts per subscriber. This encodes three distinct retention mechanisms: being reminded, being known, and having committed. Satisfaction is reported on a hundred-point scale derived from claim success and stockout exposure. Outcomes accumulated over the year are ending subscribers, total profit, unclaimed issues, claimed issues, total churned subscribers, stockouts, and mean satisfaction. No policy is allowed to change cover price, so differences are attributable to subscription rules rather than pricing.\n\nThe model is intentionally transparent rather than exhaustive. It omits title-level heterogeneity, variant covers, graphic-novel sales, events and back-issue revenue, each of which is treated in companion designs. It assumes a single distributor, no returns of unsold periodicals, and no competitor response. Those omissions are features for a game prototype: the player must be able to attribute a bad month to a rule they chose. Sensitivity was checked by reasoning about parameter direction rather than by exhaustive search; the qualitative ordering is driven by claim probability and churn, the two mechanisms with the largest leverage on a non-returnable weekly order.\n\nFor reproducibility, all random draws use Python's random module with the stated seed, normal distributions for arrivals and demand variation, and uniform multipliers for churn realisation. The data source is the seeded simulation itself, and the analysis compares policies step by step under an identical protocol, with inclusion of every simulated week and exclusion of no outcome. Tables report rounded values; the text cites the same rounded figures. The design recommendations that follow distinguish carefully between what the simulation demonstrates, namely the ordering of these four policies under these parameters, and what it merely suggests for playtesting with human players, such as the emotional framing of deposits.\n\nThe dashboard is where these mechanisms become decisions, and its design is a balancing tool in its own right. Showing only total subscribers and monthly profit invites the player to chase growth while boxes rot. Showing the distribution of box ages, the count of lists untouched for three weeks, the forecast unclaimed value at current claim rates, and the walk-in stockout count makes the trade-offs in this paper visible at a glance. Crucially, the dashboard should forecast rather than merely report: at the current claim probability, next month's unclaimed stock will be approximately this many issues worth this much trapped cash. Forecast displays convert the simulation's equations into foresight, which is the difference between a game about reacting to losses and a game about keeping promises.\n\nAccessibility and family reading belong in the subscription design rather than as afterthoughts. Large-print editions, collected volumes for readers who cannot manage monthly pamphlets, a parent's list that flags content ratings, and a child's first pull box with a small, affordable set of titles are all ways a real shop widens its readership. Mechanically these are segments with different claim behaviour, price sensitivity and churn triggers, and they give curation somewhere meaningful to go. A family list, for example, may claim less frequently but in larger, planned visits, which argues for a longer hold for that segment. Segment-aware holds are a natural advanced rule once the player understands the basic system, and they prevent the single optimal policy from flattening every reader into the same shape.\n\nData quality is a quiet mechanic with loud consequences. A pull list containing duplicate entries, dead titles, wrong formats and readers who moved away two years ago will generate unclaimed stock no reminder can cure. Periodic list hygiene, a review prompt to each subscriber, a merge of duplicate accounts, a check that a title still exists, is unglamorous work that the simulation folds into curation. Making it explicit gives the player a satisfying maintenance loop and a reason to schedule quiet-day labour. It also creates a natural audit moment each quarter in which the shop's stated demand is reconciled with reality, and the player sees the forecast improve. Management games rarely celebrate maintenance; a comic shop game, whose subject is a list, is well placed to do so. The inventory framing follows standard perishable-stock analysis [6]."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The loose box policy fails comprehensively, and the manner of its failure is instructive. It ends the year with 486 subscribers, barely above its starting 420, having churned 420 subscribers along the way, and it loses $83,747. It leaves 28,897 issues unclaimed against 73,574 claimed, a claim rate near seventy-two per cent, and its satisfaction score of 71.2 is the lowest of the four. Nothing in this policy is hostile to readers; it is simply passive. Boxes fill, cash is trapped in held stock, resale value decays over a six-week hold, and embarrassed subscribers fade away. As a game state this is the crucial baseline: doing nothing is not neutral, it is a slow leak. The interface should make that leak visible early, through the age profile of held boxes, rather than letting the player discover it in an annual loss.\n\nAdding reminders and shortening the hold transforms the shop. The reminder policy ends with 672 subscribers, earns $26,928, cuts unclaimed issues to 17,550, and lifts satisfaction to 85.0, while churn falls to 324. The mechanism is mundane and therefore believable: people collect what they are reminded about, and a three-week hold returns unclaimed copies to the shelf while other readers still want them. For game design this validates a cheap, legible intervention as the first upgrade a player should discover. It also warns against making reminders a pure toggle with no downside; in a fuller design, reminder fatigue and staff minutes should eventually bind, or the choice is trivial. Here the $45 weekly reminder cost is small relative to the recovered margin, which is itself a finding about real shops as much as about the game.\n\nThe deposit policy improves further, ending with 802 subscribers and $59,129 profit, churn down to 227, satisfaction 86.1, and unclaimed issues of 17,706, similar in absolute terms to the reminder policy but spread across a much larger subscriber base. The deposit's contribution is not the deposit money itself, which is refundable and small, but the screening and commitment it creates: fewer speculative lists, higher claim probability, lower churn. This is the result most likely to surprise players, and the game should let them discover it rather than lecturing. A/B framing in the tutorial, one shop with a deposit described as a fine and one as a held credit, would teach the presentational lesson that the simulation cannot.\n\nThe concierge policy, adding full curation, is best on almost every measure: 909 subscribers, $87,924 profit, only 15,708 unclaimed issues despite claiming 135,328, churn of 243, and satisfaction of 88.4. Curation pays because it simultaneously raises arrivals, claim probability and retention while allowing the leanest order buffer. But it is not free in design terms even though it wins here: its per-subscriber service cost is the highest, and in a game with finite staff hours it would compete with events, grading and shop-floor presence. The correct balancing response is not to nerf curation's effect but to make its labour genuinely scarce, so that the player must choose which readers and which weeks deserve concierge attention. Scarcity of care is a more interesting constraint than scarcity of money.\n\nThe one outcome that worsens as policies improve is stockouts, rising from 1,802 under the loose policy to 5,233 under concierge. A growing pull list absorbs the order, the buffer shrinks, and walk-in readers increasingly find empty slots. In profit terms the simulation does not punish this enough, because walk-in lifetime value is only weakly represented. A production design should strengthen that feedback: today's walk-in who finds the first issue is next quarter's subscriber, and a rack that always looks picked-over suppresses arrivals. The recommended mechanic is a protected walk-in allocation, chosen by the player as a percentage of each title's order, with visible consequences both ways. That single slider would convert an emergent side effect into a deliberate strategic stance about what kind of shop the player is running.\n\nSeveral secondary mechanics follow from the numbers. Because unclaimed stock is the largest controllable cost, the game should offer a pause state distinct from cancellation, preserving the relationship while stopping the accumulation. Because embarrassment drives churn, releasing an old box should be a warm interaction with a small loyalty recovery, not a debt-collection screen. Because claim probability responds to hold length, the player should see a forecast, before choosing, of how many boxes will cross each age threshold. And because deposits screen speculators, a separate rule for limited or variant issues, treated in the companion allocation design, should not be conflated with the ordinary pull list.\n\nLimitations are clear. Subscriber behaviour is homogeneous; in reality a Wednesday regular and a monthly bulk collector need different holds. Title-level shocks, such as a hit series or a delayed shipment, are absent. The distributor is perfectly reliable. None of these undermines the central ordering, but each is a candidate expansion once the core loop is understood. Playtesting should focus on whether players attribute outcomes to their rules, whether the deposit feels fair, and whether stockouts for walk-ins register as a cost or as background noise. If players ignore walk-ins, the arrival feedback must be strengthened until the rack matters.\n\nDigital distribution is the competitive shadow over the whole system. A reader can buy the same story instantly, without a box, a trip or a conversation, and the shop cannot win on convenience. It wins on condition, collectibility, advice, community and the pleasure of the Wednesday ritual. The game should represent digital not as an enemy to be defeated but as a pressure that raises the value of everything physical the shop does well, while punishing shops whose only offer is a bare transaction. In simulation terms, a rising digital alternative would raise baseline churn and increase the return to curation and satisfaction, which is precisely the direction in which the policies in this paper already point. Players who build a concierge shop are, without being told, building the digital-resistant shop [13].\n\nFailure states should be graduated and recoverable, because the real system fails gradually. A shop sliding toward the loose-box outcome should receive warnings with causes attached: box age rising, claim rate falling, two staff departures unbackfilled. Recovery actions, a box amnesty week, a reminder campaign, a pause offer to dormant lists, should exist and should work, at a cost. This matters pedagogically. If the only feedback is bankruptcy, players learn that subscriptions are dangerous; if feedback is a visible leak with named causes and priced remedies, players learn to run a subscription business. The numbers in Table 2 suggest the leak is large enough to matter and slow enough to fix, which is the ideal shape for a management-game failure arc.\n\nTutorialisation can follow the policy ladder discovered by the simulation. The player begins with a loose box system inherited from a previous owner, watches unclaimed stock accumulate for a few weeks, and is then offered reminders as the first remedy. Deposits arrive later, introduced through a speculative sign-up incident that leaves the shop holding hot-title copies nobody collects. Curation unlocks with the first staff hire who has reader knowledge. Each mechanic is thus introduced by the problem it solves, in the order the simulation shows those problems biting. That sequence respects the player's intelligence and mirrors how real retailers adopt these practices: not from a manual, but from a box that would not empty.\n\nOrdering buffers deserve a closer look because they are where subscriber service and walk-in service collide in a single number. The loose policy orders eighteen per cent above pull demand and still records the fewest stockouts, not because it serves walk-ins well in any absolute sense but because its subscriber base stays small. The concierge policy orders only four per cent above a much larger pull demand and records nearly three times the stockouts. A naive reading would call the buffer the problem; the correct reading is that success creates the scarcity. The design response, a protected walk-in allocation, separates two decisions the buffer conflates: insurance against subscriber demand variation, and hospitality to readers who have not yet committed. Players should set both numbers and see both consequences, because a shop's character is revealed precisely in how it divides a short shipment.\n\nShort shipments, when the distributor delivers fewer copies than ordered, are the stress test of the whole system and should be a designed event rather than random cruelty. The allocation rule the player has chosen in advance, subscribers first, walk-ins protected, or pro-rata across both, determines who is disappointed and how the disappointment is explained. Advance commitment matters: a rule announced before the shortage is perceived as fairness, while the same allocation improvised at the counter is perceived as favouritism, exactly as the fairness literature predicts [11]. The game can score the event on transparency as well as outcome, rewarding shops that tell affected readers early and offer reorders or collected-edition alternatives. Few moments build or burn trust faster than a missing issue, and the pull list exists to make that moment rare and well handled.\n\nThe economics of the unclaimed issue repay exact attention. A claimed issue contributes the difference between cover price and wholesale cost. An unclaimed issue resold at a discount contributes less and arrives later, tying up cash in the interval. An unclaimed issue never resold contributes a full wholesale loss plus the shelf and box space it occupied. With tens of thousands of unclaimed issues a year in the weaker policies, small differences in resale probability compound into the difference between profit and loss. This is why hold length, which looks like a courtesy setting, is in fact a markdown-timing decision, and why the interface should price it as such. Showing the player the expected recovery value of a box at each week of age turns an abstract courtesy into a legible financial choice without removing its human meaning.\n\nThe ordering is consistent with demand-information sharing [3], customer-equity retention logic [4], and fairness constraints on allocation [11], while digital pressure [13] and personalised engagement [14] frame the curation result."
+    },
+    {
+      "title": "Conclusion",
+      "text": "A pull list is a promise-keeping machine, and this simulation shows that the rules governing the promise matter more than the size of the initial subscriber base. Passivity loses $83,747 in a year; reminders alone restore profit; a refundable deposit deepens commitment; and staff curation, the most human of the levers, produces the healthiest shop on subscribers, profit, unclaimed stock and satisfaction alike. The design lesson is to make care mechanically real: reminders, holds, deposits and curation should each move a distinct, visible quantity, so that the player learns the shop as a system of relationships rather than a spreadsheet of margins.\n\nThe counterweight is the walk-in reader. Every improvement to the pull list, left unchecked, strips the rack and closes the shop to newcomers. Building that tension into a protected allocation, and into arrival rates that respond to a welcoming rack, is the most important next step. A comic shop survives by converting curiosity into commitment without betraying either; a game about it should be won the same way.\n\nFor implementation, the priorities are an age-profile view of held boxes, a pause state, warm box-release interactions, deposit framing as held credit, and scarce curation hours that compete with other staff work. With those in place, the pull list becomes what it is in a real shop: not a subscription checkbox, but the beating heart of the business, audible every Wednesday.\n\nDifficulty settings should vary the parameters that change decisions, not merely scale profit. A harder game might shorten the resale window for unclaimed issues, raise rent, increase the share of speculative subscribers, or make staff knowledge decay faster. An easier game might lengthen holds without penalty and soften churn. What should not change across difficulties is the ordering of policies, because that ordering is the lesson: attention beats passivity, commitment beats hope, and curation beats both when labour is honestly scarce. If a difficulty setting made the loose box optimal, it would teach the opposite of what the simulation demonstrates and what real shops experience.\n\nThere is an ethical dimension the design should not dodge. Pull lists can be used to manufacture scarcity, to pressure readers into buying titles they no longer enjoy, or to lock children into spending they do not understand. The mechanics proposed here push the other way: pause without shame, release without penalty, deposit as held credit, pruning as protection. Rewarding those behaviours with retention, as the simulation does, aligns profit with decency without preaching. Players who choose pressure tactics should find they work briefly and then corrode the subscriber base, which is both a moral stance and, on the evidence of customer-equity research, a commercially accurate one. A game about a neighbourhood shop is entitled to believe the neighbourhood matters.\n\nTaken together, these extensions describe a subscription system with a weekly pulse, a forecast dashboard, segment-aware holds, staff knowledge as an asset, and graduated failure with priced recovery. None requires abandoning the transparent core model; each attaches to a variable already present, claim probability, churn, stockouts or satisfaction, and gives it a face. That is the right growth path for the design. The core simulation proves the economics; the extensions supply the texture that makes a player care about the economics. A pull box is, in the end, a small labelled promise on a shelf, and the game succeeds when the player feels the weight of keeping hundreds of them at once.\n\nIn sum, the pull list rewards the virtues of a good neighbourhood retailer: remember people, remind them kindly, ask for commitment honestly, prune what is dead, protect the newcomer, and keep the list clean. The simulation demonstrates that those virtues are not merely decorative in a comic shop; under non-returnable weekly ordering they are the difference between a loss of $83,747 and a profit of $87,924 on the same starting base. A management game that makes that difference playable, visible and recoverable will have taught its players something true about subscriptions, about comics retail, and about the economics of keeping promises.\n\nThe final recommendation is therefore about tone as much as systems. Every screen that touches the pull list should speak the language of a kept promise: your box is ready, we held this for you, shall we pause rather than cancel, your deposit is returned with thanks. That language is not cosmetic. It is the interface through which the player learns what the numbers mean, and it aligns the player's self-image with the behaviours the simulation rewards. A shop run in that spirit ends the simulated year with 909 subscribers, a healthy profit and a rack that still needs protecting for the next curious reader. That is a good place for a game to leave its player: successful, and with the next promise already due on Wednesday."
+    }
+  ],
+  "slug": "pull-list-subscriptions-reminders-deposits-curation-comic-book-shop-management-game-design",
+  "tables": [
+    {
+      "caption": "Table 1. Pull-list policy archetypes",
+      "rows": [
+        [
+          "Policy",
+          "Reminders",
+          "Hold (weeks)",
+          "Deposit",
+          "Buffer",
+          "Curation"
+        ],
+        [
+          "Loose box, no reminders",
+          "No",
+          "6",
+          "0%",
+          "18%",
+          "Low"
+        ],
+        [
+          "Reminder and 3-week hold",
+          "Yes",
+          "3",
+          "0%",
+          "10%",
+          "Medium"
+        ],
+        [
+          "Deposit-backed pull list",
+          "Yes",
+          "4",
+          "25%",
+          "6%",
+          "Medium-high"
+        ],
+        [
+          "Curated concierge list",
+          "Yes",
+          "3",
+          "15%",
+          "4%",
+          "Full"
+        ]
+      ],
+      "source": "Author simulation, seed 202612251"
+    },
+    {
+      "caption": "Table 2. Fifty-two-week outcomes by pull-list policy",
+      "rows": [
+        [
+          "Policy",
+          "Ending subscribers",
+          "Profit ($)",
+          "Unclaimed",
+          "Claimed",
+          "Churned",
+          "Stockouts",
+          "Satisfaction"
+        ],
+        [
+          "Loose box, no reminders",
+          "486",
+          "-83747",
+          "28897",
+          "73574",
+          "420",
+          "1802",
+          "71.2"
+        ],
+        [
+          "Reminder and 3-week hold",
+          "672",
+          "26928",
+          "17550",
+          "106921",
+          "324",
+          "3402",
+          "85.0"
+        ],
+        [
+          "Deposit-backed pull list",
+          "802",
+          "59129",
+          "17706",
+          "120619",
+          "227",
+          "4454",
+          "86.1"
+        ],
+        [
+          "Curated concierge list",
+          "909",
+          "87924",
+          "15708",
+          "135328",
+          "243",
+          "5233",
+          "88.4"
+        ]
+      ],
+      "source": "Author simulation, seed 202612251"
+    },
+    {
+      "caption": "Table 3. Derived claim and retention indicators",
+      "rows": [
+        [
+          "Policy",
+          "Claim rate (%)",
+          "Unclaimed per subscriber",
+          "Churn per starting base (%)"
+        ],
+        [
+          "Loose box, no reminders",
+          "71.8",
+          "59.5",
+          "100.0"
+        ],
+        [
+          "Reminder and 3-week hold",
+          "85.9",
+          "26.1",
+          "77.1"
+        ],
+        [
+          "Deposit-backed pull list",
+          "87.2",
+          "22.1",
+          "54.0"
+        ],
+        [
+          "Curated concierge list",
+          "89.6",
+          "17.3",
+          "57.9"
+        ]
+      ],
+      "source": "Author simulation, seed 202612251"
+    }
+  ],
+  "title": "Boxes of promises: pull-list reminders, deposits and curation in a comic book shop management game"
+}

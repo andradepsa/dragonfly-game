@@ -1,0 +1,318 @@
+{
+  "abstract": "Objective: This article examines the decision to abandon a speedrun attempt after an early mistake, asking when resetting beats continuing in expected time to the next personal best. Method: A transparent scenario model follows one 30-minute run for novice, typical and expert players who differ in mean pace behind personal-best pace and in attempt-to-attempt variance. Continuation probabilities, break-even deficits, standing reset policies checked at 3 minutes, three-hour session outcomes and fatigue are computed from stated parameters. Results: A 20-second deficit at 3 minutes should be reset by all three players despite a roughly one-in-ten recovery chance, because 27 remaining minutes buy more personal-best probability on fresh attempts; the same deficit at 20 minutes should be played out by all three, because only 10 minutes remain. Break-even deficits at 3 minutes are 11.5, 7.4 and 4.9 seconds, strictest for the expert. Resetting whenever behind personal-best pace at 3 minutes cuts expected time to a personal best from 334.4 to 246.1 minutes for the novice, 192.2 to 151.3 for the typical player and 134.6 to 111.0 for the expert. Conclusion: Attempts should be judged by recovery probability against the minutes they ask for, with a threshold set before the session and loosened as fatigue grows.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Reset economics and attempt management in speedrunning"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative scenario model of reset economics in speedrun attempt management, analysed continuation probabilities, break-even deficits and standing reset policies by skill level, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Speedrunning attempt management is discussed through general design patterns, decision theory and published research.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Fresh-attempt personal-best probability p0 = Phi(-mu / sigma). Novice: Phi(-120 / 90) = Phi(-1.333) = 0.0912. Typical: Phi(-60 / 60) = Phi(-1) = 0.1587. Expert: Phi(-30 / 40) = Phi(-0.75) = 0.2266, where Phi is the standard normal cumulative distribution.",
+    "Expected time to the next personal best from a fresh start E = 30.5 / p0 minutes, with 30.5 minutes per completed attempt including reset overhead. Novice: 30.5 / 0.0912 = 334.4 minutes. Typical: 30.5 / 0.1587 = 192.2 minutes. Expert: 30.5 / 0.2266 = 134.6 minutes.",
+    "Remaining offset after elapsed time t in an 1800-second run: mean mu_rem = mu x (1800 - t) / 1800 and standard deviation sigma_rem = sigma x sqrt((1800 - t) / 1800). Typical player at t = 180: mu_rem = 60 x 1620 / 1800 = 54.0 seconds and sigma_rem = 60 x sqrt(0.9) = 56.9 seconds. At t = 1200: mu_rem = 20.0 seconds and sigma_rem = 34.6 seconds.",
+    "Continuation probability with deficit d: p_cont = Phi((-d - mu_rem) / sigma_rem). Typical player, d = 20 at 3 minutes: Phi((-20 - 54.0) / 56.9) = Phi(-1.30) = 0.0968. The same deficit at 20 minutes: Phi((-20 - 20.0) / 34.6) = Phi(-1.155) = 0.1241. Expert at 20 minutes: Phi((-20 - 10.0) / 23.1) = 0.0970.",
+    "Decision rule: continuing costs remaining_minutes + (1 - p_cont) x E in expectation, resetting costs E, so continue only if p_cont > remaining_minutes / E. Typical player at 3 minutes: break-even probability 27 / 192.2 = 0.1404, above the actual 0.0968, so reset. At 20 minutes: 10 / 192.2 = 0.0520, below the actual 0.1241, so continue.",
+    "Standing policy at the 3-minute checkpoint with threshold d-star: expected time to personal best = expected minutes per started attempt / success probability per started attempt. Typical player, d-star = 0: 13.65 / 0.0902 = 151.3 minutes, against 30.5 / 0.1587 = 192.2 minutes for never resetting, a saving of 21.3 percent. Novice: 12.59 / 0.0512 = 246.1 against 334.4 minutes. Expert: 14.47 / 0.1304 = 111.0 against 134.6 minutes."
+  ],
+  "keywords": [
+    "speedrunning",
+    "reset decision",
+    "sunk cost",
+    "opportunity cost",
+    "personal best probability",
+    "attempt management"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:05:00Z",
+  "references": [
+    {
+      "authors": "Arkes, H. R.; Blumer, C.",
+      "database": "elsevier",
+      "source": "Organizational Behavior and Human Decision Processes",
+      "source_site": "doi.org",
+      "title": "The psychology of sunk cost",
+      "url": "https://doi.org/10.1016/0749-5978(85)90049-4",
+      "year": 1985
+    },
+    {
+      "authors": "Scully-Blaker, R.",
+      "database": "game studies",
+      "source": "Game Studies",
+      "source_site": "gamestudies.org",
+      "title": "A practiced practice: Speedrunning through space with de Certeau and Virilio",
+      "url": "https://gamestudies.org/1401/articles/scullyblaker",
+      "year": 2014
+    },
+    {
+      "authors": "Kahneman, D.; Tversky, A.",
+      "database": "wiley",
+      "source": "Econometrica",
+      "source_site": "doi.org",
+      "title": "Prospect theory: An analysis of decision under risk",
+      "url": "https://doi.org/10.2307/1914185",
+      "year": 1979
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "url": "https://mitpress.mit.edu/9780262516518/half-real/",
+      "year": 2005
+    },
+    {
+      "authors": "Staw, B. M.",
+      "database": "elsevier",
+      "source": "Organizational Behavior and Human Performance",
+      "source_site": "doi.org",
+      "title": "Knee-deep in the big muddy: A study of escalating commitment to a chosen course of action",
+      "url": "https://doi.org/10.1016/0030-5073(76)90005-2",
+      "year": 1976
+    },
+    {
+      "authors": "Thaler, R. H.",
+      "database": "elsevier",
+      "source": "Journal of Economic Behavior and Organization",
+      "source_site": "doi.org",
+      "title": "Toward a positive theory of consumer choice",
+      "url": "https://doi.org/10.1016/0167-2681(80)90051-7",
+      "year": 1980
+    },
+    {
+      "authors": "Ericsson, K. A.; Krampe, R. T.; Tesch-Romer, C.",
+      "database": "psychological review",
+      "source": "Psychological Review",
+      "source_site": "doi.org",
+      "title": "The role of deliberate practice in the acquisition of expert performance",
+      "url": "https://doi.org/10.1037/0033-295X.100.3.363",
+      "year": 1993
+    },
+    {
+      "authors": "Csikszentmihalyi, M.",
+      "database": "harper and row",
+      "source": "Harper and Row",
+      "source_site": "harpercollins.com",
+      "title": "Flow: The Psychology of Optimal Experience",
+      "url": "https://www.harpercollins.com/products/flow-mihaly-csikszentmihalyi",
+      "year": 1990
+    },
+    {
+      "authors": "Fullerton, T.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "Game Design Workshop: A Playcentric Approach to Creating Innovative Games",
+      "url": "https://www.crcpress.com/Game-Design-Workshop-A-Playcentric-Approach-to-Creating-Innovative-Games/Fullerton/p/book/9781138098770",
+      "year": 2019
+    },
+    {
+      "authors": "Swink, S.",
+      "database": "morgan kaufmann",
+      "source": "Morgan Kaufmann",
+      "source_site": "routledge.com",
+      "title": "Game Feel: A Game Designer's Guide to Virtual Sensation",
+      "url": "https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282",
+      "year": 2009
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Every speedrunner knows the small, sour moment this article is about. Three minutes into a thirty-minute attempt, a jump is missed, a menu is fumbled, a boss pattern goes the wrong way, and the split timer shows twenty seconds lost against personal-best pace. The hand hovers over the reset button. One voice says the attempt is already dead and that continuing merely donates twenty-seven minutes to a corpse. Another voice says that personal bests are built out of recovered mistakes, that the run is still young, and that resetting at the first bruise is how a player spends an entire evening watching the opening level. Both voices sound like wisdom. They cannot both be right for the same player, the same deficit and the same point in the run, and the interesting question is not which voice is more virtuous but where the arithmetic boundary between them lies.\n\nThis article treats the reset as an economic decision rather than a test of character. A speedrun attempt is an investment of the scarcest resource a player has, which is not talent but session time. Continuing an attempt buys a probability of a personal best at the price of the minutes still remaining in that attempt. Resetting sells that probability back and buys a fresh attempt instead, at the price of the minutes already spent plus the overhead of restarting. The correct comparison is therefore never between a damaged attempt and an imaginary perfect attempt. It is between the damaged attempt in hand and the distribution of attempts that would actually replace it, mistakes, variance and all. Much of the folklore around resetting quietly assumes the replacement attempt will be clean, and that single assumption is enough to make almost any early mistake look fatal.\n\nThe scope is deliberately narrow. This article does not discuss how categories are defined, which glitches belong in a route, or how finished runs are verified; those are questions about what counts as a run. The question here begins after all of that is settled, inside an attempt the player has already chosen to make, and it is purely a question of attempt management: given a deficit of a known size at a known point in the run, does abandoning the attempt shorten or lengthen the expected time until the next personal best? Narrowing the question this way is what makes it answerable with a transparent model instead of with anecdotes about famous comebacks and famous collapses.\n\nThree ideas structure the analysis. The first is opportunity cost: minutes spent finishing a doomed attempt are minutes not spent on fresh attempts, so a continuation must justify itself against what those minutes would buy elsewhere. The second is the sunk cost: minutes already spent are gone under both choices and should carry no weight at all, however loudly they argue for continuing so that they were not wasted [1]. The third is that a deficit means different things at different points in a run, because what matters is not the deficit alone but the deficit relative to the time and variance that remain. Twenty seconds lost with twenty-seven minutes left is a claim on a large, uncertain future; twenty seconds lost with ten minutes left is a claim on a small, comparatively predictable one, and the model below shows that the same twenty seconds can rationally trigger a reset in the first case and a calm continuation in the second.\n\nThe model follows one thirty-minute run and three players, described as novice, typical and expert, who differ in how far their average pace sits behind their personal best and in how variable their attempts are. It computes the probability that a damaged attempt still finishes as a personal best, the expected time to the next personal best under resetting and under continuing, the break-even deficit at several checkpoints, and the effect of a standing reset policy applied at the three-minute mark across a three-hour session. Fatigue enters as a slow deterioration of pace and consistency over the session, because a policy that is optimal for a fresh player at seven in the evening may be wrong for the same player at ten.\n\nTwo warnings belong at the front. First, the goal in the model is narrow: minimise the expected time to the next personal best. Players also run for practice, for learning late-game sections, for streaming, for pleasure and for the simple satisfaction of finishing, and under those goals continuing a damaged attempt is often worth far more than the model credits. The arithmetic is a floor for the decision, not a command. Second, the numbers are an illustrative scenario, not measurements of any real community. Their value lies in the shape of the trade-off and in the method, which any player can rerun with split data from their own attempts. Where the model surprises, and it does surprise, the surprise is a prompt to check one's own distribution rather than to obey a stranger's threshold.\n\nThe contribution of this article is a new model that prices the reset decision in expected minutes, extending qualitative accounts of speedrunning practice [2], sunk cost [1] and decision under risk [3] into a rule a player can compute before a session. The headline result can be stated now. A twenty-second mistake at three minutes should be reset by all three players in the model, even though the attempt still carries roughly a one-in-ten chance of becoming a personal best, because twenty-seven remaining minutes buy more personal-best probability when spent on fresh attempts. The identical twenty-second deficit at twenty minutes should be played out by all three, even by the expert whose chance of recovering it is under ten percent, because only ten minutes remain and ten minutes buy very little elsewhere. Resetting, in other words, is not about how bad the mistake feels. It is about how much future the mistake is asking the player to pay for."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Speedrunning is usually described from the outside as a contest against a clock, but from the inside it is closer to a repeated sampling process. Scully-Blaker's study of speedrunning practice emphasises that runners do not simply play a game quickly; they construct a route, rehearse its segments and then submit that preparation to repeated attempts whose outcomes vary even when the preparation does not [2]. Each attempt draws a finishing time from a distribution shaped by the player's skill, the route's risk and the game's own randomness. The personal best is the minimum of the draws so far, which makes it a peculiar target: it is by construction better than the player's typical attempt, so on any given attempt the player is racing a version of themselves who had a good day. Game design texts such as Salen and Zimmerman's Rules of Play [4] and Schell's The Art of Game Design [5] describe this kind of structure as a designed system of uncertainty, in which the interest comes precisely from the gap between what the player controls and what the system deals out. Juul's Half-Real [6] similarly stresses that games bind rules to outcomes the player cannot fully command. A reset policy is a way of managing that uncertainty rather than pretending it away [2][4].\n\nThe economic framing comes from decision theory. Opportunity cost, the value of the best alternative forgone, is the correct price of continuing an attempt: the remaining minutes of a damaged run could instead fund the opening minutes of one or more fresh attempts, each with its own chance of reaching personal-best pace. Sunk cost is the mirror error. Arkes and Blumer's classic experiments on the psychology of sunk cost showed that people continue investments because they have already invested, even when the future returns no longer justify it [1], and Staw's work on escalation of commitment showed how decision-makers throw further resources after a failing course of action to avoid admitting the earlier loss [7]. A runner who continues a dead attempt because twenty minutes have already been spent, or because the opening was beautiful, is exhibiting exactly this pattern in miniature. The minutes are spent under both choices; only the future differs, and only the future should decide [1][7].\n\nProspect theory, developed by Kahneman and Tversky [3], adds a second distortion. People evaluate outcomes relative to a reference point and feel losses more sharply than equivalent gains. In a speedrun the reference point is usually the personal-best split, so a twenty-second deficit is experienced as a loss to be avenged rather than as information about a probability. Loss aversion predicts two opposite errors depending on framing: resetting in disgust to stop the loss from growing, or gambling recklessly on risky tricks to claw the time back, when the calm expected-value play might be neither. Thaler's account of mental accounting [8] is also relevant, because runners often keep separate mental ledgers for an attempt, a session and a personal best, and a decision that is correct in the session ledger can feel like theft in the attempt ledger. Naming these biases does not remove them, but a written reset rule decided before the session moves the decision to a moment when the biases are quieter [3][8].\n\nThe distribution of finishing times does the heavy lifting in the model, so its shape deserves attention. A run is a sum of segment times, each with its own mean and variance, and sums of many roughly independent segments tend toward a bell-shaped distribution by the central limit theorem. That justifies modelling the remaining time in an attempt as approximately normal, with a standard deviation that shrinks as less of the run remains. The independence assumption is imperfect: a tilted player makes correlated mistakes, a hard boss gates everything after it, and some segments are pass-or-fail rather than gradual. Those imperfections matter for calibration, and the Discussion returns to them, but they do not change the qualitative structure. What changes decisions is the relationship between three quantities at the moment of the mistake: the deficit, the expected further drift away from personal-best pace, and the standard deviation of what remains. A deficit that is small compared with the remaining standard deviation is easily absorbed by ordinary variance; a deficit several times larger can only be recovered by an unusually good remainder.\n\nSkill enters through both the mean and the variance. Ericsson, Krampe and Tesch-Romer's account of deliberate practice [9] describes expertise as the product of structured, feedback-rich rehearsal, and in speedrunning that rehearsal shows up statistically as a mean pace closer to the personal best and a narrower spread of outcomes. The expert in this model is not simply faster; the expert is more predictable, and predictability cuts both ways for resetting. A narrow distribution means a fresh attempt is a reliable purchase, which makes resetting attractive, but it also means a deficit is less likely to be erased by lucky variance, which makes a damaged attempt worth less. Both effects push the expert toward earlier and stricter resets than the novice, whose wide distribution makes almost any attempt a lottery ticket worth holding. This is the opposite of the common intuition that experts should play out attempts because they are good enough to recover them. Recovery is a variance phenomenon, and experts have deliberately trained their variance away.\n\nFatigue and session structure complete the background, including the flow state that long sessions can sustain or destroy [10]. Fullerton's Game Design Workshop [11] treats play as something that unfolds over time with changing player states, and any honest attempt-management rule must do the same. As a session lengthens, average pace typically drifts and consistency erodes, which lowers the value of a fresh attempt and therefore, counter-intuitively, makes continuing a damaged attempt more attractive late in a session, because the alternative being purchased is worse. At the same time, the remaining session shrinks, and near its end the objective quietly changes from minimising expected time to maximising the probability of a personal best before the player must stop. Those two objectives give different reset rules, and confusing them is a common source of arguments about whether a late-session attempt should have been reset. The model keeps them separate: expected time to personal best is the main criterion, and the probability of at least one personal best inside a three-hour session is reported alongside it.\n\nFinally, practice value must be acknowledged as a real return that the narrow model excludes. An attempt played to completion rehearses late segments under genuine pressure, something no amount of resetting at three minutes provides, and a player who resets every imperfect opening can become superb at the first level and fragile everywhere else. Deliberate practice requires exposure to the weak parts of the performance, which for most runners are late in the run. A reset policy that is optimal for this month's personal best can therefore be harmful for next month's, by starving the player of late-run repetitions. The sensible reading of the results is as one term in a larger decision: the time cost of continuing, priced honestly, to be weighed against practice value, enjoyment and the goals of the session rather than obeyed blindly."
+    },
+    {
+      "title": "Method",
+      "text": "The procedure follows a fixed protocol in five steps: define the run and the player parameters, state the selection criteria for the checkpoints, compute continuation probabilities from the stated data source, compare resetting against continuing under one analysis rule, and review the sensitivity of the result to fatigue. The scenario is a single thirty-minute run, 1800 seconds, with a personal best of exactly thirty minutes. A fresh attempt is characterised by two parameters. The first, written mu, is the expected amount by which a completed attempt misses the personal best: it captures the fact that the personal best was a good draw, so an average attempt finishes behind it. The second, written sigma, is the standard deviation of finishing times across attempts. Three players are modelled. The novice has mu of 120 seconds and sigma of 90 seconds, an average finish two minutes behind the personal best with wide variation. The typical player has mu of 60 seconds and sigma of 60 seconds. The expert has mu of 30 seconds and sigma of 40 seconds, an average finish half a minute behind the personal best and comparatively little variation. These values are illustrative, chosen to span plausible relationships between a runner and their best time rather than to describe any measured community [2], and every result can be recomputed for other values with the equations given.\n\nAn attempt that is played to completion is assumed to take thirty minutes plus thirty seconds of overhead for menus, loading and the reset itself, so each started attempt that runs its course costs 30.5 minutes of session time. The probability that a fresh attempt becomes a personal best is the probability that its finishing offset, drawn from a normal distribution with mean mu and standard deviation sigma, falls below zero. For the novice this is the normal cumulative at minus 120 over 90, about 9.12 percent. For the typical player it is the cumulative at minus one, about 15.87 percent. For the expert it is the cumulative at minus 30 over 40, about 22.66 percent. Because attempts are treated as independent, the expected number of completed attempts to the next personal best is the reciprocal of that probability, and the expected time is 30.5 minutes divided by the probability: about 334.4 minutes for the novice, 192.2 minutes for the typical player and 134.6 minutes for the expert. This expected time from a fresh start, written E, is the benchmark against which every reset decision is priced.\n\nThe decision moment is described by three numbers: the elapsed time t, the deficit d against personal-best splits at that moment, and the remaining time, 1800 minus t. The remainder of the attempt is modelled as a further offset. Its mean is mu scaled by the fraction of the run remaining. Its standard deviation is sigma scaled by the square root of that fraction. This reflects drift accumulating in proportion to time. Independent segment variance also accumulates in proportion to time, so its standard deviation grows with the square root. The attempt becomes a personal best if the current deficit plus the remaining offset ends below zero, so the continuation probability is the normal cumulative evaluated at minus d minus the remaining mean, all divided by the remaining standard deviation. This one expression is the heart of the article, because it shows that a deficit is never judged alone: it is judged against the drift still expected and the variance still available to absorb it.\n\nThe decision rule follows from comparing expected total times. Resetting now costs, in expectation, E, the expected time to a personal best from a fresh start. Continuing costs the remaining minutes for certain, plus, with the probability that the attempt fails, the same E afterwards, because a failed continuation returns the player to exactly the fresh-start position. Continuing is therefore better precisely when the remaining minutes are less than the continuation probability multiplied by E, or equivalently when the continuation probability exceeds the remaining minutes divided by E. That ratio is the break-even probability: the minimum chance of a personal best that justifies spending the rest of the attempt. It depends only on how much time remains and on how expensive a personal best is from scratch, which is why it falls as the run progresses and why it is highest for the expert, whose personal bests are cheapest to replace. Solving the same condition for the deficit gives the break-even deficit at each checkpoint, the largest deficit worth playing out.\n\nTwo extensions complete the method. The first evaluates a standing policy rather than a single decision: check the deficit at three minutes and reset whenever it exceeds a threshold, otherwise play the attempt out. Under such a policy each started attempt has a probability of surviving the checkpoint, a probability of ending as a personal best, and an expected duration that mixes the three-and-a-half-minute cost of a reset attempt with the 30.5-minute cost of a completed one. The expected time to a personal best is the expected duration per started attempt divided by the success probability per started attempt, computed by integrating over the distribution of the deficit at the checkpoint. Thresholds from plus twenty seconds down to minus ten seconds are examined, including the naive policy of never resetting. The second extension adds fatigue for the typical player: each hour of session raises mu by fifteen percent and sigma by ten percent, and the fresh-attempt probability and expected time are recomputed hour by hour. Session outcomes are summarised as the approximate probability of at least one personal best in three hours, treating the number of attempts that fit in the session as the session length divided by the expected attempt duration.\n\nThe assumptions should be stated plainly. Segment offsets are treated as independent and normal, which understates the effect of tilt, of pass-or-fail segments and of mistakes that change the route. The player is assumed not to change strategy after a mistake, neither gambling on riskier tricks to recover time nor playing safely to protect a good pace, although real runners do both and the Discussion considers what that does to the thresholds. The personal best is fixed during the analysis, the overhead is constant, and the objective is expected time to the next personal best, with session probability reported separately. None of these assumptions is innocent, but each is visible [5][11], and the equations are simple enough that a player with split data can replace every parameter with their own estimates and see whether the conclusions survive."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "Start with the price of a personal best from scratch, because every reset decision is secretly a comparison against it. The novice, finishing on average two minutes behind the personal best with a standard deviation of ninety seconds, turns about 9.12 percent of completed attempts into personal bests and waits an expected 334.4 minutes, five and a half hours, between them. The typical player converts 15.87 percent and waits 192.2 minutes. The expert converts 22.66 percent and waits 134.6 minutes. These are long waits, and they explain the emotional weather of speedrunning better than any talk of talent: even the expert expects to complete more than four attempts per personal best, and the novice expects nearly eleven. A player who resets is not choosing between a damaged attempt and success. They are choosing between a damaged attempt and a queue of mostly unsuccessful fresh attempts, and the length of that queue is what a continuation has to beat.\n\nNow place the twenty-second mistake at three minutes, with twenty-seven minutes remaining. The remaining drift and variance differ by player. The novice still expects to drift a further 108 seconds behind personal-best pace, with a remaining standard deviation of 85.4 seconds, so recovering a twenty-second deficit requires the remainder to beat its expectation by 128 seconds, and the continuation probability is 6.69 percent. The typical player expects 54 seconds of further drift with a standard deviation of 56.9 seconds and holds a 9.68 percent chance. The expert expects 27 seconds of drift with a standard deviation of 37.9 seconds and holds 10.78 percent. None of these chances is negligible; roughly one such attempt in ten becomes a personal best, and every runner can remember the one that did. But the break-even probabilities are higher: 8.07 percent for the novice, 14.04 percent for the typical player and 20.06 percent for the expert, because twenty-seven minutes is a large payment and a fresh start is comparatively cheap, especially for the expert. In expected time, continuing costs 339.0, 200.6 and 147.1 minutes respectively against 334.4, 192.2 and 134.6 for resetting. All three should reset, the expert most emphatically, losing an expected twelve and a half minutes by playing the attempt out. The memory of the one recovery in ten is real, but it is a memory of the numerator; the denominator is the nine attempts that consumed twenty-seven minutes each and produced nothing, and those are the attempts nobody tells stories about [1][3].\n\nMove the identical twenty-second deficit to twenty minutes, with ten minutes remaining, and the verdict flips for everyone. The novice now expects only 40 seconds of further drift with a remaining standard deviation of 52.0 seconds, and because being merely twenty seconds behind at twenty minutes means the novice has played far better than their average, the continuation probability actually rises to 12.41 percent. The typical player, expecting 20 seconds of drift with a standard deviation of 34.6 seconds, also holds 12.41 percent. The expert, expecting 10 seconds of drift with a standard deviation of 23.1 seconds, holds 9.70 percent, the lowest of the three, because the expert's narrow variance offers less rescue. Yet all three should continue, comfortably, because the break-even probabilities have collapsed to 2.99, 5.20 and 7.43 percent. Ten remaining minutes simply do not buy much elsewhere: they are a third of a fresh attempt. Expected total times under continuing are 302.9, 178.4 and 131.5 minutes, each well below the reset benchmark. The expert's case is the instructive one. A sub-ten-percent chance sounds like a dead attempt, and at three minutes it was one, but at twenty minutes the same chance is a bargain because the ticket only costs ten minutes. Judging attempts by their probability of success alone, without asking what the remaining time costs, is the central error this article exists to correct [3][8].\n\nThe break-even deficits generalise the point. At three minutes the largest deficit worth playing out is 11.5 seconds for the novice, 7.4 seconds for the typical player and 4.9 seconds for the expert: early in the run, almost any visible mistake justifies a reset if the sole goal is the next personal best. At ten minutes the thresholds rise to 34.4, 21.7 and 14.0 seconds. At twenty minutes they reach 57.8, 36.3 and 23.4 seconds, and at twenty-five minutes 59.8, 37.6 and 24.1 seconds. Two patterns deserve emphasis. First, the threshold grows with elapsed time, steeply at first and then flattening, because remaining time falls quickly while remaining variance falls slowly. Second, at every checkpoint the expert's threshold is the strictest and the novice's the most forgiving, exactly reversing the folk belief that better players should give attempts more chances. The expert resets more readily not despite being better but because of what being better means statistically: a cheaper replacement attempt and less variance to rescue a deficit. A novice who copies an expert's reset discipline is throwing away lottery tickets that, for the novice, are genuinely worth holding, while an expert who copies a novice's patience is paying premium prices for attempts a fresh start would replace cheaply [9].\n\nA standing policy turns these one-off decisions into a session strategy, and here the gains are larger than the single-decision arithmetic suggests, because the policy is applied to every attempt rather than once. Consider the simple rule of checking at three minutes and resetting whenever the player is behind personal-best pace at all, a threshold of zero. The novice then completes only 33.7 percent of started attempts, succeeds on 5.12 percent of starts, and spends an expected 12.59 minutes per start, giving an expected time to personal best of 246.1 minutes instead of 334.4, a saving of 26.4 percent. The typical player completes 37.6 percent of starts, succeeds on 9.02 percent, spends 13.65 minutes per start and waits 151.3 minutes instead of 192.2, saving 21.3 percent. The expert completes 40.6 percent, succeeds on 13.04 percent, spends 14.47 minutes per start and waits 111.0 minutes instead of 134.6, saving 17.5 percent. The policy works by refusing to buy the expensive back half of attempts whose openings have already revealed them as unlikely, and reinvesting the savings in more openings. It feels wasteful, because most started attempts are abandoned, but the feeling is the sunk-cost ledger talking: what matters is personal bests per hour, and abandoning weak attempts raises it substantially.\n\nThe optimal threshold is stricter still, and surprisingly so. Scanning thresholds, the expected time is minimised near a deficit of minus 3.5 seconds for the novice, minus 1.5 seconds for the typical player and minus 0.5 seconds for the expert: that is, reset unless the opening is already slightly ahead of personal-best pace. The gains over the zero threshold are small, 245.4, 151.1 and 111.0 minutes, because the curve is flat near its minimum, and that flatness is itself useful information. It means the exact threshold matters far less than having one in roughly the right region, and a player need not agonise over a second or two. But the curve does punish excess in both directions. A threshold of plus twenty seconds, resetting only after a serious early mistake, leaves much of the gain unclaimed: 269.7, 170.4 and 128.2 minutes. A threshold of minus ten seconds, demanding a clearly ahead opening, overshoots and gives time back: 249.1, 158.7 and 127.4 minutes, the expert suffering most because demanding a fast opening from a low-variance player means resetting many perfectly good attempts. There is also a subtle consistency check hiding here. The single-decision break-even at three minutes for the typical player was 7.4 seconds, yet the optimal standing threshold is minus 1.5 seconds, and the difference is not a contradiction: the single decision priced the alternative as fresh attempts played to completion, whereas under the standing policy the alternative is fresh attempts that will themselves be screened at three minutes, which makes a fresh start cheaper, 151.1 rather than 192.2 minutes, and therefore makes the current attempt harder to justify. A reset rule must be priced against the policy the player will actually follow afterwards, not against a naive alternative.\n\nTranslated into a three-hour session, the policy changes what an evening feels like. Without resetting, each player fits about 5.9 completed attempts into three hours, and the approximate probability of at least one personal best is 43.1 percent for the novice, 63.9 percent for the typical player and 78.1 percent for the expert. With the zero-threshold policy at three minutes, starts per session rise to about 14.3, 13.2 and 12.4 respectively, because most starts are short, and the probability of at least one personal best rises to about 52.8, 71.2 and 82.4 percent. The improvement is real but more modest than the expected-time saving, because a three-hour session is short compared with the waits involved and probability saturates. This gap between criteria matters in practice. A player with unlimited evenings should optimise expected time; a player with one evening before a race, a submission deadline or a holiday should optimise the probability of succeeding inside that evening, and near the end of the session the two rules diverge sharply. With twenty-five minutes left in the session, resetting a damaged attempt buys an opening that cannot finish, so continuing almost any attempt with a nonzero chance is correct under the session criterion even when the expected-time criterion says reset. Conversely, early in a long session the expected-time rule is the right guide. Naming which game one is playing, the long-run average or this particular evening, prevents a great deal of pointless self-reproach.\n\nFatigue pushes in a direction many players get backwards. For the typical player, an hour of session under the assumed deterioration raises mu from 60 to 69 seconds and sigma from 60 to 66, cutting the fresh-attempt success probability from 15.87 to 14.79 percent and raising the expected wait from 192.2 to 206.2 minutes. After two hours the figures are 13.93 percent and 218.9 minutes, and after three hours 13.23 percent and 230.5 minutes. A fresh attempt late in the session is a worse purchase than it was early, so the break-even probability for continuing falls and damaged attempts become more worth finishing, not less. The player who resets more aggressively as they tire, chasing the feeling of a clean start, is buying increasingly expensive replacements with increasingly scarce time. The rational responses to fatigue are almost the opposite of the instinctive ones: loosen the reset threshold, or stop and protect tomorrow's distribution, since an hour of tired attempts can cost more in degraded practice than it returns in personal-best probability. Breaks, in this framing, are not softness but maintenance of the parameters.\n\nSeveral real-world complications qualify the thresholds without overturning them. First, strategy changes after a mistake: a runner who is behind can gamble on riskier tricks, which raises variance and can raise the continuation probability above the model's estimate, while a runner who is ahead can play safely and protect the pace. This option value means the model's thresholds are somewhat too strict for players with genuine comeback tricks in reserve, and it is one reason elite runners rationally continue attempts the arithmetic would kill. Second, segment independence fails when tilt correlates mistakes or when a single late segment dominates the variance; a run whose uncertainty is concentrated at the end keeps more rescue potential late, favouring continuation, while a run decided early favours strict early resets. Third, the normal approximation understates the right tail of disasters and the left tail of miracle segments, so probabilities far in the tail should be read as orders of magnitude. Fourth, practice value, discussed earlier, is a genuine return on completed attempts, especially for late segments, and a player still learning the back half of a run should continue attempts the personal-best arithmetic rejects, because they are buying skill that lowers mu and sigma for every future attempt [9][11]. The model's contribution is to price that purchase honestly: continuing the typical player's twenty-second-deficit attempt at three minutes costs about eight expected minutes, and if the late-run practice is worth more than eight minutes, continuing is right and the player can say why.\n\nDesigners, finally, hold some of the levers. Reset overhead is a design variable: the thirty seconds assumed here, multiplied across the many starts a strict policy requires, is a real tax, and games or timers that make restarting instant make strict policies cheaper and sessions more productive. Split displays are also design: a timer that shows only the deficit against the personal best feeds loss aversion, whereas one that could show the deficit against the player's own break-even threshold would support the calmer decision. Checkpoint placement, practice modes for late segments and low-friction segment rehearsal all change the economics by changing what a completed attempt is needed for. None of this requires the designer to intend speedrunning; it requires only recognising that repeated attempts are a designed experience too, and that the reset button is part of the interface, part of the game feel a player learns to trust or resent [12]. The economics of resetting, in the end, is the economics of attention under uncertainty, and both players and designers do better when the price of an attempt is made explicit rather than felt [4][5][12]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The reset decision is an economic decision wearing the costume of a character test. Priced properly, it depends on three things: the deficit, the time and variance remaining, and the cost of a personal best from a fresh start. In the scenario modelled here, a twenty-second mistake three minutes into a thirty-minute run should be reset by novice, typical and expert alike, because twenty-seven remaining minutes buy more personal-best probability when spent on fresh attempts than when spent nursing a roughly one-in-ten chance. The same twenty-second deficit at twenty minutes should be played out by all three, because ten remaining minutes buy very little anywhere else. Break-even deficits rise from a few seconds early in the run to several dozen seconds late, and they are strictest for the expert, whose cheap replacement attempts and low variance leave a damaged attempt with the least to offer. A standing policy of resetting at three minutes whenever the player is behind personal-best pace cuts the expected time to the next personal best by roughly a fifth to a quarter, and the optimum lies near demanding a slightly ahead opening, with a flat curve that forgives small errors in the threshold.\n\nThe practical advice is modest and usable. Decide the reset rule before the session, when sunk costs and loss aversion are quiet, and write it as a deficit threshold at a named checkpoint rather than as a feeling. Estimate the parameters from one's own splits if possible: how far behind the personal best an average attempt finishes, and how widely attempts scatter. Loosen the rule as fatigue grows or as the session nears its end, tighten it only within the flat region near the optimum, and remember that continuing a doomed attempt to practise late segments is a legitimate purchase as long as its price in expected minutes is acknowledged. Above all, judge an attempt not by its probability of success alone but by that probability against the minutes it asks for. A small chance bought cheaply is a good bet, and a larger chance bought with most of an evening may not be. Runners who internalise that single comparison will reset earlier, continue later, and spend their sessions where the personal bests actually are.\n\nThree limitations should travel with these numbers wherever they are quoted. The first is that the parameters are illustrative. A runner whose average attempt finishes ninety seconds behind the personal best with a standard deviation of forty-five seconds will face different thresholds from every player modelled here, and a runner on a short, volatile category will face different ones again. The method, not the specific seconds, is the transferable part: estimate the mean miss and the spread from recorded attempts, price a fresh start, and compare the continuation probability against the remaining minutes divided by that price. A player who does this once, honestly, will usually discover that their instinctive threshold was set by memorable recoveries rather than by the distribution those recoveries came from.\n\nThe second limitation is that the model values only one thing, the next personal best, and real sessions are richer than that. Practice, learning, community races, streaming schedules, enjoyment and simple stubbornness all enter real decisions, and several of them argue for completing attempts that pure personal-best arithmetic would abandon. That is not a refutation of the arithmetic. It is a reminder to state what else is being bought when an attempt is continued, and at what price in expected minutes, so that the purchase is deliberate rather than disguised as optimism. The same discipline applies in reverse: a player who resets constantly in the name of efficiency may be buying personal-best probability with late-run practice, and should know that price too.\n\nThe third limitation is dynamic. Every personal best makes the next one harder, because the target moves to a better draw from the same distribution, and every month of practice shifts the distribution itself. Thresholds computed today therefore expire. They should be recomputed when the personal best falls, when a route changes, or when split data shows the spread narrowing, and a threshold that was correct for a developing runner can become quietly wrong for the same runner a season later. This is, in the end, the deepest sense in which resetting is an economic act: it is a decision made under scarcity, with biased intuitions, against a moving target, where the best available response is not a universal rule but a priced comparison, revisited as the prices change. Players who treat it that way will still feel the sour moment at three minutes. They will simply know, before the hand moves, what the feeling is worth."
+    }
+  ],
+  "slug": "reset-economics-early-mistake-speedrun-attempt-management",
+  "tables": [
+    {
+      "caption": "A 20-second deficit at 3 minutes versus 20 minutes in a 30-minute run, by player skill",
+      "rows": [
+        [
+          "Measure",
+          "Novice",
+          "Typical",
+          "Expert"
+        ],
+        [
+          "Mean miss mu (seconds)",
+          120,
+          60,
+          30
+        ],
+        [
+          "Standard deviation sigma (seconds)",
+          90,
+          60,
+          40
+        ],
+        [
+          "Fresh-attempt PB probability",
+          0.0912,
+          0.1587,
+          0.2266
+        ],
+        [
+          "Expected time to PB from fresh start (minutes)",
+          334.4,
+          192.2,
+          134.6
+        ],
+        [
+          "Continuation probability, +20 s at 3 min",
+          0.0669,
+          0.0968,
+          0.1078
+        ],
+        [
+          "Break-even probability at 3 min",
+          0.0807,
+          0.1404,
+          0.2006
+        ],
+        [
+          "Decision at 3 min",
+          "Reset",
+          "Reset",
+          "Reset"
+        ],
+        [
+          "Continuation probability, +20 s at 20 min",
+          0.1241,
+          0.1241,
+          0.097
+        ],
+        [
+          "Break-even probability at 20 min",
+          0.0299,
+          0.052,
+          0.0743
+        ],
+        [
+          "Decision at 20 min",
+          "Continue",
+          "Continue",
+          "Continue"
+        ],
+        [
+          "Break-even deficit at 3 min (seconds)",
+          11.5,
+          7.4,
+          4.9
+        ],
+        [
+          "Break-even deficit at 20 min (seconds)",
+          57.8,
+          36.3,
+          23.4
+        ]
+      ],
+      "source": "Author's illustrative scenario model; parameters stated in the Method section."
+    },
+    {
+      "caption": "Standing reset policy checked at 3 minutes: expected minutes to next personal best by threshold",
+      "rows": [
+        [
+          "Policy threshold at 3 min",
+          "Novice",
+          "Typical",
+          "Expert"
+        ],
+        [
+          "Never reset",
+          334.4,
+          192.2,
+          134.6
+        ],
+        [
+          "Reset if deficit over 20 s",
+          269.7,
+          170.4,
+          128.2
+        ],
+        [
+          "Reset if deficit over 10 s",
+          254.9,
+          158.6,
+          118.4
+        ],
+        [
+          "Reset if behind PB pace at all (over 0 s)",
+          246.1,
+          151.3,
+          111
+        ],
+        [
+          "Optimal threshold (about -3.5 / -1.5 / -0.5 s)",
+          245.4,
+          151.1,
+          111
+        ],
+        [
+          "Reset unless ahead by 10 s",
+          249.1,
+          158.7,
+          127.4
+        ],
+        [
+          "Probability of a PB in 3 h, never reset",
+          0.431,
+          0.639,
+          0.781
+        ],
+        [
+          "Probability of a PB in 3 h, reset if behind at 3 min",
+          0.528,
+          0.712,
+          0.824
+        ]
+      ],
+      "source": "Author's illustrative scenario model; session probabilities use the renewal approximation stated in the Method section."
+    }
+  ],
+  "title": "Reset or run it out: the economics of abandoning a speedrun attempt after an early mistake"
+}

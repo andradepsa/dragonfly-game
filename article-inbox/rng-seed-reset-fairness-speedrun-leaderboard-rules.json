@@ -1,0 +1,286 @@
+{
+  "abstract": "Objective: This article examines RNG and seed fairness in speedrun leaderboards, asking how much of a ranking is decided by random drops and patterns rather than execution. Method: A transparent scenario model enumerates all 256 combinations of eight random events in a 30-minute run, each worth 2 to 6 seconds in either direction. Accept-everything, early-reset and fixed-seed policies are compared by seed distribution, expected attempts and hours to a contending seed, and the win probability of a genuinely slower runner. Results: Seed luck has a standard deviation of 11.83 seconds; a contending seed appears in 18.4 percent of attempts and a top seed in 5.5 percent. Farming one contending seed takes 163 minutes in expectation, early resetting on mathematically eliminated starts cuts this to 127 minutes, and a runner 15 seconds slower still wins 18.9 percent of single random-seed comparisons, falling to 2.1 percent at best of 20 and zero under a fixed seed. Conclusion: Communities should measure their seed distribution, legitimise eliminated-start resets, disclose seeds and attempt counts, and choose consciously whether inequality is paid in variance, farming hours or fixed-seed narrowness.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "RNG seed fairness and reset rules in speedrun leaderboards"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative enumeration model of seed luck, reset policies and leaderboard fairness, analysed expected farming time and slower-runner win probabilities, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The enumeration calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Speedrun leaderboard rules are discussed through general design patterns and published research.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Net seed effect X = sum of signed event magnitudes, with magnitudes 6, 5, 5, 4, 4, 3, 3 and 2 seconds and each sign equally likely. The 256 combinations give X from -32 to +32 seconds, mean 0, variance 36+25+25+16+16+9+9+4 = 140 square seconds, standard deviation 11.83 seconds.",
+    "Threshold probabilities from exact enumeration: P(X <= -12) = 47/256 = 0.184 for a contending seed, and P(X <= -20) = 14/256 = 0.055 for a top seed. The perfect seed X = -32 occurs with probability 1/256 = 0.004.",
+    "Expected attempts to one qualifying seed = 1/p. Contending: 1/0.184 = 5.45 attempts. Top: 1/0.055 = 18.29 attempts. Under accept-everything at 30 minutes per attempt, expected farming time is 5.45 x 30 = 163 minutes and 18.29 x 30 = 549 minutes.",
+    "Early reset: the first two events (6 and 5 seconds) resolve by minute 3; both unfavourable occurs with probability 0.25 and leaves best possible net effect +11-21 = -10, so no contending seed is discarded. Mean attempt cost = 0.25 x 3 + 0.75 x 30 = 23.25 minutes, giving 5.45 x 23.25 = 127 minutes to a contending seed and 18.29 x 23.25 = 425 minutes to a top seed.",
+    "Slower-runner win probability: runner A skill time 1800 seconds, runner B 1815 seconds, independent seeds. P(B wins) = P(X_B - X_A < -15) = 0.189 for one attempt each, 0.046 at best of 10, 0.021 at best of 20, 0.003 at best of 50, and 0 under a shared fixed seed.",
+    "Expected best seed by attempts farmed: best of 1 = 0, best of 5 = -13.78, best of 10 = -18.05, best of 20 = -21.59, best of 50 = -25.40 and best of 100 = -27.74 seconds. Seed variance share of ranking variance is 140/(140+36) = 79.5 percent when skill spread has standard deviation 6 seconds."
+  ],
+  "keywords": [
+    "speedrunning",
+    "random number generation",
+    "seed fairness",
+    "reset farming",
+    "leaderboard rules",
+    "game design"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:05:00Z",
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "url": "https://mitpress.mit.edu/9780262516518/half-real/",
+      "year": 2005
+    },
+    {
+      "authors": "Costikyan, G.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Uncertainty in Games",
+      "url": "https://mitpress.mit.edu/9780262018968/uncertainty-in-games/",
+      "year": 2013
+    },
+    {
+      "authors": "Scully-Blaker, R.",
+      "database": "game studies",
+      "source": "Game Studies",
+      "source_site": "gamestudies.org",
+      "title": "A practiced practice: Speedrunning through space with de Certeau and Virilio",
+      "url": "https://gamestudies.org/1401/articles/scullyblaker",
+      "year": 2014
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A formal approach to game design and game research",
+      "url": "https://www.aaai.org/Library/Workshops/2004/ws04-04-001.php",
+      "year": 2004
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "The Art of Failure: An Essay on the Pain of Playing Video Games",
+      "url": "https://mitpress.mit.edu/9780262019057/the-art-of-failure/",
+      "year": 2013
+    },
+    {
+      "authors": "Fullerton, T.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "Game Design Workshop: A Playcentric Approach to Creating Innovative Games",
+      "url": "https://www.crcpress.com/Game-Design-Workshop-A-Playcentric-Approach-to-Creating-Innovative-Games/Fullerton/p/book/9781138098770",
+      "year": 2019
+    },
+    {
+      "authors": "Cairns, P.; Power, C.; Barlet, M.; Haynes, G.",
+      "database": "sage journals",
+      "source": "Games and Culture",
+      "source_site": "journals.sagepub.com",
+      "title": "Enabled players: the value of accessible digital games",
+      "url": "https://doi.org/10.1177/1555412019893877",
+      "year": 2021
+    },
+    {
+      "authors": "El-Nasr, M. S.; Drachen, A.; Canossa, A.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Game Analytics: Maximizing the Value of Player Data",
+      "url": "https://doi.org/10.1007/978-1-4471-4769-5",
+      "year": 2013
+    },
+    {
+      "authors": "Sicart, M.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Play Matters",
+      "url": "https://mitpress.mit.edu/9780262026512/play-matters/",
+      "year": 2014
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A speedrun leaderboard promises a simple comparison: the same game, the same start, the same finish, and the fastest time wins. Random number generation quietly breaks that promise. When a boss drops a rare item on one attempt and not on another, when an enemy pattern opens a shortcut or closes it, or when a random encounter arrives early instead of late, two runners of identical skill are no longer playing quite the same race. One of them has been handed seconds by the seed, and the other has been charged seconds by it. The question for a community is not whether that luck exists. It is how much of the final ranking the community is willing to let luck decide [1][2].\n\nThis article examines one narrow problem inside speedrunning: the fairness of randomness itself. It does not revisit how categories are defined, which glitches are allowed, or how runs are verified, because those are separate governance questions with their own literature and practice. The focus here is only the seed: the sequence of random outcomes a run receives, the resets runners perform to escape bad seeds, the manipulation techniques used to bend random outcomes toward favourable ones, and the rules communities write in response, from accepting all randomness to fixing one seed for everyone [3][4].\n\nThe distinction matters because a seeded daily challenge in a roguelite is a different phenomenon. There, a shared daily seed is the content itself, designed so that every player explores the same generated layout on the same day. In a speedrun of a game with random drops and encounters, by contrast, the layout is fixed and the randomness is friction inside a fixed route. The runner is not exploring a new world each day. The runner is repeating one optimised path hundreds of times, and the seed decides whether this repetition is allowed to compete with the best repetitions of rivals. Resetting for a good seed is therefore not exploration. It is farming for permission to be judged on skill.\n\nThree policies dominate community practice. Under an accept-everything policy, whatever seed the game deals is part of the run, and resetting early for luck is either discouraged or simply not worth it. Under a reset policy, runners abandon attempts whose early random outcomes are poor and restart until the seed cooperates, which converts luck into a time cost paid before the real attempt begins. Under a fixed-seed policy, the community or the game sets one seed for all competitors, so every runner faces identical drops and patterns and the comparison returns to execution alone. Each policy sounds fair in isolation. Each distributes unfairness somewhere different: into the result, into the hours spent resetting, or into the narrowness of a single memorised random sequence [5][6].\n\nThe scenario model in this article makes those trade-offs countable. One run contains eight random events, such as drops, encounter timings and enemy patterns, each worth a few seconds in either direction. Enumerating all 256 possible sign combinations gives the exact distribution of seed luck for a single attempt. From that distribution the article derives how rare a top seed is, how many resets a runner should expect before an acceptable seed appears under each policy, how much wall-clock time reset farming consumes, and how often a genuinely slower runner beats a faster one purely because the seeds differed. The numbers are illustrative, but the structure is general: any community can replace the eight events with its own measured values and repeat the arithmetic.\n\nThe headline result is uncomfortable. In the model, seed luck has a standard deviation of 11.83 seconds around a 30-minute run, which is larger than the skill gap between many adjacent leaderboard positions. A runner who is truly 15 seconds slower than a rival still wins a single head-to-head comparison about 19 percent of the time when both receive random seeds. Reset farming repairs much of that unfairness, but at a price measured in hours, and the price is paid most heavily by runners with the least free time. Fixed seeds remove the luck entirely, yet they change what the category tests, from adapting to randomness toward executing one known sequence perfectly.\n\nFairness in this setting is therefore not a property a rule simply has or lacks. It is a choice about which currency inequality will be paid in: variance in the result, hours in the reset grind, or narrowness in the tested skill. Communities that name that choice explicitly, measure the size of their game's seed variance, and set rules proportional to it will argue less and rank more honestly than communities that treat resetting as either cheating or virtue by instinct alone [4][7].\n\nThree research questions organise the analysis. First, how large is seed variance relative to plausible skill gaps, and how rare are the seeds that decide records? Second, what do the three policies cost, in expected resets and expected hours, before a runner obtains a seed good enough to contend? Third, what rule design follows for communities of different sizes, from small leaderboards where one lucky run can stand for years to large ones where reset farming is already the norm? The answers are developed through the enumerated model, then translated into practical guidance on thresholds, disclosure and category design."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Randomness in games is not one thing, and the differences decide what fairness can mean. Costikyan distinguishes randomness that players can respond to, such as a shuffled hand that invites new plans, from randomness that merely resolves after decisions are made, such as a dice roll that confirms or denies an action already chosen. Speedrun seed luck is mostly the second kind. The route is planned, the inputs are practised, and then a drop does or does not appear. The runner's remaining agency is often limited to resetting, which is a decision about the attempt rather than a decision inside it [4].\n\nSalen and Zimmerman frame rules as the structure that makes outcomes comparable, and a leaderboard is a rule system layered over the game's own rules. When the game deals different random outcomes to different attempts, the leaderboard's implicit claim, that times are comparable, depends on whether the community's rules neutralise, price or accept that difference. A fixed seed is a rule that restores comparability by construction. A reset policy is a rule that restores it by expenditure. An accept-everything policy declines to restore it and instead defines the record as the best marriage of skill and luck that anyone has yet achieved [1].\n\nJuul's work on failure helps explain why bad seeds feel different from ordinary mistakes. A failed jump is attributable to the player and invites another attempt with a clear lesson. A bad seed is attributable to nobody, and the lesson it teaches is only to reset sooner. Failure that carries no information is experienced as injustice rather than challenge, especially when it arrives late in a long run after twenty minutes of clean execution. The emotional economics of resetting, early abandonment feeling cheap and late abandonment feeling theft, follow directly from that attribution difference [8].\n\nSchell's lenses on chance and skill make the same point from the design side. A game, or a category, sits somewhere on a spectrum between pure skill and pure chance, and the position should be chosen rather than inherited by accident. Many games that become speedrun targets were designed for a single playthrough, where a rare drop is a pleasant surprise and a bad pattern is a minor delay. Repeated hundreds of times under a stopwatch, those same random elements become the dominant term in the ranking. The designer's intended chance level and the leaderboard's effective chance level are different quantities, and only the second one is the community's problem to govern [2].\n\nSpeedrunning scholarship adds the dimension of practice. Scully-Blaker describes speedrunning as a practiced practice, a way of moving through game space that is rehearsed until route knowledge becomes bodily. Seed variance interrupts that rehearsal at its foundation, because the practised sequence assumes drops and patterns that the seed may refuse to supply. Runners respond by practising branches, backup strategies for each random outcome, which is real skill. But branch practice has limits when the time cost of a bad outcome cannot be recovered by any response, only endured or reset away [5].\n\nRNG manipulation occupies the contested middle ground. In many games the random sequence is deterministic given a seed and a pattern of inputs, so skilled runners learn to manipulate frame timing, menu actions or movement to steer outcomes toward favourable values. Manipulation converts luck back into execution, which many communities celebrate as mastery. Yet it also converts it into knowledge that may be obscure, tool-assisted in discovery, and unevenly distributed between veterans with community resources and newcomers without them. Whether manipulation is skill or exploitation is therefore partly a question about access to the knowledge, not only about the inputs themselves [3][6].\n\nThe mechanics, dynamics and aesthetics framework clarifies what each seed policy does to the activity. The mechanic is the random event. Under accept-everything rules the dynamic is endurance and adaptation, and the aesthetic is triumph over fortune. Under reset rules the dynamic becomes selection, choosing which attempts deserve to continue, and the aesthetic is closer to prospecting: many discarded attempts, one golden seed. Under fixed-seed rules the dynamic is pure optimisation of a known sequence. None of these is the true speedrun. They are three different games wearing one leaderboard, and a community should know which one it is running [6].\n\nMeaningful choice theory sharpens the reset decision. Resetting is interesting when the runner must weigh a mediocre seed against the cost of starting over, and when that judgement differs by position in the run and by the target time. Resetting is uninteresting when one early event is so decisive that every serious attempt resets on the same bad outcome, because then the first minutes of every session are a slot machine with a known pull. The design goal, for communities that can influence either rules or game modifications, is to keep the reset decision a judgement rather than a reflex [1][9].\n\nAccessibility and time poverty belong in the theory, not as an afterthought. Reset farming converts competitive standing into hours of unpaid, repetitive labour performed before the competitive act itself. Runners with jobs, caring responsibilities or limited health have fewer of those hours, so a policy that looks neutral, everyone may reset, is not neutral in effect. Research on accessible play consistently shows that time and repetition costs exclude players as effectively as input difficulty does. A fairness analysis that counts only seconds inside the run and ignores hours outside it is measuring the smaller half of the problem [10].\n\nFinally, variance has a statistical identity that intuition mishandles. Players remember the seed that ruined a personal best and forget the distribution that produced it. Communities likewise remember the record set on a miraculous seed and treat it as the standard, although it may sit at the fifth percentile of luck. Any honest rule discussion therefore needs the actual distribution: how wide seed luck spreads, how rare the decisive seeds are, and how the best-of-many-attempts process that leaderboards actually reward shifts the effective distribution far from the single-attempt one. That enumeration is the method of this article [4][7]."
+    },
+    {
+      "title": "Method",
+      "text": "The scenario is one speedrun of a fixed-route game with random drops, encounters and patterns. The deterministic part of the run, the time a runner would record with perfectly neutral luck, is set at 30 minutes, or 1800 seconds. Eight random events occur during the run. Each event resolves favourably or unfavourably with equal probability, saving or costing a stated number of seconds relative to neutral. The magnitudes are 6, 5, 5, 4, 4, 3, 3 and 2 seconds, representing, for example, a major drop, two encounter patterns, two enemy behaviours, two minor drops and one small timing variation. The events are independent, which is the standard first approximation for separate drops and patterns.\n\nBecause each event has two outcomes, the seed space contains exactly 256 equally likely combinations. The model enumerates all of them rather than sampling, so every probability reported is exact for the stated parameters. The net seed effect is the signed sum of the eight magnitudes, ranging from minus 32 seconds when every event is favourable to plus 32 seconds when every event is unfavourable. Negative values are good luck: they subtract time. The mean net effect is zero by symmetry, and the variance is the sum of squared magnitudes, 140 square seconds, giving a standard deviation of 11.83 seconds.\n\nAn acceptable seed is defined by a threshold on net effect. Two thresholds are used. A contending seed, net effect at most minus 12 seconds, is good enough that a runner chasing a leaderboard position would keep the attempt. A top seed, net effect at most minus 20 seconds, approximates the luck level embedded in records set after extensive farming. For each threshold the enumeration gives the exact probability that one attempt qualifies, and the expected number of attempts to obtain one qualifying seed is the reciprocal of that probability, by the standard geometric distribution for repeated independent attempts.\n\nThree policies are compared. Under accept-everything, the runner completes every attempt, so each attempt costs the full 30 minutes and the expected time to a contending seed is 30 minutes multiplied by the expected number of attempts. Under early reset, the first two events, worth 6 and 5 seconds, resolve within the first 3 minutes; if both are unfavourable the runner resets immediately. The remaining attempts are completed. Under fixed seed, the community sets one seed with a known net effect, taken here as minus 8 seconds, a mildly favourable sequence, and every runner faces exactly that sequence on every attempt, so seed variance is zero and no resets for luck are needed.\n\nThe early-reset policy has a property worth stating before the results. If the first two events are both unfavourable, the runner is already 11 seconds behind neutral, and the best possible recovery from the remaining six events is 21 seconds, for a best net effect of minus 10. A contending seed at minus 12 is therefore mathematically unreachable after that start, and a top seed even more so. Resetting in that state discards no attempt that could have qualified. It is the purest form of reset: not impatience, but arithmetic.\n\nRanking fairness is measured with two runners. Runner A has a true skill time of 1800 seconds and runner B is genuinely slower at 1815 seconds, a 15-second skill gap that would be decisive in a deterministic category. When both receive independent random seeds, the probability that B nevertheless records the faster time is computed exactly over all pairs of seed outcomes. The same calculation is repeated when each runner submits the best of 10, 20 or 50 attempts, which models how leaderboards actually select for farmed seeds, and under a shared fixed seed, where the slower runner can never win on luck.\n\nBest-of-many effects are computed from the enumerated distribution. For a given number of attempts, the distribution of the minimum net effect follows from the cumulative distribution of a single attempt, and its expectation is reported for 1, 5, 10, 20, 50 and 100 attempts. This quantifies seed farming directly: it shows how much expected luck a runner buys by completing more attempts, and therefore how strongly a leaderboard rewards volume of attempts rather than quality of execution.\n\nSensitivity is examined in two directions. First, the share of ranking variance attributable to seed luck is computed when the skill spread among top runners has a standard deviation of 6 seconds and of 10 seconds, showing how the fairness problem grows as a community's skill level converges. Second, the thresholds are varied, because a community that defines acceptable more loosely farms far less than one chasing record-level seeds. Both checks use the same enumeration, so no new assumptions enter.\n\nThe model has clear limits. Real random events are not always independent, not always equally likely, and not always symmetric in cost; a drop that saves 20 seconds when present may cost nothing extra when absent, which skews the distribution. Runners also adapt, using backup strategies that shrink the cost of bad outcomes, and manipulation can shift probabilities away from one half. These effects change the numbers but not the structure. The enumeration approach generalises to any measured event list, including skewed and correlated cases, by replacing the 256 sign combinations with the game's actual outcome space [4][11].\n\nThe procedure follows five steps. First, the selection criteria fix one route, eight random events and their time magnitudes. Second, the protocol enumerates all 256 seed combinations exactly. Third, the analysis computes the distribution, threshold probabilities, expected attempts and expected hours under the three policies. Fourth, the compare step measures how often the slower runner wins under random, farmed and fixed seeds. Fifth, the review step tests sensitivity to skill spread and threshold choice. Data sources are the stated parameters themselves, since no external sample was collected, and every result can be rebuilt from them."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The single-attempt distribution is wide enough to dominate close rankings. Net seed effect ranges from minus 32 to plus 32 seconds, with a standard deviation of 11.83 seconds. The middle half of seeds lie between minus 8 and plus 8 seconds, so two runners of equal skill receiving typical seeds routinely differ by more than 10 seconds of pure luck. A contending seed at minus 12 seconds or better occurs in 47 of 256 combinations, a probability of 18.4 percent. A top seed at minus 20 or better occurs in 14 of 256, or 5.5 percent, close to the top twentieth of luck. The perfect seed, all eight events favourable, occurs once in 256 attempts.\n\nThose probabilities set the price of farming. To obtain one contending seed under accept-everything, a runner needs on average 5.45 attempts, which at 30 minutes each is 163 minutes, about 2.7 hours, before a single attempt that can contend has even been completed. To obtain one top seed takes on average 18.29 attempts and 549 minutes, over nine hours. These are expectations, not worst cases: the geometric distribution has a long tail, and a substantial minority of runners will need twice the average. A leaderboard whose records embed top seeds is therefore, in part, a leaderboard of who could afford nine-hour farming sessions.\n\nEarly reset cuts that price without surrendering any qualifying attempt. Resetting when the first two events are both unfavourable, which happens in 25 percent of attempts, reduces the average cost per attempt from 30 minutes to 23.25 minutes, because a quarter of attempts end at 3 minutes. The probability of a contending seed per started attempt is unchanged at 18.4 percent, since, as shown in the Method, no discarded attempt could have reached minus 12. Expected time to a contending seed falls from 163 to 127 minutes, a saving of 22 percent, and expected time to a top seed falls from 549 to 425 minutes. The mean net effect of completed attempts improves from zero to minus 3.67 seconds, because the worst quarter of starts never reaches the finish.\n\nThat result reframes the moral debate about resetting. The early reset described here is not a refusal to accept the game's randomness. It is the recognition that some attempts are already mathematically eliminated from contention, and completing them measures endurance rather than skill. Communities that ban or stigmatise resetting wholesale force runners to spend those minutes anyway, which does not make the leaderboard fairer; it only makes farming slower and therefore more exclusive. The relevant rule question is where the reset threshold sits, not whether resetting exists.\n\nThreshold choice is where communities actually govern. If runners reset unless the first two events are both favourable, only 25 percent of attempts continue, and farming becomes a search for a perfect opening. If they reset only on the double-unfavourable start, 75 percent continue and the session still resembles playing the game. The model shows the second rule captures most of the efficiency gain, because it discards exactly the eliminated attempts. Stricter thresholds buy smaller and smaller improvements in expected seed quality at larger and larger costs in discarded play, which is the signature of a grind rather than a judgement [2][9].\n\nThe ranking calculation shows what is at stake. With independent random seeds and one attempt each, runner B, genuinely 15 seconds slower, beats runner A with probability 18.9 percent. Nearly one comparison in five crowns the slower runner. Between equals, the faster recorded time is essentially a coin flip weighted by luck, since the seed difference has a standard deviation of about 16.7 seconds, larger than the skill gap being measured. A single-attempt random-seed leaderboard in this game is therefore not measuring what it claims to measure, however honest its verification may be.\n\nFarming repairs the ranking, at the now-familiar price. When each runner submits the best of 10 attempts, the slower runner's win probability falls to 4.6 percent. Best of 20 reduces it to 2.1 percent, and best of 50 to 0.3 percent. The mechanism is visible in the expected best seed: minus 13.78 seconds for best of 5, minus 18.05 for best of 10, minus 21.59 for best of 20 and minus 25.40 for best of 50. Farming works because both runners' seeds converge toward the favourable tail, shrinking the luck difference between them. But convergence requires both runners to farm equally. A runner who can afford 50 attempts against a rival who can afford 5 holds an expected seed advantage of about 11.6 seconds, which can erase a real skill deficit. Volume becomes a competitive resource.\n\nFixed seed removes the problem at its root. With both runners on the same minus 8 second sequence, seed variance is zero, the 15-second skill gap decides every comparison, and the slower runner's win probability is exactly zero. No farming hours are required, and a newcomer with one free evening competes on the same random terms as a veteran with a free month. The costs are of a different kind. The category now tests execution of one known sequence, including memorised manipulation of that sequence, rather than adaptation to varied randomness. If the fixed seed is unusually favourable, times look inflated against the game's natural distribution; if it contains a rare pattern, that pattern becomes mandatory knowledge. And a single seed can be over-optimised until the category stagnates, which is why some communities rotate seeds seasonally.\n\nVariance share analysis shows why this problem intensifies as communities mature. If the skill spread among top runners has a standard deviation of 6 seconds, seed luck with variance 140 accounts for 79.5 percent of the total ranking variance in a single attempt. Even with a skill spread of 10 seconds, luck accounts for 58.3 percent. Early in a game's life, when skill gaps are minutes wide, seed variance is noise. As routes optimise and the field converges, the same seed variance becomes the main thing the leaderboard sorts by, unless farming or fixed seeds suppress it. Rules that were adequate for a young category silently become inadequate for a mature one [4][7].\n\nRNG manipulation sits between farming and fixing. Where manipulation is reliable, it compresses the effective distribution: a runner who can force the 6-second drop no longer faces that event's variance, and the standard deviation of the remaining seven events falls accordingly. In the model, removing the largest event reduces variance from 140 to 104 and standard deviation from 11.83 to 10.20 seconds. Removing the three largest events through manipulation leaves variance 55 and standard deviation 7.42 seconds. Manipulation is thus a partial fixed seed earned through knowledge. Communities should decide explicitly whether that knowledge is part of the tested skill, and if so, publish it openly, because unpublished manipulation knowledge is a fairness problem of access even when the technique itself is legitimate [3][5].\n\nDisclosure is the cheapest fairness instrument available. A leaderboard that records, alongside each time, the seed or the key random outcomes, the number of attempts in the session, or whether a fixed seed was used, lets readers interpret what a time means. A record set on a minus 26 seed after 80 attempts and a record set on a minus 8 seed in a race are both legitimate achievements, but they are not the same achievement, and pretending otherwise misleads newcomers about what beating the record requires. Transparency also disciplines rule debates, because claims about how much luck matters can be checked against the recorded distribution instead of argued from memory [6][12].\n\nRace formats deserve separate mention because they invert the farming logic. In a live race, both runners start together, resets are usually forbidden or costly, and seed luck is accepted as part of the spectacle. The model suggests races should either use a shared fixed seed, so the audience watches skill decide, or accept openly that roughly one race in five between near-equals will be decided by the seed and present that drama honestly. What races should not do is claim to identify the better runner from a single random-seed result. Best-of series are the statistical remedy where fixed seeds are unavailable, since repetition averages luck down in the same way farming does, but symmetrically for both competitors.\n\nCategory design can also shrink the problem before rules are needed. Where a community can choose or modify the version played, options include seeding the random generator deterministically, guaranteeing critical drops, or removing the single largest random event from contention. The model shows that removing the largest event alone cuts variance by about a quarter. Designers of new games who hope for a speedrunning community can help most by making randomness either small, manipulable through visible skill, or fixable by an official seed option. A seed display and a seed entry field, trivial to implement, convert an ungovernable luck problem into a rule choice the community can actually make [2][11].\n\nThe strongest counter-argument is that luck is part of the game's identity and that records should honour the best total performance, fortune included. The model does not refute that preference; it prices it. A community choosing accept-everything should know it is choosing a ranking where a 15-second skill gap loses about 19 percent of single comparisons and where records embed roughly top-5-percent seeds. If that is the intended game, the rule is coherent. Incoherence is choosing accept-everything while believing the leaderboard ranks pure skill, or banning resets while believing the ban equalises opportunity, when in fact it raises the hours required to farm and favours the time-rich.\n\nPractical guidance follows by community size. Small leaderboards, where attempts are few, should prefer fixed seeds or accept that records are luck-laden and say so. Large leaderboards with heavy farming should legitimise early resets at the mathematically eliminated threshold, publish manipulation knowledge, and record attempt counts. All communities should measure their own eight events: list the random elements, estimate each one's time magnitude from recorded runs, enumerate the distribution, and only then argue about rules. The argument will be shorter, because most disagreements about seed fairness are disagreements about unstated numbers [1][4].\n\nOne further consequence concerns personal bests and motivation. Under heavy farming, a runner's recorded best reflects a seed they may not see again for weeks, so ordinary sessions feel like failure even when execution improves. Communities can soften this by celebrating seed-adjusted performance, comparing execution against the seed received, or tracking best times within seed bands. Such recognition keeps the skill signal visible inside a luck-heavy system and reduces the burnout that reset grinding is known for among runners. Fairness to the ranking and kindness to the ranked point, here, in the same direction [8][10].\n\nSession structure is a further variable communities rarely discuss. A runner who farms in one long sitting faces fatigue that degrades execution precisely when a rare seed finally arrives, so the best seed and the best execution may never coincide. Shorter sessions spread across days protect execution but stretch the calendar time before a contending attempt occurs. The expected-hours figures in this model assume execution quality is constant across attempts, which flatters long sessions. In practice the effective price of a top seed is higher than 425 minutes of early-reset farming, because the attempt that finally receives that seed must also be played well by a tired runner. Rules or norms that encourage session limits are therefore not softness; they protect the signal the leaderboard claims to rank.\n\nThe interaction between seed luck and route choice also deserves attention. Some routes are seed-robust, accepting a slightly slower deterministic path that avoids the largest random event, while others are seed-fragile, faster on good luck and disastrous on bad. In model terms, a robust route might surrender 4 deterministic seconds to delete the 6-second event, reducing variance from 140 to 104. For a single race that trade is often correct, because it buys ranking stability. For farmed leaderboard attempts it is usually wrong, because farming already selects favourable tails and the fragile route's ceiling is higher. Communities should therefore expect race routes and leaderboard routes to diverge in seed-heavy games, and should not treat either as the authentic version of the other.\n\nNewcomer experience is where these abstractions become visible. A new runner compares a personal best set on an average seed with a record set on a top seed and concludes the gap is pure skill, then grinds execution for months without closing a gap that is partly luck and volume. Publishing the seed distribution and typical attempt counts beside the leaderboard converts that discouraging mystery into a plan: improve execution to a stated level, expect a contending seed roughly every five attempts, and budget sessions accordingly. Honest numbers retain runners better than inspirational silence, because they show which part of the mountain is climbable by practice and which part is weather."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Seed fairness in speedrunning is a choice about which currency inequality is paid in. In the enumerated model, one attempt's luck spreads with a standard deviation near twelve seconds; roughly one start in five can contend, and roughly one in eighteen carries record-level fortune. Accepting every seed lets a genuinely slower runner win about 19 percent of single comparisons. Farming the best of many attempts repairs the ranking but costs hours, 163 minutes in expectation for one contending seed and over nine hours for a top seed, and rewards runners with more free time. A fixed seed removes luck entirely and changes the tested skill to execution of one known sequence.\n\nThe first recommendation is to measure before ruling. List the random events in the run, estimate the seconds each one swings, enumerate the distribution, and compare its standard deviation with the skill gaps on the leaderboard. If seed variance is small beside those gaps, accept-everything rules are honest. If it rivals or exceeds them, the community is ranking luck unless it adopts farming norms, fixed seeds or both, and it should choose consciously.\n\nThe second recommendation is to legitimise the mathematically eliminated reset. When an early start makes a contending seed unreachable, resetting discards no qualifying attempt, saves about 22 percent of farming time in the model, and does not distort the ranking. Rules should target reset thresholds that turn sessions into slot machines, not resetting itself, and should recognise that banning resets raises the time price of competitiveness and excludes runners with fewer hours.\n\nThe third recommendation is disclosure. Record the seed or key outcomes, attempt counts and fixed-seed status beside each time, publish RNG manipulation knowledge openly where manipulation is allowed, and use shared seeds or best-of series in races that claim to identify the better runner. Transparency converts luck from a hidden subsidy into a known quantity that readers, rivals and newcomers can interpret.\n\nThe contribution of this article is a compact enumeration framework for that work: eight events, 256 combinations, exact threshold probabilities, expected attempts and hours under three policies, and exact win probabilities for a slower runner under random, farmed and fixed seeds. Any community can replace the magnitudes with its own measurements, including skewed drops and correlated events, and obtain its own numbers. Future work should fit such distributions to recorded run data across several games and test how manipulation knowledge spreads through communities over time.\n\nThis article offers a new framework for that work and, it is hoped, a practical advance over arguing seed fairness from anecdote. Its central lesson is simple. A leaderboard always ranks something; with unexamined randomness it ranks a mixture of skill, luck and free time in unknown proportions. Measuring the seed distribution does not end the argument about which mixture a community wants, but it ensures the argument is about the real quantities, and that the fastest time on the board means what the community says it means.\n\nTwo practical checks summarise the method for a community in production of its rules. First, write down the random events, their second magnitudes and the resulting standard deviation, and place that number beside the gaps between adjacent leaderboard times. If luck is wider than the gaps, say so in the category description. Second, walk the policy options and name the payer in each: variance for accept-everything, hours for farming, narrowness for fixed seeds. If nobody can name the payer, the rule was inherited rather than chosen, and it deserves a fresh vote with the enumeration on the table.\n\nNone of this requires draining the drama from speedrunning. The gasp when a rare drop appears, the heartbreak when it does not, and the legend of the miraculous seed are part of why audiences watch. A measured rule set protects that drama by keeping it legible: viewers and runners alike know how rare the moment was, what it cost to find, and how much of the final time was execution. Luck that is priced honestly becomes story; luck that is hidden becomes suspicion. The stopwatch will keep its authority either way; the only question is whether the community can explain, in numbers it has actually computed, what that authority rests on and who paid, in variance or in hours, for the result it displays on the board."
+    }
+  ],
+  "slug": "rng-seed-reset-fairness-speedrun-leaderboard-rules",
+  "tables": [
+    {
+      "caption": "Seed distribution and farming cost for eight random events in a 30-minute run",
+      "rows": [
+        [
+          "Measure",
+          "Value",
+          "Note"
+        ],
+        [
+          "Random events per run",
+          8,
+          "magnitudes 6, 5, 5, 4, 4, 3, 3, 2 seconds"
+        ],
+        [
+          "Seed combinations enumerated",
+          256,
+          "exact enumeration, no sampling"
+        ],
+        [
+          "Net seed effect range (seconds)",
+          "-32 to +32",
+          "negative is good luck"
+        ],
+        [
+          "Seed standard deviation (seconds)",
+          11.83,
+          "variance 140 square seconds"
+        ],
+        [
+          "P(contending seed, X <= -12)",
+          0.184,
+          "47 of 256 combinations"
+        ],
+        [
+          "P(top seed, X <= -20)",
+          0.055,
+          "14 of 256 combinations"
+        ],
+        [
+          "Expected attempts, contending seed",
+          5.45,
+          "geometric mean 1/p"
+        ],
+        [
+          "Expected attempts, top seed",
+          18.29,
+          "geometric mean 1/p"
+        ],
+        [
+          "Farming time, contending, accept all (minutes)",
+          163,
+          "30 minutes per attempt"
+        ],
+        [
+          "Farming time, contending, early reset (minutes)",
+          127,
+          "mean attempt cost 23.25 minutes"
+        ],
+        [
+          "Farming time, top seed, accept all (minutes)",
+          549,
+          "over nine hours"
+        ],
+        [
+          "Farming time, top seed, early reset (minutes)",
+          425,
+          "about seven hours"
+        ]
+      ],
+      "source": "Author's illustrative scenario model; parameters stated in the Method section."
+    },
+    {
+      "caption": "Win probability of a runner 15 seconds slower, by seed policy",
+      "rows": [
+        [
+          "Policy",
+          "Slower runner win probability",
+          "Expected best seed (seconds)"
+        ],
+        [
+          "Random seed, one attempt each",
+          0.189,
+          0
+        ],
+        [
+          "Best of 10 attempts each",
+          0.046,
+          -18.05
+        ],
+        [
+          "Best of 20 attempts each",
+          0.021,
+          -21.59
+        ],
+        [
+          "Best of 50 attempts each",
+          0.003,
+          -25.4
+        ],
+        [
+          "Shared fixed seed (net -8 seconds)",
+          0,
+          -8
+        ],
+        [
+          "Best of 5 attempts each (reference)",
+          0.081,
+          -13.78
+        ]
+      ],
+      "source": "Author's illustrative scenario model; best-of-5 win probability computed from the same enumeration for reference."
+    }
+  ],
+  "title": "Seed luck, resets and fairness in speedrun leaderboards: pricing randomness"
+}

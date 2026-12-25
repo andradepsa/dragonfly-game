@@ -1,0 +1,314 @@
+{
+  "abstract": "Objective: This article asks how a wedding planner management game should model day-of timeline cascade delays, where hair and makeup, portraits, travel, ceremony and reception are chained between fixed promises, and where buffer placement decides which promise survives. Method: A Monte Carlo simulation of 6,000 wedding days with seed 20261225 compared five policies holding total buffer at sixty minutes: no buffer, end-loaded before the reception, front-loaded after hair and makeup, distributed twenty minutes before each milestone, and distributed buffers plus staggered vendor call times. Results: The tight timeline left ceremonies 19.4 minutes late on average. End-loading protected the reception but not the ceremony and stretched cocktail waiting to 100.8 minutes. Front-loading wasted slack at the photographer gate. Distributed buffers cut ceremony delay to 5.3 minutes and reception delay to 5.7 minutes, and staggered vendor sequencing improved both to 3.0 minutes with the highest satisfaction, 91.2. Conclusion: Placement matters as much as quantity; games should draw the gated chain, price each buffer location and sequence vendors separately.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Day-of timeline cascade delays and buffer placement in wedding planner management games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the day-of timeline buffer-placement simulation, analysed the five policies and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Wedding planner game mechanics are discussed through general design patterns, published research and the author's simulation.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Cascade: ceremony delay = max(0, makeup overrun + portrait overrun + travel overrun - buffers before the ceremony). With mean overruns of 4, 2 and 2 minutes and no buffer, the chain already expects about 8 minutes of delay before variance is counted, matching the tight policy's poor average.",
+    "Gate waste: usable front buffer = min(buffer after makeup, makeup overrun + waiting the photographer gate can absorb). A sixty minute front buffer against a makeup session that finishes on time wastes most of its value waiting for the scheduled portrait start, which is why front-loading reached only 68.8 satisfaction.",
+    "Distributed protection: twenty minutes before each milestone absorbs the standard deviation of the preceding tasks, about 22 minutes for makeup and 15 for portraits, so ceremony delay fell to 5.3 minutes on average against 19.4 with no buffer.",
+    "End-load asymmetry: buffer placed after the ceremony enters the reception equation but not the ceremony equation, so end-loading cut reception delay to 1.2 minutes while ceremony delay stayed at 19.4 minutes and cocktail waiting rose to 100.8 minutes.",
+    "Vendor readiness: ceremony start = max(chain arrival, scheduled time, decor ready). Staggering the florist call moved decor readiness from a mean of minus 8 to minus 28 minutes, cutting mean ceremony delay from 5.3 to 3.0 minutes without adding buffer.",
+    "Satisfaction: score = 100 - 0.9 x ceremony delay - 0.7 x reception delay - 0.15 x cocktail waiting beyond 75 minutes - 0.08 x earlier makeup minutes. Distributed buffers with staggered vendors scored 91.2 against 61.5 for the tight timeline, a gain of 29.7 points."
+  ],
+  "keywords": [
+    "wedding planner management games",
+    "buffer placement",
+    "cascade delays",
+    "vendor sequencing",
+    "day-of timeline"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T16:36:00Z",
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "taylor francis",
+      "source": "CRC Press",
+      "source_site": "tandfonline.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://doi.org/10.1201/9781351217653",
+      "year": 2019
+    },
+    {
+      "authors": "Herroelen, W.; Leus, R.",
+      "database": "sciencedirect",
+      "source": "European Journal of Operational Research",
+      "source_site": "sciencedirect.com",
+      "title": "Project scheduling under uncertainty: Survey and research potentials",
+      "url": "https://doi.org/10.1016/j.ejor.2004.04.008",
+      "year": 2005
+    },
+    {
+      "authors": "Leach, L. P.",
+      "database": "artech house",
+      "source": "Artech House",
+      "source_site": "artechhouse.com",
+      "title": "Critical Chain Project Management",
+      "url": "https://us.artechhouse.com/Critical-Chain-Project-Management-P1766.aspx",
+      "year": 2014
+    },
+    {
+      "authors": "Van de Vonder, S.; Demeulemeester, E.; Herroelen, W.; Leus, R.",
+      "database": "sciencedirect",
+      "source": "International Journal of Production Economics",
+      "source_site": "sciencedirect.com",
+      "title": "The use of buffers in project management: The trade-off between stability and makespan",
+      "url": "https://doi.org/10.1016/j.ijpe.2004.08.002",
+      "year": 2005
+    },
+    {
+      "authors": "Tukel, O. I.; Rom, W. O.; Eksioglu, S. D.",
+      "database": "sciencedirect",
+      "source": "European Journal of Operational Research",
+      "source_site": "sciencedirect.com",
+      "title": "An investigation of buffer sizing techniques in critical chain scheduling",
+      "url": "https://doi.org/10.1016/j.ejor.2004.10.019",
+      "year": 2006
+    },
+    {
+      "authors": "Buehler, R.; Griffin, D.; Ross, M.",
+      "database": "apa",
+      "source": "Journal of Personality and Social Psychology",
+      "source_site": "apa.org",
+      "title": "Exploring the planning fallacy: Why people underestimate their task completion times",
+      "url": "https://doi.org/10.1037/0022-3514.67.3.366",
+      "year": 1994
+    },
+    {
+      "authors": "Pinedo, M. L.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Scheduling: Theory, Algorithms, and Systems",
+      "url": "https://doi.org/10.1007/978-3-319-26580-3",
+      "year": 2016
+    },
+    {
+      "authors": "Baker, K. R.; Trietsch, D.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Principles of Sequencing and Scheduling",
+      "url": "https://doi.org/10.1002/9780470415404",
+      "year": 2009
+    },
+    {
+      "authors": "Herroelen, W.; Leus, R.; Demeulemeester, E.",
+      "database": "sage",
+      "source": "Project Management Journal",
+      "source_site": "journals.sagepub.com",
+      "title": "Critical chain project scheduling: Do not oversimplify",
+      "url": "https://doi.org/10.1177/875697280203300407",
+      "year": 2002
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-031-83347-2",
+      "year": 2025
+    },
+    {
+      "authors": "Project Management Institute",
+      "database": "pmi",
+      "source": "PMI",
+      "source_site": "pmi.org",
+      "title": "A Guide to the Project Management Body of Knowledge (PMBOK Guide)",
+      "url": "https://www.pmi.org/pmbok-guide-standards/foundational/pmbok",
+      "year": 2021
+    },
+    {
+      "authors": "Kerzner, H.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "wiley.com",
+      "title": "Project Management: A Systems Approach to Planning, Scheduling, and Controlling",
+      "url": "https://www.wiley.com/en-us/Project+Management%3A+A+Systems+Approach+to+Planning%2C+Scheduling%2C+and+Controlling%2C+13th+Edition-p-9781119805373",
+      "year": 2022
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A wedding day is a schedule that cannot be paused. Hair and makeup run long, the photographer is waiting downstairs, portraits squeeze the drive to the venue, guests are already seated, and the ceremony that was supposed to begin at four begins at four twenty-five with a room full of people checking their phones. Nothing catastrophic happened. Each step merely took a little longer than its optimistic estimate, and because the steps were chained tightly together, small overruns compounded into a public delay. That compounding, the cascade, is the real antagonist of a wedding planner management game, and this article argues that it should be modelled explicitly rather than hidden inside a single punctuality dice roll.\n\nMost management games treat time as a resource that is spent, like money or energy. A wedding day treats time differently: it is a sequence of promises made to different people at fixed clock times. The makeup artist promises to finish by noon, the photographer promises portraits by one, the officiant and guests expect a ceremony at two, and the caterer expects to serve dinner at a stated hour. A delay is therefore not just lost minutes; it is a broken promise whose cost depends on who is waiting. Guests waiting for a ceremony, a couple waiting for portraits in fading light, and a kitchen holding plated food are three different failures wearing the same number of minutes.\n\nThe design question is where a player should be allowed to buy insurance against the cascade. Real planners do not simply add an hour at the end of the day and hope. They place buffers deliberately: an earlier makeup start, slack before the ceremony, a longer cocktail hour before the reception, and vendor call times staggered so that the florist, cake and disc jockey are not all trying to use the same doorway, lift and planner at once. Each placement protects a different promise and charges a different price, in early waking, guest idle time, venue overtime or vendor fees. A game that offers only one generic buffer teaches none of that judgement.\n\nThis article makes three contributions. First, it formalises the wedding day as a chain of tasks with fixed gates, points before which the next task cannot start even if the previous one finishes early, because the photographer has not arrived, the venue is not open or the guests have not been invited yet. Gates are what make buffer placement interesting, since slack placed before a gate can be wasted while slack placed after the last uncertain task before a milestone cannot. Second, it compares five buffer policies in a Monte Carlo simulation of 6,000 wedding days, holding total buffer constant at sixty minutes for four of them, so that placement rather than quantity is what differs. Third, it translates the results into interface and progression design: a timeline the player can read at a glance, vendor sequencing as a separate lever from buffer minutes, and a scoring system that prices who waited, not merely how long.\n\nThe scope is deliberately narrow. This is the day-of timeline only: hair and makeup, portraits, travel, ceremony, cocktail hour and room changeover, and the reception start, together with the arrival sequence of the vendors who must set up around those milestones. Budgets, guest lists, seating plans and the months of planning before the day are other systems. Narrowness is a virtue here, because the cascade is a complete game in itself. A player who has placed buffers well watches a morning of small overruns dissolve into slack and feels competent. A player who placed them badly watches the same overruns arrive, one after another, at the ceremony door. That difference, visible and attributable to a decision the player remembers making, is exactly the kind of meaningful consequence management games are built on [1][2].\n\nThere is also a tone reason to model the cascade honestly. Weddings are emotional events, and a game that punishes players with random lateness they could not have prevented feels cruel. A game that shows the chain, lets the player insure the links they fear most, and then reveals which insurance paid off feels fair even when the day goes wrong. The simulation below is designed to find which insurance actually pays, so that the game's fairness rests on arithmetic rather than on the designer's intuition.\n\nConsider how the cascade feels from inside each role, because the game will ask the player to inhabit all of them in sequence. The makeup artist who runs twenty minutes long has usually not been careless; a bridesmaid arrived late, a hairstyle needed redoing, a mother needed calming. The photographer compressing portraits is protecting the ceremony by spending image quality. The driver choosing a faster route is spending safety margin. The planner greeting guests with a smile while the couple is still twenty minutes away is spending credibility. A cascade model that only tracks minutes misses these exchanges, in which each professional quietly converts one kind of quality into time. A richer game can surface those conversions as choices: trim the portrait list or start the ceremony late, rush the room changeover or extend cocktail hour, serve dinner on time with a simpler plating or hold for the full menu. Buffer placement is the pre-day version of the same judgement, made calmly, with prices attached, before anyone is smiling through a delay.\n\nThe wedding setting also gives the management genre something it often lacks: a deadline structure that every player already understands. Nobody needs a tutorial to grasp that guests seated in a hot room are unhappy, that a cake arriving during speeches is a problem, or that a couple woken at five in the morning pays for the planner's caution with their own exhaustion. That instant legibility lets the design spend its complexity budget on the placement decision itself rather than on explaining the fiction. It also raises the emotional stakes of ordinary scheduling arithmetic, which is why the arithmetic must be honest. When a player loses a ceremony start by twenty minutes, the replay should show the twenty minutes arriving from named tasks, not from a hidden difficulty modifier. Trust in the simulation is what makes the next planning decision feel like skill rather than superstition."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Project scheduling under uncertainty is the natural theoretical home for the wedding day. Herroelen and Leus survey how schedules that look optimal on paper degrade when task durations vary, and why robustness, the ability of a plan to absorb variation without breaking its promises, is a separate objective from finishing early [3]. A wedding timeline is a robustness problem in pure form. Nobody cares whether makeup finishes at 11:40 or 11:55; everybody cares whether the ceremony starts when the guests were told it would. The milestones are the product, and the tasks between them are merely how the milestones are reached.\n\nCritical chain thinking contributes the buffer concept. Goldratt's tradition, developed for projects by Leach and others, argues that safety time hidden inside individual task estimates is wasted, and that pooled buffers placed at the points where chains merge protect the deadline more efficiently [4]. Van de Vonder and colleagues formalise the trade-off between stability, keeping promised start times, and makespan, finishing the whole project sooner, showing that where buffers sit changes which objective is served [5]. Tukel, Rom and Eksioglu compare buffer sizing techniques and find that the structure of the network, not just total variance, determines how much protection a given buffer buys [6]. Translated to a wedding, the lesson is that sixty minutes of slack is not a single commodity. Sixty minutes before the reception and sixty minutes distributed across the morning are different products.\n\nThe planning fallacy explains why the cascade surprises people. Buehler, Griffin and Ross showed that people systematically underestimate how long their own tasks will take, even when they know similar tasks ran long before [7]. A wedding timeline written from optimistic estimates, makeup in two hours because it took two hours at the trial, portraits in an hour because the shot list looks short, is a planning-fallacy document. In the simulation this appears as actual mean durations slightly above planned durations, so a timeline with no buffer is late on average, not merely at risk. A game should reproduce that bias, because it is what makes buffers feel necessary rather than paranoid, and it should let players discover their own optimism by comparing planned and actual durations after each wedding.\n\nSequencing theory governs the vendor side. Pinedo treats jobs with release times, due dates and processing times, where the order of jobs on a shared resource changes lateness [8]. Baker and Trietsch distinguish rules that protect the worst deadline from rules that protect weighted throughput [9]. Vendor setup is exactly this: the florist, cake baker, disc jockey and caterer each need access to the same room, the same loading door and the same planner's attention, and each has a deadline, ceremony decor before guests arrive, cake and music before the reception. Calling everyone at the same time creates a queue for the shared resources; staggering call times is sequencing, and it can buy punctuality without buying a single buffer minute. The simulation therefore treats vendor sequencing as a separate policy lever, because in design terms it is a different decision from placing slack, made with different information and paid for differently.\n\nGates deserve emphasis because they are what naive buffer models miss. In a simple chain, slack anywhere upstream protects everything downstream. In a gated chain, it does not. If makeup finishes forty minutes early but the photographer arrives at the scheduled portrait time, the forty minutes evaporate as idle waiting; they cannot be banked against a portrait session that later runs long. Likewise a ceremony cannot start twenty minutes early because the couple is ready, since guests are still arriving. Herroelen, Leus and Demeulemeester warn against oversimplifying critical chain scheduling by ignoring exactly such structural features of real projects [10]. For game design the gate is a gift: it creates the readable moment where the player watches early slack being wasted at a closed door and understands, without a tutorial paragraph, why the next buffer should go somewhere else.\n\nGame design theory sets the presentation standard. Salen and Zimmerman require perceivable consequences for meaningful play [1]: the player must see the chain, the gates, the buffers and who is waiting, before the day begins and as it unfolds. Schell warns against decisions without interesting trade-offs [2]; placing a fixed pool of buffer minutes across competing milestones, each with a different price, is a trade-off with no dominant answer, which is what the simulation is designed to verify. Yannakakis and Togelius support testing such policies in simulation before playtesting, so that balance claims rest on evidence [11]. Professional practice supplies the remaining realism: the Project Management Institute's guidance on schedule reserves and Kerzner's treatment of contingency both distinguish reserves held for known risks at specific points from a general management reserve [12][13], a distinction the distributed policy below embodies.\n\nFinally, scoring theory matters because delay is not fungible. A minute of ceremony delay is paid by seated guests and an officiant with another commitment; a minute of reception delay is paid by a kitchen and a venue curfew; a minute of cocktail hour beyond its planned length is paid in guest boredom and bar cost, A minute of earlier makeup start is paid by the couple in sleep. A single lateness number hides those exchanges. The simulation therefore reports ceremony delay, reception delay, cocktail waiting and cost separately, and combines them into a satisfaction score only with stated weights, so designers can see what the weights are doing.\n\nRobust scheduling research adds a second distinction the game should honour, between solution robustness and quality robustness. A plan has solution robustness when its promised start times survive variation, and quality robustness when its final outcome survives even if intermediate times move [3]. Weddings need both, at different milestones. The ceremony start needs solution robustness because guests, officiant and venue are coordinated around a clock time. The reception needs quality robustness because dinner served twenty minutes late in a happy room is a minor event, while dinner served on time after a chaotic cocktail hour is not a triumph. Buffer placement trades these robustness types against each other, which is another reason a single lateness score misleads. The distributed policy performs well precisely because it buys some of each, while end-loading buys quality robustness for the reception by surrendering solution robustness at the ceremony.\n\nThere is also a behavioural literature on how people perceive waiting that a wedding game can borrow without simulating psychology in depth. Uncertain waits feel longer than explained waits, occupied waits feel shorter than idle ones, and waits before a valued event feel different from waits after it. Cocktail hour is the designed wait of the wedding day, filled with drinks, music and conversation, which is why extending it is the traditional buffer and why it works up to a point. The simulation's penalty beyond seventy-five minutes of cocktail waiting encodes the point where occupation stops compensating for duration. Designers can make that threshold visible and even purchasable, through better entertainment, food stations or a signature cocktail, turning guest patience into a resource the player can invest in. That investment then interacts with buffer placement in an interesting way: a superb cocktail hour makes end-loading cheaper, while a dry, standing, music-free hour makes distributed buffers essential. Systems that modify each other's prices are the substance of management games, and waiting psychology gives this one a credible mechanism.\n\nVendor sequencing has its own theory in the form of release dates and setup times. A vendor who arrives early but cannot access the room has not started work; a vendor whose setup requires the planner's decisions consumes the planner as a shared resource [8][9]. Sequencing call times therefore involves precedence as well as timing: ceremony decor before guest arrival, room changeover only after the ceremony empties the space, cake placement after tables exist, sound check before guests are seated nearby. A game that models only arrival times will miss the precedence half, and players will discover that calling everyone early merely moves the queue indoors. The simulation captures the net effect through readiness distributions, but a shipped game should show the underlying queue, because watching three vendors wait for one doorway teaches sequencing faster than any readiness statistic."
+    },
+    {
+      "title": "Method",
+      "text": "The simulated wedding day is a chain of five tasks between three fixed promises. Planned durations are hair and makeup 120 minutes, portraits 60 minutes, travel and venue arrival 30 minutes, ceremony 45 minutes, and cocktail hour with room changeover 60 minutes. The ceremony is scheduled at time zero and the reception at minute 105, so the planned morning begins at minute minus 210. Actual durations are drawn from truncated normal distributions whose means sit slightly above plan, reflecting the planning fallacy: makeup mean 124 minutes with standard deviation 22, portraits 62 and 15, travel 32 and 10, ceremony 46 and 6, and cocktail changeover 64 and 16. Each policy faced the same 6,000 simulated days, generated with seed 20261225, so differences between policies are differences of placement, not of luck.\n\nTwo vendor gates complete the model. The florist's ceremony decor must be ready before the ceremony can start, and the reception vendors, cake, music and catering setup, must be ready before the reception can start. Under simultaneous vendor call times, decor readiness is centred eight minutes before the ceremony with standard deviation 15, and reception readiness is centred at minute 108 with standard deviation 20, so vendors are sometimes the binding constraint even when the couple's chain is on time. Under staggered call times, the florist is called forty-five minutes early and the reception vendors thirty minutes early in sequence, moving decor readiness to a mean of minus 28 with standard deviation 10 and reception readiness to minute 86 with standard deviation 13. Staggering costs a flat 45 currency units in early vendor fees.\n\nFive policies were compared. The tight policy places no buffer anywhere. The end-loaded policy places all sixty buffer minutes before the reception, extending the cocktail hour, so the reception is scheduled at minute 165 while the morning and ceremony are unchanged. The front-loaded policy places all sixty minutes after hair and makeup by starting makeup an hour early, while the photographer still arrives at the scheduled portrait gate, so unused morning slack waits at that gate. The distributed policy places twenty minutes after makeup, twenty before the ceremony and twenty before the reception, starting makeup forty minutes early and scheduling the reception at minute 125. The fifth policy keeps the distributed buffers and adds staggered vendor call times. Four policies thus hold total buffer constant at sixty minutes; only placement, and in the fifth case vendor sequencing, differs.\n\nCosts are charged where they fall. Each minute of earlier makeup start costs 1.2 currency units in early artist fees and lost sleep, each minute of later scheduled reception costs 0.8 units in venue and staffing time, and staggered vendor calls cost the flat 45 units stated above. Outcomes recorded for every simulated day are ceremony start delay, the share of ceremonies more than fifteen minutes late, reception start delay against its own scheduled time, absolute reception start, cocktail waiting time between ceremony end and reception start, total policy cost, and a satisfaction score defined as 100 minus 0.9 per minute of ceremony delay, minus 0.7 per minute of reception delay, minus 0.15 per minute of cocktail waiting beyond seventy-five minutes, minus 0.08 per minute of earlier makeup start. The weights are stated so that designers who value guest waiting differently can recompute the ranking.\n\nThe procedure fixed parameters and criteria before running. First, 6,000 days were selected so that mean delays are stable within a fraction of a minute. Second, inclusion criteria required each policy to use only decisions a player could make before the day: buffer placement and vendor call times. Third, analysis compared ceremony and reception outcomes together, because a policy can protect one promise by abandoning the other. Fourth, a sensitivity check scaled makeup and portrait variability by a factor of 1.5 to test whether the ranking survives a more chaotic morning. Exclusions are deliberate: weather, traffic incidents and illness are folded into duration variance rather than modelled as events; guest behaviour, photography quality in fading light and food quality under delay are discussed but not simulated; and no recovery actions during the day, such as trimming the portrait list, are allowed, so the study isolates pre-day placement decisions. Parameter values are stylised but anchored in the structure of real timelines, and the portable findings are the ordering of policies and the mechanisms behind it.\n\nA worked example traces one simulated day through the distributed policy to make the bookkeeping concrete. Makeup, planned at 120 minutes, takes 141, consuming the twenty minute morning buffer and one minute of the portrait session. Portraits, planned at 60, take 68, and travel takes 38 against a plan of 30, so the couple reaches the venue nine minutes after the scheduled ceremony time even after the twenty minute pre-ceremony buffer absorbs its share. The florist, however, finished decor at minute minus 31, so decor is not the binding constraint, and the ceremony starts nine minutes late. It runs 48 minutes, the changeover takes 71, and reception vendors were ready at minute 94, so the reception begins when the room is ready rather than at its scheduled minute 125, and guests experience a cocktail wait of about seventy minutes. No single task failed; four tasks each overran by a handful of minutes, three buffers each absorbed part of the damage, and the residual delay was small, attributable and survivable. That texture, many small overruns partially absorbed, is what the aggregate statistics summarise.\n\nCommon random numbers deserve a methodological note because they shape how designers should read the results. Each policy faced identical task durations and vendor readiness draws, so a policy never wins by drawing an easier morning. The reported gaps, such as ceremony delay of 5.3 minutes under distributed buffers against 11.0 under front-loading, are therefore placement effects averaged over the same 6,000 days. This is the correct design for comparing policies, following the benchmarking discipline of scheduling research [3][5], but it understates the variance a player will feel in a single playthrough, where one wedding is one draw. A shipped game should consequently judge players over a season of weddings or show the distribution their plan faced, rather than grading a single day as if its draw were the player's fault or genius.\n\nParameter anchoring was checked against the structure of published timelines rather than fitted to data. Planned durations reflect a common shape, a long morning preparation, an hour of portraits, a half hour of travel, a three quarter hour ceremony and an hour of cocktail changeover. Standard deviations of fifteen to twenty-two minutes on the morning tasks reflect the reality that hair, makeup and portraits involve people, weather and emotion, while the ceremony itself, run by an officiant with a script, varies least. Designers building for a specific culture or venue type should retune these values, but should preserve the ordering, morning tasks most variable, ceremony least, because buffer placement advice depends on where variance lives."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The tight timeline failed exactly as the planning fallacy predicts. With no buffer, the ceremony started on average 19.4 minutes late, and 51.2 percent of ceremonies began more than fifteen minutes after the promised time. The reception started 29.4 minutes late on average, with 72.6 percent more than fifteen minutes late, and satisfaction scored 61.5. Because actual mean durations exceed planned durations, this is not bad luck; it is arithmetic. A game whose default timeline behaves this way, without telling the player why, will feel rigged. A game that shows planned against actual durations after the first wedding turns the same arithmetic into the lesson that buffers exist.\n\nEnd-loading all sixty minutes before the reception protected the last promise and abandoned the first. Reception delay fell to 1.2 minutes on average and only 2.7 percent of receptions were more than fifteen minutes late, the best reception figures of any policy. But ceremony delay was unchanged at 19.4 minutes, because slack placed after the ceremony cannot travel backwards in time, and the price appeared elsewhere: cocktail waiting averaged 100.8 minutes, the absolute reception start was the latest of all policies at minute 166.2, and satisfaction reached only 77.8 despite the punctual reception. Guests who waited twenty minutes for the ceremony and then a hundred minutes for dinner do not experience the day as well planned. End-loading is the policy of a planner who fears the venue curfew and forgets the guests, and the simulation prices that forgetfulness.\n\nFront-loading all sixty minutes after hair and makeup was the mirror failure. Ceremony delay improved to 11.0 minutes on average, with 31.7 percent of ceremonies more than fifteen minutes late, but reception delay remained 22.7 minutes and satisfaction only 68.8, the weakest of the buffered policies. Two mechanisms explain the disappointment. First, the photographer gate wastes unused slack: when makeup finishes early, the couple simply waits for the scheduled portrait start, so part of the hour evaporates. Second, the variance that remains, portraits, travel, ceremony and changeover, sits downstream of the buffer and propagates unabsorbed to the reception. Front-loading also charged the highest early-start cost, sixty minutes of earlier waking. It feels safe, because the morning looks calm, and that false calm is precisely the trap a good management game should let players fall into once and then diagnose.\n\nThe distributed policy, twenty minutes at each of the three points, was the best pure placement. Ceremony delay fell to 5.3 minutes on average with 13.0 percent of ceremonies more than fifteen minutes late, reception delay fell to 5.7 minutes with 15.0 percent more than fifteen minutes late, cocktail waiting averaged a tolerable 79.4 minutes, and satisfaction reached 87.0 at a cost of 64 currency units. Each buffer sits immediately before the promise it protects and immediately after the uncertain tasks that threaten it, so little slack is wasted at gates and no milestone is left naked. This is the pooled-buffer logic of critical chain scheduling expressed at wedding scale [5][4]: protection belongs at merge points and milestones, not hoarded at either end of the chain.\n\nAdding staggered vendor call times to the distributed buffers produced the best day overall. Ceremony delay fell further to 3.0 minutes, with only 7.5 percent of ceremonies more than fifteen minutes late, reception delay fell to 3.0 minutes with 7.3 percent more than fifteen minutes late, and satisfaction reached 91.2. The cost rose to 109 currency units, the highest of any policy, because early vendor fees are real money. The design lesson is that vendor sequencing is not a buffer substitute but a separate lever that removes a different kind of delay: the delay where the couple is ready and the room is not. Players should be able to see that distinction, for example by colouring vendor-caused waiting differently from chain-caused waiting in the day replay, or they will keep buying buffer minutes to fix a sequencing problem.\n\nThe sensitivity check strengthened the conclusion. When makeup and portrait variability were scaled by 1.5, mean ceremony delay rose to 25.4 minutes under the tight and end-loaded policies, 14.0 under front-loading, 9.2 under distributed buffers and 7.3 under distributed buffers with staggered vendors, and the share of ceremonies more than fifteen minutes late rose to 56.1, 47.0, 23.2 and 18.4 percent respectively. Chaos does not change the ranking; it widens the gaps. That stability matters for game balance across difficulty levels, because a designer can raise variance for harder weddings, larger parties, more portraits, longer travel, confident that the strategies taught early remain the strategies that work late.\n\nInterface design follows directly. The planning screen should draw the day as a horizontal chain with task blocks, gate markers where the next task cannot start early, buffer blocks the player can drag between the three placement points, and vendor call-time controls on a separate row. Dragging a buffer should preview its price in the currency it charges: earlier waking, longer cocktail waiting or later reception. During the day, the same chain should animate, showing overruns eating buffer blocks in real time, so the player watches insurance being consumed rather than receiving a verdict at the end. After the day, a replay should attribute every minute of milestone delay to its source task or vendor, because attribution is what converts a bad day into a better plan [1][11].\n\nProgression can teach placement in the order the simulation ranks the failures. A first wedding with a tight timeline teaches the cascade. A second, where the venue curfew bites, tempts end-loading and reveals the waiting guests. A third, with a punctual photographer gate, exposes front-loading waste. Only then should the full distributed placement and vendor sequencing unlock, framed as the professional's toolkit. Each unlock answers a frustration the player has already felt, which is the oldest tutorial structure in management games, and the simulation guarantees that each step in that curriculum genuinely pays.\n\nLimits should be stated plainly. Duration distributions are stylised, satisfaction weights are judgement calls, and no real wedding data were analysed. Recovery decisions during the day, trimming portraits, starting the ceremony without a late vendor, moving speeches into the cocktail hour, are excluded and would soften every policy's failures, probably most for the tight timeline. What is robust is the mechanism ordering: slack protects only downstream promises, gates waste upstream slack, distributed placement protects every milestone moderately instead of one perfectly, and vendor sequencing removes delays that buffers cannot. Playtesting should check whether players read the chain correctly and whether the prices, early waking against guest waiting against vendor fees, feel like real exchanges rather than arbitrary taxes [2].\n\nTwo extensions suggest themselves. First, buffer size could become a purchasable quantity with diminishing returns, letting wealthy clients buy ninety minutes and tight budgets force forty, while placement remains the skill. Second, specific risks could be priced individually, a makeup artist known to run long, a venue with a single lift, a portrait location across town, so that players place buffers against named fears rather than generic variance. Both extensions preserve the core finding: in a gated chain, where the slack sits matters as much as how much slack there is, and a wedding planner game that models placement honestly will produce days that feel earned rather than rolled.\n\nThe cost column deserves its own reading, because the cheapest policy is not the tight one once consequences are priced. The tight timeline costs nothing in fees and scores 61.5, while distributed buffers cost 64 units and score 87.0, and adding staggered vendors costs 109 units for 91.2. Whether those exchanges are worth it depends on the client's budget and the reputation economy around the planner, which is exactly the kind of judgement a management game should externalise. A budget wedding might accept distributed buffers without vendor staggering and spend the savings on food. A luxury wedding with a famous venue curfew might buy every protection available. The simulation's contribution is to price the options in a common currency of delay and satisfaction so that the player's choice is informed rather than superstitious. Designers should resist making the most expensive policy simply correct; if reputation rewards punctuality enough, it will be, so client budgets and fee structures must push back.\n\nDifficulty design can use variance rather than new mechanics. A small wedding with a short portrait list and an on-site ceremony has low morning variance, and almost any placement survives, which suits an opening level. A large wedding party, portraits across town, a venue with one lift and a strict curfew raises variance and tightens gates simultaneously, and only distributed placement with sequenced vendors keeps both milestones. The sensitivity check shows the ranking holds as variance grows, so difficulty can scale by widening distributions and adding gates without invalidating earlier lessons. Named risks can then be layered on top: a makeup artist whose standard deviation is known to be large, a photographer who refuses to start early, a florist who needs the room empty. Each named risk is a hint about where the next buffer belongs, and reading those hints is the expert skill the game is training.\n\nFailure presentation matters as much as failure probability. When a ceremony starts late, the game should show guests shifting, the officiant checking the time and the planner deciding whether to start without a missing vendor or wait, rather than deducting points in silence. When cocktail waiting stretches past its comfortable length, the bar queue, the empty dance floor and the cooling kitchen should each become visible. These vignettes are not decoration; they are the feedback that connects a buffer placed hours earlier in game time to the promise it protected or abandoned. Salen and Zimmerman's perceivable consequence standard applies with special force to delayed consequences, because the player must remember a planning decision made many minutes of play ago [1]. A replay timeline that highlights the exact buffer that absorbed an overrun, or the gate where slack evaporated, closes that loop.\n\nThere is a multiplayer and community dimension worth noting briefly. Buffer placement is a compact, shareable strategy: players can compare timelines for the same wedding scenario the way they compare deck lists or city layouts, arguing about whether the ceremony or the reception deserves the extra ten minutes. A daily scenario with a fixed seed, the same morning draws for everyone, would make those comparisons fair and would teach the distribution thinking this article advocates, since the winning placement on one draw is not always the winning placement in expectation. Designers should therefore expose seeds and scenario parameters rather than hiding them, treating the simulation as part of the game's public craft.\n\nWhat would change the advice? If playtesters consistently refuse to wake the couple earlier regardless of price, the early-start cost is miscalibrated or its presentation is too punitive, and morning buffers could be bought with money alone through a larger makeup team. If players always end-load because reception delay is the only score they watch, the scoring display must foreground ceremony waiting and cocktail duration. If vendor staggering feels like a free win, its fee or its coordination burden should rise. The mechanisms are robust; their prices are tuning, and tuning should follow observed player behaviour rather than the designer's prior [2][11]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Buffer placement, not buffer quantity, is the skill a wedding planner management game should teach. In 6,000 simulated wedding days with sixty buffer minutes held constant, end-loading protected the reception but left the ceremony 19.4 minutes late on average and guests waiting 100.8 minutes at cocktail hour, front-loading wasted slack at the photographer gate and still left the reception 22.7 minutes late, while distributing twenty minutes before each milestone cut ceremony delay to 5.3 minutes and reception delay to 5.7 minutes with satisfaction of 87.0. Adding staggered vendor call times, a sequencing decision rather than more slack, improved both delays to 3.0 minutes and satisfaction to 91.2 at the highest cost. Designers should therefore draw the day as a gated chain, let players drag buffers between placement points at visible prices, sequence vendor arrivals as a separate lever, and score who waited rather than merely how long. A timeline built that way turns the cascade from random cruelty into the central, readable, masterable problem of the wedding day.\n\nThe prototype is small: five task blocks, three gates, sixty draggable buffer minutes, three vendor call-time controls and a replay that attributes delay to its source. Played across a season of weddings with rising variance, that prototype would show whether placement feels like craft. The simulation predicts that it will, because every policy failure has a face: the seated guests, the idle couple waiting for the photographer, the finished room waiting for a cake. Players who can see those faces will place their buffers like professionals, twenty minutes at a time, exactly where the next promise needs them.\n\nFor researchers, the open questions are behavioural. How do players actually distribute a fixed buffer pool when prices differ by location, and does watching slack evaporate at a gate change their next placement more than a statistical summary does? How much satisfaction weight do players implicitly assign to ceremony delay against reception delay, and does that weighting match the weights designers chose? A wedding planner game with an honest chain model is a clean instrument for studying planning under uncertainty, because the milestones are emotionally legible and the decisions are compact. For designers, the next step remains the prototype: one wedding, five tasks, three gates, sixty draggable minutes and three vendor call times, played across a season of rising variance.\n\nThe broader lesson travels beyond weddings. Any management game built on chained promises, a restaurant service, a film shoot, a product launch, a hospital operating list, faces the same placement problem: slack protects only what is downstream of it, gates waste what is upstream, and sequencing shared resources removes delays that slack cannot. Modelling that structure honestly turns scheduling from a timer into a strategy. The wedding day, with its seated guests and its cooling dinner, is simply the most legible place to learn it, twenty buffer minutes at a time.\n\nA final practical note concerns defaults. Whatever timeline template the game offers a new player is itself a policy recommendation, and the simulation shows which defaults are defensible. A template with no buffers teaches the cascade by inflicting it, which is acceptable exactly once, as an opening lesson with a replay that explains the damage. A template that end-loads everything teaches a subtler wrong lesson, that the reception is the only promise that matters, and players may carry it for many weddings before noticing the waiting guests. The honest default, once the tutorial ends, is the distributed template with vendor call times staggered and every price labelled, from which players can deliberately deviate when a client's budget or a venue's curfew argues otherwise. Defaults are design arguments, and this one should argue for the placement the evidence supports: slack before every promise, vendors sequenced before they queue, and no milestone left to hope."
+    }
+  ],
+  "slug": "day-of-timeline-cascade-delays-buffer-placement-wedding-planner-management-game-design",
+  "tables": [
+    {
+      "caption": "Buffer placement policies over 6,000 simulated wedding days, sixty buffer minutes held constant except the tight policy",
+      "rows": [
+        [
+          "Policy",
+          "Ceremony delay (min)",
+          "Ceremonies over 15 min late",
+          "Reception delay (min)",
+          "Cocktail waiting (min)",
+          "Satisfaction",
+          "Cost"
+        ],
+        [
+          "No buffer (tight)",
+          19.4,
+          "51.2%",
+          29.4,
+          69.1,
+          61.5,
+          0
+        ],
+        [
+          "End-loaded 60 before reception",
+          19.4,
+          "51.2%",
+          1.2,
+          100.8,
+          77.8,
+          48
+        ],
+        [
+          "Front-loaded 60 after hair/makeup",
+          11,
+          "31.7%",
+          22.7,
+          70.7,
+          68.8,
+          72
+        ],
+        [
+          "Distributed 20/20/20",
+          5.3,
+          "13.0%",
+          5.7,
+          79.4,
+          87,
+          64
+        ],
+        [
+          "Distributed + staggered vendor call",
+          3,
+          "7.5%",
+          3,
+          79,
+          91.2,
+          109
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "What each buffer placement protects and what it charges",
+      "rows": [
+        [
+          "Placement",
+          "Protects",
+          "Price",
+          "Failure mode"
+        ],
+        [
+          "After hair and makeup",
+          "Portrait start",
+          "Earlier waking",
+          "Slack wasted at the photographer gate"
+        ],
+        [
+          "Before the ceremony",
+          "Ceremony start",
+          "Earlier morning chain",
+          "Reception still exposed"
+        ],
+        [
+          "Before the reception",
+          "Reception start",
+          "Longer cocktail waiting",
+          "Ceremony delay untouched"
+        ],
+        [
+          "Staggered vendor calls",
+          "Room and decor readiness",
+          "Early vendor fees",
+          "Does not absorb couple-chain overruns"
+        ]
+      ],
+      "source": "Interpretation of the simulation results in the Development and Discussion section."
+    },
+    {
+      "caption": "Sensitivity: mean ceremony delay when makeup and portrait variability scale by 1.5",
+      "rows": [
+        [
+          "Policy",
+          "Mean ceremony delay (min)",
+          "Ceremonies over 15 min late"
+        ],
+        [
+          "No buffer (tight)",
+          25.4,
+          "56.1%"
+        ],
+        [
+          "End-loaded 60 before reception",
+          25.4,
+          "56.1%"
+        ],
+        [
+          "Front-loaded 60 after hair/makeup",
+          14,
+          "38.0%"
+        ],
+        [
+          "Distributed 20/20/20",
+          9.2,
+          "23.2%"
+        ],
+        [
+          "Distributed + staggered vendor call",
+          7.3,
+          "18.4%"
+        ]
+      ],
+      "source": "Sensitivity check stated in the Method and Development and Discussion sections."
+    }
+  ],
+  "title": "Where the slack sits: cascade delays, buffer placement and vendor sequencing in wedding planner management game design"
+}

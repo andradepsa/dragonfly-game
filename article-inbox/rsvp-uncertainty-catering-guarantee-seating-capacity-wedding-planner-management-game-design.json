@@ -1,0 +1,294 @@
+{
+  "abstract": "Objective: This article asks how a wedding planner management game should model the gap between the guest count a couple hopes for, the count guests confirm, and the count who actually arrive, when a catering guarantee must be locked days before the event and tables and chairs are rented against that number. Method: A Monte Carlo simulation of 6,000 weddings with 180 invited guests (seed 20261225) compared guarantee policies set at 90, 95, 100 and 105 percent of confirmed replies, plus a reminder campaign that chases silent guests before the deadline. Plates cost 85 currency units at the guaranteed count and 127.50 for overflow guests, tables seat ten, and guests without a seat carry a discomfort penalty. Results: Confirmed replies averaged 122.3 while actual attendance averaged 123.2, because silent guests still arrived often enough to offset no-shows among the confirmed. Guaranteeing exactly the confirmed count cost 11,282 per wedding, cheaper than guaranteeing 95 percent (11,470), 90 percent (11,858) or 105 percent (11,541). Chasing replies raised attendance to about 127 and cut unseated guests, but cost more in total because more people came. Conclusion: RSVP uncertainty becomes a real game when the guarantee is a priced bet, silence is information rather than absence, and seating capacity turns a catering decision into a visible room. Designers should show confirmed, silent and expected counts side by side, with the guarantee deadline as a dramatic, irreversible choice.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "RSVP uncertainty, catering guarantees and seating capacity in wedding planner management games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the RSVP and catering guarantee simulation, analysed the guarantee and seating policies and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Wedding planner game mechanics are discussed through general design patterns, published research and the author's simulation.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Expected attendance: E[A] = 180 x (0.68 x 0.93 + 0.18 x 0.02 + 0.14 x 0.35) = about 123.3 guests, against an expected confirmed count of 180 x 0.68 = 122.4, so silence more than offsets confirmed no-shows.",
+    "Plate-only newsvendor fractile: premium 42.50 / (wasted plate 85 + premium 42.50) = 0.33, so catering economics alone favour guaranteeing near the thirty-third percentile of attendance, below the median.",
+    "Catering cost: C_plates = 85 x G + 127.50 x max(0, A - G), where G is the guarantee and A actual attendance; at G = 122 and A = 130 this is 10,370 + 1,020 = 11,390 currency units.",
+    "Seating capacity: tables T = ceil(G / 10), so a guarantee of 122 rents 13 tables and 130 seats; attendance of 135 leaves 5 guests initially unseated and triggers one extra table at 110 plus 100 in discomfort penalties.",
+    "Reminder effect: chasing replies moves the mix from 68/18/14 to 74/22/4 percent yes/no/silent, raising mean attendance from 123.2 to about 127.1 while cutting unseated guests from 0.75 to 0.15 at a 97 percent guarantee.",
+    "Cost comparison: exact guarantee 11,282 against 95 percent at 11,470 and 105 percent at 11,541, so the combined plate-plus-seating optimum sits at the confirmed count even though plates alone favour guaranteeing low."
+  ],
+  "keywords": [
+    "wedding planner games",
+    "RSVP uncertainty",
+    "catering guarantee",
+    "seating capacity",
+    "no-show behaviour"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T16:37:00Z",
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "taylor francis",
+      "source": "CRC Press",
+      "source_site": "tandfonline.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://doi.org/10.1201/9781351217653",
+      "year": 2019
+    },
+    {
+      "authors": "Arrow, K. J.; Harris, T.; Marschak, J.",
+      "database": "econometric society",
+      "source": "Econometrica",
+      "source_site": "econometricsociety.org",
+      "title": "Optimal inventory policy",
+      "url": "https://doi.org/10.2307/1906815",
+      "year": 1951
+    },
+    {
+      "authors": "Axsäter, S.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Inventory Control",
+      "url": "https://doi.org/10.1007/978-3-319-15729-0",
+      "year": 2015
+    },
+    {
+      "authors": "Weatherford, L. R.; Bodily, S. E.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "A taxonomy and research overview of perishable-asset revenue management: Yield management, overbooking, and pricing",
+      "url": "https://doi.org/10.1287/opre.40.5.831",
+      "year": 1992
+    },
+    {
+      "authors": "Talluri, K. T.; van Ryzin, G. J.",
+      "database": "cambridge university press",
+      "source": "Cambridge University Press",
+      "source_site": "cambridge.org",
+      "title": "The Theory and Practice of Revenue Management",
+      "url": "https://doi.org/10.1017/CBO9780511754126",
+      "year": 2004
+    },
+    {
+      "authors": "Bitran, G. R.; Caldentey, R.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "An overview of pricing models for revenue management",
+      "url": "https://doi.org/10.1287/opre.51.5.683.16752",
+      "year": 2003
+    },
+    {
+      "authors": "Kahneman, D.; Tversky, A.",
+      "database": "econometric society",
+      "source": "Econometrica",
+      "source_site": "econometricsociety.org",
+      "title": "Prospect theory: An analysis of decision under risk",
+      "url": "https://doi.org/10.2307/1914185",
+      "year": 1979
+    },
+    {
+      "authors": "Thaler, R.",
+      "database": "university of chicago press",
+      "source": "Journal of Economic Behavior and Organization",
+      "source_site": "sciencedirect.com",
+      "title": "Toward a positive theory of consumer choice",
+      "url": "https://doi.org/10.1016/0167-2681(80)90051-7",
+      "year": 1980
+    },
+    {
+      "authors": "Gale, D.; Shapley, L. S.",
+      "database": "mathematical association of america",
+      "source": "The American Mathematical Monthly",
+      "source_site": "tandfonline.com",
+      "title": "College admissions and the stability of marriage",
+      "url": "https://doi.org/10.2307/2312726",
+      "year": 1962
+    },
+    {
+      "authors": "Chopra, S.; Meindl, P.",
+      "database": "pearson",
+      "source": "Pearson",
+      "source_site": "pearson.com",
+      "title": "Supply Chain Management: Strategy, Planning, and Operation",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/supply-chain-management-strategy-planning-and-operation/P200000003343",
+      "year": 2016
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-031-83347-2",
+      "year": 2025
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Every wedding planner knows the number that matters is not the number on the invitation list. It is the number that will be sitting in chairs when the first course leaves the kitchen. Between those two numbers lies a chain of small human decisions: a cousin who replies yes in March and quietly stops answering messages in June, an uncle who never replies at all and then arrives with a partner, a colleague who declines politely and then finds a babysitter at the last minute. A wedding planner management game that treats the guest count as a fixed input throws away the most human uncertainty in the whole profession. This article argues that RSVP uncertainty, the catering guarantee deadline, and seating table capacity together form a compact, legible and emotionally charged decision system, and it tests that claim with a Monte Carlo simulation of guarantee policies.\n\nThe catering guarantee is the hinge. In real banquet practice, the client commits, usually a few days before the event, to a minimum number of paid covers. If fewer guests arrive, the client still pays for the guaranteed number; the empty plates are bought and paid for. If more guests arrive, the kitchen usually feeds them, but at a premium per extra cover, and the room must absorb bodies that the floor plan did not expect. The guarantee is therefore a bet placed under uncertainty, with asymmetric costs: overestimating wastes the full price of a plate, while underestimating costs only the premium on top of the plate price, plus whatever chaos extra guests cause in the room. That asymmetry is exactly the kind of structure management games are good at teaching [1], because the player can feel it in a single decision and then watch the consequences walk through the door.\n\nSeating capacity turns the bet into geometry. Guests do not arrive as a fluid that fills any container; they arrive as parties, families and friendship groups who want to sit together, at tables that come in discrete sizes, with chairs, place cards, centrepieces and favours prepared per seat. Renting one table too many leaves a visibly empty island in photographs. Renting one too few means a scramble for chairs while guests stand with drinks in their hands, watching the planner improvise. In game terms, table capacity converts a continuous forecasting error into a discrete, visible failure or surplus, which is far more memorable than a line in a budget [2]. The simulation in this article therefore prices not only plates but also tables, last-minute extra tables, and a discomfort penalty for each guest who initially has no seat.\n\nThe reminder campaign is the third lever, and the most interesting, because it does not merely reveal information: it changes behaviour. Chasing silent guests converts some of them into confirmations, and a guest who has publicly said yes is more likely to attend than a guest who has said nothing. Information gathering in this domain is also turnout production. A planner who chases replies buys a fuller room and a narrower forecast, but pays for both in staff time and in extra covers. Whether that trade is worth it depends on what the couple values: a predictable budget, a full dance floor, or a room with no empty chairs. A good game should make the player choose which of those goods they are buying, rather than pretending that more information is always free and always good [1][2].\n\nThis article proceeds as follows. The theoretical background connects the guarantee problem to newsvendor logic, overbooking, and the behavioural economics of commitment and silence. The method section specifies a Monte Carlo simulation of 6,000 weddings, with explicit reply and attendance probabilities, plate and table prices, and six guarantee policies. The development and discussion section reads the results as game design: what the interface should show, where the drama sits, how difficulty should scale, and how the mechanic interacts with budgets, reputation and couple satisfaction. The conclusion summarises the design rules. Throughout, the territory is deliberately narrow: this is about confirmed counts, guarantee deadlines, no-shows and seats, not about ceremony capacity or gift registries, which deserve their own mechanics.\n\nThere is a second reason this mechanic deserves core-loop status: it is one of the few planning decisions whose outcome is both uncertain and irreversible at a known moment. Much of wedding planning is reversible for months. Flowers can be changed, playlists edited, timelines shuffled. The guarantee converts a soft forecast into a hard financial commitment on a specific day, and the wedding then reveals, guest by guest at the door, whether the commitment was wise. That structure, a long soft phase, a hard deadline, and a public reveal, is a natural dramatic arc for a management game level. It gives the player a decision to dread, a number to defend to the couple, and a moment of truth that no amount of later effort can fully undo. Extra tables can be dragged in and extra plates can be fired, but everyone in the room can see that the plan and the crowd did not match.\n\nThe mechanic also scales across the whole fantasy of the profession. A novice planner runs small weddings where every guest is known by name and the silent list is three people who can be telephoned. A veteran runs ballrooms of four hundred where silence is a statistical population, the caterer's premium schedule has tiers, and the seating plan is a logistics operation with its own staff. The same underlying decision, how much uncertainty to buy out and how much to carry, remains recognisable at every scale, which makes it a good spine for progression. Players who master it feel genuinely more competent, not merely better equipped, because the skill being trained, reasoning about asymmetric error costs under a deadline, is the real skill the profession uses. Few management game mechanics can claim that their optimal strategy is also a transferable piece of practical wisdom, and the guarantee is one of them."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The catering guarantee is a newsvendor problem wearing a bow tie. The classic newsvendor chooses a stock level before demand is known [3][4], balancing the cost of ordering one unit too many against the cost of ordering one unit too few, and the optimal choice is a quantile of the demand distribution determined by those two costs. The wedding planner chooses a guaranteed cover count before attendance is known, balancing the wasted plate against the premium plate. In the parameters used here, a wasted guaranteed plate costs 85 currency units, while an overflow guest costs an extra 42.50 above the standard plate price. Plate economics alone therefore suggest guaranteeing at roughly the thirty-third percentile of expected attendance: deliberately below the median, because being wrong on the low side is cheaper than being wrong on the high side. That counterintuitive result, that the optimal promise is below the expected crowd, is a genuinely interesting thing for a game to teach, because players' instincts usually run the other way.\n\nBut the wedding is not only plates. The newsvendor's unsold newspaper does not stand in the corner looking embarrassed, and the customer who finds no newspaper does not need a chair. Seating adds a second, lumpier cost structure on top of the plate decision. Tables seat eight, ten or twelve; they are rented in advance against the guarantee; extra tables on the day cost more and arrive with friction; and a guest without a seat imposes a social cost that the couple will remember long after the invoice is forgotten. These seating costs raise the effective price of underestimating, pushing the optimal guarantee back up toward, and sometimes above, the confirmed count. The simulation shows this tug of war numerically: the plate-only logic says guarantee low, the room says guarantee honestly, and the combined optimum lands almost exactly on the confirmed count. Designing that tension, rather than resolving it in advance, is the heart of the mechanic.\n\nOverbooking theory from airlines and hotels offers a second lens [5][6][7]. Those industries accept more reservations than capacity because some customers reliably fail to show, and they price the risk of denied service against the revenue of filled seats. The wedding planner faces the mirror image: the couple, not the venue, bears most of the cost of error, and the planner's craft lies in advising how much risk to carry. No-show behaviour is also different in kind. A hotel guest who does not arrive is usually a stranger making an economic choice; a wedding guest who does not arrive is a friend making a social one, often with guilt, excuses and a gift sent afterwards. The game should therefore model no-shows as socially patterned rather than purely random: distant colleagues and plus-ones drift away, close family almost never do, and guests who travelled far are committed by their own sunk costs. Even a simple version of that pattern makes the forecast feel like knowledge of people rather than actuarial weather.\n\nBehavioural research on commitment and defaults explains why the reminder campaign matters [8][9]. A guest who has actively replied yes has made a small public promise, and people tend to honour promises they remember making. Silence, by contrast, is ambiguous: it can mean a lost invitation, an undecided schedule, embarrassment about declining, or a firm intention to come that never reached the reply card. Treating silence as absence is the classic planning error, and the simulation quantifies it: silent guests in this model still attend thirty-five percent of the time, which is why actual attendance exceeds the confirmed count on average even though seven percent of confirmed guests never arrive. A game interface that displays only the confirmed count teaches the player to make that error. An interface that displays confirmed, declined and silent as three separate populations, each with its own attendance tendency, teaches the player to think like a planner.\n\nFinally, the seating plan itself is an assignment problem with social constraints, closer to matching theory than to inventory [10]. Who sits with whom affects satisfaction as much as whether everyone sits at all. This article focuses on capacity rather than assignment, but the two interact: a guarantee that produces exactly the right number of seats can still produce the wrong tables, splitting a family of eleven across a table of ten and a stranger's table of two empty chairs. Larger tables absorb forecast error more gracefully because their spare seats pool together, while smaller tables look more intimate and fail more visibly. The simulation's table-size comparison captures the capacity side of that trade; the assignment side is discussed as a design layer above it. The theoretical claim of this article is modest but firm: RSVP uncertainty is not noise around the real game of wedding planning. Priced through the guarantee and made visible through seating, it is one of the real games.\n\nA further theoretical thread is the distinction between risk that can be pooled and risk that cannot. Across a season of weddings, a planner's guarantee errors average out in the accounts, but a couple has exactly one wedding, and their memory of it does not average. This asymmetry between the repeat player and the one-shot client explains why couples often prefer guarantees that look statistically wasteful: they are buying insurance against a specific remembered humiliation, the photograph with three empty tables, or the aunt standing with her plate. Prospect theory predicts exactly this pattern [8], with losses relative to a reference point, the expected full room, weighing more heavily than equivalent gains. A game that models only expected cost will therefore misrepresent the client's utility, and the design should let couples differ in loss aversion, so that the same forecast supports different correct guarantees for different clients. The planner's expertise then includes eliciting which error the couple fears, a conversation no spreadsheet can have for them.\n\nInformation design matters as much as the underlying probabilities. Research on forecasting in organisations repeatedly shows that decision makers anchor on the most salient number presented to them. If the interface leads with the confirmed count, players will anchor there and treat silence as zero. If it leads with an expected attendance figure, players will anchor on the mean and ignore the spread. The honest presentation is a small distribution: confirmed, silent and declined populations, each with an attendance tendency, combined into a range of plausible attendance [11] with the guarantee marker movable along it. Players can then see, before committing, that guaranteeing at the confirmed count still leaves roughly a one-in-two chance of overflow plates and a small chance of a serious shortfall, and they can choose their position on that distribution deliberately. Good uncertainty interfaces do not remove the gamble; they make the gamble legible enough to be a decision rather than a surprise."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation models a single wedding with 180 invited guests, repeated 6,000 times per policy with a fixed random seed, 20261225 [12], so that every number in this article can be reproduced from the parameters stated here. Each invited guest first produces a reply outcome by the RSVP deadline. In the baseline condition, sixty-eight percent reply yes, eighteen percent reply no, and fourteen percent remain silent. Attendance then depends on the reply: confirmed guests attend with probability 0.93, so seven percent are no-shows; declined guests attend with probability 0.02, representing changed plans and plus-one confusion; silent guests attend with probability 0.35. These values are design parameters, not measurements from a real guest list, chosen so that the confirmed count and the actual count are close but not equal, and so that silence carries real weight. Under these parameters the expected confirmed count is about 122.4 and expected attendance about 123.3, a small average gap with meaningful variance around it.\n\nThe reminder campaign condition changes the reply distribution before the guarantee deadline. The planner spends staff time chasing silent guests, at a flat cost of 150 currency units per wedding, and the reply mix becomes seventy-four percent yes, twenty-two percent no, and four percent still silent. Attendance probabilities conditional on reply stay the same, which means the campaign both narrows uncertainty and raises expected attendance, because a guest converted from silence to a yes moves from a thirty-five percent attendance tendency to a ninety-three percent one. This is a deliberate modelling choice, discussed in the theoretical background: chasing replies is partly information and partly turnout production, and the simulation prices both effects together.\n\nAt the guarantee deadline, seven days before the wedding in the fiction of the game, the planner sets the catering guarantee as a percentage of the confirmed count. Six policies are compared: guaranteeing 90, 95, 100 and 105 percent of confirmed replies under baseline replies, and guaranteeing 97 and 100 percent after a reminder campaign. The guarantee is rounded to a whole number of covers. Catering cost is 85 currency units per guaranteed cover, plus 127.50 per attending guest above the guarantee, a fifty percent premium on overflow covers. Guests below the guarantee generate no refund: the wasted plates are paid for, which is the defining feature of a minimum guarantee [5][6].\n\nSeating is rented against the guarantee. In the main comparison, tables seat ten guests and cost 45 currency units each, rented in advance in the smallest number that seats the guaranteed count. If actual attendance exceeds the rented seats, extra tables are brought in at 110 currency units each, and each initially unseated guest carries a discomfort penalty of 20 currency units, representing the scramble, the standing around, and the couple noticing. Total cost per wedding is the sum of catering, table rental, extra tables, discomfort penalties and, where applicable, the reminder campaign cost. The simulation records mean total cost, mean wasted plates (guarantee above attendance), mean overflow plates (attendance above guarantee), mean initially unseated guests, mean tables rented, and the standard deviation of total cost as a measure of budget predictability.\n\nA secondary comparison varies table size under the exact-guarantee policy: tables of eight rented at 38 with extra tables at 95, tables of ten at 45 and 110, and tables of twelve at 52 and 125, recording total cost, unseated guests and empty seats. All policies are evaluated on the same underlying reply and attendance draws within each condition, so differences between policies reflect the policies themselves rather than sampling luck. The model is intentionally small [3][4]. It does not simulate menu choices, dietary requirements, weather, travel disruption or family politics, because its purpose is to isolate the guarantee decision. Where those richer systems would change the design conclusions, the discussion says so explicitly.\n\nSeveral modelling choices deserve explicit defence. Attendance probabilities are conditional on reply category rather than on guest identity, which keeps the model transparent at the cost of ignoring correlation: in reality, a family that decides not to travel removes five guests at once, fattening both tails of the attendance distribution. A production game should add bloc correlation for households and travel parties, because correlated absence is precisely what makes guarantee errors occasionally large rather than merely frequent. Similarly, the discomfort penalty is linear in unseated guests, while real social cost is probably convex: two standing guests are an anecdote, twenty are a scandal. The linear form is used here because it keeps the policy comparison interpretable, and because even the linear penalty is sufficient to move the optimum from the plate-only fractile up to the confirmed count. A convex penalty would push the optimum higher still, strengthening rather than weakening the article's central claim.\n\nThe reminder campaign is modelled as changing reply probabilities at fixed conditional attendance rates, which bundles two effects that a richer model would separate: revelation of existing intentions and genuine persuasion of the undecided. The bundling is deliberate for design purposes, because from the player's seat the campaign is a single purchasable action whose total effect on the room is what matters, and because separating the effects would require assumptions about latent intentions that the game cannot observe either. Sensitivity is nevertheless easy to state. If chasing replies revealed intentions without raising attendance at all, the campaign would be worth its staff cost whenever budget predictability matters, since the standard deviation of total cost falls from about 582 to about 525 in the modelled version. If it raised attendance even more strongly than modelled, its value would depend entirely on how the scoring system rewards turnout. Either way, the campaign is never a free accuracy upgrade, which is the design property this article recommends preserving.\n\nThe procedure followed a fixed protocol in five steps. First, the sample of simulated weddings was generated from the reply and attendance probabilities stated above, which served as the sole data source. Second, each guarantee policy was applied to the same sample so that the analysis could compare policies without sampling noise between them. Third, the selection criteria for the reported policies were coverage of both error directions and inclusion of the reminder campaign, with exclusion of policies that no planner would plausibly choose. Fourth, the analysis recorded cost, waste, overflow, unseated guests and cost variance for every policy. Fifth, a review step checked that the table-size comparison used identical draws to the main comparison, so that every contrast in the results traces to a design lever rather than to chance [12]."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The headline result is that honesty wins, but only just, and for instructive reasons. Guaranteeing exactly the confirmed count cost a mean of 11,282 currency units per wedding, with 1.26 wasted plates, 2.20 overflow plates and 0.75 initially unseated guests. Guaranteeing 95 percent of confirmed replies cost more, 11,470, despite wasting almost no plates, because the 7.09 overflow plates were bought at the premium price and 3.50 guests per wedding initially had no seat. Guaranteeing 90 percent was worse still at 11,858, with 13.18 overflow plates and 8.45 unseated guests: the planner saved on guaranteed plates and paid for the savings in premiums, extra tables and visible disorder. Guaranteeing 105 percent cost 11,541, buying calm at the price of 5.38 wasted plates. The cost curve is therefore U-shaped with its minimum near the confirmed count, which is exactly the shape a game needs: both directions of error are punished [3][5], neither extreme is dominant, and the player must reason about which error their couple can afford.\n\nWhy does the optimum sit at the confirmed count when plate economics alone favour guaranteeing low? Because attendance is not centred on the confirmed count in the way players assume. Mean confirmed replies were 122.3 and mean attendance 123.2, with attendance exceeding the confirmed count in about fifty-four percent of weddings. The silent fourteen percent of invitees, attending thirty-five percent of the time, contribute roughly nine expected guests, more than offsetting the roughly nine confirmed guests lost to no-shows, and the variance of the difference, a standard deviation of about 4.3 guests, means the guarantee is regularly wrong by a table's worth of people in one direction or the other. Attendance itself ranged from a fifth percentile of 113 to a ninety-fifth percentile of 133. A planner who guarantees 95 percent of confirmed replies is not being prudent; they are betting that silence means absence, and the simulation shows that bet losing money [8][9]. This is a teachable moment the interface should stage explicitly: show the silent guests, show their historical attendance tendency, and let the player discover that the unanswered invitations are a population, not a rounding error.\n\nThe reminder campaign produces the most interesting design trade. After chasing, mean confirmed replies rose to about 133.1 and mean attendance to about 127.1. Guaranteeing 97 percent of the chased count cost 11,812 in total, more than the baseline exact guarantee, but with only 0.15 unseated guests, 0.62 overflow plates, and a lower standard deviation of total cost, about 525 against 582. In other words, chasing replies bought predictability and a fuller, calmer room, at a higher total spend, because roughly four more guests actually came and had to be fed and seated. Cost per attending guest rose slightly, from about 91.6 to about 93.0. A naive game score that rewards only low cost would teach players never to chase replies, which is backwards: the couple usually wants their people there. The design lesson is that the score must separate budget discipline from turnout and calm. Reward the planner for cost per attending guest, for unseated guests near zero, and for attendance close to what the couple hoped for, and the reminder campaign becomes a genuine strategic choice: spend staff time and covers to convert uncertainty into presence.\n\nTable size is a quieter but real decision. Under the exact guarantee, tables of eight cost a mean of 11,314 with 0.92 unseated guests and 3.46 empty seats; tables of ten cost 11,282 with 0.75 unseated and 4.28 empty; tables of twelve cost 11,261 with 0.62 unseated and 5.17 empty. Larger tables pool spare seats, so forecast error is absorbed inside the room instead of spilling into extra rentals, but they leave more visibly empty chairs and force larger social groupings. In game terms, table size is a risk-pooling choice disguised as a furniture choice [10][11], and it interacts with the guarantee: a planner who guarantees low can partially insure with larger tables, while a planner who guarantees high can afford intimate small tables. The interface should let players feel that substitution, ideally by showing the floor plan filling and emptying as the guarantee slider moves.\n\nDifficulty and progression follow naturally from the parameters. Early weddings can have responsive guest lists, low silence, gentle overflow premiums and couples who forgive empty chairs. Later weddings can introduce destination guests whose attendance depends on travel, plus-ones who were never invited by name, family blocs that reply as a unit or not at all, and venues where extra tables physically cannot be added, converting unseated guests from a penalty into a hard failure. The guarantee deadline itself can become a negotiation: caterers who allow a later deadline, a wider tolerance band before premiums apply, or a guarantee that can be raised but not lowered, each change the shape of the bet. A skilled player should eventually be negotiating the contract, not just the number, which mirrors how experienced planners actually create value [6][7].\n\nSeveral failure modes should be designed against. If overflow premiums are too low, guaranteeing the minimum always wins and the decision collapses. If discomfort penalties are invisible, players will under-guarantee and never learn why couples are unhappy; the unseated guest must be seen standing, not just deducted. If silent guests are shown as a single grey number with no attendance tendency, players cannot reason and will guess. And if the reminder campaign is modelled as pure information with no turnout effect, it becomes a free accuracy upgrade rather than a trade. The simulation's parameters avoid these traps by construction, and the margins are wide enough that the qualitative lessons survive reasonable parameter changes: silence attends, premiums punish low guarantees, seating punishes them again, and chasing replies buys calm and company at a price.\n\nThere is also an emotional register that pure cost models miss. An empty chair at a wedding is not only a wasted plate; it can be the seat of a grandparent who could not travel, and a good planner handles the couple's feelings about the count as carefully as the count itself. A game that only optimises currency will feel cold. The design opportunity is to let the guarantee conversation be a scene: the couple sees the confirmed, silent and expected numbers, expresses whether they fear empty chairs or surprise guests more, and the player's recommendation, and its outcome, feeds reputation and referrals. The mathematics in this article is the skeleton; the couple's preferences are what make the same numbers feel like triumph or failure. That is why the guarantee belongs in the core loop of a wedding planner game rather than in a spreadsheet screen: it is where forecasting, money, furniture and feelings meet, seven days before the music starts.\n\nImplementation can stay lightweight while preserving every effect reported here. The guest list needs, per guest or per party, a reply state, an attendance tendency derived from relationship distance and travel burden, and a party identifier so that correlated attendance can be drawn together. The guarantee screen needs the three reply populations, the attendance distribution they imply, the caterer's premium schedule, and a floor plan preview that re-renders as the guarantee slider moves, showing tables, seats and the empty chairs that each choice risks. The wedding day itself needs a door sequence: guests arrive, confirmed guests mostly appear, silent guests appear often enough to be recognised as a pattern, and any shortfall of seats becomes a visible scramble with a short timer in which staff can drag in an extra table at a price. None of this requires simulating individual psychology [12] beyond reply state and tendency, yet the player will experience named people behaving in ways that feel personal, because the names are attached to the probabilities.\n\nScoring and reputation should remember the shape of the error, not only its size. A wedding that ran six guests over the guarantee with everyone seated within minutes is a story about a popular couple. A wedding that ran six under, with a visibly empty table in every photograph, is a story about a planner who overpromised the room. Referral systems in the game can encode that asymmetry, rewarding planners whose rooms looked full and calm even at slightly higher cost, and the simulation supports the encoding: the exact guarantee and the chased guarantee both keep unseated guests below one per wedding on average, while the aggressive low guarantees produce the standing-guest scenes that couples actually remember. Players optimising for reputation will therefore guarantee more honestly than players optimising for cost alone, and the tension between the two objectives is a durable source of interesting decisions across a career mode.\n\nThe mechanic also opens a negotiation layer with caterers that can carry late-game depth. Real banquet contracts vary in deadline, in the tolerance band within which the final count may move without premium, in whether the guarantee can be raised after the deadline, and in how overflow covers are priced. Each clause reshapes the bet. A wide tolerance band makes the guarantee nearly free to set honestly. A steep premium with a late deadline rewards planners who invest in chasing replies. A caterer who allows the guarantee to rise but not fall converts the decision into a one-way ratchet that favours starting low. Letting the player choose among caterers partly on these clauses, and eventually negotiate them with relationship capital, turns a forecasting problem into a contracting problem, which is where senior planners genuinely earn their fees. The simulation's single contract is the baseline from which those variations can be priced, clause by clause, using exactly the same Monte Carlo machinery.\n\nFinally, accessibility and tone deserve a sentence each. The numbers in this system are small, concrete and human-scaled, which makes the mechanic unusually teachable: players can be shown three reply piles, a slider, and a room, and understand the decision within one wedding [1][2]. And the tone can stay warm. The silent guest who arrives is not an enemy unit; they are an old friend who never found the reply card, and the game should greet them that way even as the kitchen fires an extra plate. Management games often treat uncertainty as hostility from the system. Wedding planning offers a gentler and more truthful version, in which uncertainty is mostly love, disorganisation and changed plans, and the planner's craft is to have a chair ready anyway.\n\nOne more interaction is worth stating because it connects the guarantee to the rest of a planner game's economy. Staff time is the resource the reminder campaign spends, and staff time is also what venue visits, vendor coordination and seating-plan revisions consume in the same final week. Pricing the chase at a flat 150 currency units is a simplification; in a full game it should compete for the same hours as every other last-week task, so that the decision becomes whether certainty about the count is worth more than a rehearsal, a final tasting or a rested team on the day. That competition is what prevents the campaign from becoming a button the player always presses. Likewise, the guarantee decision should arrive in the same week as final payments, when the couple's budget anxiety peaks, because the emotional context is part of why the decision is hard. Sequencing the deadline inside a crowded, expensive week is not decoration; it is what makes the player feel the trade-offs that the simulation prices in isolation."
+    },
+    {
+      "title": "Conclusion",
+      "text": "RSVP uncertainty earns its place in a wedding planner management game because it is a priced bet with a deadline, a visible room, and people on both sides of the error. The simulation of 6,000 weddings shows that guaranteeing exactly the confirmed count, at a mean cost of 11,282 currency units, beat guaranteeing 90, 95 or 105 percent of it, because silent guests attend often enough to offset no-shows and because seating capacity punishes underestimation a second time through extra tables and unseated guests. Chasing silent replies raised attendance to about 127, cut unseated guests to 0.15 and narrowed budget variance, at a higher total cost that reflects more guests being fed rather than inefficiency. Larger tables pooled forecast error at the price of emptier-looking rooms.\n\nThe design rules follow directly. Show confirmed, declined and silent guests as separate populations with their own attendance tendencies, never as a single expected number. Make the guarantee an explicit, irreversible choice at a deadline, with the premium for overflow and the waste from overguaranteeing both visible before the player commits. Rent seating against the guarantee and let the floor plan show what the bet looks like as furniture. Score budget discipline, turnout and calm separately, so that chasing replies is a strategy rather than a mistake. Scale difficulty through silence, bloc replies, travel-dependent attendance and venues that cannot absorb extra tables, and let advanced players negotiate the guarantee contract itself.\n\nA wedding is a forecast that walks through the door. Games about planning it should honour that structure: the planner cannot know the count, but can choose which errors to risk, what information to buy, and how the room will absorb being wrong. Modelled that way, the humble RSVP card becomes one of the richest small decisions in the management genre.\n\nFor designers building in this genre, the practical sequence is short. Implement reply states before implementing menus, because the count drives everything downstream. Price the guarantee with asymmetric error costs and a real deadline. Rent the room against the promise and show the floor plan while the player bets. Let chasing silence cost time and change turnout, not merely reveal a hidden number. Score cost, calm and company separately, and let couples differ in which error they fear. A game built on those rules will teach, through play, why experienced planners respect the silent pile of unanswered invitations, and why the most professional sentence in the profession might be the one spoken seven days before the wedding, when the number is finally locked and everyone agrees to live with the bet.\n\nThe broader lesson extends beyond weddings. Any management game built around a promised count, whether covers, seats, beds or places, can borrow this structure: separate the confirmed from the silent, price both directions of error differently, make capacity discrete and visible, and let information gathering change the world it measures. The wedding planner setting simply makes the structure impossible to ignore, because the forecast error arrives in formal wear, looking for its chair, while the couple watches. Designing for that moment, honestly and warmly, is how a small mechanic about reply cards becomes the decision players remember from the whole game.\n\nNone of this requires exotic technology or a large simulation budget. It requires respecting a small decision that real planners already treat with respect: a number promised to a kitchen, a room rented against that promise, and a pile of unanswered invitations that refuse to behave like zero. The evidence here is that the honest guarantee, informed by the silent guests rather than frightened of them, is both the cheapest policy on average and the calmest room on the day. Games that model that faithfully will not only be better simulations of wedding planning. They will give players a decision worth remembering, seven days before the music starts, when the count is locked and the chairs are waiting."
+    }
+  ],
+  "slug": "rsvp-uncertainty-catering-guarantee-seating-capacity-wedding-planner-management-game-design",
+  "tables": [
+    {
+      "caption": "Catering guarantee policies over 6,000 simulated weddings with 180 invited guests",
+      "rows": [
+        [
+          "Policy",
+          "Mean total cost",
+          "Wasted plates",
+          "Overflow plates",
+          "Unseated guests"
+        ],
+        [
+          "Guarantee 90% of confirmed",
+          11858,
+          0,
+          13.18,
+          8.45
+        ],
+        [
+          "Guarantee 95% of confirmed",
+          11470,
+          0.08,
+          7.09,
+          3.5
+        ],
+        [
+          "Guarantee 100% of confirmed",
+          11282,
+          1.26,
+          2.2,
+          0.75
+        ],
+        [
+          "Guarantee 105% of confirmed",
+          11541,
+          5.38,
+          0.25,
+          0.06
+        ],
+        [
+          "Reminder chase, guarantee 97%",
+          11812,
+          2.62,
+          0.62,
+          0.15
+        ],
+        [
+          "Reminder chase, guarantee 100%",
+          12089,
+          6.06,
+          0.06,
+          0.01
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Table size under an exact guarantee: risk pooling against empty chairs",
+      "rows": [
+        [
+          "Table size",
+          "Mean total cost",
+          "Unseated guests",
+          "Empty seats"
+        ],
+        [
+          8,
+          11314,
+          0.92,
+          3.46
+        ],
+        [
+          10,
+          11282,
+          0.75,
+          4.28
+        ],
+        [
+          12,
+          11261,
+          0.62,
+          5.17
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Design levers in the RSVP and guarantee system and what each one prices",
+      "rows": [
+        [
+          "Lever",
+          "Prices",
+          "Player response",
+          "Risk"
+        ],
+        [
+          "Guarantee level",
+          "Forecast error in both directions",
+          "Bet low, exact or high",
+          "Premiums or wasted plates"
+        ],
+        [
+          "Reminder campaign",
+          "Silence and turnout",
+          "Spend staff time chasing replies",
+          "More guests to feed and seat"
+        ],
+        [
+          "Table size",
+          "Seat pooling versus intimacy",
+          "Choose 8, 10 or 12 per table",
+          "Empty chairs or extra rentals"
+        ],
+        [
+          "Overflow premium",
+          "Caterer flexibility",
+          "Negotiate tolerance bands",
+          "Collapse of the decision if too low"
+        ]
+      ],
+      "source": "Interpretation of the simulation results in the Development and Discussion section."
+    }
+  ],
+  "title": "The silent guests still come: RSVP uncertainty, catering guarantees and seating capacity in wedding planner game design"
+}

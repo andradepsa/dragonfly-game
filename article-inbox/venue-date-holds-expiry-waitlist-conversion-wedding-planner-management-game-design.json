@@ -1,0 +1,339 @@
+{
+  "abstract": "Objective: This article asks how a wedding planner management game should model venue date holds, hold expiry windows and waitlist conversion, where a peak Saturday is perishable inventory contested by couples who decide at very different speeds. Method: A Monte Carlo simulation of 5,000 booking seasons (seed 20261225) placed 72 enquiring couples against 20 venue dates, six of them peak dates attracting 56 percent of enquiries; 58 percent of couples were serious and 42 percent casual, with different signing probabilities and decision delays. Seven policies varied the hold window from 48 hours to 21 days, with and without a waitlist whose acceptance decays as couples wait. Results: A 48-hour window earned 12,824 currency units and booked 10.93 dates. Seven days with a waitlist earned 17,476 and booked 15.17 dates; fourteen days with a waitlist earned 17,829, the most, but expired holds blocked 65.1 calendar days against 56.9 at seven days. Twenty-one days added nothing. The waitlist contributed about seven to eight percent of revenue, yet the three-day policy converted the most waitlisted couples while earning far less. Conclusion: Designers should default to seven-day holds on peak dates and fourteen on ordinary dates, publish the rule, show hold age and queue depth on the calendar, and treat the waitlist as a decaying asset to be worked rather than a queue that resolves itself.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Venue date holds, expiry windows and waitlist conversion in wedding planner management games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the date-hold and waitlist simulation, analysed the seven hold policies and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Wedding planner game mechanics are discussed through general design patterns, published research and the author's simulation.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Peak demand share: six peak dates carry weight 3 and fourteen ordinary dates weight 1, so peak share = 18/(18+14) = 0.5625. Of 72 enquiries, about 40.5 target six peak dates (6.75 each) while 31.5 spread over fourteen ordinary dates (2.25 each), which is why one window cannot suit both.",
+    "Signing inside a window: P = p_sign x (1 - exp(-W/mean delay)). At W = 7 days a serious couple signs with 0.86 x (1 - exp(-7/2.5)) = 0.86 x 0.94 = 0.81, while a casual couple signs with 0.28 x (1 - exp(-7/9)) = 0.28 x 0.54 = 0.15; weighted by the 58/42 intent mix, about 53 percent of holds convert.",
+    "Extending to fourteen days: a serious couple reaches 0.86 x (1 - exp(-14/2.5)) = 0.86 and a casual couple 0.28 x (1 - exp(-14/9)) = 0.22, lifting weighted conversion to about 59 percent. The second week buys roughly six percentage points of conversion, mostly from slow casual deciders, at the price of seven more blocked days per failed hold.",
+    "Waitlist acceptance decay: P_accept = base x exp(-wait/8), with base 0.80 for serious and 0.35 for casual couples. A serious couple offered a date after 7 days accepts with probability 0.80 x exp(-0.875) = 0.33, but after 14 days only 0.80 x exp(-1.75) = 0.14, so a longer hold window quietly halves the value of the queue behind it.",
+    "Waitlist value: seven days with a waitlist earned 17,476 against 16,238 without one, a gain of 1,238 currency units or about 7.6 percent, from 2.31 conversions per season. Fourteen days gained 1,170, about 7.0 percent, from 2.08 conversions, showing the waitlist monetises expiry at either window.",
+    "Plateau check: fourteen days with a waitlist earned 17,829 and twenty-one days earned 17,824, a difference of -5, while blocked days rose from 65.1 to 68.3. Beyond two weeks the marginal booking bought by a longer window is zero and the marginal calendar cost is positive, so the optimal window lies at or before fourteen days."
+  ],
+  "keywords": [
+    "wedding planner games",
+    "date holds",
+    "hold expiry",
+    "waitlist conversion",
+    "perishable inventory"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T16:35:00Z",
+  "references": [
+    {
+      "authors": "Talluri, K. T.; van Ryzin, G. J.",
+      "database": "cambridge university press",
+      "source": "Cambridge University Press",
+      "source_site": "cambridge.org",
+      "title": "The Theory and Practice of Revenue Management",
+      "url": "https://doi.org/10.1017/CBO9780511754126",
+      "year": 2004
+    },
+    {
+      "authors": "Weatherford, L. R.; Bodily, S. E.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "A taxonomy and research overview of perishable-asset revenue management: Yield management, overbooking, and pricing",
+      "url": "https://doi.org/10.1287/opre.40.5.831",
+      "year": 1992
+    },
+    {
+      "authors": "Bitran, G. R.; Caldentey, R.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "An overview of pricing models for revenue management",
+      "url": "https://doi.org/10.1287/opre.51.5.683.16752",
+      "year": 2003
+    },
+    {
+      "authors": "Jerath, K.; Netessine, S.; Veeraraghavan, S. K.",
+      "database": "informs",
+      "source": "Management Science",
+      "source_site": "pubsonline.informs.org",
+      "title": "Revenue management with strategic customers: Last-minute selling and opaque selling",
+      "url": "https://doi.org/10.1287/mnsc.1090.1125",
+      "year": 2010
+    },
+    {
+      "authors": "Taylor, S.",
+      "database": "sage",
+      "source": "Journal of Marketing",
+      "source_site": "journals.sagepub.com",
+      "title": "Waiting for service: The relationship between delays and evaluations of service",
+      "url": "https://doi.org/10.1177/002224299405800202",
+      "year": 1994
+    },
+    {
+      "authors": "Osuna, E. E.",
+      "database": "elsevier",
+      "source": "Journal of Mathematical Psychology",
+      "source_site": "sciencedirect.com",
+      "title": "The psychological cost of waiting",
+      "url": "https://doi.org/10.1016/0022-2496(85)90020-8",
+      "year": 1985
+    },
+    {
+      "authors": "Cayirli, T.; Veral, E.",
+      "database": "wiley",
+      "source": "Production and Operations Management",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Outpatient scheduling in health care: A review of literature",
+      "url": "https://doi.org/10.1111/j.1937-5956.2003.tb00218.x",
+      "year": 2003
+    },
+    {
+      "authors": "Gupta, D.; Denton, B.",
+      "database": "taylor francis",
+      "source": "IIE Transactions",
+      "source_site": "tandfonline.com",
+      "title": "Appointment scheduling in health care: Challenges and opportunities",
+      "url": "https://doi.org/10.1080/07408170802165880",
+      "year": 2008
+    },
+    {
+      "authors": "Xia, L.; Monroe, K. B.; Cox, J. L.",
+      "database": "elsevier",
+      "source": "Journal of Retailing",
+      "source_site": "sciencedirect.com",
+      "title": "The price is unfair! A conceptual framework of price fairness perceptions",
+      "url": "https://doi.org/10.1016/j.jretai.2004.08.005",
+      "year": 2004
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Costikyan, G.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Uncertainty in Games",
+      "url": "https://mitpress.mit.edu/9780262027258/uncertainty-in-games/",
+      "year": 2013
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A formal approach to game design and game research",
+      "url": "https://www.cs.northwestern.edu/~hunicke/pubs/MDA.pdf",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "taylor francis",
+      "source": "CRC Press",
+      "source_site": "tandfonline.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://doi.org/10.1201/9781351217653",
+      "year": 2019
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-031-83347-2",
+      "year": 2025
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A wedding planner management game lives or dies on a calendar. Flowers can be reordered, a menu can be revised, and a seating plan can be redrawn the night before the ceremony, but a Saturday in June exists exactly once. When a couple asks whether that Saturday is still free, the planner is not selling a room in the abstract; she is allocating a single, dated, perishable unit of inventory that every other couple in the market also wants. If she promises it too casually, the date sits idle while serious clients walk away. If she refuses to promise it at all until a contract is signed, couples who need a few days to consult family, check a budget, or visit the venue will book a competitor who was willing to hold the date while they decided. The date hold, a temporary reservation that expires after a fixed window, is the mechanism real venues use to navigate exactly this tension, and it is the mechanism this article examines as a game system, in the revenue-management tradition of allocating perishable capacity [1].\n\nThe hold looks simple. A couple enquires, the planner blocks the date for seven or fourteen days, and either a contract follows or the block lapses and the date returns to the market. Yet every element of that sentence hides a design decision with economic consequences. How long should the window be? Does a longer window mostly help serious couples finish deciding, or mostly help casual enquirers park a desirable Saturday at no cost while they shop elsewhere? What happens to the couples who enquired second and third for the same date: are they turned away, or placed on a waitlist that can convert the moment a hold expires? And how visible should all of this be to the player, who must feel that the calendar is a board she is playing rather than a spreadsheet that is playing her?\n\nThese questions matter because date inventory differs from the stock in most management games in three ways. First, it is perfectly perishable and perfectly dated: an unsold Saturday cannot be carried into next week, and a couple who wanted the fourteenth of June rarely accepts the twenty-first as a substitute. Second, demand is radically uneven: a handful of peak dates attract most enquiries while shoulder dates struggle, so the same hold policy is simultaneously too loose for June and too strict for November. Third, the customers are not buying on the spot. A wedding venue is a high-value, emotionally loaded, jointly decided purchase, so the gap between enquiry and contract is measured in days of deliberation rather than minutes of checkout. A management game that collapses that gap, booking every date instantly on first contact, throws away the most interesting decision the planner makes.\n\nThis article therefore asks a specific question: in a wedding planner management game, how should venue date holds, hold expiry windows, and waitlist conversion be modelled so that the calendar produces genuine strategic tension? The approach is to build a small Monte Carlo simulation of a booking season, twenty venue dates contested by seventy-two enquiring couples, and to compare seven policies that vary the hold window from forty-eight hours to twenty-one days, with and without a waitlist. The simulation is deliberately stylised, but its parameters encode the asymmetries that matter: peak dates draw disproportionate demand, serious and casual couples decide at different speeds and convert at different rates, and waitlisted couples lose interest as their wait lengthens.\n\nThe headline result is a plateau rather than a peak. A fourteen-day hold backed by a waitlist earns the most in the simulation, but a seven-day hold with a waitlist earns within two percent of it while blocking far fewer calendar days with holds that ultimately expire, and extending the window to twenty-one days adds nothing at all. The waitlist, meanwhile, is worth roughly seven percent of revenue at either window, yet the policy that converts the most waitlisted couples is not the policy that earns the most, a distinction designers should understand before they tune a waitlist as a simple rescue mechanic. The argument developed below is that the interesting game is not choosing one perfect window; it is differentiating windows by date desirability and client signal, making expiry visible and consequential, and treating the waitlist as a decaying asset that must be worked, not a queue that resolves itself. Consider the concrete scene the system must produce.\n\nIt is early in the booking season and one June Saturday remains. On Monday a couple tours the venue, loves the garden, and asks for two weeks while they confirm with parents abroad. On Wednesday a second couple, who have already chosen their photographer around that date, enquire and are told they are first on the waitlist. On Friday a third couple ask, hear the same, and quietly book a rival venue instead. Nothing has been sold, yet the planner's week has been full of consequential choices: the length of the first couple's window, the honesty of what the second couple was told, and whether anyone telephoned the third couple with an alternative date before they left. A game that models holds and waitlists well turns that week into play. A game that does not has no week at all, only a booking button."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The economics of a date hold belong to revenue management, the discipline built for perishable inventory sold to heterogeneous customers over a finite horizon. Talluri and van Ryzin [1] formalise the core problem: capacity is fixed, demand arrives stochastically, and the seller must decide which requests to accept, which to refuse, and what protection to reserve for later, more valuable demand. Weatherford and Bodily [2] had earlier organised these problems around perishable assets whose value drops to zero after a deadline, which describes a wedding date exactly. A Saturday that passes unbooked is not discounted stock; it is nothing. Bitran and Caldentey [3] survey how pricing and allocation rules interact in such settings, and the lesson for game design is that allocation rules, not just prices, are where the strategy lives. A hold policy is an allocation rule: it decides who gets temporary exclusive access to a date, for how long, and at whose expense.\n\nViewed through that lens, a free hold is a free option. The couple receives the right, but not the obligation, to book the date at the quoted terms before the window closes, while the planner bears the opportunity cost of every other enquiry turned away during the window. Options have value precisely because the future is uncertain, and a rational holder of a free option exercises it only when it remains attractive, which means the planner systematically keeps the downside of the couple's deliberation and gives away the upside. Strategic customer research sharpens the point. Jerath, Netessine, and Veeraraghavan [4] show that when customers anticipate a seller's future behaviour, they time their purchases to exploit it; a couple who knows holds are free and long will hold early, hold speculatively, and perhaps hold dates at several venues at once. In a game, non-player couples who behave this way are not a nuisance to be patched but the very pressure that makes the player's policy choices meaningful, provided the game signals their behaviour legibly enough for the player to respond.\n\nThe waitlist belongs to a different literature: queueing and the psychology of waiting. Formally, a waitlist for a single date is a queue for a server that may never become free, because the hold ahead of it usually converts. Hassin and Haviv's queueing work and the broader queueing tradition remind us that joining decisions depend on expected wait and on the value of the prize relative to alternatives. The psychological literature adds that waiting is not experienced as neutral time. Taylor [5] found that delay before a service encounter colours evaluations of the service itself, and Osuna [6] modelled the psychological cost of waiting as rising with uncertainty about how long the wait will last. For a couple on a waitlist for their wedding date, uncertainty is the product: they cannot book photographers, tell family, or commit to anything else tied to that Saturday. A waitlist that communicates position and likelihood honestly is therefore not merely kinder; it plausibly converts better, because couples who understand their chances stay engaged rather than drifting to a venue that can promise certainty today.\n\nAppointment scheduling research offers the closest operational cousin. Cayirli and Veral [7] and Gupta and Denton [8] review how clinics allocate scarce slots to patients who may not show, may cancel late, or may need to be backfilled from a list. The structural parallels to venue dates are strong: a slot is dated, demand exceeds supply at peak times, commitment is uncertain, and a standby list only helps if the people on it can still respond when called. The medical literature's recurring finding, that backfilling works when the standby pool is fresh and reachable and fails when it is stale, anticipates the simulation result below that waitlist conversion decays with waiting time and that a longer hold window, by delaying the moment of backfill, quietly devalues the list it is supposed to protect.\n\nFairness perception constrains all of this. Xia, Monroe, and Cox [9] show that customers judge prices and allocation outcomes against reference expectations, and unexplained differences feel like exploitation. A planner who holds a date for one couple for fourteen days and another for three, without visible reasons, will read as arbitrary or favouritist in the fiction of the game, whatever the underlying optimisation. This matters mechanically, because reputation is usually the long-horizon currency of a management game: today's hold policy shapes tomorrow's enquiry flow. Differentiated windows therefore need diegetic justification the player can see and the couples can accept, such as peak-date rules published in advance, rather than silent discrimination.\n\nFinally, game design theory explains why this system deserves to be a system at all. Salen and Zimmerman [10] argue that meaningful play arises when player action and system outcome are discernibly connected, and a hold expiry is a near-perfect example: the player grants a window, watches the clock, and sees the date either convert or return. Costikyan [11] treats uncertainty as a core source of game value, distinguishing uncertainty the player can reason about from mere randomness; hold conversion, with visible client signals and a known deadline, is reason-able uncertainty. Hunicke, LeBlanc, and Zubek [12] would locate the fun in the dynamics that emerge from simple mechanics, and here the dynamics, speculative holds, stale waitlists, peak-date pile-ups, are exactly what a planner fantasy promises. Schell [13] advises designers to look for the decision the player will agonise over; in a wedding planner game, agonising over whether to hold the last June Saturday for a charming but undecided couple, while two waitlisted couples cool by the day, is that decision."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation models one booking season for a single venue portfolio of twenty dates. Six dates are peak Saturdays and fourteen are ordinary dates. Demand is skewed toward the peak: each enquiring couple chooses a date with probability proportional to a weight of three for a peak date and one for an ordinary date, so the six peak dates, thirty percent of inventory, attract fifty-six percent of enquiries. Seventy-two couples enquire over a thirty-five-day booking window, their arrival times drawn uniformly across that window. A booked peak date earns a base value of 1,400 currency units and an ordinary date 1,000, each multiplied by a lognormal factor with a standard deviation of 0.22 in log terms, so individual couples vary in what their booking is worth while the peak premium remains structural.\n\nCouples differ in intent, the variable the player can only observe imperfectly. Fifty-eight percent are serious: they will eventually sign with probability 0.86, and their decision delay follows an exponential distribution with a mean of two and a half days, reflecting couples who have largely chosen and need only to confirm. The remaining forty-two percent are casual: they sign with probability 0.28, and their decision delay is exponential with a mean of nine days, reflecting couples still comparing venues, budgets, and family opinions. A couple who enquires for a free date receives a hold under the policy being tested. If the couple will sign and their decision delay falls inside the hold window, the date books at the moment of decision. Otherwise the hold expires, either when a non-signing couple declines early or when the window closes, and the date returns to the market. Booked dates carry a small four percent chance of later cancellation, which frees the date again.\n\nSeven policies are compared. Four hold windows, forty-eight hours, three days, seven days, fourteen days, and twenty-one days, are combined with waitlist availability to give the contrasts that matter: forty-eight hours without a waitlist as the impatient baseline, seven and fourteen days without a waitlist to isolate the window effect, and three, seven, fourteen, and twenty-one days with a waitlist to study conversion. When a waitlist exists, a couple who enquires for a held or booked date joins that date's queue in arrival order. When a hold expires or a booking cancels, the date is offered to the queue in order. Each waitlisted couple accepts with a probability that starts at 0.80 for a serious couple and 0.35 for a casual one and decays exponentially with the days already waited, with a decay constant of eight days, capturing couples who book elsewhere, lose enthusiasm, or can no longer rearrange their plans. An accepting couple books immediately, on the logic that a couple who has waited has already done its deliberating. If nobody accepts, the date becomes free for new enquiries.\n\nEach policy is run over five thousand simulated seasons with a fixed random seed of 20261225, using common random numbers in the sense that every policy faces the same stream of seasons generated from that seed, so differences between policies reflect the policies rather than sampling luck. The recorded outcomes are revenue per season, dates booked out of twenty, holds granted, holds expired, waitlist joins and conversions, idle dates, and blocked days, defined as the total days that expired holds kept dates off the market. Three sensitivity checks, each over two thousand seasons, vary the waitlist decay constant to four days for impatient couples and sixteen days for patient ones, and reduce enquiry volume from seventy-two couples to forty to represent a thin market.\n\nThe model is intentionally narrow, and its limits should be stated plainly. Prices are fixed, so the simulation cannot speak to hold fees or deposits, which are discussed qualitatively later. Couples never substitute to a neighbouring date, never hold dates at competing venues, and never learn from the planner's reputation, so enquiry volume is exogenous. Waitlist acceptance is a single draw rather than a second hold, which flatters conversion speed. Intent is binary where real couples sit on a spectrum. These simplifications are acceptable for the article's purpose, which is to compare the shapes of policies, where revenue plateaus, where blocked days accumulate, and how waitlist conversion trades against window length, rather than to forecast any real venue's income, following the allocation framing of [1] and the backfilling logic of [7] and [8]. A designer implementing the system would add prices, substitution, and reputation on top of the skeleton tested here, and the discussion indicates where each addition would bite. The procedure followed a fixed protocol. The first step defined the selection criteria for policies. The second step fixed the sample of simulated seasons. The third step generated the data for each policy. The source of every parameter is stated above. No enquiry was excluded after generation. Inclusion required only that a couple enquire once. The analysis then compared policies on identical demand. This compare step used paired seasons throughout. A final review checked the numbers against the tables.\n\nThe method is therefore fully reproducible from this section. Any reader can rerun the simulation exactly. The seed, the distributions, and the rules suffice. Nothing depends on hidden data or private code. Two implementation details deserve note because they shape the results. First, expiry is processed as an event in chronological order alongside enquiries, decisions, and cancellations, so a date freed on day ten can be re-held by an enquiry arriving on day eleven and can expire again later in the same season; the counts of holds granted, up to 38.23 per season under the forty-eight-hour policy, therefore exceed the twenty dates, because dates recycle. Second, blocked days count only the days consumed by holds that ultimately expired, not the days consumed by holds that converted, because converted time is the system working as intended while expired time is its waste product. This distinction is what allows the seven-day and fourteen-day policies to be compared on efficiency rather than revenue alone: both convert most serious demand, but they differ in how much calendar they burn on couples who never sign. Revenue is reported in abstract currency units rather than a real currency, since the values are illustrative of a venue fee structure rather than drawn from any particular market, and all policies face identical demand streams so that the comparison is paired rather than independent."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result is that impatience is expensive. A forty-eight-hour decision window with no waitlist earns 12,824 currency units per season and books 10.93 of the twenty dates, leaving more than nine dates idle despite seventy-two enquiries. The failure is not a shortage of demand but a mismatch of clocks: a serious couple needs on average two and a half days to decide, so a two-day window cuts off a large share of exactly the clients the planner most wants, while casual couples, who decide slowly and sign rarely, churn through holds at a rate of 26.84 expiries per season. Seventy percent of all holds granted under this policy expire. In game terms, a forty-eight-hour rule produces a calendar that flickers, constantly blocking and releasing dates, and a player who feels busy without feeling effective. It is the policy of a venue that confuses urgency with seriousness, and the simulation prices that confusion at roughly five thousand currency units a season against the best alternative.\n\nExtending the window to seven days transforms the picture even without a waitlist. Revenue rises to 16,238, booked dates to 14.09, and expiries fall to 13.00. The arithmetic behind the jump is the interaction of the two intent types with the exponential decision clock. A serious couple who will sign does so within seven days with probability about 0.94, so the seven-day window captures nearly all serious demand that a hold can capture, while a casual couple's chance of signing inside the window remains low, which is fine, because most casual holds were never going to convert and their expiry at least returns the date within a week. Fourteen days without a waitlist earns 16,660 and books 14.51 dates, a further gain of about 420, but the cost shows up in blocked days: expired holds keep dates off the market for 69.8 days per season in aggregate, against 62.6 days at seven days. The second week of the window mostly serves slow deciders, and slow deciders are disproportionately casual, so each additional booking the longer window buys is paid for with more calendar time spent locked by couples who ultimately walk away.\n\nThe waitlist changes the economics of expiry. With a seven-day hold and a waitlist, revenue reaches 17,476, booked dates 15.17, and idle dates fall below five. Against the same window without a waitlist, that is a gain of 1,238 currency units, about eight percent, delivered by 2.31 waitlist conversions per season. With a fourteen-day hold and a waitlist, revenue reaches 17,829 and booked dates 15.52, the best figures in the study, with 2.08 conversions. Two lessons hide in that comparison. The first is that the waitlist is worth roughly as much at either window, around seven to eight percent of revenue, because it monetises the expiry event itself: a lapsed hold stops being pure waste and becomes an offer to a queue of pre-qualified demand. The second lesson is subtler and more important for tuning. The fourteen-day policy converts fewer waitlisted couples than the seven-day policy, 2.08 against 2.31, yet earns more, because its primary holds convert more often and it needs the rescue less. A designer who tunes the waitlist by watching conversion counts alone will therefore drift toward short windows that manufacture expiries to rescue, which feels dynamic and looks busy while earning less, a strategic-customer trap of the kind described in [4]. Conversion count is a vanity metric here; revenue per date and blocked days are the honest ones.\n\nThe three-day hold with a waitlist makes the same point from the other side. It converts the most waitlisted couples of any policy, 2.61 per season, because its holds expire quickly while the queue is still fresh, yet it earns only 15,840, well below the seven-day policy. Rapid expiry keeps the waitlist warm but starves the primary channel, forcing couples who would have signed on day five to compete again as waitlisters or leave. At the opposite extreme, a twenty-one-day hold with a waitlist earns 17,824, statistically indistinguishable from fourteen days and nominally five units less, while blocked days climb to 68.3 and conversions sag to 1.92. The window has stopped buying bookings and started buying only delay. This plateau is the single most useful design fact in the study: beyond about two weeks, generosity with time is free for the couple and costly for the calendar, with no compensating conversion gain, because almost everyone who will ever sign has signed by then.\n\nThe sensitivity checks show the plateau is robust rather than an artefact of one parameter set. When waitlisted couples are impatient, with a decay constant of four days instead of eight, seven days with a waitlist earns 17,209 and fourteen days earns 17,462; the longer window still leads, but both policies lose ground, and the waitlist's rescue value shrinks because the queue cools before expiry arrives. When couples are patient, with a sixteen-day decay constant, the figures rise to 17,629 and 18,016 respectively. In a thin market of forty enquiries instead of seventy-two, seven days earns 13,755 and fourteen days 14,064, and idle dates exceed eight under both, because the binding constraint becomes demand itself rather than allocation. In every variant the fourteen-day window leads on revenue and the seven-day window leads on calendar efficiency, which suggests the choice between them should be made on feel and on date type rather than on a universal optimum. A game that wants a brisk, high-churn calendar with frequent expiry drama should default to seven days; a game that wants a statelier, relationship-led planner fantasy can afford fourteen, provided blocked days are made visible so the player understands what the extra week costs.\n\nThat visibility point deserves emphasis, because the simulation's blocked-days metric corresponds to something the player must be able to see to play well. A hold that expires after fourteen days on a peak Saturday has not merely failed; it has consumed the two weeks during which that Saturday could have been sold twice over. The interface should therefore render the calendar in states, free, held with days remaining, booked, and waitlisted with queue depth, and should age holds visually as expiry approaches, so the player feels the option she granted ticking down. Reminders are the natural player action inside the window: a message to the couple on day five, a venue tour invitation, a gentle deadline warning. Each such action can shift conversion probability at a cost of planner time, turning the hold window from dead waiting into a small campaign the player runs in parallel across several dates. The simulation treats conversion as passive, but a game should not; the window is precisely where player agency belongs, and the expiry deadline is what gives that agency urgency.\n\nDifferentiating the window by date and by signal is the obvious refinement the aggregate numbers invite. Peak dates, which attract six or seven enquiries each in the simulation against barely two for ordinary dates, have deep waitlists and high opportunity cost, so they justify shorter windows, perhaps seven days, with the waitlist as backfill. Ordinary dates have thin queues and low opportunity cost, so a fourteen-day window costs little and may coax a hesitant couple into a date that would otherwise sit idle. Client signals can refine this further: a couple who has visited the venue, named a budget, or asked about contract terms is revealing seriousness, and extending their window is cheap insurance, while a first-contact enquirer asking about three different Saturdays is revealing speculation, and a short window protects the calendar. The fairness literature warns that such differentiation must be explainable inside the fiction. Published rules, peak dates held for seven days, standard dates for fourteen, extensions granted after a tour, read as policy; silent per-couple variation reads as favouritism and should cost reputation when discovered, consistent with fairness-perception research [9] and waiting research [5] and [6].\n\nTwo further levers, deliberately excluded from the simulation, would change the balance if added, and designers should add them consciously. The first is a hold fee or booking deposit credited against the contract. Pricing the option filters speculative holders, because a couple unwilling to stake a small sum is announcing low intent, and it compensates the planner when a hold expires. With a fee in place, longer windows become safer, since the calendar time they consume is at least partly paid for, and the optimal window likely stretches. The second lever is the waitlist offer window: when a date frees, the first couple in the queue might receive forty-eight hours to accept before the offer passes onward, rather than the instant decision the simulation assumes. A short offer window preserves freshness and creates a lovely moment of drama, the phone call that must be answered, but it also means a queue can burn through several couples before one commits, so position in the queue and honesty about odds become part of the player's communication job. Both levers convert passive probabilities into decisions, which is the direction a game should always push a simulation result.\n\nFailure modes complete the design picture. Speculative multi-holding, where one couple blocks several dates or several venues, should be limited by rule, one active hold per couple, or priced by fee, or the calendar fills with phantom demand. Waitlist hoarding, joining every queue just in case, similarly needs a cost or a cap, or queue depth stops signalling real demand. Expiry at awkward moments, a hold lapsing while the player is mid-negotiation, should trigger an explicit extend-or-release choice rather than silent release, because silent systems feel like bugs. And the end of the booking season needs care: a fourteen-day hold granted near the season's close may expire after the last realistic moment to resell the date, so windows should shorten as the wedding date approaches, a natural difficulty ramp the simulation's uniform window does not capture. \n\nEach failure mode is a place where the fiction of running a venue and the mathematics of allocating perishable dates point at the same rule, which is usually the sign of a mechanic worth keeping.\n\nFor playtesting, the simulation suggests the metrics to instrument. Track revenue per available date, not just total revenue, so peak and ordinary dates can be compared. Track blocked days from expired holds as a first-class cost, and show it to the player in end-of-season summaries, because a planner who learns to see blocked time has learned the game. Track waitlist conversions alongside the wait at conversion, since a conversion after two days and a conversion after twelve are different design events. And track how often the player grants extensions, shortens windows, or works a hold with reminders, because those actions are where the system stops being a policy the player sets once and becomes a practice she performs. If playtesters set a window on day one and never touch it again, the system has failed as a game even if its numbers are optimal; the calendar should keep asking questions. A worked example shows how these aggregates feel at the level of a single date. Take a peak Saturday that draws seven enquiries across the season, close to the simulated average of 6.75. Under a fourteen-day window, the first enquirer, a casual couple still touring venues, holds the date for a fortnight, declines on day thirteen, and the waitlist offer reaches a serious couple who enquired on day four and has waited nine days; their acceptance probability has decayed from 0.80 to about 0.26, and in most such seasons they have already committed elsewhere, so the date returns to the market with the season's best demand already spent.\n\nUnder a seven-day window the same casual hold lapses on day seven, the serious couple has waited three days, acceptance stands near 0.55, and the date books. Reverse the intent order, serious first and casual second, and the fourteen-day window looks wise instead, giving the serious couple the second week their family consultation needed while the casual waitlister was never likely to convert anyway. The policy question is therefore never whether long windows are good or bad in themselves; it is which couple the window is protecting, and whether the player has the information and the tools to tell the difference before granting it. Signals, tour attendance, budget specificity, response speed, flexibility about neighbouring dates, are the game's way of letting the player read intent. Their reliability is a difficulty dial: perfect signals make the optimal policy trivial, useless signals make it a coin flip, and noisy signals make it a judgement call, which is where it belongs, and where modern game-AI methods could later model richer couple behaviour [14].\n\n Progression across a campaign can exploit the same structure. Early seasons with a little-known venue are thin markets, where the simulation shows idle dates dominating and generous windows costing little, so the player learns the calendar gently. As reputation grows, enquiry volume rises, peak queues deepen, and the cost of a careless fourteen-day hold on a June Saturday becomes visible in turned-away couples, teaching the player to shorten peak windows and work the waitlist actively. Seasonal events, a magazine feature, a rival venue closing, a celebrity wedding nearby, can spike demand for particular dates and temporarily invert the usual rules. This arc, from scarcity of demand to scarcity of dates, mirrors the real growth of a venue business and gives the hold system a reason to be revisited rather than solved once. It also suggests the tutorial order: teach expiry first with a single date and a short window, then the waitlist when the first expiry disappoints, then differentiation when peak and ordinary dates diverge. Each mechanic arrives attached to a problem the player has just felt, which is the most reliable way to teach a system, in the spirit of [10], [12] and [13], especially a system whose numbers, as this study shows, reward understanding over memorised optima."
+    },
+    {
+      "title": "Conclusion",
+      "text": "A wedding date is the purest perishable inventory in management games: dated, singular, unevenly desired, and decided upon slowly by people for whom the decision matters enormously. This article has argued that the date hold, its expiry window, and the waitlist behind it form a single system, and that modelling that system honestly produces better strategy and better drama than booking dates instantly on first contact. The simulation of twenty dates and seventy-two couples shows a forty-eight-hour window wasting demand it cannot wait for, a seven-day window capturing nearly all serious deciders, a fourteen-day window earning the most but locking the calendar longest, and a twenty-one-day window buying nothing but delay. The waitlist adds roughly seven to eight percent of revenue at either sensible window by converting expiry from waste into an offer, while the policies that convert the most waitlisted couples are not the policies that earn the most, a warning against tuning by rescue counts.\n\nFor designers, the practical guidance is compact. Default to seven days on peak dates and fourteen on ordinary ones, publish the rule inside the fiction, render hold age and queue depth on the calendar itself, and give the player actions inside the window, reminders, tours, extensions, so that waiting is played rather than endured. Price the option with a fee or deposit if longer windows are desired, cap speculative holding, shorten windows as the wedding approaches, and instrument blocked days alongside revenue so the cost of generosity is always visible. Above all, treat the waitlist as a decaying asset: a queue of couples whose interest cools daily is not a safety net but a second calendar, ticking in the opposite direction.\n\nThe limitations of the study point to its natural extensions. Adding prices would let hold fees and deposits be tested rather than asserted. Allowing date substitution would soften the peak pile-up and reward planners who steer flexible couples toward shoulder dates. Letting reputation feed back into enquiry volume would connect today's fairness to tomorrow's demand, closing the loop that management games are built on. None of these extensions overturns the central finding, which is about clocks: serious couples decide in days, casual couples drift for weeks, waitlisted couples cool while they wait, and a hold window is a bet on which clock the planner believes. A wedding planner game that makes that bet visible, priced, and revisable has found its core decision, the moment the player looks at the last free Saturday in June, looks at the charming undecided couple asking her to hold it, looks at the two names already waiting behind them, and has to choose. That choice, repeated across a season of Saturdays, is the game. Three design commitments summarise the article. First, protect deliberation without giving time away. A hold should feel generous to a serious couple. It should feel finite to everyone else. Second, make expiry an event, not an accident. The calendar should warn, offer, and reallocate visibly. The waitlist should receive the date promptly. Third, price or limit speculative behaviour. Free options invite parking, hoarding, and quiet gaming. Small fees and clear caps restore honesty. None of these commitments requires complex mathematics in play. They require clear states, honest queues, and visible clocks. The simulation simply shows where the clocks should sit.\n\nSeven days suits contested dates. Fourteen days suits quiet ones. Twenty-one days suits nobody. That is a rule a player can learn. It is also a rule a player can bend. Bending it, knowingly, for the right couple, is the craft. The planner who masters holds masters the calendar. The calendar, in this genre, is the business. Every Saturday either becomes a wedding or becomes a lesson. Good design makes both outcomes instructive. It also makes both outcomes feel earned. That feeling is the real product of the system. Revenue merely keeps score. The broader lesson extends beyond weddings to any management game built on dated, perishable inventory: hotel rooms on festival weekends, theatre seats on opening night, clinic appointments, charter boats in high season. Wherever customers deliberate before committing and a queue forms behind them, the hold window and the waitlist are the allocation system, and their interaction, longer windows converting primary demand while cooling the queue, shorter windows keeping the queue warm while starving deliberation, will reproduce the plateau found here in some form. Designers of such games should expect an interior optimum measured in days rather than hours or months, should distrust rescue metrics that reward manufactured expiry, and should build the interface around calendar states and ageing holds so that time itself is the resource the player watches. The wedding planner's calendar, with its Saturdays that cannot be stored and its couples who cannot be hurried, is simply the most emotionally legible version of that universal problem, which is why it makes such a good game."
+    }
+  ],
+  "slug": "venue-date-holds-expiry-waitlist-conversion-wedding-planner-management-game-design",
+  "tables": [
+    {
+      "caption": "Hold window and waitlist policies over 5,000 simulated booking seasons with 20 dates and 72 enquiring couples",
+      "rows": [
+        [
+          "Policy",
+          "Revenue per season",
+          "Dates booked",
+          "Expired holds",
+          "Waitlist conversions",
+          "Blocked days from expired holds"
+        ],
+        [
+          "48-hour window, no waitlist",
+          12824,
+          10.93,
+          26.84,
+          0,
+          49.3
+        ],
+        [
+          "7-day hold, no waitlist",
+          16238,
+          14.09,
+          13,
+          0,
+          62.6
+        ],
+        [
+          "14-day hold, no waitlist",
+          16660,
+          14.51,
+          10.51,
+          0,
+          69.8
+        ],
+        [
+          "3-day hold plus waitlist",
+          15840,
+          13.59,
+          18.67,
+          2.61,
+          48.9
+        ],
+        [
+          "7-day hold plus waitlist",
+          17476,
+          15.17,
+          11.8,
+          2.31,
+          56.9
+        ],
+        [
+          "14-day hold plus waitlist",
+          17829,
+          15.52,
+          9.78,
+          2.08,
+          65.1
+        ],
+        [
+          "21-day hold plus waitlist",
+          17824,
+          15.53,
+          9.26,
+          1.92,
+          68.3
+        ]
+      ],
+      "source": "Author's Monte Carlo simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Sensitivity of seven-day and fourteen-day holds with waitlist, 2,000 seasons each",
+      "rows": [
+        [
+          "Scenario",
+          "7-day revenue",
+          "14-day revenue",
+          "Reading"
+        ],
+        [
+          "Base case, waitlist decay 8 days (5,000 seasons)",
+          17476,
+          17829,
+          "14 days leads, 7 days blocks less"
+        ],
+        [
+          "Impatient waitlist, decay 4 days",
+          17209,
+          17462,
+          "Queue cools before expiry; both lose"
+        ],
+        [
+          "Patient waitlist, decay 16 days",
+          17629,
+          18016,
+          "Fresh queue rescues more expiries"
+        ],
+        [
+          "Thin market, 40 enquiries",
+          13755,
+          14064,
+          "Demand, not allocation, binds"
+        ]
+      ],
+      "source": "Author's sensitivity simulations stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Recommended hold rules by date type and client signal",
+      "rows": [
+        [
+          "Situation",
+          "Hold window",
+          "Waitlist handling",
+          "Reason"
+        ],
+        [
+          "Peak Saturday, deep queue",
+          "7 days",
+          "Offer on expiry within 48 hours",
+          "High opportunity cost; queue backfills"
+        ],
+        [
+          "Ordinary date, thin queue",
+          "14 days",
+          "Keep queue warm with updates",
+          "Low opportunity cost; coax hesitant couples"
+        ],
+        [
+          "Couple has toured or named a budget",
+          "Extend once",
+          "Tell queue the new expiry",
+          "Seriousness signal makes extension cheap"
+        ],
+        [
+          "Speculative multi-date enquiry",
+          "3 days or hold fee",
+          "One active hold per couple",
+          "Price or limit the free option"
+        ],
+        [
+          "Wedding date approaching",
+          "Shorten window",
+          "Offer immediately on expiry",
+          "No time left to resell after a long lapse"
+        ]
+      ],
+      "source": "Design interpretation of the simulation results in the Development and Discussion section."
+    }
+  ],
+  "title": "Holding the last Saturday in June: date holds, expiry windows and waitlist conversion in wedding planner management game design"
+}

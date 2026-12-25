@@ -1,0 +1,306 @@
+{
+  "abstract": "Objective: This article examines one-tap tower stacking in mobile hypercasual games, where each tap drops a sliding block and any overhang beyond the platform edge is trimmed away. It asks how block speed, perfect-drop tolerance and width bonus combine to set difficulty and session length. Method: A transparent scenario model follows a tower starting 3.00 units wide, with block speed rising from 1.6 units per second by 0.03 per floor, a perfect tolerance of 0.06 units and a bonus of 0.12 units per perfect drop. Novice, typical and expert players differ by timing spread of 90, 60 and 38 milliseconds. Results: The perfect timing window shrinks from 75.0 milliseconds on the first floor to 35.3 milliseconds at floor 60. The typical player crosses into steady net width loss near floor 30 and reaches the danger zone near floor 48, a run of about seventy seconds, while the novice ends near floor 27 and the expert near floor 91. Removing the bonus shortens the typical run by about a third. Conclusion: Stacking difficulty should be tuned at the crossing floor where trim tax overtakes bonus income, with latency and frame steps treated as part of the difficulty curve.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "One-tap tower stacking and overhang trim in hypercasual games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative scenario model of one-tap tower stacking, overhang trim and perfect-drop bonus, analysed timing windows, expected trim and mean-field width trajectories by skill level, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Mobile game design is discussed through general design patterns, motor timing research and published literature.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Block speed on floor n is v(n) = min(3.8, 1.6 + 0.03n) units per second. Floor 0: v = 1.6. Floor 30: v = 1.6 + 0.90 = 2.5. Floor 60: v = 1.6 + 1.80 = 3.4. The cap binds from floor 74, where 1.6 + 0.03 x 74 = 3.82 exceeds 3.8.",
+    "Perfect timing window W_t = 2 x epsilon / v, with epsilon = 0.06 units. Floor 0: 0.12 / 1.6 = 0.0750 seconds = 75.0 milliseconds. Floor 30: 0.12 / 2.5 = 48.0 milliseconds. Floor 60: 0.12 / 3.4 = 35.3 milliseconds.",
+    "Spatial timing spread sigma_x = v x sigma_t. At floor 30 (v = 2.5): novice 2.5 x 0.090 = 0.225 units, typical 2.5 x 0.060 = 0.150 units, expert 2.5 x 0.038 = 0.095 units, against a perfect tolerance of 0.06 units.",
+    "Perfect probability P = 2 x Phi(epsilon / sigma_x) - 1. Typical player at floor 30: epsilon / sigma_x = 0.06 / 0.150 = 0.40, Phi(0.40) = 0.655, so P = 2 x 0.655 - 1 = 0.311. Expert at floor 30: 0.06 / 0.095 = 0.63, Phi = 0.736, P = 0.472.",
+    "Expected trim per landing E = 2 x sigma_x x phi(epsilon / sigma_x), where phi is the standard normal density. Typical player at floor 30: phi(0.40) = 0.368, so E = 2 x 0.150 x 0.368 = 0.110 units. Net expected width change = -E + g x P = -0.110 + 0.12 x 0.311 = -0.110 + 0.037 = -0.073 units per floor.",
+    "Cycle time per floor t(n) = 0.50 + 0.30 x (7.2 / v(n)) seconds. Floor 0: 0.50 + 0.30 x 4.50 = 1.85 seconds. Floor 40 (v = 2.8): 0.50 + 0.30 x 2.57 = 1.27 seconds. Summing cycles gives about 47 seconds to floor 30, 61 seconds to floor 40 and 73 seconds to floor 50."
+  ],
+  "keywords": [
+    "one-tap stacking",
+    "hypercasual games",
+    "overhang trim",
+    "perfect drop",
+    "timing window",
+    "game design"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:05:00Z",
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A formal approach to game design and game research",
+      "url": "https://www.aaai.org/Library/Workshops/2004/ws04-04-001.php",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Fullerton, T.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "Game Design Workshop: A Playcentric Approach to Creating Innovative Games",
+      "url": "https://www.crcpress.com/Game-Design-Workshop-A-Playcentric-Approach-to-Creating-Innovative-Games/Fullerton/p/book/9781138098770",
+      "year": 2019
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "url": "https://mitpress.mit.edu/9780262516518/half-real/",
+      "year": 2005
+    },
+    {
+      "authors": "Fitts, P. M.",
+      "database": "apa psycnet",
+      "source": "Journal of Experimental Psychology",
+      "source_site": "doi.org",
+      "title": "The information capacity of the human motor system in controlling the amplitude of movement",
+      "url": "https://doi.org/10.1037/h0055392",
+      "year": 1954
+    },
+    {
+      "authors": "MacKenzie, I. S.",
+      "database": "acm",
+      "source": "Proceedings of CHI 1992",
+      "source_site": "doi.org",
+      "title": "Fitts' law as a research and design tool in human-computer interaction",
+      "url": "https://doi.org/10.1145/142750.142754",
+      "year": 1992
+    },
+    {
+      "authors": "Swink, S.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "Game Feel: A Game Designer's Guide to Virtual Sensation",
+      "url": "https://www.crcpress.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282",
+      "year": 2009
+    },
+    {
+      "authors": "Koster, R.",
+      "database": "o'reilly",
+      "source": "O'Reilly Media",
+      "source_site": "oreilly.com",
+      "title": "A Theory of Fun for Game Design",
+      "url": "https://www.oreilly.com/library/view/a-theory-of/9781449367617/",
+      "year": 2013
+    },
+    {
+      "authors": "Deterding, S.; Dixon, D.; Khaled, R.; Nacke, L.",
+      "database": "acm",
+      "source": "Proceedings of MindTrek 2011",
+      "source_site": "doi.org",
+      "title": "From game design elements to gamefulness: Defining gamification",
+      "url": "https://doi.org/10.1145/2181037.2181040",
+      "year": 2011
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    },
+    {
+      "authors": "Cairns, P.; Power, C.; Barlet, M.; Haynes, G.",
+      "database": "sage journals",
+      "source": "Games and Culture",
+      "source_site": "journals.sagepub.com",
+      "title": "Enabled players: the value of accessible digital games",
+      "url": "https://doi.org/10.1177/1555412019893877",
+      "year": 2021
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A one-tap tower stacking game asks almost nothing of the player and then, quietly, asks for everything. A block slides back and forth above a tower. The player touches the screen once, the block drops, and whatever part of it hangs beyond the edge of the block below — the overhang — is sliced away and falls. The next block is only as wide as what survived. Floor by floor the platform narrows, the sliding block moves faster, and a structure that began as a generous slab ends as a sliver that must be met with a tap timed to a few dozen milliseconds. There is no steering, no inventory, no tutorial text worth the name, and no decision except when. Yet that single decision, repeated every second or so, supports runs that feel tense, fair and worth restarting immediately after they collapse. It is a minimal rule system whose output rewrites its own next input [1].\n\nThis economy of input is the defining promise of hypercasual mobile design: a mechanic that can be understood from a three-second preview, played with one thumb, and abandoned or resumed without penalty. The stacking format fits that promise unusually well because its state is visible at a glance. The width of the tower top is both the score's foundation and the player's remaining margin for error, drawn directly on the screen rather than reported in a number. Every imperfect tap writes its cost into the geometry of the next attempt. A player who shaves a corner knows, without any interface text, that the following floors will be harder, and knows exactly why. Few mechanics communicate their difficulty curve so literally.\n\nThe design problem is therefore a problem of rates. How fast may the block travel before the timing window for a clean landing falls below what a thumb and a touchscreen can reliably deliver? How much width should an average error remove, and how quickly should that removal compound? What should a perfect drop — a landing so well aligned that nothing is trimmed — pay back, so that recovery feels possible without making the tower immortal? And how do those rates combine into the session shape hypercasual games live by: a run of roughly thirty to ninety seconds, long enough to build attachment to the tower, short enough that failure invites one more attempt rather than closing the app?\n\nThis article treats those questions with a new model, a small quantitative design model, rather than as matters of taste. The contribution is to price timing, trim and recovery in the same units a designer can measure. It defines a reference stacking game with a starting width of 3.00 units, a block whose sliding speed rises from 1.6 units per second by 0.03 units per second on every floor, a perfect-drop tolerance of 0.06 units, and a width bonus of 0.12 units awarded for each perfect landing, capped at the starting width. Player timing error is modelled as a normal distribution whose standard deviation, expressed in milliseconds, separates novice, typical and expert tappers. From those few parameters the article derives the perfect-drop probability on each floor, the expected width trimmed away, the net expected change in platform width, and the mean-field trajectory of the tower top over a whole run. Session length follows from a simple cycle-time model of waiting, tapping and settling.\n\nThree findings organise the discussion. First, the perfect window is brutally short in time even when it looks generous in space: a tolerance of plus or minus 0.06 units is a 75.0 millisecond window on the first floor but only 35.3 milliseconds by floor 60, so difficulty is driven less by the visible narrowing than by the invisible shrinking of time. Second, the overhang trim is a compounding tax. Because the expected trim grows with block speed while the perfect bonus stays fixed, every skill level eventually crosses from near balance into steady net loss; the design question is only on which floor that crossing happens. Third, the perfect-drop bonus is the recovery economy of the game, and its size decides who the game is for: at 0.12 units per perfect drop the typical player's tower survives, in mean-field terms, to about floor 48 and a run of roughly seventy seconds, while removing the bonus entirely shortens that run by about a third and converts recovery from a plan into a hope.\n\nThe argument is not that these particular numbers are correct for any shipped title. Commercial stacking games differ in camera, block proportions, speed curves and reward rules, and their telemetry is not public. The claim is narrower and, for a designer, more useful: a handful of transparent parameters, each measurable in a playtest, is enough to predict where a stacking game becomes unfair, where it becomes dull, and how long its sessions will last. Rules this simple deserve analysis this explicit, because in a one-button game there is nowhere for a tuning mistake to hide. The sections that follow review the relevant design and human-computer interaction literature, state the model and its assumptions, work through the timing, trimming and recovery economics in detail, and close with tuning guidance that can be checked against observed play."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The stacking mechanic is a near-pure example of what Salen and Zimmerman call a rule system generating meaningful play from minimal components: one moving object, one verb, one consequence that rewrites the conditions of the next move [1]. Its interest does not come from content volume but from the feedback loop between action and state. Each tap is judged against a geometry that previous taps created, so the player is always competing against the accumulated record of their own earlier imprecision. That self-referential difficulty — the tower as a diary of mistakes — is why a run can feel personal in a way that a fixed obstacle course does not. The rules are trivial to state and still produce a wide spread of outcomes, which is precisely the emergent quality that rules-based analysis predicts when a system's output becomes its next input [1].\n\nThe Mechanics, Dynamics and Aesthetics framework clarifies where the tuning knobs sit [2]. The mechanics are the slide, the tap, the trim and the bonus. The dynamics they produce are narrowing, acceleration and occasional recovery. The aesthetic is tension held at the edge of control: the player watches a shrinking platform and a quickening block and feels the margin closing. Designers who tune only the mechanics — nudging speed here, tolerance there — without naming the intended dynamic often discover that two individually reasonable changes compound into a wall. The model in this article is written at the level of dynamics, tracking width and probability floor by floor, because that is the level at which the player's experience is actually decided [2].\n\nSchell's lens-based approach adds a complementary warning: a mechanic this bare lives or dies on feedback [3]. The sliced overhang must fall visibly, the perfect landing must announce itself with sound, colour and a small expansion of the block, and the narrowing must be readable without measurement. If the player cannot tell a near-perfect landing from a merely good one, the bonus economy described later in this article cannot motivate anything, because its rewards are illegible. Feedback is not decoration on top of the mathematics; it is how the mathematics becomes a felt incentive [3]. The same point appears in Fullerton's playcentric process, where the designer's model of the game is treated as a hypothesis to be corrected by observed play rather than as a specification to be defended [4]. A quantitative model like the one below earns its keep by making predictions — run length, perfect rate, width at floor 30 — that a single afternoon of playtesting can confirm or refute.\n\nJuul's account of games as half-real, governed by real rules attached to fictional surfaces, explains why the tower metaphor matters even though the underlying system is one-dimensional [5]. A shrinking interval on a number line would be the same mathematics and a far weaker game. Building upward gives each floor a place in a structure the player has authored, makes height a natural score, and lets gravity explain the trim without a word of instruction. The fiction is thin but load-bearing: it tells the player what the overhang is, why it falls, and why the next block inherits the damage [5]. Hypercasual design generally exploits this economy, choosing fictions that teach the rule while the player watches the first three seconds of play.\n\nOn the human side, the relevant science is motor timing. Fitts's law relates movement time to target size and distance for aimed movements [6], and MacKenzie's treatment of it as a design tool for human-computer interaction shows how such laws convert interface geometry into predicted human performance [7]. A stacking tap is not a pointing movement — the thumb barely travels — but it is an interception task, and it obeys the same spirit: performance degrades as the effective target shrinks relative to the speed of the thing being intercepted. Here the target is a time window rather than a screen region. Converting the spatial tolerance into milliseconds at the current block speed, as this article does throughout, is the stacking equivalent of computing an index of difficulty. It also exposes a design lever that pure geometry hides: two games with identical block widths can feel completely different if one moves its block faster, because the temporal target differs even when the spatial one does not [6][7].\n\nGame feel, in Swink's sense of the moment-to-moment sensation of control, is where latency enters [8]. A touchscreen tap passes through sensing, operating-system dispatch, game-loop sampling and rendering before the block visibly stops, and each stage adds delay. If that delay is constant, skilled players adapt by tapping early; if it varies, it adds directly to timing error and no adaptation can remove it. A design that demands 35 millisecond precision while running on hardware whose input pipeline jitters by a similar amount is not difficult but broken, and the distinction matters for how failure is attributed by the player. Swink's framework predicts that players forgive hard games whose controls feel exact and abandon easy games whose controls feel vague [8].\n\nKoster's theory of fun as pattern learning suggests why the recovery bonus matters beyond arithmetic [9]. A player who understands that perfect drops widen the block has a second pattern to master inside the first: not merely surviving the next floor, but playing for the streak that restores the platform. That nested goal converts a purely defensive game, in which the tower can only shrink, into one with a comeback narrative. Deterding and colleagues caution, in their analysis of gameful design, that points and badges pasted onto a system do not create this effect by themselves [10]; the bonus works here precisely because it is paid in the game's own currency, width, rather than in an external score. Yannakakis and Togelius, surveying player modelling, would add that the three skill bands used below are a deliberately crude model of the player, useful for tuning precisely because their parameters — timing spread in milliseconds — can be estimated from telemetry and refined into distributions over a real population [11]. Finally, Cairns and colleagues remind designers that accessibility is part of the same tuning conversation: a timing window that excludes players with motor impairments is a design choice, not a law of nature, and widening tolerance or slowing the block for those who need it changes the economics in ways this model can price exactly [12]."
+    },
+    {
+      "title": "Method",
+      "text": "The reference game is defined in abstract width units, where the starting block and platform are 3.00 units wide. On floor n, counting from zero, the incoming block slides horizontally at speed v(n) equal to the smaller of 3.8 and 1.6 plus 0.03n units per second, so it begins at 1.6, reaches 2.5 at floor 30 and 3.4 at floor 60, and stops accelerating at floor 74. The block oscillates across a range of 3.6 units each way, giving a full period of 7.2 divided by v(n) seconds. The player taps once; the block drops vertically from wherever it is. The signed horizontal offset between the block's centre and the platform's centre at the moment of the tap is the landing error e. If the absolute error is at most the perfect tolerance epsilon of 0.06 units, the landing is perfect: nothing is trimmed, and the block grows by a bonus g of 0.12 units on each side combined, up to the 3.00 unit cap. If the error exceeds epsilon but is smaller than the current width, the overhang of size absolute e is sliced off and the surviving width becomes the platform for the next floor. If the error equals or exceeds the current width, the block misses entirely and the run ends.\n\nPlayer skill enters as timing noise. The tap is assumed to be aimed at perfect alignment, with an error in time drawn from a normal distribution of mean zero and standard deviation sigma-t: 90 milliseconds for a novice, 60 for a typical player and 38 for an expert. Because the block moves at speed v, a timing error becomes a spatial error with standard deviation sigma-x equal to v times sigma-t, which is the single most important conversion in the model. At floor 30, where v is 2.5 units per second, the typical player's spatial spread is 0.150 units — two and a half times the perfect tolerance — while the expert's is 0.095 and the novice's 0.225. These spreads, not the tolerance alone, determine how often perfect drops occur and how much width an average landing surrenders. The values are illustrative but plausible for a practised interception tap, and the method section of any real tuning exercise should replace them with spreads measured from device telemetry, separated by direction of block travel to expose systematic bias.\n\nThree quantities are computed for each floor and skill level. The perfect probability is the chance that the absolute spatial error falls within epsilon, given by the normal cumulative distribution evaluated at epsilon over sigma-x. The expected trim is the expected absolute error over landings that are not perfect, which for a normal distribution has a closed form: twice sigma-x times the normal density at epsilon over sigma-x. The net expected width change subtracts the expected trim and adds g times the perfect probability, since the bonus is paid only on perfect landings. Iterating that net change from the starting width, with the cap applied, gives a mean-field width trajectory for each skill level. The term mean-field is a deliberate warning. The trajectory follows the expected width, but no individual player experiences the expected width; real runs scatter around it, and the probability of an outright miss, negligible while the platform is wide, grows sharply once width falls below about 0.3 units. The trajectory is therefore best read as the centre of a distribution of runs and as a comparison tool between tuning choices, not as a promised run length.\n\nSession length uses a separate, deliberately simple cycle model. Each floor costs a fixed 0.50 seconds for the drop, the trim animation and the arrival of the next block, plus a waiting time while the player watches the block approach alignment. The wait is modelled as 0.30 of the oscillation period, on the reasoning that players usually tap on the first or second pass rather than waiting for a perfect phase. At the starting speed the period is 4.50 seconds and the cycle is about 1.85 seconds; by floor 40 the period has fallen to 2.57 seconds and the cycle to about 1.27 seconds. Summing cycles gives roughly 33 seconds to reach floor 20, 47 seconds to floor 30, 61 seconds to floor 40 and 73 seconds to floor 50. Those figures frame the design target: a typical run ending between floors 35 and 50 lasts about one minute, squarely inside the thirty-to-ninety-second session the format aims for, while a novice run ending near floor 25 lasts a little over forty seconds.\n\nThe procedure follows four steps: fix the parameters, compute perfect probability and expected trim floor by floor, iterate the width trajectory, and compare the result against the session-length target. The criteria for a defensible tuning are stated in advance: a typical run inside thirty to ninety seconds, a novice run long enough to learn the bonus, and no skill band pinned at the width cap for most of its run. The analysis uses no external data source; every input is a stated parameter, so any team can substitute its own telemetry sample and repeat the protocol exactly, in the spirit of player modelling from measurable quantities [11]. Two sensitivity variants are examined alongside the reference tuning. The first removes the perfect bonus entirely, setting g to zero, to isolate how much of the run length the recovery economy is responsible for. The second raises the bonus to 0.20 units, to show where generosity turns into stagnation, with the typical player's width pinned near the cap for so long that the narrowing dynamic disappears. A third, qualitative variant replaces the flat bonus with an escalating streak bonus — small for the first perfect drop, larger for consecutive ones — and considers its effect on incentives even though its expected value is harder to state in closed form. Throughout, the analysis assumes no systematic timing bias, no input latency and a constant timing spread within a run. Each assumption is relaxed in the discussion, because each corresponds to a real effect — direction-dependent bias, device latency, fatigue and learning — that a shipped game must handle and that the model can price once it is stated plainly."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The results show, first, how quickly time rather than space becomes the binding constraint. The evidence indicates that the temporal window, not the visible platform, is where late-run difficulty is decided. The perfect tolerance never changes: it is 0.06 units on floor 1 and on floor 60. But the window in which a tap achieves it is twice epsilon divided by speed, and that window falls from 75.0 milliseconds at the start to 63.2 at floor 10, 48.0 at floor 30 and 35.3 at floor 60. A player does not experience units; a player experiences the interval during which tapping is rewarded, and that interval halves across a good run. This is why stacking games feel as though they accelerate more than their speed curve says. Two difficulty ramps run simultaneously — the platform narrows in space while the perfect window narrows in time — and the second is invisible until it is computed. Designers who playtest by feel often attribute late-run failure entirely to the sliver of platform, when the arithmetic shows the temporal target had already shrunk below the player's timing spread several floors earlier.\n\nPerfect probability follows the ratio of tolerance to spatial spread, and its decline is steep. The typical player, with a 60 millisecond timing spread, lands a perfect drop with probability 0.468 on the first floor, 0.401 at floor 10, 0.311 at floor 30 and 0.231 at floor 60. The novice starts at 0.323 and is down to 0.210 by floor 30; the expert starts at 0.676 and still converts 0.472 of landings at floor 30. Two design readings follow. First, early perfect drops are common enough to teach the bonus mechanic without instruction: a new player will likely trigger one within the first three floors and see the block widen, which is the tutorial the game never has to write [4]. Second, the expert's advantage is not primarily that they trim less on bad landings, although they do; it is that they keep harvesting the bonus deep into the run, when the typical player's recovery income has thinned. Skill in this format is less about avoiding damage than about sustaining income, a structure closer to an economy game than to a reflex test.\n\nThe trim side of the ledger shows the compounding tax in its clearest form. Expected trim per landing for the typical player rises from 0.063 units on the first floor to 0.110 at floor 30 and 0.156 at floor 60, because expected absolute error scales with block speed. Against that, expected bonus income is g times the perfect probability: 0.056 units per floor at the start, 0.037 at floor 30 and 0.028 at floor 60. The net expected change is therefore minus 0.007 units per floor at the start — nearly balanced — but minus 0.073 at floor 30 and minus 0.128 at floor 60. Nothing in the rules changes at floor 30; the crossing from sustainable to unsustainable is an emergent property of a fixed bonus fighting a speed-scaled tax [1][2]. This crossing floor is arguably the single most important number in the tuning. Before it, the player is building; after it, the player is spending a finite reserve of width, and the emotional register of the run shifts from construction to survival. A designer who wants a gentle game pushes the crossing later by flattening the speed ramp or enlarging the bonus; a designer who wants a brutal one pulls it earlier. What a designer should not do is discover the crossing by accident in a review that calls the game unfair after floor 25.\n\nMean-field width trajectories translate those per-floor rates into run shapes. The novice's platform falls from 3.00 to 2.20 units by floor 10 and 1.13 by floor 20, reaching the danger zone near 0.15 units around floor 27. The typical player holds 2.82 at floor 10, 2.41 at floor 20, 1.79 at floor 30 and 0.97 at floor 40, reaching the same danger zone around floor 48. The expert, still near the cap at floor 30 with 2.99 units, holds 2.59 at floor 50 and does not approach the danger zone until roughly floor 91. The spread between novice and expert run length is therefore more than threefold, which is healthy for a score-chasing format: the leaderboard separates players clearly, while the typical run remains long enough to feel substantial. It also warns against tuning by expert playtesting: a designer good at their own game experiences the floor-91 trajectory while the median player dies at floor 48.\n\nRemoving the bonus exposes how much work the recovery economy does. With g set to zero, the typical trajectory reaches the danger zone near floor 32 instead of floor 48, and the novice near floor 22 instead of 27; the expert falls from about floor 91 to about floor 50. The bonus is not a garnish. For the typical player it buys roughly sixteen floors and, at the cycle times computed earlier, about twenty seconds of session. Just as important is what it buys psychologically: the knowledge that a narrowed platform can be widened again converts the late run from a death march into a comeback attempt, the nested pattern that Koster's account predicts will sustain engagement [9]. Conversely, raising the bonus to 0.20 units overshoots. The typical player's width then sits at or near the 3.00 cap until about floor 20 and still holds 2.53 units at floor 30, so the narrowing dynamic — the entire source of tension — barely begins until the second half of a much longer run, which reaches the danger zone only near floor 60. Generosity delays the game. The reference value of 0.12 is defensible precisely because it keeps the typical player slightly below the cap from the start, so every perfect drop visibly matters and no bonus is wasted against the ceiling.\n\nRecovery arithmetic deserves its own scrutiny, because players plan around it. Regaining 0.60 units of width requires five perfect drops at the reference bonus, ignoring trims on the intervening landings. At floor 30 the typical player's perfect probability is 0.311, so five perfect drops take about sixteen floors in expectation — during which the net drift of minus 0.073 units per floor removes more than the bonus restores. The honest conclusion is that after the crossing floor, full recovery is not a plan but a lottery: only a streak beats the drift. Streak probabilities quantify the hope. At a perfect probability of 0.311, two consecutive perfect drops occur with probability 0.097, three with 0.030 and four with 0.009. A three-streak, which pays 0.36 units and visibly fattens the platform, happens in roughly one run segment in thirty-three for the typical player at that height, rare enough to be celebrated and common enough across a session of repeated runs to be chased. An escalating streak bonus — say 0.06 for the first perfect drop, 0.12 for the second in a row and 0.18 thereafter — would sharpen that chase without raising average income much, since the larger payments attach to the rarest events. It also creates a readable on-screen drama, the block growing faster as the streak builds, which serves the feedback function Schell emphasises [3]. The risk is variance: streak economies make run length depend more on luck clustering, and a designer should check that the median run, not just the mean, stays inside the session target.\n\nSession shape ties the numbers back to the format. At the cycle times of the method section, the novice's mean-field run of about 27 floors lasts roughly 42 seconds, the typical run of about 48 floors roughly 70 seconds, and the expert's long tail exceeds ninety seconds. The first two sit inside the thirty-to-ninety-second hypercasual window with room on both sides: short enough that a failed run invites an immediate restart, long enough that the tower feels earned. The expert tail is the design's open flank. If the speed cap of 3.8 units per second binds from floor 74 onward, an expert's net drift stops worsening and very long runs become possible, which in an advertising-supported game means fewer session breaks and in a score game means a leaderboard dominated by endurance. Raising the cap, steepening the ramp after floor 50, or letting the perfect tolerance shrink slightly at great heights are all ways to close the tail; each should be priced with the same model rather than guessed, because a small change in late speed moves the expert trajectory far more than the typical one.\n\nLatency and frame rate are where the model's clean assumptions meet hardware, and the meeting is not gentle. An uncompensated input delay of 50 milliseconds shifts every landing by speed times delay: 0.080 units on the first floor, already wider than the perfect tolerance, and 0.125 units at floor 30. A constant delay can be learned — players tap early — but only if the game is consistent, and the learning is wasted when the same player moves to a different device. Variable delay is worse: jitter adds in quadrature to the player's own timing spread, so a device adding 30 milliseconds of jitter turns a typical 60 millisecond player into an effective 67 millisecond one and cuts the floor-30 perfect probability from 0.311 to about 0.28. Frame quantisation has the same character. At 60 frames per second the block advances in steps of 16.7 milliseconds, which at floor-60 speed is 0.057 units per frame — almost exactly the perfect tolerance — so whether a tap registers on this frame or the next can decide perfection by itself. At 30 frames per second the step doubles to 0.113 units and perfect drops become partly a lottery of frame phase. The design responses are known: timestamp the touch at the hardware level and evaluate the block position at that instant rather than at the next frame, interpolate rendering, and never let the perfect tolerance fall below roughly two frame steps at the speeds where most runs end. Swink's point about feel is, in this genre, a measurable engineering requirement [8].\n\nTwo further effects separate the model from the player. The first is directional bias. Many players tap systematically late when the block travels one way and early when it travels the other, because they judge alignment against a fixed visual reference. A bias of 0.05 units at floor 30 reduces the typical perfect probability from 0.311 to about 0.295, and a bias of 0.10 units to about 0.252, while also trimming asymmetrically so the tower leans as it narrows. Telemetry recording signed error by direction can detect this in a day; the fix may be presentational rather than numeric. The second effect is that timing spread is not constant within a run: players warm up over the first floors, tighten as the tower grows precious, and sometimes choke when width falls below a unit and every tap feels final. A model with a single spread per player will misprice the ends of the run even if it prices the middle correctly. Player modelling in the sense of Yannakakis and Togelius begins exactly here, replacing the three bands with fitted distributions and letting spread vary with height and width [11].\n\nAccessibility and monetisation close the tuning picture. Because every parameter is explicit, an assist mode can be priced rather than improvised: widening epsilon from 0.06 to 0.10 units, or scaling block speed by 0.8, moves a player with a 120 millisecond timing spread onto roughly the typical trajectory, and the designer can verify that the assisted game still narrows, still crosses into net loss, and still ends. Cairns and colleagues argue that such options belong in the design from the start rather than as an afterthought, and a one-button game has fewer excuses than most [12]. Monetisation deserves the opposite discipline. Selling width back to the player after a miss, or charging for a continue that restores the platform, directly taxes the recovery economy this article has priced, and Deterding's warning about extrinsic rewards hollowing out intrinsic ones applies with force [10]. A continue that resumes at the narrowed width preserves the game's honesty; one that refills the platform converts every late-run decision into a purchase prompt and teaches players that perfect drops are worth less than money. The model cannot settle that choice, but it can state its cost in floors, which is the currency the player actually cares about.\n\nWhat should a team measure to replace this article's assumptions with its own numbers? Four telemetry series suffice: signed landing error by floor and direction, from which timing spread and bias follow; perfect rate by floor, to compare against the predicted curve; width at each floor, to locate the real crossing into net loss; and run length in floors and seconds, split by player cohort, to check the session target. If observed perfect rates fall below prediction while signed errors stay centred, latency jitter is the suspect. If they fall with a directional skew, presentation is the suspect. If width decays faster than the trajectory, the trim rule or the bonus cap is behaving differently from its description. Each diagnosis points at a different fix, which is the practical value of writing the design as arithmetic before writing it as code [4][7]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "A one-tap stacking game is a small economy disguised as a reflex test. Width is capital, the overhang trim is a tax that rises with speed, the perfect drop is income, and the run ends when capital runs out. Writing that economy down — starting width 3.00 units, speed rising from 1.6 units per second by 0.03 per floor, perfect tolerance 0.06 units, bonus 0.12 units, timing spreads of 90, 60 and 38 milliseconds — is enough to predict the shape of play: a perfect window that shrinks from 75.0 to 35.3 milliseconds across a good run, a crossing near floor 30 where the typical player's expected width change turns decisively negative, mean-field runs of roughly 27, 48 and 91 floors for novice, typical and expert players, and sessions of about forty to seventy seconds for the players the format is built for.\n\nThe design guidance follows from the arithmetic rather than from preference. Tune the crossing floor, not the individual parameters, because that is where construction turns into survival. Size the perfect bonus so that recovery is a plan early and a hope late, and check that generosity does not pin the platform at its cap and postpone the narrowing that creates tension. Treat latency, jitter and frame quantisation as part of the difficulty curve, since at late-run speeds a single frame step rivals the perfect tolerance. Measure signed error, not just score, so that bias and spread can be separated and fixed by different means. Price accessibility options with the same model, and be honest about what a paid continue does to the recovery economy.\n\nNone of this requires the reference numbers to be right for any particular title. It requires only that a team state its numbers, derive their consequences, and compare those consequences with observed play — the playcentric loop that the design literature recommends and that a mechanic this transparent makes unusually easy to run [3][4]. In a game with one button, there is nowhere for a tuning mistake to hide, but there is also nowhere for a tuning insight to hide. The tower shows the player exactly what the designer decided. This article's model simply makes sure the designer knows what that was.\n\nThe model's limits should be stated as plainly as its results. Mean-field trajectories describe the centre of a distribution of runs, not any individual run, and grow optimistic near the end, where one large error can miss a narrow platform entirely. Timing spread is treated as a fixed property of a player, although learning across runs, warm-up within a run and pressure at small widths all move it. The bonus is paid as width at a flat rate, although streak-based and score-based variants change incentives in ways only partly captured here. Camera movement, block proportions on different screen sizes, colour and sound feedback, and the social layer of shared scores are all absent, and each can shift observed behaviour away from the arithmetic. None of these limits is a reason to tune by intuition instead. Each names a quantity that telemetry can measure and a term that the model can absorb, so the gap between prediction and observation becomes diagnostic rather than embarrassing. A stacking game will always be judged by the feel of a single tap. The contribution of an explicit model is to make sure that the thousand taps around it add up to the game the designer intended: a tower that narrows at a fair rate, a bonus worth chasing, a recovery worth hoping for, and a session that ends, more often than not, with the player already reaching for one more attempt.\n\nFuture work can extend the same framework in three directions without changing its character. First, the width-only state can be generalised to two horizontal axes, as in isometric stacking variants where the block alternates its direction of travel and the platform shrinks in both dimensions; the trim tax then compounds faster, and the model predicts a materially earlier crossing floor unless the bonus grows. Second, the fixed timing spread can be replaced by a learning curve, pricing a player's hundredth run differently from their first. Third, the session model can be joined to a restart model, estimating how many runs a player attempts before leaving. Each extension keeps the same discipline: state parameters, derive consequences, measure signed errors, and choose the difficulty curve deliberately."
+    }
+  ],
+  "slug": "one-tap-tower-stacking-overhang-trim-hypercasual-design",
+  "tables": [
+    {
+      "caption": "Perfect probability, expected trim and net expected width change per floor by player skill, bonus 0.12 units",
+      "rows": [
+        [
+          "Floor",
+          "Speed (units/s)",
+          "Perfect window (ms)",
+          "Novice P / trim / net",
+          "Typical P / trim / net",
+          "Expert P / trim / net"
+        ],
+        [
+          0,
+          1.6,
+          75,
+          "0.323 / 0.105 / -0.067",
+          "0.468 / 0.063 / -0.007",
+          "0.676 / 0.030 / +0.051"
+        ],
+        [
+          10,
+          1.9,
+          63.2,
+          "0.274 / 0.128 / -0.095",
+          "0.401 / 0.079 / -0.031",
+          "0.594 / 0.041 / +0.030"
+        ],
+        [
+          20,
+          2.2,
+          54.5,
+          "0.238 / 0.151 / -0.122",
+          "0.351 / 0.095 / -0.053",
+          "0.527 / 0.052 / +0.012"
+        ],
+        [
+          30,
+          2.5,
+          48,
+          "0.210 / 0.173 / -0.148",
+          "0.311 / 0.110 / -0.073",
+          "0.472 / 0.062 / -0.005"
+        ],
+        [
+          40,
+          2.8,
+          42.9,
+          "0.188 / 0.195 / -0.173",
+          "0.279 / 0.126 / -0.092",
+          "0.427 / 0.072 / -0.021"
+        ],
+        [
+          60,
+          3.4,
+          35.3,
+          "0.155 / 0.240 / -0.221",
+          "0.231 / 0.156 / -0.128",
+          "0.358 / 0.093 / -0.050"
+        ]
+      ],
+      "source": "Author's illustrative scenario model; parameters stated in the Method section."
+    },
+    {
+      "caption": "Mean-field platform width in units by floor and skill, starting width 3.00, bonus 0.12 units per perfect drop",
+      "rows": [
+        [
+          "Floor",
+          "Novice width",
+          "Typical width",
+          "Expert width",
+          "Typical width, no bonus",
+          "Typical width, bonus 0.20"
+        ],
+        [
+          0,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          10,
+          2.2,
+          2.82,
+          3,
+          2.3,
+          3
+        ],
+        [
+          20,
+          1.13,
+          2.41,
+          3,
+          1.43,
+          2.89
+        ],
+        [
+          30,
+          "danger zone near floor 27",
+          1.79,
+          2.99,
+          0.41,
+          2.53
+        ],
+        [
+          40,
+          "-",
+          0.97,
+          2.87,
+          "danger zone near floor 32",
+          1.95
+        ],
+        [
+          50,
+          "-",
+          "danger zone near floor 48",
+          2.59,
+          "-",
+          1.16
+        ],
+        [
+          60,
+          "-",
+          "-",
+          2.17,
+          "-",
+          "danger zone near floor 60"
+        ]
+      ],
+      "source": "Author's illustrative scenario model; danger zone is width near 0.15 units, where outright misses become likely."
+    }
+  ],
+  "title": "One tap, narrowing tower: overhang trim, perfect-drop bonus and the timing window in hypercasual stacking"
+}

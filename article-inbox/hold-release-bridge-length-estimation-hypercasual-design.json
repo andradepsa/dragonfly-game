@@ -1,0 +1,277 @@
+{
+  "abstract": "Objective: This article examines hold-and-release bridge-length estimation in mobile hypercasual games, where holding extends a bridge and releasing stops it over a target platform. It asks how gap distance, platform width and a centred perfect zone should be scheduled so that difficulty rises fairly. Method: A transparent scenario model uses a growth rate of 300 pixels per second, a reference gap of 180 pixels, a 60-pixel platform and a 12-pixel perfect zone. Release error is Gaussian, with timing standard deviations of 90, 60 and 35 milliseconds for novice, typical and expert players, converted to length spread and landing and perfect probabilities. Results: On the reference crossing the typical player lands with probability 0.904 and hits the perfect zone with probability 0.261, against 0.733 and 0.176 for the novice and 0.996 and 0.432 for the expert. A four-stage ramp widening gaps from 120 to 300 pixels while narrowing platforms from 80 to 32 pixels moves the typical player from 0.974 to 0.626. Raising the growth rate to 380 pixels per second cuts the hold to the centre from 0.70 to 0.55 seconds but drops typical landing probability to 0.812. Conclusion: Difficulty should be scheduled in probability rather than pixels, growth rate should stay constant, and platform width and perfect-zone width should tune survival and excellence separately.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Hold-and-release bridge-length estimation in mobile hypercasual games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative scenario model of bridge growth rate, release-timing error and perfect-zone probability, analysed landing probability, expected score and run length by skill level, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Mobile game design is discussed through general design patterns, motor-control research and published literature.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Bridge length L = r x t, with growth rate r = 300 pixels per second. Reference crossing: gap g = 180 pixels, platform width w = 60 pixels, centre at g + w / 2 = 180 + 30 = 210 pixels. Hold time to the centre t = 210 / 300 = 0.70 seconds; acceptable releases run from 180 / 300 = 0.60 to 240 / 300 = 0.80 seconds, a window of 60 / 300 = 0.20 seconds.",
+    "Length spread sigma_L = r x sigma_t. Novice: 300 x 0.090 = 27.0 pixels. Typical: 300 x 0.060 = 18.0 pixels. Expert: 300 x 0.035 = 10.5 pixels. Half the reference platform is 30 pixels, which is 30 / 27 = 1.11, 30 / 18 = 1.67 and 30 / 10.5 = 2.86 standard deviations respectively.",
+    "Landing probability P_land = 2 x Phi(w / (2 x sigma_L)) - 1. Reference platform w = 60: novice 2 x Phi(1.11) - 1 = 0.733; typical 2 x Phi(1.67) - 1 = 0.904; expert 2 x Phi(2.86) - 1 = 0.996. Perfect zone 12 pixels wide, half-width 6: novice 2 x Phi(0.22) - 1 = 0.176; typical 2 x Phi(0.33) - 1 = 0.261; expert 2 x Phi(0.57) - 1 = 0.432.",
+    "Expected score per crossing E = P_land + 2 x P_perfect, with one point per landing and two bonus points per perfect. Novice: 0.733 + 2 x 0.176 = 1.085. Typical: 0.904 + 2 x 0.261 = 1.427. Expert: 0.996 + 2 x 0.432 = 1.860. Three consecutive perfects for the typical player: 0.261^3 = 0.018; at least one perfect in ten crossings: 1 - (1 - 0.261)^10 = 0.951.",
+    "Growth-rate trade-off at fixed sigma_t = 0.060 seconds. r = 240: sigma_L = 14.4 pixels, hold to centre 210 / 240 = 0.875 seconds, P_land = 2 x Phi(30 / 14.4) - 1 = 0.963. r = 300: sigma_L = 18.0, hold 0.70 seconds, P_land = 0.904. r = 380: sigma_L = 22.8, hold 210 / 380 = 0.553 seconds, P_land = 2 x Phi(30 / 22.8) - 1 = 0.812.",
+    "Expected successful crossings before first failure = p / (1 - p). Typical player at stage probabilities 0.974, 0.904, 0.778 and 0.626: 0.974 / 0.026 = 37.5, 0.904 / 0.096 = 9.46, 0.778 / 0.222 = 3.51 and 0.626 / 0.374 = 1.67. Including the fatal attempt at p = 0.904 gives 1 / 0.096 = 10.42 crossings, about 10.42 x 2.4 = 25.0 seconds at a 2.4-second cycle."
+  ],
+  "keywords": [
+    "hypercasual game design",
+    "hold and release",
+    "bridge length estimation",
+    "perfect zone",
+    "release timing error",
+    "mobile game difficulty"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:05:00Z",
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "routledge",
+      "source": "CRC Press",
+      "source_site": "routledge.com",
+      "title": "The Art of Game Design: A Book of Lenses, Third Edition",
+      "url": "https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2020
+    },
+    {
+      "authors": "Loomis, J. M.; da Silva, J. A.; Fujita, N.; Fukusima, S. S.",
+      "database": "doi",
+      "source": "Journal of Experimental Psychology: Human Perception and Performance",
+      "source_site": "doi.org",
+      "title": "Visual space perception and visually directed action",
+      "url": "https://doi.org/10.1037/0096-1523.18.4.906",
+      "year": 1992
+    },
+    {
+      "authors": "Gibson, J. J.",
+      "database": "routledge",
+      "source": "Psychology Press",
+      "source_site": "routledge.com",
+      "title": "The Ecological Approach to Visual Perception",
+      "url": "https://www.routledge.com/The-Ecological-Approach-to-Visual-Perception/Gibson/p/book/9780805828718",
+      "year": 2015
+    },
+    {
+      "authors": "Fitts, P. M.",
+      "database": "doi",
+      "source": "Journal of Experimental Psychology",
+      "source_site": "doi.org",
+      "title": "The information capacity of the human motor system in controlling the amplitude of movement",
+      "url": "https://doi.org/10.1037/h0055392",
+      "year": 1954
+    },
+    {
+      "authors": "Harris, C. M.; Wolpert, D. M.",
+      "database": "doi",
+      "source": "Nature",
+      "source_site": "doi.org",
+      "title": "Signal-dependent noise determines motor planning",
+      "url": "https://doi.org/10.1038/29528",
+      "year": 1998
+    },
+    {
+      "authors": "Wolpert, D. M.; Ghahramani, Z.; Jordan, M. I.",
+      "database": "doi",
+      "source": "Science",
+      "source_site": "doi.org",
+      "title": "An internal model for sensorimotor integration",
+      "url": "https://doi.org/10.1126/science.7569931",
+      "year": 1995
+    },
+    {
+      "authors": "Todorov, E.; Jordan, M. I.",
+      "database": "doi",
+      "source": "Nature Neuroscience",
+      "source_site": "doi.org",
+      "title": "Optimal feedback control as a theory of motor coordination",
+      "url": "https://doi.org/10.1038/nn963",
+      "year": 2002
+    },
+    {
+      "authors": "Swink, S.",
+      "database": "routledge",
+      "source": "Morgan Kaufmann",
+      "source_site": "routledge.com",
+      "title": "Game Feel: A Game Designer's Guide to Virtual Sensation",
+      "url": "https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282",
+      "year": 2009
+    },
+    {
+      "authors": "Csikszentmihalyi, M.",
+      "database": "harpercollins",
+      "source": "Harper & Row",
+      "source_site": "harpercollins.com",
+      "title": "Flow: The Psychology of Optimal Experience",
+      "url": "https://www.harpercollins.com/products/flow-mihaly-csikszentmihalyi",
+      "year": 1990
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "url": "https://mitpress.mit.edu/9780262516518/half-real/",
+      "year": 2011
+    },
+    {
+      "authors": "Hodent, C.",
+      "database": "routledge",
+      "source": "CRC Press",
+      "source_site": "routledge.com",
+      "title": "The Gamer's Brain: How Neuroscience and UX Can Impact Video Game Design",
+      "url": "https://www.routledge.com/The-Gamers-Brain-How-Neuroscience-and-UX-Can-Impact-Video-Game-Design/Hodent/p/book/9781498775503",
+      "year": 2018
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A bridge that grows for exactly as long as a finger stays on the screen is one of the smallest complete games that can be built for a phone. The player stands on a pillar, a second pillar waits across a void, and a single press begins extending a plank, beam or ribbon of light from the first pillar toward the second. Releasing the press stops the growth, the bridge tips forward, and the character walks across whatever length was produced. If the tip lands on the far platform the run continues; if it stops short of the near edge or overshoots the far edge, the character falls and the run ends. There is no steering, no jump button, no inventory and no second verb to learn. The whole design problem is therefore compressed into one judgement: how long is long enough. Can the player stop the growing bridge inside a target whose width keeps shrinking while the void keeps widening? This article examines that judgement as a quantitative design problem rather than as a matter of taste, because the mechanic is unusually transparent to arithmetic. Bridge length is growth rate multiplied by hold time, the acceptable interval is fixed by the geometry of the far platform. The player's release error can be described, to a useful first approximation, by a probability distribution. From those three ingredients a designer can predict success rates, perfect-landing rates, expected run lengths and the point at which a difficulty ramp stops being challenging and starts being a coin toss.\n\nThe appeal of the format in mobile hypercasual play is easy to understand once the loop is stated in time rather than in features. A single crossing takes roughly two to three seconds: a fraction of a second of holding, a short fall of the bridge, a walk across it. A brief pause while the camera slides to the next gap. A run of ten crossings therefore lasts well under a minute, and a failed run can be restarted before frustration has time to organise itself into quitting. Short sessions are not merely a commercial convenience in this genre; they are the reason the estimation task can be repeated often enough for learning to occur inside one sitting. Each attempt gives immediate, unambiguous feedback about the sign and size of the error. A bridge that falls short by a hand's breadth teaches something different from one that overshoots by the same amount, and both lessons arrive while the memory of the hold duration is still fresh. In the vocabulary of classic game design, the mechanic is a tight loop of action, outcome and revised intention, with almost no interface standing between the player and the consequence [1][2]. The rules can be explained in one sentence, yet the skill of stopping a moving quantity inside a narrowing window improves slowly enough to sustain many sessions.\n\nA second ingredient lifts the mechanic above a simple pass-or-fail test: the perfect zone. Many versions mark a small region at the centre of the target platform, sometimes shown as a red dot, a glowing strip or a pair of posts. Reward a bridge tip that lands inside it with bonus points, a streak multiplier, a wider next platform or an extra life. The perfect zone changes the player's aim point. Without it, any landing on the platform is equally good, so a cautious player might aim slightly beyond the centre to protect against the more embarrassing short fall, accepting a little extra overshoot risk. With a centred bonus, the optimal aim and the celebrated aim coincide at the platform centre, and the game gains a visible distinction between surviving and playing well. That distinction matters for motivation in a game whose basic action never changes. Survival extends the run, but perfection gives the player a reason to care about precision on crossings that would otherwise be routine. Streaks of perfect landings create short-term goals inside a run that has no levels in the conventional sense. The design question is how generous that zone should be: too wide and perfection becomes ordinary, too narrow and the bonus is a rumour that new players never meet.\n\nDifficulty in this format is usually increased along two geometric axes at once. The gap between platforms grows, which lengthens the required hold and gives estimation error more time and distance over which to accumulate. At the same time the target platform narrows, which shrinks the interval of acceptable bridge lengths. Either change alone would make the task harder; together they squeeze the player from both sides, because a longer hold must be terminated inside a smaller window. A third axis, the growth rate of the bridge, is often held constant. This article argues that keeping it constant is usually correct: a stable rate lets the player build an internal clock calibrated in pixels per second, whereas a changing rate forces that clock to be relearned. The central claim developed below is that the two geometric axes should be scheduled so that the player's probability of landing follows a planned descent, rather than being set by round numbers for gap and width that happen to look tidy in a spreadsheet. A platform that narrows from 80 pixels to sixty may look like a gentle step. If the player's release error has a standard deviation of 18 pixels, that step moves the landing probability from about ninety-seven percent to about ninety percent. The next equal-looking step to 44 pixels drops it to about seventy-eight percent. Equal steps in geometry are not equal steps in difficulty, and the model makes the difference explicit.\n\nThe article proceeds in four steps. First, it links the mechanic to distance perception, motor timing and flow. Second, it defines a small scenario model with explicit parameters. Third, it computes landing and perfect probabilities by skill level. It then tests aiming bias, growth rate and a four-stage difficulty ramp. This article makes an original contribution by treating platform width, gap distance and perfect-zone width as separate probability dials. The new model lets a designer schedule difficulty in success rates rather than in pixels alone. All numbers are illustrative and should be replaced by prototype telemetry."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The hold-and-release bridge is, at heart, a distance-estimation task performed through time. The player does not drag the bridge tip to a chosen point, as in a direct-manipulation interface. Instead the player watches a length grow and must convert a spatial target, the far platform, into a temporal decision, the moment of release. That conversion is what makes the mechanic feel like estimation rather than aiming. Research on visual space perception shows that people judge egocentric distance and layout from multiple cues, including relative size, texture, occlusion and motion. That these judgements are systematically biased as well as noisy [3][4]. In the side view of a hypercasual bridge game most depth cues are removed on purpose. The gap is a flat horizontal interval on the screen, the platform width is visible, and the growing bridge provides a moving reference that progressively fills the interval. The player is therefore not estimating an unseen distance from memory; the estimate is continuously updated as the tip approaches the target. The final decision is closer to intercepting a moving marker than to recalling a length. This distinction explains why the game is playable at all with such narrow targets: the visual system can compare tip position with platform edges in real time. The remaining error is dominated by the timing of the release rather than by ignorance of where the platform is.\n\nMotor control research supplies the second half of the model. The classic finding associated with Fitts is that movement time grows with the logarithm of distance over target width, a speed-accuracy trade-off that has been replicated across pointing, reaching and tapping tasks for seventy years [5]. The bridge mechanic inverts the usual Fitts arrangement: the player does not choose movement speed freely. This is because the bridge grows at a fixed rate, so accuracy must be bought entirely with attention to the release moment. Yet the underlying trade-off reappears in design form. If the designer raises the growth rate, every crossing is faster and sessions feel brisker. A fixed timing error is converted into a larger length error, exactly as a faster hand movement produces a wider spread of endpoints. Work on signal-dependent noise makes the same point from neuroscience: the variability of motor commands grows with the size of the command, so faster or more forceful actions are intrinsically less precise [6]. A bridge that grows quickly is the design analogue of a forceful command, and the model below captures the effect by multiplying timing variability by growth rate to obtain length variability.\n\nInternal models provide the learning mechanism that makes repeated attempts worthwhile. The sensorimotor system maintains predictions of the consequences of its own commands and updates those predictions when outcomes differ from expectations [7]. In bridge terms, the player predicts how long the bridge will be after holding for a felt duration, observes the actual tip position relative to the platform. Revises the internal mapping between felt time and produced length. Optimal feedback control theory adds that skilled performers do not try to eliminate variability everywhere, only in dimensions that affect the task goal [8]. A bridge player likewise learns to care about one dimension only, the final length, and can ignore finger pressure, exact touch position and other irrelevant variation because the game ignores them too. This is part of the format's kindness: the single-button interface removes whole categories of error that plague virtual joysticks and swipe gestures on glass, leaving a clean signal from which an internal model can be built. Game feel writing makes a related practical point, that responsiveness and clear feedback make even a minimal action satisfying when the mapping from input to motion is stable and legible [9].\n\nThe choice of a Gaussian distribution for release error deserves explicit defence, because every probability in the article depends on it. A release is the sum of many small contributions: visual detection of the tip crossing an imagined threshold, decision latency, motor conduction, touch sampling by the device, and the player's own rhythmic anticipation. Sums of many small, roughly independent contributions tend toward a normal distribution, and timing errors in practised rhythmic and interceptive tasks are commonly modelled this way as a first approximation. The Gaussian also has a practical virtue for designers: it is fully described by a mean, which captures systematic bias such as always stopping short, and a standard deviation, which captures consistency. Those two parameters map directly onto the two most common playtest observations, that a player consistently overshoots long gaps, or that a player is simply inconsistent. The model can be extended later with heavier tails for distracted releases, but the Gaussian core is where tuning decisions should start. This is because the bulk of attempts in a focused session are ordinary attempts rather than lapses.\n\nFlow theory explains why the difficulty ramp must be planned in probability rather than in pixels. Engagement is sustained when challenge and skill are in balance, with boredom on one side and anxiety on the other, and clear goals with immediate feedback help maintain that balance [10]. The bridge game supplies clear goals and immediate feedback by construction, so the designer's remaining responsibility is the challenge curve. If landing probability stays near 100 percent for too long, crossings become a waiting exercise and the perfect zone carries the whole motivational load. If it collapses toward fifty percent, the run ends for reasons the player experiences as luck. This is because at that level even a well-calibrated release fails half the time and feedback stops being informative about skill. The interesting band is roughly between ninety-five and seventy percent per crossing: failure is common enough to end runs and create stakes, yet each failure can plausibly be attributed to a correctable error. The perfect zone operates inside that band as a second, stricter target whose probability can be tuned independently by changing its width, giving the designer two dials, survival and excellence, that turn at different rates.\n\nThe fiction is deliberately thin: a character crosses chasms. The rules carry the experience [11]. Learnability depends on consistent mappings, low cognitive load and feedback the player can attribute to their own actions [12]. Changing the growth rate or hiding the perfect zone would break those principles for novelty alone. The real design space is the scheduling of gap, platform width, perfect-zone width and rewards. Session structure matters too, because the player must attempt the task dozens of times within minutes. In a one-button game those small choices are the entire design."
+    },
+    {
+      "title": "Method",
+      "text": "The scenario model is deliberately small enough to be checked with a hand calculator and a normal-distribution table. Coordinates are measured in screen pixels along the horizontal axis, with the origin at the edge of the departure platform. The far platform occupies the interval from the gap distance g to g plus the platform width w, so its centre lies at g plus w over two. The bridge grows at a constant rate r of 300 pixels per second while the player holds. Stops the instant the player releases, giving a final length L equal to r multiplied by the hold time t. The player is assumed to aim at the platform centre, which is also the centre of the perfect zone. The achieved length differs from the aim point by a Gaussian error with mean zero and standard deviation sigma_L. Landing succeeds when the absolute error is at most w over two; a perfect landing additionally requires the absolute error to be at most half the perfect-zone width. These definitions turn every design question into a statement about how many standard deviations fit inside half a platform, which is the single most useful ratio in the article. The procedure has five steps: define the geometry, select skill parameters, compute probabilities, compare design variations, and check the analysis against the stated criteria. The sample is a scenario, not player data, and the source of every input is stated in this section.\n\nSkill enters the model through release-timing variability. Three illustrative players are defined by the standard deviation of their release moment around the intended moment: a novice at 90 milliseconds, a typical player at 60 milliseconds and an expert at 35 milliseconds. Multiplying by the growth rate converts timing spread into length spread: 27 pixels for the novice, 18 for the typical player and 10.5 for the expert. These values are assumptions to be replaced by measurement, not claims about any real population. They are chosen to be plausible for a touch interface in which display refresh, touch sampling and human latency all contribute. A sixty-millisecond standard deviation means that about two thirds of the typical player's releases fall within 60 milliseconds of the intended instant. This at 300 pixels per second is an 18-pixel band either side of the aim point. The reference crossing used for the first calculations has a gap of 180 pixels and a platform 60 pixels wide. So the centre is at 210 pixels, the perfect zone runs from 200 and four to 200 and sixteen pixels, and the hold time to the centre is exactly 0.7 seconds. The acceptable release window, from the near edge to the far edge, lasts sixty divided by 300, or 0.2 seconds. This already shows the severity of the task: the typical player's timing spread is a substantial fraction of the whole window.\n\nLanding probability is computed from the standard normal cumulative distribution. If z is half the platform width divided by sigma_L, the landing probability is two times Phi of z minus one, where Phi is the cumulative distribution function. The same formula with half the perfect-zone width gives the perfect probability. Expected score assumes one point for any landing plus a bonus of two additional points for a perfect landing. Zero for a fall, so expected score per crossing is the landing probability plus twice the perfect probability. Expected run length uses the geometric distribution: if each crossing succeeds independently with probability p, the expected number of successful crossings before the first failure is p divided by one minus p. The expected number of attempts including the fatal one is one divided by one minus p. Session time multiplies attempts by an assumed cycle time of 2.4 seconds per crossing, covering the hold, the bridge fall, the walk and the camera move. Independence between crossings is a simplification, since confidence and fatigue carry over, but it is the right null model against which playtest data can be compared.\n\nFour variations are then examined one at a time so that their effects are not confounded. First, aiming bias is introduced by shifting the mean of the error distribution five, ten and 15 pixels beyond the centre, representing a player who fears falling short more than overshooting. Second, the growth rate is varied to 240 and 380 pixels per second while timing variability is held fixed, isolating the conversion of timing error into length error. Third, a difficulty ramp moves gap and width together through four stages, gaps of 120, 180, 240 and 300 pixels paired with widths of eighty, sixty, 44 and 32 pixels. Reports landing probability for each skill level at each stage. Fourth, an estimation component is added in which length variability also grows in proportion to the gap, with a Weber-like coefficient of four percent. So that total variance is the sum of the timing variance and the square of four percent of the gap. This last variation tests whether conclusions survive when longer gaps are harder to judge as well as longer to hold.\n\nSeveral elements are excluded by design. The model does not simulate the walk, camera motion, animation easing or sound. Those features affect perceived fairness, so they are discussed qualitatively later. Learning within a run is also excluded; skill is a fixed snapshot. Monetisation and meta-progression are outside the scope. The question here is the estimation task itself. Probabilities are rounded to three decimal places. Small rounding differences do not affect any recommendation. A designer can substitute measured values into the same equations. The protocol therefore stays usable without the author's spreadsheet [1]."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "Start with the reference crossing, because it anchors intuition for everything else. The gap is 180 pixels, the platform is 60 pixels wide, the centre is 210 pixels from the departure edge. At 300 pixels per second the player must hold for 0.7 seconds to reach the centre, with any release between 0.6 and 0.8 seconds landing somewhere on the platform. For the typical player, whose length error has a standard deviation of 18 pixels, half the platform is 30 pixels, or 1.67 standard deviations, giving a landing probability of 0.904. In plain terms, a typical player who aims at the centre of a 60-pixel platform fails about once in every ten crossings. The novice, with a 27-pixel spread, fits only 1.11 standard deviations inside half the platform and lands with probability 0.733, failing roughly once in four. The expert, at 10.5 pixels, fits 2.86 standard deviations and lands with probability 0.996, failing about once in 200 and thirty crossings at this stage. The spread between those numbers is the first design lesson: a single platform width cannot be simultaneously interesting for all three players. This is why the ramp must move, and why early crossings should be wide enough that the novice's failure rate teaches rather than terminates. The result matches the speed-accuracy logic of classic motor research [5].\n\nThe perfect zone tells a different story on the same crossing. Twelve pixels wide means 6 pixels either side of the centre, which for the typical player is one third of a standard deviation, giving a perfect probability of 0.261. Roughly one crossing in four is perfect for the typical player, one in six for the novice at 0.176, and better than two in five for the expert at 0.432. Those rates feel well judged for a bonus that is meant to be aspirational but visible. A new player will see the perfect celebration within the first few crossings, which teaches that the zone exists and matters. Meanwhile, an expert still misses it more often than hitting it, which keeps streaks meaningful. The expected score calculation sharpens the point. With one point per landing and two bonus points per perfect, expected score per crossing is 1.085 for the novice, 1.427 for the typical player and 1.860 for the expert. The expert's advantage in score is much larger than the advantage in survival alone, because the bonus amplifies precision differences that the landing probability, already near its ceiling for the expert, cannot express.\n\nStreaks deserve separate attention because they are the emotional currency of the format. If perfect landings were independent with probability 0.261 for the typical player, three in a row would occur with probability 0.018 on any given triple of crossings, rare enough to feel like an event. Meanwhile, at least one perfect in ten crossings has probability 0.951, so the celebration is never far away. For the expert, three in a row rises to 0.081, an achievable target within a single good run, and for the novice it falls to 0.005, effectively out of reach until timing improves.\n\nAiming bias is the most common way real players depart from the model, and its cost is worth quantifying. Suppose the typical player, fearing the short fall, aims 5 pixels beyond the centre. Landing probability falls from 0.904 to 0.892, and perfect probability from 0.261 to 0.252: a small premium for a feeling of safety. Aiming 10 pixels long costs more, landing 0.854 and perfect 0.225, and 15 pixels long drops landing to 0.791. The asymmetry that motivates the bias is emotional rather than geometric, since falling short and overshooting both end the run. The short fall looks like cowardice and the overshoot looks like boldness, so players systematically prefer the error that flatters them. The centred perfect zone is the designer's counterweight, because it pays the player to aim at the true centre. Where the bonus is too small to overcome the bias, telemetry will show a mean error shifted long. The correct response is to raise the bonus or widen the zone slightly, not to lecture the player. Conversely, if a version of the game forgives short bridges by letting the character jump the last few pixels, the optimal aim genuinely shifts. The model should be re-centred on the forgiven interval rather than the visible platform. Feedback must make that bias visible to the player [12].\n\nGrowth rate is the dial designers reach for when a prototype feels sluggish, and the model shows why it should be turned reluctantly. Holding the typical player's sixty-millisecond timing spread fixed, slowing the bridge to 240 pixels per second reduces length spread to fourteen point four pixels, raises landing probability on the reference platform to 0.963 and perfect probability to 0.323, at the cost of a hold time to the centre of 0.875 seconds instead of 0.7. Speeding up to 380 pixels per second cuts the hold to 0.553 seconds but inflates length spread to twenty-2.8 pixels, dropping landing probability to 0.812 and perfect probability to 0.208. The exchange rate is unfavourable beyond a point: saving about a seventh of a second per crossing costs roughly nine percentage points of landing probability, which shortens runs and therefore sessions. Slower growth is not free either, because long holds invite finger fatigue, screen occlusion by the thumb and a feeling of waiting, and because the walk and camera portions of the cycle then dominate. The practical recommendation is to choose the slowest rate that still feels responsive in the hand, fix it for the whole game so the internal clock can calibrate. Obtain difficulty from geometry rather than from speed. If a late-game speed increase is wanted for drama, it should be announced, small and permanent within the run, never a surprise applied to a single crossing. Stable input mapping is also a game-feel requirement [9].\n\nThe four-stage ramp shows how gap and width should move together. Stage one pairs a 120-pixel gap with an 80-pixel platform: the centre is at 100 and 60 pixels, the hold to centre lasts 0.533 seconds, the acceptable window lasts 0.267 seconds. Landing probabilities are 0.862 for the novice, 0.974 for the typical player and effectively one for the expert. Stage two is the reference crossing, gap 180, width sixty, window 0.2 seconds, probabilities 0.733, 0.904 and 0.996. Stage three moves to a 240-pixel gap and a 44-pixel platform, centre 262 pixels, hold 0.873 seconds, window 0.147 seconds, and probabilities 0.585, 0.778 and 0.964. Stage four reaches a 300-pixel gap and a 32-pixel platform, centre 316 pixels, hold 1.053 seconds, window 0.107 seconds, and probabilities 0.447, 0.626 and 0.872. Two patterns matter. First, the typical player's probability descends through the engaging band identified earlier, from near-certain to roughly five successes in eight, which is a sensible arc for a run.\n\nExpected run length converts those probabilities into session experience. If a player faced the stage-two probability of 0.904 repeatedly, the expected number of successful crossings before failure would be nine point four six. Including the fatal attempt the run would contain about ten point four crossings, lasting roughly twenty-five seconds at 2.4 seconds per crossing. At the stage-three probability of 0.778, expected successes fall to 3.51 and the run to about ten point eight seconds of attempts at that difficulty. At stage four's 0.626, expected successes are 1.67. A real run climbs through the stages rather than repeating one, so its length is governed by the product of survival probabilities along the way. The geometric calculation explains the felt rhythm of the genre: early crossings accumulate quickly and build confidence, the middle of the run is where most runs end. Deep runs are short, tense and memorable. It also sets a budget for rewards. If a perfect bonus or a collected currency is meant to be earned once per run by a typical player, its per-crossing probability needs to be around one in ten. If it is meant to be a rare highlight, one in fifty is more appropriate, and the perfect-zone width can be solved backwards from that target. Short runs protect the balance between challenge and skill [10].\n\nAdding a Weber-like estimation component tests the robustness of the ramp. If length variability includes a term equal to four percent of the gap, added in quadrature to the typical player's 18-pixel timing spread, total spread grows from 18 point 6 pixels at the 120-pixel gap to nineteen point four at 180, twenty point four at 240 and twenty-1.6 at 300. Landing probabilities become 0.968, 0.878, 0.719 and 0.540 across the four stages. The ordering and the design advice survive, but the late ramp bites harder, because long gaps are now doubly punished: the hold is longer and the judgement itself is noisier. A designer who observes in telemetry that long gaps fail more often than the timing-only model predicts should suspect this component and consider compensating by narrowing platforms more slowly once gaps pass some threshold, or by adding visual reference marks, such as faint distance ticks or background pillars at known intervals, that help the player calibrate length.\n\nTutorial and first-session design follow directly from the novice column. A first crossing with an 80-pixel platform still fails the novice about fourteen percent of the time, which is acceptable if the restart is instant and the failure animation is short. A gentler opening, a platform 100 pixels wide or more, would let almost every new player succeed twice before meeting real resistance. The first perfect zone should be generous or even temporarily widened, because the player cannot value a bonus they have never received. The first time the bridge tip lands near the centre the game should say so unmistakably. Instructions should be a single animated hint, a finger pressing and releasing, rather than text, since the mechanic is understood by doing and the session clock is the real tutorial budget. Designers should also decide what a fall costs in time. A three-second death animation in a game whose crossings take 2.4 seconds more than doubles the price of failure and will be felt as punishment. A quick fade and immediate restart keeps the estimation loop tight and matches the short-session promise. The same logic applies to any interstitial screen between runs, which in this genre is not a neutral container but a direct tax on the core loop. Clear goals and immediate feedback support that learning [1][2].\n\nAccessibility and device variation are not afterthoughts in a timing game, because the model's central parameter, release-timing spread, is partly a property of the hardware and the player's body. A device with higher touch latency or a lower refresh rate adds both delay, which shifts the mean error long, and jitter, which widens the spread. Players with motor impairments may have substantially larger timing variability through no fault of judgement. The model suggests concrete accommodations that preserve the game's identity: a slower growth-rate option, which the calculations show is a powerful difficulty lever. A wider-platform mode; and a perfect zone that can be enlarged without changing survival difficulty. The line to hold is that assistance may widen windows and slow clocks, but the player must still judge the length.\n\nPlaytesting should measure the model's parameters directly instead of relying on impressions of difficulty. For each attempt, log the gap, platform width, hold duration, produced length and outcome, then compute signed error relative to the platform centre. The mean signed error reveals bias, its standard deviation estimates sigma_L for that player or cohort, and plotting spread against gap tests for the Weber component. With fifty attempts from a player, the standard deviation estimate is rough but usable. With a few hundred across a cohort, the ramp can be re-solved so that predicted landing probabilities match the intended descent. Discrepancies between predicted and observed success then become diagnostic: if players fail more than the Gaussian predicts, look for heavy tails from distraction or thumb occlusion. If they fail less, look for visual strategies, such as releasing when the tip crosses a background feature, that effectively reduce spread. Either finding improves the design, which is the point of building the model before building the content. A one-button game has nowhere to hide weak tuning, but by the same token its tuning can be made genuinely evidence-based with a modest amount of instrumentation. Telemetry, not impression, should decide the final ramp [12]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The hold-and-release bridge reduces game design to a single estimation judgement, and that reduction is its strength. Bridge length is growth rate times hold time. The target interval is fixed by platform geometry. Release error can be modelled as a Gaussian measured in pixels. The designer can therefore predict landing probability, perfect probability, expected score and run length before writing content. On the reference crossing studied here, a 180-pixel gap, a 60-pixel platform, a 12-pixel perfect zone and a growth rate of 300 pixels per second, a typical player with 60 milliseconds of timing variability lands in about 90 percent of attempts and hits the perfect zone in about 26 percent. Meanwhile, a novice lands at 0.733 and an expert at 0.996. Those three numbers already dictate the shape of a fair game: wide early platforms so novices learn, a centred bonus generous enough to be met within the first crossings. A ramp that narrows platforms and widens gaps together so that landing probability descends through the engaging band rather than falling off a cliff.\n\nThree tuning rules summarise the analysis. First, schedule difficulty in probability, not in pixels, because equal geometric steps produce unequal changes in success rate. The four-stage ramp from 80-pixel to 32-pixel platforms shows how quickly the typical player moves from near-certainty to a five-in-eight proposition. Second, keep the growth rate constant and as slow as responsiveness allows, since raising it converts fixed timing error into larger length error at an unfavourable exchange rate and forces the player's internal clock to recalibrate. Third, tune survival and excellence separately: platform width governs whether runs continue, perfect-zone width and bonus value govern whether precision is rewarded and skill levels separate in score. Confusing the two produces prototypes that are either too punishing or too flat. Aiming bias, estimation noise that grows with gap length, device latency and accessibility needs all enter through the same two parameters, the mean and spread of signed error. This makes them measurable in a single instrumented playtest.\n\nThe model's limits should be kept in view. Real release errors have heavier tails than a Gaussian when players are distracted, learning changes the parameters during a session, and confidence after a streak violates the independence assumed in run-length calculations. The assumed timing spreads are illustrative and must be replaced by telemetry from the actual device and audience. None of those limits undermines the approach; they define the next measurements to take. A designer who logs signed error against gap and width can refit the model in an afternoon and re-solve the ramp for the players they actually have. In a genre built on sessions measured in seconds, that evidence-based loop, hold, release, measure, adjust, mirrors the player's own loop of estimate, release, observe and revise. It is how a bridge that grows under a fingertip becomes a game that can be played, fairly and with increasing skill, hundreds of times.\n\nA practical starting schedule follows from the calculations. Open with gaps near 120 pixels and platforms at least 80 pixels wide. Move to the 180-pixel gap and 60-pixel platform once the player has landed several times. Introduce the 240-pixel gap with a 44-pixel platform in the middle of a run. Reserve the 300-pixel gap and 32-pixel platform for deep runs. Keep the perfect zone near 12 pixels throughout. Pay the perfect bonus generously enough to pull aim toward the centre. Restart failed runs almost immediately. Those choices protect short sessions while still separating novice, typical and expert play.\n\nFuture work should replace every assumed parameter with measured behaviour. Touch latency differs across devices. Timing spread differs across players and across a session. Perfect-zone value may change aiming bias in ways the model only approximates. A prototype can log signed error for every attempt. That single data stream would refit the mean, the spread and the gap effect. The design loop then mirrors the player's loop. Estimate, release, observe, revise. That symmetry is the deeper lesson of the format. A bridge that grows under a fingertip is simple to build. Making it fair, tense and learnable is a measurement problem. Solved with evidence, it can sustain hundreds of short sessions."
+    }
+  ],
+  "slug": "hold-release-bridge-length-estimation-hypercasual-design",
+  "tables": [
+    {
+      "caption": "Four-stage difficulty ramp: gap and platform width move together, growth rate 300 pixels per second, perfect zone 12 pixels",
+      "rows": [
+        [
+          "Stage",
+          "Gap (pixels)",
+          "Platform width (pixels)",
+          "Centre (pixels)",
+          "Hold to centre (seconds)",
+          "Release window (seconds)",
+          "Novice landing",
+          "Typical landing",
+          "Expert landing"
+        ],
+        [
+          1,
+          120,
+          80,
+          160,
+          0.533,
+          0.267,
+          0.862,
+          0.974,
+          1
+        ],
+        [
+          2,
+          180,
+          60,
+          210,
+          0.7,
+          0.2,
+          0.733,
+          0.904,
+          0.996
+        ],
+        [
+          3,
+          240,
+          44,
+          262,
+          0.873,
+          0.147,
+          0.585,
+          0.778,
+          0.964
+        ],
+        [
+          4,
+          300,
+          32,
+          316,
+          1.053,
+          0.107,
+          0.447,
+          0.626,
+          0.872
+        ]
+      ],
+      "source": "Author's illustrative scenario model; timing standard deviations 90, 60 and 35 milliseconds stated in the Method section."
+    },
+    {
+      "caption": "Reference crossing (gap 180 pixels, platform 60 pixels, perfect zone 12 pixels) by player skill",
+      "rows": [
+        [
+          "Player",
+          "Timing spread (milliseconds)",
+          "Length spread (pixels)",
+          "Landing probability",
+          "Perfect probability",
+          "Expected score",
+          "Expected successes before failure"
+        ],
+        [
+          "Novice",
+          90,
+          27,
+          0.733,
+          0.176,
+          1.085,
+          2.75
+        ],
+        [
+          "Typical",
+          60,
+          18,
+          0.904,
+          0.261,
+          1.427,
+          9.46
+        ],
+        [
+          "Expert",
+          35,
+          10.5,
+          0.996,
+          0.432,
+          1.86,
+          232.9
+        ]
+      ],
+      "source": "Author's illustrative scenario model; expected score is landing probability plus twice perfect probability."
+    }
+  ],
+  "title": "Hold, Release, Land: Bridge-Length Estimation and the Perfect Zone in Mobile Hypercasual Design"
+}

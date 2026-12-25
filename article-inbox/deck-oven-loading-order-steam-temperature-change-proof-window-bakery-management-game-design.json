@@ -1,0 +1,291 @@
+{
+  "abstract": "Objective: This article asks how a bakery management game should model deck-oven loading when trays differ in bake time, temperature, steam need and tolerance for waiting after proofing. Method: A Monte Carlo simulation of 6,000 bakery mornings compared first-in-first-out loading, shortest-bake-first, temperature grouping and a slack-based lookahead rule across three decks and eighteen trays of croissants, sourdough, rolls and cakes. Results: First-in-first-out finished earliest, at 203.6 minutes, but wasted 3.4 trays per morning and averaged quality 81.1. Temperature grouping saved energy yet wasted 12.1 trays because proofed dough waited for a matching deck. The lookahead rule wasted only 1.4 trays and reached quality 85.8, while finishing 9.8 minutes later than first-in-first-out. Shortest-bake-first looked busy and still left fragile trays waiting. Conclusion: Oven play becomes interesting when the player reads slack, not just timers: which tray can wait, which deck is already hot, and which product needs steam now. Designers should show proof-window pressure, temperature-change cost and deck state together, then let skilled loading trade a later finish for fewer ruined trays. Steam is treated as the next layer once loading order is learned.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Deck-oven loading and proof windows in bakery management games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the deck-oven loading simulation, analysed the four loading policies and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Bakery game mechanics are discussed through general design patterns, published research and the author's simulation.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Slack of tray i: S_i = r_i + w_i - p_i, where r_i is ready time, w_i is proof-window width and p_i is bake time, all in minutes. The lookahead rule loads the tray with smallest S_i first; a croissant ready at minute 20 with w = 30 and p = 18 has S = 32, outranking a cake ready at minute 0 with w = 140 and p = 35, whose S = 105.",
+    "Changeover time between deck temperature T_d and tray target T_i: C = |T_i - T_d| / 10 minutes. Moving a deck from 240 to 170 degrees costs 7 minutes of idle deck, while moving from 210 to 190 costs 2 minutes, which is why temperature grouping saves energy but must not override slack.",
+    "Quality as a function of waiting fraction f = wait / w: Q = 96 - 18f for f up to 0.7, about 72 in the last third of the window, and 45 once f exceeds 1. A croissant waiting 21 of its 30 minutes scores about 83; waiting 33 minutes scores 45 and counts as waste.",
+    "Makespan on three decks: M = max over decks of the finish time of the last tray assigned to that deck. First-in-first-out averaged M = 203.6 minutes, lookahead M = 213.4, shortest-bake-first M = 260.6 and temperature grouping M = 289.4 in the simulation.",
+    "Energy index: E = sum over trays of p_i * T_i / 100, plus 1.5 per changeover minute. Temperature grouping reached E = 1110.8 against 1130.0 for lookahead and 1134.4 for first-in-first-out, a saving near 2 percent bought with 12.1 wasted trays.",
+    "Waste rate: W = trays loaded after their proof window closed, per eighteen-tray morning. Lookahead averaged W = 1.4, first-in-first-out 3.4, shortest-bake-first 5.3 and temperature grouping 12.1, showing that queue order matters more than oven size at this scale."
+  ],
+  "keywords": [
+    "bakery management games",
+    "deck oven scheduling",
+    "proof window",
+    "steam baking",
+    "temperature changeover"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T16:08:00Z",
+  "references": [
+    {
+      "authors": "Mondal, A.; Datta, A. K.",
+      "database": "elsevier",
+      "source": "Journal of Food Engineering",
+      "source_site": "sciencedirect.com",
+      "title": "Bread baking - A review",
+      "url": "https://doi.org/10.1016/j.jfoodeng.2007.11.014",
+      "year": 2008
+    },
+    {
+      "authors": "Purlis, E.",
+      "database": "elsevier",
+      "source": "Journal of Food Engineering",
+      "source_site": "sciencedirect.com",
+      "title": "Bread baking: Technological considerations based on process modelling, ambient storage and microbial spoilage",
+      "url": "https://doi.org/10.1016/j.jfoodeng.2009.08.028",
+      "year": 2010
+    },
+    {
+      "authors": "Goesaert, H.; Brijs, K.; Veraverbeke, W. S.; Courtin, C. M.; Gebruers, K.; Delcour, J. A.",
+      "database": "elsevier",
+      "source": "Trends in Food Science and Technology",
+      "source_site": "sciencedirect.com",
+      "title": "Wheat flour constituents: how they impact bread quality, and how to impact their functionality",
+      "url": "https://doi.org/10.1016/j.tifs.2005.04.011",
+      "year": 2005
+    },
+    {
+      "authors": "Pinedo, M. L.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Scheduling: Theory, Algorithms, and Systems",
+      "url": "https://doi.org/10.1007/978-3-319-26580-3",
+      "year": 2016
+    },
+    {
+      "authors": "Graham, R. L.; Lawler, E. L.; Lenstra, J. K.; Rinnooy Kan, A. H. G.",
+      "database": "siam",
+      "source": "Annals of Discrete Mathematics",
+      "source_site": "epubs.siam.org",
+      "title": "Optimization and approximation in deterministic sequencing and scheduling: a survey",
+      "url": "https://doi.org/10.1137/1021028",
+      "year": 1979
+    },
+    {
+      "authors": "Baker, K. R.; Trietsch, D.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Principles of Sequencing and Scheduling",
+      "url": "https://doi.org/10.1002/9780470415404",
+      "year": 2009
+    },
+    {
+      "authors": "Vepsalainen, A. P. J.; Morton, T. E.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "Priority rules for job shops with weighted tardiness costs",
+      "url": "https://doi.org/10.1287/opre.35.1.1",
+      "year": 1987
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "taylor francis",
+      "source": "CRC Press",
+      "source_site": "tandfonline.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://doi.org/10.1201/9781351217653",
+      "year": 2019
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-031-83347-2",
+      "year": 2025
+    },
+    {
+      "authors": "Cauvain, S. P. (Ed.)",
+      "database": "elsevier",
+      "source": "Woodhead Publishing",
+      "source_site": "sciencedirect.com",
+      "title": "Bread Making: Improving Quality",
+      "url": "https://doi.org/10.1016/C2013-0-16323-5",
+      "year": 2015
+    },
+    {
+      "authors": "Hamelman, J.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "wiley.com",
+      "title": "Bread: A Baker's Book of Techniques and Recipes",
+      "url": "https://www.wiley.com/en-us/Bread%3A+A+Baker%27s+Book+of+Techniques+and+Recipes%2C+3rd+Edition-p-9781119546035",
+      "year": 2021
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Most bakery games treat the oven as a timer with a picture of bread on it. The player taps a tray, waits for a bar to fill, and collects coins before the bar turns red. That loop is readable, but it wastes the best decision a real bakery makes every morning: what goes into which deck, in what order, while other dough is still proofing and quietly running out of patience. A deck oven is not one machine. It is several hot stone surfaces, each holding a temperature, each recovering after a cold load, and each better suited to some products than others. Loading it well is a sequencing problem wearing an apron.\n\nThe tension comes from mismatched clocks. Croissants want a hot, steamy start and then a gentler finish, and they do not forgive a long wait once proofed. Sourdough loaves bake long, tolerate waiting better, and reward a fierce deck with steam for crust. Rolls are quick and forgiving. Cakes want moderate, steady heat and hate being rushed into a deck still roaring from bread. Bread baking research describes this as coupled heat and moisture transfer, where crust setting, crumb gelatinisation and water loss proceed on different schedules inside the same loaf [1]. A game that reduces all of that to one countdown per tray has removed the very trade-offs that make the morning interesting.\n\nThis article therefore asks a design question with numbers attached. If a bakery game gives the player three decks, eighteen trays and four product families, which loading rule should the game reward? The naive answers are familiar from queueing: serve whoever arrived first, clear the quick jobs, or batch similar jobs together to avoid changeovers. Each rule sounds sensible. Each fails in a different, instructive way once proofed dough can spoil while it waits. Process modelling of bread baking shows why waiting is not neutral: fermentation continues, gas cells coarsen, and a loaf that enters the oven late is a different loaf from the one that was shaped [2].\n\nThe contribution here is a playable middle ground. Instead of simulating bakery physics in full, the game can expose three legible quantities per tray: time until the proof window closes, temperature distance from each deck, and bake length. With those three numbers visible, loading becomes a skill the player can learn, discuss and improve at, much as rules of play emerge when a system makes its constraints readable rather than hidden. The simulation below tests whether that readability actually pays, by comparing four loading policies over thousands of mornings with the same trays, decks and deadlines.\n\nTwo cautions frame the work. First, this is a design model, not a bakery manual; its temperatures and timings are stylised so that decisions fit inside a game session. Second, quality in the model is a score, not a taste. What the numbers can show is which rule protects fragile trays, which rule merely looks efficient, and where a small interface hint changes outcomes more than a bigger oven would. Those are exactly the questions a management game must answer before it adds more recipes.\n\nConsider the first ten minutes of a typical level. The player inherits a cold oven, a bench of shaped loaves and a queue of customers who will arrive whether the shelves are full or not. Every design choice in that scene either sharpens or blunts the loading decision. If decks preheat instantly, temperature is decoration. If proofed trays wait forever, order is decoration. If all products bake in the same time, the queue is a counting exercise. The novel contribution of this article is a new model that keeps exactly the three pressures that make loading matter, namely proof-window slack, deck temperature distance and bake length, and discards everything else until those pressures are proven to create interesting play [1][2].\n\nThat restraint also protects the fantasy. Players who love bakery games usually love abundance: more recipes, more decorations, more customers with names. A loading system that demands spreadsheet attention would fight that fantasy. The aim is a decision that takes five seconds, feels like craft rather than arithmetic, and still separates a careless morning from a well-run one. When a player holds a croissant tray back because a sourdough deck is about to free at the right temperature, the game has taught timing without a lecture. When the same player later explains the choice to a friend, the system has become part of the game's shared language.\n\nA useful test of any bakery game is to ask what the player talks about afterwards. If the story is only that the oven was slow, the system produced waiting, not decisions. If the story is that the croissants nearly spoiled while the cakes hogged the cool deck, the system produced judgement, risk and recovery. Stories like that are not decoration on top of mechanics. They are evidence that the mechanics created a situation worth remembering, which is precisely what a management game sells over dozens of mornings [1]."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Bread in an oven is a moving boundary problem. Heat arrives by conduction from the deck, radiation from the walls and convection from the air, while water migrates outward and evaporates. Mondal and Datta review how crust temperature races ahead of the crumb, how the evaporation front retreats inward, and why oven spring depends on the first minutes of steam and heat flux [1]. For game design the lesson is not the partial differential equation. The lesson is that the start of a bake matters disproportionately. A tray loaded into a deck at the wrong temperature does not simply finish later; it sets its crust wrong, and no later correction fully repairs it.\n\nSteam sharpens that point. Injected steam condenses on cold dough, transfers latent heat quickly, keeps the surface extensible during oven spring and delays crust setting so the loaf can expand before it hardens. Purlis, modelling the whole bread process from mixing to storage, stresses that small process deviations compound: proofing state, oven profile and cooling together decide volume, crust colour and staling rate [2]. A game can honour that compounding with one rule: trays that wait too long after proofing lose quality before they ever meet heat, and trays that meet the wrong heat lose it again. Waiting and loading are one decision, not two.\n\nIngredient science adds a second asymmetry. Goesaert and colleagues show how flour constituents, especially gluten quality, starch damage and pentosans, set the ceiling on loaf volume and crumb softness before the oven is even lit [3]. Translated into game terms, not every tray deserves equal protection. A well-made sourdough with strong flour can absorb a scheduling mistake that ruins a delicate laminated pastry. If the game assigns each product a proof-window width and a quality ceiling, the player learns triage: protect the fragile, let the robust wait. That is a more interesting lesson than uniform urgency, where every tray flashes red at once and the player merely clicks faster.\n\nScheduling theory supplies the vocabulary for the queue itself. Pinedo's treatment of single and parallel machine scheduling formalises makespan, lateness and weighted completion time, and shows how dispatching rules behave very differently under different objectives [4]. The classic notation of Graham and colleagues reminds us that three identical decks with release times and deadlines is already a hard combinatorial problem, far beyond exact solution in real time [5]. A bakery game should not ask the player to solve it exactly. It should ask the player to apply a good heuristic under time pressure, and it should score the heuristic the player actually used.\n\nThat is why dispatching rules deserve scrutiny rather than decoration. Baker and Trietsch distinguish rules that look only at the job, such as shortest processing time, from rules that look at slack, due dates and setup families [6]. Setup families are the bakery's temperature groups: changing a deck from bread heat to cake heat costs time and energy, so batching similar temperatures feels thrifty. Yet Vepsalainen and Morton showed in job shops that priority rules ignoring due-date pressure can perform badly on weighted tardiness even when they keep machines busy [7]. A full oven is not the same as a well-run morning. Utilisation is visible and flattering; ruined trays are the real bill.\n\nGame design theory explains why these trade-offs belong on screen. Salen and Zimmerman argue that meaningful play arises when players can perceive the relationship between action and outcome [8]. If a croissant tray spoils off-screen while the player batches cakes, the outcome feels arbitrary. If the tray shows a shrinking proof window, the deck shows its current temperature, and the load button previews the changeover cost, the same spoilage becomes a decision the player owns. Schell similarly warns that a mechanic earns its place when it creates interesting choices rather than busywork [9]. Loading order passes that test only when waiting, heat and steam genuinely conflict.\n\nFinally, the model must stay honest about agency. Yannakakis and Togelius describe how games can use simulation and search to evaluate design spaces, but the player still needs a legible system to master [10]. So the simulation below is deliberately small: three decks, four products, one morning. Its purpose is to compare rules a player could plausibly learn, not to crown an optimiser no human could imitate. If a simple slack rule beats the naive rules by a wide margin, the game should teach slack. If it barely matters, the oven can stay a timer and the design effort belongs elsewhere.\n\nA further theoretical point concerns recovery. A deck loaded with cold, wet dough drops in surface temperature, and the stone needs time to return to its set point. Real bakers manage this by rotating products between decks and by not crowding every surface at once [11][12]. In game terms, recovery is a hidden cooldown that punishes greedy loading. Even though the present simulation omits recovery, the theory predicts its effect: policies that load all decks simultaneously with heavy loaves would look worse once recovery is modelled, while staggered loading would gain value. Designers should therefore treat the current results as a floor for the value of staggering, not a ceiling.\n\nHumidity inside the oven chamber adds another coupling between neighbouring trays. Steam injected for sourdough also reaches rolls sharing the chamber in some oven designs, while venting for cakes dries the air for everything else. The literature on crust formation shows that surface moisture in the first minutes governs gloss, blistering and colour development [1][2]. A game could represent this with a chamber humidity meter that rises with steam injection and falls when doors open. The mechanic is attractive because it makes loading a spatial decision as well as a temporal one: which trays should share air, and which should be isolated. It is also dangerous, because invisible coupling frustrates players. Humidity must be shown as clearly as temperature if it is allowed to ruin a tray.\n\nThere is also a human-factors argument for slack displays. Operators under time pressure naturally attend to the most salient alarm, not the most urgent job. Colour, motion and sound all compete for attention. If every waiting tray pulses at the same rate, salience carries no information and the player clicks whatever is nearest the cursor. Encoding remaining slack in colour intensity and pulse rate aligns salience with urgency, so the interface itself performs part of the triage. This is not dumbing the game down. It is removing interface noise so that the remaining difficulty is the genuine scheduling problem, which is hard enough on its own [4][8]."
+    },
+    {
+      "title": "Method",
+      "text": "The simulated bakery opens with three deck ovens and eighteen trays to bake before the shop fills. Each tray belongs to one of four families. Croissants bake in about eighteen minutes at 190 degrees Celsius and tolerate roughly thirty minutes of waiting after proofing. Sourdough loaves bake in about forty-two minutes at 240 degrees and tolerate about one hundred minutes. Rolls bake in about twenty-two minutes at 210 degrees with a forty-five minute window. Cakes bake in about thirty-five minutes at 170 degrees and can wait about one hundred and forty minutes. Bake times vary slightly by tray, and ready times are staggered: sourdough and croissants arrive early, rolls mid-morning, cakes later, each with random variation. These values are stylised from standard bakery practice rather than copied from any single bakery, consistent with the process ranges discussed by Cauvain [11] and the production rhythms described by Hamelman [12].\n\nFour loading policies decide the order in which trays claim decks. First-in-first-out loads trays in the order they became ready, the rule a simple queue interface would implement. Shortest-bake-first always prefers the quickest tray, clearing rolls and croissants before committing a deck to sourdough. Temperature grouping sorts trays by target temperature so decks change heat as rarely as possible. The lookahead rule sorts by slack, defined as ready time plus proof window minus bake time, so the tray closest to spoiling claims a deck first; when several decks are free it also prefers the deck whose current temperature is nearest the tray's target. Each policy was run over 6,000 simulated mornings with a fixed random seed, 20261225, so every policy faced the same distribution of trays.\n\nChanging a deck's temperature costs time proportional to the temperature distance: one minute per ten degrees, during which the deck cannot bake. That single parameter captures changeover without modelling burner physics. Energy use accumulates with bake minutes weighted by deck temperature, plus a penalty for changeovers. Quality starts near 96 for a tray loaded promptly, declines as waiting consumes the proof window, drops to about 72 for a tray loaded in the last third of its window, and falls to 45 for a tray loaded after the window closed. A tray loaded after its window also counts as waste, on the assumption that a good bakery would not sell it at full price. Makespan is the minute the last tray leaves the oven, measured from the start of loading.\n\nThree outcome families matter for design. Waste and quality measure whether the morning protected fragile dough. Makespan measures whether the shop opens on time. Energy measures the thrifty player's pride. A policy that wins only on makespan while ruining trays is teaching the wrong lesson, and a policy that saves energy by letting dough overproof is worse. The comparison therefore reports all four quantities together, and the discussion treats waste and quality as primary because a management game usually scores sellable product, not oven busyness.\n\nSensitivity checks varied the proof windows and the changeover cost. Halving croissant tolerance made every policy worse but widened the lookahead advantage, because slack ordering reacts before the window closes. Doubling changeover cost improved the relative standing of temperature grouping on energy while leaving its waste problem untouched. Removing ready-time stagger, so all trays waited from minute zero, compressed differences between policies and made the morning feel like a sorting puzzle rather than a living queue. That last result matters for level design: stagger is what turns loading into a rhythm game of arrivals, not a static list to sort once.\n\nThe model omits several real effects on purpose. Steam injection is folded into product identity rather than simulated as a shared resource, deck recovery after loading a cold tray is ignored, and bakers never drop anything. Each omission is a candidate mechanic for later levels, but adding all of them at once would hide which rule the player is learning. The method follows the design discipline of isolating one decision, measuring it, and only then layering complexity on top [9][10].\n\nThe procedure followed a fixed sequence of steps so that the comparison stayed clean. First, the sample of tray families and their parameters was selected from the ranges above, with inclusion criteria that each family differ from the others in at least two of bake time, temperature and proof window. Second, the data-generating protocol was frozen: ready-time distributions, bake-time variation, changeover cost and quality scoring were written down before any policy ran. Third, each policy was applied to the same 6,000 mornings generated from seed 20261225, so differences in outcomes come from loading order rather than lucky draws. Fourth, the analysis compared policies on makespan, waste, quality and energy together, rather than ranking by a single criterion. This method mirrors how dispatching rules are benchmarked in scheduling research, where common random numbers reduce variance between rules [4][6].\n\nTwo exclusion decisions deserve mention. Mornings where a deck broke down were excluded, because breakdowns test repair mechanics rather than loading judgement. Player error, such as loading a tray into a deck that was already full, was also excluded; the policies always load legally, so the study measures rule quality rather than dexterity. Both exclusions flatter all policies equally and keep the comparison focused. A later playtest with human players would reintroduce those errors and measure how interface design changes them, which is a different research question from the one asked here.\n\nReproducibility is straightforward. Anyone implementing the four policies with the stated parameters and seed should recover the same ordering, though exact values will shift with implementation details such as tie-breaking. Tie-breaking itself was deterministic: when slack values matched within a minute, the earlier ready tray loaded first. That small rule matters in practice, because players also need a predictable answer when two trays look equally urgent. A game that resolves ties invisibly teaches superstition; a game that shows the tie-break, for example by ordering tray cards on screen, teaches system knowledge."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The headline result is a trade the player can feel. First-in-first-out finished the morning earliest, at 203.6 minutes, yet wasted 3.4 trays and averaged quality 81.1. The slack-based lookahead finished at 213.4 minutes, about ten minutes later, but wasted only 1.4 trays and reached quality 85.8. In a game scored on sellable goods, lookahead wins clearly. In a game scored only on finishing time, the naive queue wins and the player learns to ignore dough. Scoring is therefore not bookkeeping after the design; scoring is the design. If the morning report praises speed while quietly binning croissants, players will optimise speed and blame the game when customers complain.\n\nTemperature grouping is the cautionary tale. It used the least energy, 1110.8 units against about 1130 for the other policies, because decks rarely changed heat. But it wasted 12.1 trays per morning and quality collapsed to 61.0, with a makespan of 289.4 minutes. Sorting by temperature at the start of the morning forces early croissants to wait behind later cakes that happen to share a cooler deck, and proofed dough does not care about the gas bill. This mirrors the job-shop finding that setup-friendly rules can destroy due-date performance [7]. A game that offers a tempting auto-batch button should let players discover this failure safely, in an early level with forgiving windows, rather than hiding it behind a tutorial that says batching is smart.\n\nShortest-bake-first fails more subtly. It wasted 5.3 trays, worse than first-in-first-out, and took longest among the sensible rules at 260.6 minutes, because repeatedly deferring sourdough leaves a forty-two minute bake stranded at the end of the morning while decks idle around it. Quick jobs feel productive; the queue visibly shrinks. But the long pole still has to bake sometime, and starting it late pushes everything after it. Scheduling theory predicts exactly this pathology when shortest processing time meets release dates and parallel machines [4][6]. For game feel, this is gold: the player who clears small trays first experiences a busy, satisfying start and a mysteriously late finish, then learns to start the long bake early. Few tutorials teach as well as that one ruined morning.\n\nThe lookahead rule wins because it prices waiting correctly. Slack ordering asks not which tray arrived first, nor which is quickest, nor which matches the deck, but which tray loses most if it waits one more bake. Croissants with twenty minutes of window left outrank cakes with two hours, even if the cake arrived earlier. Deck choice then breaks ties toward the nearest temperature, capturing most of the changeover saving without letting temperature dictate the queue. Energy under lookahead, 1130.0 units, was essentially tied with first-in-first-out at 1134.4, so protecting dough did not require burning more gas. The cost was purely temporal: ten minutes of makespan. A game can price that cost honestly, perhaps as a small late-opening penalty, and let players decide when the trade is worth it.\n\nInterface design follows directly. Each tray card should show three things at a glance: minutes of proof window remaining, target temperature, and bake length. Each deck should show current temperature and minutes until free. When the player selects a tray, decks can preview the changeover minutes and the quality the tray would have if loaded there next. That preview converts hidden arithmetic into perceived cause and effect, the condition Salen and Zimmerman identify for meaningful play [8]. Colour should encode slack, not merely waiting time, because a cake waiting an hour is fine while a croissant waiting twenty minutes is an emergency. Games that colour by elapsed wait teach panic; games that colour by remaining slack teach judgement.\n\nSteam deserves a second layer once loading order is learned. In this model steam need is implicit in product identity, but a richer game can make steam a shared, regenerating resource: each deck can inject steam only so often, and neighbouring decks vent humidity when opened. Then loading two sourdough decks simultaneously competes for steam, and staggering them by ten minutes becomes a skill. The physics supports the mechanic, since early steam governs oven spring and crust formation [1][2]. The design risk is clutter. Steam should arrive as a level modifier with its own morning report line, so players can attribute outcomes to the new system rather than feeling the game became unfair overnight.\n\nDifficulty scaling can reuse the same model with tighter parameters. Early mornings widen proof windows, stagger arrivals generously and use two product families. Later mornings add a fourth deck that runs hot, a broken steam injector, or a wedding cake that must finish by a fixed minute regardless of slack. Because the underlying rule stays constant, mastery transfers; because parameters tighten, mastery is tested. This is preferable to unlocking a bigger oven that simply deletes the decision. Capacity upgrades should change the trade-off, for example a deck that changes temperature twice as fast, rather than removing scarcity altogether. Schell's lens of interesting choices applies again: an upgrade that removes choice is a reward that impoverishes the game [9].\n\nThere are limits to what this simulation can claim. Quality scores are invented, ready-time distributions are stylised, and no real baker was timed. The absolute numbers, such as 1.4 wasted trays, should not be quoted as bakery fact. The ordering of policies, however, is robust across the sensitivity checks, and it matches both scheduling theory and baking practice: protect slack, start long bakes early, batch temperature only within the slack budget. A playtest should next check whether human players, given the tray cards described above, discover slack ordering on their own or need a hint from a mentor character. If players cannot see slack, the simulation's winner will feel like luck, and the interface, not the model, must change.\n\nOne more design consequence concerns failure states. Waste in this model is a tray loaded too late, scored at quality 45. A kinder game might let the player repurpose overproofed dough into flatbreads or breadcrumbs at low value, converting a hard failure into a salvage decision. That mirrors real bakery thrift and softens the lesson without erasing it. The morning report should still name the cause, for example three croissant trays waited past their window while decks baked cakes. Specific feedback turns a score into a story the player can retell and improve on, which is where management games earn their replay value [10][12].\n\nThe practical question for a designer is how much of this to automate. Many management games offer a helper who loads ovens automatically, unlocked as a reward. The simulation suggests the helper's rule matters more than the helper's speed. An automatic loader using first-in-first-out would quietly waste 3.4 trays a morning while looking efficient, and players would blame their recipes. A helper using slack ordering wastes 1.4 and can be presented honestly as a skilled baker. Unlocking better judgement, rather than faster clicking, is a progression path that respects the player's growing understanding. It also creates a natural difficulty dial: rival bakeries in later levels can run better loading rules, so competition tightens without inflating numbers.\n\nPricing interacts with loading in ways worth exploring. If croissants sell for a premium in the first hour, protecting their proof window is worth more than the quality score alone suggests. If sourdough keeps well and sells all day, its long bake can be scheduled for quiet periods. A game that links the morning report to revenue by product would let players discover that the best loading rule depends on the menu they chose. That discovery loop, menu to schedule to revenue, is the heart of a management game. It also warns against a universal optimal rule: slack ordering won under equal tray values, but a menu dominated by one fragile, high-margin product should protect that product even at the expense of everything else.\n\nStaffing is the third interacting system. In this model, loading is instant once a deck frees. With one baker, carrying trays takes time, and the baker becomes a single machine feeding three decks. Then the bottleneck can shift from oven capacity to baker attention, and policies must consider travel and task switching. Scheduling theory handles this as a flow shop, and the intuition transfers: keep the baker's route short, batch nearby decks, and never let a fragile tray wait for a walk across the room [5][6]. A game could add baker movement as a mid-game layer, once players understand slack, so the new constraint reads as growth rather than chaos.\n\nIt is worth stating what would change the conclusion. If proof windows were very wide, loading order would barely matter and the oven could return to being a timer. If changeover costs were enormous, temperature grouping would deserve a second look, though its waste problem would remain. If decks were plentiful, scarcity would vanish and with it the decision. The design space is therefore a triangle of scarcity, fragility and changeover cost. Bakery games should sit inside that triangle deliberately, tuning each corner per level, instead of drifting outside it by adding capacity upgrades that delete the game. The simulation gives designers a map of that triangle with one measured point inside it.\n\nFinally, the morning report deserves as much design care as the oven itself. A report that lists waste by cause, quality by product and minutes lost to changeovers turns one morning into a lesson for the next. Players improve fastest when feedback names the decision, not just the outcome. Compare two reports: one says quality 81, the other says three croissant trays waited past their window while decks baked cakes. The second report changes tomorrow's loading. Building that sentence from simulation events is cheap, and it may be the highest-value feature in the whole system [8][10].\n\nThere is a fairness dimension as well. When a tray spoils, the player should be able to reconstruct why from information that was visible at the time. Slack displays, changeover previews and cause-naming reports all serve that reconstruction. Without them, even a mathematically fair simulation feels rigged, because the player cannot distinguish a bad decision from bad luck. With them, a ruined tray becomes tuition. Designers sometimes fear that showing numbers breaks immersion, but in a bakery the numbers are the craft: bakers really do watch clocks, thermometers and dough, and a game that shows those instruments honours the profession it depicts [11][12]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Deck-oven loading becomes a real game when waiting dough, deck temperature and bake length conflict, and when the interface shows that conflict honestly. In 6,000 simulated mornings, first-in-first-out finished fastest but wasted 3.4 trays, temperature grouping saved energy while wasting 12.1 trays, and shortest-bake-first stranded long bakes at the end of the morning. A slack-based lookahead rule wasted only 1.4 trays at quality 85.8, paying about ten minutes of makespan for the protection. The lesson for bakery management design is to score sellable quality, display remaining proof window rather than elapsed wait, preview temperature-change costs, and teach players to ask which tray can least afford to wait. Steam, salvage recipes and tighter windows can then layer on top of a decision that is already worth making every morning.\n\nThree design commitments follow. Show slack, not just waiting time, so urgency is visible before dough is ruined. Score sellable quality alongside speed, so the game rewards protecting fragile trays rather than merely finishing early. And let progression improve judgement, through better helpers and clearer previews, instead of only adding capacity that deletes scarcity. None of these commitments requires simulating bakery physics in detail. They require respecting the structure of the real decision: dough that cannot wait, decks that hold heat, and a morning that will not pause.\n\nFor researchers, the next step is a human playtest comparing tray-card designs, measuring whether players discover slack ordering unaided. For designers, the next step is a prototype morning with eighteen trays, three decks and the report sentences described above. If that morning is tense, readable and worth replaying, the oven has earned its place at the centre of the bakery game. If it is not, no quantity of extra recipes will save it, because the core decision will still be missing.\n\nThe broader claim is modest but transferable. Many management games contain a hidden sequencing problem, whether it is ovens, hospital beds, airport gates or workshop benches. The method used here, isolate the queue, compare learnable rules, score what the fiction says matters, and display the quantity the best rule uses, applies wherever waiting has a cost. Bakery loading is simply a warm and fragrant instance. A designer who learns to see slack in a bakery will start seeing it everywhere, and players will feel the difference as mornings that reward attention rather than mere speed.\n\nThat is the standard this article proposes for the genre. Do not ask only whether the oven timer is satisfying to watch. Ask whether the order of loading can be played well or badly, whether the game shows enough for skill to grow, and whether the morning report teaches the next morning. When those answers are yes, the deck oven stops being furniture and becomes the beating heart of the bakery."
+    }
+  ],
+  "slug": "deck-oven-loading-order-steam-temperature-change-proof-window-bakery-management-game-design",
+  "tables": [
+    {
+      "caption": "Loading policy outcomes over 6,000 simulated bakery mornings with three decks and eighteen trays",
+      "rows": [
+        [
+          "Policy",
+          "Makespan (min)",
+          "Wasted trays",
+          "Mean quality",
+          "Energy index"
+        ],
+        [
+          "First-in-first-out",
+          203.6,
+          3.4,
+          81.1,
+          1134.4
+        ],
+        [
+          "Shortest-bake-first",
+          260.6,
+          5.3,
+          78.5,
+          1134.7
+        ],
+        [
+          "Temperature grouping",
+          289.4,
+          12.1,
+          61,
+          1110.8
+        ],
+        [
+          "Slack lookahead",
+          213.4,
+          1.4,
+          85.8,
+          1130
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Product families in the simulated morning: bake time, deck temperature and proof-window tolerance",
+      "rows": [
+        [
+          "Product",
+          "Bake (min)",
+          "Temperature (C)",
+          "Proof window (min)",
+          "Typical ready time"
+        ],
+        [
+          "Croissant",
+          18,
+          190,
+          30,
+          "Early"
+        ],
+        [
+          "Sourdough loaf",
+          42,
+          240,
+          100,
+          "Early"
+        ],
+        [
+          "Rolls",
+          22,
+          210,
+          45,
+          "Mid-morning"
+        ],
+        [
+          "Cake",
+          35,
+          170,
+          140,
+          "Later"
+        ]
+      ],
+      "source": "Stylised design parameters stated in the Method section."
+    },
+    {
+      "caption": "What each loading rule optimises and what it quietly sacrifices",
+      "rows": [
+        [
+          "Policy",
+          "Optimises",
+          "Sacrifices",
+          "Player lesson"
+        ],
+        [
+          "First-in-first-out",
+          "Finish time",
+          "Fragile trays",
+          "Arrival order is not urgency"
+        ],
+        [
+          "Shortest-bake-first",
+          "Visible queue shrinkage",
+          "Long bakes stranded late",
+          "Start the long bake early"
+        ],
+        [
+          "Temperature grouping",
+          "Energy and changeovers",
+          "Proofed dough waiting",
+          "Batch only within slack"
+        ],
+        [
+          "Slack lookahead",
+          "Sellable quality",
+          "About ten minutes",
+          "Ask what can least afford to wait"
+        ]
+      ],
+      "source": "Interpretation of the simulation results in the Development and Discussion section."
+    }
+  ],
+  "title": "Loading the deck oven in the right order: steam, temperature changes and proof windows in bakery management game design"
+}

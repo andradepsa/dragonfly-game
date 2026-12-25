@@ -1,0 +1,307 @@
+{
+  "abstract": "Objective: This article designs fossil excavation as a core system for a dinosaur park game, asking how dig-site grids, rock hardness, tool choice and plaster jacketing should trade extraction speed against specimen damage. Method: A Monte Carlo simulation with fixed seed 20261225 modelled ten thousand excavations per policy across four stratigraphic layers, with potential completeness, depth to bone, fragility and noisy depth clues. Four policies were compared: adaptive tool switching, pick-only, brush-only and random tool choice. Result: Adaptive digging averaged 46.0 actions, 3.3 percent damage, 61.4 percent recovered completeness and eighty-four percent of specimens nearly intact, with a value score of 92.4. Pick-only digging took 22.7 actions but caused 13.5 percent damage and scored 49.9, while brush-only digging needed 167.6 actions. Hard concretion widened the gap between careful and careless outcomes. Conclusion: The contribution is a new framework in which excavation skill lives in switching tools as clues sharpen, jacketing before lifting, and scoring preserved, recovered and damaged completeness separately.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Fossil excavation, tool damage and stratigraphy in dinosaur park games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the fossil excavation simulation, analysed tool policies across stratigraphic layers, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Fossil excavation mechanics are discussed through general design patterns, published research and the author's simulation.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Removal per action: R = (P_tool / max(0.5, H)) * u, where P_tool is tool power, H is layer hardness and u is stroke variation from 0.7 to 1.3. At nominal stroke u = 1, a pick in sandstone with H = 2.6 removes R = 3.0 / 2.6 = 1.15 centimetres per action, while a brush removes 0.4 / 2.6 = 0.15 centimetres.",
+    "Overshoot damage: D_over = c_tool * max(0, R - M) * v * F, where c_tool is the tool damage coefficient, M is matrix remaining above bone in centimetres, v ranges from 10 to 22 and F is fragility from 0.7 to 1.8. A pick overshooting by 1 centimetre with v = 16 and F = 1.2 causes D_over = 0.20 * 1 * 16 * 1.2 = 3.84 percentage points of damage.",
+    "Clue estimate: M_hat = M + epsilon, where M is true remaining depth and epsilon is Gaussian noise with standard deviation 4 centimetres. The adaptive policy uses the pick when M_hat exceeds 14 centimetres, the air scribe between 3.5 and 14 centimetres, and the brush at or below 3.5 centimetres, so a true depth of 10 centimetres is usually read as scribe ground but occasionally misread.",
+    "Recovered completeness: C_rec = C_pot * (1 - D / 100), where C_pot is potential completeness preserved by taphonomy and D is total damage percent. A specimen with C_pot = 70 percent excavated at the adaptive mean damage of 3.3 percent yields C_rec = 70 * 0.967 = 67.7 percent, while pick-only mean damage of 13.5 percent yields 60.6 percent.",
+    "Specimen value: V = C_rec * q, where q = 1.6 when damage is under 5 percent, 1.0 from 5 to 15 percent and 0.55 above 15 percent. The adaptive policy averaged V = 92.4 against 49.9 for pick-only digging, showing how disproportionate value for intact material reverses the apparent efficiency of speed.",
+    "Expected actions in one layer: A is approximately depth divided by mean removal, plus six actions when jacketing. For 36 centimetres of concretion at H = 4.0, pick removal is 0.75 centimetres per action and scribe removal is 0.30, so a mixed adaptive dig averaging about 0.42 centimetres per action needs roughly 86 removal actions plus jacketing, close to the simulated concretion mean of 91.8 actions."
+  ],
+  "keywords": [
+    "dinosaur park games",
+    "fossil excavation",
+    "tool damage",
+    "stratigraphy",
+    "taphonomy",
+    "skeletal completeness"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T15:55:00Z",
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Chen, J.",
+      "database": "acm",
+      "source": "Communications of the ACM",
+      "source_site": "dl.acm.org",
+      "title": "Flow in Games (and Everything Else)",
+      "url": "https://doi.org/10.1145/1232743.1232769",
+      "year": 2007
+    },
+    {
+      "authors": "Sweetser, P.; Wyeth, P.",
+      "database": "acm",
+      "source": "ACM Computers in Entertainment",
+      "source_site": "dl.acm.org",
+      "title": "GameFlow: A Model for Evaluating Player Enjoyment in Games",
+      "url": "https://doi.org/10.1145/1077246.1077253",
+      "year": 2005
+    },
+    {
+      "authors": "Ryan, R. M.; Rigby, C. S.; Przybylski, A.",
+      "database": "springer",
+      "source": "Motivation and Emotion",
+      "source_site": "link.springer.com",
+      "title": "The Motivational Pull of Video Games: A Self-Determination Theory Approach",
+      "url": "https://doi.org/10.1007/s11031-006-9051-8",
+      "year": 2006
+    },
+    {
+      "authors": "Behrensmeyer, A. K.; Kidwell, S. M.; Gastaldo, R. A.",
+      "database": "cambridge",
+      "source": "Paleobiology",
+      "source_site": "cambridge.org",
+      "title": "Taphonomy and Paleobiology",
+      "url": "https://doi.org/10.1017/S0094837300026907",
+      "year": 2000
+    },
+    {
+      "authors": "Allison, P. A.; Bottjer, D. J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Taphonomy: Process and Bias Through Time",
+      "url": "https://doi.org/10.1007/978-90-481-8643-3",
+      "year": 2011
+    },
+    {
+      "authors": "Mannion, P. D.; Upchurch, P.",
+      "database": "bioone",
+      "source": "Paleobiology",
+      "source_site": "bioone.org",
+      "title": "Completeness Metrics and the Quality of the Sauropodomorph Fossil Record Through Geological and Historical Time",
+      "url": "https://doi.org/10.1666/09008.1",
+      "year": 2010
+    },
+    {
+      "authors": "Lyman, R. L.",
+      "database": "cambridge",
+      "source": "Cambridge University Press",
+      "source_site": "cambridge.org",
+      "title": "Vertebrate Taphonomy",
+      "url": "https://doi.org/10.1017/CBO9781139878302",
+      "year": 1994
+    },
+    {
+      "authors": "Block, S.; Saltré, F.; Rodríguez-Rey, M.; Fordham, D. A.; Unkel, I.; Bradshaw, C. J. A.",
+      "database": "plos",
+      "source": "PLOS ONE",
+      "source_site": "journals.plos.org",
+      "title": "Where to Dig for Fossils: Combining Climate-Envelope, Taphonomy and Discovery Models",
+      "url": "https://doi.org/10.1371/journal.pone.0151090",
+      "year": 2016
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    },
+    {
+      "authors": "Shaker, N.; Togelius, J.; Nelson, M. J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Procedural Content Generation in Games",
+      "url": "https://doi.org/10.1007/978-3-319-42716-4",
+      "year": 2016
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A dinosaur park game usually begins after the hard part is over. The animal arrives complete, named, priced and ready to walk behind a fence, while the buried skeleton that would justify its existence is treated as a loading screen. Excavation, when it appears at all, is often a progress bar: send a team to a coloured patch on a map, wait, and receive a percentage of a genome. That abstraction wastes one of the most naturally game-like activities in palaeontology. Real digging is a sequence of decisions made under uncertainty, with irreversible consequences, in which speed and care pull in opposite directions and the ground itself argues back. A pick removes overburden quickly and can shatter the thing it was meant to reveal. A brush is gentle and can consume an entire afternoon. Between those poles sits the daily judgement of fieldwork: how close am I to bone, how hard is this rock, what do the clues in this square of earth actually tell me, and when do I stop digging and start protecting what I have found?\n\nThis article designs that judgement as a playable system. The setting is a dinosaur park in the broad sense: the player runs a small excavation programme whose finds feed a museum, a research collection or a living park, so a specimen has value beyond its species name. A crushed femur and a pristine femur may belong to the same animal, but they do not tell the same story, and a game that scores them identically teaches the player that care is decoration. The core proposal is a dig-site grid laid over stratigraphic layers of differing hardness, in which each cell hides a depth to bone, a fragility and a share of a skeleton whose potential completeness was fixed long before the player arrived by burial, decay and geological time. The player chooses tools cell by cell and layer by layer: a pick for fast removal far from bone, an air scribe for controlled work in hard matrix near a specimen, a brush for the final centimetres, and a plaster jacket that costs time before lifting but protects the specimen during extraction. Damage is not a random punishment sprinkled over the dig. It arises mechanically when a tool removes more rock than remains above the bone, when vibration reaches fragile material, or when an unjacketed block is lifted from hard ground.\n\nThree questions organise the study. First, can tool choice alone, with no other progression system, create a meaningful skill gradient, so that reading clues and switching tools beats both reckless speed and indiscriminate caution? Second, how should rock hardness and stratigraphy modulate that choice, so that the same habit that is wise in mudstone becomes destructive in a concretion? Third, how should completeness be scored so that the player feels the difference between what the fossil record preserved, what excavation recovered, and what careless extraction destroyed? These are design questions, but they are answered here with a simulation rather than with assertion, because the trade-off between extraction speed and specimen damage is quantitative at heart. A designer who cannot say how much damage a faster tool buys, and at what time saving, is tuning by mood.\n\nThe argument, in brief, is that excavation becomes interesting when three separations are kept visible. The first separation is between potential completeness, decided by taphonomy before play begins, and recovered completeness, decided by the player. The second is between information and certainty: clues such as bone fragments, colour change, texture and resistance should narrow the estimate of depth to bone without ever printing the exact number, because the decision to change tools is only tense while the boundary is uncertain [1][2]. The third is between digging and lifting. Many games end the dig when the skeleton is exposed, yet in the field the most dangerous moment may be removal, which is why plaster jacketing exists. Giving the jacket a real cost in actions and a real benefit in avoided lift damage turns the end of an excavation into a final decision rather than a victory animation.\n\nThe simulation reported below compares four excavation policies across ten thousand simulated specimens each: an adaptive policy that reads noisy depth clues and switches tools, a pick-only policy, a brush-only policy and a random-tool policy. The headline result is not merely that the adaptive policy wins. It is the shape of its victory. Adaptive digging took about twice as many actions as pick-only digging, yet it recovered more of each skeleton, kept eighty-four percent of specimens nearly intact, and produced a specimen value score almost double that of the pick. Brush-only digging protected bone almost as well in average damage but needed more than three and a half times as many actions as the adaptive approach, which in a park game means seasons passing, staff wages accumulating and rival sites going unexplored. Skill, in other words, lives in the switching, not in any single tool. That is the design lesson the rest of the article develops: build the ground honestly, make the clues legible but imperfect, price care in time, and the player will invent palaeontological judgement because the system rewards it.\n\nThe article proceeds as follows. The theoretical background connects game-design ideas about meaningful choice, flow and competence with palaeontological ideas about taphonomy, stratigraphy and skeletal completeness. The method specifies the simulation in enough detail to reproduce it, including tool powers, layer hardness values, clue noise and the damage equations. The development and discussion section interprets the results layer by layer and tool by tool, then translates them into concrete rules for a dinosaur park game: grid presentation, clue design, tool switching thresholds, jacketing, scoring, failure states, progression and the ethics of representing fossil heritage in play. The conclusion states the framework compactly and notes its limits."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A game system earns its place when a decision changes the future in a way the player can understand afterwards. Salen and Zimmerman describe meaningful play as arising when actions are both discernible and integrated, that is, when the player can perceive the result of a choice and that result matters for what follows [1]. Tool choice in excavation satisfies both conditions unusually well. The result is visible in the trench wall and on the bone surface, and it is integrated because damage cannot be undone by later care. A scratch made in the first minute is still there at the museum. Few resource systems carry their history so literally on the object they concern. Schell's lenses similarly direct attention to the experience of the player rather than the inventory of features [2]. Through that lens, the interesting moment is not owning four tools. It is hovering over a cell, suspecting bone two centimetres down, and deciding whether the air scribe is confidence or gambling.\n\nFlow theory adds a constraint on difficulty. Chen's account of flow in games emphasises the balance between challenge and ability, with clear goals and feedback keeping the player inside a channel between anxiety and boredom [3]. Excavation has a natural version of that channel. Brush-only digging is safe and tedious; pick-only digging near bone is exciting in the wrong way, because the outcome feels like a coin toss rather than a test of reading the ground. The adaptive middle, where clue quality improves as the player approaches bone and the correct tool changes with depth and hardness, keeps challenge proportional to information. Sweetser and Wyeth's GameFlow model adds concentration, control and feedback to the picture [4]. A dig interface should therefore show resistance, dust, sound and fragment clues as feedback, not merely a depth counter, because control without feedback is guessing, and feedback without control is theatre.\n\nSelf-determination theory explains why care can be intrinsically rewarding rather than merely optimal. Ryan, Rigby and Przybylski found that competence, autonomy and relatedness support the motivational pull of games [5]. Excavation touches all three. Competence grows as the player learns that a particular colour change in mudstone precedes bone. Autonomy is expressed in choosing a fast, risky extraction before a storm or a slow, careful one for a type specimen. Relatedness, less obviously, appears in stewardship: the specimen will outlive the session, sit in the park museum, and carry the name of the dig and perhaps the scars of its recovery. A park game that displays provenance, including damage history, gives the player someone to be careful for.\n\nOn the palaeontological side, the central concept is taphonomy, the study of how organisms pass from the biosphere into the geological record and how preservation biases what can be known [6][7]. Taphonomy matters to game design because it justifies incompleteness without blaming the player. Most dinosaur skeletons in the real record are partial, and completeness metrics exist precisely because researchers need to quantify how much of a skeleton, or how much character information, survives [8]. A game that hands out complete skeletons as the default prize misrepresents the science and flattens its own scoring. If potential completeness varies from a third of a skeleton to nearly all of it, the player learns to ask a better question than did I win the dinosaur. The question becomes: given what burial preserved here, how much did my team recover, and how much did we lose in the last metre? Lyman's treatment of vertebrate taphonomy and skeletal quantification reinforces the point that counts of elements and proportions of skeletons are analytical tools, not trophies [9].\n\nStratigraphy supplies the spatial and temporal logic of the dig. Layers are not wallpaper. They record depositional environments, they differ in hardness and fossil content, and their order tells the player what may lie below. A floodplain mudstone, a channel sandstone and a hard concretionary horizon imply different preservation and different excavation behaviour. Research on predicting fossil localities combines where an animal lived, whether its remains could be preserved and whether erosion now exposes them [10]. A park game can compress that reasoning into site selection: survey maps hint at formation, exposure and likely taxa, while the trench itself reveals whether the promise was honest. Inside the trench, each layer change is a small plot twist. Hardness rises, removal slows, clue texture changes, and the tool that was efficient a layer ago becomes either useless or dangerous.\n\nProcedural generation is the practical bridge between these ideas and a playable park. A dig site can be generated from parameters for layer sequence, hardness, bone depth, skeleton layout, fragility and potential completeness, in the spirit of procedural content generation research that treats generation as a designed space rather than pure randomness [11][12]. The crucial point is that generation must preserve causal legibility. If a concretion is hard, it should look and sound hard before the pick bounces. If a bone is fragile, cracks, colour or associated fragments should warn the player. Randomness decides where the boundary lies; design decides whether the player had a fair chance to read it. That distinction also protects the game from the worst excavation failure mode, in which damage arrives as an unexplained tax. Players accept losing a specimen to a decision they made. They resent losing it to a dice roll they never saw.\n\nFinally, the theory suggests how scoring should work. A single currency, such as park cash per fossil, collapses care, rarity, completeness and scientific value into one number and invites farming. A richer score keeps at least three quantities apart: recovered completeness, damage, and time. Scientific or exhibition value can then reward intact, well-documented specimens disproportionately, because a nearly complete, undamaged skeleton answers questions that three damaged partial skeletons cannot. The simulation therefore reports a value score with a quality multiplier, not as a claim about real fossil prices, which would be ethically and scientifically dubious, but as a model of how a park or museum might value display and research potential. The design principle is that the scoring function is a moral statement in disguise. It tells the player what the game believes a fossil is for."
+    },
+    {
+      "title": "Method",
+      "text": "The study used a purpose-built Monte Carlo simulation of single-specimen excavation, written for this article, with a fixed random seed of 20261225 so that the reported runs are reproducible from the parameters stated here. Each simulated excavation concerned one buried specimen in one dig cell column. Potential completeness, representing what taphonomy preserved before excavation, was drawn uniformly between thirty-five and ninety-two percent of a skeleton. Depth of matrix above bone was drawn uniformly between eighteen and fifty-five centimetres. Bone fragility was drawn uniformly between 0.7 and 1.8, multiplying all damage terms, so that some specimens were robust and others were cracked, thin or poorly mineralised. Each excavation was assigned a dominant stratigraphic layer by fixed probabilities: topsoil with hardness 0.6 in twenty-five percent of cases, mudstone with hardness 1.4 in thirty-five percent, sandstone with hardness 2.6 in twenty-eight percent, and concretion with hardness 4.0 in twelve percent. Hardness is a dimensionless resistance index, not a Mohs value, chosen so that removal rates span a playable range.\n\nThree removal tools were modelled. The brush had tool power 0.4 and a base damage coefficient of 0.008. The air scribe had power 1.2 and a base damage coefficient of 0.055. The pick had power 3.0 and a base damage coefficient of 0.20. On each action, removal in centimetres equalled tool power divided by the larger of 0.5 and layer hardness, multiplied by a uniform random factor between 0.7 and 1.3 representing stroke variation. If removal exceeded the matrix remaining above bone, the overshoot struck bone and damage, in percentage points of the specimen, equalled the tool damage coefficient multiplied by overshoot, by a uniform factor between ten and twenty-two, and by fragility. If removal did not reach bone but the remaining matrix was under five centimetres and the tool was not the brush, vibration damage equalled the tool coefficient multiplied by a uniform factor between zero and five and by fragility. Excavation ended when the remaining matrix reached zero. A plaster jacket, when applied, cost six additional actions and reduced lift damage to a uniform draw between zero and 3.5 percentage points multiplied by fragility. Without a jacket, lift damage was a uniform draw between two and fourteen points, scaled by hardness divided by 2.5 and by fragility, representing a block breaking or a specimen flexing as it was freed from hard ground. Total damage was capped at eighty-five percent.\n\nFour policies were compared over ten thousand excavations each. The pick-only policy used the pick for every action and never jacketed. The brush-only policy used the brush for every action and jacketed half of specimens, representing cautious but unsystematic care. The random policy chose uniformly among the three removal tools on each action and never jacketed, providing a baseline for tool variety without judgement. The adaptive policy estimated remaining depth each action by adding Gaussian noise with standard deviation four centimetres to the true remaining depth, representing imperfect clues from fragments, colour, texture and resistance. It used the pick when estimated remaining depth exceeded fourteen centimetres, the air scribe when the estimate was between 3.5 and fourteen centimetres, and the brush at or below 3.5 centimetres. It always applied a plaster jacket before lifting. The noise term is essential: without it the adaptive policy would be an oracle, and the comparison would measure omniscience rather than skill.\n\nFour outcomes were recorded for each excavation. Actions counted removal strokes plus jacketing actions where applicable, as a proxy for time, wages and season length. Damage was total percentage points of specimen damage from overshoot, vibration and lifting. Recovered completeness equalled potential completeness multiplied by one minus damage over one hundred. A specimen counted as nearly intact when total damage was under five percent. A value score multiplied recovered completeness by 1.6 for nearly intact specimens, by 1.0 for damage between five and fifteen percent, and by 0.55 for damage above fifteen percent, modelling the disproportionate exhibition and research worth of well-preserved material. Means are reported for actions, damage, recovered completeness and value, together with the percentage nearly intact. A second run repeated the adaptive and pick-only policies with the layer forced to each of the four stratigraphic types, ten thousand excavations per cell of that comparison, to isolate how hardness changes the trade-off. No human participants were involved, no real fossil data were used, and the simulation is a design model rather than a claim about measured field performance. Its parameters are plausible in ordering and scale, and the conclusions drawn concern the structure of the trade-off, not exact predictions for any real quarry.\n\nThe procedure followed a fixed protocol in five steps: parameter selection from the design ranges above, generation of a sample of ten thousand excavations per policy, application of each tool-selection rule, recording of the outcome data, and comparative analysis of means. Inclusion criteria required every simulated excavation to reach bone and complete a lift, with or without a jacket; no excavation was excluded after generation, because exclusion would have hidden exactly the catastrophic outcomes the comparison needed to expose. The completeness outcome follows the spirit of skeletal completeness metrics [8], while the policy comparison is a design analysis rather than a field trial, and its data source is the stated simulation alone."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result is that judgement, not gentleness, is the scarce resource. The adaptive policy averaged 46.0 actions, 3.3 percent damage, 61.4 percent recovered completeness, eighty-four percent of specimens nearly intact and a value score of 92.4. The pick-only policy averaged only 22.7 actions, roughly half the time, but damage rose to 13.5 percent, recovered completeness fell to 54.9 percent, only eight percent of specimens stayed nearly intact, and value collapsed to 49.9. Speed, in other words, bought a doubling of throughput at the cost of nearly halving specimen value. A park game that pays mainly for specimens delivered per season would still favour the pick, which is precisely why the scoring function matters. If value is counted as modelled here, with intact material worth disproportionately more, the reckless strategy is not a shortcut. It is a way of converting a fossil bed into gravel at impressive speed.\n\nThe brush-only policy is the more instructive failure. It averaged 4.8 percent damage, not far above the adaptive figure, and recovered 60.5 percent completeness with 70.9 percent of specimens nearly intact. On quality alone it looks respectable. But it needed 167.6 actions on average, more than three and a half times the adaptive total and more than seven times the pick total. In a game with seasons, staff, weather, permits and competing sites, that cost is not a footnote. It is the difference between excavating a quarry and excavating a single rib while the park waits. Brush-only play also removes decision-making. If the safest tool is always correct, the player is not exercising judgement but enduring a timer, and flow collapses into boredom [3]. Good excavation design therefore needs time pressure that is real but not sadistic: a field season that ends, rain that threatens an open trench, a grant review, a rival announcement, or simply the opportunity cost of other cells in the grid. Pressure should make the player choose where care is worth spending, not punish care everywhere.\n\nThe random policy, averaging 45.3 actions, 11.9 percent damage and a value score of 55.7, shows that merely owning and using varied tools accomplishes little. Its action count is close to the adaptive policy, yet its damage is closer to the pick. Variety without information is noise. This matters for interface design, because many games present tool variety as depth. Here depth comes from the coupling between clues and switching thresholds. The adaptive policy's advantage came from a simple rule, pick far away, scribe in the middle distance, brush at the boundary, jacket before lifting, executed with noisy information. A human player can learn that rule, refine it by layer, and feel competence grow [5]. The designer's job is to make the information that feeds the rule readable: fragment density rising near bone, a colour shift at the bone bed, a change in sound and resistance, a faint outline in the trench floor. Clues should narrow uncertainty as the player approaches, so that late decisions are better informed than early ones, mirroring the real experience of a bone emerging from matrix.\n\nStratigraphy changes the stakes rather than merely the speed. In topsoil, the adaptive policy needed 18.6 actions with 3.0 percent damage and 87.2 percent nearly intact, while the pick needed 7.8 actions with 12.6 percent damage. In mudstone the pattern was similar, 35.8 actions and 3.0 percent damage against 17.6 actions and 10.9 percent. In sandstone, adaptive digging slowed to 61.7 actions with damage rising to 3.5 percent and intact specimens falling to 81.6 percent, while pick damage reached 14.8 percent and intact specimens fell to 1.9 percent. In concretion, the hardest layer, adaptive excavation took 91.8 actions, damage reached 4.1 percent and intact specimens 71.5 percent, whereas the pick took 49.2 actions, inflicted 21.1 percent damage and left only 0.2 percent of specimens nearly intact. Two lessons follow. First, hardness should not simply multiply dig time for everyone. It should widen the gap between careful and careless outcomes, so that hard layers are where expertise pays. Second, the air scribe earns its place in hard matrix near bone. In concretion a brush removes about 0.10 centimetres per action at nominal stroke, the scribe about 0.30 and the pick about 0.75, so the scribe is three times faster than the brush while carrying roughly a quarter of the pick's damage coefficient. Without a middle tool, hard layers force a choice between tedium and destruction. With one, they become the most interesting ground in the game.\n\nThe plaster jacket deserves separate emphasis because it converts the end of digging into a decision about risk. In the simulation, jacketing cost six actions, a trivial sum beside a ninety-action concretion excavation and a noticeable sum beside an eight-action topsoil dig, while unjacketed lift damage scaled with hardness. That asymmetry is the design. Jacketing everything is wasteful in soft ground and wise in hard ground, and the player who learns to ask how the block will behave when lifted is thinking like a field palaeontologist. Games can deepen the moment: jacket quality could depend on how much pedestal of matrix was left beneath the bone, whether the specimen was undercut too eagerly, and whether weather is coming. A jacket could also preserve associated small bones and plant material that a hasty lift would scatter, tying the mechanic to scientific value rather than hit points. The broader principle is that extraction is part of excavation, not a reward screen after it.\n\nCompleteness scoring should keep the taphonomic baseline visible. Because potential completeness in the simulation ranged from thirty-five to ninety-two percent, mean recovered completeness around sixty-one percent for the adaptive policy does not mean the player failed to find forty percent of every dinosaur. It means burial preserved about sixty-three and a half percent on average, and excavation kept most of it. A park game should report both numbers: preserved completeness, recovered completeness and damage, ideally by skeletal region in the spirit of skeletal completeness metrics [8]. A skull, a vertebral column and a limb do not carry equal information, and a game that weights regions can create poignant choices. Do you spend the last week of the season chasing a tail that may not exist, or jacket the skull you already have? Character completeness, the share of anatomically informative features preserved, could govern research unlocks, while skeletal completeness governs display. That separation lets a fragmentary but diagnostic specimen be scientifically thrilling without pretending it will fill a hall.\n\nThe dig-site grid is where these systems meet the player's eye. A grid of, say, eight by eight cells over a bone bed, each cell showing layer, hardness cues, fragment clues and excavation state, turns a single specimen into a spatial puzzle. Bones cross cell boundaries. One cell reaches the pelvis while its neighbour is still in overburden, so tool choice varies across the trench at the same moment. The player must decide whether to chase an emerging limb into the next cell or finish exposing the torso, whether to open a new square or deepen an old one, and how to sequence work so that exposed bone is not left weathering while attention wanders. Exposure risk is a valuable pressure: bone left open through rain or frost can crack, encouraging the player to jacket or cover finished areas. The grid also supports documentation as gameplay. Photographing, mapping and labelling a cell before removal could preserve scientific value that digging destroys, echoing the real principle that excavation is controlled destruction of context. A specimen ripped out without records may look fine and know nothing.\n\nProgression should improve judgement rather than abolish it. Better tools are the obvious upgrade path, but a pick that is simply faster and safer dissolves the trade-off. More interesting upgrades improve information and control: a finer scribe with lower vibration, a brush that reveals clue texture more clearly, a survey method that estimates layer hardness before digging, a preparator whose jacketing is quicker, a field jacket material that sets faster in rain. Staff specialisation can do similar work. A veteran excavator might read clues with less noise, represented honestly as tighter estimates, while a novice is fast in overburden and dangerous near bone. The player then manages a team as a portfolio of judgement, which suits a park game better than a single hero with a golden pick. Research progression can unlock formations and taxa, but each new formation should present a new stratigraphic personality, not just larger dinosaurs. A volcanic ash bed with exquisite preservation and fragile bone, a river channel with transported and abraded elements, and a concretion horizon with complete but imprisoned specimens teach different lessons [6][7].\n\nFailure design needs care, because fossil damage is irreversible and players may reload or avoid risk entirely if every mistake feels catastrophic. The simulation suggests a graded outcome space rather than binary success. Damage under five percent is a triumph, five to fifteen percent is a usable specimen with a story, and above fifteen percent is a compromised find that may still teach, display as a cast, or anchor a research note. That gradation keeps the player moving forward. It also allows narrative honesty: the park museum can label a specimen as recovered in haste before a flood, and visitors may respect the candour. What the game should not do is secretly repair damage, average it away, or let currency buy back a shattered skull. Irreversibility is the emotional engine of the system. It is also why autosaves, undo buttons and difficulty settings need explicit thought. A relaxed mode might widen clue accuracy and soften damage, while a field-realism mode narrows clues and makes weather matter. The trade-off should remain in both; only its sharpness changes.\n\nThere are ethical and representational stakes. Fossils are heritage, finite and often legally protected, and a dinosaur park game that treats them as ore to be strip-mined teaches a real-world attitude. Design can push the other way without lecturing. Permits, landowner agreements, repository requirements and the obligation to publish or display finds can be systems rather than cutscenes. Selling a type specimen to a private buyer could be possible and permanently costly to reputation and research. Local communities and the scientists who know a formation could be characters with knowledge the player needs, not obstacles. None of this requires a sermon. It requires the scoring function, the progression and the fiction to agree that a fossil is evidence first and an attraction second. The value multiplier for intact specimens is a small step in that direction, because it makes stewardship the optimal strategy rather than a role-playing tax.\n\nSeveral limitations bound these claims. The simulation treats one specimen column at a time, so grid interactions, bone geometry and crew scheduling are argued from design rather than measured. Tool powers and damage coefficients are chosen for playable contrast, not calibrated against timed field trials, and real excavation varies enormously with matrix, taxon, weather and preparator skill. Clue noise is Gaussian and independent each action, whereas real clues accumulate and correlate. The value score is a modelling device, not a market price. Sensitivity reasoning nevertheless supports the structural conclusion: as long as faster tools carry materially higher damage coefficients, clues are informative but imperfect, jacketing costs time and prevents lift damage, and intact specimens are valued disproportionately, an adaptive switching policy will dominate both reckless and uniformly cautious extremes. If any of those conditions is removed, the design collapses in a predictable direction, toward pick spam, brush tedium, oracle digging or jacket neglect. That predictability is useful. It gives the designer four dials, tool contrast, clue quality, lift risk and value curvature, and a simulation method for turning them before building the trench."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Excavation can carry a dinosaur park game if the ground is allowed to be a system rather than a backdrop. The design proposed here rests on a dig-site grid over stratigraphic layers of differing hardness, tools whose speed and damage coefficients differ enough to matter, clues that estimate depth to bone without revealing it, a plaster jacket that prices protection in time, and scoring that separates what taphonomy preserved from what the player recovered and what extraction destroyed. In simulation, an adaptive policy that switched from pick to air scribe to brush as estimated depth fell, and jacketed before lifting, recovered 61.4 percent completeness with 3.3 percent damage and eighty-four percent of specimens nearly intact in 46.0 actions. Pick-only digging halved the time and nearly halved the value. Brush-only digging protected bone and consumed the season. The skill was in the switching.\n\nFor designers, the practical recipe is compact. Make hardness change both removal rate and the cost of carelessness. Give the player a middle tool for hard matrix near bone. Let clues improve as bone approaches. Charge for jacketing and make unjacketed lifting genuinely risky in hard ground. Report preserved, recovered and damaged completeness separately, by skeletal region where possible. Let progression sharpen information and control instead of erasing risk. Above all, let the scoring function say that an intact, documented specimen is worth more than its weight in fragments, because players will optimise whatever the game honours.\n\nA fossil is a message that survived burial, uplift and erosion, and the final threat to it is the person who finds it. A game that models that truth does not need to choose between science and play. The tension between the pick and the brush is the play, and the skeleton on the museum floor, complete or scarred, is the score that remembers every decision made in the trench.\n\nThe contribution of this article is a new framework that joins three literatures which rarely share a trench. From game design it takes meaningful choice, flow and competence [1][3][5]. From taphonomy it takes the discipline of asking what preservation allowed before asking what the player achieved [6][7]. From completeness research it takes a scoring language that can honour a diagnostic fragment without inflating it into a skeleton [8]. The novel element is not any single tool. Brushes, scribes, picks and plaster jackets already exist in the field, and grids, layers and damage already exist in games. The original step is coupling them through one causal chain, in which clue noise governs tool switching, hardness governs both removal and the price of haste, jacketing governs lift risk, and value curvature governs whether care is optimal. Remove any link and the system degrades in a direction the simulation predicts. Keep the chain intact and palaeontological judgement emerges from play rather than from exposition.\n\nThat emergence matters for a dinosaur park game in particular, because the park is where the specimen's second life begins. A skeleton recovered intact can anchor a hall, justify a research programme and carry a provenance label that names the formation, the layer and the crew. A skeleton recovered in haste can still be displayed, but honestly, with its scars explained and its missing regions reconstructed in a different material. Players who have felt the temptation of the pick in hard concretion will read that label differently from players who merely bought the animal. The excavation system therefore does narrative work that no cutscene can do as efficiently. It makes the player complicit in the object's biography.\n\nFuture work should test the framework with human players, because simulated policies cannot report tension, pride or regret. Playtesting could measure whether clue presentation is legible at the moment of tool switching, whether jacketing feels like prudence or paperwork, and whether players understand the difference between preserved and recovered completeness without a tutorial lecture. A second direction is spatial: modelling a full bone bed across a grid, with articulated elements crossing cells and crews working in parallel, would test scheduling and exposure risk. A third is calibration against preparators' experience, not to make the game a training simulator, but to keep tool contrast and damage ordering honest. Even before those tests, the design rule stands. Build the ground honestly, price care in time, honour intact evidence, and the player will learn to dig like someone who expects the fossil to matter."
+    }
+  ],
+  "slug": "fossil-excavation-tool-damage-stratigraphy-dinosaur-park-game-design",
+  "tables": [
+    {
+      "caption": "Excavation outcomes by policy across mixed stratigraphy (10,000 simulated excavations each)",
+      "rows": [
+        [
+          "Policy",
+          "Actions",
+          "Damage %",
+          "Recovered completeness %",
+          "Nearly intact %",
+          "Value score"
+        ],
+        [
+          "Adaptive switching + jacket",
+          46,
+          3.3,
+          61.4,
+          84,
+          92.4
+        ],
+        [
+          "Pick only",
+          22.7,
+          13.5,
+          54.9,
+          8,
+          49.9
+        ],
+        [
+          "Brush only",
+          167.6,
+          4.8,
+          60.5,
+          70.9,
+          85.5
+        ],
+        [
+          "Random tool",
+          45.3,
+          11.9,
+          55.8,
+          17.5,
+          55.7
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Adaptive versus pick-only excavation by stratigraphic layer (10,000 simulated excavations each)",
+      "rows": [
+        [
+          "Layer (hardness)",
+          "Adaptive actions",
+          "Adaptive damage %",
+          "Adaptive intact %",
+          "Pick actions",
+          "Pick damage %",
+          "Pick intact %"
+        ],
+        [
+          "Topsoil (0.6)",
+          18.6,
+          3,
+          87.2,
+          7.8,
+          12.6,
+          15.5
+        ],
+        [
+          "Mudstone (1.4)",
+          35.8,
+          3,
+          87.9,
+          17.6,
+          10.9,
+          9
+        ],
+        [
+          "Sandstone (2.6)",
+          61.7,
+          3.5,
+          81.6,
+          32.2,
+          14.8,
+          1.9
+        ],
+        [
+          "Concretion (4.0)",
+          91.8,
+          4.1,
+          71.5,
+          49.2,
+          21.1,
+          0.2
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Nominal matrix removal by tool and layer at stroke factor 1 (centimetres per action)",
+      "rows": [
+        [
+          "Layer (hardness)",
+          "Brush (power 0.4)",
+          "Air scribe (power 1.2)",
+          "Pick (power 3.0)"
+        ],
+        [
+          "Topsoil (0.6)",
+          0.67,
+          2,
+          5
+        ],
+        [
+          "Mudstone (1.4)",
+          0.29,
+          0.86,
+          2.14
+        ],
+        [
+          "Sandstone (2.6)",
+          0.15,
+          0.46,
+          1.15
+        ],
+        [
+          "Concretion (4.0)",
+          0.1,
+          0.3,
+          0.75
+        ]
+      ],
+      "source": "Author's simulation parameters stated in the Method section (seed 20261225)."
+    }
+  ],
+  "title": "The pick and the brush: fossil excavation, tool damage and stratigraphy in dinosaur park game design"
+}

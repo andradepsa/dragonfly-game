@@ -1,0 +1,300 @@
+{
+  "slug": "missing-parenthesis-syntax-error-debugging-game",
+  "title": "One Missing Parenthesis Stops the Whole Program: A Debugging Game About Syntax Errors, Bracket Balance, and Reading the Machine's Complaint",
+  "language": "en",
+  "article_type": "theoretical",
+  "discipline": "Game",
+  "author": "Paulo Sérgio de Andrade",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T18:26:13Z",
+  "bncc": "EM13MAT405",
+  "classification": [
+    "Game Studies",
+    "Game Design",
+    "Computer Science Education",
+    "Programming Education",
+    "Computational Thinking"
+  ],
+  "abstract": "The objective of this article is to examine a classroom debugging game in which one missing parenthesis stops the whole program, and teams must find the absent bracket before the school fair till can open. The approach is a structured theoretical design analysis: the rules, rounds, scoring, and worked examples are built step by step and checked against research on programming education, computational thinking, and game-based learning. In the game, players read the machine's complaint, count opening and closing brackets, track bracket balance with tokens, repair the syntax error, and predict the output before any code runs. The results show that a single forgotten parenthesis can carry a complete lesson: prefix balance that never falls below zero, a final balance of exactly zero, nested calls, decoy brackets inside text, and the difference between where an error is reported and where it was made. The evidence also shows why guessing is punished and explanation is rewarded, so that debugging becomes reading rather than luck. The conclusion is that this small syntax error, treated as a game of bracket balance and careful reading, contributes a reusable model for teaching beginners that programs are texts with grammar, and that the machine's complaint is the first clue, not the final verdict.",
+  "keywords": [
+    "syntax error game",
+    "missing parenthesis",
+    "debugging",
+    "bracket balance",
+    "programming education",
+    "computational thinking"
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "The program on the classroom screen was supposed to open the school fair till. It added the ticket money, added the drink money, and printed the total for the first hour. Instead, it printed nothing at all. The machine stopped before the first line could run and left a short complaint pointing at the very end of the program, a place where nobody remembered typing anything wrong. The fault was small enough to hide inside a single character. One closing parenthesis had been forgotten, and that one missing parenthesis stopped the whole program.\n\nThis small scene states the problem of the article. Beginners often meet syntax errors as punishment: the program refuses, the message sounds unfriendly, and the line named in the complaint is frequently not the line where the mistake was made. The research question is therefore practical. Can a game turn that moment of refusal into a readable puzzle, with a clear objective, fair scoring, and a repair that players can explain? The challenge is to keep the mathematics honest while keeping the mood playful, because a debugging game that rewards lucky guessing teaches exactly the wrong habit.\n\nThe gap is easy to see in ordinary lessons. Students are told to check their brackets, but checking is rarely taught as a method with steps that can be practised, scored, and improved. Computational thinking is usually described through decomposition, pattern recognition, abstraction, and algorithms [1], yet the humble act of reading a formal text character by character receives less attention. Constructionist traditions have long argued that learners build powerful ideas by making things that talk back [2], and a program that refuses to run talks back in a very specific way. Reviews of programming education likewise show that novices struggle less with grand ideas than with notation, error messages, and fragile mental models of execution [3]. A missing parenthesis sits precisely at that fragile point.\n\nThe contribution claimed here is a complete, original game design built around that single fault. Its novel move is to make bracket balance visible and countable: every opening bracket raises a token tower, every closing bracket lowers it, and a healthy program never lets the tower fall below zero and always ends exactly at zero. Players do not merely fix code. They read the machine's complaint, form a hypothesis about where the balance broke, repair the syntax, and predict the output before the program is allowed to run. Explanation earns more points than speed, and random bracket insertion costs points, so careful reading beats trial and error.\n\nThe setting is deliberately ordinary. A school fair till, a raffle counter, a snack bar notebook: these are programs a class might plausibly write in its first month. The mathematics is equally ordinary and therefore transferable. Counting, prefix sums, nested structure, and the last-in-first-out discipline of a stack all appear without heavy notation. The design aligns with the Brazilian curricular expectation that students use a programming language to solve problems and express solutions [4], while remaining playable with printed cards and tokens where no computer is available.\n\nThree promises organise the pages that follow. First, the theory section grounds the game in how parsers read, how novices stumble, and how games support learning. Second, the approach section gives rules precise enough for another teacher to run the game tomorrow. Third, the development section plays the game on paper, round by round, with exact numbers, so that every claim about scoring and balance can be checked by hand. The article closes by stating limits plainly: one parenthesis cannot teach all of programming, and the design does not pretend otherwise.\n\nA word about audience is also in order. The game is written for the first month of programming in secondary school, when students can already add, multiply, and read a short text aloud, but cannot yet be assumed to know what a parser is. It also suits teacher training, where the same card can be played twice: once as students, for the pleasure of the hunt, and once as teachers, watching where the scoring pushes attention. In both settings the entry cost is one printed card, and the exit ticket is one spoken sentence about balance. That economy matters in schools where computer rooms are shared, booked, and occasionally broken, because a lesson about programs should not collapse when the machines do. The broken till is, in that sense, the perfect opening image: the fair cannot wait for perfect equipment, and neither can the lesson. If the computers are working, the final reveal can happen live on screen, which adds a small ceremony to the prediction. If they are not, the teacher's answer key performs the same office, and the game loses nothing essential, because the thinking was never in the machine."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A program is a text before it is a behaviour. Compilers and interpreters first read that text with a parser, which checks whether the sequence of symbols follows the grammar of the language [5]. Only after the text is accepted as well formed does execution begin. This order explains the cruelty of the missing parenthesis: the program does not run badly, it does not run at all. Syntax is the gatekeeper, and semantics, the meaning of the instructions, is never reached. Standard teaching material for Python makes the same point for beginners, separating syntax errors, which are detected before execution, from exceptions raised while a program runs [6].\n\nBracket balance is the simplest grammatical law in this territory. Scanning a line from left to right, each opening parenthesis adds one to a counter and each closing parenthesis subtracts one. Two conditions must hold. The counter may never fall below zero, because a closing bracket cannot close something that was never opened. The counter must finish at exactly zero, because every opened group must eventually be closed. These are prefix conditions, familiar from the theory of well-formed expressions in compiler construction [5][7]. They are also child-sized mathematics: a running total, a floor that cannot be crossed, and a required final value.\n\nNesting adds the stack. When calls sit inside calls, the most recently opened bracket must be the first to close, a last-in-first-out discipline that parser theory treats through pushdown mechanisms [7]. A token tower makes that discipline physical. Players push a token for each opening bracket and pop one for each closing bracket, and the top of the tower always shows which group is waiting. The same structure later supports function calls, arithmetic grouping, and data structures, so the game rehearses a genuinely reusable idea rather than a trick.\n\nWhy do novices find this hard? Research on learning programming reports persistent difficulties with notation, with reading error messages, and with imagining what the machine actually does [3]. Barriers are also social and affective: a blunt refusal can feel like a verdict on ability, which is one reason lowering the barriers to programming has been a long-standing design goal [8]. Debugging research adds a further lesson. Finding a fault is a search through hypotheses, and systematic strategies beat random changes, because each test should eliminate possibilities rather than multiply them [9]. Professional practice codifies the same respect for reading: code is read far more often than it is written, and clarity is a defence against defects [10].\n\nComputational thinking supplies the wider frame. Wing's influential formulation presents it as a way of solving problems and designing systems that draws on concepts fundamental to computer science [1]. In school research, Grover and Pea argue for teaching these ideas with attention to what is genuinely computational, rather than relabelling general problem solving [11]. Reviews of the field warn that definitions vary and that classroom evidence must be read carefully [12][13]. Denning and Tedre similarly treat computational thinking as a disciplined practice with principles, not a slogan [14]. The present game accepts that discipline: its claim is narrow, namely that balance tracking and complaint reading are teachable, observable sub-skills.\n\nGame theory explains why the fault is wrapped in play. Salen and Zimmerman define games through rules, conflict, and quantifiable outcomes, all three of which a broken program supplies naturally: the grammar is the rule set, the refusal is the conflict, and the repaired output is the outcome [15]. Gee argues that good games teach through situated problems and feedback that arrives exactly when it is needed [16]. The MDA framework separates mechanics, dynamics, and aesthetics, which helps a designer see that token towers are a mechanic, hypothesis testing is the dynamic, and relief at the till opening is the aesthetic payoff [17]. Schell's lenses likewise invite checking whether the core loop remains interesting after the novelty fades [18].\n\nEvidence on games and learning supports cautious optimism. A systematic review and meta-analysis by Clark, Tanner-Smith, and Killingsworth found that digital games can improve learning relative to non-game conditions, with design features mattering greatly [19]. Wouters and colleagues reached a similar conclusion for serious games, noting stronger effects when play is combined with other instruction [20]. Neither result licenses the claim that any game teaches anything. Both support the narrower design stance taken here: one clear mechanic, immediate feedback, explanation rewarded, and a teacher-led debrief that names the underlying principle.\n\nPapert's constructionism completes the frame. Learners debugging their own constructions meet errors as information about their thinking, not as shame [2]. A missing parenthesis is almost ideal for that stance, because the repair is tiny, the feedback is instant, and the reasoning can be spoken aloud. The theory therefore converges on a design brief: make balance visible, make the complaint readable, make hypotheses cheap to state and expensive to fake, and make the final run a celebration rather than a lottery.\n\nOne more theoretical strand deserves mention: the semiotics of the bracket itself. Parentheses in ordinary writing enclose an aside, something that can be skipped without breaking the sentence. In code the meaning is almost opposite: the enclosed material is often the most important part, the arguments without which the call is meaningless, and the closing bracket is load-bearing. Beginners importing the prose meaning may treat brackets as decoration, which helps explain why they are forgotten. The game explicitly reteaches the symbol: every opening bracket is a promise, every closing bracket keeps it, and the tower shows promises still outstanding. Naming that contrast in the debrief connects the mathematics classroom, where grouping symbols already carry this load-bearing sense, with the programming classroom, where the same symbols acquire a second job. That double duty also explains a common classroom argument, in which a student insists that a bracket pair around a single number does nothing and can be deleted. Sometimes that is true in arithmetic and false in a call, and learning to ask what job a bracket is doing, grouping or calling, is precisely the reading skill the sceptic role rehearses. The tower alone cannot answer that question; the tower plus the spoken hypothesis can, which is why the scoring pays most for the sentence and least for the speed."
+    },
+    {
+      "title": "Approach",
+      "text": "The method of this article is a structured theoretical design analysis. No classroom sample was measured and no learning gain is claimed from data. Instead, the game was designed step by step, each rule was checked against the sources reviewed above, and every worked example was computed exactly so that another teacher can reproduce the session and compare outcomes. The protocol below states the materials, the turn procedure, the scoring criteria, and the selection of rounds, in enough detail to be replicated with printed cards or with a projector.\n\nMaterials are deliberately cheap. Each team of three or four players receives a set of program cards, twelve identical tokens, a balance track printed as a number line from minus two to plus six, and a pencil. One player is the reader, who reads the card aloud exactly as written. One is the counter, who moves tokens as brackets appear. One is the sceptic, whose job is to challenge any repair that has not been justified. Roles rotate every round, so that reading, counting, and doubting are practised by everyone. The teacher holds the answer key, which lists the fault, the balance profile, the repair, and the predicted output for each card.\n\nThe procedure has five steps, and skipping a step is the only illegal move. Step one: read the machine's complaint aloud and underline the line it names. Step two: scan the whole card from left to right, raising the token tower for each opening bracket and lowering it for each closing bracket, recording the balance after every bracket. Step three: state a hypothesis in one sentence, naming where the balance first misbehaves or where it fails to return to zero. Step four: propose exactly one repair, insert or move a single bracket, and re-scan to prove the new profile never drops below zero and ends at zero. Step five: predict the output in writing before the teacher reveals whether the program runs and what it prints.\n\nScoring follows the criteria that the theory recommends. Locating the fault earns two points. A correct repair earns two more. A spoken explanation that uses the words balance, opening, closing, and zero earns three points, the largest single award, because explanation is the skill being taught. Predicting the output earns two points. Each random guess, defined as a repair proposed before the scan is complete or without a hypothesis sentence, costs one point. A perfect round is therefore worth nine points, and a team that guesses correctly but cannot explain scores less than a team that explains well and mispredicts the arithmetic. The analysis of scores across rounds is itself a debrief tool: rising explanation points with falling guess penalties is the visible signature of the intended learning.\n\nRound selection follows an inclusion rule and an exclusion rule. Included cards must contain exactly one bracket fault, must be readable in under a minute, and must print a single checkable value. Excluded cards are those with spelling errors in keywords, with undefined variable names, or with arithmetic that needs a calculator, because those faults would blur the single idea being trained. Five rounds form the core session. Round one is a single line with a missing closing parenthesis at the end. Round two nests one call inside another, so the stack matters. Round three spreads the fault across three lines and includes a balance that dips below zero, teaching that a correct final total can still hide an illegal prefix. Round four plants decoy brackets inside quoted text, which the parser ignores and players must learn to ignore. Round five mixes round and square brackets, so type matching joins counting.\n\nTwo design decisions deserve explicit defence. First, the game is unplugged by default. Screens invite the very trial-and-error the scoring punishes, because pressing run is free. Paper makes each hypothesis a public commitment, and the teacher's reveal becomes a shared event. A digital version is possible later, once the reading habit exists, and the same cards transfer directly. Second, the complaint is always shown before the card is scanned. Beginners must learn that the named line is evidence, not verdict, since parsers often report the place where they gave up rather than the place where the writer erred [5][6]. Comparing the complaint line with the fault line, round after round, teaches that distinction better than any warning.\n\nAssessment is formative and observable. The teacher records, per team and round, whether the scan was completed, whether the hypothesis named a balance event, whether the repair was single and justified, and whether the prediction matched. These four binary observations, gathered over five rounds, show growth without a test. They also respect the caution in the computational thinking literature that broad claims need precise constructs [11][13]. What is assessed here is narrow and named: balance tracking, complaint reading, single-repair discipline, and output prediction.\n\nFinally, the design was checked for fairness. Every card uses contexts from school life, numbers that divide cleanly, and vocabulary that a first-month programming class already owns. No round requires English fluency beyond reading the complaint, and the sceptic role gives quieter students a scripted, powerful part to play. Accessibility follows the same logic: tokens make balance tactile, the number line makes it visual, and reading aloud makes it auditory, so the same idea arrives through three channels at once.\n\nDifferentiation is built into the card set rather than added afterwards. Teams that finish a round early receive a variant card in which the fault is a bracket that closes too early instead of one that never closes, reversing the sign of the final balance. Teams that struggle receive a partially completed scan, with the first three balance values filled in, so that the method is scaffolded without giving away the fault. The teacher can also vary the time pressure: untimed in the first session, a soft three-minute sand timer in later sessions, never a countdown that rewards shouting. Because explanation points dominate the score, a slower team that narrates well can still beat a faster team that guesses, and that ordering is announced before play begins so that nobody mistakes the game for a race.\n\nThe debrief protocol closes the session and is not optional. Each team reads its best hypothesis sentence aloud. The teacher writes the two balance conditions on the board, never below zero and exactly zero at the end, and asks which round broke which condition. Round three is revisited last, because its equal totals and illegal prefix carry the deepest idea. Students then write, individually, one sentence beginning with the words: next time the machine complains, I will first. Those sentences are the real exit data, and they cost nothing to collect. Kept in a folder, they also let the teacher compare the first session with a later one, when students write cards for each other and the sentences begin to mention prefixes, decoys, and types without being prompted."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The game is best understood by playing it on paper. Round one shows the card that opened this article. The fair till program reads: print((84 * 5) + (63 * 4), with eighty-four tickets at five reais and sixty-three drinks at four reais. The machine's complaint names the end of the line and says, in effect, that a closing parenthesis was expected. The reader reads the card aloud. The counter scans: the first opening bracket raises the tower to one, the second to two, its closing partner lowers it to one, the next opening raises it to two, its closing lowers it to one, and then the line simply ends. The balance finishes at one, not zero. Something opened was never closed, and the hypothesis writes itself: the outer print call is missing its closing parenthesis.\n\nThe repair adds one closing bracket at the end, the re-scan gives the profile one, two, one, two, one, zero, and the prediction follows from arithmetic the class already knows: eighty-four times five is four hundred and twenty, sixty-three times four is two hundred and fifty-two, and the total is six hundred and seventy-two reais. When the teacher reveals that the program prints 672, three different successes land at once. The scan was correct, the repair was single and justified, and the prediction matched. The result shows why the scoring weights explanation highest: a team that merely appended a bracket because the complaint hinted at it would score four points, while the team that narrated the balance profile scores nine. The evidence of understanding is in the narration, not in the bracket.\n\nRound two nests calls to force stack thinking. The raffle card reads: print(round((420 + 252) / 4), asking for the average takings across four hours, rounded. The scan now peaks at height three: print opens, round opens, the grouping around the sum opens, the grouping closes, the round call closes, and the line ends with the tower still at one. Counting symbol by symbol gives three openings against two closings, so the final balance is one and exactly one closing bracket is missing, which keeps the single-fault rule intact. Players who count totals alone find the missing one but cannot say which call it belongs to. Players who watch the tower can: the last token pushed belongs to the grouping, the next to round, and the bottom token, still standing at the end, belongs to print. The repair closes print, the prediction is round(672 / 4), which is 168, and the stack has earned its keep.\n\nRound three teaches the prefix condition, the subtlest idea in the game. The snack bar card spreads across three lines: a first line opening a print call with the morning total, a second line closing one bracket too many, and a third line with the afternoon total. The final balance is zero, so total-counters declare the card healthy. The scan tells another story: halfway through line two the tower tries to fall below zero, which is impossible in a well-formed program. A closing bracket has arrived before its opening partner. The hypothesis must therefore name a place, not a total: the extra closing bracket on line two belongs at the end of line three. Moving it, rather than adding a new one, is the single repair, and the re-scan never dips and ends at zero. This round reliably produces the best discussion, because it breaks the naive rule that equal numbers mean correctness. Equal numbers are necessary; a legal prefix at every point is the real condition [5][7].\n\nRound four plants decoys. The poster card prints a quoted announcement containing brackets as ordinary characters, something like a smile made of punctuation, followed by a genuine missing closing parenthesis on the print call. Players who count every bracket shape on the card get a balance that ends at zero and conclude, wrongly, that nothing is wrong. Players who remember that quoted text is data, not grammar, ignore the decoys and find the final balance at one. The teaching point generalises far beyond brackets: parsers read structure, and the same character can be instruction in one place and mere ink in another [6]. The sceptic role shines here, because the challenge, are you counting ink or grammar, is exactly the question a good reader asks.\n\nRound five mixes bracket types. A card indexing a list of prices inside a print call ends with the balance at one, and the tempting repair is any closing bracket that brings the count to zero. Only the round bracket is correct, because the square bracket pair already closed and the open group is the print call. Type matching is the stack discipline with labels: the top token remembers not just that something is open, but what kind of thing it is. Compiler theory treats this as the difference between counting and parsing, and the game lets beginners feel that difference in their fingers before they meet the vocabulary [7].\n\nAcross the five rounds, the numbers tell a consistent story. Balance profiles are short, never longer than seven steps, so the mathematics stays mental. Peak tower height rises from two in round one to three in round two, then the difficulty moves sideways into prefixes, decoys, and types rather than upward into bigger counts. That sideways move is deliberate. Research on serious games suggests that varied practice with feedback beats sheer repetition [19][20], and programming education research warns that novices need many small, readable encounters with notation before fluency appears [3][8]. Five rounds fit one lesson, and a second set of five, written by the students themselves, fits the next. Writing a card with exactly one fault, a fair complaint, and a checkable output is the natural extension, and it reverses the roles: now the machine's complaint must be predicted by its author.\n\nMisconceptions surface in predictable places, and the game is designed to surface them. Some players believe the complaint line is always the fault line; round three refutes that, since the parser complains late. Some believe brackets must come in adjacent pairs; round two refutes that through nesting. Some believe adding a bracket anywhere that zeroes the total is a repair; rounds three and five refute that in different ways. Each refutation is delivered by the players' own scan rather than by teacher assertion, which is the constructionist wager in miniature [2]. Debugging literature makes the same point for professionals: a hypothesis that can be tested against evidence is worth more than a fix that merely silences the symptom [9][10].\n\nLimits must be stated plainly. This is a theoretical design, not a measured intervention, and no claim is made that scores in the game transfer automatically to independent coding. The single-fault rule, so useful for teaching, is unlike real programs, where faults cluster and interact. Bracket balance is also the friendliest corner of syntax; missing commas, wrong indentation, and misspelled keywords each need their own treatment. The design further assumes a teacher who can run the debrief, naming balance, prefix, and stack at the moment players have felt them. Without that naming, the game risks becoming a pleasant puzzle whose principle stays tacit, a failure mode the game-based learning literature repeatedly identifies [19].\n\nEven with those limits, the design contributes something reusable. It shows that a syntax error, usually treated as an interruption to the lesson, can be the lesson: a complete arc of reading, counting, hypothesising, repairing, and predicting, inside one missing character. It gives teachers a scoring scheme that pays for explanation and taxes guessing. And it gives beginners a first, friendly model of the parser, not as an enemy that refuses, but as a reader whose complaint can be cross-examined. That model, once built, makes every later error message easier to face.\n\nA further discussion point concerns transfer to mathematics itself. The balance profile is a walk on the number line with a floor at zero. Students who have moved tokens along that line have met, in concrete form, a structure that returns later in several places. It appears in well-formed expressions and in counting lattice paths that never cross a diagonal. It also appears when checking whether deposits and withdrawals can overdraw an account. The teacher need not teach those topics here; it is enough to plant the image. When the Catalan numbers eventually arrive, some students will remember a tower of tokens that was never allowed to fall through the floor, and the abstraction will have a home to move into.\n\nThere is also an equity argument for the unplugged format. Students with a computer at home often arrive having already absorbed, by osmosis, that error messages are normal and survivable. Students without that background may read the same refusal as exclusion. A paper game levels that field for one lesson: nobody can press run, nobody's home experience converts directly into points, and the sceptic's scripted challenge gives every voice a legitimate move. Lowering barriers is not only about friendlier tools [8]; it is also about designing the first encounters so that the students with the least prior access can win on reasoning alone. That is not a small thing in a subject where early confidence predicts later persistence, and where the first public failure can decide whether a student ever volunteers an answer again [3][8]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this article was to examine a classroom debugging game in which one missing parenthesis stops the whole program, and the approach was a structured theoretical design analysis built from programming education, computational thinking, and game-based learning research. The game asks teams to read the machine's complaint, count opening and closing brackets, track bracket balance with tokens, repair the syntax error with a single justified change, and predict the output before any code runs.\n\nThe results show that this tiny fault carries a complete lesson. Bracket balance that never falls below zero and ends at exactly zero gives players a checkable rule. Nested calls teach the stack, the prefix condition teaches that equal totals are not enough, decoy brackets inside quoted text teach the difference between ink and grammar, and mixed bracket types teach that the top of the tower remembers what kind of group is open. The evidence from the worked rounds also shows why scoring must reward explanation above speed and punish random guessing, so that debugging becomes reading rather than luck.\n\nThe conclusion is that a missing parenthesis, treated as a game of bracket balance and careful reading, contributes a reusable model for teaching beginners that programs are texts with grammar. The machine's complaint becomes the first clue rather than the final verdict, the repair becomes a hypothesis that must survive a re-scan, and the printed output becomes a prediction kept or broken in public. Future work should measure the design in real classrooms, extend the card set to commas and indentation, and test whether explanation points in the game predict calmer, more systematic debugging when students later face errors in their own programs.\n\nThe wider lesson is modest and therefore believable. Beginners do not need to be told that programming is easy, because the first missing parenthesis proves otherwise. They need a method for the moment the machine says no: read the complaint, scan the balance, state a hypothesis, repair once, predict, and only then run. A game that rehearses that method five times in one lesson, with tokens in hand and explanation points on the board, gives the refusal a script. And a student with a script for refusal is a student who stays in the room, which is where all later learning in programming, and in mathematics, actually begins.\n\nTo restate the design in one breath: one missing parenthesis, five rounds, three roles, two balance conditions, and a scoring scheme in which explanation is worth more than the repair itself. Nothing in that list requires a computer, a licence, or a specialist room, and everything in it can be checked by hand, which suits the curricular aim of using programming to express and solve problems rather than merely to operate software. The whole program stopped because of one absent character. The whole lesson starts from the same character, and that symmetry is the contribution this article offers to teachers who meet the refusal every week and would rather play with it than apologise for it. The till, after all, did open in the end: six hundred and seventy-two reais, counted, explained, and predicted before the program was allowed to speak. A class that can do that with one missing parenthesis has learned something true about every program it will ever meet, namely that the machine reads exactly what is written, that grammar is a kindness to the reader, and that a complaint, read carefully, is already half of the repair."
+    }
+  ],
+  "declarations": {
+    "ethics": "No human participants, animals or personal data were involved in this article.",
+    "funding": "No external funding was received for this article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All sources used are cited in the reference list and are publicly available.",
+    "author_contributions": "The author conceived, wrote and revised the article.",
+    "license": "CC BY 4.0"
+  },
+  "references": [
+    {
+      "authors": "Wing, J. M.",
+      "year": 2006,
+      "title": "Computational Thinking",
+      "source": "Communications of the ACM",
+      "doi": "10.1145/1118178.1118215",
+      "database": "acm",
+      "source_site": "https://dl.acm.org/"
+    },
+    {
+      "authors": "Papert, S.",
+      "year": 1980,
+      "title": "Mindstorms: Children, Computers, and Powerful Ideas",
+      "source": "Basic Books",
+      "url": "https://www.basicbooks.com/",
+      "database": "Basic Books",
+      "source_site": "https://www.basicbooks.com/"
+    },
+    {
+      "authors": "Robins, A.; Rountree, J.; Rountree, N.",
+      "year": 2003,
+      "title": "Learning and Teaching Programming: A Review and Discussion",
+      "source": "Computer Science Education",
+      "doi": "10.1076/csed.13.2.137.14200",
+      "database": "taylor francis",
+      "source_site": "https://www.tandfonline.com/"
+    },
+    {
+      "authors": "Brasil, Ministerio da Educacao",
+      "year": 2018,
+      "title": "Base Nacional Comum Curricular",
+      "source": "Ministerio da Educacao",
+      "url": "http://basenacionalcomum.mec.gov.br/",
+      "database": "MEC",
+      "source_site": "http://basenacionalcomum.mec.gov.br/"
+    },
+    {
+      "authors": "Aho, A. V.; Lam, M. S.; Sethi, R.; Ullman, J. D.",
+      "year": 2007,
+      "title": "Compilers: Principles, Techniques, and Tools",
+      "source": "Pearson Education",
+      "url": "https://www.pearson.com/",
+      "database": "Pearson",
+      "source_site": "https://www.pearson.com/"
+    },
+    {
+      "authors": "Python Software Foundation",
+      "year": 2024,
+      "title": "Errors and Exceptions",
+      "source": "The Python Tutorial",
+      "url": "https://docs.python.org/3/tutorial/errors.html",
+      "database": "Python Software Foundation",
+      "source_site": "https://docs.python.org/3/tutorial/errors.html"
+    },
+    {
+      "authors": "Cooper, K. D.; Torczon, L.",
+      "year": 2012,
+      "title": "Engineering a Compiler",
+      "source": "Morgan Kaufmann",
+      "url": "https://www.elsevier.com/",
+      "database": "elsevier",
+      "source_site": "https://www.elsevier.com/"
+    },
+    {
+      "authors": "Kelleher, C.; Pausch, R.",
+      "year": 2005,
+      "title": "Lowering the Barriers to Programming: A Taxonomy of Programming Environments and Languages for Novice Programmers",
+      "source": "ACM Computing Surveys",
+      "doi": "10.1145/1089733.1089734",
+      "database": "acm",
+      "source_site": "https://dl.acm.org/"
+    },
+    {
+      "authors": "Zeller, A.",
+      "year": 2009,
+      "title": "Why Programs Fail: A Guide to Systematic Debugging",
+      "source": "Morgan Kaufmann",
+      "url": "https://www.elsevier.com/",
+      "database": "elsevier",
+      "source_site": "https://www.elsevier.com/"
+    },
+    {
+      "authors": "McConnell, S.",
+      "year": 2004,
+      "title": "Code Complete: A Practical Handbook of Software Construction",
+      "source": "Microsoft Press",
+      "url": "https://www.microsoft.com/",
+      "database": "Microsoft Press",
+      "source_site": "https://www.microsoft.com/"
+    },
+    {
+      "authors": "Grover, S.; Pea, R.",
+      "year": 2013,
+      "title": "Computational Thinking in K-12: A Review of the State of the Field",
+      "source": "Educational Researcher",
+      "doi": "10.3102/0013189X12463051",
+      "database": "sage",
+      "source_site": "https://journals.sagepub.com/"
+    },
+    {
+      "authors": "Lye, S. Y.; Koh, J. H. L.",
+      "year": 2014,
+      "title": "Review on Teaching and Learning of Computational Thinking Through Programming: What Is Next for K-12?",
+      "source": "Computers in Human Behavior",
+      "doi": "10.1016/j.chb.2014.04.016",
+      "database": "elsevier",
+      "source_site": "https://www.sciencedirect.com/"
+    },
+    {
+      "authors": "Shute, V. J.; Sun, C.; Asbell-Clarke, J.",
+      "year": 2017,
+      "title": "Demystifying Computational Thinking",
+      "source": "Educational Research Review",
+      "doi": "10.1016/j.edurev.2017.09.003",
+      "database": "elsevier",
+      "source_site": "https://www.sciencedirect.com/"
+    },
+    {
+      "authors": "Denning, P. J.; Tedre, M.",
+      "year": 2019,
+      "title": "Computational Thinking",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/",
+      "database": "MIT Press",
+      "source_site": "https://mitpress.mit.edu/"
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "year": 2004,
+      "title": "Rules of Play: Game Design Fundamentals",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "database": "MIT Press",
+      "source_site": "https://mitpress.mit.edu/9780262240451/rules-of-play/"
+    },
+    {
+      "authors": "Gee, J. P.",
+      "year": 2003,
+      "title": "What Video Games Have to Teach Us About Learning and Literacy",
+      "source": "Palgrave Macmillan",
+      "url": "https://link.springer.com/book/9781403961695",
+      "database": "springer",
+      "source_site": "https://link.springer.com/book/9781403961695"
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "year": 2004,
+      "title": "MDA: A Formal Approach to Game Design and Game Research",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "url": "https://aaai.org/",
+      "database": "AAAI",
+      "source_site": "https://aaai.org/"
+    },
+    {
+      "authors": "Schell, J.",
+      "year": 2019,
+      "title": "The Art of Game Design: A Book of Lenses",
+      "source": "CRC Press",
+      "url": "https://www.routledge.com/",
+      "database": "Routledge",
+      "source_site": "https://www.routledge.com/"
+    },
+    {
+      "authors": "Clark, D. B.; Tanner-Smith, E. E.; Killingsworth, S. S.",
+      "year": 2016,
+      "title": "Digital Games, Design, and Learning: A Systematic Review and Meta-Analysis",
+      "source": "Review of Educational Research",
+      "doi": "10.3102/0034654315582065",
+      "database": "sage",
+      "source_site": "https://journals.sagepub.com/"
+    },
+    {
+      "authors": "Wouters, P.; van Nimwegen, C.; van Oostendorp, H.; van der Spek, E. D.",
+      "year": 2013,
+      "title": "A Meta-Analysis of the Cognitive and Motivational Effects of Serious Games",
+      "source": "Journal of Educational Psychology",
+      "doi": "10.1037/a0031311",
+      "database": "American Psychological Association",
+      "source_site": "https://www.apa.org/"
+    }
+  ],
+  "tables": [
+    {
+      "caption": "Five rounds of the missing-parenthesis game: bracket counts, balance behaviour, and the single repair that lets each program run.",
+      "source": "Exact bracket counts from the program cards designed and analysed in this article.",
+      "rows": [
+        [
+          "Round",
+          "Program card",
+          "Opening",
+          "Closing",
+          "Balance profile",
+          "Repair"
+        ],
+        [
+          "1",
+          "Fair till total, one line",
+          "3",
+          "2",
+          "Ends at 1, never negative",
+          "Add one closing parenthesis at the end"
+        ],
+        [
+          "2",
+          "Raffle average, nested calls",
+          "3",
+          "2",
+          "Ends at 1, peak height 3",
+          "Close the outer call after the inner call"
+        ],
+        [
+          "3",
+          "Snack bar list, three lines",
+          "5",
+          "5",
+          "Dips to minus 1 on line 2",
+          "Move one closing parenthesis from line 2 to line 3"
+        ],
+        [
+          "4",
+          "Poster text with decoy brackets",
+          "4",
+          "3",
+          "Ends at 1 ignoring quoted text",
+          "Close the print call, leave quoted brackets alone"
+        ],
+        [
+          "5",
+          "Mixed brackets, index and call",
+          "6",
+          "5",
+          "Ends at 1, types must match",
+          "Add closing parenthesis, not a square bracket"
+        ]
+      ]
+    }
+  ],
+  "equations": [
+    "Bracket balance after k symbols: B(k) = openings up to k minus closings up to k, with B(k) >= 0 for every prefix and B(final) = 0",
+    "Fair till repair: print((84 x 5) + (63 x 4)) = print(420 + 252) = 672 reais, with balance profile 1, 2, 1, 2, 1, 0",
+    "Round score: 2 points for locating the fault, 2 for the correct repair, 3 for a spoken balance explanation, 2 for predicting the output, minus 1 for each random guess"
+  ]
+}

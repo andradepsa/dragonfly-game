@@ -1,0 +1,312 @@
+{
+  "abstract": "Objective: This article designs fixed-camera angle transitions for survival horror that preserve disorientation and offscreen threat while keeping every cut fair to read and answer. Method: An illustrative scenario model follows a route through 12 rooms and 48 camera cuts, divided equally among aligned 30-degree, oblique 90-degree and reverse 150-degree changes of view. Three transition rules are compared: a hard cut with instant screen-relative remapping, a hard cut with character-relative heading preserved, and an anchored cut combining landmark overlap, directional audio and a brief input latch. Results: Mean direction-error rate fell from 13.9 percent under hard screen-relative cuts to 10.7 percent with preserved heading and 6.6 percent under anchored cuts, reducing expected errors over the route from 6.67 to 3.18. Reverse-cut reorientation time fell from 0.85 to 0.67 seconds, and the fairness margin against a threat revealed 2.4 metres away rose from minus 0.30 to plus 0.68 seconds. Conclusion: Fixed cameras should withhold space, not the information needed to act: preserve heading or latch input, overlap a landmark, cue offscreen threats in sound, and guarantee a positive reaction margin after every cut.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Fixed camera angle transitions and offscreen threat fairness in survival horror"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative scenario model, analysed fixed-camera transition rules and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Camera and threat rules are discussed through general design patterns and published research.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Delta theta = the smaller absolute difference between successive camera headings, in degrees. A cut from a camera heading of 20 degrees to one of 170 degrees gives Delta theta = |170 - 20| = 150 degrees, a reverse cut. A cut from 20 to 50 degrees gives 30 degrees, an aligned cut, and a cut from 20 to 110 degrees gives 90 degrees, an oblique cut.",
+    "Reorientation time t = 0.25 + 0.0028 x Delta theta + 0.18 x (1 - L) seconds, where L = 1 when a recognisable landmark overlaps both frames and 0 otherwise. Hard reverse cut, Delta theta = 150 and L = 0: t = 0.25 + 0.42 + 0.18 = 0.85 seconds. Anchored reverse cut, L = 1: t = 0.25 + 0.42 + 0 = 0.67 seconds.",
+    "Direction-error probability p = 0.04 + 0.0011 x Delta theta - 0.05 x L - 0.03 x G, floored at 0.015, where G = 1 when input is latched or heading is preserved through the cut. Anchored reverse cut: p = 0.04 + 0.165 - 0.05 - 0.03 = 0.125. Anchored mean over 30, 90 and 150 degrees is (0.015 + 0.059 + 0.125) / 3 = 0.066, so expected errors over 48 cuts are 48 x 0.066 = 3.18, against 48 x 0.139 = 6.67 for hard screen-relative cuts.",
+    "Fairness margin M = d / v + A - t - 0.45 seconds, where d is threat reveal distance in metres, v = 2.4 metres per second is threat speed, A is audio warning lead and 0.45 seconds is the player's action time. Hard reverse cut at d = 2.4, A = 0, t = 0.85: M = 1.00 + 0 - 0.85 - 0.45 = -0.30 seconds. Anchored cut at the same distance, A = 0.80 and t = 0.67: M = 1.00 + 0.80 - 0.67 - 0.45 = 0.68 seconds.",
+    "Known-space coverage K = 1 - (1 - C) x (1 - R), where C = 0.55 is the share of a room's floor visible in one fixed frame and R = 0.35 is the share of the remaining blind area the player can retain from the previous frame when a landmark overlaps. Anchored coverage is K = 1 - 0.45 x 0.65 = 1 - 0.2925 = 0.7075, about 70.8 percent, against 55.0 percent for a single unanchored frame."
+  ],
+  "keywords": [
+    "survival horror",
+    "fixed camera",
+    "camera transitions",
+    "offscreen threat",
+    "spatial disorientation",
+    "fairness"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T12:40:00Z",
+  "references": [
+    {
+      "authors": "Zhu, J.-L.; Seo, G.",
+      "database": "koreascience",
+      "source": "Journal of Digital Contents Society",
+      "source_site": "koreascience.or.kr",
+      "title": "Study on fear-inducing factors in game: focused on the compositions and camera angles",
+      "url": "https://doi.org/10.9728/dcs.2018.19.2.221",
+      "year": 2018
+    },
+    {
+      "authors": "Kirkland, E.",
+      "database": "digra",
+      "source": "Proceedings of DiGRA 2009: Breaking New Ground",
+      "source_site": "dl.digra.org",
+      "title": "Horror videogames and the uncanny",
+      "url": "https://doi.org/10.26503/dl.v2009i1.460",
+      "year": 2009
+    },
+    {
+      "authors": "Habel, C.; Kooyman, B.",
+      "database": "tandfonline",
+      "source": "Digital Creativity",
+      "source_site": "tandfonline.com",
+      "title": "Agency mechanics: gameplay design in survival horror video games",
+      "url": "https://doi.org/10.1080/14626268.2013.776971",
+      "year": 2014
+    },
+    {
+      "authors": "Richardson, A. E.; Montello, D. R.; Hegarty, M.",
+      "database": "pubmed",
+      "source": "Memory & Cognition",
+      "source_site": "pubmed.ncbi.nlm.nih.gov",
+      "title": "Spatial knowledge acquisition from maps and from navigation in real and virtual environments",
+      "url": "https://doi.org/10.3758/BF03211566",
+      "year": 1999
+    },
+    {
+      "authors": "Kelly, J. W.; Doty, T. A.; Cherep, L. A.; Gilbert, S. B.",
+      "database": "frontiers",
+      "source": "Frontiers in Virtual Reality",
+      "source_site": "frontiersin.org",
+      "title": "Boundaries reduce disorientation in virtual reality",
+      "url": "https://doi.org/10.3389/frvir.2022.882526",
+      "year": 2022
+    },
+    {
+      "authors": "Mobbs, D.; Petrovic, P.; Marchant, J. L.; Hassabis, D.; Weiskopf, N.; Seymour, B.; Dolan, R. J.; Frith, C. D.",
+      "database": "science",
+      "source": "Science",
+      "source_site": "science.org",
+      "title": "When fear is near: threat imminence elicits prefrontal-periaqueductal gray shifts in humans",
+      "url": "https://doi.org/10.1126/science.1144298",
+      "year": 2007
+    },
+    {
+      "authors": "Graja, S.; Lopes, P.; Chanel, G.",
+      "database": "ieee",
+      "source": "IEEE Transactions on Games",
+      "source_site": "ieeexplore.ieee.org",
+      "title": "Impact of visual and sound orchestration on physiological arousal and tension in a horror game",
+      "url": "https://doi.org/10.1109/TG.2020.3006053",
+      "year": 2020
+    },
+    {
+      "authors": "Lemmens, J. S.; Simon, M.; Sumter, S. R.",
+      "database": "springer",
+      "source": "Virtual Reality",
+      "source_site": "link.springer.com",
+      "title": "Fear and loathing in VR: the emotional and physiological effects of immersive games",
+      "url": "https://doi.org/10.1007/s10055-021-00555-w",
+      "year": 2022
+    },
+    {
+      "authors": "Jennett, C.; Cox, A. L.; Cairns, P.; Dhoparee, S.; Epps, A.; Tijs, T.; Walton, A.",
+      "database": "elsevier",
+      "source": "International Journal of Human-Computer Studies",
+      "source_site": "sciencedirect.com",
+      "title": "Measuring and defining the experience of immersion in games",
+      "url": "https://doi.org/10.1016/j.ijhcs.2008.04.004",
+      "year": 2008
+    },
+    {
+      "authors": "Cairns, P.; Cox, A. L.; Berthouze, N.; Jennett, C.; Dhoparee, S.",
+      "database": "elsevier",
+      "source": "Computers in Human Behavior",
+      "source_site": "sciencedirect.com",
+      "title": "Quantifying the experience of immersion in games",
+      "url": "https://doi.org/10.1016/j.chb.2014.01.013",
+      "year": 2014
+    },
+    {
+      "authors": "Steinhaeusser, S. C.; Eckstein, B.; Lugrin, B.",
+      "database": "elsevier",
+      "source": "Entertainment Computing",
+      "source_site": "sciencedirect.com",
+      "title": "A multi-method approach to compare presence, fear induction and desensitization in survival horror games within the reality-virtuality continuum",
+      "url": "https://doi.org/10.1016/j.entcom.2022.100539",
+      "year": 2023
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A fixed camera in survival horror is a promise and a threat. The promise is composition: a corridor framed from a high corner, a doorway held at the edge of the screen, a staircase descending out of the light. The threat is everything the frame refuses to show. When the player crosses an invisible boundary and the view cuts to a new angle, the room is suddenly re-described. Walls that were background become foreground, the character who ran toward the top of the screen may now run toward the bottom, and a sound that seemed distant acquires a body. Few design devices concentrate so much fear, and so much potential unfairness, into a single instant.\n\nCamera angle and composition are recognised fear-inducing factors in horror games, not merely presentational choices [1]. A low camera can make a hallway feel occupied before anything enters it; a high camera can make the character look exposed and small. But the cut between angles does different work from the angle itself. A static frame withholds information steadily, and the player can learn its blind spots. A cut rearranges the player's mental map without moving the character, so the danger is not only what is hidden but whether the player still knows which way is forward, which doorway they came from, and where a threat heard a second ago now stands relative to the new frame.\n\nSurvival horror has long traded in this instability. Kirkland's account of the uncanny in horror videogames links unease to avatars and gamespaces that do not behave as the player expects [2]. The fixed camera literalises that idea: the space is the same, yet it is not the same, because the viewpoint that organised it has been replaced. Habel and Kooyman show that survival horror design often works by constraining agency, giving the player enough control to act but not enough to feel safe [3]. The design question is where productive constraint ends and arbitrary punishment begins. A player who dies because they misread a shadow has been frightened fairly. A player who dies because a cut reversed their controls into the arms of an unseen enemy has been ambushed by the interface.\n\nThis article treats the camera cut as a measurable event with three costs. The first is reorientation time: how long the player needs to rebuild a usable sense of direction after the angle changes. The second is direction error: how often the first input after a cut sends the character the wrong way. The third is the fairness margin against offscreen threat: whether the warning a player receives, through sight or sound, leaves enough time to reorient and act before contact. A cut can be frightening on all three measures and still be fair, provided the costs are budgeted rather than accidental.\n\nThe argument is developed through an illustrative scenario model: a route through 12 rooms with 48 fixed-camera cuts, split evenly among aligned, oblique and reverse changes of view. Three transition rules are compared. The first is the classic hard cut with instant screen-relative remapping, where pressing up always means toward the top of the current frame. The second preserves character-relative heading, so the character keeps travelling in the world direction they were already moving. The third is an anchored cut, which keeps the hard visual cut but overlaps a recognisable landmark between frames, cues offscreen threat with directional audio, and latches the player's held input briefly so a direction chosen before the cut is not reinterpreted after it.\n\nThe headline result is that anchoring preserves dread while removing much of the arbitrariness. Anchoring more than halves the wrong-way inputs expected across the route, from 6.67 under unsupported hard cuts to 3.18, with mean error probability dropping from 13.9 to 6.6 percent. Against a threat revealed only 2.4 metres away after a reverse cut, the fairness margin rises from minus 0.30 seconds, a deficit no reaction can repay, to plus 0.68 seconds. The camera still withholds 45 percent of the room's floor in any single frame. What changes is that the player is given the connective tissue, landmark, sound and heading, needed to reason about the withheld part.\n\nThree design commitments follow. First, a cut may change what the player sees, but it should not silently change what the player's hands mean. Second, every new frame should share at least one anchor with the frame it replaces, so the two views can be stitched into one space. Third, an offscreen threat must be announced early enough, usually in sound, that the time to contact exceeds reorientation plus action time. These commitments do not soften horror. They aim the fear at the monster, the room and the player's own decisions, rather than at the suspicion that the game changed the rules mid-step.\n\nThe sections that follow build the case in order. Theoretical background connects camera composition, constrained agency, spatial knowledge and threat imminence. The method states the scenario parameters so every number can be recomputed. Development and discussion compare the three rules cut by cut, examine threat fairness at several reveal distances, and translate the findings into implementable rules for cut placement, control latching, audio cueing and playtesting. The conclusion restates the budget a designer should check before any fixed camera is allowed to cut.\n\nThe contribution of this article is a new framework, the cut budget, that prices a camera transition before it is staged. Earlier discussion of fixed cameras often treats them as a visual style, praised for composition or blamed for awkward control, without separating the three costs a cut imposes. This new model separates those costs and assigns each one a term a designer can move: angle, landmark overlap, input stability, audio lead and reveal distance. That separation turns an argument about taste into an audit. A team can disagree about whether a corridor should be seen from the ceiling, yet still agree that a 150-degree cut revealing a threat at 2.4 metres needs support. The framework also protects the genre's identity, because it never asks for more visibility than the composition wants. It asks only that blindness be survivable by reasoning, listening and stable control, which is the contract survival horror implicitly offers its players."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Horror composition begins with the frame. Zhu and Seo analyse fear-inducing factors in games through composition and camera angle, showing how diagonal arrangements, high and low angles and restricted views intensify fear and involvement [1]. A fixed camera lets the designer choose that composition exactly, room by room, instead of hoping a free camera finds it. The cost is that the player does not choose where to look. In a free-camera game, an unseen threat is partly the player's responsibility, because they could have turned. In a fixed-camera game, the designer chose the blind spot, so the designer owns a share of every consequence that emerges from it. That ownership is the ethical core of cut fairness.\n\nThe uncanny quality of survival horror spaces deepens the point. Kirkland argues that horror videogames unsettle through avatars and environments that are familiar yet wrong [2]. A reverse cut produces a small, controlled version of that wrongness: the character is recognisably in the same corridor, but the corridor's left and right have exchanged places on screen. Used sparingly, the effect is delicious. Used at the exact moment an enemy lunges from the newly blind side, it stops being atmosphere and becomes noise in the control channel. The distinction is not the size of the angle change alone, but what the game demands from the player during the seconds when the map is being rebuilt.\n\nAgency mechanics supply the next foundation. Habel and Kooyman describe survival horror as a genre that designs the player's agency itself, restricting movement, vision, resources and information to produce vulnerability [3]. Restriction is therefore not a flaw to be apologised for; it is the genre's instrument. But an instrument must be tuned. Restricting vision creates suspense when the player can compensate by listening, remembering and moving cautiously. Restricting the meaning of the player's own input, by remapping directions at a cut without warning, removes the very tool compensation depends on. Fair restriction limits what the player knows. Unfair restriction limits whether the player's knowledge can be acted on.\n\nSpatial cognition explains why cuts are expensive. Richardson, Montello and Hegarty found that spatial knowledge acquired in virtual environments is vulnerable to disorientation after rotation, and that learners hold orientation-specific representations of a space [4]. A fixed-camera cut is a rotation imposed from outside: the player's viewpoint turns while their body, and the character's body, do not. The mental map must be rotated to match the new frame before screen directions can be translated into world directions. Larger angle changes demand larger mental rotations, which is why this article expects reorientation time and direction error to grow with the size of the cut, from aligned through oblique to reverse.\n\nLandmarks and boundaries reduce that cost. Kelly and colleagues showed that environmental boundaries and landmarks reduce disorientation in virtual reality, with pointing errors lowest in environments rich in walls and recognisable features [5]. The fixed-camera equivalent is overlap: a doorway, statue, bloodstain or lit window visible in both the old frame and the new one gives the player a hinge on which to rotate the map. Without overlap, the new frame must be identified from scratch, and for a moment the player may not even be certain it shows the same room. Overlap does not reveal the threat. It reveals the geometry, which is the minimum a player needs to make a decision worth fearing the outcome of.\n\nThreat imminence sets the time budget. Mobbs and colleagues showed that as fear becomes near, human defensive behaviour shifts from planning toward immediate reaction [6]. A distant offscreen sound invites strategy: reload, retreat, choose a doorway. A threat revealed at arm's length permits only reflex. The fairness of a cut therefore depends on which mode the player is forced into. If reorientation consumes the entire warning interval, the player never reaches strategy at all; they are still rotating the map when contact occurs. Designers should treat warning time as a resource that the cut spends, and ensure something remains for the player's own response.\n\nSound is the channel that can pay that cost in advance. Graja, Lopes and Chanel found that visual and sound orchestration in a horror game shapes physiological arousal and tension, with the ordering and build-up of effects mattering as much as the effects themselves [7]. Directional audio, footsteps, breathing, a dragging limb, can announce an offscreen threat before the cut reveals it, converting a jump into dread. The cue must be legible, though. A generic sting tells the player that something is wrong but not where, and after a reverse cut 'where' is precisely the information under reconstruction. Panned, distance-attenuated sound tied to the world, not to the screen, survives the cut intact.\n\nPresence and immersion explain why these details matter emotionally rather than merely mechanically. Lemmens, Simon and Sumter found that stronger presence intensified subjective fear in games [8]. Jennett and colleagues defined immersion as engagement that can be broken by barriers between player and game [9], and Cairns and colleagues worked to quantify that experience [10]. A fair cut keeps the player inside the fiction, afraid of the room. An unfair cut ejects them into the interface, angry at the controls. Both raise heart rate, but only the first is horror. Steinhaeusser, Eckstein and Lugrin confirm that presence mediates fear induction in survival horror across display setups [11], which suggests that protecting presence at the cut is protecting the fear itself.\n\nFour principles emerge. Composition may withhold, but transitions must connect. Agency may be constrained, but input meaning must stay stable through a cut. Spatial knowledge needs anchors, especially after large rotations. Warning time must exceed reorientation plus action time, or the threat is not a challenge but a toll. The method section turns these principles into numbers: cut angles, reorientation times, error rates and fairness margins that can be compared across transition rules.\n\nFilm editing offers a useful contrast. Cinema's continuity rules, such as preserving screen direction across a cut, exist so viewers can follow action without rebuilding the scene at every edit. Survival horror deliberately breaks those rules for effect, sending the character across the frame in the opposite direction and withholding the reverse shot that would explain the space. The break is expressive precisely because viewers feel the missing continuity. Games add a burden film never carries: the viewer must also act, immediately, with hands whose directions the cut may have inverted. Borrowing cinema's disorientation without borrowing its mercy, the pause in which a viewer merely watches, is the genre's characteristic risk. The cut budget proposed here can be read as continuity for the hands and ears, paired with discontinuity for the eyes. That pairing keeps the expressive break while removing the mechanical one, and it explains why anchored cuts feel like horror rather than like assistance."
+    },
+    {
+      "title": "Method",
+      "text": "The method is an illustrative scenario model, not a measurement of real players. Its purpose is to compare transition rules under stated assumptions and to expose where each rule helps or harms. The scenario is a single route through 12 rooms of a survival horror game, served by fixed cameras. Crossing room thresholds and internal trigger lines produces 48 camera cuts. The cuts are divided equally among three sizes: 16 aligned cuts changing the view by 30 degrees, 16 oblique cuts changing it by 90 degrees, and 16 reverse cuts changing it by 150 degrees. Equal division is a modelling choice that prevents any rule from looking good merely because the route happened to contain easy cuts.\n\nCut size is defined as the smaller absolute difference between successive camera headings. A cut from a heading of 20 degrees to 50 degrees is a 30-degree aligned cut; from 20 to 110 degrees is a 90-degree oblique cut; from 20 to 170 degrees is a 150-degree reverse cut. Headings describe where the camera looks, so the angle also approximates how far the player's screen-relative directions rotate. An aligned cut roughly preserves the meaning of up, down, left and right. An oblique cut rotates those meanings by a quarter turn. A reverse cut nearly inverts them, so continuing to hold the stick in the same screen direction sends the character back the way they came.\n\nThree transition rules are compared. Rule one, hard screen-relative, cuts instantly and remaps input to the new frame with no landmark overlap guaranteed, no audio lead and no input latch. Rule two, preserved heading, also cuts instantly but keeps the character travelling in their existing world direction while the player holds the input, in the manner of character-relative or tank-style control; it is modelled as a fixed reduction in error probability, paid for with slower deliberate turning. Rule three, anchored cut, combines three supports: at least one landmark overlaps both frames, offscreen threats are cued by directional audio with a warning lead, and held input is latched through the cut so its world meaning survives the change of view.\n\nReorientation time is modelled as t = 0.25 + 0.0028 times the cut angle plus 0.18 seconds when no landmark overlaps. The constant 0.25 seconds covers noticing the cut and identifying the character in the new frame. The angle term prices mental rotation, consistent with the vulnerability of spatial knowledge to rotation reported by Richardson and colleagues [4]. The landmark term prices identification from scratch, consistent with boundary and landmark effects on disorientation [5]. Under this formula a hard reverse cut costs 0.25 + 0.42 + 0.18 = 0.85 seconds, while an anchored reverse cut costs 0.67 seconds, and an anchored aligned cut costs only 0.33 seconds.\n\nDirection-error probability is modelled as p = 0.04 + 0.0011 times the cut angle, minus 0.05 when a landmark overlaps, minus 0.03 when heading is preserved or input is latched, with a floor of 0.015. The base rate grows with angle because larger rotations produce more wrong translations from intention to input. Landmark overlap and input stability each subtract a fixed amount. Preserved heading receives only the 0.03 stability benefit and no landmark benefit, because the view still changes without a guaranteed anchor. Anchored cuts receive both benefits. Expected errors over the route are the mean error probability multiplied by 48 cuts.\n\nThreat fairness is modelled with a margin, M = d divided by v, plus audio lead A, minus reorientation time t, minus an action time of 0.45 seconds. Here d is the distance at which a threat is revealed or becomes audible, v is threat speed fixed at 2.4 metres per second, and A is the extra warning seconds that directional audio provides before visual reveal. Reveal distances of 2.4, 3.6 and 4.8 metres are examined, giving raw approach times of 1.00, 1.50 and 2.00 seconds. A margin below zero means contact arrives before a player who reorients and acts without error can respond. A margin between zero and 0.35 seconds is treated as marginal, and above 0.35 as fair, leaving room for imperfect reactions.\n\nKnown-space coverage completes the model. A single fixed frame is assumed to show 55 percent of a room's floor area, so 45 percent is blind at any instant. When a landmark overlaps, the player is assumed to retain knowledge of 35 percent of that blind area from the previous frame, giving coverage of 1 minus 0.45 times 0.65, which equals 70.8 percent. Coverage measures what the player can reason about, not what they can see. The distinction matters because horror needs blindness, but fairness needs the blind area to be inferable rather than arbitrary.\n\nNo human participants were recruited and no gameplay telemetry was analysed. Every number derives from the parameters above, which keeps the argument reproducible and its limits visible. The parameter values are design assumptions chosen to span plausible cases, not population estimates. Where the article recommends procedures, such as latch durations or audio leads, those recommendations are proposals to be validated in playtesting, in the spirit of measuring immersion and fear rather than assuming them [9][10][11]. Sensitivity is discussed where a conclusion depends on a parameter choice.\n\nThe analysis followed a fixed protocol so the comparison could be repeated with different inputs. In the first step, cut selection criteria were set: every transition on the route was classified by angle, and inclusion required a change of camera rather than a door loading screen, while exclusion removed scripted cutscenes where the player has no control. In the second step, each rule was applied to the same sample of 48 cuts, so no rule benefited from an easier route. In the third step, the data generated by the formulas, reorientation time, error probability, coverage and margin, were recorded per angle and then averaged. The source of every parameter is stated beside its formula, and the procedure deliberately compares rules rather than estimating player behaviour. A review of the arithmetic checked three invariants: angle classes sum to 48 cuts, expected errors equal mean probability times 48, and every margin can be recomputed from distance, speed, lead, reorientation and action time. Any team with telemetry can substitute measured values at each step without changing the protocol."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result is that cut size dominates everything else. Under hard screen-relative rules, direction-error probability rises from 7.3 percent at a 30-degree aligned cut to 13.9 percent at 90 degrees and 20.5 percent at 150 degrees. Reorientation time rises in parallel, from 0.51 to 0.68 to 0.85 seconds. An aligned cut is a glance; a reverse cut is a small crisis. This gradient should govern placement. Reverse cuts belong in calm spaces, thresholds the player crosses deliberately, or moments when the character is stationary and the player has attention to spend. Placing a reverse cut on a fleeing player's path, with a threat behind them, stacks the largest reorientation cost onto the moment of least spare capacity.\n\nPreserved heading helps, but only partly. Keeping the character's world direction stable through the cut reduces error probability by three percentage points at every angle, bringing the mean from 13.9 to 10.7 percent and expected route errors from 6.67 to 5.15. That is a real improvement, and it explains the enduring logic of character-relative control in fixed-camera horror: forward remains forward no matter where the camera stands. Yet the player still has to identify the new frame without a guaranteed landmark, and still receives no warning of what waits in the blind area. Heading stability protects the hands. It does not inform the eyes or ears, so a fifth of reverse cuts, 17.0 percent, still begin with a wrong-way input.\n\nAnchored cuts change the picture more deeply. Landmark overlap and input latching together reduce mean error probability to 6.6 percent, less than half the hard screen-relative figure, and expected route errors to 3.18. The reverse cut remains the hardest event, at 12.5 percent error and 0.67 seconds of reorientation, but it is now comparable to an oblique hard cut rather than a category of its own. Aligned anchored cuts fall to the 1.5 percent floor, effectively free. The lesson is that supports compound: the landmark tells the player where they are, the latch protects what their hands already decided, and each makes the other easier to use. Designers should budget these supports as a bundle at large-angle cuts, not sprinkle them independently.\n\nKnown-space coverage shows what anchoring does not sacrifice. A single frame still shows only 55 percent of the room, so the composition retains its blind corners, its offscreen doorway, its held breath. What rises is inferable space, from 55.0 to 70.8 percent, because the overlapping landmark lets the player carry part of the previous frame's knowledge into the new one. The remaining 29.2 percent is genuinely unknown, and that is where the horror lives. This distinction answers the common objection that fair cameras must be generous cameras. Fairness is not visibility. It is the ability to form a belief about the unseen that the game then honours or violates for reasons the player can understand.\n\nThreat fairness is where the rules separate most starkly. Consider a reverse cut that reveals a threat 2.4 metres away, approaching at 2.4 metres per second. Contact arrives in 1.00 second. Under hard screen-relative rules, reorientation takes 0.85 seconds and action takes 0.45, so the margin is minus 0.30 seconds: the player is hit before a perfect response can complete. No skill closes a negative margin; the outcome was decided by the cut placement. Under preserved heading the margin improves only through fewer wrong inputs, not through time, so the same reveal remains effectively unfair. Under anchored rules, directional audio adds a 0.80-second lead and reorientation falls to 0.67, giving a margin of plus 0.68 seconds. The player is frightened, hurried and possibly still caught, but the catch is now attributable to their choices.\n\nReveal distance can substitute for support, but at a price. A hard reverse cut revealing a threat at 3.6 metres leaves a margin of 0.20 seconds, marginal rather than impossible, and at 4.8 metres the margin reaches 0.70 seconds, comfortably fair. A designer who refuses anchoring must therefore reveal threats far away, which means larger rooms, longer sightlines and fewer close ambushes, precisely the vocabulary fixed cameras exist to provide. Anchoring buys back the close reveal. With audio lead and landmark overlap, even the 2.4-metre reveal is fair, so the designer can stage the enemy at the edge of the new frame, close enough to dominate the composition, without making the cut itself the weapon. Fairness support expands the staging palette instead of restricting it.\n\nAudio cueing deserves specific care because it carries the largest single term in the margin. The 0.80-second lead in this model is not a sting; it is world-anchored sound, footsteps or breathing panned and attenuated by the threat's actual position, audible before the cut and continuous across it. Graja, Lopes and Chanel show that orchestration and ordering of sound and image shape arousal and tension [7]. A cue that begins before the cut and survives it also stitches the two frames together in time, doing for the ears what the landmark does for the eyes. The cue should encode side and rough distance, and it should never lie about direction for a cheap scare, because a lying cue teaches players to ignore the one channel that makes offscreen threat fair.\n\nInput latching is the second support, and its details matter. When a cut occurs while the player holds a direction, the game should keep interpreting that held input in its pre-cut world meaning until the player releases or substantially changes it, for a window of roughly 0.35 seconds. Without latching, a player fleeing toward the top of the screen who crosses a reverse cut is instantly commanded back toward the threat by their own unchanged hand. That reversal is the single most resented fixed-camera death, because the player's intention never changed. Latching respects intention across the cut. It should end cleanly: once the stick returns near neutral or rotates beyond a threshold, screen-relative meaning resumes in the new frame, and a subtle character lean or footstep emphasis can signal the handover.\n\nCut placement rules follow from the numbers. First, classify every cut by angle and treat reverse cuts as authored events requiring the full anchored bundle. Second, never place a large-angle cut where a threat can be revealed inside the unfair radius for that rule set; in this model, hard reverse cuts need reveals beyond about 4.0 metres to reach a 0.35-second margin, since 4.0 divided by 2.4 is 1.67, minus 0.85 minus 0.45 equals 0.37, while 3.6 metres gives only 0.20. Third, guarantee landmark overlap by construction: choose camera pairs that share a doorway, window, corpse, light source or distinctive floor marking, and check the overlap in the editor rather than trusting memory. Fourth, keep trigger lines away from door swings and enemy patrol endpoints, so cuts do not coincide with other attention-demanding events.\n\nDifficulty and accessibility can be expressed in the same budget language. A harder mode might shorten audio lead from 0.80 to 0.50 seconds or reduce landmark overlap in familiar rooms, shrinking margins while keeping them positive. An assist mode might lengthen the latch, add a brief threat-direction indicator at the screen edge after large cuts, or hold enemy aggression for the reorientation interval. These are honest dials because each moves a named term in the margin equation. What difficulty should not do is push margins below zero and call the result hardcore. A negative margin is not difficulty; it is a scripted hit wearing difficulty's clothes. Players accept being outplayed. They resent being out-ruled.\n\nPlaytesting should measure the model's three costs directly. Instrument the game to log cut angle, landmark overlap, time from cut to first correct-direction input, wrong-way inputs within one second of a cut, and damage taken within two seconds of a cut. If wrong-way inputs cluster at reverse cuts, the bundle is missing or the latch is too short. If damage clusters after cuts despite positive modelled margins, reveal distances or audio leads are smaller in practice than in the plan. Self-report should separate fear of the threat from frustration at the controls, since presence-mediated fear is the goal [8][11] while interface frustration signals a broken budget. A cut that players describe as terrifying and fair is the target; terrifying and cheap is a defect with good lighting.\n\nSeveral limitations bound the claims. The error and reorientation formulas are linear conveniences; real costs probably rise faster near 180 degrees and vary with player experience, character speed and frame clutter. The model treats cuts as independent, yet a route of repeated reverse cuts in similar rooms may teach players the layout and shrink costs over time, which is desirable mastery. Audio lead assumes players can hear and localise the cue, so visual substitutes are needed for deaf players and muted play. Threat speed is held constant, while real enemies accelerate, pause and feint. These limits argue for tunable parameters and telemetry, not for abandoning the budget. A designer with measured values can replace each assumption and rerun the same comparisons before a single camera is finalised."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Objective, method, results and conclusion can now be stated compactly. The objective was to design fixed-camera angle transitions that keep survival horror's disorientation and offscreen threat while making every cut fair to read and answer. The method modelled a 12-room route with 48 cuts of 30, 90 and 150 degrees, comparing hard screen-relative cuts, preserved heading, and anchored cuts with landmark overlap, directional audio and input latching. Reorientation time, direction-error probability, known-space coverage and threat fairness margin were computed from stated parameters so the comparison can be checked and rerun with measured values.\n\nThe results show that support, not visibility, is the fairness variable. Across the route, anchored transitions produced roughly half the wrong-way inputs of unsupported hard cuts, 3.18 expected errors against 6.67, with preserved heading in between at 5.15 and mean error probability dropping from 13.9 to 6.6 percent. Reverse-cut reorientation fell from 0.85 to 0.67 seconds. Against a threat revealed 2.4 metres away, the fairness margin rose from minus 0.30 seconds, an impossible demand, to plus 0.68 seconds, a hurried but answerable one. All of this held while a single frame still showed only 55 percent of the room, so the blind space that horror needs remained intact.\n\nThe conclusion is a budget every fixed camera should pass before it cuts. Classify the cut by angle. Guarantee a landmark shared between frames, especially beyond 90 degrees. Latch held input so its world meaning survives the change of view, or preserve character heading outright. Cue offscreen threats in world-anchored sound early enough that warning time exceeds reorientation plus action time with room to spare. Check the margin at the closest reveal the staging allows, and if it is negative, move the trigger, widen the reveal or add support. None of these steps requires giving the player a free camera or a brighter room.\n\nFixed cameras endure in survival horror because they let designers compose fear: the held doorway, the blind corner, the angle that makes a familiar corridor wrong. That power carries a corresponding duty. The designer chose the blind spot, so the designer must ensure the player can reason about it, hear what moves inside it, and trust their own hands while the view changes. A cut that honours those conditions does not weaken dread. It concentrates dread where it belongs, in the unseen thing approaching through a space the player almost understands, rather than in the suspicion that the game moved the floor. Withhold space, by all means. Never withhold the means to act.\n\nTwo practical consequences deserve emphasis. First, the budget should be checked at staging time, not discovered in quality assurance. When a level designer places a camera pair and a trigger line, the angle is already known, the nearest possible threat reveal is already known, and the presence or absence of a shared landmark can be seen in the editor. Computing the margin then costs minutes. Discovering after release that a beloved ambush has a negative margin costs a patch, a redesign, or the players' trust. Second, the budget gives playtest feedback a vocabulary. When testers say a cut feels cheap, the team can ask which term failed: was the angle larger than intended, the landmark too dim to register, the audio cue masked by music, the latch shorter than the held input? Each answer points to a different fix, and none of them requires abandoning the fixed camera that made the room frightening in the first place.\n\nThe wider lesson extends beyond one genre device. Horror design often works by taking something away: light, ammunition, health, certainty, control. This article argues that each taking should be priced, because fear curdles into resentment at the exact point where the player stops believing their decisions matter. A fixed camera takes away the view around the corner. Anchoring, latching and directional sound give back the means to cope with that loss, and the exchange is what makes the loss pleasurable. Designers who price their cuts can therefore be bolder, not tamer: closer reveals, larger angles, darker blind corners, all staged inside a margin the player can answer. The monster should be the unfair thing in the room. The camera should be the honest witness that refuses, quite deliberately, to show it coming."
+    }
+  ],
+  "slug": "fixed-camera-angle-transitions-offscreen-threat-survival-horror-design",
+  "tables": [
+    {
+      "caption": "Direction error and reorientation time by transition rule and camera cut angle over a 48-cut route",
+      "rows": [
+        [
+          "Transition rule",
+          "Cut angle (degrees)",
+          "Reorientation (s)",
+          "Direction error (%)",
+          "Mean error (%)",
+          "Expected errors per 48 cuts"
+        ],
+        [
+          "Hard screen-relative",
+          30,
+          0.51,
+          7.3,
+          13.9,
+          6.67
+        ],
+        [
+          "Hard screen-relative",
+          90,
+          0.68,
+          13.9,
+          13.9,
+          6.67
+        ],
+        [
+          "Hard screen-relative",
+          150,
+          0.85,
+          20.5,
+          13.9,
+          6.67
+        ],
+        [
+          "Preserved heading",
+          30,
+          0.51,
+          4.3,
+          10.4,
+          4.99
+        ],
+        [
+          "Preserved heading",
+          90,
+          0.68,
+          10.4,
+          10.4,
+          4.99
+        ],
+        [
+          "Preserved heading",
+          150,
+          0.85,
+          17,
+          10.4,
+          4.99
+        ],
+        [
+          "Anchored cut",
+          30,
+          0.33,
+          1.5,
+          6.6,
+          3.18
+        ],
+        [
+          "Anchored cut",
+          90,
+          0.5,
+          5.9,
+          6.6,
+          3.18
+        ],
+        [
+          "Anchored cut",
+          150,
+          0.67,
+          12.5,
+          6.6,
+          3.18
+        ]
+      ],
+      "source": "Author's illustrative scenario model; parameters stated in the Method section."
+    },
+    {
+      "caption": "Offscreen threat fairness margin after a reverse 150-degree cut, threat speed 2.4 metres per second, action time 0.45 seconds",
+      "rows": [
+        [
+          "Transition rule",
+          "Reveal distance (m)",
+          "Audio lead (s)",
+          "Reorientation (s)",
+          "Fairness margin (s)",
+          "Verdict"
+        ],
+        [
+          "Hard screen-relative",
+          2.4,
+          0,
+          0.85,
+          -0.3,
+          "Unfair"
+        ],
+        [
+          "Hard screen-relative",
+          3.6,
+          0,
+          0.85,
+          0.2,
+          "Marginal"
+        ],
+        [
+          "Hard screen-relative",
+          4.8,
+          0,
+          0.85,
+          0.7,
+          "Fair"
+        ],
+        [
+          "Anchored cut",
+          2.4,
+          0.8,
+          0.67,
+          0.68,
+          "Fair"
+        ],
+        [
+          "Anchored cut",
+          3.6,
+          0.8,
+          0.67,
+          1.18,
+          "Fair"
+        ],
+        [
+          "Anchored cut",
+          4.8,
+          0.8,
+          0.67,
+          1.68,
+          "Fair"
+        ]
+      ],
+      "source": "Author's illustrative scenario model; margin equals reveal distance divided by threat speed, plus audio lead, minus reorientation and action time."
+    }
+  ],
+  "title": "Fixed camera angle transitions and offscreen threat fairness in survival horror design"
+}

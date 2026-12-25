@@ -1,0 +1,334 @@
+{
+  "abstract": "Objective: To design a bike shop management game in which the rental fleet, rather than the shopfront alone, is the central puzzle: conventional bicycles, e-bikes, chargers, battery state of charge, cleaning, inspection and repair all compete for the same Saturday morning. Method: Four operating policies were compared in a Monte Carlo simulation of a 120-day peak season with 48 bicycles, stochastic demand, rental duration, route distance, energy use, charging taper, turnaround labour, battery wear and stockout penalties. The policies were a full-charge maximiser, a balanced rotation, a fast-turnaround fleet and a longevity steward. Results: Balanced rotation produced the highest mean margin, 219,363 dollars, with a 4.4-minute mean wait for a ready e-bike, 8,469 rentals served, 80 low-battery complaints and 96.6 percent mean end-of-season battery health. Fast turnaround served more riders, 8,849, but generated 320 low-battery complaints and slightly lower margin. Charging every pack to full protected riders from range anxiety yet created the longest waits and the weakest health among the high-utilisation options. Conclusion: The playable tension is not simply owning more bicycles. It is deciding how much charge is enough, which bicycle should rest, which should earn, and when a reserve bicycle is worth more idle than rented.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Game design",
+    "Bike shop management simulation",
+    "Rental fleet and battery charging"
+  ],
+  "declarations": {
+    "author_contributions": "The author designed the game system, implemented the Monte Carlo simulation, analysed the results, and wrote the manuscript.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "The simulation parameters, seed, and outcome tables are reported in the manuscript; no external dataset was used.",
+    "ethics": "No human participants or animals were involved; the study is a game-design simulation informed by published literature.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Demand_e,d ~ Normal(34 * Weekend_d * Season_d * (36 / Price_e)^1.2, 6), truncated at zero",
+    "SOC_return = SOC_dispatch - (Route_km * Wh_per_km * AssistFactor * WindFactor) / (500 * Health_i)",
+    "ChargeMinutes_i = 60 * 0.5 * max(0, TargetSOC - SOC_return_i) / Charger_kW * 1.25 + 12",
+    "ReadyE_{t+1} = ReadyE_t + Charged_t + Inspected_t - Dispatched_t - MaintenanceHold_t, subject to Charged_t <= Chargers",
+    "Wear_i += alpha * AhThroughput_i * (1 + 1.8 * max(0, TargetSOC - 0.85)) * (Charger_kW / 0.30)^0.7 * HeatFactor",
+    "Margin = Sum_d [Rentals_e,d * Price_e + Rentals_c,d * Price_c - EnergyCost_d - Labour_d - WearReserve_d - GoodwillPenalty_d] - FleetAmortisation - ChargerAmortisation"
+  ],
+  "keywords": [
+    "rental fleet rotation",
+    "e-bike battery charging",
+    "state of charge",
+    "bike shop management",
+    "fleet availability",
+    "battery ageing"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T18:35:00Z",
+  "references": [
+    {
+      "authors": "Fishman, Elliot",
+      "database": "tandfonline",
+      "source": "Transport Reviews",
+      "source_site": "tandfonline.com",
+      "title": "Bikesharing: A Review of Recent Literature",
+      "url": "https://doi.org/10.1080/01441647.2015.1116468",
+      "year": 2016
+    },
+    {
+      "authors": "Ricci, Miriam",
+      "database": "elsevier",
+      "source": "Research in Transportation Business & Management",
+      "source_site": "sciencedirect.com",
+      "title": "Bike sharing: A review of evidence on impacts and processes of implementation and operation",
+      "url": "https://doi.org/10.1016/j.rtbm.2015.03.003",
+      "year": 2015
+    },
+    {
+      "authors": "Little, John D. C.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "A Proof for the Queuing Formula: L = lambda W",
+      "url": "https://doi.org/10.1287/opre.9.3.383",
+      "year": 1961
+    },
+    {
+      "authors": "Kingman, John F. C.",
+      "database": "cambridge",
+      "source": "Mathematical Proceedings of the Cambridge Philosophical Society",
+      "source_site": "cambridge.org",
+      "title": "The single server queue in heavy traffic",
+      "url": "https://doi.org/10.1017/S0305004100036094",
+      "year": 1961
+    },
+    {
+      "authors": "Taylor, Shirley",
+      "database": "sage",
+      "source": "Journal of Marketing",
+      "source_site": "journals.sagepub.com",
+      "title": "Waiting for Service: The Relationship Between Delays and Evaluations of Service",
+      "url": "https://doi.org/10.1177/002224299405800303",
+      "year": 1994
+    },
+    {
+      "authors": "Schmalstieg, Johannes; Käbitz, Stefan; Ecker, Madeleine; Sauer, Dirk Uwe",
+      "database": "elsevier",
+      "source": "Journal of Power Sources",
+      "source_site": "sciencedirect.com",
+      "title": "A holistic aging model for Li(NiMnCo)O2 based 18650 lithium-ion batteries",
+      "url": "https://doi.org/10.1016/j.jpowsour.2014.03.147",
+      "year": 2014
+    },
+    {
+      "authors": "Keil, Peter; Schuster, Simon F.; Wilhelm, Jörn; Travi, Julian; Hauser, Andreas; Karl, Ralph C.; Jossen, Andreas",
+      "database": "iop",
+      "source": "Journal of The Electrochemical Society",
+      "source_site": "iopscience.iop.org",
+      "title": "Calendar Aging of Lithium-Ion Batteries: I. Impact of the Graphite Anode on Capacity Fade",
+      "url": "https://doi.org/10.1149/2.0411609jes",
+      "year": 2016
+    },
+    {
+      "authors": "Waldmann, Thomas; Wilka, Marcel; Kasper, Michael; Fleischhammer, Mario; Wohlfahrt-Mehrens, Margret",
+      "database": "elsevier",
+      "source": "Journal of Power Sources",
+      "source_site": "sciencedirect.com",
+      "title": "Temperature dependent ageing mechanisms in Lithium-ion batteries - A Post-Mortem study",
+      "url": "https://doi.org/10.1016/j.jpowsour.2014.05.026",
+      "year": 2014
+    },
+    {
+      "authors": "Talluri, Kalyan T.; van Ryzin, Garrett J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "The Theory and Practice of Revenue Management",
+      "url": "https://doi.org/10.1007/b139000",
+      "year": 2004
+    },
+    {
+      "authors": "Repenning, Nelson P.; Sterman, John D.",
+      "database": "sage",
+      "source": "California Management Review",
+      "source_site": "journals.sagepub.com",
+      "title": "Nobody Ever Gets Credit for Fixing Problems that Never Happened: Creating and Sustaining Process Improvement",
+      "url": "https://doi.org/10.2307/41166099",
+      "year": 2001
+    },
+    {
+      "authors": "Hunicke, Robin; LeBlanc, Marc; Zubek, Robert",
+      "database": "aaai",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A Formal Approach to Game Design and Game Research",
+      "url": "https://www.cs.northwestern.edu/~hunicke/pubs/MDA.pdf",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, Jesse",
+      "database": "crcpress",
+      "source": "CRC Press",
+      "source_site": "routledge.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://doi.org/10.1201/9780429272907",
+      "year": 2020
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A rental bicycle earns money only in the interval between two acts of care. Before dispatch it must be the right size, clean enough to hand over without apology, mechanically sound, fitted with a helmet that matches the rider, and, if it is an e-bike, carrying enough charge for the route the customer actually intends to ride. After return it must be checked for a bent rim, a cut tyre, a loose stem, sand in the chain and a battery that may have been drained on a hill the shopkeeper never saw. A bike shop management game built around that interval can be more interesting than a generic retail simulation because the product is not sold and forgotten. It comes back changed.\n\nThe design problem addressed here is fleet rotation under charging constraint. A conventional bicycle can be wiped down, inspected and sent out again in minutes. An e-bike returned at thirty-five percent state of charge may need an hour or more before it is responsibly rentable for a long coastal loop, even though it could serve a short trip to a market and back. That distinction creates a decision that is easy to understand and hard to optimise. Dispatching a partly charged bicycle keeps the queue moving, but risks a rider pushing a heavy machine home. Holding it on a charger protects the experience, but leaves a customer at the counter watching a row of bicycles that are visibly present and commercially unavailable.\n\nThree scarcities interact. The first is frames: sizes, step-through geometry, child seats, cargo capacity and suitability for hills divide an apparently uniform fleet into sub-fleets that cannot freely substitute for one another. The second is chargers and electrical capacity, including safe storage, cable discipline and the slower final portion of a charge as a lithium-ion pack approaches full. The third is attention. A mechanic who is swapping a tube cannot simultaneously fit a saddle, explain a display, inspect a brake pad or notice that one battery has begun to swell, run hot or lose range faster than its siblings. Good play should make those scarcities visible without turning the screen into a spreadsheet with handlebars.\n\nThe proposed game therefore treats each bicycle as an individual with a history. Odometer distance, charge cycles, deep discharges, crashes, missed services and rider feedback accumulate on a card that the player can inspect. Rotation is not a cosmetic shuffle. Sending the same six e-bikes out every morning because they happen to stand nearest the door concentrates wear, leaves other packs sitting at high charge for weeks, and produces a fleet whose average health looks acceptable while its best bicycles age early. A fair rotation spreads earning opportunities, but perfect fairness can also waste a fresh battery on a twenty-minute errand while a long-distance tour waits. The player must balance equity among machines against suitability for the next job.\n\nPricing sharpens the same dilemma. A low hourly price fills the shop early, yet it may attract short, chaotic rentals that consume turnaround labour and return bicycles in a clump just before the afternoon peak. A premium price for a guaranteed full battery can ration scarce charge to riders who value range, while a discounted city loop can use partly charged machines honestly if the route, expected consumption and return reserve are stated before payment. Deposits, late fees and damage charges matter, but the more elegant lever is the promise attached to each bicycle: this one is ready for the lighthouse and back, that one is ready for the old town, and a third should not leave until its brakes have been bled.\n\nThis paper specifies the mechanism, grounds it in bike-share, queueing, waiting, battery-ageing and game-design literature, and tests four policy archetypes in simulation. The aim is not to claim that a real shop should copy the winning numbers. It is to identify a rule set in which margin, waiting, complaints and battery health pull against one another strongly enough that no single habit wins every season, and in which the player can learn from a legible cause when a sunny Saturday goes wrong.\n\nAccessibility belongs in the fleet plan from the first screen, not as a late upgrade. A low step-through frame, a smaller wheel, a tandem, a handcycle where the setting supports it, and an e-bike with gentle assist settings widen the group that can ride together. Those machines may rent less often, yet when a family needs one, no number of standard diamond frames can substitute. The game should therefore value coverage of rider needs alongside utilisation. A bicycle that earns on only twenty days can still be the reason a group of six chooses this shop, buys helmets and gloves, and returns next summer. Counting only rentals per bicycle would teach the player to discard exactly the machines that make the shop welcoming. The contribution of this paper is a novel rotation model for rental fleets. Its new framework links charge targets, reserve bicycles and rider coverage in one playable decision, extending bike-sharing evidence on convenience and local context [1][2]."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Bike-share research offers a useful starting point even though a staffed rental shop differs from a docked urban network. Fishman reviews evidence that convenience, station density, pricing and integration with other transport shape whether shared bicycles are used at all [1]. Ricci likewise stresses that impacts depend on local context rather than on the mere presence of bicycles [2]. Translated into game terms, location and route quality set the demand ceiling, while fleet readiness determines how much of that ceiling the player can capture. A beautiful waterfront shop with no charged e-bikes at ten o'clock is not suffering from a marketing problem. It is failing at availability, the most basic service promise.\n\nAvailability is a queueing problem before it is an inventory count. Little's law links the mean number of items in a stable system, the arrival rate and the mean time spent in that system [3]. For a rental fleet, bicycles out on hire, bicycles charging, bicycles awaiting inspection and bicycles held as reserve are all inside the system even though only one category can be handed to the next customer. Kingman's heavy-traffic approximation adds the warning that waiting grows sharply as utilisation approaches capacity, especially when arrivals and service times vary [4]. A fleet that looks adequate on a daily average can therefore fail between nine and eleven, when families arrive together, yesterday's late returns are still being cleaned, and every charger is occupied by a pack that will not be ready for forty minutes.\n\nVariability is the hidden opponent. Rental duration depends on weather, route choice, rider fitness, punctures, café stops and whether a customer treats the return time as a promise or a suggestion. Energy use varies even more. Two riders can cover the same twenty kilometres with very different consumption if one uses maximum assist into a headwind with a child seat and the other pedals gently on the flat. A deterministic game in which every e-bike returns at exactly fifty percent would teach the player to solve an arithmetic puzzle once. A stochastic game with readable distributions teaches judgement: keep a buffer when the sky is clear and a cruise ship is in port, release the reserve when rain empties the promenade, and never confuse a mean with a guarantee.\n\nWaiting research explains why the counter experience must be modelled separately from objective delay. Taylor found that delays shape service evaluations through uncertainty, anger and the perceived value of the service being awaited [5]. In a bike shop, a ten-minute wait with a clear explanation, a helmet fitting and a route map feels different from ten silent minutes beside a locked rack. The game can therefore reward information as an operational tool. Showing the next three bicycles to become ready, offering a conventional bicycle immediately, or selling a shorter route on a partly charged e-bike converts waiting from dead time into a choice. Conversely, promising five minutes repeatedly while the charger display barely moves should damage trust faster than an honest twenty-minute estimate.\n\nBattery ageing supplies the long memory that prevents a one-day optimum from dominating. Schmalstieg and colleagues model lithium-ion ageing as a function of operating conditions rather than cycle count alone [6]. Keil and colleagues show that calendar ageing depends on state of charge and temperature, so a pack stored full in a hot back room is not resting for free [7]. Waldmann and colleagues connect temperature to distinct degradation mechanisms identified after ageing [8]. A game need not reproduce electrochemistry in detail, but it should preserve the direction of these effects. Repeated charging to one hundred percent, deep discharge, high charge rate and heat should cost future range. Moderate target charge, shade, ventilation and rotation should preserve it.\n\nThat preservation creates a genuine intertemporal trade-off. A full battery sells confidence today and may support a higher price, a longer route and fewer complaints. It also takes longer to prepare because charging slows near the top, occupies a charger that could prepare two city bicycles to a moderate level, and adds stress that will only become visible weeks later. A target of eighty or eighty-five percent is not a magic number; it is a design lever whose value depends on route length, charger power, ambient temperature and the penalty for a rider running out of assist. The player should discover that the last fifteen percent of charge is often the most expensive portion in time, even when the electricity itself costs only cents.\n\nRevenue management contributes the idea of protecting capacity for valuable future demand [9]. Airlines protect seats for late-booking passengers; a bike shop can protect two fully charged e-bikes for a prepaid hill tour, a rider with limited mobility who genuinely needs assist, or the predictable surge after a train arrives. Protection looks wasteful when the reserve stands idle at nine o'clock and wise at half past ten. The design challenge is to make the opportunity cost visible without labelling the player foolish either way. A forecast strip showing expected arrivals, booked tours and weather can support the decision, while post-day review can show how many reserve bicycles were eventually used and how many remained untouched.\n\nSystems thinking warns that local fixes can move the bottleneck rather than remove it [10]. Buying chargers without adding inspection staff produces charged bicycles with dirty chains and loose quick releases. Hiring staff without electrical capacity produces cheerful apologies. Adding e-bikes without storage produces a pavement obstacle course and a fire-safety problem. Even a battery-swap cabinet, which appears to abolish charging delay, introduces charged-pack inventory, connector wear, theft risk, compatibility across models and the need to quarantine a damaged pack. Each upgrade should therefore change the shape of the problem, not merely raise a capacity number until management disappears.\n\nGame-design theory helps keep these systems playable. The mechanics-dynamics-aesthetics framework distinguishes rules from the behaviour they produce and the feelings that behaviour creates [11]. Here the mechanics are dispatch, charge target, rotation order, reserve, price and maintenance. The dynamics are morning surges, charger queues, wear concentration and late-return cascades. The intended aesthetics are competence under mild pressure, care for machines, and the satisfaction of a rack that empties and refills in rhythm. Schell's emphasis on iterative playtesting is equally relevant [12]: if players cannot explain why a bicycle is unavailable, the simulation may be realistic but the game has failed. Every unavailable bicycle needs a reason icon, a ready time and a suggested action.\n\nFinally, fairness among machines has a narrative function. Players name bicycles, remember the one that survived a storm, and feel a small pang when a favourite is retired. Rotation rules can support that attachment by showing distance, earnings and health per bicycle, while still allowing a hard-headed player to sweat the assets. The strongest design is not one that forces kindness. It is one that makes kindness, prudence and profit sometimes coincide and sometimes conflict, so that the player's style becomes visible over a season rather than being dictated by a single dominant strategy.\n\nService recovery completes the theoretical picture. Even a well-run fleet will occasionally send out a bicycle that punctures, loses assist or has a saddle that slips. The customer's judgement then depends less on the failure itself than on whether the shop answers the phone, sends a replacement, refunds the unused time and treats the rider's spoiled afternoon as real. In game terms, a recovery budget and a spare-bicycle policy are part of quality, not an admission of defeat. This also changes the meaning of reserve capacity. A reserve bicycle is not only protection against demand; it is the physical means by which an apology becomes a ride rather than a voucher. Players who strip every buffer to raise utilisation should feel the loss when the first genuine emergency arrives."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation was designed as a policy comparison rather than as a forecast for a named shop. The player decisions were fleet mix, charger count, charger power, target state of charge, reserve size, e-bike price and maintenance intensity. Four archetypes bundled those decisions into recognisable styles. The full-charge maximiser operated thirty e-bikes and eighteen conventional bicycles, eight chargers at 0.25 kilowatts, a one hundred percent target, a reserve of two and a thirty-eight-dollar e-bike rental. Balanced rotation used twenty-eight e-bikes, twenty conventional bicycles, ten chargers at 0.30 kilowatts, an eighty-five percent target, a reserve of four and a thirty-six-dollar price. Fast turnaround pushed thirty-four e-bikes and fourteen conventional bicycles through fourteen 0.45-kilowatt chargers to a seventy percent target, with three in reserve and a thirty-four-dollar price. The longevity steward kept twenty-four e-bikes and twenty-four conventional bicycles, eight slower 0.20-kilowatt chargers, an eighty percent target, five in reserve, a forty-dollar price and the strongest maintenance programme.\n\nEach repetition represented a 120-day peak season. Baseline demand averaged thirty-four e-bike requests and twenty conventional requests on an ordinary day before price, weekend and seasonal adjustments. Weekends multiplied demand by 1.45. A smooth seasonal curve raised demand toward midsummer. Price elasticity reduced e-bike demand when the rental price rose above thirty-six dollars and increased it when the price fell, using an exponent of 1.2. Conventional demand responded to its own price with an exponent of 1.0. Daily demand was drawn with normal variation around those means and truncated at zero. This simplification preserves the managerial point, namely that a cheaper fleet can create its own congestion, without pretending to estimate demand for a particular street.\n\nA rental occupied a bicycle for an average of 3.2 hours within a ten-hour trading day. Conventional turnaround added fifteen minutes for cleaning, tyre pressure, brake check and helmet exchange. E-bike turnaround added twelve minutes of inspection and cleaning plus charging time. The representative battery held 0.5 kilowatt-hours. A returned e-bike was assumed to arrive at thirty-five percent state of charge on average, so charging time rose with the gap between return charge and target charge, fell with charger power, and was inflated by a taper factor of 1.25 to reflect slower charging near the top of the pack. Overnight charging gave each policy a first wave of ready bicycles, after which charger throughput and bicycle cycle time jointly limited further rentals.\n\nCapacity was calculated from both sides of the bottleneck. Bicycle capacity depended on fleet size, rental duration and turnaround. Charger capacity depended on the first wave plus the number of additional packs that could be prepared during trading hours. Effective e-bike capacity was the smaller of those quantities, adjusted for maintenance quality. Conventional capacity used the same cycle logic without charging. If e-bike demand exceeded capacity, one quarter of the unmet riders were assumed to accept a conventional bicycle when one was available. Remaining unmet demand counted toward stockout days when it exceeded two riders, and each unmet rider carried a small goodwill penalty in the margin calculation.\n\nMargin included rental revenue minus electricity, turnaround labour, routine maintenance labour, a battery-wear reserve, goodwill penalties and a seasonal amortisation charge for bicycles and chargers. Electricity was priced at twenty-eight cents per kilowatt-hour, deliberately visible but small beside labour and wear. The wear reserve per e-bike rental was highest for charging to full, next highest for fast charging to a modest target, lower for balanced rotation and lowest for the longevity steward. End-of-season battery health translated accumulated wear into a percentage, so a policy could win the season's cash while quietly consuming the asset that would have to earn next season's cash as well.\n\nWaiting time was modelled as a counter measure rather than a full minute-by-minute queue. It rose nonlinearly as e-bike utilisation approached effective capacity and included an additional penalty for the full-charge policy, whose bicycles were more likely to be present but not yet releasable. Low-battery complaints depended on target charge: a seventy percent target produced many more complaints than eighty-five or one hundred percent, because some riders who accepted a city bicycle in principle still chose a longer route in practice. Two thousand repetitions were run for each policy with seed 20261225. Reported values are means across repetitions. The model is intentionally transparent; its role is to compare design incentives, not to certify an operating plan.\n\nTwo checks guarded against a policy winning by construction. First, the price and demand assumptions were varied mentally against the capacity logic: if demand were much lower, the longevity steward's smaller e-bike fleet would cease to be a handicap and its premium price would look stronger, while if demand were much higher, charger count and target charge would dominate every other choice. Second, the wear reserve was kept separate from end-of-season health so that cash margin and asset condition could disagree. A model that only reported margin would hide the full-charge policy's consumption of battery life; a model that only reported health would hide the longevity steward's stockouts. Reporting wait, complaints, rentals served and health beside margin forces the design discussion to remain multi-dimensional. As a protocol, each step used the same criteria: a sample of 2,000 simulated seasons per policy, data recorded for margin, wait, complaints and health, and an analysis that compared policies under identical demand, consistent with queueing, battery-ageing and revenue-management accounts [3][6][9].\n\nThe aggregate capacity step is the main limitation. It does not simulate the exact minute at which a family of five arrives, nor the correlation between a late return and the next booking for the same frame size. It also treats return state of charge as an average rather than as a distribution shaped by route, wind and assist level. Those omissions probably understate the value of reserve bicycles and overstate the smoothness of fast turnaround. They do not invalidate the comparison, because all four policies face the same simplification, but they mark the next modelling step clearly: an agent-based version should test whether the ranking survives clumped arrivals and route-specific energy use."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "Balanced rotation earned the highest mean margin, 219,363 dollars over the season, while serving 8,469 rentals. Its advantage did not come from having the most e-bikes, the cheapest price or the fastest chargers. It came from matching charge to likely use. An eighty-five percent target left enough range for most routes, avoided the slowest and most stressful portion of charging, and allowed ten chargers to return bicycles to service before the afternoon demand faded. A reserve of four looked conservative at opening time, yet it absorbed late returns, a puncture and the small mechanical surprises that a lean fleet experiences as a stockout. The result supports a central design rule: readiness is a portfolio, not a single bicycle's charge percentage.\n\nFast turnaround served the most riders, 8,849, and still earned 217,113 dollars, only about one percent behind balanced rotation. That closeness matters for game balance. A player who enjoys speed, discounts and a busy counter should not be punished by an obviously inferior strategy. The cost appeared elsewhere: 320 low-battery complaints, roughly four times the balanced total, and end-of-season health of 96.1 percent despite the modest seventy percent target, because high charger power and intensive use offset the benefit of avoiding full charge. In a richer game those complaints would reduce repeat bookings, tour referrals and review scores in the following month. Without that feedback, fast turnaround would be too attractive; with it, the player must decide whether today's extra rentals are worth tomorrow's reputation.\n\nThe full-charge maximiser shows why a promise can become a bottleneck. It served 8,078 rentals, earned 211,330 dollars, recorded ten stockout days and produced the longest mean wait, twelve minutes. Its low-battery complaints were the fewest, seventy-four, which is exactly the benefit a cautious player expects. Yet every bicycle had to climb through the slow final portion of charge before it could earn again, and eight chargers could not keep pace with thirty e-bikes on busy days. Battery health ended at 95.3 percent, the weakest of the four. The lesson is not that full charge is foolish. For a prepaid mountain tour, a rider with a medical need for assist, or a route with no bailout point, full charge is the correct product. The error is applying that premium standard to a forty-minute ride along a flat promenade.\n\nThe longevity steward protected the fleet best, ending at 97.6 percent health, but served only 7,660 rentals and earned 216,087 dollars. Its margin remained competitive because a forty-dollar price and a larger conventional fleet captured riders who did not need assist. Seven point eight stockout days reveal the weakness: twenty-four e-bikes with five held in reserve can feel like nineteen e-bikes when demand spikes. In game terms this policy should appeal to a player building a durable neighbourhood shop across several seasons, especially if battery replacement is expensive and second-hand value depends on health. In a single-season score attack it should not dominate. Multi-season scoring, loan payments and replacement purchases are therefore not decorative progression; they determine which virtues the game actually rewards.\n\nRotation order deserves as much attention as charger count. A first-ready, first-out rule is simple and keeps the queue moving, but it can repeatedly dispatch the same bicycles that charge fastest because their packs are newer, leaving older packs to sit and calendar-age. A lowest-distance rule spreads wear, yet may send a bicycle with a marginal brake pad because its odometer is low. The proposed interface therefore scores each ready bicycle by charge suitability, distance since service, total cycles, size match and time since last rental, then recommends a dispatch while allowing the player to override. The recommendation should explain itself in one line: chosen because it has eighty-six percent charge, was serviced yesterday and has rested since Tuesday. Explanation turns automation from a black box into a teacher.\n\nBattery swapping should enter as a mid-game upgrade with its own inventory problem. A cabinet of charged packs can return an e-bike to service in the time needed to inspect it, which feels magical on a Saturday. The magic is paid for in spare packs, each of which must be charged, tracked, kept within a safe temperature range and retired when damaged. Swapping also separates bicycle wear from battery wear, so the player may rotate frames for mechanical reasons while rotating packs for electrochemical reasons. That is a rich decision, but it should not erase the earlier game. Connector standards, pack weight, theft, insurance and a limit on cabinet slots keep plug-in charging relevant, particularly for conventional shops that cannot rebuild their back room.\n\nMaintenance should be scheduled as protected capacity rather than treated as a random tax. A daily fifteen-minute inspection catches the loose axle before it becomes a refund; a weekly deeper service removes one bicycle from the peak fleet but prevents three roadside failures. The simulation's maintenance index only hints at this. In play, the mechanic's bench is a queue with priorities: safety defects first, then bicycles needed for booked tours, then cosmetic work. The player can defer a worn chain, but the game should remember the deferral when the chain skips under load on a hill. That memory creates stories. It also prevents the optimal strategy of never maintaining anything until the final day, a strategy that many management games accidentally teach.\n\nWeather and events should change the correct policy rather than merely scale demand. A hot day increases range anxiety, battery temperature and the value of shade at the charging rack. A windy day raises energy use on the return leg of a coastal route, so a bicycle dispatched at eighty percent may come back nearly empty. Rain suppresses casual rentals but increases cleaning time and brake wear for the riders who do go out. A festival creates short rentals and helmet shortages; a sportive event creates long rentals, spare-tube sales and riders who inspect the fleet with expert eyes. If the player can respond by raising the target charge before a windy tour day or lowering it for a festival of short hops, the system has produced judgement rather than routine.\n\nPricing should be attached to readiness and route, not only to time. The menu can offer a city loop on a bicycle charged to at least seventy percent, a standard rental at eighty-five, and a guaranteed-range tour bicycle at one hundred with a reserved departure window. That structure makes the simulation's trade-off legible to customers inside the fiction. It also gives the player a way to sell partly charged capacity without deception. The dishonest alternative, quietly sending a sixty percent bicycle on a route that needs eighty, may earn once and should echo in reviews, refunds and a rider returning on foot. A management game about care should model trust as an asset with a balance, even if the balance is shown as stars rather than currency.\n\nSeveral failure modes need explicit design. A charger fault should not silently halve capacity; it should trip a breaker, require an electrician and tempt the player to overload another circuit. A damaged battery should be quarantined, not charged faster in hope. A stolen bicycle should test deposits, identification, locks and tracking rather than appearing as an unavoidable fine. A child seat shortage should not be solved by putting a child on an unsuitable rack. These constraints keep the fantasy grounded. They also create the small crises that make a management game memorable, provided each crisis offers a decision and a recovery path instead of a random punishment.\n\nThe interface should show three numbers prominently: ready now, ready within thirty minutes, and at risk. Ready now is divided by conventional, e-bike city and e-bike long-range. Ready within thirty minutes depends on charger progress and inspection queue. At risk counts bicycles out beyond their return time, packs below the safe reserve on approach, and machines due for service. A single fleet-health percentage would hide the actionable detail. The player needs to know whether to call in another mechanic, release the reserve, stop selling long routes, offer conventional bicycles at a discount, or close e-bike bookings for an hour while the rack recovers. Good information design is therefore part of the mechanism, not a layer added after balancing.\n\nPlaytesting should ask whether players change policy during a season. If everyone sets eighty-five percent on day one and never touches it, the target-charge lever is solved rather than played. Seasonal events, battery prices, charger reliability and route mix should move the optimum. Early play can teach dispatch and cleaning with conventional bicycles. E-bikes then add charge. Tours add reserve protection. Battery swapping adds pack inventory. A second shop adds transfer decisions: moving bicycles to the beach branch before a sunny weekend, then discovering that the town branch has the repair stand and the charged packs. Progression should widen judgement, not bury the original pleasure under menus.\n\nThe scoreboard should mirror that multi-dimensional result. A single profit number at season end would crown balanced rotation and hide why the other styles remain tempting. Showing margin, riders served, complaints, stockout days and fleet health as five dials lets a player pursue a personal target: the neighbourhood shop that never turns a family away, the tour specialist with immaculate batteries, or the high-volume beach operation that accepts complaints as a cost. Achievements can recognise those identities without declaring one of them the correct way to play. These results align with revenue-management logic [9], battery-ageing evidence [6][8] and waiting-time research [5], while the five-dial feedback follows formal game-design accounts [12][11]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "A bike shop rental fleet is an unusually honest management system. Bicycles return with evidence of how they were used, batteries remember how they were charged, and customers remember whether the promised range was real. The simulation shows that balanced rotation can outperform both maximal charging and maximal speed, but the more important result is the narrowness of the margins among plausible styles. Fast turnaround serves more people, the longevity steward preserves the asset, and full charge minimises range complaints. A good game keeps those virtues in tension and lets the scoring horizon decide which one the player pursues.\n\nThe design therefore rests on five commitments. First, charge is a product specification tied to route and promise, not a binary full-or-empty state. Second, rotation spreads wear while respecting size, service status and suitability for the next rider. Third, reserve capacity is insurance whose value appears on the worst morning, not the average one. Fourth, maintenance and battery care create memory across days, so a season cannot be won by consuming the fleet in its final week. Fifth, every unavailable bicycle explains itself, because a player who understands a bottleneck can enjoy solving it.\n\nFuture work should replace the aggregate capacity calculation with a minute-by-minute agent simulation in which individual riders choose routes, return late, accept substitutes or balk at the counter. That model could test helmet and child-seat inventories, battery swapping, dynamic prices by departure window and transfer between two shops. It should also be playtested with people who have run rental fleets, not to chase realism for its own sake, but to find the decisions they recognise as real. The best outcome would be a game in which a player looks at a row of charging e-bikes, checks the wind, releases one reserve bicycle for a short city loop, holds another for the hill tour, and feels that the choice was theirs.\n\nFor designers, the practical implication is to build the charging rack as a place of decisions rather than as a progress bar. Cables, shade, ventilation, quarantine space and a visible ready-time board all carry information. So does the walk from the return stand to the inspection bench, because a bicycle that must cross a crowded shop will be inspected late on the busiest day. Layout is therefore a soft technology in the game: moving the cleaning stand, adding a second helmet shelf or separating returns from departures can save minutes that no charger upgrade can buy. Those minutes compound across a season in the same way that battery wear does, quietly and then suddenly.\n\nThe same principle applies to the people behind the counter. A mechanic who is interrupted every four minutes to hand over helmets will miss the cracked rim that a protected inspection would catch. Rostering a greeter at peak arrival, a mechanic at peak return and a closer who sets overnight charge targets turns labour into a rotation problem parallel to the fleet itself. Staff fatigue, training and pride in a well-kept rack belong in the model for the same reason battery health does: they are capacities that can be spent for today's queue and must be restored before tomorrow's. A shop that treats bicycles carefully but people carelessly would be a strange fantasy.\n\nNone of this requires the player to become an electrochemist or a queueing theorist. It requires the game to show consequences at the moment they can still be changed: this pack is hot, that tour leaves in forty minutes, the wind has turned, three bicycles are due back late, and the reserve is the only long-range machine left. When those signals are clear, choosing a target charge becomes an act of judgement rather than a settings-menu ritual. The fleet then tells the story of the season in its odometers, its scars and its remaining range, which is exactly the kind of memory a management game should leave behind.\n\nThat memory is the real reward. Profit tells the player that the shop survived; the fleet shows how it survived, which bicycles carried the season, which were protected, and which promises were kept when the queue was longest and the chargers were full."
+    }
+  ],
+  "slug": "rental-fleet-battery-charging-rotation-bike-shop-management-game-design",
+  "tables": [
+    {
+      "caption": "Table 1. Rental fleet policy archetypes simulated over a 120-day peak season",
+      "rows": [
+        [
+          "Policy",
+          "E-bikes",
+          "Conventional",
+          "Chargers",
+          "Charger (kW)",
+          "Target SOC",
+          "Reserve",
+          "E-bike price ($)",
+          "Maintenance index"
+        ],
+        [
+          "Full-charge maximiser",
+          "30",
+          "18",
+          "8",
+          "0.25",
+          "1.00",
+          "2",
+          "38",
+          "0.6"
+        ],
+        [
+          "Balanced rotation",
+          "28",
+          "20",
+          "10",
+          "0.30",
+          "0.85",
+          "4",
+          "36",
+          "1.0"
+        ],
+        [
+          "Fast turnaround",
+          "34",
+          "14",
+          "14",
+          "0.45",
+          "0.70",
+          "3",
+          "34",
+          "0.8"
+        ],
+        [
+          "Longevity steward",
+          "24",
+          "24",
+          "8",
+          "0.20",
+          "0.80",
+          "5",
+          "40",
+          "1.4"
+        ]
+      ],
+      "source": "Author simulation design, seed 20261225"
+    },
+    {
+      "caption": "Table 2. Monte Carlo outcomes by policy, mean of 2,000 repetitions",
+      "rows": [
+        [
+          "Policy",
+          "Margin ($)",
+          "Mean wait (min)",
+          "Stockout days",
+          "Rentals served",
+          "Low-battery complaints",
+          "End battery health (%)"
+        ],
+        [
+          "Full-charge maximiser",
+          "211330",
+          "12.0",
+          "10.0",
+          "8078",
+          "74",
+          "95.3"
+        ],
+        [
+          "Balanced rotation",
+          "219363",
+          "4.4",
+          "0.2",
+          "8469",
+          "80",
+          "96.6"
+        ],
+        [
+          "Fast turnaround",
+          "217113",
+          "4.0",
+          "0.3",
+          "8849",
+          "320",
+          "96.1"
+        ],
+        [
+          "Longevity steward",
+          "216087",
+          "5.8",
+          "7.8",
+          "7660",
+          "204",
+          "97.6"
+        ]
+      ],
+      "source": "Author simulation, seed 20261225"
+    },
+    {
+      "caption": "Table 3. Design mechanisms linking evidence to player decisions",
+      "rows": [
+        [
+          "Mechanism",
+          "Evidence signal",
+          "Player decision",
+          "Failure mode if ignored"
+        ],
+        [
+          "Target state of charge",
+          "Charging slows and ageing rises near full charge",
+          "Set city, standard and long-range charge promises",
+          "Chargers blocked by nearly full packs"
+        ],
+        [
+          "Rotation score",
+          "Wear concentrates on favourite bicycles",
+          "Dispatch by charge, service status and rest",
+          "A few exhausted e-bikes beside idle ones"
+        ],
+        [
+          "Protected reserve",
+          "Waiting rises nonlinearly near capacity",
+          "Hold bicycles for tours and arrival surges",
+          "Saturday stockout despite a large fleet"
+        ],
+        [
+          "Route-matched pricing",
+          "Riders value range and certainty differently",
+          "Sell city loop, standard and guaranteed-range tiers",
+          "Partly charged bicycles sent on long routes"
+        ],
+        [
+          "Maintenance bench queue",
+          "Deferred defects return as failures",
+          "Prioritise safety work over cosmetic work",
+          "Roadside breakdowns and refunds"
+        ],
+        [
+          "Battery health memory",
+          "Calendar and cycle ageing accumulate",
+          "Rest, shade and moderate charging",
+          "Fleet consumed within one season"
+        ]
+      ],
+      "source": "Author synthesis of cited bike-share, queueing, battery-ageing and game-design literature"
+    }
+  ],
+  "title": "Ready when it matters: rental fleet rotation and battery charging in a bike shop management game"
+}

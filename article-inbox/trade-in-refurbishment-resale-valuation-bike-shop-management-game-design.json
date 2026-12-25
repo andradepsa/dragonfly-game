@@ -1,0 +1,332 @@
+{
+  "abstract": "Objective: To design a bike shop management game in which trade-in valuation, inspection quality, refurbishment depth, resale markup, and warranty length jointly determine margin, stock turnover, and customer trust. Method: Four policies, generous trade-in, balanced workshop, certified premium, and as-is flipper, were simulated over a 180-day season with 2,000 Monte Carlo repetitions per policy under a fixed seed, tracking offers, accepted trade-ins, attached new-bike sales, refurbishment cost, days to sell, warranty claims, write-offs, satisfaction, and margin. Result: Generous trade-in earned the most, 69,420 dollars, accepted 515 used bikes, and reached satisfaction of 89.5, but carried the highest refurbishment bill per bike among the volume policies. The balanced workshop earned 66,182 dollars, only 4.7 percent less, with fewer mechanics and slower turnover. Certified premium earned 59,991 dollars yet produced the highest margin per resold bike, 198.5 dollars, and almost no write-offs. The as-is flipper earned only 31,297 dollars, with the lowest satisfaction and the highest claim rate. Conclusion: Valuation generosity buys footfall and new-bike sales, while inspection and refurbishment buy trust; scoring both across seasons prevents cheap acquisition from masquerading as good management. The design therefore treats every accepted bicycle as information, workshop work, display stock, and a promise whose costs and rewards arrive on different days.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Game design",
+    "Bike shop management simulation",
+    "Trade-in valuation and refurbishment"
+  ],
+  "declarations": {
+    "author_contributions": "The author designed the game system, implemented the Monte Carlo simulation, analysed the results, and wrote the manuscript.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "The simulation parameters, seed, and outcome tables are reported in the manuscript; no external dataset was used.",
+    "ethics": "No human participants or animals were involved; the study is a game-design simulation informed by published literature.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Offers_d ~ Poisson(3.4 * (0.55 + 0.45 * Generosity^2) * Season_d * Weekend_d)",
+    "TrueResale = CategoryValue * exp(-0.13 * AgeYears) * (0.45 + 0.65 * Condition); Estimate = TrueResale * (1 + Normal(0, 0.22 * (1.1 - Inspection)))",
+    "TradeInOffer = 0.62 * Generosity * Estimate; P(accept) = 1 / (1 + exp(-4 * (TradeInOffer / (0.58 * TrueResale) - 1)))",
+    "RefurbCost = Depth * (40 + 0.38 * (1 - Condition) * CategoryValue) + 25; ConditionAfter = min(0.98, Condition + 0.85 * Depth * (1 - Condition))",
+    "ResalePrice = TrueResale * (0.75 + 0.45 * ConditionAfter) * Markup * (1 + 0.04 * WarrantyMonths / 12); MeanDaysToSell = 26 * Markup^2.2 / ((0.6 + ConditionAfter) * (1 + 0.03 * WarrantyMonths))",
+    "Margin = Sum(ResalePrice - TradeInOffer - RefurbCost - 1.10 * InventoryDays) + 210 * AttachedNewSales - WriteOffLosses - 95 * WarrantyClaims - (150 * Mechanics + 90) * 180"
+  ],
+  "keywords": [
+    "bike trade-in",
+    "used bicycle valuation",
+    "refurbishment depth",
+    "certified pre-owned resale",
+    "warranty claims",
+    "inventory turnover"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T18:35:00Z",
+  "references": [
+    {
+      "authors": "Purohit, Devavrat",
+      "database": "informs",
+      "source": "Marketing Science",
+      "source_site": "pubsonline.informs.org",
+      "title": "Playing the Trade-In Game: The Use of Trade-Ins in New-Product Purchases",
+      "url": "https://doi.org/10.1287/mksc.14.3.266",
+      "year": 1995
+    },
+    {
+      "authors": "Van Ackere, Ann; Reyniers, Diane J.",
+      "database": "jstor",
+      "source": "The RAND Journal of Economics",
+      "source_site": "jstor.org",
+      "title": "Trade-Ins and Introductory Offers in a Monopoly",
+      "url": "https://doi.org/10.2307/2556050",
+      "year": 1995
+    },
+    {
+      "authors": "Akerlof, George A.",
+      "database": "oxford academic",
+      "source": "The Quarterly Journal of Economics",
+      "source_site": "academic.oup.com",
+      "title": "The Market for Lemons: Quality Uncertainty and the Market Mechanism",
+      "url": "https://doi.org/10.2307/1879431",
+      "year": 1970
+    },
+    {
+      "authors": "Guide, V. Daniel R.; Van Wassenhove, Luk N.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "The Evolution of Closed-Loop Supply Chain Research",
+      "url": "https://doi.org/10.1287/opre.1090.0722",
+      "year": 2009
+    },
+    {
+      "authors": "Atasu, Atalay; Guide, V. Daniel R.; Van Wassenhove, Luk N.",
+      "database": "sage",
+      "source": "California Management Review",
+      "source_site": "journals.sagepub.com",
+      "title": "Product Reuse Economics in Closed-Loop Supply Chain Research",
+      "url": "https://doi.org/10.2307/41166480",
+      "year": 2008
+    },
+    {
+      "authors": "Levinthal, Daniel A.; Purohit, Devavrat",
+      "database": "informs",
+      "source": "Marketing Science",
+      "source_site": "pubsonline.informs.org",
+      "title": "Durable Goods and Product Obsolescence",
+      "url": "https://doi.org/10.1287/mksc.8.1.85",
+      "year": 1989
+    },
+    {
+      "authors": "Ferguson, Mark E.; Toktay, L. Beril",
+      "database": "wiley",
+      "source": "Production and Operations Management",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "The Effect of Competition on Recovery Strategies",
+      "url": "https://doi.org/10.1111/j.1937-5956.2006.tb00251.x",
+      "year": 2006
+    },
+    {
+      "authors": "Abbey, James D.; Guide, V. Daniel R.",
+      "database": "taylor & francis",
+      "source": "International Journal of Production Research",
+      "source_site": "tandfonline.com",
+      "title": "A Typology of Remanufacturing in Closed-Loop Supply Chains",
+      "url": "https://doi.org/10.1080/00207543.2017.1351852",
+      "year": 2018
+    },
+    {
+      "authors": "Ovchinnikov, Anton",
+      "database": "wiley",
+      "source": "Production and Operations Management",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Revenue and Cost Management for Remanufactured Products",
+      "url": "https://doi.org/10.1111/j.1937-5956.2010.01194.x",
+      "year": 2011
+    },
+    {
+      "authors": "Stahel, Walter R.",
+      "database": "nature",
+      "source": "Nature",
+      "source_site": "nature.com",
+      "title": "The Circular Economy",
+      "url": "https://doi.org/10.1038/531435a",
+      "year": 2016
+    },
+    {
+      "authors": "Bocken, Nancy M. P.; de Pauw, Ingrid; Bakker, Conny; van der Grinten, Bram",
+      "database": "taylor & francis",
+      "source": "Journal of Industrial and Production Engineering",
+      "source_site": "tandfonline.com",
+      "title": "Product Design and Business Model Strategies for a Circular Economy",
+      "url": "https://doi.org/10.1080/21681015.2016.1172124",
+      "year": 2016
+    },
+    {
+      "authors": "Admiraal, Wilfried; Huizenga, Jantina; Akkerman, Sanne; ten Dam, Geert",
+      "database": "elsevier",
+      "source": "Computers in Human Behavior",
+      "source_site": "sciencedirect.com",
+      "title": "The Concept of Flow in Collaborative Game-Based Learning",
+      "url": "https://doi.org/10.1016/j.chb.2010.12.013",
+      "year": 2011
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A used bicycle rolled through a shop door carries two prices at once. The first is what its owner hopes it is worth, shaped by memories of rides, the original receipt, and the new model already chosen from the rack. The second is what the shop can recover after inspection, parts, mechanic time, floor space, and the risk that a hidden fault returns under warranty. A bike shop management game built around trade-ins lives in the gap between those prices. Offer too little and the customer keeps the old bike, postpones the upgrade, or sells privately. Offer too much and the workshop fills with tired drivetrains, cracked rims, and e-bike batteries whose remaining life nobody measured.\n\nThat gap is unusually playable because every bicycle is visibly individual. A city bike with a rusted chain, a child's bike outgrown in one summer, a road bike with a worn cassette, and a cargo e-bike with a fading battery ask different questions of the player. Frame size narrows the pool of next owners. Colour and fashion matter more than a spreadsheet admits. A serial number must be checked before money changes hands. The mechanic who can true a wheel in ten minutes may be the same person needed to assemble new stock before Saturday. Trade-in management therefore joins valuation, workshop capacity, retail display, and reputation in one loop that a player can grasp from a single counter conversation.\n\nThe commercial logic is older than the bicycle trade. Trade-in allowances can stimulate replacement demand, segment customers, and soften the sticker price of a durable good [1][2]. Yet used-goods markets are also the classic home of asymmetric information: the seller knows whether the bike was stored indoors or left chained to a railing through three winters, while the buyer sees only the cleaned frame [3]. A game that ignores that asymmetry would teach players to buy everything cheaply and resell it quickly. A game that models it can teach inspection as an investment rather than a delay.\n\nRefurbishment adds a second decision that is neither purely technical nor purely financial. Replacing brake pads, cables, chain, and tyres is cheap insurance against complaints. Rebuilding a suspension fork or replacing an e-bike motor can erase the entire margin. Between those poles sits the judgement that defines a good shop: which faults must be fixed for safety, which for reliability, which for appearance, and which should be disclosed and priced instead. Closed-loop supply chain research shows that recovery choices depend on product condition, acquisition cost, and the market for recovered goods, not on a universal rule to restore everything [4][5]. The proposed game turns that research insight into a weekly workshop policy.\n\nExisting shop-management games often treat second-hand stock as a simple discount bin. Buy low, sell high, repeat. That structure misses the attached sale, which is where much of the value hides. A generous allowance may look unprofitable on the used bike alone while unlocking a new-bike purchase, accessories, a service plan, and a returning family whose children will outgrow three more sizes. Conversely, a stingy allowance protects the used-bike ledger while quietly sending the whole household to a competitor. The design problem is therefore to score the system, not the individual bicycle.\n\nThis paper contributes a compact simulation of that system and four policy archetypes that span the plausible strategies. Each archetype bundles valuation generosity, inspection rigour, refurbishment depth, resale markup, warranty length, and mechanic staffing. A Monte Carlo model runs each policy through a 180-day season 2,000 times, so that one lucky spring weekend cannot disguise a fragile approach. Outcomes include offers, acceptances, attached new-bike sales, refurbishment cost, days to sell, warranty claims, write-offs, satisfaction, and margin.\n\nThree questions organise the study. First, does generous valuation pay for itself through volume and attached sales, or does it merely buy other people's problems? Second, can a certified premium programme, with deep refurbishment and a long warranty, remain commercially credible despite slower acquisition? Third, where does the as-is flipper fail: acquisition, trust, claims, or all three? These questions matter for game balance because each archetype should feel like a defensible identity for a shop, not a trap with a friendly name.\n\nThe argument proceeds from theory to tuning. The theoretical background links trade-in economics, adverse selection, remanufacturing, warranties, and circular-economy thinking to concrete mechanics. The method states the simulation plainly enough to be rerun and retuned. The development section interprets the results and converts them into interface signals, workshop queues, and scoring rules. The conclusion returns to the central exchange: generosity buys footfall, inspection buys information, refurbishment buys trust, and floor space charges rent for every day a second-hand bike waits for its next rider.\n\nThe bicycle also carries an environmental promise that players can see. A traded machine that returns to daily use keeps steel, aluminium, rubber, and battery capacity working instead of sending a rideable frame toward storage or scrap. That promise should not become a free bonus printed on the score screen. It is earned only when valuation avoids buying hopeless stock, refurbishment returns the bike to safe service, and pricing finds the next rider before the machine ages on the rail. The game can therefore reward circularity as an operational achievement, measured in bikes returned to use and months of warranty honoured, rather than as a slogan attached to any second-hand sale."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Trade-in offers work because they change the psychology and arithmetic of replacement at the same time. The customer does not experience the full price of the new bicycle; they experience the difference after allowance, plus relief from storing, advertising, and haggling over the old one. Economic models of trade-ins show that sellers of durable goods can use allowances to price-discriminate between first-time buyers and owners upgrading an existing product [1]. Introductory offers and trade-ins also interact with how a monopoly or differentiated retailer segments its market [2]. In game terms, the allowance is not a cost centre attached to a used bike. It is a lever on new-bike demand, and the simulation therefore credits each accepted trade-in with a probability of an attached new sale.\n\nDurability complicates that lever. A bicycle that lasts fifteen years competes with its own replacement, and manufacturers and retailers must decide whether durability, obsolescence, or upgrade incentives drive the next purchase [6]. The used market intensifies the competition, because a well-refurbished three-year-old hybrid may satisfy exactly the commuter who would otherwise buy an entry-level new model. Recovery research formalises this cannibalisation risk: collecting and reselling used products can recover value while also displacing new-product sales [7]. A thoughtful game should let players feel both sides, perhaps by making certified stock attract price-sensitive riders who would not have entered the shop at all.\n\nAdverse selection is the shadow over every valuation. Akerlof's market-for-lemons argument begins with used cars, but the structure transfers directly to bicycles whose crash history, bearing wear, and battery cycles are imperfectly observable [3]. Owners of genuinely good bikes may refuse a pooled low offer, leaving the shop with a worse mix than the average it priced for. Inspection breaks that spiral by separating bikes into condition grades before money is committed. A chain-wear gauge, a spoke-tension check, a frame-alignment look, and a battery health readout are small rituals with large informational value. Mechanically, inspection rigour in the model reduces valuation error and the probability of an expensive write-off after purchase.\n\nValuation itself deserves a visible formula rather than a mysterious haggle. Real shops anchor on category, age, original specification, condition, local demand, and how quickly that size and style move. An unusual frame size may be mechanically excellent and commercially slow. A fashionable gravel bike may sell before the workshop finishes the service. The model compresses those forces into a true resale potential driven by category value, age depreciation, and condition, then lets the shop estimate it with error. Players see the estimate, the confidence band, and the inspection findings, while the hidden true value explains why some confident purchases disappoint.\n\nRefurbishment belongs to the wider family of product recovery, alongside repair, remanufacturing, and recycling. The closed-loop literature distinguishes these options by the value retained and the uncertainty of returned product condition [4][8]. A bicycle is an unusually favourable recovery candidate: most components are modular, wear parts are standardised, and a competent mechanic can return a neglected bike to safe service without factory tooling. That favourability has limits. Carbon frame damage, obsolete proprietary e-bike systems, and corroded seat posts can turn a bargain into scrap. The write-off category in the simulation represents those discoveries, and its sensitivity to inspection is a core teaching signal.\n\nHow deep refurbishment should go depends on the resale channel. A certified programme promises a checked, serviced, warrantied machine and can charge for the removal of buyer anxiety. An as-is corner promises honesty about faults and a low price, but transfers risk to the buyer and invites disputes when optimism meets a worn bottom bracket. Research on remanufactured products shows that pricing and channel choices must account for consumer willingness to pay for recovered goods relative to new ones [9]. The markup and warranty parameters in each archetype encode that positioning choice. Premium certification is not simply deeper refurbishment; it is a different promise sold at a different price.\n\nWarranties are signals as much as insurance. A shop willing to stand behind a used e-bike for twenty-four months tells the buyer that its inspection meant something. The same warranty exposes the shop to claims whose frequency depends on condition after refurbishment and the depth of work performed. That dual role makes warranty length a rich game lever: it raises resale price and satisfaction while creating a tail of future costs that a single-season cash ledger can hide. Scoring across seasons, with claims arriving after the sale, prevents players from harvesting trust they never funded.\n\nInventory turnover binds the workshop to the shop floor. Every accepted trade-in occupies a stand, then a rack slot, then display space that could hold new stock. Days to sell depend on markup, condition, warranty, and the match between the bike and local riders. Holding cost in the model is deliberately modest per day, because the larger cost is opportunity and staleness: last season's colour, a size nobody asks for, a model superseded by a better battery. Circular-economy writing stresses keeping products in use at their highest value for as long as possible [10][11], but a shop floor is not a warehouse of good intentions. A bike that waits four months for a buyer has been kept from use, not kept in use.\n\nWorkshop capacity creates the second queue. Refurbishment hours compete with paid servicing, new-bike assembly, and warranty repairs, all of which spike in the same spring weeks when trade-ins surge. Staffing therefore cannot be judged on wage cost alone. Too few mechanics and accepted bikes wait unserviced while their resale value ages; too many and quiet winter weeks bleed wages. The archetypes pair deeper refurbishment with more mechanics for exactly this reason, and the interface should show the workshop backlog as prominently as the sales total.\n\nCustomer satisfaction in this setting has two faces that can diverge. The seller judges the allowance and the courtesy of the valuation conversation. The buyer judges the honesty of the condition report and whether the bike still shifts cleanly a month later. A policy can please one face while disappointing the other: generous allowances with shallow refurbishment delight sellers and store up buyer complaints, while meticulous certification with tight allowances does the reverse. The simulation's single satisfaction score is a simplification, and the development section proposes splitting it in the finished game.\n\nGame-design theory adds the requirement that these trade-offs remain legible through play rather than through a manual. Flow research emphasises balance between challenge and skill, with feedback clear enough for players to adjust [12]. Here feedback arrives as a valuation confidence band narrowing after inspection, a workshop queue lengthening before a sunny weekend, a certified bike selling in days while an overpriced oddity gathers dust. Events should disturb settled policies: a battery recall, a stolen-bike serial alert, a school cycling scheme that floods the shop with children's trade-ins, or a rival opening a certified programme across town.\n\nFinally, the theory suggests that reputation is a stock accumulated across both sides of the counter. Families return for the next size up. Commuters recommend the shop that sold them a dependable used hybrid. One undisclosed fault, repeated in a local cycling group, can cost more than the margin on ten careful sales. Modelling trust as a slowly moving stock gives early valuation and refurbishment choices long shadows, which is the essence of management play. The four archetypes differ precisely in how they treat that stock: spending it for volume, protecting it through certification, or ignoring it until claims and write-offs present the bill.\n\nLocal knowledge is the quiet variable behind several of these mechanisms. A shop near a university sees abandoned hybrids each June and desperate buyers each September. A shop on a school route lives by children's sizes and the calendar of growth spurts. A rural shop may value a sturdy step-through frame that an urban performance store would decline. Category value in the model is therefore a starting anchor, not a universal price list, and the finished game should let neighbourhood demand shift which trade-ins are treasure and which are ballast. That local variation also protects replayability, because the same generosity policy should not be optimal on every street."
+    },
+    {
+      "title": "Method",
+      "text": "The method follows a simulation-first design protocol. Step one defines the player decisions: valuation generosity, inspection rigour, refurbishment depth, resale markup, warranty length, and mechanic staffing. Step two bundles those decisions into four archetypes spanning plausible shop identities. Step three simulates a 180-day season for each archetype. Step four compares outcomes against criteria fixed in advance, covering margin, volume, turnover, claims, write-offs, and satisfaction. Step five converts the comparison into mechanics, interface signals, and scoring rules. Each step is stated so the design can be retuned rather than merely asserted. This design-first comparison follows closed-loop supply-chain research on recovery value [4] and remanufacturing typologies [8].\n\nThe sample consists of 2,000 Monte Carlo repetitions per policy, giving 8,000 simulated seasons. A fixed seed, 20261225, makes every run reproducible. Daily trade-in offers follow a Poisson process whose mean rises with valuation generosity, because word of a fair allowance travels, and with weekend and seasonal multipliers representing spring demand. The reference rate is 3.4 offers per day before those adjustments. These are design assumptions for a medium-sized urban shop, stated openly, not measurements from a named retailer.\n\nEach offered bicycle draws a category: city bike at 450 dollars of reference value, hybrid at 650, road bike at 1,100, and e-bike at 1,700, with probabilities of 30, 35, 20, and 15 percent. Age follows an exponential distribution with a mean of four and a half years. Condition is drawn around a mean of 0.68 on a zero-to-one scale. True resale potential combines category value, exponential age depreciation, and condition. The shop estimates that potential with error whose spread shrinks as inspection rigour rises, capturing the value of the mechanic's checklist before an offer is made.\n\nThe trade-in offer equals 62 percent of estimated resale potential, scaled by the policy's generosity factor. The seller accepts with a logistic probability comparing the offer with an outside option worth 58 percent of true resale potential, representing private sale after hassle and delay. This structure produces the adverse-selection pressure described in the theory: tight offers are accepted disproportionately by owners whose bikes are worth less than the shop estimated. Generosity therefore changes not only how many bikes arrive, but which bikes arrive.\n\nAccepted trade-ins carry a 72 percent probability of an attached new-bike sale contributing a mean margin of 210 dollars. That attachment is the commercial heart of the model, and its size is deliberately large enough to make generous valuation contestable rather than foolish. Refurbishment need rises with category value and poor condition; actual spend scales with refurbishment depth plus a fixed safety-check cost. Condition after work improves toward excellent in proportion to depth. A small probability of write-off, falling with inspection rigour and rising with poor condition, represents cracked frames, dead proprietary batteries, and other discoveries that end the resale plan.\n\nResale price is true potential adjusted for condition after refurbishment, the policy markup, and a warranty premium. Days to sell follow an exponential distribution whose mean rises sharply with markup and falls with condition and warranty length. Bikes unsold after 120 days are marked down by 18 percent, representing the clearance rail. Holding cost is 1.10 dollars per bike per day across workshop wait and display time. Warranty claims occur with probability depending on remaining condition gap, refurbishment depth, and warranty exposure, at a mean cost of 95 dollars per claim.\n\nFinancial accounting is explicit. Margin sums resale receipts minus trade-in allowances, refurbishment spend, holding cost, write-off losses, and warranty claim costs, plus attached new-bike margin, minus mechanic wages of 150 dollars per mechanic per day and fixed overhead of 90 dollars per day across the 180-day season. Satisfaction is scored from zero to one hundred, rising with generosity and condition after refurbishment, falling with slow turnover and the absence of any warranty. It is a game-facing construct calibrated for readable differences, not a survey estimate.\n\nThe comparison criteria were fixed before inspecting outcomes. A healthy policy space needs no archetype that wins on every criterion. It needs a volume leader, a balanced contender within striking distance, a premium programme that earns its keep per bike rather than per season, and a failure mode players can diagnose from acceptance, claims, and satisfaction together. If one archetype had dominated, parameters would have been revised. The aim is a decision landscape in which a player can defend a shop identity, not a coronation of one spreadsheet.\n\nTwo sensitivity checks guard against fragile conclusions. First, margin gaps are compared with season-to-season standard deviations, because a mean advantage smaller than noise should not drive design. Second, claims and write-offs are normalised per hundred resold bikes, so a quiet policy does not look careful merely by trading little. Both checks appear in the development section. Reproducibility is treated as part of the method: seed, distributions, cost schedule, and archetype parameters are reported so another designer can rerun the model, change one lever, and watch the trade-off surface move.\n\nCategory and condition draws were checked for face validity before outcomes were read. The mix produces a median true resale potential in the low hundreds of dollars, with e-bikes and recent road bikes forming the valuable tail that makes inspection worth paying for. Condition after refurbishment averages highest under certification and lowest under the flipper, as the depth parameters require. Acceptance rises monotonically with generosity, and days to sell rise with markup, confirming that the equations behave in the directions the theory predicts. A simulation whose levers move outcomes the wrong way would be a tuning error, not a finding, so these directional checks precede any comparison of margins."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The headline result is a volume victory with a credible challenger. Generous trade-in earned 69,420 dollars, the highest mean margin, from 751 offers and 515 accepted bikes across the season. The balanced workshop earned 66,182 dollars, only 3,238 dollars or 4.7 percent less, from 661 offers and 360 acceptances. That narrow gap is the most important number in the study. It means the game can ask players to choose between buying footfall with allowances and protecting the workshop with discipline, without either answer feeling like a mistake. Management games live in such margins, where identity rather than arithmetic decides.\n\nAcceptance rates reveal what generosity actually purchases. The generous shop accepted 68.6 percent of offers, against 54.5 percent for balanced, 48.4 percent for certified premium, and 35.1 percent for the as-is flipper. Attached new-bike sales followed the same gradient: 371, 259, 218, and 141 respectively. At a mean of 210 dollars per attached sale, the generous policy's extra 112 new-bike sales over balanced operation are worth roughly 23,500 dollars of margin before used-bike economics are considered. The allowance is therefore best understood as marketing spend that returns as inventory, a framing the interface should make explicit when players set valuation policy.\n\nThe cost of that volume appears in the workshop. Generous trade-in spent 146 dollars of refurbishment per resold bike, against 118 for balanced and 46 for the flipper, and staffed three mechanics to keep the queue moving. Its reward was turnover: 18.3 mean days to sell and 18.8 days of total inventory time, the fastest in the study. Bikes arrived, were serviced, and left before staleness could bite. Satisfaction reached 89.5, also the highest, because sellers felt respected and buyers received properly prepared machines. Generosity, in this calibration, is not recklessness; it is a high-throughput identity that must be staffed to survive.\n\nCertified premium tells a different story about where profit can hide. It earned 59,991 dollars, about 86 percent of the leader, while reselling only 302 bikes. Margin per resold bike was 198.5 dollars, the highest of the four, ahead of balanced at 185.3, the flipper at 164.5, and generous at 135.4. Deep refurbishment at 161 dollars per bike, a 1.38 markup, and a twenty-four-month warranty converted fewer, better-chosen machines into the richest unit economics. A player running a small shop with limited floor space should find that profile genuinely attractive, especially where rent punishes volume.\n\nCertification also bought the cleanest risk record. Write-offs fell to 0.5 per season, against 2.4 for generous, 3.4 for balanced, and 4.5 for the flipper. Warranty claims were 1.2 per season despite the longest exposure window, a claim rate of 0.4 percent of resold bikes. Full inspection rigour meant the shop rarely bought a cracked frame or a dead battery unknowingly, and deep refurbishment meant buyers rarely returned. The lesson for players is that inspection spending shows up as disasters that do not happen, which the game must visualise or it will feel like money burned.\n\nThe balanced workshop is the design's centre of gravity. Two mechanics, moderate generosity, 65 percent refurbishment depth, and a six-month warranty produced 357 resold bikes, 23.6 days to sell, satisfaction of 85.3, and margin within 4.7 percent of the leader. Its weakness is turnover: at 24.1 inventory days it holds bikes nearly as long as the flipper, without the flipper's excuse of minimal preparation. A balanced player who learns to price slow sizes earlier, or to refuse categories the neighbourhood does not want, should be able to close the remaining gap. That learnability is exactly what a default campaign needs.\n\nThe as-is flipper fails on every axis that matters. Tight allowances at 0.78 generosity attracted only 555 offers and 195 acceptances, because owners of good bikes sold elsewhere and left the shop the remainder. Shallow refurbishment at 46 dollars per bike and no warranty produced the highest claim rate, 1.1 percent, the most write-offs, 4.5 per season, and satisfaction of 71.0. Margin was 31,297 dollars, less than half the leader's, despite the leanest staffing. Cheap acquisition did not compensate for adverse selection, weak attachment, and distrust. The failure is diagnosable from the dashboard, which is what makes it a teaching tool rather than a punishment.\n\nVariability reinforces the near tie at the top. Margin standard deviations were 9,306 dollars for generous, 9,079 for balanced, 11,374 for certified, and 6,519 for the flipper. The 3,238-dollar mean gap between the leaders sits well inside one standard deviation, so a balanced shop will out-earn a generous one in many individual seasons. Certified premium is the most volatile policy, because fewer, richer transactions swing harder on category mix and battery discoveries. Players should experience all three identities as competitive across replays, with weather, school holidays, and one fortunate cargo e-bike capable of flipping the ledger.\n\nThese outcomes align with the theory in playable ways. Trade-in generosity stimulated replacement demand and attached sales, as the durable-goods literature predicts [1][2]. Tight offers suffered adverse selection, leaving the flipper with worse stock and more write-offs, echoing the lemons mechanism [3]. Recovery depth paid where the resale channel rewarded it, through certification pricing and warranty signalling, consistent with closed-loop and remanufacturing research [4][9]. None of these relationships required a lecture; each appeared as a number a player could trace back to a lever they had set.\n\nMechanically, the season loop can be built from weekly decisions. Before each week the player sets valuation generosity by category, inspection depth, refurbishment standard, markup, and warranty terms, and rosters mechanics between servicing, assembly, and trade-in preparation. During the week, individual bikes arrive with visible condition clues: a stretched chain, a true or wobbling wheel, a battery health percentage, a frame size that matches or misses local demand. The player accepts, declines, or negotiates each valuation, then watches the workshop queue and the display rail respond. A weekly report closes the loop with acceptance rate, attached sales, refurbishment spend, days to sell, claims, write-offs, and satisfaction split between sellers and buyers.\n\nInterface signals should privilege confidence and age over raw counts. A valuation shown as a range that narrows after inspection teaches information value in one glance. An inventory age histogram, with bikes crossing thirty, sixty, and ninety days changing colour, teaches turnover better than a stock total. The workshop backlog in hours, set against mechanic capacity before a sunny weekend, teaches staffing. Claim and write-off rates per hundred resold bikes teach care without rewarding a shop that simply trades less. Each signal corresponds to a mechanism in the model, so the dashboard and the simulation never tell different stories.\n\nScoring must resist the single-ledger trap. Ranked only on season margin, generous trade-in wins and certification looks like timidity. A better score combines margin, satisfaction, claim rate, write-offs avoided, and the share of traded bikes returned to use rather than scrapped, carried across seasons so warranty tails and reputation compound. Under such scoring, certified premium can win in high-rent or trust-sensitive locations, balanced operation remains the robust default, and generous volume must keep its workshop staffed to defend its crown. The flipper should remain what the simulation shows it to be: a short-term extraction strategy that a multi-season score exposes.\n\nSeveral tuning risks remain. The 72 percent attachment rate and 210-dollar new-bike margin are strong assumptions; weaken them and generosity collapses, strengthen them and valuation discipline stops mattering. Category mix is fixed, while a real neighbourhood might flood the shop with children's bikes each September. E-bike battery degradation is compressed into condition and write-off risk, where a dedicated battery-health mechanic could add depth. Satisfaction merges seller and buyer experience that the finished game should separate. Playtesting should check whether players read valuation ranges as fair, and whether declining a poor trade-in feels like judgement rather than rejection.\n\nA worked Saturday illustrates how the numbers feel in play. Spring sun brings eleven offers before lunch: two outgrown children's bikes, a hybrid with a worn chain, a road bike in an unusual size, and an e-bike whose battery readout the player can pay mechanic time to verify. Generosity set high fills the workshop by noon; certification standards slow each acceptance while the queue watches. Every choice spends one currency to save another: allowance, mechanic hours, floor space, or trust. That moment, repeated with variation across a season, is the game, and the simulation exists to ensure no single answer wins every Saturday.\n\nE-bikes are the category most likely to break a naive version of this design. Their resale value concentrates in a battery whose health is invisible without diagnostics, whose replacement can cost more than the rest of the refurbishment combined, and whose failure under warranty dominates claim costs. The model's write-off and claim mechanisms gesture at that concentration, but the finished game should show battery cycle count and measured capacity as first-class inspection results. A certified programme that tests batteries properly can then charge for removing the single largest fear in the used e-bike market, while a flipper who skips the test accumulates exactly the tail risk the simulation assigns.\n\nPricing the display rail is the last lever the results point to. Balanced operation held bikes for 24.1 inventory days, close to the flipper's 25.2, despite far better preparation. That gap suggests markdown timing, not refurbishment, is its binding constraint. A weekly price-review tool that flags bikes past thirty days, suggests a reduction based on size and category demand, and shows the holding cost already sunk would give balanced players a skill to master. Turnover then becomes a decision rhythm rather than a fate, and the generous policy's speed advantage can be challenged by pricing craft instead of only by allowance spending."
+    },
+    {
+      "title": "Conclusion",
+      "text": "This study set out to design a bike shop management game around trade-in valuation, inspection, refurbishment, resale markup, and warranty. The simulation shows those levers cannot be tuned independently. Generosity governs how many bikes arrive and which owners accept. Inspection governs how much the shop knows before paying. Refurbishment depth and warranty govern what buyers will pay and whether they return with claims. Markup governs how long each machine occupies the floor. Satisfaction and reputation then carry the consequences into the next season, where trust becomes footfall.\n\nGenerous trade-in is the volume champion and a legitimate identity. It earned 69,420 dollars, accepted 515 bikes, attached 371 new-bike sales, turned stock in 18.8 inventory days, and reached satisfaction of 89.5. Its margin per resold bike, 135.4 dollars, was the lowest of the four, which is precisely the trade it makes: thin unit economics, rich system economics. A game that scored only the used-bike ledger would misjudge it, and a game that scored only total margin would crown it too easily.\n\nThe balanced workshop is the recommended default campaign. At 66,182 dollars it surrendered only 4.7 percent of margin while staffing two mechanics instead of three and keeping every failure mode mild. From that centre, players can push toward generosity when footfall matters or toward certification when floor space and trust matter, learning the trade-offs in their clearest form. A default that fails gracefully under experimentation teaches more than a default that is secretly optimal.\n\nCertified premium defines the aspirational boundary. Margin of 59,991 dollars from only 302 resold bikes, 198.5 dollars per bike, 0.5 write-offs, and a 0.4 percent claim rate under a twenty-four-month warranty describe a shop that sells certainty. Where rent is high, space is scarce, or e-bike buyers fear battery risk, certification should be able to win outright. Scoring that values claims avoided, bikes returned to use, and multi-season reputation gives it that path without weakening the volume strategies.\n\nThe as-is flipper defines the failure boundary with equal clarity. Accepting 195 bikes cheaply did not save it, because adverse selection, 4.5 write-offs, a 1.1 percent claim rate, satisfaction of 71.0, and margin of 31,297 dollars exposed the strategy. Cheap acquisition without inspection or refurbishment is not thrift; it is buying other people's problems at a discount and reselling the disappointment. Players who discover that through their own season report will remember it longer than any tutorial could teach.\n\nFuture work should playtest the weekly valuation loop, separate seller and buyer satisfaction, and add category-specific seasonality, battery-health diagnostics, and serial-number checks as explicit mechanics. Rival shops, school cycling schemes, and manufacturer trade-in promotions can disturb settled policies. Multi-season scoring should let warranty tails arrive after the sale and reputation compound into offer flow, so patience is rewarded over extraction.\n\nThe final recommendation is simple to state and rich to play. Score margin, turnover, claims, write-offs, satisfaction, and bikes returned to use together, across seasons. Show valuation confidence, inventory age, and workshop backlog, not only totals. Let generosity, inspection, refurbishment, markup, and warranty interact visibly at the counter. Then a second-hand bicycle becomes what it truly is in a good shop: an information problem, a workshop job, a promise to the next rider, and a reason for a family to come back, all priced in a single conversation.\n\nThere is also a quieter lesson about what management games can teach. Players rarely remember a tutorial paragraph about adverse selection. They remember the e-bike whose battery died a week after resale, the family that returned for the next size because the first allowance felt fair, and the certified hybrid that sold in three days because the inspection report was pinned to its frame. By coupling valuation, inspection, refurbishment, warranty, and turnover in one readable system, the trade-in counter turns those memories into understanding. The shop becomes a small model of every business that must price uncertainty, honour promises, and keep good products in use.\n\nThat is why the balanced workshop, not the generous volume leader, should anchor the game's opening campaign, with certification and generosity as directions to grow. Starting from balance teaches each lever in its clearest form, and every deviation becomes a deliberate choice with visible costs. A management game earns its depth when players can explain their own strategy in one sentence, and this landscape gives them the numbers to do so: buy footfall, sell certainty, or hold the middle and price the rail with care."
+    }
+  ],
+  "slug": "trade-in-refurbishment-resale-valuation-bike-shop-management-game-design",
+  "tables": [
+    {
+      "caption": "Table 1. Bike shop trade-in policy archetypes simulated over a 180-day season",
+      "rows": [
+        [
+          "Policy",
+          "Generosity",
+          "Inspection",
+          "Refurbishment depth",
+          "Markup",
+          "Warranty (months)",
+          "Mechanics"
+        ],
+        [
+          "Generous trade-in",
+          "1.12",
+          "0.90",
+          "0.85",
+          "1.18",
+          "12",
+          "3"
+        ],
+        [
+          "Balanced workshop",
+          "0.98",
+          "0.75",
+          "0.65",
+          "1.22",
+          "6",
+          "2"
+        ],
+        [
+          "Certified premium",
+          "0.92",
+          "1.00",
+          "0.95",
+          "1.38",
+          "24",
+          "3"
+        ],
+        [
+          "As-is flipper",
+          "0.78",
+          "0.30",
+          "0.15",
+          "1.10",
+          "0",
+          "1"
+        ]
+      ],
+      "source": "Author simulation design, seed 20261225"
+    },
+    {
+      "caption": "Table 2. Monte Carlo outcomes by policy, mean of 2,000 repetitions",
+      "rows": [
+        [
+          "Policy",
+          "Margin ($)",
+          "Offers",
+          "Accepted",
+          "Resold",
+          "Attached new sales",
+          "Days to sell",
+          "Satisfaction"
+        ],
+        [
+          "Generous trade-in",
+          "69420",
+          "751",
+          "515",
+          "513",
+          "371",
+          "18.3",
+          "89.5"
+        ],
+        [
+          "Balanced workshop",
+          "66182",
+          "661",
+          "360",
+          "357",
+          "259",
+          "23.6",
+          "85.3"
+        ],
+        [
+          "Certified premium",
+          "59991",
+          "626",
+          "303",
+          "302",
+          "218",
+          "20.1",
+          "85.2"
+        ],
+        [
+          "As-is flipper",
+          "31297",
+          "555",
+          "195",
+          "190",
+          "141",
+          "24.7",
+          "71.0"
+        ]
+      ],
+      "source": "Author simulation, seed 20261225"
+    },
+    {
+      "caption": "Table 3. Risk, unit economics, and design mechanisms by policy",
+      "rows": [
+        [
+          "Policy",
+          "Margin per resold bike ($)",
+          "Refurbishment per bike ($)",
+          "Inventory days",
+          "Claim rate (%)",
+          "Write-offs per season",
+          "Design lesson"
+        ],
+        [
+          "Generous trade-in",
+          "135.4",
+          "146",
+          "18.8",
+          "0.4",
+          "2.4",
+          "Allowance buys footfall and attached sales"
+        ],
+        [
+          "Balanced workshop",
+          "185.3",
+          "118",
+          "24.1",
+          "0.6",
+          "3.4",
+          "Robust default, turnover is the weakness"
+        ],
+        [
+          "Certified premium",
+          "198.5",
+          "161",
+          "20.6",
+          "0.4",
+          "0.5",
+          "Inspection and warranty sell certainty"
+        ],
+        [
+          "As-is flipper",
+          "164.5",
+          "46",
+          "25.2",
+          "1.1",
+          "4.5",
+          "Cheap buying invites adverse selection"
+        ]
+      ],
+      "source": "Author simulation, seed 20261225, and synthesis of cited trade-in and recovery literature"
+    }
+  ],
+  "title": "The second life on the shop floor: trade-in valuation, refurbishment and certified resale in a bike shop management game"
+}

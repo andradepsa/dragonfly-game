@@ -1,0 +1,328 @@
+{
+  "abstract": "Objective: To design a bike shop management game in which repair bench scheduling, mechanic skill, appointment share, parts availability, and price jointly determine turnaround, rework, customer trust, and margin. Method: Four workshop policies, express volume, balanced workshop, master-craft premium, and budget backlog, were simulated over a ninety-day spring season with six hundred Monte Carlo repetitions per policy under a fixed seed, tracking completed jobs, mean and ninety-fifth percentile turnaround, declined quotes, comeback repairs, satisfaction, retention, and margin. Result: The balanced workshop earned the highest mean margin, 25,732 dollars, completing 1,229 jobs with 1.22-day mean turnaround and 3.36 percent rework. Master-craft premium earned 23,946 dollars while returning bikes in 0.61 days on average, with only 1.12 percent rework and 95.5 satisfaction. Express volume finished the most jobs, 1,318, yet earned only 17,331 dollars because junior mechanics generated 6.51 percent comebacks. Budget backlog attracted demand it could not serve, lost 40.5 percent of enquiries after quoting, averaged 2.34-day turnaround, and earned 9,384 dollars. The balanced and premium policies differed less in earnings than in how calmly they kept their promises. Conclusion: Bench capacity should never be scored without skill, scheduling discipline, and promise-keeping, because a crowded workshop can look productive while quietly spending the trust that brings riders back.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Game design",
+    "Bike shop management simulation",
+    "Repair scheduling and service quality"
+  ],
+  "declarations": {
+    "author_contributions": "The author designed the game system, implemented the Monte Carlo simulation, analysed the results, and wrote the manuscript.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "The simulation parameters, seed, and outcome tables are reported in the manuscript; no external dataset was used.",
+    "ethics": "No human participants or animals were involved; the study is a game-design simulation informed by published literature.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Enquiries_d ~ Poisson(14.5 * (1 / PriceMultiplier)^1.7 * Season_d * Weekend_d)",
+    "EffectiveBenchHours_d = min(7.4 * Benches, 7.0 * Mechanics * (0.72 + 0.62 * Skill)) * (0.88 + 0.14 * AppointmentShare)",
+    "Turnaround_job = QueueDays + PartsDelayDays + BenchHours_job / 7.4",
+    "P(comeback) = 0.14 * (1 - Skill)^1.5 + 0.008",
+    "Satisfaction = clamp(97 - 3.0 * MeanTurnaround - 0.9 * ReworkPercent - 0.18 * DeclinedPercent + 2.5 * AppointmentShare, 35, 98)",
+    "Margin = Sum(Ticket * (1 - 0.34) adjusted for comebacks) - 90 * (Wage * Mechanics + 38 * Benches + 210)"
+  ],
+  "keywords": [
+    "repair bench scheduling",
+    "mechanic skill",
+    "turnaround time",
+    "bike shop management",
+    "appointment scheduling",
+    "rework"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T18:35:00Z",
+  "references": [
+    {
+      "authors": "Pinedo, Michael L.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Scheduling: Theory, Algorithms, and Systems",
+      "url": "https://doi.org/10.1007/978-3-031-05921-6",
+      "year": 2022
+    },
+    {
+      "authors": "Cayirli, Tugba; Veral, Emre",
+      "database": "wiley",
+      "source": "Production and Operations Management",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Outpatient scheduling in health care: a review of literature",
+      "url": "https://doi.org/10.1111/j.1937-5956.2003.tb00218.x",
+      "year": 2003
+    },
+    {
+      "authors": "Gupta, Diwakar; Denton, Brian",
+      "database": "taylorfrancis",
+      "source": "IIE Transactions",
+      "source_site": "tandfonline.com",
+      "title": "Appointment scheduling in health care: Challenges and opportunities",
+      "url": "https://doi.org/10.1080/07408170802165880",
+      "year": 2008
+    },
+    {
+      "authors": "Larson, Richard C.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "Perspectives on queues: Social justice and the psychology of queueing",
+      "url": "https://doi.org/10.1287/opre.35.6.895",
+      "year": 1987
+    },
+    {
+      "authors": "Taylor, Shirley",
+      "database": "sage",
+      "source": "Journal of Marketing",
+      "source_site": "journals.sagepub.com",
+      "title": "Waiting for service: The relationship between delays and evaluations of service",
+      "url": "https://doi.org/10.1177/002224299405800202",
+      "year": 1994
+    },
+    {
+      "authors": "Argote, Linda; Epple, Dennis",
+      "database": "science",
+      "source": "Science",
+      "source_site": "science.org",
+      "title": "Learning curves in manufacturing",
+      "url": "https://doi.org/10.1126/science.247.4945.920",
+      "year": 1990
+    },
+    {
+      "authors": "Garvin, David A.",
+      "database": "hbr",
+      "source": "Harvard Business Review",
+      "source_site": "hbr.org",
+      "title": "Competing on the eight dimensions of quality",
+      "url": "https://hbr.org/1987/11/competing-on-the-eight-dimensions-of-quality",
+      "year": 1987
+    },
+    {
+      "authors": "Rust, Roland T.; Zahorik, Anthony J.",
+      "database": "elsevier",
+      "source": "Journal of Retailing",
+      "source_site": "sciencedirect.com",
+      "title": "Customer satisfaction, customer retention, and market share",
+      "url": "https://doi.org/10.1016/0022-4359(93)90003-2",
+      "year": 1993
+    },
+    {
+      "authors": "Fornell, Claes; Johnson, Michael D.; Anderson, Eugene W.; Cha, Jaesung; Bryant, Barbara Everitt",
+      "database": "sage",
+      "source": "Journal of Marketing",
+      "source_site": "journals.sagepub.com",
+      "title": "The American Customer Satisfaction Index: Nature, purpose, and findings",
+      "url": "https://doi.org/10.1177/002224299606000403",
+      "year": 1996
+    },
+    {
+      "authors": "Pucher, John; Buehler, Ralph",
+      "database": "taylorfrancis",
+      "source": "Transport Reviews",
+      "source_site": "tandfonline.com",
+      "title": "Making cycling irresistible: Lessons from the Netherlands, Denmark and Germany",
+      "url": "https://doi.org/10.1080/01441640701806612",
+      "year": 2008
+    },
+    {
+      "authors": "Schell, Jesse",
+      "database": "taylorfrancis",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://doi.org/10.1201/9780429275297",
+      "year": 2019
+    },
+    {
+      "authors": "Hamari, Juho; Koivisto, Jonna; Sarsa, Harri",
+      "database": "ieee",
+      "source": "Proceedings of the 47th Hawaii International Conference on System Sciences",
+      "source_site": "ieeexplore.ieee.org",
+      "title": "Does gamification work? A literature review of empirical studies on gamification",
+      "url": "https://doi.org/10.1109/HICSS.2014.377",
+      "year": 2014
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A bicycle leaning against the workshop counter carries a deadline that its owner rarely states plainly. The commuter needs it before Monday, the parent needs the cargo bike for the school run, and the racer needs a true wheel before Saturday. In a bike shop management game, that hidden deadline is the real product. The player is not merely selling brake pads, chains, and labour hours; the player is selling a credible promise about when a particular bike will roll out of the door again, repaired properly the first time.\n\nRepair benches make that promise visible. Each stand can hold one bike, each mechanic can attend to one job at a time, and every unfinished machine occupies floor space, hooks, and mental attention. A row of tagged bikes waiting for parts looks like work in progress to a casual observer, yet to the customers who own them it may look like neglect. Scheduling the benches is therefore both an operations problem and a storytelling device: the player can literally see the queue grow, stall, or clear. That scheduling problem, in which jobs compete for limited machines and due dates, is the classic subject of scheduling theory [1].\n\nMechanic skill complicates any simple count of stands. A senior mechanic diagnoses a creaking bottom bracket by elimination, bleeds a hydraulic brake without trapping air, and spots the cracked rim that a hurried inspection misses. A junior colleague may be quick at punctures and gear indexing but slow, or error-prone, on electronic shifting and e-bike motor faults. Treating all labour as interchangeable would erase the most interesting staffing decision in the shop, which is who should touch which bike.\n\nTurnaround time binds these elements together. It includes the wait for a bench slot, the hands-on repair, delays while parts are ordered, and pauses while the customer approves extra work discovered during inspection. Appointment scheduling can smooth arrivals across the week, but reserved slots also reduce flexibility for walk-in emergencies. Parts stock shortens some jobs dramatically while tying up cash on shelves. Price shapes how many riders enquire in the first place and how much delay they will tolerate.\n\nMany management games simplify service work into a throughput meter: hire staff, buy equipment, process more customers. That approach misses the comeback repair, the moment a customer returns because the gears still skip under load. Rework consumes bench time twice, earns little or nothing the second time, and damages confidence far beyond its ticket value. A workshop game that ignores comebacks will reward reckless speed and teach exactly the wrong lesson about craft businesses.\n\nThis paper designs and tests a compact model in which bench scheduling, skill matching, appointment share, parts availability, and price interact over a ninety-day spring season. Four policy archetypes represent recognisable shop identities: an express volume operation, a balanced workshop, a master-craft premium studio, and a budget backlog shop. Each policy is simulated six hundred times so that a fortunate run of simple punctures cannot disguise a fragile roster.\n\nThree questions guide the study. First, can a balanced workshop out-earn a larger express operation by reducing comebacks and quote refusals, even while completing fewer jobs? Second, does premium master-craft pricing remain commercially credible once senior wages are paid, or does the market thin out too much? Third, how badly does a cheap, walk-in-led shop fail when its low price attracts demand far beyond its bench capacity?\n\nThe contribution is a tuned decision landscape rather than a claim about any real retailer. Numbers for margin, turnaround percentiles, declined quotes, rework, satisfaction, and retention become design targets for interface signals, weekly decisions, and multi-season scoring. If one archetype won on every measure, the game would collapse into a single correct answer. The simulation therefore checks, before any artwork is built, whether genuinely different ways of running a workshop can each be defended.\n\nThe argument proceeds from scheduling theory and service quality research to the simulation method, then to the outcomes and their translation into playable mechanics. Throughout, the central distinction is between being busy and being trusted. A full bench is easy to animate and satisfying to watch, but the deeper management pleasure lies in quoting honestly, assigning the right hands to the right fault, and returning each bike when promised.\n\nThe setting is deliberately intimate. Unlike a factory floor or an airline network, a neighbourhood workshop is small enough that the player knows the regulars by their machines: the steel tourer with the rattling mudguard, the school-run bakfiets, the time-trial bike that appears only in race week. That intimacy makes scheduling failures personal. A missed promise is not an abstract service-level statistic; it is a neighbour walking past the shop on Monday morning instead of riding. Management games rarely exploit that scale, yet it is precisely where trust is built or spent.\n\nSeasonality sharpens every decision. Spring brings a surge of bikes dragged from sheds, each needing tyres, cables, and attention before the first warm weekend. The same benches that stood idle in February become contested in April. Players must decide whether to hire for the peak, book further ahead, raise prices, or accept a longer quoted turnaround and protect quality. Each answer expresses a different theory of what the shop is for."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Scheduling theory studies how jobs compete for limited machines when processing times, release dates, and due dates differ [1]. A repair bench is such a machine, except that the job arrives attached to a person with a weekend plan. Jobs also differ in urgency in ways that pure processing time cannot capture: a forty-minute brake repair for a courier may matter more than a three-hour restoration for a collector. The game must therefore schedule by promise and consequence, not only by arrival order.\n\nAppointment systems offer one answer to unruly arrivals. Reviews of appointment scheduling show that slot length, overbooking, no-shows, and variability in service duration jointly determine waiting and idle time [2][3]. Translated to a bike shop, booked tune-ups can fill Tuesday mornings that walk-ins rarely use, while leaving protected capacity for same-day safety repairs. Overbooking the diary, however, merely moves the queue from the pavement to a row of disappointed customers holding booking confirmations.\n\nVariability is the quiet antagonist. Two bikes booked for a standard service may diverge sharply once the mechanic finds a seized seatpost, worn chainrings, or a battery fault. Appointment research emphasises that service-time variance, not just mean duration, drives congestion [2]. The design response is triage at intake: a two-minute inspection, a coloured tag for job class, and an honest range rather than a false exact promise. Players should feel diagnostic uncertainty as a scheduling force.\n\nQueue discipline also carries a fairness meaning. Work on queues and social justice shows that people judge not only how long they wait but whether the order of service seems legitimate [4]. In the shop, a racer jumping ahead because of a rush fee may be commercially rational yet corrosive if other customers watch it happen without explanation. Visible rules, such as a small number of clearly labelled express slots, make priority legible instead of arbitrary.\n\nWaiting research further separates clock time from evaluated time. Studies of service delays link perceived waiting and the explanation offered to overall evaluations of the provider [5]. A customer told on Thursday that a part arrives Monday, with a loaner bike offered meanwhile, experiences a different delay from one who hears nothing for four days. Communication is therefore a mechanic in its own right: proactive text updates, revised promises, and loaners can protect trust without adding a single bench.\n\nSkill, meanwhile, is not a single speed multiplier. Learning-curve research shows that performance improves with cumulative experience, unevenly across tasks and people [6]. A mechanic may master wheel building while remaining slow at suspension servicing. The game should represent a skill matrix across drivetrain, braking, wheels, electronics, and diagnostics, so that rostering becomes matching rather than counting heads. Training then has a direction: the player chooses which capability the shop will grow next.\n\nQuality theory adds the cost of getting it wrong. Garvin's dimensions of quality distinguish performance, reliability, conformance, and perceived quality, among others [7]. A repaired bike must shift cleanly under load, stay fixed next month, match the quoted work, and feel cared for when collected. Comeback repairs attack several dimensions at once. Modelling rework probability as a function of skill, job complexity, and time pressure gives the player a reason to protect senior time for difficult faults.\n\nThe commercial payoff of quality runs through satisfaction and retention. Research linking satisfaction to retention and market share shows that keeping existing customers is a distinct economic asset, not a soft afterthought [8]. National satisfaction indices likewise treat perceived quality and value as drivers of loyalty [9]. For a neighbourhood bike shop, retention is concrete: the same households return for services, buy tyres and lights, and recommend the workshop to new riders on their street.\n\nCycling context raises the stakes of a broken bike. Transport research shows that cycling becomes attractive when it is safe, convenient, and normal, supported by infrastructure and services [10]. A commuter whose only bike spends a week in a queue may revert to driving and never quite return. The game can reflect that fragility through customer types whose tolerance differs: utility riders need reliability, enthusiasts value expertise, and families value predictable cost and collection times.\n\nGame design theory insists that these systems be readable through play rather than explained in a manual. Schell's account of game design stresses lenses for examining mechanics, balance, and player experience together [11]. Here the lenses are the bench row, the diary, the parts shelf, and the comeback tag. Each interface element should reveal a trade-off the player caused. If turnaround worsens, the player should be able to point to the overloaded Saturday, the missing cassette, or the junior roster that produced it.\n\nGamification research cautions against decorating a weak system with points [12]. The workshop game should therefore avoid badges for arbitrary job counts. Its rewards should arise from the simulation itself: a diary that stays calm in peak season, a senior mechanic whose diagnostic skill unlocks profitable e-bike work, a reputation that fills quiet weeks. Progression means capability and trust, not confetti for processing one hundred punctures.\n\nBench capacity itself has a bottleneck structure. Adding a fifth stand does nothing if only four mechanics are rostered, just as hiring a fifth mechanic wastes wages if four stands and one wheel-truing jig constrain the work. Effective capacity is the minimum of bench-hours, skill-adjusted mechanic-hours, and specialised equipment. This single insight prevents the upgrade ladder from becoming a shopping list and forces players to diagnose which constraint actually binds this week.\n\nParts availability creates a second, hidden queue. A bike can occupy a bench, or a hook, while awaiting a derailleur hanger that costs little and blocks everything. Stocking common consumables is cheap insurance; stocking every proprietary e-bike component is impossible. The interesting decision is which parts families to hold, informed by the local fleet the shop serves. A cargo-bike neighbourhood and a road-racing club generate different shelves.\n\nFinally, turnaround should be judged by its tail as well as its mean. Customers remember the bike that missed the holiday, not the nine returned promptly. Percentile measures, worst-week performance, and broken-promise counts translate congestion mathematics into reputation. A design that reports only average turnaround will systematically undervalue spare capacity, senior cover, and parts stock. The simulation accordingly reports ninety-fifth percentile turnaround beside the mean for every policy.\n\nDiagnostic work deserves separate theoretical attention because it resists scheduling altogether. A fault that appears only under load, or an electronic system that fails intermittently, cannot be assigned a confident duration at intake. Senior mechanics earn their wages partly by shrinking that uncertainty faster. In design terms, diagnosis is an information purchase: bench time spent now to convert an unknown job into a schedulable one. Players should sometimes choose to diagnose today and repair tomorrow, rather than forcing every bike through a single visit.\n\nApprenticeship adds a dynamic that static skill indices hide. A junior mechanic working beside a senior on complex jobs learns faster but slows the senior's own output, a trade-off familiar from learning-curve research on cumulative experience [6]. Over several seasons, that investment can transform the roster. The game should therefore treat training as a scheduling choice with an opportunity cost, not as a menu purchase that instantly raises a number. Shops that never train eventually depend on one irreplaceable pair of hands.\n\nCustomer heterogeneity completes the theoretical picture. The courier, the commuter, the parent, the racer, and the collector value speed, price, expertise, and certainty in different proportions, and their tolerance for delay differs accordingly [5][8]. A single turnaround promise for everyone wastes the chance to segment honestly: express slots for those who truly need them, booked economy services for those who can wait, and premium diagnostic care for machines whose owners fear a comeback more than a bill."
+    },
+    {
+      "title": "Method",
+      "text": "The method is a simulation-first design protocol with five steps. First, player decisions are defined: bench count, mechanic roster and skill, appointment share, parts stocking, and price level. Second, those decisions are bundled into four archetypes spanning plausible shop identities. Third, each archetype is simulated across a ninety-day spring season, when demand rises and workshops feel peak pressure. Fourth, outcomes are compared on margin, turnaround, declined quotes, rework, satisfaction, and retention. Fifth, the comparison is converted into mechanics, interface signals, and scoring rules.\n\nEach policy is run six hundred times, giving two thousand four hundred simulated seasons. A fixed seed, 20261225, makes the experiment reproducible. Daily enquiries follow a demand process with a base of 14.5 jobs per day at the reference price, a weekend multiplier of 1.35, and a seasonal wave of eighteen percent across the ninety days. Price elasticity is 1.7, so a cheaper shop attracts materially more enquiries and a premium shop fewer. These are declared design assumptions, not measurements from a named retailer.\n\nJobs fall into three classes at intake. Forty-five percent are light work such as punctures, indexing, and safety checks, averaging 1.1 bench-hours and a 95-dollar base ticket. Thirty-seven percent are standard brake and drivetrain jobs, averaging 2.0 hours and 175 dollars. Eighteen percent are complex work, including wheel builds, hydraulic faults, and e-bike diagnostics, averaging 3.4 hours and 310 dollars. Ticket values scale with each policy's price multiplier, and parts consume thirty-four percent of ticket value.\n\nThe four archetypes differ as bundles, summarised in Table 1. Express volume fields five benches and five junior-leaning mechanics at skill 0.45, prices at 0.92 of reference, books only twenty percent of work by appointment, and stocks parts for forty-five percent of jobs. Balanced workshop uses four benches, four mechanics at skill 0.68, reference pricing, fifty-five percent appointments, and seventy percent parts coverage. Master-craft premium uses four benches but only three senior mechanics at skill 0.92, prices at 1.22, books eighty percent ahead, and covers ninety percent of parts from stock. Budget backlog uses four benches, four junior mechanics at skill 0.38, prices at 0.84, takes ten percent bookings, and stocks thirty percent of parts.\n\nEffective daily capacity is the smaller of bench-hours and skill-adjusted mechanic-hours, scaled by appointment smoothing. Each bench offers 7.4 productive hours; each mechanic offers 7.0 hours multiplied by a speed factor of 0.72 plus 0.62 times skill. Appointment share multiplies usable capacity by 0.88 plus 0.14 times the booked fraction, representing fewer idle gaps and better parts preparation. Express volume thus commands about 31.8 effective bench-hours daily, balanced workshop 28.3, master-craft premium 26.9, and budget backlog 23.9, despite the last two sharing four physical stands.\n\nJobs enter a backlog and are worked in arrival order when their parts are available. If a needed part is not in stock, the bike waits one to three days before work can proceed, lengthening turnaround without consuming bench time. Turnaround for a completed job is measured from drop-off to collection readiness, in days, including queueing, parts delay, and the repair itself. The backlog carries across days, so a disastrous Saturday still shapes the following Thursday, as it should.\n\nNot every enquiry becomes a job. When the estimated wait implied by the current backlog grows, some customers decline the quote and go elsewhere, with booked customers less likely to walk away than spontaneous enquirers. This declined-quote rate is reported separately from completed work, because a shop can protect its turnaround statistics simply by refusing everyone. Honest design accounting must show both the bikes returned and the riders turned away at the counter.\n\nComeback repairs are drawn from a rework probability that falls steeply with skill: 0.14 multiplied by one minus skill raised to the power 1.5, plus a floor of 0.008. At skill 0.38 that implies roughly 7.7 percent of jobs return; at skill 0.92, about 1.1 percent. A comeback retains only fifty-five percent of its ticket value after refunds and goodwill discounts, and consumes a further twenty-two dollars of parts. Rework is therefore a direct margin cost before its reputational effect is counted.\n\nSatisfaction is scored from zero to one hundred for each season. It falls with mean turnaround, rework rate, and declined quotes, and rises with appointment share, reflecting the control that a booked slot gives the customer [3][5]. Retention is derived from satisfaction and rework, representing households who return next season and recommend the shop. These constructs are calibrated for readable differences between policies; they are game-facing measures, not survey estimates from real riders.\n\nFinancial accounting is explicit. Revenue is the sum of completed tickets after comeback adjustments, less parts costs. Mechanics cost 155 dollars per day under express volume, 195 under balanced workshop, 262 under master-craft premium, and 145 under budget backlog, reflecting skill premia. Bench upkeep is thirty-eight dollars per stand per day, and fixed overhead is 210 dollars daily. Margin is the season remainder. Its standard deviation across repetitions shows whether a policy wins reliably or only in lucky springs.\n\nComparison criteria were fixed before outcomes were inspected. A healthy policy space needs no archetype leading on every measure. It needs a balanced option that can lead on margin without leading on speed, a premium option that remains viable through trust and low rework, a volume option whose job count does not guarantee profit, and a budget failure that players can diagnose from declined quotes and comebacks together. If one bundle had dominated, the parameters would have been revised.\n\nOne further accounting choice should be noted. End-of-season backlog is not credited as revenue, because unfinished bikes represent promises still owed rather than value earned. Express volume ended the average season with about nineteen jobs still waiting, balanced workshop about twelve, premium about three, and budget backlog about twenty-seven. That residual queue is reported in the discussion as a warning sign, since a shop can flatter one season's margin by borrowing calm from the next."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The balanced workshop earned the highest mean margin, 25,732 dollars, with a standard deviation of 2,757 dollars across the six hundred seasons. It completed 1,229 jobs, fewer than express volume, yet kept mean turnaround to 1.22 days and rework to 3.36 percent. Satisfaction reached 89.3 and retention 83.5 percent. This is the design centre of gravity: a shop that books just over half its work, stocks the common parts, and fields mechanics good enough that most jobs stay fixed.\n\nMaster-craft premium finished close behind on margin at 23,946 dollars, only 1,786 dollars or about seven percent less than the leader. Its turnaround was in a different class: 0.61 days on average, with a ninety-fifth percentile of 2.19 days. Only 3.84 percent of enquiries declined the quote, rework was 1.12 percent, satisfaction 95.5, and retention 90.9 percent. Three senior mechanics, eighty percent appointments, and ninety percent parts coverage turned a higher price into a calmer diary rather than an empty one.\n\nPremium margin per completed job was the highest at 24.50 dollars, against 20.94 for balanced workshop, 13.15 for express volume, and 8.38 for budget backlog. That ordering matters for how the game teaches business. Volume, unit margin, and trust are separate achievements. The premium shop completed only 977 jobs, roughly a fifth fewer than balanced workshop, but each job carried more value and far less comeback risk. A weekly report showing both totals would let players name the strategy they are actually running.\n\nExpress volume is the cautionary tale about confusing motion with profit. It completed the most jobs, 1,318, from five benches and five mechanics, yet earned only 17,331 dollars. Mean turnaround was 1.52 days, worse than balanced workshop despite the extra stand, and 18.89 percent of enquiries declined after hearing the wait. The binding constraint was not furniture; it was skill-adjusted capacity and the chaos of an eighty percent walk-in diary.\n\nComebacks explain much of the express shortfall. At skill 0.45, 6.51 percent of completed jobs returned, nearly double the balanced rate and almost six times the premium rate. Each comeback surrendered forty-five percent of ticket value and extra parts, while also occupying attention that new work needed. In play, the comeback tag should be visually distinct, perhaps a red ticket on a familiar bike, so the player feels the specific shame of seeing the same machine again.\n\nBudget backlog failed on almost every dimension while appearing cheap and busy. It earned 9,384 dollars, averaged 2.34-day turnaround with a ninety-fifth percentile of 3.44 days, and suffered 7.66 percent rework. Most strikingly, 40.46 percent of enquiries declined the quote once the backlog was explained. Low price at 0.84 of reference attracted demand that four junior mechanics and thin parts stock could never serve. The shop did not lack customers; it lacked the capacity to keep promises to them.\n\nThe declined-quote measure deserves emphasis because it prevents a statistical cheat. Budget backlog completed 1,119 jobs, not far below balanced workshop, and a naive dashboard might call that respectable. Only when refused enquiries are shown does the true picture emerge: two riders in five walked away. Satisfaction of 76.1 and retention of 67.9 percent confirm that the market noticed. The game should count turned-away riders at the counter as visibly as finished bikes at the door.\n\nAppointment share emerges as a quiet superpower. Balanced workshop booked fifty-five percent of work and premium eighty percent, while express and budget relied on walk-ins. Bookings smooth the Saturday surge into weekday benches, allow parts to be ordered before the bike arrives, and give customers a sense of control that protects satisfaction [2][3]. The design should nevertheless keep some unbooked capacity sacred. A commuter with a snapped gear cable needs same-day mercy, and a diary with no slack cannot offer it.\n\nParts stocking shows a similar pattern. Premium covered ninety percent of jobs from the shelf and balanced seventy percent, against forty-five and thirty percent for express and budget. Every stockout added one to three days of turnaround while the bike sat idle. In game terms, the parts shelf is a scheduling instrument disguised as inventory. Stocking decisions should be tied to the local fleet: derailleur hangers, brake pads, chains, and the specific batteries of the e-bikes the neighbourhood actually rides.\n\nSkill matching is the mechanic that connects these results to daily play. The simulation used a single skill index per roster for clarity, but the finished game should expand it into a matrix. A junior mechanic can own punctures and indexing, a mid-level colleague can take drivetrain work, and the senior diagnostician should be protected for electronic and intermittent faults. Pairing an apprentice with a senior on complex jobs could build skill over a season, at the cost of today's throughput, creating a genuine investment decision.\n\nTurnaround percentiles sharpen the story that means begin. Balanced workshop averaged 1.22 days but its ninety-fifth percentile was 3.21 days, close to express volume at 3.30. Even a well-run shop has a tail of seized components and late parts. Premium operation compressed that tail to 2.19 days through senior diagnosis and shelf coverage. The interface should therefore show the promise-keeping rate and the worst current waits, not only a comforting average.\n\nVariability across seasons also differs by policy. Margin standard deviation was 4,167 dollars for premium, larger than balanced workshop at 2,757 or express at 2,806, because senior wages are fixed while high-price demand fluctuates. Budget backlog varied least, at 1,287 dollars, but around a poor mean. Risk is thus part of identity: premium play is a bet on reputation sustaining demand, while balanced play is steadier. Events such as a new cycle lane opening nearby could reward either bet in different seasons.\n\nThese outcomes align with the service literature in playable form. Appointment smoothing and perceived control protected satisfaction where bookings were common [3][5]. Queue fairness mattered where declined quotes were high, because riders could see an unmanaged backlog and judged the shop accordingly [4]. Satisfaction and retention moved together, consistent with evidence that perceived quality and value drive loyalty [8][9]. The simulation does not prove those theories; it shows they can be encoded as mechanics a player can feel.\n\nMechanically, the weekly loop can be built around five decisions. Before the week, the player sets the appointment share, rosters mechanics to benches and job classes, orders parts, chooses a price posture, and protects express slots for emergencies. During the week, arrivals, discoveries at inspection, and stockouts disturb the plan. The player triages: reassign a complex job to the senior, offer a loaner, phone a customer about extra work, or decline a job honestly rather than queue it hopelessly.\n\nInterface signals should privilege the backlog's age structure. A bench row coloured by days waiting, a diary showing booked against walk-in load, and a shelf warning for parts families running low would make congestion legible at a glance. A forecast for the coming weekend, driven by weather and local events such as a sportive, would let players roster ahead. Forecasting turns scheduling theory into planning pleasure rather than post-mortem blame.\n\nScoring must resist rewarding job count alone. If the game ranked shops by completed repairs, express volume would look like the winner while earning a third less than balanced workshop. A better score combines margin, turnaround promise-keeping, rework, satisfaction, and retention across multiple seasons, so that trust compounds into future demand. Under such scoring, premium craft can win in affluent or commuter districts, balanced operation is the robust default, and budget backlog is a trap the player learns to escape.\n\nSeveral tuning risks remain. Price elasticity of 1.7 may be gentle for a district with many competing shops, which would punish premium pricing harder. Rework costs may understate the true damage when a comeback involves a safety-critical brake. Satisfaction weights are design choices awaiting playtesting, particularly the credit given to appointments. The model also omits retail sales, bike fitting, and winter storage, all real revenue lines. Those omissions are acceptable for a first playable workshop, provided the game never claims to predict a real business.\n\nThe strongest finding is the shape of the trade-off surface. Balanced workshop leads on margin at 25,732 dollars with 1.22-day turnaround. Premium craft sacrifices seven percent of margin for half the turnaround and a third of the rework. Express volume completes the most jobs and earns a third less than the leader. Budget backlog turns away two enquiries in five. Four recognisable shops, four different lessons, and no free lunch: that is a landscape worth playing.\n\nThe end-of-season backlog reinforces the ranking. Premium operation closed with roughly three bikes still waiting, balanced workshop with twelve, express volume with nineteen, and budget backlog with twenty-seven. A player inheriting that final queue into the next season would start already behind, with customers whose patience was spent before the new diary opened. Carrying the backlog across seasons, rather than resetting it, would make short-term overbooking visibly expensive.\n\nA worked Saturday shows how these numbers feel in play. Rain clears at nine, and by ten the counter holds a courier with a broken spoke, a parent whose cargo bike brake lever pulls to the bar, and three booked services already on stands. The player must protect the booked promises, decide whether the courier takes the express slot, and phone the parent about a loaner. No single answer is correct every week, which is exactly why the diary, the skill matrix, and the parts shelf must be readable at a glance.\n\nDistrict identity could further differentiate strategies in a full game. A university quarter rewards cheap, fast puncture repair and forgives rough edges; a commuter suburb rewards certainty and early collection; a racing town rewards senior expertise in race week and tolerates premium pricing. The four archetypes tested here would then find different homes rather than competing on one universal ladder. That variety protects replayability far better than a single optimal build."
+    },
+    {
+      "title": "Conclusion",
+      "text": "This study set out to design a bike shop management game around repair bench scheduling, mechanic skill, and customer turnaround. The simulation shows that those elements cannot be tuned independently. Bench count sets a ceiling, skill decides how much of that ceiling is real, appointments decide whether demand arrives in a shape the benches can absorb, and parts stock decides whether a started job can finish. Price, meanwhile, governs how many riders ask for a promise in the first place.\n\nThe balanced workshop is the recommended default campaign. It earned 25,732 dollars, returned bikes in 1.22 days on average, held rework to 3.36 percent, and retained 83.5 percent of customers. Starting from balance teaches every trade-off in its clearest form. From there, a player can drift toward premium craft, gamble on express volume, or discover why cheap and overwhelmed is not a strategy but a slow leak of reputation.\n\nMaster-craft premium defines the aspirational boundary. Turnaround of 0.61 days, rework of 1.12 percent, satisfaction of 95.5, and retention of 90.9 percent describe the shop riders recommend without hesitation. Its margin of 23,946 dollars proves that senior wages and deep parts stock can pay when pricing and appointments support them. Where commuters, racers, or e-bike owners value certainty, premium craft should be able to win outright under multi-season scoring.\n\nExpress volume and budget backlog define two distinct failure modes. Express finished 1,318 jobs yet earned only 17,331 dollars, because junior skill produced 6.51 percent comebacks and a walk-in diary wasted its fifth bench. Budget backlog earned 9,384 dollars while declining 40.46 percent of enquiries, showing that a low price without capacity is not generosity. Players who watch those failures unfold in their own workshop will remember the lessons longer than any tutorial could teach.\n\nFuture work should playtest the weekly decision loop and calibrate elasticity, rework costs, and satisfaction weights against player behaviour. The single skill index should become a matrix across drivetrain, braking, wheels, electronics, and diagnostics, with training and apprentice pairing. Loaner bikes, rush slots with visible fairness rules, and proactive customer updates deserve explicit mechanics, since each protects trust through a different channel. Seasonal events, from spring surge to winter quiet, should disturb settled rosters.\n\nThe final recommendation is simple to state and rich to play. Score margin, turnaround, rework, satisfaction, and retention together. Show the age of the backlog and the tail of waiting, not only averages. Let benches, skill, appointments, parts, and price interact where the player can see them. Then a small workshop becomes what it truly is: a scheduling system, a craft business, and a promise made to every rider who leaves a bike at the counter.\n\nThe contribution can be stated as a tuning result rather than a slogan. Four workshop policies were simulated for ninety days, six hundred times each, under one declared seed. Balanced operation led on margin, premium craft nearly matched it with far faster and cleaner work, express volume won job count while losing money relative to both, and budget backlog collapsed under its own demand. Those relationships, not the exact dollar values, are what the finished game must preserve through playtesting.\n\nThere is also a quieter lesson about what management games can teach. Players rarely remember a paragraph about queueing or quality costs. They remember the Saturday when every stand held a bike awaiting parts, the senior mechanic who saved a race weekend, and the customer who never returned after a comeback. By coupling bench scheduling, skill, and turnaround in one readable system, the bike shop turns those memories into understanding, one repaired bicycle at a time.\n\nFor the player, the deepest satisfaction this design offers is not a full bench row but a calm one: booked work arriving as expected, parts already on the shelf, the senior mechanic reserved for the fault only she can find, and customers collecting bikes on the day promised. That calm is earned through scheduling discipline rather than purchased as an upgrade. A game that makes calm feel like an achievement, in a trade where chaos is always available, will have taught something true.\n\nThe workshop also offers a humane scale for management play. Every decision touches a named rider and a particular machine, yet the system beneath remains rich enough for seasons of experimentation. Bench scheduling, mechanic skill, and turnaround together form a complete management problem in miniature: capacity, capability, and promise. Designing that miniature honestly is the contribution of this paper, and the standard the finished game should be judged against."
+    }
+  ],
+  "slug": "repair-bench-scheduling-mechanic-skill-turnaround-bike-shop-management-game-design",
+  "tables": [
+    {
+      "caption": "Table 1. Workshop policy archetypes simulated over a ninety-day spring season",
+      "rows": [
+        [
+          "Policy",
+          "Benches",
+          "Mechanics",
+          "Skill index",
+          "Price multiplier",
+          "Appointment share",
+          "Parts coverage",
+          "Effective bench-hours/day"
+        ],
+        [
+          "Express volume",
+          "5",
+          "5",
+          "0.45",
+          "0.92",
+          "0.20",
+          "0.45",
+          "31.8"
+        ],
+        [
+          "Balanced workshop",
+          "4",
+          "4",
+          "0.68",
+          "1.00",
+          "0.55",
+          "0.70",
+          "28.3"
+        ],
+        [
+          "Master-craft premium",
+          "4",
+          "3",
+          "0.92",
+          "1.22",
+          "0.80",
+          "0.90",
+          "26.9"
+        ],
+        [
+          "Budget backlog",
+          "4",
+          "4",
+          "0.38",
+          "0.84",
+          "0.10",
+          "0.30",
+          "23.9"
+        ]
+      ],
+      "source": "Author simulation design, seed 20261225"
+    },
+    {
+      "caption": "Table 2. Monte Carlo outcomes by policy, mean of 600 repetitions",
+      "rows": [
+        [
+          "Policy",
+          "Margin ($)",
+          "Mean turnaround (days)",
+          "P95 turnaround (days)",
+          "Jobs completed",
+          "Declined quotes (%)",
+          "Rework (%)",
+          "Satisfaction"
+        ],
+        [
+          "Express volume",
+          "17331",
+          "1.52",
+          "3.30",
+          "1318",
+          "18.89",
+          "6.51",
+          "83.7"
+        ],
+        [
+          "Balanced workshop",
+          "25732",
+          "1.22",
+          "3.21",
+          "1229",
+          "13.40",
+          "3.36",
+          "89.3"
+        ],
+        [
+          "Master-craft premium",
+          "23946",
+          "0.61",
+          "2.19",
+          "977",
+          "3.84",
+          "1.12",
+          "95.5"
+        ],
+        [
+          "Budget backlog",
+          "9384",
+          "2.34",
+          "3.44",
+          "1119",
+          "40.46",
+          "7.66",
+          "76.1"
+        ]
+      ],
+      "source": "Author simulation, seed 20261225"
+    },
+    {
+      "caption": "Table 3. Design mechanisms linking evidence to player decisions",
+      "rows": [
+        [
+          "Mechanism",
+          "Evidence signal",
+          "Player decision",
+          "Failure mode if ignored"
+        ],
+        [
+          "Appointment diary",
+          "Booked slots smooth variable arrivals",
+          "Set booked share, protect emergency slots",
+          "Saturday surge and idle Tuesdays"
+        ],
+        [
+          "Skill matrix",
+          "Experience improves task performance unevenly",
+          "Match mechanics to fault classes, train apprentices",
+          "Comebacks on complex jobs"
+        ],
+        [
+          "Parts shelf",
+          "Stockouts stall started work",
+          "Stock parts for the local fleet",
+          "Bikes waiting idle for small components"
+        ],
+        [
+          "Backlog age display",
+          "Waiting judgement depends on fairness and updates",
+          "Triage, loaners, proactive messages",
+          "Silent delay and lost retention"
+        ],
+        [
+          "Multi-season scoring",
+          "Satisfaction and quality drive loyalty",
+          "Balance margin against trust",
+          "Job-count chasing that destroys reputation"
+        ]
+      ],
+      "source": "Author synthesis of cited scheduling, service quality, and game-design literature"
+    }
+  ],
+  "title": "The right hands on the right bike: repair bench scheduling, mechanic skill and turnaround in a bike shop management game"
+}

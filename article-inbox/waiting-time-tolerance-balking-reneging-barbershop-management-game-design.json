@@ -1,0 +1,305 @@
+{
+  "abstract": "Objective: This article examines how a barbershop management game should model waiting-time tolerance, balking and reneging, and how queue visibility and a quoted wait change who joins, who leaves and who pays. Method: An original Monte Carlo discrete-event simulation with fixed seed 20261253 compared five information policies over 3,000 simulated days with four barbers, a nine-hour day and about 96.9 potential customers daily: a hidden queue with no quote, a visible queue with no quote, an honest quoted wait, a quote padded by 30 percent, and an honest quote with a virtual queue and callback. Results: The hidden queue served 82.4 customers and earned 2,119.3 currency units, but 14.1 customers reneged daily after joining. Visibility cut reneging to 1.4 while raising balking to 13.9 and lowering profit to 2,102.9. The honest quote served 82.4, kept reneging at 0.6 and earned the most, 2,140.2. Padding produced the happiest served customers, satisfaction 87.0 and tips of 4.96, yet served only 80.8. The virtual queue reduced balking to 11.1 but lost 3.5 called customers to no-shows. Conclusion: Information does not remove impatience; it moves the exit earlier, where it is cheaper, and a game should price honesty, padding and callback freedom against the customers each one turns away.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Waiting-time tolerance, balking and reneging in barbershop management games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the queue-information simulation, analysed the five information policies and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given.",
+    "ethics": "No human participants, animals or personal data were involved in this study.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Expected wait: W = max(0, waiting + 1 - free chairs) x 24 / 4, in minutes, from the bench count, free chairs, median service time and four barbers.",
+    "Tolerance: T is lognormal with median 38 minutes and logarithmic standard deviation 0.55; loyal regulars, 35 percent of arrivals, have tolerance multiplied by 1.35.",
+    "Balking: a customer joins only if the perceived wait or quote is at most k x T, with k = 1.00 for visibility, 1.10 for a quoted wait and 1.38 for a virtual queue.",
+    "Reneging: a seated customer leaves when elapsed waiting exceeds T under no quote, or max(1.18T, quote) under an honest quote, 1.10 under padding and 1.55 under a virtual queue.",
+    "Quote: honest quote Q = W; padded quote Q = 1.30W; quote error is realised wait minus Q, averaging -1.6 minutes honest and -5.7 minutes padded.",
+    "Profit: daily profit = served x (32 + tip - 2) - 3 x compensations - 700 fixed cost, with tip falling 0.09 per minute waited and rising 0.8 when the wait beats 85 percent of the quote."
+  ],
+  "keywords": [
+    "barbershop management games",
+    "waiting-time tolerance",
+    "balking and reneging",
+    "quoted wait",
+    "queue visibility"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T16:50:00Z",
+  "references": [
+    {
+      "authors": "Naor, P.",
+      "database": "jstor",
+      "source": "Econometrica",
+      "source_site": "jstor.org",
+      "title": "The regulation of queue size by levying tolls",
+      "url": "https://doi.org/10.2307/1909200",
+      "year": 1969
+    },
+    {
+      "authors": "Hassin, R.; Haviv, M.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "To Queue or Not to Queue: Equilibrium Behavior in Queueing Systems",
+      "url": "https://doi.org/10.1007/978-1-4615-0359-0",
+      "year": 2003
+    },
+    {
+      "authors": "Whitt, W.",
+      "database": "informs",
+      "source": "Management Science",
+      "source_site": "pubsonline.informs.org",
+      "title": "Improving service by informing customers about anticipated delays",
+      "url": "https://doi.org/10.1287/mnsc.45.2.192",
+      "year": 1999
+    },
+    {
+      "authors": "Zohar, E.; Mandelbaum, A.; Shimkin, N.",
+      "database": "informs",
+      "source": "Management Science",
+      "source_site": "pubsonline.informs.org",
+      "title": "Adaptive behavior of impatient customers in tele-queues: theory and empirical support",
+      "url": "https://doi.org/10.1287/mnsc.48.4.566.211",
+      "year": 2002
+    },
+    {
+      "authors": "Guo, P.; Zipkin, P.",
+      "database": "informs",
+      "source": "Management Science",
+      "source_site": "pubsonline.informs.org",
+      "title": "Analysis and comparison of queues with different levels of delay information",
+      "url": "https://doi.org/10.1287/mnsc.1060.0686",
+      "year": 2007
+    },
+    {
+      "authors": "Xu, S. H.; Gao, L.; Ou, J.",
+      "database": "informs",
+      "source": "Management Science",
+      "source_site": "pubsonline.informs.org",
+      "title": "Service performance analysis and improvement for a ticket queue with balking customers",
+      "url": "https://doi.org/10.1287/mnsc.1060.0660",
+      "year": 2007
+    },
+    {
+      "authors": "Armony, M.; Shimkin, N.; Whitt, W.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "The impact of delay announcements in many-server queues with abandonment",
+      "url": "https://doi.org/10.1287/opre.1080.0533",
+      "year": 2009
+    },
+    {
+      "authors": "Jouini, O.; Aksin, Z.; Dallery, Y.",
+      "database": "informs",
+      "source": "Manufacturing and Service Operations Management",
+      "source_site": "pubsonline.informs.org",
+      "title": "Call centers with delay information: models and insights",
+      "url": "https://doi.org/10.1287/msom.1110.0339",
+      "year": 2011
+    },
+    {
+      "authors": "Yu, Q.; Allon, G.; Bassamboo, A.",
+      "database": "informs",
+      "source": "Management Science",
+      "source_site": "pubsonline.informs.org",
+      "title": "The reference effect of delay announcements: a field experiment",
+      "url": "https://doi.org/10.1287/mnsc.2020.3870",
+      "year": 2021
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "routledge.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://doi.org/10.1201/9780429275217",
+      "year": 2019
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A formal approach to game design and game research",
+      "url": "https://www.aaai.org/Papers/Workshops/2004/WS-04-04/WS04-04-001.pdf",
+      "year": 2004
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A barbershop queue is a small drama with a visible cast. A customer pushes open the door, counts the heads on the bench, glances at the chairs, and decides in a few seconds whether the haircut is worth the wait. Some sit down. Some ask how long it will take and leave when they hear the answer. Some sit, check a phone twice, stand up after twenty minutes and walk out with the haircut undone and the bench space wasted. A management game that models only chairs, prices and cutting speed misses this drama entirely, because the queue is not a passive reservoir of demand. It is a sequence of decisions made under uncertainty by people whose tolerance differs, and the information the shop gives them changes the decisions themselves.\n\nThe problem addressed in this article is therefore an information-design problem disguised as a staffing problem. When a game shows no queue and quotes no wait, customers join optimistically and renege later, after occupying the bench and the player's attention. When the queue is visible, impatient customers balk at the door, which feels like lost sales even though many of them would have left anyway. When the shop quotes a wait, the quote becomes a promise: an honest quote sorts customers by tolerance before they sit, a padded quote buys delight at the price of extra balking, and a virtual queue lets people leave the premises while keeping a place, at the price of no-shows when their turn arrives. Each policy moves the same impatience to a different point in the visit, and the points are not equally expensive.\n\nQueueing theory has studied this sorting for more than half a century. Naor showed that customers deciding whether to join an observable queue weigh their own reward against their own waiting cost, which need not match the interest of the system as a whole [1]. The equilibrium view of joining decisions, developed at length by Hassin and Haviv, treats balking and reneging as rational responses to the information available at the moment of choice [2]. Whitt argued that simply informing customers about anticipated delays can improve service, because the customers who leave early are largely those who would have abandoned later [3]. For a game designer, these results carry a warning and an opportunity. The warning is that hiding the queue does not create patience. The opportunity is that the quote itself is a playable lever, as real as price or staffing.\n\nThis article contributes a concrete, reproducible model of that lever for barbershop management games. It defines waiting-time tolerance as a heterogeneous customer trait, separates balking at arrival from reneging after joining, and compares five information policies in an original Monte Carlo simulation: a hidden queue, a visible queue, an honest quoted wait, a padded quote and a virtual queue with callback. The contribution is not the claim that one policy always wins. It is a set of measured trade-offs, expressed in served customers, reneging, tips, satisfaction and profit, together with design rules for feedback, thresholds and difficulty that a developer can implement directly. The results show that the honest quote earns the most in the simulated shop, that padding is a satisfaction strategy rather than a throughput strategy, and that the virtual queue only pays when its no-show cost is controlled.\n\nThe barbershop is a deliberate choice of setting. Haircuts are long enough that waiting matters, short enough that a day contains many decisions, and personal enough that a quoted wait feels like a promise made by a named barber rather than a call-centre recording. Walk-in trade also makes the queue physically visible in a way that a telephone queue is not, so the designer must decide what the player and the customer can each see. Those decisions map cleanly onto interface elements: the bench on screen, the number on the door sign, the text message that calls a customer back. A model that gets the incentives right in this setting transfers to clinics, repair counters, food trucks and any other management game where people wait in line for a scarce pair of hands.\n\nThe rest of the article is organised as follows. The Theoretical Background reviews balking, reneging, delay announcements and queue visibility, and translates them into game-design terms. The Method section states the simulation in full, including arrival patterns, tolerance distributions, the exact information each policy reveals and the accounting that turns waits into profit. Development and Discussion reports the results policy by policy, explains why the exits move rather than disappear, and derives implementation rules for quotes, padding, callbacks, feedback and progression. The Conclusion summarises what a designer should build first and what to tune later.\n\nThere is also a fairness question hiding inside the arithmetic. A queue feels fair when the order is visible, the estimate is honest and the same rule applies to the regular and the stranger. It feels rigged when a later arrival is seated first, when the quoted ten minutes quietly becomes forty, or when the bench is hidden so that nobody can judge the wait for themselves. Management games usually reward efficiency and punish waste, but a barbershop also trades in trust, and trust is exactly what a broken quote spends. Modelling tolerance, balking and reneging lets the designer put a price on that trust instead of treating it as flavour text. The player who pads every quote, hides every bench or overbooks every callback should see the consequence in who returns next week, not only in who paid today. That longer shadow is what turns a queue mechanic into a business strategy, and it is why the information policy deserves the same design attention as pricing, staffing and the quality of the cut itself."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Balking and reneging are two different exits, and a game should never merge them into a single abandonment counter. Balking is the decision at the door: the customer sees or hears something, estimates the wait, and does not join. Reneging is the decision on the bench: the customer has already invested time, and leaves when the elapsed wait, the uncertainty or a broken expectation exceeds what remains of their tolerance. The distinction matters because the costs differ. A balking customer costs the shop a possible sale and nothing else; the bench, the barber and the other customers are untouched. A reneging customer has occupied waiting space, distorted the apparent queue for everyone who arrived later, and leaves with a story about wasted time. In Naor's observable-queue model, joining decisions respond to the queue length the customer can see [1], while in unobservable settings the same customer must guess, and the guess is usually optimistic at the door and pessimistic on the bench [2].\n\nWaiting-time tolerance is the trait that drives both exits, and it is heterogeneous in ways a game can use. Some customers are loyal regulars who treat the bench as part of the ritual; some are fitting a haircut between errands and have a hard deadline; some simply dislike uncertainty more than delay itself. Empirical work on impatient customers in tele-queues found that patience adapts to expected waiting time, so the same person tolerates a long wait they were warned about better than a shorter wait that surprises them [4]. That finding is the theoretical heart of the quoted wait. A quote does not shorten the queue. It converts an unknown wait into a known one, and known waits are tolerated longer, planned around and judged more fairly when they end. A game that models tolerance as a single fixed number for every customer throws away both the sorting effect and the expectation effect, and with them most of the interesting decisions.\n\nDelay information has been compared at several levels of detail. Guo and Zipkin analysed queues where customers receive different amounts of delay information and showed that more information generally improves the match between who waits and who should wait [5]. Xu, Gao and Ou studied ticket queues, where a customer knows a number but not a time, and found that adding an expected-wait estimate raised performance toward that of a physical queue [6]. The barbershop sits between these cases. A visible bench is like a ticket number: it shows position without converting position into minutes, and customers must guess how fast chairs turn over. A quoted wait performs that conversion for them. The conversion is exactly where design lives, because the shop chooses the conversion factor, and can choose it honestly, cautiously or strategically.\n\nAnnouncements also change behaviour after joining, not only at arrival. Armony, Shimkin and Whitt showed that delay announcements in many-server queues with abandonment can reduce the delays of served customers without much reducing the number served, largely by inducing the most impatient customers to leave early or not join [7]. Jouini, Aksin and Dallery added the reneging response to a broken announcement: customers who stay after hearing a quote are more likely to leave when the realised wait exceeds what was announced [8]. A quote is therefore a commitment device. It buys tolerance in advance and charges interest when it is wrong. Games often model promises only as satisfaction bonuses, but the queueing literature suggests the sharper mechanic: the quote extends the deadline, and exceeding the quote by a margin triggers compensation, complaint or departure.\n\nPadding is the strategic version of that commitment. Quoting longer than the expected wait makes the realised wait feel like a pleasant surprise, and Work on delay announcements shows that what is announced, and when, is a genuine control variable rather than a reporting duty, and that customers judge the realised wait against the announcement as a reference point [9]. Padding trades balking for delight: more customers refuse at the door, but those who stay are rarely disappointed, tip better and remember the shop kindly. Whether that trade pays depends on how much demand the shop can afford to refuse, which depends on utilisation. A shop with empty chairs should never pad, because every balked customer is a lost sale with no queue benefit. A shop turning people away anyway can pad almost for free, because the customers it scares off were surplus. This dependence on load is what makes padding a good game lever: the right answer changes with the state of the business, so the player must read the day rather than memorise a setting.\n\nThe virtual queue changes the meaning of waiting rather than its length. If customers can leave, run an errand and be called back, the subjective cost of a thirty-minute wait falls, so tolerance effectively rises and fewer people balk. The cost appears at the other end: some called customers do not return, or return late, and a chair stands idle while the next customer is summoned. Ticket-queue research already hints at this exchange, since detaching the customer from the physical line weakens the commitment that physical presence creates [6]. In game terms the virtual queue is an upgrade with a failure mode, which is the best kind: it should feel powerful, it should sometimes strand a chair, and the player should be able to mitigate the failure with confirmation messages, grace periods or overbooking the callback list.\n\nVisibility itself is a design variable separate from quoting. A hidden queue, where arrivals cannot see how many are waiting, produces optimistic joining and late reneging. A visible queue produces informed balking and calmer benches. Neither is simply better; they distribute disappointment differently. Visibility also affects the player, not only the simulated customer. In the language of game design, the bench is part of the interface: it tells the player where the bottleneck is before any statistic does [10]. Schell's lenses remind designers that feedback must be readable at the speed of play [11], and the MDA framework separates the mechanics of tolerance from the dynamics of sorting and the aesthetics of a shop that feels fair or chaotic [12]. A queue the player can see but the customer cannot, or the reverse, creates dramatic irony that a management game can exploit, provided the rules stay legible.\n\nThree design principles follow from the literature before any simulation is run. First, model tolerance as a distribution with a loyal segment, not a constant, so that information has someone to sort. Second, treat the quote as a promise with an error term, so that honesty, padding and broken promises are distinct states with distinct consequences. Third, charge each exit its real cost: balking loses a sale, reneging loses a sale plus bench time and goodwill, and a callback no-show loses chair minutes, which are the scarcest resource in the shop. The simulation in the next section implements exactly these principles and measures which information policy a player should prefer, and when.\n\nRecent field evidence strengthens the reference-point reading of a quote. Yu, Allon and Bassamboo found that customers respond to delay announcements as reference points and are loss averse in time, so an announced wait changes behaviour beyond simply informing it [9]. For a game, that suggests the quote should anchor satisfaction, not merely gate entry: beating the quote feels like a gain, missing it feels like a loss of similar size felt more strongly. The satisfaction and tip rules in this article encode that asymmetry in a simple form, with a bonus for beating the quote and a larger penalty for exceeding it. Designers can sharpen the effect by showing the customer a small countdown or a position marker, which makes the reference point continuously visible and therefore continuously judged.\n\nA second theoretical distinction is between tolerance for waiting and tolerance for uncertainty. Two customers may both accept a certain thirty minutes, yet one accepts a wait described as ten to fifty minutes while the other walks away. The visible bench mainly reduces uncertainty about position; the quote reduces uncertainty about duration; the virtual queue reduces the cost of the duration itself. These are different goods, sold to different customers, and a mature game can price them separately through receptionist skill, signage, an app subscription or a premium chair. Keeping the three goods distinct in the model prevents the common design error of a single comfort stat that rises with every upgrade and teaches the player nothing about which upgrade mattered."
+    },
+    {
+      "title": "Method",
+      "text": "The study is an original Monte Carlo discrete-event simulation written for this article. It models one barbershop over 3,000 independent days per policy, with a fixed random seed of 20261253 so that every number can be reproduced from the parameters stated here. The same seed restarts the random stream for each policy, which means the five policies face the same sequence of arrival times, tolerances and service durations; differences in outcomes come from the information policy, not from luck. No external dataset was used, and no parameter was fitted to a real shop. The aim is a transparent design model whose behaviour can be inspected, not a forecast for any particular business.\n\nThe shop has four barbers and a nine-hour trading day of 540 minutes. Potential customers arrive as an inhomogeneous Poisson process whose rate rises to a late-morning peak and a second afternoon peak, producing about 96.9 potential customers per day. That demand deliberately exceeds comfortable capacity: a haircut takes a lognormally distributed time with a median of 24 minutes, truncated between 12 and 48 minutes, so four barbers can serve roughly ninety customers in a day if chairs never idle. The shop is therefore busy enough for queues to form and for information to matter, but not so overloaded that every policy collapses into the same backlog. Service is first come, first served, and a customer who is still waiting at the end of the arrival period is served if their tolerance has not expired, which keeps the comparison focused on information rather than closing-time rules.\n\nEach potential customer draws a waiting-time tolerance from a lognormal distribution with a median of 38 minutes and a logarithmic standard deviation of 0.55, so a quarter of customers tolerate under about 26 minutes and a quarter tolerate over about 55. Thirty-five percent of customers are loyal regulars whose tolerance is multiplied by 1.35. Tolerance is the customer's private trait: the shop never observes it directly, and the player of the eventual game would see only its consequences in balking, reneging, tips and satisfaction. The expected wait facing a new arrival is computed from the state of the shop as the number of customers already waiting, adjusted for free chairs, multiplied by the 24-minute median service time and divided by the four barbers. This is the estimate a competent receptionist would make from the bench and the chairs, and it is the raw material from which each policy builds what the customer perceives.\n\nThe five policies differ only in perception and commitment. Under the hidden queue, arrivals cannot see the bench and are quoted nothing, so each perceives an optimistic nine-minute wait and joins unless even that exceeds tolerance; once seated, they renege when elapsed waiting passes their tolerance. Under the visible queue, arrivals perceive the expected wait computed from the bench but receive no quote, so they balk when the expected wait exceeds tolerance and renege on the same deadline as before. Under the honest quoted wait, the shop quotes the expected wait, customers accept a quote up to 1.10 times their tolerance because a known wait is easier to plan around, and their reneging deadline extends to 1.18 times tolerance or the quote, whichever is larger. Under the padded quote, the shop quotes 1.30 times the expected wait, acceptance uses the same 1.10 certainty premium, and the deadline extends by a factor of 1.10. Under the virtual queue, the quote is honest, customers may leave the premises, acceptance rises to 1.38 times tolerance and the deadline to 1.55 times, but four percent of called customers fail to return and their chair idles for three minutes while the next customer is summoned.\n\nMoney and satisfaction are accounted per served customer. A haircut costs 32 currency units. The tip starts at 5.2, falls by 0.09 per minute waited, rises by 1.2 for loyal regulars, and rises by 0.8 when the realised wait beats 85 percent of the quote, which is the delight bonus that padding tries to buy. Variable cost is 2 per served customer. If the realised wait exceeds the quote by more than 15 minutes, the shop pays 3 in compensation, such as a free product, which prices a broken promise. Daily fixed cost is 700, covering four barbers and rent allocation, and profit is revenue plus tips minus variable cost, compensation and fixed cost. Satisfaction for a served customer starts at 92, falls by 0.75 per minute waited, gains 6 when the wait meets the quote, loses 8 when it exceeds the quote, and gains 4 under the virtual queue for the freedom to leave. These weights are design choices, stated so they can be challenged and retuned; the qualitative trade-offs do not depend on their exact values.\n\nThe recorded outcomes are potential customers, balked customers, reneged customers including callback no-shows, served customers, mean wait of served customers, mean tip, mean satisfaction, mean quote error defined as realised minus quoted wait, compensations per day and daily profit. Reporting balking and reneging separately is essential, because the central hypothesis is that information moves exits from the bench to the door rather than abolishing them. A policy that merely converted reneging into balking one for one would still be valuable, since a door exit is cheaper than a bench exit, and the accounting is built to reveal that value. The next section reports the five policies in that spirit.\n\nThe procedure followed a fixed protocol in five steps, so that the comparison criteria were set before any results were seen. First, the sample of potential customers for a day was generated once from the arrival, tolerance and service distributions described above. Second, each information policy was applied to that same sample, changing only perception, acceptance and reneging deadlines. Third, the discrete-event analysis advanced arrivals, service completions and reneging deadlines in chronological order. Fourth, outcomes were recorded per day and averaged over the 3,000 days. Fifth, policies were compared on the pre-stated criteria of served customers, balking, reneging, profit and satisfaction, with no policy excluded after the fact. This selection of criteria reflects the design question: a policy that wins profit by silently destroying satisfaction, or wins satisfaction by refusing everyone, should be visible as such in the data rather than hidden inside a single score.\n\nTwo modelling choices deserve explicit defence because a reviewer of the game design might challenge them. The certainty premium that lets a quoted wait be accepted up to 1.10 times tolerance, and the deadline extension to 1.18 times tolerance under an honest quote, encode the adaptive-patience finding that expected waits are tolerated longer than surprising ones [4]. The magnitudes are modest by design; doubling them would make quoting dominate trivially, while removing them would make a quote merely a visible bench with numbers attached. Similarly, the four percent callback no-show rate is large enough to matter at roughly ninety arrivals a day and small enough that the virtual queue remains attractive, which is the balance a playable upgrade needs. Both parameters are exposed in the Method precisely so that a designer with different playtest data can retune them and rerun the comparison under the same protocol."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The headline result is that impatience does not disappear under any policy; it changes address. With a hidden queue, almost nobody balks, just 0.3 customers per day, because arrivals cannot see what they are joining. The bill arrives later: 14.1 customers per day renege from the bench, 14.6 percent of everyone who joined, after waiting an average of about 24 minutes for nothing. The shop still serves 82.4 customers and earns 2,119.3 currency units, which looks respectable until the reneging is read as fourteen daily stories about a shop that wasted people's time. A game that hid the queue and reported only profit would teach the player that opacity works. A game that shows the bench emptying in frustration teaches the truer lesson, and the simulation gives the designer the numbers to price that frustration through reputation, repeat visits or review scores.\n\nMaking the queue visible, with no quote at all, moves the exit to the door almost exactly as the literature predicts [3][7]. Balking rises to 13.9 per day while reneging collapses to 1.4, and served customers fall only slightly, to 81.6, because most of the new balkers are customers who would have reneged or displaced someone more patient. Mean wait for served customers drops from 16.1 to 14.2 minutes and satisfaction rises from 79.9 to 81.3. Yet profit falls to 2,102.9, the lowest of the five policies, because the shop now refuses some customers it could have served and gains no promise-keeping bonus in return. Visibility alone is honest but unrewarded. In design terms, showing the bench without giving the player a quoting tool creates the feeling of losing sales at the door, which players will read as punishment unless the game also credits the calmer bench and the shorter waits.\n\nThe honest quoted wait is the best earner in the simulation, and the mechanism is sorting plus commitment. Balking is 13.8 per day, nearly the same as the visible queue, but reneging falls further to 0.6 and served customers recover to 82.4, matching the hidden queue without its bench drama. Profit reaches 2,140.2, about 21 units above the hidden queue and 37 above visibility alone, with mean tip rising to 4.45 and satisfaction to 81.8. The mean quote error is minus 1.6 minutes, meaning realised waits run slightly shorter than quoted, because some customers ahead renege or finish faster than the median-based estimate. Compensation for a wait exceeding the quote by more than 15 minutes is rare, 0.1 per day, so the promise is usually kept. The design reading is that a quote converts the visible bench from a warning into a contract: customers who accept have self-selected for tolerance, and the deadline extension for a known wait keeps them seated through the variance of service times.\n\nPadding the quote by 30 percent produces the most satisfied customers and the clearest warning against optimising satisfaction alone. Balking rises to 15.8 per day, reneging nearly vanishes at 0.2, and served customers fall to 80.8. Those who stay wait only 12.8 minutes on average against quotes averaging 5.7 minutes longer than reality, so satisfaction reaches 87.0, the highest of any policy, and tips reach 4.96. Profit, however, is 2,126.4, below the honest quote, because roughly one and a half served customers per day are traded for delight that tips only partly repay. Padding is therefore a reputation strategy, not a throughput strategy. It belongs in a game as a lever for review scores, loyalty growth or premium positioning, and it should become more attractive exactly when demand exceeds capacity, because then the balked customers are surplus rather than lost. A designer who makes padding strictly profitable has mispriced balking; a designer who makes it strictly foolish has removed a real strategic choice that service businesses genuinely debate [9].\n\nThe virtual queue tells the opposite story: freedom attracts customers and then strands chairs. Balking falls to 11.1 per day, the lowest of any informed policy, because leaving the premises makes a long wait cheap to accept. But 3.5 called customers per day never return, each idling a chair for three minutes, so served customers are 82.3 rather than the higher figure the reduced balking promises, mean wait for the served rises to 18.8 minutes as the queue effectively lengthens, and profit is 2,115.2 despite satisfaction of 83.6. The mechanic is working as designed: the upgrade is powerful, its failure mode is legible, and the player's counterplay is obvious once seen. Confirmation messages that cut the no-show rate, a grace period after which the next customer is called, or deliberately overbooking the callback list during peaks would each convert part of that stranded-chair cost back into served customers. Without such counterplay the virtual queue is a trap; with it, it becomes the most interesting system in the shop.\n\nSeveral implementation rules follow. First, show the player three counters separately: balked at the door, reneged from the bench and no-shows at callback. Merging them hides the very trade-off the player is managing, and the simulation shows the counters move in opposite directions under every policy change. Second, quote in ranges or rounded minutes rather than false precision, and update the quote when a chair frees unexpectedly; the minus 1.6 minute average error of the honest quote is small, but individual errors are what trigger the compensation rule and the satisfaction penalty. Third, make tolerance visible in aggregate but not in individuals: a bench mood indicator, a regulars' share, or a peak-hour impatience warning gives the player something to read without turning customers into spreadsheets, which respects the feedback principles in [10][11]. Fourth, tie progression to information quality. A starting shop might only show the bench; a receptionist upgrade unlocks honest quotes; a booking app unlocks the virtual queue with its no-show risk; a reputation system makes padding pay. Each unlock changes the sorting of the same demand, so the player feels smarter rather than merely bigger.\n\nDifficulty tuning should work through utilisation and tolerance, not through arbitrary penalties. When demand is well below capacity, every policy serves nearly everyone and the choice is cosmetic, which is correct for an easy early game. As demand approaches and passes capacity, the policies separate: opacity breeds reneging, visibility breeds balking, honesty sorts, padding delights and callbacks strand chairs. A designer can therefore schedule difficulty by raising the arrival peaks, shortening tolerance for a commuter district, or adding a rival shop that makes balking cheaper for the customer and dearer for the player. The MDA reading is that the mechanics are tolerance, perception and commitment; the dynamics are sorting and exit timing; the aesthetic is a shop that feels fair, chaotic, premium or careless depending on the policy in force [12]. That aesthetic is not decoration. It is the player's summary of the numbers, and it should be earned by the simulation rather than asserted by a label.\n\nThe model has limits that a designer should keep in view. Tolerance is drawn once per visit and does not learn from a broken promise last week, so reputation is represented only through satisfaction and tips, not through returning demand. Prices are fixed, so the interaction between a shorter quoted wait and a higher price, the classic express-lane trade, is outside the scope. Barbers are identical, so a popular barber with a personal queue, a common barbershop feature, would need a routing extension. Appointments are absent; mixing booked and walk-in customers would add a second queue whose quotes interact with the first. None of these limits undermines the central finding, because each extension adds another sorting margin on top of the same balking and reneging mechanics. They are best treated as expansion systems layered over a core that already prices information correctly.\n\nA final caution concerns honesty as a dominant strategy. In this simulation the honest quote wins on profit, but by a margin of about one percent over opacity, and it loses on satisfaction to padding and on balking to the virtual queue. That balance is a design achievement to protect, not a law of nature. If tips rewarded delight more strongly, padding would win; if no-shows were rarer, the virtual queue would win; if reneging damaged reputation across days, opacity would collapse. The right response is to expose those weights in tuning, playtest which policy players choose at each stage of growth, and keep at least two policies viable at every stage. A management game is interesting when the best answer changes with the state of the business, and queue information, handled this way, changes exactly when the business does.\n\nPlaytesting this system should measure decisions, not only outcomes. If players never change the quoting policy during a day, the lever is either too weak or too opaque; if they change it every minute, the interface is probably rewarding noise. The interesting behaviour is a small number of deliberate switches: honest quotes during the morning peak, padding when the reputation meter matters before a weekend, virtual queue open while chairs are full and closed when the shop empties. Telemetry on switch timing, balked regulars and reneging after a broken quote would tell the designer whether the simulation's trade-offs survive contact with real players. The numbers in this article are the prior; the playtest is the update, and the design should be ready to move the certainty premium, the no-show rate or the delight bonus when the two disagree."
+    },
+    {
+      "title": "Conclusion",
+      "text": "A barbershop queue is a market in patience, and information is the currency it trades in. The simulation shows that hiding the queue does not create patience but postpones its exhaustion, producing 14.1 reneging customers a day; that visibility moves the exit to the door, cutting reneging to 1.4 while raising balking to 13.9; that an honest quoted wait sorts customers by tolerance and earns the most, 2,140.2 currency units a day with only 0.6 reneging; that padding the quote by 30 percent buys the highest satisfaction, 87.0, at the cost of served customers; and that a virtual queue reduces balking to 11.1 but strands chairs through 3.5 callback no-shows a day. No policy abolishes impatience. Each chooses where impatience exits and what the exit costs.\n\nFor game design, the practical conclusion is to build the exits before the upgrades. Model tolerance as a heterogeneous trait with a loyal segment, separate balking from reneging in both mechanics and interface, treat the quoted wait as a promise whose error has a price, and charge callback freedom its no-show cost. Then let progression unlock better information: a visible bench, an honest quote, a booking app, a reputation that makes padding pay. Tuned that way, the queue stops being a waiting room between decisions and becomes the decision itself, which is where a management game about a barbershop, or any shop where people wait for skilled hands, finds its most human drama.\n\nThe deeper lesson is that a queue is not a delay between the player and the game. In a barbershop, the queue is where the shop's character is revealed: whether it respects people's time, whether its word can be trusted, whether regulars are honoured without strangers being humiliated, and whether convenience is offered without chaos. Customers decide about that character at the door and on the bench, long before the scissors move, and their decisions feed back into revenue, tips and reputation. A simulation that separates tolerance, balking, reneging, visibility and the quoted wait gives the designer handles on each of those judgements. It also gives the player a richer set of verbs than hire, fire and raise prices: quote honestly, pad cautiously, show the bench, hide nothing, call people back and keep the promise you made.\n\nFuture versions of the model can add appointments competing with walk-ins, a named barber whose personal queue commands a premium, price differences for express chairs, and reputation that carries a broken quote into next week's demand. Each addition should be judged by the standard set here: does it move an exit, price a promise or sort customers by a trait the player can read? If it does, it belongs in the game. If it only adds a counter, it does not. The wait, handled honestly, is not the enemy of the haircut. It is the first service the shop provides, and a management game that models it well will feel true to anyone who has ever counted the heads on a bench and decided whether to sit down."
+    }
+  ],
+  "slug": "waiting-time-tolerance-balking-reneging-barbershop-management-game-design",
+  "tables": [
+    {
+      "caption": "Information policies over 3,000 simulated days, four barbers and about 96.9 potential customers per day",
+      "rows": [
+        [
+          "Policy",
+          "Balked",
+          "Reneged",
+          "Served",
+          "Mean wait min",
+          "Profit",
+          "Satisfaction"
+        ],
+        [
+          "Hidden queue, no quote",
+          0.3,
+          14.1,
+          82.4,
+          16.1,
+          2119.3,
+          79.9
+        ],
+        [
+          "Visible queue, no quote",
+          13.9,
+          1.4,
+          81.6,
+          14.2,
+          2102.9,
+          81.3
+        ],
+        [
+          "Honest quoted wait",
+          13.8,
+          0.6,
+          82.4,
+          16.4,
+          2140.2,
+          81.8
+        ],
+        [
+          "Padded quote (+30%)",
+          15.8,
+          0.2,
+          80.8,
+          12.8,
+          2126.4,
+          87
+        ],
+        [
+          "Honest quote + virtual queue",
+          11.1,
+          3.5,
+          82.3,
+          18.8,
+          2115.2,
+          83.6
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261253)."
+    },
+    {
+      "caption": "Design levers, the model term each lever changes, and the behaviour it should reward",
+      "rows": [
+        [
+          "Lever",
+          "Model term changed",
+          "Behaviour rewarded"
+        ],
+        [
+          "Visible bench",
+          "Perceived wait equals expected wait",
+          "Reading demand before staffing"
+        ],
+        [
+          "Honest quote",
+          "Acceptance 1.10T, deadline 1.18T",
+          "Sorting customers by tolerance"
+        ],
+        [
+          "Padded quote",
+          "Quote 1.30W, delight tip bonus",
+          "Reputation and premium positioning"
+        ],
+        [
+          "Virtual queue",
+          "Acceptance 1.38T, 4 percent no-show",
+          "Callback discipline and confirmation"
+        ],
+        [
+          "Compensation rule",
+          "Cost 3 when wait exceeds quote by 15",
+          "Keeping promises, updating quotes"
+        ]
+      ],
+      "source": "Author's design synthesis from the simulation parameters in the Method section."
+    },
+    {
+      "caption": "Suggested in-game thresholds for queue feedback and intervention",
+      "rows": [
+        [
+          "Signal",
+          "Threshold",
+          "Suggested response"
+        ],
+        [
+          "Expected wait",
+          "Under 10 minutes",
+          "No quote needed; seat walk-ins"
+        ],
+        [
+          "Expected wait",
+          "10 to 25 minutes",
+          "Quote honestly; watch balking counter"
+        ],
+        [
+          "Expected wait",
+          "25 to 45 minutes",
+          "Consider padding if reputation matters"
+        ],
+        [
+          "Reneging",
+          "Above 3 per day",
+          "Queue is hidden or quotes are broken"
+        ],
+        [
+          "Callback no-shows",
+          "Above 2 per day",
+          "Add confirmation or grace-period rule"
+        ]
+      ],
+      "source": "Author's thresholds derived from the simulation's tolerance median of 38 minutes."
+    }
+  ],
+  "title": "How long is the wait: waiting-time tolerance, balking, reneging and the quoted wait in barbershop management game design"
+}

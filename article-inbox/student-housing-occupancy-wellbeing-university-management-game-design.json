@@ -1,0 +1,341 @@
+{
+  "abstract": "Objective: This article designs and tests the student-housing subsystem of a university management game, asking how occupancy, maintenance, pastoral staffing and communal life should interact so that filling beds is not automatically the winning strategy. Method: An original Monte Carlo simulation modelled a 1,200-bed residential estate over 36 months, with 2,000 runs for each of five policies and a fixed seed (20261225). Policies varied target occupancy, rent, preventive maintenance, pastoral staffing, communal programming and repair style, while stochastic demand, breakdowns, building condition, belonging, wellbeing, retention, complaints and operating surplus were tracked monthly. Results: Fill-first reached 97.1% occupancy and a 9.63 million dollar operating surplus, but wellbeing averaged only 52.8 of 100, modelled retention 69.3%, and 249 repair tickets remained open. Balanced stewardship, at 92.4% occupancy, produced a 7.75 million dollar surplus with wellbeing of 69.2 and retention of 87.1%. Wellbeing-first reached wellbeing of 78.7 and retention of 92.0%, at a lower 6.21 million dollar surplus, while premium low-density housing combined wellbeing of 77.1 with an 8.26 million dollar surplus by serving far fewer residents at higher rent. Conclusion: A credible housing game must score access, condition, belonging and retention alongside surplus; otherwise crowding or exclusion becomes a degenerate optimum.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Student housing, occupancy and wellbeing in university management games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the student-housing simulation, analysed the five policies and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given.",
+    "ethics": "No human participants, animals or personal data were involved in this study.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Realised occupancy: occ = clamp(target + demand offset + 0.012 sin(2 pi month/12) + shock + 0.00035 (condition - 75) + 0.00045 (belonging - 58), 0.55, 0.995).",
+    "Ticket inflow and backlog: lambda = residents x 0.040 x (1.55 - condition/100) x (0.75 + 0.45 occ); backlog next = max(0, backlog + new tickets - repaired tickets).",
+    "Building condition: condition next = clamp(condition - (0.55 occ + 0.25) + 0.021 preventive spend + 2.2 repaired/residents + noise, 25, 97).",
+    "Belonging target: 48 + 0.85 communal spend + 6.2 pastoral staff per 100 - 95 max(0, occ - 0.90) - min(14, 38 backlog/residents) + 0.14 (condition - 70); belonging moves 22% toward the target monthly.",
+    "Wellbeing and retention: wellbeing = clamp(0.62 belonging + 0.38 condition - 55 max(0, occ - 0.93) + noise, 10, 96); retention = logistic(1.55 + 0.055 (wellbeing - 62) - 2.4 max(0, occ - 0.93) - 0.9 backlog/residents).",
+    "Monthly operating surplus: occupied beds x rent - preventive maintenance - 145 x repair multiplier x repaired tickets - residents x (38 pastoral staff per 100 + communal spend + 340 base operations)."
+  ],
+  "keywords": [
+    "university management games",
+    "student housing",
+    "occupancy",
+    "student wellbeing",
+    "retention"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T17:25:00Z",
+  "references": [
+    {
+      "authors": "Worsley, J. D.; Harrison, P.; Corcoran, R.",
+      "database": "springer",
+      "source": "BMC Public Health",
+      "source_site": "link.springer.com",
+      "title": "The role of accommodation environments in student mental health and wellbeing",
+      "url": "https://doi.org/10.1186/s12889-021-10602-5",
+      "year": 2021
+    },
+    {
+      "authors": "Easterbrook, M. J.; Vignoles, V. L.",
+      "database": "wiley",
+      "source": "British Journal of Social Psychology",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "When friendship formation goes down the toilet: Design features of shared accommodation influence interpersonal bonds and well-being",
+      "url": "https://doi.org/10.1111/bjso.12062",
+      "year": 2015
+    },
+    {
+      "authors": "Brown, J.; Volk, F.; Spratto, E. M.",
+      "database": "taylor francis",
+      "source": "Journal of Student Affairs Research and Practice",
+      "source_site": "tandfonline.com",
+      "title": "The hidden structure: The influence of residence hall design on academic outcomes",
+      "url": "https://doi.org/10.1080/19496591.2019.1611590",
+      "year": 2019
+    },
+    {
+      "authors": "Tinto, V.",
+      "database": "springer",
+      "source": "Higher Education: Handbook of Theory and Research",
+      "source_site": "link.springer.com",
+      "title": "From theory to action: Exploring the institutional conditions for student retention",
+      "url": "https://doi.org/10.1007/978-90-481-8598-6_2",
+      "year": 2010
+    },
+    {
+      "authors": "Astin, A. W.",
+      "database": "taylor francis",
+      "source": "Change: The Magazine of Higher Learning",
+      "source_site": "tandfonline.com",
+      "title": "Involvement: The cornerstone of excellence",
+      "url": "https://doi.org/10.1080/00091383.1985.9940532",
+      "year": 1985
+    },
+    {
+      "authors": "Ryan, R. M.; Deci, E. L.",
+      "database": "apa",
+      "source": "American Psychologist",
+      "source_site": "doi.apa.org",
+      "title": "Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being",
+      "url": "https://doi.org/10.1037/0003-066X.55.1.68",
+      "year": 2000
+    },
+    {
+      "authors": "Simpeh, F.; Shakantu, W.",
+      "database": "emerald",
+      "source": "Facilities",
+      "source_site": "emerald.com",
+      "title": "On-campus university student housing facility services prioritisation framework",
+      "url": "https://doi.org/10.1108/F-10-2018-0129",
+      "year": 2020
+    },
+    {
+      "authors": "Kim, M. S.; Kim, J. H.",
+      "database": "frontiers",
+      "source": "Frontiers in Psychology",
+      "source_site": "frontiersin.org",
+      "title": "Effective university facility management plan proposal reflecting the needs of the main users",
+      "url": "https://doi.org/10.3389/fpsyg.2020.00219",
+      "year": 2020
+    },
+    {
+      "authors": "Worsley, J. D.; Harrison, P.; Corcoran, R.",
+      "database": "taylor francis",
+      "source": "Journal of Mental Health",
+      "source_site": "tandfonline.com",
+      "title": "Accommodation environments and student mental health in the UK: The role of relational spaces",
+      "url": "https://doi.org/10.1080/09638237.2021.1922648",
+      "year": 2023
+    },
+    {
+      "authors": "Tinto, V.",
+      "database": "sage",
+      "source": "Journal of College Student Retention: Research, Theory and Practice",
+      "source_site": "journals.sagepub.com",
+      "title": "Through the eyes of students",
+      "url": "https://doi.org/10.1177/1521025115621917",
+      "year": 2017
+    },
+    {
+      "authors": "Bedwell, W. L.; Pavlas, D.; Heyne, K.; Lazzara, E. H.; Salas, E.",
+      "database": "sage",
+      "source": "Simulation and Gaming",
+      "source_site": "journals.sagepub.com",
+      "title": "Toward a taxonomy linking game attributes to learning: An empirical study",
+      "url": "https://doi.org/10.1177/1046878112439444",
+      "year": 2012
+    },
+    {
+      "authors": "Deterding, S.; Dixon, D.; Khaled, R.; Nacke, L. E.",
+      "database": "acm",
+      "source": "Proceedings of the 15th International Academic MindTrek Conference",
+      "source_site": "dl.acm.org",
+      "title": "From game design elements to gamefulness: Defining gamification",
+      "url": "https://doi.org/10.1145/2181037.2181040",
+      "year": 2011
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A university management game usually begins with lecture halls, laboratories and a research ranking, yet the place where many students actually experience the institution is a bedroom corridor at midnight: a broken shower, a noisy kitchen, a flatmate who has become a friend, or a door that never opens because nobody inside feels at home. Housing is therefore not decorative scenery around the academic core. It is a daily operating system of sleep, safety, friendship, privacy, queues, repairs and rent. When a game reduces that system to a bed count and a monthly income line, it teaches a false lesson, namely that a residence is a warehouse whose value rises whenever another body is fitted inside. The design problem examined here is how to make occupancy, maintenance, pastoral care and communal life pull against one another in ways that are playable, legible and recognisably connected to student experience.\n\nThe empirical stakes are clear. Focus-group research with first-year students describes accommodation as a transitional space in which attachment to home has been loosened before attachment to university has formed, and in which physical layouts that prevent social cohesion can deepen loneliness while accommodation-based pastoral staff can notice withdrawal early [1]. Longitudinal work on shared flats shows that design features encouraging use of communal areas increase coincidental meetings, which strengthen interpersonal bonds and, through them, wellbeing [2]. Residence-hall architecture has likewise been associated with first-semester academic outcomes, with socialising corridor designs outperforming more isolating apartment layouts in one institutional study [3]. None of this implies that every corridor is good or every studio is bad; privacy, disability access, cultural needs, safety and study quiet all matter. It does imply that a housing model which only counts beds and rent is missing the mechanisms through which housing plausibly affects persistence.\n\nManagement games are unusually well suited to exposing such mechanisms because they let a player feel a delayed consequence rather than merely read about it. A decision to defer boiler servicing looks clever in the month it saves money and foolish two terms later when complaints, emergency call-outs and empty rooms arrive together. A decision to admit students beyond the comfortable capacity of kitchens and bathrooms produces immediate income and a slower erosion of belonging. A decision to fund resident assistants, shared meals, societies and quiet-room booking produces no dramatic event at all, which is precisely why such spending is vulnerable in real budgets and why a game must make its protective effect visible. The interesting design question is not whether wellbeing should be a number; almost every management game has numbers. The question is whether the number is connected to causes the player controls, costs the player feels, and outcomes the player cannot simply buy back at the end.\n\nThis article therefore treats student housing as a coupled system with five interacting stocks: occupied beds, building condition, open repair tickets, belonging and cash. Occupancy generates rent and wear. Wear generates tickets. Tickets, if cleared slowly, damage condition and trust. Communal programming and pastoral staffing build belonging, but crowding above a threshold taxes the same belonging they are meant to create. Belonging and condition combine into wellbeing, which feeds retention and future demand. Cash closes the loop because every protective input must be paid for from the same surplus that crowding appears to maximise. The player should be able to win in more than one way, but should not be able to win by ignoring residents or by excluding them.\n\nTo test whether such a system produces meaningful trade-offs rather than a single dominant lever, the article compares five stylised policies in a Monte Carlo simulation: fill-first, balanced stewardship, wellbeing-first, reactive repair and premium low-density housing. The policies are not recommendations for any real university, and their monetary values are game units expressed in dollars for readability. They are probes. Each policy pushes a different managerial instinct to a coherent extreme so that the scoring system can be inspected: What happens if the player fills almost every bed? What happens if repairs wait until something breaks? What happens if wellbeing is protected first and surplus second? What happens if the estate becomes a pleasant, expensive enclave for fewer students? A design that cannot distinguish these futures, or that rewards the most cynical one without friction, needs revision before it needs more content.\n\nThe contribution is a worked, reproducible housing subsystem with explicit parameters, equations, outcome tables and interface implications. It offers designers a way to make maintenance backlog, pastoral presence and communal space into first-class mechanics rather than flavour text, and it offers players a legible moral physics: beds are easy to count, homes are harder, and the distance between the two is where university management actually happens."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Retention theory provides the first anchor. In Tinto's account, persistence depends on the institutional conditions that support academic and social integration, expectations, support, feedback and involvement, rather than on student deficit alone [4]. Housing touches every one of those conditions outside the classroom. A resident who cannot sleep, wash, cook or find a quiet corner is being asked to integrate academically while the basic platform for study is unstable. A resident who knows neighbours, trusts staff and can ask for help before a crisis is receiving institutional support in its most ordinary form. A game that models retention only as a function of teaching quality therefore misattributes to the lecture hall some effects that begin in the residence. The housing subsystem proposed here makes retention respond to wellbeing, crowding and unresolved repairs, so that departure can be read as a signal about lived conditions and not only about grades.\n\nAstin's involvement principle supplies a second anchor: development follows the quantity and quality of physical and psychological energy a student invests in the educational experience [5]. Communal kitchens, societies, intramural sport, study rooms and resident-led events are involvement infrastructure. They convert proximity into participation. Yet involvement cannot be commanded by building a common room and assuming students will use it; programming, staffing, timing, cost and social safety determine whether a space becomes a meeting place or an empty room with sofas. In game terms, communal spending should not purchase belonging directly at a fixed exchange rate. It should raise the probability and quality of encounters, with diminishing returns, while crowding, noise and conflict reduce the value of the same encounters. That distinction keeps the player managing a social environment rather than buying points from a vending machine.\n\nSelf-determination theory adds the psychological texture. Ryan and Deci argue that autonomy, competence and relatedness support intrinsic motivation and wellbeing, while environments that thwart those needs undermine them [6]. Translated into housing design, autonomy appears as choice over room type, quiet hours, guests, food and privacy; competence appears as the ability to cook, wash, study, sleep and navigate administration without repeated failure; relatedness appears as friendship, recognition by staff and a sense of being expected somewhere. A premium studio may support autonomy while starving relatedness. A dense corridor may support relatedness while taxing autonomy and sleep. A well-run shared flat can support all three, but only if maintenance, cleaning, conflict mediation and room allocation are treated as part of the educational environment. The model therefore separates belonging from building condition instead of collapsing both into a single satisfaction meter.\n\nFacilities research warns against treating maintenance as background. A prioritisation framework for on-campus student housing in Ghana found that services such as electricity, water, security, internet, cleaning and maintenance were perceived by students as extremely important, while other amenities mattered less or differently [7]. The lesson for game design is hierarchical: basic services are not interchangeable with decorative upgrades. A rooftop cinema should not compensate for unreliable hot water. In the simulation, unresolved tickets and declining condition drag wellbeing and generate complaints, while preventive spending reduces the inflow and severity of failures. The player can still choose cosmetic prestige, but the model refuses to let prestige launder neglect. That refusal is a design value made mechanical.\n\nUser-centred facility management research similarly argues that universities should evaluate facilities from the standpoint of the students who use them, identifying gaps between importance and satisfaction rather than assuming that provision equals experience [8]. For a game interface, this suggests showing not only average wellbeing but its distribution and its causes: which blocks generate tickets, which floors report loneliness, which groups wait longest for repairs, and whether a high average hides a miserable minority. Averages are managerially convenient and ethically lazy. The simulation reports a tenth-percentile wellbeing value for that reason, and the design discussion recommends block-level signals, waiting-time histograms and complaint themes rather than a single green smiley face.\n\nRelational-space research sharpens the point. In a cross-sectional study of 904 newly acquainted residents in north-west England, low belonging and feeling uncomfortable were associated with higher depression, anxiety and loneliness, while poor relationships with fellow residents and not using communal areas were associated with higher depression and loneliness [9]. The game implication is that belonging is not a soft garnish on top of the real simulation; it is a mediator between architecture, staffing and mental-health-relevant outcomes. Pastoral staff matter in this account not because they dispense generic happiness, but because they notice absence, mediate conflict, connect students to help and make communal spaces socially usable. Staffing ratios therefore enter the model as a belonging input and a complaint reducer, with cost attached.\n\nTinto's later emphasis on seeing persistence through students' eyes, including self-efficacy, belonging and perceived value, reinforces the need to model experience rather than only throughput [10]. A housing office may celebrate 98% occupancy while residents experience the same number as a queue for every shower. A finance office may celebrate a surplus while residents experience it as extraction. The game should force those perspectives into the same screen. When the player raises occupancy, the interface should show bathroom ratios, kitchen contention, noise risk and pastoral caseload moving at the same time as rent. When the player cuts preventive maintenance, the saving should be shown beside expected ticket inflow. Legibility is not the enemy of depth; it is what allows depth to be learned.\n\nFinally, the housing subsystem must respect a boundary between simulation and manipulation. Students are not livestock whose mood is optimised for retention revenue, and a game should not teach that care is valuable only when it pays. The scoring proposal in this article therefore treats surplus as a constraint and one objective among several, with access, condition, belonging, retention and equity carrying independent weight. A player may run a financially strong estate, a caring estate, an accessible estate or a balanced estate, and the game can recognise different excellences. What it should not do is crown an estate that is profitable because it is overcrowded, decaying or exclusive, while calling that outcome educational success."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation was written for this article as an original Monte Carlo model of a single residential estate. It is a design probe, not a forecast for any institution. The estate contains 1,200 beds and is simulated for 36 monthly steps, representing three academic years without modelling vacations separately. Each of five policies was run 2,000 times. A fixed seed, 20261225, was reset for every policy so that policies faced common random numbers: the same sequence of initial conditions and shocks, interpreted through different managerial choices. Common random numbers reduce the chance that a policy looks better merely because it received kinder weather. All monetary values are stylised dollars, and operating surplus is measured before debt service, capital replacement beyond the maintenance terms, taxation and central university overheads.\n\nEach run begins with building condition drawn uniformly between 72 and 82 on a 0 to 100 scale, an open repair backlog between 40 and 90 tickets, belonging between 52 and 62, and a persistent demand offset drawn from a normal distribution with mean zero and standard deviation 0.018. Monthly demand also contains a seasonal sine term with amplitude 0.012 and a monthly shock with standard deviation 0.011. Realised occupancy is bounded between 55% and 99.5%. Condition and belonging feed demand weakly, so a deteriorating or unhappy estate becomes slightly harder to fill, while a trusted estate retains a small demand advantage. This feedback is deliberately modest; the model is about management trade-offs, not about a reputation spiral that swallows every other effect.\n\nThe five policies differ in target occupancy, monthly rent per occupied bed, preventive maintenance spending per bed per month, pastoral staffing per 100 residents, communal programming spending per resident per month and a repair-style multiplier. Fill-first targets 98% occupancy at 620 dollars rent, spends 18 dollars on prevention, staffs 0.6 pastoral workers per 100 residents and spends 4 dollars on communal life. Balanced stewardship targets 92% at 640 dollars, spends 34 dollars on prevention, staffs 1.4 per 100 and spends 12 dollars communally. Wellbeing-first targets 88% at 655 dollars, spends 42 dollars on prevention, staffs 2.2 per 100 and spends 20 dollars communally. Reactive repair targets 94% at 630 dollars, spends only 10 dollars on prevention but pays a higher reactive multiplier when fixing failures, staffs 1.1 per 100 and spends 8 dollars communally. Premium low-density targets 82% at 715 dollars, spends 48 dollars on prevention, staffs 1.8 per 100 and spends 16 dollars communally.\n\nBreakdowns arrive as a stochastic monthly ticket inflow whose mean rises with the number of residents, with occupancy-related wear and with declining condition. Repair capacity rises with preventive spending and with the policy's repair-style multiplier, then varies randomly by plus or minus about 12% each month. Tickets not repaired remain in backlog. Building condition falls each month through wear that increases with occupancy, and recovers through preventive spending and completed repairs, with monthly noise. The asymmetry matters: condition is a stock that can be spent slowly and rebuilt only gradually, whereas cash is a flow that rewards the spending immediately. Many management games fail exactly here, by making deferred maintenance a free loan. In this model the loan carries interest in tickets, complaints and belonging.\n\nBelonging moves each month toward a target determined by communal programming, pastoral staffing, crowding above 90% occupancy, backlog per resident and building condition. The adjustment rate is 22% of the gap per month, so community cannot be conjured in a single welcome week, nor does it vanish after one bad month. Wellbeing combines belonging and condition, with an additional penalty when occupancy exceeds 93%, plus noise. Modelled annual retention is a logistic function of wellbeing, crowding and backlog per resident. Complaints accumulate as a function of condition, backlog and pastoral staffing. These equations are intentionally transparent rather than empirically estimated; their coefficients encode the qualitative claims from the theoretical background in a form a player could inspect and a designer could tune.\n\nCash is calculated monthly. Revenue equals occupied beds multiplied by rent. Costs comprise preventive maintenance for all 1,200 beds, completed repairs at 145 dollars each multiplied by the repair-style factor, pastoral staffing costed at 38 dollars per resident per month for each staff member per 100 residents, communal programming, and base operations of 340 dollars per resident per month covering cleaning, utilities, security, administration and consumables. Void loss is reported separately as the rent that empty beds would have produced at the policy's price; it is an opportunity measure, not an additional cash cost, and is not double-counted in surplus. Outcomes reported are mean occupancy, wellbeing, retention, operating surplus over 36 months, end-of-period backlog, total complaints, end condition, void loss, maintenance spend and tenth-percentile wellbeing.\n\nIn procedural terms, the analysis followed four steps: define the policy set by explicit selection criteria, generate a sample of 2,000 runs per policy from the stated data-generating parameters, compare outcome distributions rather than single runs, and review each policy against the guardrails of surplus, condition, backlog, wellbeing and access. No runs were excluded after generation, and the inclusion rule was simply completion of all 36 monthly steps, which every run satisfied by construction.\n\nTwo game-design references guided how the model should be presented to a player. Bedwell and colleagues' taxonomy linking game attributes to learning reminds designers that assessment, feedback, social interaction and representation are distinct attributes with different effects, so a housing dashboard should separate diagnosis from reward [11]. Deterding and colleagues' definition of gamification as the use of game design elements in non-game contexts is a useful warning in reverse: inside a full management game, points and badges should not substitute for a coherent simulation of the underlying system [12]. Accordingly, the proposed interface shows causes before scores, trends before trophies, and resident-level signals before institutional averages."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The headline result is a genuine trade-off rather than a morality play with one correct answer. Fill-first does exactly what its name promises: occupancy averages 97.1%, void loss is the lowest at 0.77 million dollars over three years, and operating surplus reaches 9.63 million dollars, the highest of any policy. A naive scoreboard would crown it. Yet wellbeing averages 52.8, tenth-percentile wellbeing falls to 49.3, modelled retention is 69.3%, complaints total about 934, end condition is 65.2 and 249 tickets remain open. The estate is full and increasingly unliveable. In a university game, that combination should trigger consequences beyond the housing ledger: more students leaving, more demand fragility in later years, more staff time spent on conflict and crisis, and a reputation effect that makes the next admissions cycle harder. The simulation already lets condition and belonging feed demand weakly; a full game should also let sustained low wellbeing raise withdrawal, transfer requests and regulatory or press events. Otherwise the player learns that residents are a renewable resource.\n\nBalanced stewardship is the policy a designer would hope a thoughtful player discovers. At 92.4% occupancy it still houses most of the estate, produces a 7.75 million dollar surplus, keeps backlog effectively at zero, ends with condition of 78.4, and reaches wellbeing of 69.2 with retention of 87.1%. Compared with fill-first, it gives up 1.88 million dollars of surplus and about five points of occupancy, and in exchange gains 16.4 wellbeing points and 17.8 retention points. That exchange rate is the heart of the design. If the game values a retained student, an avoided crisis and a building that does not need emergency capital in year four, balanced stewardship is not a compromise between money and care; it is the financially literate policy once the time horizon extends beyond the current rent roll. The interface should make that literacy visible by projecting condition and backlog forward, not merely reporting last month's cash.\n\nWellbeing-first pushes further in the same direction. Occupancy of 89.1% and a surplus of 6.21 million dollars buy wellbeing of 78.7, retention of 92.0%, only about 237 complaints and end condition of 85.0. The marginal gain over balanced stewardship is 9.5 wellbeing points and 4.9 retention points for 1.54 million dollars of forgone surplus. Whether that is worth it depends on the institution the player is trying to build, which is precisely the kind of judgement a management game should provoke. A mission-driven university with an access-and-support identity might accept the cost. A cash-constrained institution might phase the same investments. What the game must not do is hide the cost or pretend the benefit is free. Pastoral staff, communal programming, lower density and preventive maintenance are real resources; their value lies in what they prevent and enable, not in being virtuous line items.\n\nReactive repair is the cautionary tale about false economy. It spends the least on maintenance in total, about 0.75 million dollars over three years, and still produces an 8.96 million dollar surplus at 93.6% occupancy. On a cash-only view it looks shrewd. But it ends with the largest backlog, about 333 tickets, the worst condition, 59.7, the most complaints, about 1,019, wellbeing of 57.9 and retention of 75.5%. The policy has not saved money so much as converted building health into cash and resident patience into a buffer. A good game should name that conversion. Deferred maintenance should appear as a liability on the balance sheet, with an estimated catch-up cost, so that the player cannot mistake asset stripping for efficiency. Events should also become more likely as backlog ages: a leaking valve becomes mould, a faulty lock becomes a safety incident, a broken lift becomes an accessibility failure. Ageing tickets, not just ticket counts, deserve a mechanic.\n\nPremium low-density housing is the most instructive degenerate strategy. It achieves wellbeing of 77.1, retention of 91.3%, the best end condition at 90.5, the fewest complaints at about 222 and a healthy 8.26 million dollar surplus. By several measures it rivals or beats wellbeing-first while earning more. The catch is access: occupancy is only 83.0%, rent is 715 dollars, and void loss at that price reaches 5.26 million dollars. The estate is pleasant partly because fewer students, paying more, are admitted to it. If the game's score rewards wellbeing and surplus without counting how many students are housed or who is priced out, the optimal strategy becomes exclusion. That is a design flaw with real-world resonance. The remedy is to score access explicitly: beds filled relative to need, affordability relative to student income, allocation fairness for disabled students and care leavers, and the fate of students displaced into expensive or distant private housing. A residence that is wonderful for the few and absent for the many is not a university success.\n\nThese results suggest a composite score with guardrails rather than a single weighted sum that can be gamed. One workable structure is a set of mission objectives: keep operating surplus non-negative over a rolling three years; keep end condition above 70; keep backlog below a waiting-time threshold; keep tenth-percentile wellbeing above a floor; house at least a stated share of students who need accommodation; and keep rent burden within an affordability band. Excellence can then be recognised in different styles, such as steward, community builder, access champion or financial rescuer, without allowing one dimension to compensate for collapse in another. Guardrails also create drama. A player who breaches the wellbeing floor should face resident action, staff burnout or governing-body intervention, not merely lose two points.\n\nInterface design should follow the causal structure. The main housing screen needs five linked panels: occupancy and allocation, condition and backlog, belonging and wellbeing, retention risk, and cash with deferred-maintenance liability. Each panel should show level, trend, distribution and main drivers. A ticket panel that lists only total open tickets invites the player to chase the count; a panel that shows median wait, oldest ticket, repeat failures and blocks affected invites triage. A wellbeing panel that shows only the mean invites complacency; a panel that shows the lowest decile, loneliness reports, noise complaints and pastoral caseload invites care. A cash panel that shows surplus without liability invites asset stripping; a panel that capitalises backlog invites stewardship. The simulation's tenth-percentile wellbeing is a small example of a larger principle: show the resident who is doing worst, not only the average resident who may not exist.\n\nRoom allocation deserves to be a mechanic in its own right. Who lives with whom, how far a student is from teaching, whether a quiet floor is truly quiet, whether a disabled student's room is near a working lift, whether international students are clustered or mixed, and whether returning students can anchor a community all shape belonging before any event is scheduled. Allocation algorithms in the game could offer player-chosen principles, such as mixing by course, protecting quiet study, prioritising need, or maximising occupancy, each with visible consequences. That turns a spreadsheet assignment into an ethical and social decision. It also prevents the housing system from treating residents as interchangeable units, which is the original sin of bed-count management.\n\nStaffing should likewise be modelled as people with capacity and limits, not as a purchasable aura. Pastoral workers have caseloads, specialisms, burnout risk and local knowledge that grows when they stay in post. Cleaners and maintenance technicians have routes, skills and parts constraints. A game that lets the player hire instant, identical staff at a flat wage misses the operational texture that makes housing management interesting. Shift patterns, out-of-hours cover, contractor quality, spare-parts stock and training could all become levers, provided the interface keeps them legible. The aim is not bureaucratic maximalism. It is to give the player enough texture that care feels like work done by people, not like a slider labelled kindness.\n\nSeveral limitations must be stated plainly. The coefficients are design assumptions, not estimates from student data, and the retention function is a stylised logistic curve rather than a causal model. The estate is homogeneous, with no distinction between corridor halls, flats and studios, no roommate matching, no disability or cultural requirements, no private-market alternative and no financial aid. Rent is fixed within each policy, demand responds only weakly to experience, and surplus excludes debt and major capital renewal. Complaints are counted, not themed. These simplifications are acceptable for a design probe because they isolate the occupancy-maintenance-belonging triangle, but they would be unacceptable as evidence for a real housing decision. A production game should calibrate ranges with housing professionals, test sensitivity to coefficients, and playtest whether players understand why outcomes move.\n\nSensitivity thinking also matters for balance. If wellbeing responds too strongly to communal spending, players will buy festivals instead of fixing showers. If condition decays too slowly, reactive repair will dominate and teach neglect. If rent can rise without demand or equity consequences, premium exclusion will dominate. If occupancy penalties begin too early, players will leave beds empty while a waiting list grows, which is its own failure. The parameters here place the crowding threshold at 90% for belonging and 93% for wellbeing, so density is rewarded up to a point and taxed beyond it. That shape, a plateau followed by a penalty, is more instructive than a linear trade-off because it creates a discoverable sweet spot that shifts with staffing, layout and student need. Good management games are built from such shifting sweet spots.\n\nThe broader lesson extends beyond housing. University management is full of stocks that look like flows until they fail: staff morale, library collections, laboratory safety, data systems, alumni trust. A game that models only annual income and expenditure will always reward consuming those stocks. Housing makes the pattern tangible because the stock is a building students sleep in and the consumption is visible as a queue, a leak or a lonely corridor. Designing the housing subsystem well therefore teaches the player how to read the whole university: ask what stock is being spent, who bears the cost, how long the delay is, and whether the scoreboard counts the people affected. That is a managerial education worth simulating.\n\nPlaytesting should therefore measure reasoning, not only outcomes. A useful test asks players, after three simulated years, to explain why retention moved, which residents bore the cost of a saving, and what they would protect first in a budget cut. If players answer with the causal chain, from crowding and backlog through belonging to departure, the feedback design is working in the sense that game-attribute research would predict: assessment and representation are supporting the intended learning rather than decorating it [11]. If players answer only that a meter turned red, the interface has gamified the surface while hiding the system, the exact failure that a careful reading of gamefulness should warn against [12]. Designers can also test counterfactual literacy by replaying the same seed under a different policy and asking players to predict the direction of each outcome before revealing it. Prediction errors locate the mental model that needs better signals. The coincidental-meeting mechanism is a good example: players who understand that communal space works through repeated encounters, not through architectural magic, will fund programming and staffing alongside the room itself [2]. Players who do not will build an empty lounge and conclude that community spending does not work. The simulation should teach the difference through encounter rates, event reach and flat-level belonging traces, so that a failed intervention can be diagnosed rather than merely regretted."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Student housing should be one of the most revealing systems in a university management game because it refuses to stay abstract. Beds, bathrooms, boilers, budgets and belonging occupy the same corridor. The simulation reported here shows that a 1,200-bed estate can be run to maximise occupancy and surplus, to protect wellbeing and retention, to defer repairs while appearing efficient, or to become a pleasant enclave for fewer and wealthier residents. Each future is coherent, and each is produced by understandable managerial choices. The design task is to ensure the game recognises the differences that matter.\n\nBalanced stewardship emerges as the robust centre: 92.4% occupancy, a 7.75 million dollar surplus, wellbeing of 69.2, retention of 87.1%, negligible backlog and end condition of 78.4. Wellbeing-first is better for residents and retention at a clear financial cost. Fill-first and reactive repair convert condition, patience and persistence into cash. Premium low-density housing warns that wellbeing without access can become exclusion with good interior design. A scoring system with guardrails for surplus, condition, backlog, wellbeing floor, access and affordability can honour these distinctions without dictating one moral style of play.\n\nFor designers, the practical recipe is to model stocks before scores, causes before trophies and distributions before averages. Show the oldest ticket, the lowest wellbeing decile, the pastoral caseload, the deferred-maintenance liability and the students not housed. Let allocation principles, staffing capacity and repair triage become decisions with social consequences. Calibrate the coefficients with practitioners, playtest for degenerate strategies, and revise any balance in which crowding, neglect or exclusion wins without friction.\n\nA university is not only a place where students learn; it is a place where they live while learning. A management game that remembers that will give players harder choices, better stories and a more honest understanding of stewardship. The fullest residence is not necessarily the best home, and the best home is not necessarily the one that excludes the students who need it most. Holding those truths together is the game.\n\nThe evidence base points in the same direction as the simulation. Architecture that socialises rather than isolates has been associated with stronger early academic outcomes [3], and persistence looks different when institutions examine belonging and perceived value through students' eyes rather than through occupancy alone [10]. A game cannot reproduce that evidence in full, and should not pretend to. What it can do is preserve the direction of the mechanisms: encounters build bonds, neglect accumulates, crowding taxes the community it fills, pastoral presence notices trouble early, and exclusion can masquerade as quality. Preserving direction while simplifying magnitude is the proper ambition of a management simulation.\n\nFuture development should add room-type heterogeneity, allocation principles, affordability and financial aid, private-market alternatives, staff capacity and burnout, ticket ageing and accessibility failures. Each addition should be admitted only if it creates a decision the player can understand and a consequence the interface can explain. Complexity that merely adds sliders will bury the central lesson. Complexity that reveals who is housed, who waits, who leaves and who pays will deepen it. The test for every new mechanic is simple: does it help the player distinguish a bed from a home, and a surplus from stewardship? If it does, it belongs in the residence. If it does not, it belongs on the cutting-room floor, however realistic it may be.\n\nThat discipline also protects the player from a subtler failure: learning to care only when care is profitable. Retention revenue, avoided complaints and protected demand are legitimate reasons to fund pastoral staff and preventive maintenance, and the simulation shows those returns clearly. But a residence is also a home for people at a vulnerable transition, and the obligation to provide sleep, safety, privacy and community does not disappear in a year when the spreadsheet cannot prove its value [1][9]. The guardrail score embodies that obligation mechanically. It tells the player that some floors are not negotiable, that a building can be full and failing, and that stewardship means holding money, condition, belonging and access in one view. A game that teaches that lesson has done more than balance a subsystem; it has rehearsed a form of institutional character that players can carry into every other subsystem they manage thereafter."
+    }
+  ],
+  "slug": "student-housing-occupancy-wellbeing-university-management-game-design",
+  "tables": [
+    {
+      "caption": "Housing policy outcomes over 2,000 simulated runs of a 1,200-bed estate for 36 months",
+      "rows": [
+        [
+          "Policy",
+          "Occupancy (%)",
+          "Wellbeing (0-100)",
+          "Retention (%)",
+          "Surplus (million dollars)",
+          "End backlog (tickets)",
+          "Complaints"
+        ],
+        [
+          "Fill-first",
+          "97.1",
+          "52.8",
+          "69.3",
+          "9.63",
+          "249",
+          "934"
+        ],
+        [
+          "Balanced stewardship",
+          "92.4",
+          "69.2",
+          "87.1",
+          "7.75",
+          "0.2",
+          "343"
+        ],
+        [
+          "Wellbeing-first",
+          "89.1",
+          "78.7",
+          "92.0",
+          "6.21",
+          "0.0",
+          "237"
+        ],
+        [
+          "Reactive repair",
+          "93.6",
+          "57.9",
+          "75.5",
+          "8.96",
+          "333",
+          "1,019"
+        ],
+        [
+          "Premium low-density",
+          "83.0",
+          "77.1",
+          "91.3",
+          "8.26",
+          "0.0",
+          "222"
+        ]
+      ],
+      "source": "Author's Monte Carlo simulation, fixed seed 20261225; means across runs."
+    },
+    {
+      "caption": "Policy inputs and estate condition indicators",
+      "rows": [
+        [
+          "Policy",
+          "Target occupancy (%)",
+          "Rent (dollars/month)",
+          "Preventive maintenance (dollars/bed/month)",
+          "Pastoral staff per 100 residents",
+          "Communal spend (dollars/resident/month)",
+          "End condition (0-100)",
+          "Void loss (million dollars)"
+        ],
+        [
+          "Fill-first",
+          "98",
+          "620",
+          "18",
+          "0.6",
+          "4",
+          "65.2",
+          "0.77"
+        ],
+        [
+          "Balanced stewardship",
+          "92",
+          "640",
+          "34",
+          "1.4",
+          "12",
+          "78.4",
+          "2.10"
+        ],
+        [
+          "Wellbeing-first",
+          "88",
+          "655",
+          "42",
+          "2.2",
+          "20",
+          "85.0",
+          "3.09"
+        ],
+        [
+          "Reactive repair",
+          "94",
+          "630",
+          "10",
+          "1.1",
+          "8",
+          "59.7",
+          "1.75"
+        ],
+        [
+          "Premium low-density",
+          "82",
+          "715",
+          "48",
+          "1.8",
+          "16",
+          "90.5",
+          "5.26"
+        ]
+      ],
+      "source": "Author's simulation design parameters and run means; void loss is opportunity rent, not a cash cost."
+    },
+    {
+      "caption": "Design levers, model terms and behaviour rewarded",
+      "rows": [
+        [
+          "Design lever",
+          "Model term changed",
+          "Behaviour rewarded",
+          "Guardrail signal"
+        ],
+        [
+          "Occupancy target and allocation principles",
+          "Rent, wear, crowding penalty",
+          "Housing many students without overcrowding shared facilities",
+          "Bathroom and kitchen ratios, waiting list, affordability"
+        ],
+        [
+          "Preventive maintenance budget",
+          "Ticket inflow, repair capacity, condition recovery",
+          "Stewardship before failure",
+          "Oldest ticket, repeat failures, deferred-maintenance liability"
+        ],
+        [
+          "Pastoral staffing",
+          "Belonging target, complaints",
+          "Early noticing, mediation and referral",
+          "Caseload, lowest wellbeing decile, staff burnout"
+        ],
+        [
+          "Communal programming and space",
+          "Belonging target with diminishing returns",
+          "Converting proximity into participation",
+          "Communal-space use, loneliness reports, event reach"
+        ],
+        [
+          "Rent and access rules",
+          "Revenue, void loss, who is housed",
+          "Affordable access rather than exclusion",
+          "Rent burden, unhoused need, allocation fairness"
+        ]
+      ],
+      "source": "Author's design synthesis from the simulation structure."
+    }
+  ],
+  "title": "Beds are not homes: occupancy, maintenance and wellbeing in university management game design"
+}

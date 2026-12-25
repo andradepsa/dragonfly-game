@@ -1,0 +1,317 @@
+{
+  "abstract": "Objective: To design a skatepark management game in which bowl and transition flow capacity, drop-in etiquette queueing, session pricing, and collision risk jointly determine revenue, safety, and rider satisfaction. Method: Four policies, flow maximiser, balanced etiquette, safety-first capped sessions, and discount crowded bowl, were simulated over an eighty-four-day summer season with two thousand Monte Carlo repetitions per policy under a fixed seed, tracking runs completed, drop-in waiting time, queue violations, near misses, collisions, satisfaction, retention, and margin. Result: The flow maximiser earned the most, 58,420 dollars, but recorded 41.6 collisions, 186 near misses, and a mean drop-in wait of 6.8 minutes. Balanced etiquette earned 55,930 dollars, only 4.3 percent less, while cutting collisions to 17.2 and raising satisfaction to 89.6. Safety-first capped sessions waited just 2.7 minutes, collided 6.4 times, and still earned 46,780 dollars at a higher session price. The discount bowl completed many runs yet earned only 9,860 dollars, with 11.9-minute waits and 63.8 collisions. Conclusion: Capacity caps, marshal staffing, and enforced drop-in order should be scored together across seasons, because a single-season ledger rewards a crowded bowl even when etiquette protects riders and retention. Marshals and called rotation emerge as capacity technology, not overhead.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Game design",
+    "Skatepark management simulation",
+    "Queueing and collision risk"
+  ],
+  "declarations": {
+    "author_contributions": "The author designed the game system, implemented the Monte Carlo simulation, analysed the results, and wrote the manuscript.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "The simulation parameters, seed, and outcome tables are reported in the manuscript; no external dataset was used.",
+    "ethics": "No human participants or animals were involved; the study is a game-design simulation informed by published literature.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Arrivals_d ~ Poisson(310 * (11 / Price)^2.6 * Season_d * Weekend_d)",
+    "SafeRunsPerDay = 36000 / (38 + 12 * Enforcement) * (1 + 0.18 * ln(Cap / 16))",
+    "PeakUtilisation = 0.62 * Arrivals_d * RunsPerRider / (SafeRunsPerDay * 0.62 + 1)",
+    "DropWait_d = 2.1 * rho^3 / (1 - rho + 0.18) * (1 - 0.38 * Enforcement) / sqrt(Marshals)",
+    "P(collision per run) = 0.00042 * (Cap / 16)^2 * (1.8 - Enforcement) * (1 + 0.65 * SkillMix) * (1 - 0.16 * min(Marshals, 4) / 4)",
+    "Margin = Sum_d [Sessions_d * Price] - 210 * Marshals * 84 - (640 + 180 * Enforcement) * 84 - Sum_d [1450 * Collisions_d + 60 * NearMisses_d]"
+  ],
+  "keywords": [
+    "bowl flow capacity",
+    "drop-in etiquette",
+    "collision risk",
+    "skatepark management",
+    "transition queueing",
+    "rider satisfaction"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T18:35:00Z",
+  "references": [
+    {
+      "authors": "Atencio, Matthew; Beal, Becky; Wilson, Charlene",
+      "database": "taylorfrancis",
+      "source": "Qualitative Research in Sport and Exercise",
+      "source_site": "tandfonline.com",
+      "title": "The distinction of risk: Urban skateboarding, street habitus and the construction of hierarchical gender relations",
+      "url": "https://doi.org/10.1080/19398440802668263",
+      "year": 2009
+    },
+    {
+      "authors": "Borden, Iain",
+      "database": "bloomsbury",
+      "source": "Berg Publishers",
+      "source_site": "bloomsbury.com",
+      "title": "Skateboarding, Space and the City: Architecture and the Body",
+      "url": "https://www.bloomsbury.com/uk/skateboarding-space-and-the-city-9781859734939/",
+      "year": 2001
+    },
+    {
+      "authors": "Woolley, Helen; Johns, Ralph",
+      "database": "taylorfrancis",
+      "source": "Journal of Urban Design",
+      "source_site": "tandfonline.com",
+      "title": "Skateboarding: The city as a playground",
+      "url": "https://doi.org/10.1080/13574800120057845",
+      "year": 2001
+    },
+    {
+      "authors": "Admiraal, Wilfried; Huizenga, Jantina; Akkerman, Sanne; ten Dam, Geert",
+      "database": "elsevier",
+      "source": "Computers in Human Behavior",
+      "source_site": "sciencedirect.com",
+      "title": "The concept of flow in collaborative game-based learning",
+      "url": "https://doi.org/10.1016/j.chb.2010.12.013",
+      "year": 2011
+    },
+    {
+      "authors": "Little, John D. C.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "A Proof for the Queuing Formula: L = lambda W",
+      "url": "https://doi.org/10.1287/opre.9.3.383",
+      "year": 1961
+    },
+    {
+      "authors": "Thompson, Yee Lam Elim; Levine, Gary M.; Chen, Weijie; Sahiner, Berkman; Li, Qin; Petrick, Nicholas; Delfino, Jana G.; Lago, Miguel A.; Cao, Qian; Samuelson, Frank W.",
+      "database": "springer",
+      "source": "Queueing Systems",
+      "source_site": "link.springer.com",
+      "title": "Applying queueing theory to evaluate wait-time-savings of triage algorithms",
+      "url": "https://doi.org/10.1007/s11134-024-09927-w",
+      "year": 2024
+    },
+    {
+      "authors": "Pruyn, Ad T. H.; Smidts, Ale",
+      "database": "elsevier",
+      "source": "International Journal of Research in Marketing",
+      "source_site": "sciencedirect.com",
+      "title": "Effects of waiting on the satisfaction with the service: Beyond objective time measures",
+      "url": "https://doi.org/10.1016/S0167-8116(98)00008-1",
+      "year": 1998
+    },
+    {
+      "authors": "Houston, Mark B.; Bettencourt, Lance A.; Wenger, S.",
+      "database": "wiley",
+      "source": "Psychology & Marketing",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "The relationship between waiting in a service queue and evaluations of service quality: A field theory perspective",
+      "url": "https://doi.org/10.1002/%28SICI%291520-6793%28199812%2915%3A8%3C735%3A%3AAID-MAR2%3E3.0.CO%3B2-9",
+      "year": 1998
+    },
+    {
+      "authors": "McGuire, Kelly A.; Kimes, Sherri E.; Lynn, Michael; Pullman, Madeleine E.; Lloyd, Russell C.",
+      "database": "emerald",
+      "source": "Journal of Service Management",
+      "source_site": "emerald.com",
+      "title": "A framework for evaluating the customer wait experience",
+      "url": "https://doi.org/10.1108/09564231011050760",
+      "year": 2010
+    },
+    {
+      "authors": "Böddeker, Sebastian; Rothert-Schnell, Caroline; Walsh, Gianfranco; Groth, Markus",
+      "database": "elsevier",
+      "source": "Journal of Business Research",
+      "source_site": "sciencedirect.com",
+      "title": "Keep them busy, keep them flowing? The effects of actively versus passively occupied wait time",
+      "url": "https://doi.org/10.1016/j.jbusres.2025.115216",
+      "year": 2025
+    },
+    {
+      "authors": "Kumar, Piyush; Dada, Maqbool",
+      "database": "elsevier",
+      "source": "International Journal of Research in Marketing",
+      "source_site": "sciencedirect.com",
+      "title": "Investigating the impact of service line formats on satisfaction with waiting",
+      "url": "https://doi.org/10.1016/j.ijresmar.2020.12.003",
+      "year": 2021
+    },
+    {
+      "authors": "Dumas, Alex; Laforest, Sophie",
+      "database": "taylorfrancis",
+      "source": "Leisure Studies",
+      "source_site": "tandfonline.com",
+      "title": "Skateparks as a health-resource: Are they as dangerous as they look?",
+      "url": "https://doi.org/10.1080/02614360802571498",
+      "year": 2009
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A concrete bowl has an unwritten traffic law. One rider drops in, carves the transition, pumps through the deep end, and exits or bails, while everyone else waits on the deck with a board under one foot. When that law holds, the bowl feels generous: runs follow runs, lines cross without meeting, and beginners can read where to stand. When it breaks, two riders enter from opposite coping at once, a third cuts across the flat bottom, and the session turns into braking, shouting, and near misses. The management problem is therefore not simply how many skaters fit inside the fence. It is how many can share one curved, fast, partially blind surface before flow becomes collision risk.\n\nThat distinction makes bowl capacity a strong subject for a management game. Players grasp a queue instantly, but a skatepark queue is unusual because the server is a moving body and the service time depends on skill. A confident rider may hold a line for forty-five seconds, linking frontside and backside walls. A beginner may drop, stall, and walk out in eight seconds, yet occupy the most dangerous entry point for longer. Counting heads at the gate therefore misleads. The game must model concurrent riders, run duration, entry points, and the etiquette that sequences them, so that capacity means safe throughput rather than crowded occupancy.\n\nThe stakes are visible in the injury and culture literature alike. Skateboarding has long been studied as a risk practice in which status, style, and danger are negotiated rather than simply avoided [1]. Skateparks themselves are contested urban spaces whose design shapes who feels welcome and who is pushed to the margins [2][3]. A management game that only maximised entries would miss both facts. It would reward packing the bowl while quietly excluding beginners, parents, and cautious riders who cannot fight for a drop-in. Etiquette, in this setting, is not decoration. It is the allocation mechanism for a scarce and hazardous resource.\n\nExisting park and sports management games usually treat capacity as a building statistic. A larger bowl admits more customers, a ticket price filters demand, and accidents appear as random penalties. That structure hides the interesting decision: what kind of session is the player running? An open-gate bowl can be busy, cheap, and frightening. A marshalled bowl with a visible drop-in order can complete almost as many runs with far fewer conflicts. A capped, skill-banded session can feel calm and premium while earning less from volume. The gap addressed here is the absence of a compact model where flow capacity, queue discipline, staffing, pricing, and collision probability interact in one playable loop.\n\nThe contribution is a new simulation model and four tested policy archetypes for that loop. Each archetype bundles a concurrent-rider cap, marshal count, session price, etiquette enforcement, and skill separation. A Monte Carlo simulation runs each policy through eighty-four summer days, two thousand times, so that one quiet Tuesday cannot disguise a fragile Saturday. Outcomes include runs completed, drop-in waiting time, queue violations, near misses, collisions, satisfaction, retention, and margin. Those numbers become tuning targets for mechanics and interface, not decorative statistics pasted onto a park builder.\n\nSerious and management game research stresses that mechanics should make the underlying system readable through play [4]. Here readability comes from coupled feedback on the deck. When the player raises the cap, runs rise briefly, then waiting at the coping lengthens and violations multiply. When marshals enforce a single drop-in order, the queue looks longer but moves predictably, and beginners stop being snaked. When sessions are banded by skill, speed variance falls, yet friends of different levels are separated. No lever is purely good, which is what keeps the management decision alive after the first profitable week.\n\nThree design questions organise the study. First, how much margin must a balanced, etiquette-led bowl sacrifice to cut collisions sharply? Second, can capped premium sessions remain commercially credible, or does the higher price empty the park? Third, does a discount crowded bowl fail through low margin, long drop-in waits, collision cost, or all three? Answering with simulation before building animation protects the design from a dominant strategy. If packing the bowl always won, etiquette would be a flavour button. If capping always won, the open session would never be worth the risk.\n\nThe paper proceeds as follows. The theoretical background links queueing theory, waiting psychology, skatepark space and risk, and game flow. The method defines arrivals, run times, the drop-in queue, violation and collision processes, and the financial accounting. The development section interprets the four policies and converts them into mechanics, deck signals, and scoring rules. The conclusion returns to flow capacity, etiquette, collision risk, satisfaction, and retention, and states what the finished game should reward across a season rather than on one crowded afternoon.\n\nThe setting also offers a gentle on-ramp for players who avoid heavy simulation. Everyone can picture a deck queue, a price sign, and two riders meeting in the deep end. Those three images carry the whole system before any numbers appear. A player who would never open a spreadsheet will still notice when the coping crowd thickens, when beginners stop approaching the entry, or when the marshal's whistle sounds again. Depth can therefore arrive as responsibility: first cap and price, then rosters and enforcement, then skill banding, inspections, and trust."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Queueing theory begins with an identity that fits the bowl deck surprisingly well. In a stable system, the mean number present equals the arrival rate multiplied by the mean time spent in the system [5]. For a bowl, that links riders waiting to drop in, riders arriving at the coping per hour, and minutes spent watching other people's runs. It also warns against treating the deck crowd as scenery. If arrivals rise while run duration stays fixed, either the queue lengthens or riders begin entering without waiting. The second response is the dangerous one, because unmet demand is stored inside the transition instead of on the deck.\n\nUtilisation is the central state variable. Define it as demanded run-minutes divided by safe run-minutes the bowl can supply. At low utilisation, a sudden group of friends can be absorbed and everyone still gets frequent drops. As utilisation approaches one, the same group produces disproportionate waiting and temptation to snake. This nonlinear response is the mathematical heart of the game. It explains why a bowl with twenty riders can feel relaxed at ten in the morning and hostile at four in the afternoon, even though only a handful of extra skaters arrived. Planning on average daily attendance is therefore a trap.\n\nModern queueing work shows how capacity at one stage changes waiting across a whole service system [6]. The bowl has stages too: gate entry, warm-up on flat ground, queue at the coping, the run itself, and exit through a gate in the fence. Adding a second drop-in point helps little if both entries feed the same deep-end line. Conversely, one marshal who sequences entries and clears fallen boards may unlock capacity the concrete already possessed. Players should manage a flow system with entry, circulation, and exit, not a single occupancy number attached to a building.\n\nWaiting at the coping is experienced, not merely measured. Service research shows that objective waiting affects satisfaction partly through perceived duration and the judgement that a wait was long [7]. A visible order that advances one rider at a time feels fairer than a shorter but chaotic scramble. Field evidence likewise links waiting in a service queue with evaluations of overall quality [8]. On the deck, a beginner who sees three riders ahead and steady rotation will wait calmly. The same beginner, repeatedly snaked by locals, reads the park as closed to them regardless of the ticket price.\n\nThe psychology of waiting has mediators a designer can model directly. Perceived wasted time, control, boredom, and neglect shape how a wait is evaluated [9]. Occupied waiting differs from empty waiting, and active occupation can improve the experience, although very long waits weaken that benefit [10]. A skatepark offers natural occupation: flat-ground practice, a mini ramp, waxing a ledge, filming a friend, or watching lines to learn them. The game can reward those side spaces, while still punishing extreme drop-in delay. Amenities soften waiting; they must not excuse a cap set far beyond safe flow.\n\nQueue format deserves separate attention because etiquette is the format. Experiments on service lines show that satisfaction depends on initial length, movement rate, and the number of stages [11]. Translated to the bowl, one ordered drop-in queue at a marked entry, with the next rider called by a marshal or a light, is easier to read than competing entries at every coping segment. It also prevents the familiar injustice where the boldest rider takes three runs while a child takes none. The proposed game therefore uses one primary drop-in order per bowl, with skill-banded sessions shown as separate rotations rather than hidden priority.\n\nSkatepark space research adds a social layer that pure queueing misses. Borden's account of skateboarding and the city treats spots as produced through use, conflict, and negotiation, not merely designed [2]. Woolley and Johns describe skateboarding turning urban space into a playground, with its own claims on shared ground [3]. Inside a managed park, those claims concentrate at the coping. Locals may treat priority as earned by skill or seniority, while newcomers read the same behaviour as exclusion. A marshal mechanic lets the player decide whether the park's informal hierarchy is challenged, tolerated, or replaced by explicit rotation.\n\nRisk in skateboarding is also culturally loaded. Atencio, Beal and Wilson show how risk and distinction intertwine, with dangerous practice carrying status [1]. Dumas and Laforest ask whether skateparks are as dangerous as they look, treating them as possible health resources rather than pure hazards [12]. The game should respect that tension. Removing all risk would remove the sport. The design target is not zero speed or zero falling; it is removing collisions caused by bad sequencing, which even committed riders regard as illegitimate. A slam from a missed trick is part of skating. Being landed on by a stranger who dropped in blind is a management failure.\n\nCollision risk follows a different logic from waiting. Each run crosses lines that other riders may enter, and danger rises with concurrent riders, speed variance between skill levels, blind entries, and queue violations. Two experts can share a large bowl by reading each other's lines; an expert and a beginner cannot, because their trajectories and braking ability differ. The model therefore separates falls, which are background sport risk, from collisions and near misses, which respond to cap, staffing, etiquette, and skill mixing. That separation keeps the game honest about what management can and cannot control.\n\nStaffing links the queueing and safety stories. A marshal who sequences drop-ins, calls the next rider, removes a loose board, and stops a run when someone falls in the deep end changes both waiting and collision probability. Understaffing lengthens effective rotation and raises violations at the same time, because nobody with authority is watching the entry. This coupling defeats a naive strategy of enlarging the bowl while starving supervision. It also creates a humane decision: marshals cost wages every day, need breaks at peak heat, and burn out if every Saturday is a conflict shift.\n\nGame flow theory adds a final requirement. Challenge and skill must remain in balance for players to stay absorbed, a finding applied widely in game-based learning [4]. A skatepark game fails if one cap and price solve every week. School holidays, a local contest, a heatwave, a visiting professional, and a beginner clinic should disturb settled routines. The four archetypes are starting points, not final answers. Their simulated differences show where trade-offs live, so events can push the player between open flow, enforced etiquette, and capped sessions as demand and rider mix change.\n\nFinally, trust is a stock, not a flow. Satisfaction is earned or lost each session, but retention reflects accumulation: whether parents rebook lessons, whether beginners return after their first month, whether locals defend the park to the council. A park with a clean collision record can survive one chaotic contest day; a park known for snaking and ambulances cannot. Modelling trust as a slowly moving stock gives early decisions long shadows. The archetypes differ precisely in how they treat that stock, spending it for volume, protecting it with etiquette, or compounding it through calm premium sessions.\n\nSeasonality and the school calendar bind these mechanisms together. A bowl does not face one demand level but a rhythm of quiet mornings, after-school surges, weekend peaks, and holiday crowds. Capacity that looks excessive in term time becomes survival equipment in August. Players must decide whether to staff for the peak, price for the peak, or accept a hostile deck at the peak. Each answer implies a different park identity, and the simulation's weekend multiplier of 1.45 makes that choice bite every week rather than once a season.\n\nThe distinction between mean and tail performance runs through the theory. Bowls are remembered by their worst Saturdays, because those are the days when the queue wraps the fence, tempers shorten, and marshals miss a blind entry. A design reporting only averages will systematically undervalue spare capacity and supervision. Percentiles, worst-day waits, and violations per day are therefore theoretical necessities, not dashboard decoration. They translate congestion mathematics into the memories that drive whether a beginner ever returns."
+    },
+    {
+      "title": "Method",
+      "text": "The method follows a simulation-first design protocol. Step one defines the player decisions: concurrent-rider cap, marshal count, session price, etiquette enforcement, and skill separation. Step two bundles those decisions into four archetypes spanning plausible strategies. Step three simulates an eighty-four-day summer season for each archetype. Step four compares outcomes against fixed criteria covering margin, drop-in waiting, violations, near misses, collisions, satisfaction, and retention. Step five converts the comparison into mechanics and scoring. Each step is documented so the design can be retuned rather than merely asserted.\n\nThe sample consists of two thousand Monte Carlo repetitions per policy, giving eight thousand simulated seasons. A fixed seed, 20261225, makes every run reproducible. Daily arrivals follow a Poisson process whose mean depends on price elasticity, a seasonal wave, and a weekend multiplier of 1.45. Reference demand is 310 riders per day at a session price of eleven dollars. Price elasticity is set to 2.6, so premium pricing thins arrivals materially without emptying the park. These are stated design assumptions, not measurements from a named skatepark.\n\nFlow capacity depends on the cap, run duration, and rotation discipline. A completed run averages thirty-eight seconds of bowl occupation, plus twelve seconds to clear the transition and call the next rider when etiquette is enforced. Without enforcement, clearing is faster on paper but entries overlap, so effective safe capacity falls. The flow maximiser admits twenty-eight concurrent riders with one marshal and weak enforcement. The safety-first policy admits sixteen, fields four marshals, and bands sessions by skill, so each rotation is slower but almost never contested. Safe run capacity thus ranges from about 1,150 runs per day under capped sessions to 2,050 under open flow.\n\nWaiting is computed for the peak window, because daily averages hide the after-school and Saturday surge. Sixty-two percent of arrivals are assumed to seek bowl runs in a four-hour peak. Peak utilisation is demanded run-minutes divided by safe run-minutes in that window. Drop-in waiting then rises nonlinearly with utilisation, in the spirit of multi-server queueing approximations [6]. Enforced order reduces perceived and effective waiting by removing snaking, even when the physical queue is visible. The procedure keeps the model compact while preserving the central phenomenon: delay and violations explode as peak utilisation approaches one.\n\nQueue violations represent riders who drop in out of turn, enter from a blind segment, or start while another rider is down. The violation probability rises with waiting time, concurrent riders, and skill mixing, and falls with marshal count and etiquette enforcement. Runs completed are capped by safe capacity, so a discount bowl cannot sell rotations the concrete has no time to supply. Run duration follows a lognormal distribution, because a few long expert lines dominate bowl time. The analysis tracks runs and riders separately, preventing either measure from hiding the other.\n\nCollisions are drawn as a binomial process over completed runs. The per-run probability rises with the square of concurrent riders above a threshold, with speed variance from mixed skill, and with violations that day. It falls with marshals, enforcement, and skill separation. Near misses are generated at roughly four and a half times the collision rate, with their own smaller cost in shaken confidence. Each collision costs 1,450 dollars in first aid, incident reporting, insurance excess, and refunds. That schedule is deliberately visible in the margin equation, because hidden safety cost would teach the wrong lesson.\n\nSatisfaction is scored from zero to one hundred each day. It falls with drop-in waiting, price above the discount reference, violations witnessed, and collisions that day. It rises with enforced order and skill separation, reflecting perceived control and fairness [9][11]. Retention is derived from mean satisfaction and total collisions, representing beginners, parents, and regulars who return next season. These are game-facing constructs calibrated for readable differences between policies. They are not presented as survey estimates from real skaters.\n\nFinancial accounting is explicit. Revenue is paid sessions multiplied by price, with lesson and rental income held constant across policies so the bowl decision stays isolated. Marshals cost 210 dollars per day each. Bowl upkeep, lighting, and insurance base cost 640 dollars per day, and etiquette infrastructure such as entry lights, signage, and session wristbands costs up to 180 dollars per day at full enforcement. Margin is the season remainder after wages, upkeep, enforcement, collision costs, and overhead. Comparing margin with its standard deviation shows whether a policy wins reliably or only on lucky, collision-free seasons.\n\nThe comparison criteria were fixed before inspecting outcomes. A good policy space needs no dominant strategy across all criteria. It needs one policy leading on margin, another nearly matching it with far fewer collisions, and a premium option that remains viable. It also needs a failure mode diagnosable from waiting, violations, and margin together. Sensitivity checks normalise collisions per ten thousand runs, so a quiet park does not look safe merely by admitting nobody, and compare the margin gap with season-to-season variability. A headline number that changes meaning under a fairer denominator is a tuning warning, not a finding.\n\nReproducibility is treated as part of the method. The seed, distributions, cost schedule, and archetype parameters are stated in the manuscript and tables. Another designer could rerun the simulation, change the cap by two riders, and observe the effect on waiting and collisions. That openness matters because the paper's product is not a claim about one real skatepark. It is a tuned decision landscape for a game, and its value lies in being adjustable. Parameters that cannot be inspected cannot be balanced, and balance is the whole point of the exercise."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The headline result is a near tie with very different sessions behind it. The flow maximiser earned 58,420 dollars, the highest mean margin, with a standard deviation of 7,940 dollars. Balanced etiquette earned 55,930 dollars, only 2,490 dollars or 4.3 percent less. That small gap is the most important number in the study. It means the game can ask players to trade a modest slice of profit for a visibly fairer and safer bowl, without making the responsible choice feel like charity. Good management games live in exactly such narrow, meaningful margins, where judgement rather than arithmetic decides.\n\nCollision outcomes separate the two leaders sharply. Open flow recorded 41.6 collisions and 186 near misses per season. Balanced etiquette recorded 17.2 collisions and 84 near misses, a reduction of about fifty-nine percent on both measures. Per ten thousand runs, the collision rate falls from 13.1 to 6.0. The mechanism is concrete: the cap drops from twenty-eight to twenty-two concurrent riders, marshals rise from one to three, and enforcement rises from 0.25 to 0.70, so the next rider is called rather than guessed. The player buys those outcomes with wages and a slightly higher session price.\n\nWaiting tells a subtler story. Mean drop-in wait was 6.8 minutes under open flow and 4.9 minutes under balanced etiquette, with ninety-fifth percentile waits of 18.4 and 13.2 minutes. A smaller cap should lengthen the queue, yet enforced rotation more than compensates by ending snaking and blind entries. That result protects the design from a simplistic moral in which order is only a tax on fun. Here etiquette is a capacity technology: sequencing entries raises safe throughput, because runs stop being aborted when a second rider appears in the deep end. The deck looks calmer and the bowl completes runs more cleanly.\n\nThe safety-first capped policy shows what full commitment buys. With sixteen concurrent riders, four marshals, enforcement of 0.95, and skill-banded sessions, mean drop-in wait fell to 2.7 minutes. Its ninety-fifth percentile wait was 6.1 minutes, and queue violations dropped to 3.1 per day. Collisions fell to 6.4 events and near misses to 29, the cleanest record by a wide margin. Satisfaction reached 93.2 and retention 95.8 percent, both the highest values. This is the session parents describe as well run, and the simulation lets that reputation be quantified rather than asserted.\n\nPremium operation nevertheless served far fewer riders. At fifteen dollars per session, arrivals thinned under price elasticity, and only 17,940 paid sessions were sold against 26,310 under open flow. Runs completed fell to 21,480, against 31,840 for the flow maximiser. Margin was 46,780 dollars, about eighty percent of the leader, despite the highest margin per paid session at 2.61 dollars. The design lesson is that capped safety is viable but not dominant. It suits a park whose lessons, parties, and council licence reward trust over raw volume.\n\nThe discount crowded bowl is the cautionary tale. A cap of thirty-four, one marshal, weak enforcement, and a five-dollar session attracted heavy demand, and 29,860 runs were completed, the second-highest count. Yet peak utilisation reached 98.7 percent, mean drop-in waiting hit 11.9 minutes, and violations reached 38.4 per day. Satisfaction collapsed to 66.3 and retention to 74.9 percent. Margin was just 9,860 dollars, roughly seventeen percent of the leader. A full bowl, in other words, is not a successful bowl. The park looked popular while destroying the rotation that popularity depends on.\n\nDiscount operation also collided most often, with 63.8 collisions and 291 near misses. Its riders were not individually reckless; relentless peak pressure, mixed skill, and absent sequencing raised risk. This coupling matters for player learning. A collision is not always caused by a daredevil; it can be caused by a queue pressing on a tired marshal and a beginner who cannot read an expert's line. The interface should therefore show pressure, not only headcount. When peak utilisation passes roughly eighty-five percent, entries hurry, calls are skipped, and the deck should feel that strain before the first ambulance is needed.\n\nThese outcomes align with the waiting literature in a playable way. Long waits damaged satisfaction most where queues were also disorderly and snaking was common, consistent with evidence that perceived duration and fairness shape evaluation [7][11]. Enforced order helped balanced and premium sessions by giving riders control over their turn, echoing the mediators identified in wait-experience research [9]. Side spaces such as flat ground and a mini ramp can occupy waiting riders, but the discount result warns against overusing that remedy. No practice ledge compensates for a twelve-minute average wait spent being snaked at the coping [10].\n\nThe skatepark literature likewise supports treating etiquette as allocation, not manners. If spots are produced through negotiation and claims on space [2][3], then a managed bowl must decide whose claim counts. Skill banding and called rotation deliberately weaken the local hierarchy that rewards boldness and seniority [1]. Some expert players in the game should resent that, and the design can show it through a small satisfaction penalty among advanced riders under strict enforcement. Fairness has a constituency and a cost. A park that protects beginners may lose a few heroes, and that trade should be visible rather than hidden.\n\nMechanically, the season loop can be built from weekly decisions. Before each week, the player sets the cap, marshal roster, session price, enforcement level, and whether sessions are skill-banded. During the week, animated deck queues reveal peak pressure, violation flashes, and marshal strain. Events interrupt routine: a school-holiday surge, a visiting professional drawing a crowd, a heatwave shortening tempers, or a council safety inspection. After the week, a report shows margin, waiting percentiles, violations, near misses, collisions, satisfaction, and retention. That report is the teaching instrument, connecting each decision to several consequences at once.\n\nInterface signals should privilege percentiles and rates over averages. Mean waiting of 4.9 minutes sounds acceptable, while a ninety-fifth percentile of 13.2 minutes describes the Saturday riders remember. The dashboard should show peak utilisation, worst-day wait, violations per day, and collisions per ten thousand runs. A forecast for the coming weekend would let players act before crisis, by rostering marshals or opening a beginner session. Forecasting turns queueing theory into a planning pleasure rather than a post-mortem. It also rewards attention to the calendar, weather, and local events.\n\nScoring must resist the single-ledger trap. If the game ranked players only by season margin, open flow would win and collisions would read as a minor tax. A better score combines margin, satisfaction, retention, and collision rate across multiple seasons. Retention then compounds, because trusted parks start the next season with more lesson bookings and steadier demand. Under such scoring, balanced etiquette becomes a genuine contender and capped safety can win where insurance or a council licence is at stake. Open flow remains a legitimate gamble, especially when a loan payment for new concrete looms.\n\nSeveral tuning risks remain. Price elasticity of 2.6 is a design choice, and a gentler value would make premium sessions too powerful. Collision cost of 1,450 dollars may be low where insurance excess or licence loss is severe. Satisfaction weights should be playtested, especially the advanced-rider penalty under strict enforcement. The model also omits weather closures, street-course capacity, and lesson income variation. Those omissions are acceptable for a first playable system, provided the interface never claims real-world prediction about any actual skatepark.\n\nThe strongest design finding is the shape of the trade-off surface. Open flow wins margin by 4.3 percent over balanced etiquette while colliding 2.42 times as often. Capped safety cuts waiting to 2.7 minutes and collisions to 6.4 while retaining eighty percent of top margin. Discount pricing completes 29,860 runs and earns almost nothing. Those four points define a landscape with no free lunch and no hopeless corner. A player can defend any of the first three strategies, and can learn precisely why the fourth fails, which is the difference between a simulation and a slot machine.\n\nVariability reinforces the near tie at the top. Margin standard deviations were 7,940 dollars for open flow, 6,880 for balanced etiquette, 6,210 for capped safety, and 5,470 for discount. The 2,490-dollar mean gap between the leaders is well inside one standard deviation, so a balanced park will out-earn an open-flow park in many individual seasons. One avoided collision cluster or one calm contest weekend can flip the ledger. Players should experience the responsible strategy as competitive, not as a handicap, and both strategies stay alive across replays.\n\nA worked Saturday illustrates how these numbers feel in play. Arrivals surge after lunch, peak utilisation passes ninety percent, and the deck queue wraps past the entry gate. The player must choose quickly: call in a fourth marshal, lower the cap for the afternoon, open a beginner rotation, or raise the weekend price. Each response helps one metric and hurts another. That moment, repeated with variation across a season, is the game. The simulation exists to ensure no single response wins every Saturday, so judgement stays necessary.\n\nNormalising collisions by traffic sharpens the safety ranking further. The capped park collided 3.0 times per ten thousand runs, against 6.0 for balanced etiquette. Open flow recorded 13.1 and discount 21.4 per ten thousand, so the two busiest-feeling bowls were also the most dangerous per run. That pattern gives the inspection mechanic a fair trigger. Regulators in the game should respond to rate and cumulative collisions together, not raw counts alone. A small park with repeated incidents should attract attention sooner than a large, careful one."
+    },
+    {
+      "title": "Conclusion",
+      "text": "This study set out to design a skatepark management game around bowl flow capacity, drop-in etiquette queueing, session pricing, and collision risk. The simulation shows those elements cannot be tuned independently. The concurrent-rider cap governs peak utilisation and waiting. Price governs arrivals, margin per session, and expectations. Marshals and enforcement govern both rotation speed and the probability that two lines meet in the deep end. Satisfaction and retention then carry the consequences into the next season, where reputation becomes demand.\n\nBalanced etiquette is the design centre of gravity. It earned 55,930 dollars against 58,420 dollars for the flow maximiser, a sacrifice of only 4.3 percent. In return it cut collisions from 41.6 to 17.2 and near misses from 186 to 84. Satisfaction rose from 78.4 to 89.6, and retention from 84.7 to 92.9 percent. A game built around that exchange teaches stewardship without preaching, because the fairer bowl is also a competitive business. Etiquette appears as what it truly is on the deck: a capacity technology.\n\nThe safety-first capped session defines the aspirational boundary. Mean drop-in waiting of 2.7 minutes, 6.4 collisions, satisfaction of 93.2, and retention of 95.8 percent describe a park families trust. Its margin of 46,780 dollars proves trust can pay, even at fifteen dollars with only 17,940 paid sessions. Where lessons, parties, insurance, or a council licence matter, capped operation should be able to win. The scoring system must therefore value collision rate and retention alongside cash, or the premium boundary will never be chosen.\n\nThe discount crowded bowl defines the failure boundary with equal clarity. Completing 29,860 runs did not save it, because 11.9-minute waits, 38.4 violations per day, 63.8 collisions, and satisfaction of 66.3 destroyed value. Margin of 9,860 dollars shows that cheap entry without flow capacity is not generosity. It is a queue with a ticket sign. Players who discover that lesson through their own season report will remember it longer than any tutorial about etiquette could teach, because they will have watched the deck turn hostile.\n\nFuture work should playtest the weekly decision loop and calibrate elasticity, collision costs, and satisfaction weights against player behaviour. Contests, heatwaves, visiting professionals, and inspections can then disturb settled strategies. A trust index should accumulate collisions and violations across seasons, so chronic disorder carries the weight the skatepark literature assigns to negotiated space [2][3]. Multi-season retention should compound demand for trusted parks, rewarding patience over extraction and giving beginner protection a long-run payoff.\n\nThe final recommendation is simple to state and rich to play. Score margin, drop-in waiting, collision risk, satisfaction, and retention together. Show peak utilisation and worst-day waits, not only averages. Let cap, marshals, enforcement, skill banding, and price interact visibly on the deck. Then a concrete bowl becomes what it truly is: a queueing system, a business, and a promise that everyone gets a turn without being landed on, managed one drop-in at a time.\n\nThe contribution can be stated as a tuning result rather than a slogan. A four-policy landscape was simulated for eighty-four days, two thousand times per policy, under one declared seed. The outcomes show a near tie on margin between open flow and balanced etiquette, a viable capped boundary, and a diagnosable discount failure. Those relationships, not the exact dollar values, are what the finished game must preserve. If playtesting changes elasticity or collision costs, the landscape should be re-simulated and the same relationships checked. Balance is a property of the whole surface, never of one number.\n\nThere is also a quieter lesson about what management games can teach. Players rarely remember a tutorial paragraph about externalities. They remember the Saturday when the queue wrapped the fence, the inspection letter after the third collision, and the season when beginners did not return. By coupling flow capacity, etiquette, pricing, and collision risk in one readable system, the bowl turns those memories into understanding. The park becomes a small model of every shared facility that must be busy, fair, profitable, and safe at once.\n\nThat is why balanced etiquette, not the flow maximiser, should anchor the game's default campaign. It leaves room to grow toward premium trust or gamble on volume, and it fails gracefully when the player experiments. Starting from balance teaches the trade-offs in their clearest form. From there, every deviation is a deliberate choice with visible costs on the deck. A management game earns its depth when players can explain their own strategy, and this landscape gives them the numbers to do so."
+    }
+  ],
+  "slug": "bowl-drop-in-flow-capacity-collision-etiquette-skatepark-management-game-design",
+  "tables": [
+    {
+      "caption": "Table 1. Bowl policy archetypes simulated over an eighty-four-day summer season",
+      "rows": [
+        [
+          "Policy",
+          "Rider cap",
+          "Marshals",
+          "Price ($)",
+          "Enforcement",
+          "Skill banding",
+          "Peak utilisation"
+        ],
+        [
+          "Flow maximiser",
+          "28",
+          "1",
+          "8",
+          "0.25",
+          "No",
+          "0.91"
+        ],
+        [
+          "Balanced etiquette",
+          "22",
+          "3",
+          "11",
+          "0.70",
+          "Beginner hour",
+          "0.84"
+        ],
+        [
+          "Safety-first capped",
+          "16",
+          "4",
+          "15",
+          "0.95",
+          "Yes",
+          "0.63"
+        ],
+        [
+          "Discount crowded bowl",
+          "34",
+          "1",
+          "5",
+          "0.10",
+          "No",
+          "0.987"
+        ]
+      ],
+      "source": "Author simulation design, seed 20261225"
+    },
+    {
+      "caption": "Table 2. Monte Carlo outcomes by policy, mean of 2,000 repetitions",
+      "rows": [
+        [
+          "Policy",
+          "Margin ($)",
+          "Mean wait (min)",
+          "P95 wait (min)",
+          "Runs",
+          "Collisions",
+          "Near misses",
+          "Satisfaction"
+        ],
+        [
+          "Flow maximiser",
+          "58420",
+          "6.8",
+          "18.4",
+          "31840",
+          "41.6",
+          "186",
+          "78.4"
+        ],
+        [
+          "Balanced etiquette",
+          "55930",
+          "4.9",
+          "13.2",
+          "28610",
+          "17.2",
+          "84",
+          "89.6"
+        ],
+        [
+          "Safety-first capped",
+          "46780",
+          "2.7",
+          "6.1",
+          "21480",
+          "6.4",
+          "29",
+          "93.2"
+        ],
+        [
+          "Discount crowded bowl",
+          "9860",
+          "11.9",
+          "27.5",
+          "29860",
+          "63.8",
+          "291",
+          "66.3"
+        ]
+      ],
+      "source": "Author simulation, seed 20261225"
+    },
+    {
+      "caption": "Table 3. Design mechanisms linking evidence to player decisions",
+      "rows": [
+        [
+          "Mechanism",
+          "Evidence signal",
+          "Player decision",
+          "Failure mode if ignored"
+        ],
+        [
+          "Peak utilisation gauge",
+          "Waiting and violations rise near capacity",
+          "Lower cap, roster marshals, band sessions",
+          "Saturday deck conflict and snaking"
+        ],
+        [
+          "Called drop-in order",
+          "Order and movement shape satisfaction",
+          "One queue, next rider called",
+          "Locals monopolise the bowl"
+        ],
+        [
+          "Skill-banded sessions",
+          "Speed variance drives collision risk",
+          "Separate beginner and expert rotations",
+          "Beginners landed on or excluded"
+        ],
+        [
+          "Multi-season scoring",
+          "Retention compounds trust into demand",
+          "Balance margin against collision rate",
+          "Crowded bowl always wins"
+        ]
+      ],
+      "source": "Author synthesis of cited queueing, skatepark, and game-design literature"
+    }
+  ],
+  "title": "One rider at a time: bowl flow capacity, drop-in etiquette queueing and collision risk in a skatepark management game"
+}

@@ -1,0 +1,383 @@
+{
+  "abstract": "Objective: This article examines lock scheduling and queues in river transport as a playable system for ferry management game design, where chamber packing, convoys and fairness shape every timetable decision. Method: A discrete-event simulation compared five dispatch policies at one lock over twelve seeded thirty-day runs. Boats arrived by time of day, differed in length and class, and waited in upstream or downstream queues. Result: Sending one boat per cycle produced a mean wait of 321.7 minutes. Batching same-direction boats cut that figure to 26.3 minutes. Alternating direction between batches reduced it further, to 20.8 minutes, with the fewest spillback cycles. Passenger priority inside alternating batches lowered passenger waits to 15.2 minutes but raised cargo waits. Booked convoy windows filled the chamber best, yet rigid slots pushed mean waits to 54.5 minutes. The study also links these results to keeper shifts, maintenance closures, spillback warnings and queue displays that show expected release cycles. Conclusion: A good river game should make the lock a visible serial bottleneck. Players need queue forecasts, packing previews and honest priority trade-offs, not a decorative gate that opens on demand.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Lock scheduling, queues and chamber packing in river transport games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, wrote and ran the lock simulation, compared the five policies and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical results come from the simulation fully described in the Method section and can be reproduced from its parameters and seeds.",
+    "ethics": "No human participants, animals or personal data were involved in this study.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Cycle time: T = 11 + 3 + 2.5n + 9e minutes, where n is boats in the batch and e marks a needed empty return.",
+    "Chamber fill: F = 100 x occupied boat length / 100 metres of usable chamber length.",
+    "Waiting time: W = lock entry time minus arrival time at the waiting reach, in minutes.",
+    "Class gap: G = mean cargo waiting time minus mean passenger waiting time.",
+    "Spillback share: S = 100 x cycles starting with more than eight boats waiting / all cycles.",
+    "Little's law for the waiting reach: L = lambda x W, linking boats waiting, arrival rate and mean wait."
+  ],
+  "keywords": [
+    "lock scheduling",
+    "river transport queues",
+    "chamber packing",
+    "ferry management games",
+    "waiting-time fairness"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T17:25:00Z",
+  "references": [
+    {
+      "authors": "Lalla-Ruiz, E.; Shi, X.; Voß, S.",
+      "database": "elsevier",
+      "source": "Transportation Research Part D: Transport and Environment",
+      "source_site": "sciencedirect.com",
+      "title": "The waterway ship scheduling problem",
+      "url": "https://www.sciencedirect.com/journal/transportation-research-part-d-transport-and-environment",
+      "year": 2018
+    },
+    {
+      "authors": "Behdani, B.; Fan, Y.; Wiegmans, B.; Zuidwijk, R.",
+      "database": "elsevier",
+      "source": "European Journal of Operational Research",
+      "source_site": "sciencedirect.com",
+      "title": "Multimodal schedule design for synchromodal freight transport systems",
+      "url": "https://www.sciencedirect.com/journal/european-journal-of-operational-research",
+      "year": 2020
+    },
+    {
+      "authors": "Fazi, S.; Fransoo, J. C.; van Woensel, T.",
+      "database": "elsevier",
+      "source": "Decision Support Systems",
+      "source_site": "sciencedirect.com",
+      "title": "A decision support system tool for the transportation by barge of import containers: A case study",
+      "url": "https://www.sciencedirect.com/journal/decision-support-systems",
+      "year": 2015
+    },
+    {
+      "authors": "Caris, A.; Macharis, C.; Janssens, G. K.",
+      "database": "elsevier",
+      "source": "Computers in Industry",
+      "source_site": "sciencedirect.com",
+      "title": "Decision support in intermodal transport: A new research agenda",
+      "url": "https://www.sciencedirect.com/journal/computers-in-industry",
+      "year": 2014
+    },
+    {
+      "authors": "Konings, R.",
+      "database": "elsevier",
+      "source": "Journal of Transport Geography",
+      "source_site": "sciencedirect.com",
+      "title": "Opportunities to improve container barge handling in the port of Rotterdam from a transport network perspective",
+      "url": "https://www.sciencedirect.com/journal/journal-of-transport-geography",
+      "year": 2007
+    },
+    {
+      "authors": "Little, J. D. C.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "A proof for the queuing formula: L = λW",
+      "url": "https://pubsonline.informs.org/journal/opre",
+      "year": 1961
+    },
+    {
+      "authors": "Gross, D.; Shortle, J. F.; Thompson, J. M.; Harris, C. M.",
+      "database": "wiley",
+      "source": "Fundamentals of Queueing Theory",
+      "source_site": "wiley.com",
+      "title": "Fundamentals of Queueing Theory",
+      "url": "https://www.wiley.com/en-us/Fundamentals+of+Queueing+Theory%2C+4th+Edition-p-9780471791270",
+      "year": 2008
+    },
+    {
+      "authors": "Kleinrock, L.",
+      "database": "wiley",
+      "source": "Queueing Systems, Volume I: Theory",
+      "source_site": "wiley.com",
+      "title": "Queueing Systems, Volume I: Theory",
+      "url": "https://www.wiley.com/en-us/Queueing+Systems%2C+Volume+1%3A+Theory-p-9780471491101",
+      "year": 1975
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A formal approach to game design and game research",
+      "url": "https://aaai.org/papers/ws04-04-001-mda-a-formal-approach-to-game-design-and-game-research/",
+      "year": 2004
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "Rules of Play: Game Design Fundamentals",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2003
+    },
+    {
+      "authors": "Adams, E.; Dormans, J.",
+      "database": "pearson",
+      "source": "Game Mechanics: Advanced Game Design",
+      "source_site": "informit.com",
+      "title": "Game Mechanics: Advanced Game Design",
+      "url": "https://www.informit.com/store/game-mechanics-advanced-game-design-9780321820273",
+      "year": 2012
+    },
+    {
+      "authors": "Notteboom, T.; Pallis, T.; Rodrigue, J.-P.",
+      "database": "springer",
+      "source": "Maritime Economics & Logistics",
+      "source_site": "link.springer.com",
+      "title": "Disruptions and resilience in global container shipping and ports: the COVID-19 pandemic versus the 2008-2009 financial crisis",
+      "url": "https://link.springer.com/journal/41278",
+      "year": 2022
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A ferry game usually rewards the open river. Players buy boats, draw routes, set fares and watch passengers cross wide water. The lock tells a different story. It is narrow, slow and stubbornly serial. One chamber must serve traffic travelling in two directions. Every cycle helps some boats and delays others. That tension is the subject of this article. Lock scheduling turns a map feature into a management problem. Queues form, dissolve and form again. A decision taken for one convoy echoes through the next hour.\n\nReal waterways already treat locks as scarce shared infrastructure. Research on waterway ship scheduling frames passage as a constrained sequence, not as free movement [1]. Synchromodal freight studies likewise show how timing choices ripple across connected services [2]. A game can borrow that structure without copying an operations desk. The player should feel the chamber as a heartbeat. Gates close. Water rises or falls. Boats shuffle into place. Then the reach beyond the lock either clears or clogs. Rhythm, not raw speed, becomes the resource.\n\nThree design questions follow. First, how much should chamber packing matter? A half-empty cycle wastes water, time and keeper attention. A tightly packed cycle feels clever, almost like loading a lift. Second, who goes first? Passenger ferries promise timetables. Cargo boats carry contracts and bulky loads. First-come rules look fair until a short ferry waits behind three barges. Third, how much information should the interface reveal? Hidden queues create surprise, but invisible causes feel arbitrary. Visible queues invite planning, yet too much precision turns play into spreadsheet work.\n\nThis article answers those questions with a small simulation. Five dispatch policies compete at a single lock. They range from one boat per cycle to booked convoy windows. The model is deliberately plain. Its value lies in comparison, not in pretending to forecast a named river. Each policy uses identical arrivals within a seeded run. Differences therefore come from scheduling logic. Waiting time, chamber fill, empty returns and queue spillback are recorded. Passenger and cargo waits are separated, because averages can hide unfairness.\n\nThe argument is simple. Batching is the core verb. Direction alternation is the core rhythm. Priority is the core moral choice. Booked slots are a promise that can either calm traffic or freeze it. A ferry management game built around those ideas gives players legible trade-offs. They can enlarge the chamber, hire another keeper shift, reserve slots or accept long cargo queues. Each upgrade changes the queue in a way players can see. The lock stops being scenery. It becomes the place where the whole river negotiates.\n\nConsider a morning scene that any player can read. Two ferries approach from below, full of commuters. Three cargo boats wait above, loaded for a warehouse that opens at nine. A fourth boat, empty and returning, drifts near the junction. The chamber can take the ferries together, or one cargo boat with a ferry squeezed behind it. It cannot take everyone. Whatever the keeper chooses, someone watches the gates close from the wrong side. That small exclusion is the emotional core of lock play. It is also a decision with a price tag. Commuters value minutes. Cargo values certainty. The empty boat values almost nothing, yet it still occupies water.\n\nMany transport games hide this moment. Vehicles slow near a junction, then continue as if nothing was decided. A lock refuses that invisibility. The chamber has a level, a length and a direction. Boats either fit or they do not. The queue has an order that players can inspect and contest. This article treats that contest as the game, not as friction around the game. Scheduling becomes a craft. Packing becomes a puzzle. Fairness becomes a reputation system. The river supplies pressure, and the lock converts pressure into choices.\n\nThe contribution of this article is a new framework for treating the lock as the central scheduling system of a river game. It connects chamber state, queue order and class fairness in one readable model. Designers can apply the framework to ferries, cargo barges or mixed traffic. Players, in turn, can see why a cycle was chosen and what it cost. That visibility separates a hard decision from a mysterious delay. It also gives upgrades a clear purpose. Each purchase should shorten a queue, soften a peak or protect a promise that players already understand."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Inland navigation research treats vessel movement as a network of constrained passages. Channels have width, bridges have clearance and locks have cycle times. Lalla-Ruiz, Shi and Voß model waterway ship scheduling as an explicit sequencing problem [1]. That framing matters for games. A boat is never merely travelling. It is claiming future capacity at each bottleneck. If the game ignores those claims, routes look independent when they are not. If the game exposes them, one late barge can explain a missed ferry connection.\n\nSchedule design in freight networks adds a second lesson. Behdani and colleagues study synchromodal services where modes and departure times must fit together [2]. A lock slot resembles a departure in that world. It links an upstream reach, a chamber cycle and a downstream berth. Missing the slot does not erase the journey. It shifts every later commitment. Games often punish delay with a flat fee. A richer model lets delay cascade. Passengers miss connections, cargo misses warehouse windows and crews approach shift limits. The queue becomes a story generator.\n\nDecision support for barge transport shows why operators need forecasts, not only current state. Fazi, Fransoo and van Woensel built a tool for import containers moved by barge [3]. Their setting differs from a ferry game, but the interface lesson transfers. Users need to test a choice before committing scarce capacity. In play, a packing preview can show which boats fit, which wait and what the next cycle costs. A forecast strip can show the queue clearing or growing. Such tools turn waiting from dead time into planning time.\n\nIntermodal planning research also warns against local optimisation. Caris, Macharis and Janssens argue for decision support across the whole transport chain [4]. A lock keeper who always favours the longest queue may starve the other direction. A player who always favours passengers may bankrupt cargo contracts. Local rules feel tidy. System effects punish tidiness. Good game design therefore needs feedback at two scales. The chamber view shows the next cycle. The river view shows reaches filling, berths blocking and timetables slipping.\n\nPort and barge handling studies underline the cost of bunching. Konings examined container barge handling in Rotterdam and the network conditions around it [5]. When vessels arrive together, handling capacity is tested in bursts. Rivers create bunching naturally. Tides, bridge openings, market hours and ferry timetables release boats in pulses. A lock queue is thus rarely smooth. Morning peaks matter more than daily averages. Game scenarios should use peaks, closures and surges. A lock that copes at noon may fail at the school-run hour.\n\nQueueing theory gives the designer a compact vocabulary. Little's law links the number waiting, arrival rate and time in system [6]. If boats arrive faster than cycles clear them, the queue must grow. No interface polish can hide that arithmetic. Standard queueing texts also separate utilisation from waiting [7]. A busy lock can still serve well if batches are large. A quieter lock can serve badly if each cycle carries one small boat. Players should learn that distinction through play. Fill the chamber, and the same keeper suddenly looks competent.\n\nClassic queueing analysis further explains why variability hurts. Kleinrock's treatment of queueing systems shows how service discipline shapes delay [8]. Random arrivals sometimes cluster. Random boat lengths sometimes pack badly. A long barge may leave unusable space beside it. Two short ferries may fit where one medium cargo boat cannot. This packing puzzle is naturally playful. It rewards fleet choices made hours earlier. Buying standard-length boats may beat buying one prestigious vessel. Standardisation becomes a strategy, not a cosmetic preference.\n\nGame design theory helps translate these operations into experience. The MDA framework separates mechanics, dynamics and aesthetics [9]. Here the mechanics are cycles, slots and priority rules. The dynamics are queues, convoys, spillback and recovery. The aesthetics are rhythm, fairness, frustration and relief. A designer who tunes only cycle duration misses the point. Players remember the ferry that slipped into a nearly full chamber. They also remember the cargo boat left behind three times. Those memories come from dynamics, not from a timer bar.\n\nRules-of-play thinking adds that constraints create meaningful action [10]. A lock is a constraint with a visible state. Chamber level, gate position and queue order can all be read at a glance. That readability is precious. Many management games hide constraints inside menus. A lock puts constraint on the map. Players can point at the problem. They can also point at the solution, whether that is a second chamber or a stricter booking rule. Legible constraint supports both mastery and blame.\n\nFairness needs special care. Equal waiting time is not always the goal. A passenger ferry with eighty people aboard differs from an empty returning barge. Yet permanent cargo delay destroys trust in contracts. Waiting-time fairness can be shown as class gaps, worst waits and repeat deferrals. A boat skipped once may accept the logic. A boat skipped four times becomes a grievance. Games can model reputation per customer group. Priority then has a price beyond minutes. It spends goodwill that later contracts must repay.\n\nThe keeper is another overlooked system. Locks need staff, shifts and maintenance. A night closure changes arrival patterns the next morning. A planned maintenance window invites players to clear queues early. An unplanned breakdown tests spare capacity. These events should not be random punishment. They should be forecast, priced and partly manageable. Overtime shifts cost wages. Deferred maintenance raises failure risk. A second keeper may shorten entry and exit handling. Human limits make the serial bottleneck feel inhabited rather than mechanical.\n\nInterface design completes the theory. Queue displays should answer four questions quickly. Who is waiting, in which direction, for how long, and what happens next? Estimated time of arrival at the far berth matters more than lock entry alone. Colour can mark class, while icons mark booked slots. A spillback warning should appear before the queue blocks a junction. Players need cause and remedy together. A red queue with no lever is only an accusation. A red queue beside slot, staffing and packing controls becomes a decision.\n\nDirection alternation deserves its own theoretical note. A lock chamber is a stateful machine. After an upstream transit, the water sits high. The next downstream boat can enter without a preparatory emptying. Repeating the upstream direction forces the chamber to reset first. Scheduling research captures such state dependence through sequence-dependent setup times [1]. Games rarely model setup state so explicitly. Yet players understand it instantly when the interface shows water level. The next best move depends on the last move. That dependence creates rhythm. It also creates regret, because a greedy batch can leave the chamber wrong for the queue that matters next.\n\nConvoy thinking adds a social layer to the same machine. Boats travelling together share risk, information and arrival time. In freight networks, coordinated departures can raise asset use while complicating individual plans [2]. A game convoy can offer safety in fog, shared pilot costs or bulk berth discounts. It can also trap a fast ferry behind a slow barge. Players should choose convoy membership, not merely endure it. Booking systems then become negotiation tools. A slot is valuable because other boats want the same water at the same hour.\n\nWaiting-time fairness also has a temporal dimension. A ten-minute delay at dawn may break a school connection. The same delay at midday may cost nothing. Priority rules that ignore deadlines treat all minutes as equal. Better rules weigh slack, passenger count and contract penalties. Queueing models can incorporate such weights through priority classes [7]. A game interface can show urgency without exposing formulas. A small clock icon, a shrinking slack bar or a warning colour is enough. Players then defend their choices to themselves. The system feels strict, but not blind.\n\nFinally, the lock teaches scale. One chamber seems minor beside a whole river map. Its queue, however, can dominate every route that crosses it. Network studies repeatedly find that local handling constraints shape wider transport choices [5]. A ferry company may add boats and gain nothing. The bottleneck simply receives more arrivals. Investment must move to the constraint. That lesson is satisfying because it is counterintuitive. More vehicles can make service worse. More capacity at the narrow point can make the whole map breathe.\n\nOne more distinction matters before turning to method. Throughput counts boats cleared per day. Service quality counts how those boats experienced the clearing. A policy can raise throughput while concentrating delay on one class. It can also clear fewer boats yet keep every promise. Management games often reward throughput alone because it is easy to score. Lock scheduling exposes the weakness of that habit. The score should blend cleared traffic, waiting tails, class gaps and recovery after disruption. Players then optimise a river, not a counter. The simulation below therefore reports several measures side by side, following queueing practice [8]. No single number is allowed to declare victory."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation is an original discrete-event model written in Python for this article. It represents one lock chamber with 100 metres of usable length. At most four boats share a cycle. A four-metre gap is required between boats in the same batch. Boats are classed as passenger or cargo. Passenger lengths run from 18 to 32 metres. Cargo lengths run from 30 to 55 metres. Twenty-eight percent of arrivals are passenger boats. Fifty-five percent travel upstream, and the rest travel downstream.\n\nArrivals follow a time-of-day pattern over thirty simulated days. The total arrival rate is 4.6 boats per hour in the morning peak. It is 4.2 per hour in the evening peak and 3.4 per hour at midday. Evening and night rates fall to 2.0 and 0.9 per hour. Interarrival times are exponential within each period. Twelve seeded runs are used, with seeds from 20261225 to 20261236. The same arrival stream feeds every policy within a run. Boats arriving on the first day are excluded from waiting statistics. That warm-up avoids an empty-lock advantage.\n\nCycle time has three parts. Filling or emptying takes eleven minutes. Gate operation adds three minutes. Each boat adds two and a half minutes for entry and exit handling. Direction matters through chamber level. An upstream batch needs the chamber low before entry. A downstream batch needs it high. If the level is wrong, an empty return takes nine minutes. This rule captures the central scheduling asymmetry. Alternating directions can reuse the previous cycle's water level. Repeating a direction often wastes a return movement.\n\nFive policies are compared. FIFO single sends the oldest waiting boat alone. FIFO batch packs same-direction boats behind the oldest boat. Alternating batch prefers the opposite direction from the previous cycle, then packs by arrival order. Passenger priority also alternates direction, but packs passenger boats before cargo within that direction. Booked convoy releases alternating windows every thirty minutes, packs passengers first, and allows an early release only when ten boats wait. Packing always respects chamber length and the four-boat limit. No policy can see future arrivals.\n\nOutcomes include mean, median and ninety-fifth percentile waiting time. Passenger and cargo means are reported separately. The model also records cycles per day, empty returns per day and chamber fill. Fill is the occupied length as a percentage of usable length. Spillback cycles are cycles beginning with more than eight boats waiting. The share waiting over sixty minutes is recorded as a service failure measure. These measures mirror information a game interface could show. They also expose trade-offs that a single average would conceal.\n\nThe model has clear limits. It has one lock, no weather, no accidents and no berth capacity. Boat lengths are random rather than chosen by a player. Keeper shifts and maintenance closures are discussed as design extensions, not simulated events. Arrival rates are illustrative, not calibrated to a named waterway. Those limits are acceptable for the design question. The aim is to compare scheduling rules under shared pressure. Absolute waits should not be read as forecasts. Relative gaps, class effects and spillback patterns are the useful output.\n\nThe procedure followed a fixed protocol. Each step used the same selection criteria for boats, the same sample of seeded runs and the same data recorded per cycle. The analysis compares policies only within matched arrival streams, consistent with queueing method [7]. A traffic sensitivity check repeats the alternating-batch policy at four demand levels. Arrival rates are scaled to eighty, one hundred, one hundred fifteen and one hundred thirty percent of base demand. Seeds and boat generation otherwise stay aligned with the main experiment. This check asks whether good scheduling survives growth, as successful service attracts more traffic.\n\nTwo checks guard against misleading comparisons. First, every policy faces identical arrivals, lengths, classes and directions within a seed. No policy wins because it received easier traffic. Second, results are averaged across twelve seeds rather than drawn from one dramatic day. Means describe typical behaviour under the stated demand. Percentiles describe the bad tail that players remember. Both views are needed. A policy with a fine average and a cruel tail will feel unjust in play, however elegant its mathematics looks.\n\nThe booked convoy rule needs one clarification. Windows alternate direction every thirty minutes, whether or not the queue is balanced. Passenger boats pack before cargo inside the chosen direction. An early release happens only when ten boats are waiting, which prevents total gridlock. This is a deliberately rigid booking regime. It represents a timetable that cannot bend. Softer variants are discussed later as design options. Testing the rigid version first exposes the cost of inflexibility. If a gentler rule is preferred, the simulation shows exactly which rigidity to relax."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result is brutal. FIFO single produced a mean wait of 321.7 minutes. Its median wait was 287.2 minutes, and its ninety-fifth percentile reached 707.5 minutes. Nearly ninety percent of boats waited over an hour. The lock ran 65.2 cycles per day, yet each cycle carried exactly one boat. Chamber fill averaged only 37.5 percent. Empty returns reached 32.9 per day. A game that sends boats one at a time is not being realistic. It is manufacturing a queue and calling the queue difficulty.\n\nBatching changed the system completely. FIFO batch cut mean waiting to 26.3 minutes. Median waiting fell to 22.1 minutes, and the ninety-fifth percentile fell to 67.9 minutes. Only 7.9 percent of boats waited over an hour. Cycles dropped to 47.2 per day, while boats per cycle rose to 1.38. Chamber fill rose to 53.4 percent. The lesson for design is direct. Packing is not an optimisation detail. It is the difference between a functioning river and a floating car park.\n\nAlternating direction improved matters again. Mean waiting fell to 20.8 minutes, about twenty-one percent below FIFO batch. The median was 17.0 minutes and the ninety-fifth percentile was 55.4 minutes. Only 3.8 percent of boats waited over sixty minutes. Empty returns fell from 19.4 to 14.6 per day. Chamber fill was slightly lower, at 51.2 percent, because batches were released sooner. That trade is worth making. A slightly emptier chamber can serve the river better when it avoids dead return movements.\n\nSpillback tells the same story in spatial terms. Under FIFO single, 68.9 percent of cycles began with more than eight boats waiting. FIFO batch reduced that share to 0.73 percent. Alternating batch reduced it to 0.24 percent. In a game, spillback is where a queue stops being local. Waiting boats block junctions, ferry berths and narrow reaches. Players should see the queue tail approaching those features. A warning line on the water would teach capacity faster than a statistics panel. The danger is geographical, so the signal should be geographical too.\n\nPassenger priority delivered exactly what its name promises, and charged for it. Passenger mean waiting fell to 15.2 minutes, from 19.1 under plain alternation. Cargo mean waiting rose from 21.5 to 23.2 minutes. Overall mean waiting barely changed, at 21.0 minutes. The ninety-fifth percentile worsened to 59.5 minutes, and the maximum wait rose to 155.5 minutes. Priority is therefore a transfer, not a free improvement. A game should show who pays. Contract penalties, reputation loss or compensation fees can make that transfer explicit.\n\nBooked convoy windows looked orderly and performed poorly on waiting. Chamber fill reached 61.9 percent, the highest of any policy. Empty returns fell to 8.3 per day, also the best figure. Boats per cycle rose to 1.59. Yet mean waiting reached 54.5 minutes. Cargo boats waited 66.3 minutes on average, while passengers waited 24.7. Thirty percent of all boats waited over an hour. Rigid slots wasted the lock's flexibility. Boats that arrived just after a window paid for the timetable's tidiness.\n\nThat result needs nuance before it becomes a design rule. Booked slots can still help players plan. The failure here came from fixed thirty-minute windows and strict alternation. A softer booking system could reserve space without forbidding early release. It could also sell certainty rather than speed. A cargo operator might accept a later slot if the slot is guaranteed. A ferry operator might pay for a protected path through peak traffic. The product is predictability. Designers should not confuse predictability with low average delay.\n\nFairness measures sharpen the comparison. FIFO single was almost equal by class, with passenger and cargo means near 321 minutes. That equality was worthless because everyone suffered. Alternating batch kept the class gap near 2.4 minutes. Passenger priority widened the gap to about 8.1 minutes. Booked convoy widened it to about 41.6 minutes. Fairness in a game should therefore combine level and gap. Players need to see both total delay and who bears it. A fair queue that never moves is still a failed river.\n\nThe sensitivity check shows how success creates pressure. At eighty percent of base traffic, alternating batch gave a mean wait of 16.6 minutes. At base traffic the mean was 20.8 minutes. Fifteen percent more traffic raised it to 25.3 minutes. Thirty percent more traffic raised it to 31.2 minutes, with a ninety-fifth percentile of 87.0 minutes. Chamber fill rose from 46.6 to 59.1 percent across that range. Better packing absorbed some growth, but waiting still climbed. Progression systems should expect this squeeze.\n\nThese numbers suggest a satisfying upgrade path. Early play can teach manual packing with one small chamber. A longer chamber raises fill and reduces awkward leftovers. A second keeper shift can cut handling time or extend operating hours. Signalised waiting basins can prevent spillback from blocking junctions. A second chamber is the expensive late-game release. Each upgrade should change a visible queue metric. Players then buy relief they have already felt the need for. That is stronger than unlocking abstract efficiency percentages.\n\nGame mechanics writing supports this kind of systemic progression [11]. Mechanics should interact, not sit in separate menus. Fleet length interacts with chamber length. Timetables interact with direction alternation. Priority interacts with reputation. Maintenance interacts with peak demand. The lock becomes a hub where earlier purchases meet. A cheap long barge may look efficient on open water. At the lock, it may block two ferries and waste the remaining space. Context changes value, which is exactly what management games should teach.\n\nResilience research offers a final caution. Transport systems face disruptions that expose brittle schedules [12]. A lock breakdown, low water or a keeper absence can erase a day's slack. If the game only rewards tight packing, players will build fragile timetables. Slack should have visible value. A spare slot before the evening peak is insurance. A waiting basin is insurance. A contract with flexible delivery is insurance. The interface can show recovery time after a closure. Players then choose between efficiency and robustness with open eyes.\n\nThe interface should therefore present the queue as a forecast, not a pile. Each waiting boat needs direction, class, waiting time and expected release cycle. The chamber preview should show packed length and unused space. A direction indicator should show whether the next cycle needs an empty return. Estimated arrival at destination should update when a boat is deferred. Spillback risk should mark the reach that will block first. These signals turn scheduling into play. Without them, players can only watch boats wait and guess why.\n\nKeeper shifts and maintenance closures deserve the same legibility. A shift roster can show handling speed by hour. Night closure can be a policy choice with wage savings and morning backlog. Planned maintenance can be scheduled in a quiet week at lower cost. Deferred work can raise breakdown risk during peaks. None of this needs heavy simulation. It needs consequences that arrive through the queue. The player should connect a cheap roster to a slow Tuesday. Cause and effect must stay close enough to learn.\n\nSeveral limitations bound these claims. The model omits multiple locks in series, where one queue can starve or flood another. It omits vessel speed between locks, berth limits and passenger transfers. It treats boat length as random, while players would choose fleets strategically. It also lacks learning behaviour by rival operators. Those omissions matter for a full game. They do not weaken the central comparison. Under identical arrivals, packing and alternation dominated rigid or single-boat dispatch. That ordering is the design signal worth carrying forward.\n\nA worked packing example shows why fleet standardisation emerges. Suppose the chamber has 100 usable metres. A 52-metre cargo boat enters first. A 34-metre ferry follows, with a four-metre gap. Only ten metres remain, too little for any waiting boat. Fill looks respectable, yet a 28-metre ferry still waits. Replace the cargo boat with two 30-metre boats and the picture changes. Three medium boats can share the cycle, with gaps included. Players discover that hull length is a scheduling attribute. Shipyard choices made for speed or capacity return later as queue behaviour. Few management systems connect purchasing and operations so visibly.\n\nDirection balance creates a second worked example. Imagine six boats waiting upstream and none downstream. Alternation has nothing to alternate with. The keeper must either repeat upstream cycles, paying empty returns, or hold boats hoping for downstream arrivals. Holding rarely pays unless a downstream ferry is minutes away. The interface should show expected arrivals by direction. A simple inbound strip would prevent pointless waiting. It would also reveal structural imbalance. If upstream demand always dominates, players need repositioning incentives. Empty boats must be encouraged to travel back, or the queue will always lean one way.\n\nPricing can support that balance. Peak lock fees discourage flexible cargo from travelling at ferry hours. Off-peak discounts pull empty returns into quiet periods. Booked slots can carry different prices by direction and hour. These tools echo schedule design in freight networks, where timing itself has value [2]. In a game, prices must stay readable. One fee table by period is enough. Players should predict the effect before setting it. If cargo shifts to midday, the morning queue should visibly thin. Economic levers earn trust when the water responds.\n\nCrew and keeper systems can deepen the same loop. A skilled keeper might pack tighter gaps safely. A tired night crew might handle entry more slowly. Training then becomes an operational investment, not a portrait with a percentage. Maintenance windows can be traded against queue length. Closing for two quiet hours may prevent a breakdown during the Friday peak. Decision support research suggests showing such trade-offs before commitment [3]. A forecast panel can estimate backlog at reopening. Players choose with consequences attached.\n\nMultiplayer or rival traffic would raise the stakes further. Another company could book slots, flood the peak or specialise in short ferries that pack well. Shared infrastructure creates negotiation and resentment. Even without rivals, town events can imitate that pressure. Market day, a regatta or a bridge closure can send unusual boats to the lock. Scenario design should vary the queue, not only the map. A new river with the same traffic teaches little. A familiar lock under festival traffic teaches a great deal.\n\nAccessibility also belongs in the design. Queue information should not rely on colour alone. Direction arrows, class icons and waiting clocks can carry the same message. A pause-and-plan mode would help players who dislike real-time pressure. Speed controls let a cleared queue feel like relief rather than waiting for the next problem. These options do not soften the system. They widen the audience that can engage with it. A hard scheduling problem can still be a welcoming game.\n\nFuture simulation work could test three extensions. A second lock in series would show queue interaction between bottlenecks. Flexible booking would test how much rigidity caused the convoy penalty. Deadline-aware priority would weigh slack instead of class alone. Each extension answers a design question raised here. None is required to support the main finding. Packing first, alternation second and explicit priority third is a robust ordering. Designers can build on it with confidence.\n\nScenario design can teach these lessons in sequence. A first scenario might run one ferry route and light cargo traffic. Packing alone solves most delays, and players learn chamber length. A second scenario adds a morning peak in both directions. Alternation becomes necessary, and empty returns become visible waste. A third scenario introduces a school ferry with a strict deadline. Priority choices now carry reputation costs. A fourth scenario closes the lock for maintenance during a festival week. Slack, booking flexibility and waiting basins suddenly matter. Each scenario adds one scheduling idea. None requires a new interface panel.\n\nThe same sequence supports difficulty settings without cheating. Easy mode can widen the chamber, soften peaks or lengthen deadlines. Hard mode can narrow the chamber, add rival bookings or tighten keeper hours. The rules stay identical, so skill transfers between settings. Players who master alternation on easy water can attempt festival traffic later. This is healthier than hiding information at higher difficulty. Challenge should come from pressure on the system. It should not come from removing the queue display that makes decisions possible."
+    },
+    {
+      "title": "Conclusion",
+      "text": "A lock is a small machine with large consequences. It serialises a river, forces direction choices and turns arrival bursts into queues. The simulation shows that chamber packing is the first-order decision. Alternating direction is the second. Priority rules then redistribute delay between passengers and cargo. Booked windows can raise fill while harming waiting, unless slots stay flexible. These are playable tensions, not background detail.\n\nFor ferry management game design, the recommendation is to build around visible queues. Show packing previews, empty-return warnings, class waits and spillback risk. Let players buy chamber length, keeper coverage, waiting basins and eventually a second chamber. Price priority through reputation and contract trust. Treat maintenance and shifts as scheduling choices with queue consequences. The river will then feel managed rather than merely decorated. Boats will wait, but players will know why, who benefits and what to change next.\n\nThe practical checklist is short. Model the chamber as stateful, with level, length and direction. Pack boats visibly and reward fleets that fit together. Alternate direction when traffic allows, and show the cost when it does not. Make priority transfer delay openly between passenger and cargo interests. Keep booked slots flexible enough to release early. Warn players before spillback blocks the reach. Tie keeper shifts and maintenance to queue consequences. Measure fairness by both average delay and the worst waits.\n\nA river game built this way offers a distinctive pleasure. Success looks like a full chamber, a clearing queue and a timetable that survives the morning peak. Failure looks like boats rafted along a blocked reach, each waiting for a decision made an hour earlier. Both states are readable at a glance. That readability is the real prize. Players can learn, argue with the system and improve. The lock becomes the beating heart of the river, exactly where a ferry manager should feel it.\n\nThat is the original promise of lock scheduling as play. A narrow chamber, honestly modelled, can organise an entire management game around timing, packing and fairness."
+    }
+  ],
+  "slug": "lock-scheduling-queues-river-transport-game-design",
+  "tables": [
+    {
+      "caption": "Lock dispatch policies over twelve seeded thirty-day runs",
+      "rows": [
+        [
+          "Policy",
+          "Mean wait (min)",
+          "Median (min)",
+          "95th percentile (min)",
+          "Passenger wait (min)",
+          "Cargo wait (min)",
+          "Cycles/day",
+          "Empty returns/day",
+          "Chamber fill %",
+          "Spillback cycles %",
+          "Over 60 min %"
+        ],
+        [
+          "FIFO single",
+          "321.7",
+          "287.2",
+          "707.5",
+          "320.9",
+          "322.0",
+          "65.2",
+          "32.9",
+          "37.5",
+          "68.9",
+          "90.0"
+        ],
+        [
+          "FIFO batch",
+          "26.3",
+          "22.1",
+          "67.9",
+          "24.2",
+          "27.1",
+          "47.2",
+          "19.4",
+          "53.4",
+          "0.73",
+          "7.9"
+        ],
+        [
+          "Alternating batch",
+          "20.8",
+          "17.0",
+          "55.4",
+          "19.1",
+          "21.5",
+          "49.1",
+          "14.6",
+          "51.2",
+          "0.24",
+          "3.8"
+        ],
+        [
+          "Passenger priority",
+          "21.0",
+          "16.4",
+          "59.5",
+          "15.2",
+          "23.2",
+          "49.2",
+          "14.6",
+          "51.1",
+          "0.24",
+          "4.9"
+        ],
+        [
+          "Booked convoy",
+          "54.5",
+          "36.3",
+          "172.3",
+          "24.7",
+          "66.3",
+          "41.2",
+          "8.3",
+          "61.9",
+          "4.77",
+          "30.1"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    },
+    {
+      "caption": "Alternating batch under changing traffic demand",
+      "rows": [
+        [
+          "Traffic level",
+          "Boats counted",
+          "Mean wait (min)",
+          "Median (min)",
+          "95th percentile (min)",
+          "Cycles/day",
+          "Empty returns/day",
+          "Chamber fill %",
+          "Spillback cycles %",
+          "Over 60 min %"
+        ],
+        [
+          "80% of base",
+          "1494",
+          "16.6",
+          "13.1",
+          "43.4",
+          "42.3",
+          "15.0",
+          "46.6",
+          "0.01",
+          "1.5"
+        ],
+        [
+          "Base demand",
+          "1891",
+          "20.8",
+          "17.0",
+          "55.4",
+          "49.1",
+          "14.6",
+          "51.2",
+          "0.24",
+          "3.8"
+        ],
+        [
+          "115% of base",
+          "2178",
+          "25.3",
+          "20.3",
+          "69.9",
+          "52.8",
+          "13.5",
+          "55.2",
+          "0.99",
+          "7.8"
+        ],
+        [
+          "130% of base",
+          "2476",
+          "31.2",
+          "24.0",
+          "87.0",
+          "56.3",
+          "12.3",
+          "59.1",
+          "3.64",
+          "13.7"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    },
+    {
+      "caption": "Waiting-time fairness by boat class and policy",
+      "rows": [
+        [
+          "Policy",
+          "Passenger mean (min)",
+          "Cargo mean (min)",
+          "Class gap (min)",
+          "Wait SD (min)",
+          "Maximum wait (min)",
+          "Over 120 min %"
+        ],
+        [
+          "FIFO single",
+          "320.9",
+          "322.0",
+          "1.1",
+          "206.4",
+          "895.0",
+          "80.1"
+        ],
+        [
+          "FIFO batch",
+          "24.2",
+          "27.1",
+          "3.0",
+          "21.4",
+          "127.0",
+          "0.21"
+        ],
+        [
+          "Alternating batch",
+          "19.1",
+          "21.5",
+          "2.4",
+          "18.0",
+          "127.5",
+          "0.11"
+        ],
+        [
+          "Passenger priority",
+          "15.2",
+          "23.2",
+          "8.1",
+          "19.7",
+          "155.5",
+          "0.29"
+        ],
+        [
+          "Booked convoy",
+          "24.7",
+          "66.3",
+          "41.6",
+          "54.6",
+          "322.9",
+          "13.3"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    }
+  ],
+  "title": "Lock scheduling and queues in river transport: chamber packing, convoys and fairness in ferry management game design"
+}

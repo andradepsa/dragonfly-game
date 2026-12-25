@@ -1,0 +1,321 @@
+{
+  "abstract": "Objective: This study designs a morning show presenter system for a radio station management game. It asks how workload, host chemistry, rest, coaching and contract security shape burnout, retention and audience loyalty over three years. Method: A Monte Carlo simulation compared five presenter policies across 2,000 runs each, with weekly updates over 156 weeks and a fixed seed. The policies were star maximal load, rotation with a co-host ensemble, protected rest, coaching with a secure contract, and syndicated replacement. Result: Coaching with a secure contract produced the highest final audience index, at 131.9, the strongest loyalty, at 82.1, and 95.9 percent lead retention. Star maximal load ended at an audience index of 95.4, retained the lead in only 48.9 percent of runs, and accumulated 83.4 burnout weeks. Protected rest and rotation reached audience indexes of 118.7 and 115.8, while syndication stayed profitable but fell to 78.5 with loyalty of 49.3. Conclusion: Presenter talent should be modelled as a renewable but exhaustible stock, not as a fixed rating. Games that price rest, chemistry and contract trust into weekly decisions teach sustainable talent management better than games that reward maximal exposure until collapse.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Morning show presenter talent, burnout and retention in radio station management games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the presenter simulation, analysed the five policies and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given.",
+    "ethics": "No human participants, animals or personal data were involved in this study.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Fatigue update: F(t+1) = clip(F(t) + 0.35 + 2.4 x workload x seasonal pressure + event load - 1.85 x rest - 0.55 x coaching - 0.055 x (F(t) - 38) + noise, 5, 100); weeks with F above 75 count as burnout weeks.",
+    "Chemistry update: C(t+1) = clip(C(t) + 0.035 x (chemistry target - C(t)) - 0.012 x max(0, F(t) - 72) + noise, 25, 98), resetting near 52 after the lead presenter leaves.",
+    "Show quality: Q = 0.52 x effective lead skill + 0.33 x chemistry + 0.15 x co-host strength - local relevance penalty + weekly shock, where effective skill falls by 0.22 per fatigue point above 55 and falls further during absence.",
+    "Absence probability: logit(p absence) = -5.9 + 0.042 x fatigue - 0.4 x rest, so chronic overload raises unplanned absence while protected rest lowers it.",
+    "Departure hazard: logit(p departure) = -6.9 + 0.075 x max(0, fatigue - 52) - 1.05 x contract security - 0.5 x (pay fairness - 1) - 0.3 x coaching + outside opportunity from audience growth.",
+    "Audience and contribution: audience grows with quality above 72 and consistency, loyalty rises with quality above 70 and falls after absence, and weekly contribution = audience x (0.092 + 0.00072 x loyalty) - talent cost - absence cost."
+  ],
+  "keywords": [
+    "radio station management games",
+    "morning show presenter",
+    "host chemistry",
+    "presenter burnout",
+    "talent retention"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T17:50:00Z",
+  "references": [
+    {
+      "authors": "Faria, A. J.; Hutchinson, D.; Wellington, W. J.; Gold, S.",
+      "database": "sage journals",
+      "source": "Simulation & Gaming",
+      "source_site": "journals.sagepub.com",
+      "title": "Developments in business gaming: A review of the past 40 years",
+      "url": "https://doi.org/10.1177/1046878108327585",
+      "year": 2009
+    },
+    {
+      "authors": "Sitzmann, T.",
+      "database": "wiley",
+      "source": "Personnel Psychology",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "A meta-analytic examination of the instructional effectiveness of computer-based simulation games",
+      "url": "https://doi.org/10.1111/j.1744-6570.2011.01190.x",
+      "year": 2011
+    },
+    {
+      "authors": "Wouters, P.; van Nimwegen, C.; van Oostendorp, H.; van der Spek, E. D.",
+      "database": "apa psycnet",
+      "source": "Journal of Educational Psychology",
+      "source_site": "psycnet.apa.org",
+      "title": "A meta-analysis of the cognitive and motivational effects of serious games",
+      "url": "https://doi.org/10.1037/a0031311",
+      "year": 2013
+    },
+    {
+      "authors": "Clark, D. B.; Tanner-Smith, E. E.; Killingsworth, S. S.",
+      "database": "sage journals",
+      "source": "Review of Educational Research",
+      "source_site": "journals.sagepub.com",
+      "title": "Digital games, design, and learning: A systematic review and meta-analysis",
+      "url": "https://doi.org/10.3102/0034654315582065",
+      "year": 2016
+    },
+    {
+      "authors": "Maslach, C.; Schaufeli, W. B.; Leiter, M. P.",
+      "database": "annual reviews",
+      "source": "Annual Review of Psychology",
+      "source_site": "annualreviews.org",
+      "title": "Job burnout",
+      "url": "https://doi.org/10.1146/annurev.psych.52.1.397",
+      "year": 2001
+    },
+    {
+      "authors": "Demerouti, E.; Bakker, A. B.; Nachreiner, F.; Schaufeli, W. B.",
+      "database": "apa psycnet",
+      "source": "Journal of Applied Psychology",
+      "source_site": "psycnet.apa.org",
+      "title": "The job demands-resources model of burnout",
+      "url": "https://doi.org/10.1037/0021-9010.86.3.499",
+      "year": 2001
+    },
+    {
+      "authors": "Bakker, A. B.; Demerouti, E.",
+      "database": "apa psycnet",
+      "source": "Journal of Occupational Health Psychology",
+      "source_site": "psycnet.apa.org",
+      "title": "Job demands-resources theory: Taking stock and looking forward",
+      "url": "https://doi.org/10.1037/ocp0000056",
+      "year": 2017
+    },
+    {
+      "authors": "Halbesleben, J. R. B.",
+      "database": "apa psycnet",
+      "source": "Journal of Occupational Health Psychology",
+      "source_site": "psycnet.apa.org",
+      "title": "A meta-analysis of work engagement: Relationships with burnout, demands, resources, and consequences",
+      "url": "https://doi.org/10.1037/a0019405",
+      "year": 2010
+    },
+    {
+      "authors": "Schaufeli, W. B.; Bakker, A. B.; Salanova, M.",
+      "database": "sage journals",
+      "source": "Educational and Psychological Measurement",
+      "source_site": "journals.sagepub.com",
+      "title": "The measurement of work engagement with a short questionnaire: A cross-national study",
+      "url": "https://doi.org/10.1177/0013164405282471",
+      "year": 2006
+    },
+    {
+      "authors": "Edu-Valsania, S.; Laguia, A.; Moriano, J. A.",
+      "database": "mdpi",
+      "source": "International Journal of Environmental Research and Public Health",
+      "source_site": "mdpi.com",
+      "title": "Burnout: A review of theory and measurement",
+      "url": "https://doi.org/10.3390/ijerph19031780",
+      "year": 2022
+    },
+    {
+      "authors": "Gabriel, K. P.; Aguinis, H.",
+      "database": "elsevier",
+      "source": "Business Horizons",
+      "source_site": "sciencedirect.com",
+      "title": "How to prevent and combat employee burnout and create healthier workplaces during crises and beyond",
+      "url": "https://doi.org/10.1016/j.bushor.2021.02.013",
+      "year": 2022
+    },
+    {
+      "authors": "Hom, P. W.; Lee, T. W.; Shaw, J. D.; Hausknecht, J. P.",
+      "database": "apa psycnet",
+      "source": "Journal of Applied Psychology",
+      "source_site": "psycnet.apa.org",
+      "title": "One hundred years of employee turnover theory and research",
+      "url": "https://doi.org/10.1037/apl0000103",
+      "year": 2017
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A morning show is the most personal product a radio station sells, and listeners wake to the same voices, learn their habits, and fold them into family routines. That intimacy is an asset no transmitter or playlist can manufacture quickly, and in a management game, however, the presenter is often reduced to a single talent rating. The rating raises audience while the presenter remains a passive input, and this simplification misses the central managerial problem of breakfast radio. The person who creates the value is also the person who can tire, sicken, resign, or lose chemistry with a co-host.\n\nThis article designs a presenter talent system for a radio station management game, and its territory is deliberately narrow. It covers presenter workload, host chemistry, burnout, retention, and contract design, and it does not model playlist choice, advertising load, or transmitter coverage. Those systems matter in a full station game, but they can hide the human dynamics studied here, and by isolating the presenter, the design can show how short term exposure trades against long term loyalty. The player should feel that every extra appearance spends something real.\n\nManagement games have a long history of teaching through consequential systems rather than lectures [1], and their strength lies in feedback loops that connect a decision today with a delayed outcome. Research on simulation based training likewise finds that practice with feedback can improve learning outcomes [2], and serious games research also shows that cognitive and motivational effects depend on design quality, not on the medium alone [3]. Reviews of digital games and learning make a similar point about alignment between mechanics and intended concepts [4], and a presenter system should therefore make its lesson playable, visible, and reversible only at a cost.\n\nThe design question is practical, and how should a game represent a star presenter so that overuse is tempting but dangerous? If burnout arrives without warning, players will call the system unfair, and if rest has no opportunity cost, players will always choose maximum rest. If chemistry is only a static bonus, casting decisions become arithmetic rather than judgement, and if contracts only change salary, retention becomes a bidding contest with no trust dimension. The system needs leading indicators, partial recovery, and meaningful differences between ensemble, rest, coaching, and replacement strategies.\n\nFive policies structure the inquiry, and the first pushes a star presenter to maximal load, with extra appearances and a short, rich contract. The second builds a rotation and co-host ensemble that shares the microphone, and the third protects rest through fewer shifts and planned holiday blocks. The fourth invests in coaching and a secure long term contract, and the fifth replaces the local star with a syndicated programme. Each policy is plausible in real station management, and each also expresses a different theory of where morning value resides.\n\nThe contribution is a playable model with explicit equations and simulated evidence. A Monte Carlo simulation compares the policies over three years of weekly decisions, and the results show which strategies build audience, which protect the presenter, and which merely convert loyalty into cash. The article then translates the model into interface signals, contract levers, and failure states, and the aim is not to claim that real presenters follow these exact numbers. The aim is to give game designers a coherent system whose incentives point toward sustainable talent stewardship.\n\nBreakfast is also the daypart where a station makes its promise to the city, and commuters decide quickly whether a voice understands their roads, schools, weather, humour, and anxieties. A presenter who sounds local and awake can carry weaker hours later in the schedule, and a presenter who sounds exhausted can make the whole station feel careless. That is why morning talent decisions deserve a dedicated system rather than a footnote, and the player is not simply buying reach for one quarter. The player is stewarding a relationship that renews, or frays, every weekday morning.\n\nThe stance of this design is stewardship under commercial pressure, and sponsors, rivals, and ratings weeks will always argue for one more appearance. The presenter may also argue for more exposure, because ambition and exhaustion often coexist, and a good management game should let the player accept that bargain knowingly. It should also record the debt in fatigue, absence risk, and contract trust, and when the bill arrives, the player should recognise the earlier choices inside it. That recognition, rather than punishment alone, is the learning moment the system is built to create.\n\nThe article proceeds from theory to simulation to interface design. That order matters for how the system should be built. Theory names the mechanisms that must not be faked. Simulation tests whether those mechanisms create distinct strategies. Interface design then makes the mechanisms legible during play. A designer who reverses the order risks attractive screens over hollow incentives. The presenter system proposed here keeps the causal chain visible throughout."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Burnout research provides the first foundation for the design, and burnout is commonly described through exhaustion, cynicism or depersonalisation, and reduced professional efficacy [5]. For a morning presenter, exhaustion is the most visible component, and early starts, live performance pressure, public scrutiny, and promotional duties accumulate across weeks. Cynicism may appear on air as flattened humour or impatience with callers, and reduced efficacy may appear as missed cues, weaker interviews, and safer, duller segments. A game should represent these as gradual quality erosion, not as a sudden character deletion.\n\nThe job demands-resources model explains why workload alone does not determine burnout [6], and demands such as time pressure and emotional labour consume energy. Resources such as autonomy, feedback, social support, and recovery time protect energy and support engagement, and later statements of job demands-resources theory emphasise this dual process of health impairment and motivation [7]. A presenter system should therefore separate demand levers from resource levers, and extra shifts and outside appearances raise demands. Rest days, producer support, coaching, and schedule control add resources, and players then manage a balance rather than a single fatigue bar.\n\nWork engagement is the positive counterpart that the model must also capture, and a meta-analysis links engagement with lower burnout and with job resources, while demands show a different pattern [8]. The short Utrecht Work Engagement Scale measures vigour, dedication, and absorption as related dimensions [9], and morning radio depends on exactly those qualities being audible. A vigorous presenter sounds awake before the audience feels awake, and a dedicated presenter prepares local material that a syndicated feed cannot know. Absorption produces the timing and listening that make co-host exchanges feel alive, and engagement should therefore raise quality and loyalty, not merely prevent absence.\n\nRecent burnout reviews stress that measurement and theory must distinguish chronic workplace stress from ordinary tiredness [10], and that distinction matters for game pacing. One hard week should create recoverable fatigue, not permanent damage, and repeated overload without recovery should create a burnout stock that heals slowly. The interface can show fatigue as a fast moving gauge and burnout risk as a slower trend, and players can then gamble on a ratings week without destroying a career. They cannot gamble every week and expect the same recovery.\n\nPrevention research also points toward organisational design rather than individual resilience alone [11], and a station cannot solve a punishing rota by telling the presenter to be tougher. It can redesign shifts, staffing, feedback, and contract expectations, and in game terms, resilience should not be a purchasable trait that cancels bad management. Coaching can improve preparation and chemistry, but it should not erase sleep debt, and a secure contract can reduce anxiety, but it should not make six day weeks harmless. This boundary keeps responsibility with the manager, where the game places the player.\n\nTalent retention theory adds the contract dimension, and employee turnover research has moved from single causes toward unfolding paths, shocks, and embeddedness [12]. A presenter may leave after a public dispute, a rival offer, or a slow accumulation of exhaustion, and pay matters, but so do trust, creative control, schedule predictability, and belief that promises will be kept. Host chemistry deepens embeddedness because the show becomes a relationship, not only a job, and replacing one half of a loved pairing damages the product and the remaining presenter's attachment. Retention should therefore depend on burnout, fairness, security, chemistry, and outside opportunity together.\n\nHost chemistry deserves treatment as capital that accumulates through shared time, and two skilled presenters can still sound awkward if they interrupt, compete, or misread tone. Stable pairing, coaching, and producer feedback can improve turn taking and shared references, and rotation protects against absence, but frequent changes slow the formation of a recognisable double act. Syndication removes local chemistry almost entirely, while offering polish and predictability, and the design problem is to price these forms of capital honestly. Chemistry should grow slowly, decay under exhaustion, and drop sharply after a departure.\n\nAudience loyalty is the final theoretical link, and morning listening is habitual, and habit rewards consistency of voice, time, and emotional tone. A rested presenter with strong chemistry gives listeners a reason to return tomorrow, and absence breaks the ritual, especially when the replacement sounds unfamiliar. An ensemble can soften absence because another known voice remains present, and loyalty should therefore respond to quality and consistency together. Revenue in this study follows audience and loyalty at a fixed rate, and that choice keeps attention on talent management rather than on advertising mechanics.\n\nThese theories imply a specific causal chain for the game, and workload and resources shape fatigue and engagement. Fatigue shapes absence, quality, and quit risk, and stable pairing and coaching shape chemistry. Quality and consistency shape audience and loyalty, and contracts shape both cost and the probability that accumulated capital stays at the station. The simulation below implements that chain with transparent parameters.\n\nEmotional labour sharpens the burnout account for live presenters in particular, and a morning host must sound warm, amused, and alert regardless of private mood or sleep. Sustained surface acting of that kind is itself a demand, separate from hours worked, and the audience hears the performance, but the presenter pays for the gap between feeling and display. Games can represent this through event load after tragedies, hostile callers, or public controversies, and a difficult news morning should cost more energy than a routine entertainment morning. Producer support and co-host sharing can then function as genuine resources, not decoration.\n\nPsychological contract ideas explain why fairness matters beyond the salary figure, and presenters remember whether promised holidays survived ratings pressure. They remember whether creative control expanded after success or quietly shrank, and they also remember whether management defended them during a public mistake. Those memories accumulate as trust, and trust changes how the next offer is heard, and a rival station may win a presenter with similar money and a more credible promise. The departure hazard in this model therefore includes security and fairness alongside fatigue, and contract design becomes a record of kept promises, not only a price.\n\nHost chemistry can also be read as shared team cognition under time pressure, and experienced pairs anticipate punchlines, rescue weak segments, and know when silence works. They divide roles without negotiating every exchange on air, and that fluency is built through repetition, feedback, and surviving mistakes together. It is damaged when one partner is too tired to listen generously, and rotation interrupts fluency, yet it also builds a wider bench of shared routines. The design should let players choose between a brilliant fragile pairing and a resilient ensemble, and both are legitimate strategies with different failure modes.\n\nRecovery research adds one further distinction for the fatigue stock. Detachment from work is not the same as merely being off air. A presenter answering messages all afternoon has not fully recovered. Appearance duties, social media obligations, and sponsor events all limit detachment. The game should therefore count off air obligations inside workload. Rest that looks generous on the rota may still be thin in practice. Players who learn that distinction manage the whole job, not only the shift."
+    },
+    {
+      "title": "Method",
+      "text": "The study uses a Monte Carlo simulation written for this article, and each run represents one station managing one morning show for 156 weeks. Five policies were simulated with 2,000 runs each, and a fixed random seed, 20261225, makes the reported results reproducible. Weekly updating matches the rhythm of rotas, ratings, illness, and contract anxiety, and three years is long enough for chemistry and burnout to matter. It is also short enough that a single contract cycle dominates the decision.\n\nThe presenter begins with skill near 88 for local star policies, and the rotation policy begins with a slightly weaker lead, at 84, and a stronger co-host. Syndication begins with polished but nonlocal talent, represented by lower local relevance, and chemistry starts between 52 and 68, depending on the policy. Fatigue starts near 28 on a scale from 5 to 100, and audience begins at an index of 100, and loyalty begins at 55. Small random differences in starting skill, chemistry, and fatigue prevent identical runs.\n\nFatigue is the central stock variable, and it rises with workload, seasonal pressure, and quarterly event weeks. It falls with rest, coaching support, and mean reversion toward a baseline, and protected rest also receives holiday blocks every twenty six weeks. Fatigue above 75 counts as a burnout week in the results, and this threshold is a reporting device, not a clinical diagnosis. The underlying stock remains continuous, so quality and absence risk change before the threshold is crossed.\n\nChemistry moves toward a policy specific target each week, and stable local pairing has a higher target than syndication. Coaching raises the target most, because feedback improves timing and shared routines, and rotation has a high long term target but a lower target during the first half year. Severe fatigue erodes chemistry, since tired presenters listen less well, and when a lead presenter leaves, chemistry resets near 52. That reset represents the loss of shared references, trust, and audience familiarity.\n\nShow quality combines effective lead skill, chemistry, and co-host strength, and effective skill falls when fatigue passes 55. Absence reduces quality sharply for a solo star and less for an ensemble, and syndication receives a local relevance penalty, reflecting weaker knowledge of place and community. Audience grows when quality exceeds a reference level of 72, and loyalty rises with quality above 70 and falls after absence. Both variables include random weekly shocks, so identical policies still produce varied histories.\n\nAbsence and departure are probabilistic events, and absence probability rises with fatigue and falls with rest. Departure hazard rises with severe fatigue and with outside opportunity after audience growth, and it falls with contract security, pay fairness, and coaching support. A departure cuts audience by a random share centred near sixteen percent, and it also imposes a recruitment and relaunch cost. Only the first departure of the original lead is counted as a retention failure, and replacement presenters continue the show at lower initial chemistry.\n\nStation contribution is an index, not a currency forecast, and weekly contribution rises with audience and loyalty at a fixed monetisation rate. Talent cost differs by policy, with syndication cheapest and coaching most expensive among sustainable options, and absence imposes a small weekly cost. The fixed monetisation rate is intentional, and it prevents advertising load from confounding the talent comparison. Designers can later attach their own revenue system to the audience and loyalty outputs.\n\nThe five policies differ in workload, rest, coaching, security, pay, and cost, and star maximal load sets workload at 1.28 and rest at 0.65. Rotation sets workload at 0.92, with a strong co-host and shared absence cover, and protected rest sets workload at 0.76 and rest at 1.45. Coaching with a secure contract sets workload at 1.00, full coaching, and security at 0.95, and syndication sets workload at 0.45 and the lowest talent cost. These values are design parameters chosen to create distinct strategies, not estimates from station payroll data.\n\nOutcomes are final audience index, final loyalty, mean show quality, burnout weeks, absence weeks, lead retention, and cumulative contribution, and means are reported across all runs for each policy. Audience standard deviations show how risky each strategy is, and the simulation does not include competitor poaching events, illness epidemics, or format changes. Those omissions keep the comparison readable, and a production game could add them as scenario cards after the core loop is understood.\n\nThree validation checks were applied before the policies were compared, and first, extreme settings were inspected for face validity, so maximal load had to damage retention. Second, sustainable policies had to remain financially viable, because a lesson that always bankrupts the station teaches nothing, and third, syndication had to remain tempting on cost while losing local loyalty. A model in which one policy wins everything would hide the managerial trade off, and a model in which every policy collapses would hide it just as effectively. The reported parameters sit between those uninformative extremes.\n\nThe comparison should be read as a design probe rather than a forecast, and parameters were chosen to express mechanisms from the literature in playable magnitudes. Changing the fatigue coefficients would change the exact audience values, and it would not change the qualitative ordering unless the mechanisms themselves were removed. Sensitivity thinking matters more than decimal places at this stage of design, and playtesting with human players would be the next source of evidence. Their choices would show whether warnings are noticed and whether temptation is calibrated.\n\nRandom shocks were kept modest so policy differences remained readable. Weekly quality noise and audience noise prevent deterministic repetition. They do not overwhelm the structural effects of rest or coaching. That balance matters when players compare strategies across saved games. If luck dominates, players learn superstition rather than management. If luck disappears, players memorise one optimal rota. Modest noise keeps judgement necessary without making outcomes feel arbitrary.\n\nThe analysis protocol followed a fixed sequence for every policy. First, the sample of simulated stations was generated from the stated starting values. Second, weekly data on fatigue, chemistry, quality, absence, and departure were recorded. Third, inclusion criteria kept every completed run in the comparison. No run was excluded because its outcome was inconvenient. This procedure mirrors the resource logic of job demands-resources theory [7]. It also keeps the comparison honest across strategies."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The simulation produced a clear ordering, but not a single dominant strategy on every dimension, and coaching with a secure contract finished with the highest audience index, at 131.9. It also produced the highest loyalty, at 82.1, and the highest mean quality, at 86.3, and lead retention reached 95.9 percent, and cumulative contribution reached 200 index units. This policy won because it improved the product while keeping fatigue below the danger zone, and coaching raised chemistry toward the highest target, and security reduced departure risk. The lesson is that investment in people can outperform extraction from people.\n\nProtected rest finished second on audience, at 118.7, with loyalty of 76.0, and it recorded only 0.6 absence weeks on average, the lowest among local policies. Retention reached 92.9 percent, and contribution reached 189 units, and rest therefore protected reliability almost as well as it protected health. Its audience trailed the coaching policy because chemistry and skill grew more slowly, and that gap is a useful design result. Rest alone is safe, but development turns safety into growth, and players should need both recovery and craft improvement to reach the top.\n\nRotation with a co-host ensemble finished close behind protected rest, and audience reached 115.8, loyalty reached 73.7, and retention reached 92.8 percent. Contribution reached 199 units, almost matching the coaching policy, and the ensemble cost less than coaching and absorbed absence more gracefully. Its weakness was slower early chemistry, which delayed audience growth, and that pattern creates an attractive strategic identity. Rotation is the resilient, economical strategy for players who fear key person risk, and it also gives the game a reason to develop supporting presenters before a crisis.\n\nStar maximal load showed the cost of treating talent as inexhaustible, and audience ended at 95.4, below the starting index, despite the strongest individual presenter. Loyalty reached only 63.8, and mean quality fell to 76.8, and the policy accumulated 83.4 burnout weeks and 7.1 absence weeks. The original lead remained in only 48.9 percent of runs, and contribution was deeply negative, at minus 201 units. High pay did not compensate for exhaustion, absence, and departure, and this is the central cautionary result for game design.\n\nSyndicated replacement was stable, cheap, and quietly corrosive, and audience fell to 78.5, loyalty fell to 49.3, and mean quality was 66.8. Retention of the syndication arrangement was high, at 92.3 percent, and contribution remained positive, at 132 units, because talent cost was low. A purely financial score would therefore call syndication respectable, and a franchise score would not, because the station surrendered local habit and identity. Games should show both ledgers, so players understand what kind of success they are buying, and short term contribution without loyalty is a wasting asset.\n\nThese results align with the theoretical chain set out earlier, and demands without resources produced exhaustion and withdrawal, as job demands-resources theory predicts [7]. Engagement related qualities supported quality and loyalty when resources were present [8], and organisational prevention outperformed individual endurance, consistent with recent burnout guidance [11]. Retention responded to security and accumulated strain together, not to pay alone [12], and the simulation is not evidence about real stations, but it is internally faithful to recognised mechanisms. That fidelity is what makes the game instructive rather than merely punitive.\n\nInterface design should expose leading indicators before collapse, and fatigue trend, sleep debt, absence risk, chemistry growth, and contract trust should be visible weekly. A single red burnout warning would arrive too late for meaningful play, and players need to see that three extra appearances this month raise next month's absence risk. They also need to see chemistry improving after stable pairing and coaching, and colour should distinguish recoverable fatigue from chronic burnout risk. The distinction follows the theory and prevents players from treating every tired week as catastrophe [10].\n\nContract design should offer more than salary sliders, and length, notice period, rest guarantees, creative control, appearance caps, and renewal timing all change behaviour. A long contract without rest guarantees may trap an exhausted presenter and damage trust, and a short contract with high pay may attract a star while increasing poaching risk. Renewal talks should begin before the final quarter, when outside options strengthen, and players who wait until expiry should face a harder negotiation. These mechanics turn retention into planning rather than emergency bidding.\n\nCasting and chemistry should also be playable decisions, and auditions could reveal skill accurately but chemistry only imperfectly. Trial weeks would let players observe timing, humour, and conflict before committing, and a strong co-host should not be a decorative stat bonus. The co-host should carry segments during absence, challenge the lead productively, and hold audience memory, and rotation schedules should trade peak chemistry against resilience. That trade appeared in the simulation as slower growth but strong contribution, and it gives ensemble building a strategic purpose beyond insurance.\n\nFailure states need care, and a presenter who burns out should not simply vanish without narrative consequence. The game can offer medical leave, reduced shifts, a public apology, or a negotiated exit, and each response should carry different costs for loyalty, trust, and money. Recovery should be possible, because hopeless systems teach players to restart rather than manage, and recovery should also be slow, because instant healing teaches players to ignore warnings. The balance between mercy and consequence is where the design earns its realism.\n\nDifficulty settings can adjust demand intensity and outside offers, and a gentle market would let new players learn chemistry and rest without losing the star. A harsh market would add rival approaches, social media storms, and sponsor appearance demands, and the core equations need not change. Parameter changes preserve the lesson while varying pressure, and designers should resist adding a resilience purchase that cancels the system. Support staff, producer quality, and schedule control are better resources because they represent management choices [7].\n\nThe main limitation is abstraction, and real presenters differ in health, family duties, ambition, and tolerance for early starts. Real audiences respond to music, news, competitors, and local events as well, and the model excludes those forces to isolate talent management. Its numbers should be tuned through playtesting, not treated as empirical estimates, and playtests should check whether players notice warnings, understand trade offs, and change behaviour after a departure. If players still choose maximal load every time, the rewards for exposure are too high, and if they never choose it, the temptation is too weak.\n\nA tutorial arc can teach the system without a lecture on burnout theory, and the opening month should reward stable pairing and modest appearances. A ratings week should then tempt the player to spend the presenter's recovery, and the following month should show absence risk and flattening chemistry in plain language. A coaching decision can demonstrate slow improvement rather than instant repair, and finally, an early renewal conversation can show how trust changes negotiation. Each step introduces one lever while the consequences of earlier levers remain visible, and players learn stewardship by managing a person they have come to value.\n\nScenario events should pressure the system without breaking its logic, and a rival approach tests contract trust at the moment of greatest outside opportunity. A family illness tests whether ensemble cover was built before it was needed, and a viral clip tests emotional labour, public scrutiny, and management support. A sponsor roadshow tests appearance caps against short term revenue, and none of these events should impose random ruin on a careful player. Each should ask whether earlier investments created slack, and slack, in this design, is what good talent management actually buys.\n\nScoring should reward franchise health alongside contribution, and a scoreboard that counts only cash will crown syndication and maximal extraction too often. A scoreboard that counts only wellbeing will remove commercial tension from the game, and the balanced score should combine contribution, audience, loyalty, retention, and presenter health. End of game reporting can name the kind of station the player built, and a beloved local institution, a profitable hollow feed, and a burnt out star vehicle are different endings. Naming them helps players reflect on the strategy they actually pursued.\n\nDepicting burnout also carries an ethical responsibility for designers, and the presenter should remain a person with agency, not a resource bar with a face. Refusal, negotiation, medical leave, and resignation are forms of agency the game should respect, and humour should never mock illness or treat collapse as a comic reward. At the same time, the game should not become so solemn that management choices lose playfulness, and the tone can be warm while the systems remain honest. That combination suits breakfast radio, where care and entertainment already coexist.\n\nPlaytest metrics should follow the same causal chain as the model. Designers should record how often players accept extra appearances. They should note whether warnings change the next rota. They should track when renewal talks begin relative to contract expiry. They should also ask players to explain a departure in their own words. Accurate explanations signal that the system taught its intended lesson. Confused explanations signal missing signals, however elegant the equations appear."
+    },
+    {
+      "title": "Conclusion",
+      "text": "A morning show presenter is not a rating with a salary attached, and the presenter is a person whose energy, relationships, and trust create the station's most habitual product. This article has designed that reality as a playable system, and workload and rest shape fatigue. Stable pairing and coaching shape chemistry, and security and fairness shape retention. Quality and consistency shape audience loyalty, and each link is visible enough for players to learn, and delayed enough for mistakes to matter.\n\nThe simulation gave the design a concrete ordering, and coaching with a secure contract produced the strongest audience, loyalty, quality, and retention. Protected rest and rotation were close, safer alternatives with different strengths, and star maximal load destroyed value through burnout weeks, absence, and departure. Syndication protected contribution while surrendering local loyalty, and those contrasts create real strategic choice. No policy wins every ledger, and the cheapest policy is not the healthiest franchise.\n\nFor designers, the practical rule is to price recovery and trust, and extra appearances should buy reach today with fatigue tomorrow. Rest should cost exposure while protecting reliability, and coaching should improve chemistry slowly rather than grant instant charisma. Contracts should bind through security and fairness, not only through pay, and departure should damage chemistry and habit, because the audience loses a relationship. With those rules, sustainable management becomes the winning strategy for reasons players can feel.\n\nFuture work could add competitor poaching, presenter life events, and producer quality, and playtesting should examine whether warnings are understood before burnout becomes irreversible. The model could also be adapted to television hosts, podcast teams, and sports presenters, and its core lesson travels well beyond radio. Talent that is treated as inexhaustible eventually stops being talent, and talent that is rested, coached, and trusted can compound like capital.\n\nThe wider lesson extends to any creative team built around recognisable people, and podcast hosts, television presenters, streamers, and sports commentators all carry habit and trust. Their managers face the same temptation to convert loyalty into exposure, and a game that prices rest, chemistry, coaching, and contract trust teaches a transferable judgement. It shows that protecting people and building an audience are usually the same long term decision, and that is a hopeful lesson, and the simulation suggests it can also be the profitable one.\n\nThree practical commitments follow for any studio building this system. First, show fatigue as a trend with a memory, not as a daily mood. Second, let chemistry and trust accumulate slowly and break visibly. Third, score franchise health beside cash so extraction cannot masquerade as success. Those commitments keep the commercial game intact. They also keep the human being at the centre of the morning show. A station that wakes a city should first let its presenter sleep.\n\nThat final image is more than a slogan for the design. Sleep, trust, and shared timing are productive assets in breakfast radio. The simulation shows them compounding into audience and loyalty. It also shows their absence converting a star into a departure risk. Management games are at their best when such compounding becomes playable. This presenter system offers that play with a clear conscience.\n\nThe evidence also warns against reading contribution alone as success. Syndication remained profitable while loyalty and audience decayed. Maximal load promised star power while retention collapsed. Sustainable policies protected the presenter and the franchise together. That alignment is the design's central claim. It is also the behaviour the scoring system should reward most clearly."
+    }
+  ],
+  "slug": "morning-show-presenter-talent-burnout-radio-station-management-game-design",
+  "tables": [
+    {
+      "caption": "Presenter policies over 2,000 simulated runs each (156 weeks, seed 20261225)",
+      "rows": [
+        [
+          "Policy",
+          "Final audience mean (SD)",
+          "Final loyalty",
+          "Mean quality",
+          "Burnout weeks",
+          "Absence weeks",
+          "Lead retained %",
+          "Contribution units"
+        ],
+        [
+          "Star maximal load",
+          "95.4 (13.5)",
+          63.8,
+          76.8,
+          83.4,
+          7.1,
+          48.9,
+          -201
+        ],
+        [
+          "Rotation and co-host ensemble",
+          "115.8 (9.0)",
+          73.7,
+          81.4,
+          0,
+          2.3,
+          92.8,
+          199
+        ],
+        [
+          "Protected rest",
+          "118.7 (9.4)",
+          76,
+          82.4,
+          0,
+          0.6,
+          92.9,
+          189
+        ],
+        [
+          "Coaching and secure contract",
+          "131.9 (9.2)",
+          82.1,
+          86.3,
+          0,
+          1.8,
+          95.9,
+          200
+        ],
+        [
+          "Syndicated replacement",
+          "78.5 (6.0)",
+          49.3,
+          66.8,
+          0,
+          0.7,
+          92.3,
+          132
+        ]
+      ],
+      "source": "Author simulation"
+    },
+    {
+      "caption": "Design levers, the model term each lever changes, and the behaviour rewarded",
+      "rows": [
+        [
+          "Lever",
+          "Model term",
+          "Rewarded behaviour"
+        ],
+        [
+          "Appearance cap and rest guarantee",
+          "Workload and rest in the fatigue update",
+          "Protect recovery before fatigue becomes chronic"
+        ],
+        [
+          "Stable co-host pairing",
+          "Chemistry target and absence cover",
+          "Build a recognisable double act instead of rotating strangers"
+        ],
+        [
+          "Coaching and producer feedback",
+          "Chemistry target, skill growth and departure hazard",
+          "Develop craft and trust rather than only buying exposure"
+        ],
+        [
+          "Contract length and security",
+          "Departure hazard and talent cost",
+          "Plan renewal early and make promises the presenter can rely on"
+        ],
+        [
+          "Syndication fee",
+          "Talent cost and local relevance penalty",
+          "Trade local loyalty for predictable cost with open eyes"
+        ],
+        [
+          "Ensemble rotation",
+          "Absence penalty and early chemistry target",
+          "Insure against key person risk while accepting slower chemistry growth"
+        ]
+      ],
+      "source": "Author design"
+    },
+    {
+      "caption": "Suggested in-game presenter signals and responses",
+      "rows": [
+        [
+          "Signal",
+          "Meaning",
+          "Suggested response"
+        ],
+        [
+          "Fatigue trend rising for four weeks",
+          "Demands are exceeding recovery",
+          "Cut appearances or add a rest day before absence risk spikes"
+        ],
+        [
+          "Chemistry growth flattening",
+          "Pairing, feedback or listening quality needs attention",
+          "Fund coaching, stabilise the pairing, or run trial segments"
+        ],
+        [
+          "Absence risk above the amber line",
+          "Burnout stock is becoming operational risk",
+          "Activate co-host cover and schedule protected leave"
+        ],
+        [
+          "Contract trust falling",
+          "Security, fairness or promises are doubted",
+          "Open renewal talks early with rest and control guarantees"
+        ],
+        [
+          "Loyalty falling while contribution holds",
+          "The station is spending franchise value",
+          "Restore local voices and consistency before habit breaks"
+        ],
+        [
+          "Outside opportunity rising after audience growth",
+          "A successful presenter is becoming poachable",
+          "Improve security and creative control before the final contract quarter"
+        ]
+      ],
+      "source": "Author design"
+    }
+  ],
+  "title": "The voice that wakes the city: presenter talent, host chemistry, burnout and contracts in radio station management game design"
+}

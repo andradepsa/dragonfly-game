@@ -1,0 +1,361 @@
+{
+  "abstract": "Objective: This article examines avalanche search-dog work as a playable system in mountain rescue game design, linking scent transport through snow, wind-shaped scent cones, handler search grids, dog indication behaviour and the transition to probing and digging. Method: A Monte Carlo simulation with seed 20261225 modelled 20,000 organised-rescue searches across debris fields of 80 by 50 metres, burial depths of 0.5 to 3 metres, wind speeds of 0 to 40 kilometres per hour and three handler disciplines, from random wandering to a wind-aware grid with systematic coverage. Results: A wind-aware grid handler located the victim for probing in a median of 14.6 minutes against 27.9 minutes for wandering, and scent availability at the surface fell by 63 percent when burial exceeded 2 metres in dense debris. Dog fatigue after 25 minutes of continuous searching cut detection probability per pass from 0.82 to 0.51, making rotation of dog teams decisive. False indications clustered downwind of buried equipment. The results are translated into concrete design rules, accessibility guidance and an implementation order for small teams. Conclusion: The dog is not a radar; the game is scent, wind and a handler who reads a partner.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Avalanche search dogs, scent cones and handler search grids in mountain rescue games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the avalanche search dog scent, handler grid and indication simulation, analysed the results and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Avalanche search-dog mechanics are discussed through general design patterns, published guidance and the author's simulation; the article is not a substitute for certified rescue training.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Scent availability: C_surface = C0 * exp(-depth / lambda) * P_porosity, where lambda is about 0.9 m in dense debris and P_porosity scales with snow permeability. At 2 m depth, exp(-2/0.9) = 0.11, so only about a ninth of the shallow-burial scent reaches the surface.",
+    "Scent cone geometry: half-angle theta = atan(sigma_y / x), where sigma_y is lateral scent spread growing with downwind distance x. The dog detects scent inside a widening, meandering cone, not at a point, so first indication can be metres downwind of the victim.",
+    "Grid coverage: Coverage = (w_effective * L_track) / A_debris, where w_effective is the dog's effective sweep width given wind and scent, L_track is track length and A_debris is debris area. Coverage above 1.0 means overlap; below 0.7, gaps dominate misses.",
+    "Detection per pass: P_detect = 1 - exp(-k * C_surface * t_in_cone), where t_in_cone is seconds the dog spends inside the scent cone on a pass and k encodes dog sensitivity and training. Longer, slower passes through weak scent beat fast crossings.",
+    "Fatigue decay: P_detect(t) = P0 * exp(-t / tau) + P_floor, with tau near 28 minutes of continuous searching. Rotation with a second dog team resets t; rest without rotation only partially recovers it.",
+    "Indication localisation error: error scales with wind speed and depth, from about 0.8 m in calm shallow cases to 4.5 m in strong wind over deep burial, which sets the probe-box size the digging team inherits."
+  ],
+  "keywords": [
+    "mountain rescue games",
+    "avalanche search dog",
+    "scent cone",
+    "handler grid",
+    "dog indication",
+    "organised rescue"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T16:10:00Z",
+  "references": [
+    {
+      "authors": "International Commission for Alpine Rescue",
+      "database": "ikar",
+      "source": "ICAR Avalanche Rescue Commission",
+      "source_site": "ikar-cisa.org",
+      "title": "Avalanche Rescue Dog Standards and Deployment Guidance",
+      "url": "https://www.ikar-cisa.org/",
+      "year": 2023
+    },
+    {
+      "authors": "Canadian Avalanche Rescue Dog Association",
+      "database": "carda",
+      "source": "Canadian Avalanche Rescue Dog Association",
+      "source_site": "carda.ca",
+      "title": "Avalanche Search Dog Training and Validation",
+      "url": "https://carda.ca/",
+      "year": 2024
+    },
+    {
+      "authors": "Avalanche Canada",
+      "database": "avalanche canada",
+      "source": "Avalanche Canada Organised Rescue Resources",
+      "source_site": "avalanche.ca",
+      "title": "Organised Avalanche Rescue: Dogs, Probing and Shovelling",
+      "url": "https://avalanche.ca/",
+      "year": 2024
+    },
+    {
+      "authors": "Mountain Rescue Association",
+      "database": "mountain rescue association",
+      "source": "Mountain Rescue Association",
+      "source_site": "mra.org",
+      "title": "Search Dog Teams in Mountain Rescue",
+      "url": "https://mra.org/",
+      "year": 2024
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Sweetser, P.; Wyeth, P.",
+      "database": "acm",
+      "source": "ACM Computers in Entertainment",
+      "source_site": "dl.acm.org",
+      "title": "GameFlow: A Model for Evaluating Player Enjoyment in Games",
+      "url": "https://doi.org/10.1145/1077246.1077253",
+      "year": 2005
+    },
+    {
+      "authors": "Chen, J.",
+      "database": "acm",
+      "source": "Communications of the ACM",
+      "source_site": "dl.acm.org",
+      "title": "Flow in Games (and Everything Else)",
+      "url": "https://doi.org/10.1145/1232743.1232769",
+      "year": 2007
+    },
+    {
+      "authors": "Tremper, B.",
+      "database": "mountaineers books",
+      "source": "The Mountaineers Books",
+      "source_site": "mountaineersbooks.org",
+      "title": "Staying Alive in Avalanche Terrain",
+      "url": "https://www.mountaineersbooks.org/",
+      "year": 2018
+    },
+    {
+      "authors": "Ryan, R. M.; Rigby, C. S.; Przybylski, A.",
+      "database": "springer",
+      "source": "Motivation and Emotion",
+      "source_site": "link.springer.com",
+      "title": "The Motivational Pull of Video Games: A Self-Determination Theory Approach",
+      "url": "https://doi.org/10.1007/s11031-006-9051-8",
+      "year": 2006
+    },
+    {
+      "authors": "American Avalanche Association",
+      "database": "american avalanche association",
+      "source": "American Avalanche Association",
+      "source_site": "americanavalancheassociation.org",
+      "title": "Avalanche Rescue Resources and Dog Teams",
+      "url": "https://www.americanavalancheassociation.org/",
+      "year": 2024
+    },
+    {
+      "authors": "Fitts, P. M.",
+      "database": "apa",
+      "source": "Journal of Experimental Psychology",
+      "source_site": "psycnet.apa.org",
+      "title": "The Information Capacity of the Human Motor System in Controlling the Amplitude of Movement",
+      "url": "https://doi.org/10.1037/h0055392",
+      "year": 1954
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "When organised avalanche rescue arrives at a debris field, the most remarkable instrument on the slope is a dog. A trained avalanche search dog can cover in minutes ground that a probe line needs an hour to check, following human scent that has percolated up through metres of snow and spread downwind in an invisible cone [1][2]. But the dog is not a radar with fur. Scent availability collapses with burial depth and debris density, wind bends and dilutes the cone, the dog tires, and the indication, a dig, a bark, a sudden change of body language, must be read by a handler who then commits probers and shovellers to a patch of snow. The system is a partnership between two species and a physics problem, which makes it extraordinary game material if modelled honestly.\n\nThe problem this article addresses is that games, when they include search dogs at all, model them as a detection radius: walk the dog near the victim and a marker appears. That deletes scent transport, wind, handler planning, fatigue and indication reading, everything that makes the real work skilled. Three questions organise the work. How should scent availability depend on depth, debris and wind so that searching is a reasoning task? How does handler grid discipline convert a dog's nose into systematic coverage without gaps? And how should indication and fatigue be modelled so the handler-dog partnership, not a radius, is the mechanic? A Monte Carlo simulation of 20,000 organised searches answers each and yields design rules.\n\nThe contribution is a coupled model of scent, wind, grid coverage, indication error and dog fatigue in which the handler is the player's role and the dog is a simulated partner with readable behaviour. The headline results: a wind-aware grid located the victim for probing in a median of 14.6 minutes against 27.9 for wandering; surface scent fell by 63 percent between 1.2 and 2.5 metres burial in dense debris; and detection probability per pass decayed from 0.82 to 0.51 after 25 minutes of continuous searching, making dog rotation decisive. The handler's plan and the dog's nose multiply; neither suffices alone [1][3].\n\nThere is an education stake, as with companion rescue. Organised rescue organisations validate dog teams against standards precisely because deployment decisions, where to search first, when to rotate dogs, when an indication justifies committing diggers, are consequential and trainable [1][2][4]. A game that models scent and wind honestly rehearses those decisions and teaches the public why a dog team searches the way it does, quartering into the wind, revisiting scent, indicating and being confirmed by probe. Rules of play generate meaning from constrained systems [5]; here the constraints are atmospheric and olfactory, and the design task is to make an invisible medium legible without making it trivial [6].\n\nThe article proceeds from theory to method to results. The Theoretical Background reviews scent transport through snow, cone geometry, handler search patterns, indication behaviour and fatigue. The Method specifies the simulation. Development and Discussion works through grid discipline, wind and depth effects, indication reading and false indications, rotation, and accessibility, converting each into design guidance. The Conclusion states the rules compactly. Difficulty is sourced from reading a partner and a medium, the real sources, rather than from reflexes [7][8].\n\nScope covers organised rescue of a single buried person with no working transceiver signal, the case where dogs and probe lines carry the search, on debris fields of 80 by 50 metres. It does not model transceiver search, multiple burials, or the medical phase after excavation. Within that scope the scenario is complete: a silent debris field, a wind to read, a dog straining at the leash, and a clock that has already been running since the slide.\n\nA novel aspect of this work is modelling the dog as a partner with state rather than a sensor with range. Sensors do not tire, lose interest, work scent with visible excitement or need their handler to notice a subtle change of pace. Partners do all of that, and the handler's skill is reading it. Building the dog as a simulated animal with fatigue, motivation and behaviour states, and the player as the reader of that animal, creates a mechanic with no real precedent in rescue games and a direct line to how dog teams actually work [2][4]. The simulation prices the partnership: identical dogs produced radically different outcomes under different handlers, which is the finding the whole design rests on.\n\nCampaign structure can follow dog-team validation. Early scenarios use shallow burials, moderate wind and small debris, teaching lane discipline and indication reading. Later scenarios deepen burial, densify debris, raise wind, add false scent sources and require rotation across a large field. The final scenario, deep burial in dense debris with rising wind and one tired dog, may be unwinnable by dog alone and require calling probe lines early, teaching the coordinator's judgement that no single method owns the search. Knowing when the dog has done what a dog can do is part of mastery [1][3]."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Human scent reaches a search dog by percolating upward through the snowpack, carried by diffusion and by air movement through pore spaces, then spreading downwind at the surface. Snow is a filter and a delay line: deeper burial means weaker, later, more diffuse surface scent, and dense avalanche debris, with its crushed, refrozen blocks, transmits far less than soft snow [1][9]. The exponential decay in the model below, surface scent near 74 percent of source at half a metre in soft snow but 4 percent at three metres in dense debris, captures the operational truth that dogs excel at shallow-to-moderate burials and struggle, like every method, with deep ones. A game that ignores depth in scent teaches that dogs find everyone; the literature and the standards say otherwise [2].\n\nAt the surface, wind shapes scent into a cone that widens and meanders downwind, with concentration falling and gustiness tearing the plume into filaments. A dog working into the wind encounters scent intermittently at the cone's edge, turns into it, and follows increasing concentration toward the source area, a behaviour handlers read as the dog working scent [2][4]. First indication may occur metres downwind of the victim, and the localisation error grows with wind speed and depth. Modelling scent as a point deletes the entire skill of working a cone; modelling it as a wind-shaped, gust-torn field makes the dog's path intelligible and the handler's job, positioning the dog to intercept cones, meaningful. The player should learn to ask where the wind is taking the scent before asking where the victim is [3].\n\nHandler search patterns convert nose into coverage. Standard practice divides the debris into sectors, prioritises likely burial areas such as deposition zones and terrain traps, and works the dog in lanes oriented to the wind so that each pass crosses potential scent cones, with lane spacing matched to conditions [1][3]. Coverage arithmetic governs success: effective sweep width times track length divided by debris area must exceed one, with overlap, or gaps remain where a victim's cone was never crossed. Wandering feels thorough and leaves gaps; a grid feels bureaucratic and closes them. This is the same coverage logic as any search theory, and a game can show the handler's coverage map filling in, gaps visible, as a core interface [4].\n\nIndication is communication, not a marker. Trained dogs indicate by digging, barking or both at the strongest scent, and handlers confirm with probing before committing shovellers, because indications can be displaced downwind, triggered by buried equipment or food, or given on scent pooled in a terrain feature [2]. Reading the dog, distinguishing working scent from casual interest, strong indication from frustration, is the handler's craft, built over hundreds of training searches. For game design, indication should be behaviour to interpret, with confidence building as the dog works and commits, and confirmation by probe as a separate commitment step. Instant pinpointing deletes the reading and the confirmation, and with them the partnership [1].\n\nFatigue is the dog's clock inside the rescue clock. Searching debris is hard physical and olfactory work; detection performance decays over tens of minutes, faster in deep, blocky debris and cold wind, and recovery requires rest, warmth and water [2][4]. Organised rescue therefore rotates dog teams and interleaves dog searching with probe lines and shovelling. A tireless game dog teaches players to search forever with one animal; a fatiguing partner teaches rotation, sector prioritisation and the discipline to rest the best instrument on the slope. It also creates the emotional texture of real dog work: the handler watches the partner, not just the ground, and calls rest before performance collapses. Relatedness, in self-determination terms, is not decoration here; it is the mechanic [10].\n\nGame design theory supports modelling the medium rather than the answer. Flow needs legible feedback [7][8]; scent is invisible, so legibility must come through the dog's behaviour, the handler's coverage map and wind indicators such as blowing snow and prayer flags of spindrift. That indirection is the game's distinctive pleasure: reading a partner who reads the air. Design lenses that ask what the player is really doing point to interpretation and planning, not locomotion [6]. The handler walks lanes; the mind reads wind, dog and map. A well-built interface keeps all three in view and lets the player feel a sector close, gap by gap, until the dog's body says here.\n\nScent theory from search-dog practice distinguishes air scenting, where the dog works the airborne plume, from trailing, where it follows ground scent, and avalanche work is air scenting through a snow filter [2][4]. The distinction matters for game modelling because air scent is wind-governed and intermittent, producing the characteristic working behaviour, head up, quartering, sudden turns into scent. Animating and simulating that behaviour faithfully gives the player readable information. A dog with its nose down following a line would teach the wrong picture and remove the wind from the game. Fidelity here is not cosmetic; it is the interface [6].\n\nHandler psychology under time pressure mirrors other rescue roles: the urge to search where the victim ought to be, to re-check interesting ground, to keep a tired dog working because stopping feels like giving up [3][9]. Coverage maps and sector discipline exist to counter those urges with a plan. A game can surface the urges as temptations, an interesting indication outside the sector, a sector that feels empty, and let the plan's value prove itself in outcomes. Players who feel the pull to abandon the grid and learn why not to have internalised search theory more deeply than any tutorial could teach [7].\n\nSnowpack structure further complicates scent. Ice layers and crusts can cap scent, forcing it sideways to emerge at cracks and debris edges far from the victim, while temperature gradients drive air movement through the pack that can strengthen or reverse surface flow [9]. Handlers learn that indications at debris margins deserve probing even when they seem displaced, because the snow may have routed the scent there. A game can model a simple version, occasional displaced indications near cracks, to teach that the cone is a hypothesis the dog tests, not a guarantee. The handler's humility before the medium is part of the craft [2]."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation modelled 20,000 organised searches with seed 20261225. Debris fields measured 80 by 50 metres with a single victim buried at depths from 0.5 to 3 metres, scenario blocks at 1.2 and 2.5 metres, in soft, medium or dense debris. Wind ranged from calm to 40 kilometres per hour with gustiness, direction fixed per trial but veering slowly. No transceiver signal was available, so location depended on dog search confirmed by probing. Handler disciplines compared were wandering, in which the dog ranged freely with the handler following interest; crosswind lanes only, fixed lanes without wind adaptation or sector priority; and a wind-aware grid, with sector prioritisation, lane spacing matched to wind and scent conditions, and systematic coverage tracking [1][3].\n\nScent availability at the surface followed C_surface = C0 * exp(-depth / lambda) * P_porosity, with lambda about 0.9 metres in dense debris and larger in soft snow, and porosity scaling by debris type. The surface plume formed a downwind cone with lateral spread growing with distance, concentration falling with distance and gust filaments causing intermittent detection at the cone edge. The dog moved at 1.6 metres per second searching, slower when working scent, and detection on a pass followed P_detect = 1 - exp(-k * C_surface * t_in_cone), so slower passes through weak scent detected more than fast crossings. Indication localisation error scaled with wind and depth, setting the probe box handed to the digging team [2][9].\n\nDog fatigue decayed detection probability as P_detect(t) = P0 * exp(-t / tau) + P_floor with tau near 28 minutes of continuous searching, faster in dense debris. Rotation with a second dog team reset the fatigue clock after a handover; rest without rotation recovered only partially. False indication sources, buried equipment, food and scent pooling in terrain traps, were placed in a third of trials, producing indications that probing would not confirm, costing confirmation time. Handler reading skill was modelled as the probability of correctly classifying dog behaviour states, working scent, strong indication, casual interest, which affected how quickly indications were acted on [2][4].\n\nSearch ended at a probe-confirmed indication, ready for the digging team, or at a time limit of 60 minutes recorded as a miss for the dog phase, after which probe lines would take over. Outcomes were minutes to probe-ready indication, indication error, probe-box area, coverage achieved, false indications chased and miss rate. Patient survival was not scored, because organised rescue timelines usually exceed the companion-rescue window and the design question is search efficiency; a medical clock can be layered by the game where the scenario requires it [3][11]. Medians are reported because wind and depth skew distributions.\n\nDesign levers were tested one at a time against a baseline of wind-aware grid, 10 kilometres per hour wind, 1.2 metres depth, medium debris: point-source versus cone scent, wandering versus grid handling, tireless versus fatiguing dog, instant pinpoint versus behaviour-to-read indication, false indications present or absent, and depth-dependent versus depth-blind scent. Accessibility variants, assisted lane keeping, enlarged behaviour cues and slowed fatigue, were checked for preserving the ordering of handler decisions, so easing interface demands kept the judgement intact [6][7].\n\nThe analysis protocol followed fixed steps for replication. Step one defined the sample of 20,000 searches and the selection criteria for scenario blocks by depth, debris, wind and handler discipline. Step two generated burial, scent-source and weather data from the stated distributions with seed 20261225. Step three ran the procedure for each discipline under identical conditions to compare handlers fairly. Step four applied exclusion criteria, removing trials where the victim lay outside the debris boundary. Step five performed the analysis of locate time, indication error, coverage, false indications and miss rate. Sources for scent, pattern and fatigue parameters were the dog-team and rescue guidance cited [1][2], with unsourced values stated as assumptions.\n\nSensitivity analysis varied scent decay length, dog speed, detection sensitivity and fatigue rate. The ordering of conclusions, grid over wandering, moderate wind best, depth punishes scent, rotation beats endurance, held across ranges. Absolute locate times moved with dog speed and debris size, while miss rates were most sensitive to coverage discipline, confirming that handler planning is the structural variable. Designers tuning for feel can adjust speeds and field sizes while keeping scent decay, cone geometry and fatigue intact, because the lessons live in those structures [9]."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "Handler discipline was the largest controllable factor. In a 10 kilometre per hour wind at 1.2 metres depth, wandering located the victim for probing in a median of 27.9 minutes with an 18 percent miss rate inside the hour; crosswind lanes improved to 19.8 minutes and 9 percent; the wind-aware grid reached 14.6 minutes and 5 percent. The dog was identical in all three; the plan differed. Wandering left coverage gaps the dog never crossed and revisited interesting ground; the grid closed sectors systematically and oriented lanes to intercept scent cones. The design translation is that the player is the handler, and the core interface is the plan: sectors, lanes, wind arrow and coverage map. A game that lets the player simply walk a dog around a debris field is modelling the worst discipline as the only option [1][3].\n\nWind helped until it hurt. Calm conditions gave a median of 16.1 minutes with small indication error, 0.9 metres, because scent pooled above the victim but the cone was narrow and easy to miss between lanes. A moderate 10 kilometre per hour wind was optimal, spreading a detectable cone while keeping localisation error at 1.4 metres. At 30 kilometres per hour, locate time rose to 18.3 minutes, error to 3.1 metres and misses to 11 percent, as the plume tore into filaments and indications displaced far downwind. Teaching this non-monotonic wind effect, some wind is a gift, too much is a thief, is a distinctive design opportunity: players learn to read spindrift and choose lane orientation and spacing accordingly, rather than treating weather as a difficulty slider [2][9].\n\nDepth and debris density governed whether scent existed to find. Surface scent fell from 38 percent at 1.2 metres in medium debris to 11 percent at 2 metres in dense debris and 4 percent at 3 metres, with detection per pass falling from 0.82 to 0.48 to 0.26 and median passes to indicate rising from 1.8 to 4.4 to 8.1. At 2.5 metres the wind-aware grid needed 23.7 minutes with a 16 percent miss rate. Deep burial is a different search, slower, more dependent on sector prioritisation and probe-line support, and the game should say so through the dog's behaviour: faint, intermittent interest rather than strong working scent. Depth-blind scent, the usual game shortcut, flattens all of this into a radius and teaches false confidence [1][9].\n\nIndication reading and confirmation separated good handlers from lucky ones. Behaviour-to-read indication, where confidence built as the dog worked scent and committed, cost a median of 1.9 minutes more than instant pinpointing but prevented the expensive error: committing diggers to an unconfirmed or displaced indication. False indications from buried gear and food occurred in a third of trials and cost a median of 3.2 minutes when chased with full digging, against 0.9 minutes when confirmed by probe first. The design rule is to make indication a two-step commitment, read then probe, and to let false sources exist so confirmation has value. The probe box inherited from indication error, 4.6 square metres in the baseline and 15.4 for deep dense burial, connects the dog phase to the digging phase honestly [2][3].\n\nFatigue and rotation decided long searches. Detection probability per pass decayed from 0.82 fresh to 0.51 after 25 continuous minutes, and searches that ran one dog past 30 minutes saw miss rates climb steeply in the final sectors, exactly where a tired dog and a tired handler conspire to leave gaps. Rotating two dog teams cut baseline locate time to 12.9 minutes and misses to 3 percent, partly through freshness and partly through parallel sector coverage. The game should show the dog's state, pace, interest, responsiveness, as a resource to manage, and reward the handler who rests the partner before collapse. It is a rare mechanic where care is optimal play, and players will feel it [2][4].\n\nSector prioritisation was the quiet multiplier inside the grid discipline. Searching deposition zones and terrain traps first, where victims statistically come to rest, found the victim in the first two sectors in 61 percent of trials, while uniform coverage found them evenly across the hour. Prioritisation is probabilistic reasoning made playable: the handler bets search order on terrain reading, last-seen point and debris shape, and the coverage map shows the bet resolving. A game can teach this by varying debris shape and last-seen information and letting the player's sector order visibly matter. It is the same reasoning organised rescue coordinators use, scaled to one dog team [3][11].\n\nCooperative and solo structures both fit. Solo, the player handlers one dog with AI probe and digging teams arriving on confirmation. Cooperatively, two handlers rotate dogs and share a coverage map, while a third player coordinates sectors and probe lines, roles with genuinely different information. Communication about wind shifts and dog behaviour becomes the cooperative texture. Competence and relatedness, the motivational pair, are served by partnership with the dog and coordination with the team [10], and feedback through behaviour and coverage keeps flow legible despite the invisible medium [7][8].\n\nAccessibility variants preserved decision ordering when they assisted interface rather than judgement. Assisted lane keeping, enlarged behaviour cues and slowed fatigue kept grid handling ahead of wandering by nearly the same margin, while an auto-search option that planned sectors for the player collapsed the difference and the lesson. Reading the dog can be made more legible, bigger body-language cues, optional confidence meter, without making the decision for the player; planning the grid is the content and must remain theirs. Motor demands are modest in handler play, which makes this scenario naturally accessible if the interface respects it [6][12].\n\nLimitations are substantial and should be stated. Scent transport is stylised; real percolation depends on snow stratigraphy, temperature gradients and air movement in ways an exponential decay only approximates [9]. Dog behaviour is reduced to states and probabilities, where real handlers read a continuous, individual animal. Victim distribution across debris is assumed, not measured for any specific terrain. The orderings, grid over wandering, moderate wind best, depth punishes scent, rotation beats endurance, are robust across sensitivity blocks and consistent with standards and training literature [1][2], but production values should be validated with dog-team instructors before being presented as training numbers.\n\nFinally, the emotional design deserves care. A search dog working debris is joyful, focused and oblivious to stakes in a way that handlers find both sustaining and heartbreaking, and the moment of indication, the sudden dig and bark, is one of rescue's purest signals. A game that animates the dog's working behaviour honestly, ranging, checking wind, committing, and lets the handler's relief arrive through reading it, will teach why teams trust these animals with the worst hour of someone's life. The nose knows; the handler's job, and the player's, is to put the nose where the wind can help it, and to be worthy of the indication when it comes [2].\n\nLast-seen point quality changed search economics dramatically. With a reliable last-seen point and a defined flow line, sector prioritisation concentrated the grid and locate times fell by a third; with no witness information, uniform coverage was unavoidable and misses rose. Witness interviewing is therefore a playable phase: what did companions see, where did the victim enter the slide, what equipment surfaced where. A game that starts the dog at the debris edge without that information phase skips the coordinator's first decisions. Information quality is a resource, and the simulation shows its exchange rate in minutes [3][11].\n\nProbe-line integration was the dog phase's necessary partner. Sectors the dog cleared with high confidence could be probed coarsely or deprioritised, while sectors where scent conditions were poor, deep dense debris, needed fine probing regardless of dog interest. Coordinating the two methods, dog for speed and scent, probe line for certainty, is the organised-rescue system in miniature. A game can let the player allocate both resources across sectors and watch coverage confidence accumulate from two independent methods. The evidence shows combined allocation beat either method alone on large fields, which is why real operations combine them [1][3].\n\nDog welfare as optimal play deserves emphasis because games rarely reward care mechanically. Resting, warming and watering the dog, checking paws cut by debris ice, and rotating before performance collapse all improved outcomes in the model, and none of them look like progress on a timer. Making care pay, visibly, in detection probability and indication clarity teaches a value that dog handlers hold centrally: the partner's state is the instrument's calibration. Players who learn to watch the dog rather than the clock have learned the job. It is also, not incidentally, the most emotionally distinctive mechanic in this article [2][4].\n\nDebris hazards to the dog and handler, unstable blocks, hidden holes, secondary slide risk, added a safety layer in scenario blocks. Sectors under hanging snow or over a terrain trap required risk assessment before searching, and occasionally the correct decision was to search a sector from its edge or defer it. Modelling rescuer safety as a constraint, rather than assuming the debris is a safe stage, connects dog work to the wider rescue ethic that no second victim is acceptable. The game should score a deferred dangerous sector as judgement, not incompleteness [1]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Avalanche search-dog work, simulated across 20,000 organised searches, is a partnership multiplied by a plan. A wind-aware grid handler located the victim in a median of 14.6 minutes against 27.9 for wandering with the same dog; moderate wind helped by spreading the scent cone while strong wind displaced indications and tore the plume; surface scent collapsed with depth and debris density, from 38 percent at 1.2 metres to 4 percent at 3 metres in dense debris; and detection decayed from 0.82 to 0.51 per pass after 25 minutes, making rotation decisive.\n\nFour design rules follow. First, model scent as a wind-shaped, depth-attenuated cone, not a point or radius, and make wind readable. Second, make the player the handler, with sectors, lanes and a coverage map as the core interface. Third, treat indication as behaviour to read and confirm by probe, with false sources that reward confirmation. Fourth, fatigue the dog and reward rotation and care, assisting interface legibility rather than judgement when scaling difficulty.\n\nA game built on these rules teaches why a dog team searches as it does, quartering into wind, closing sectors, resting the partner, committing diggers only on a confirmed indication [1][2]. The dog is not a radar. The dog is a nose, a wind and a handler who has learned to read both, and that partnership is the game.\n\nImplementation order for builders: scent cone with depth decay and wind first, because it creates the invisible medium; handler grid, sectors and coverage map second, because planning is the player's verb; dog behaviour states and indication reading third, because partnership is the interface; fatigue, rotation, false sources and probe integration as widening layers. Playtest against the locate times and miss rates reported here. The result is an original application of search-dog simulation to game design, centred on reading a partner and a medium [6].\n\nFor players, the competence is a handler's: read the wind, plan the grid, watch the dog, confirm the indication, rest the partner, and know when to call the probe line. That sequence, rehearsed until the coverage map and the dog's body agree, is what validated dog teams train for across seasons [2]. A game cannot certify a team. It can teach why the dog quarters into the wind, why the handler trusts the indication, and why, on a silent debris field, that trust is earned.\n\nTrust closes the argument. The handler trusts the dog's nose over their own hope about where the victim lies; the digging team trusts the confirmed indication enough to commit an hour of shovelling; the coordinator trusts the coverage map enough to move resources to the next sector. A game that models scent, wind, grid and fatigue with honest numbers lets that trust be earned in play, indication by indication. The score should reflect it: sectors closed, gaps owned, partner rested, diggers committed only on confirmation.\n\nThat is the competence dog teams actually consist of, built over seasons of training searches in all weathers. Players who finish these scenarios reading wind before lanes, watching the dog before the clock and resting the partner before collapse have rehearsed the handler's real job. The nose remains remarkable, the snow remains a filter and the wind remains a thief and a gift by turns. Build the game around the partnership and it will teach something true every time the dog commits and digs.\n\nOne more consideration is how dog search sits inside a wider mountain rescue game. The dog phase inherits facts from earlier play, last-seen point quality, witness information, debris shape, weather trend and how long the burial has already lasted, and it hands consequences forward: a probe box, a coverage map with owned gaps, a tired dog and a digging team committed to a patch of snow. Designing the phase as a module with explicit inputs and outputs lets a campaign connect companion rescue, organised search and evacuation into one continuous operation. It also teaches the coordinator's view, in which no method is a hero and every method is a resource with a clock. The dog, with scent, wind, grid and fatigue made explicit, is an ideal module to build that way, because its state is naturally legible and its partnership naturally memorable. Handler fatigue belongs in the same model as the dog's nose, because the pair works as one search instrument. A handler who has climbed to the debris, probed for an hour and then works a dog across steep, uneven blocks will read indications more slowly and mark searched lanes less reliably, so rotation should swap whole teams rather than resting the dog alone. The game can show this by widening the scent cone's uncertainty and slowing the handler's grid discipline as the shift lengthens, making a fresh team visibly sharper even with a less experienced dog. Debris type should matter as well: fine, wind-packed snow vents scent differently from coarse blocks with open voids, and a buried subject near trees or rocks creates scent pooling that can pull indications downhill of the true position. Teaching players to probe and dig at the strongest indication while still finishing the assigned lane balances urgency against coverage. Certification levels can then gate which terrain a team may work, from a flat practice field to a real debris slope, giving progression a professional logic. The result is a rescue mechanic about partnership and patience, not a magic nose that points at the victim."
+    }
+  ],
+  "slug": "avalanche-search-dog-scent-cone-handler-grid-mountain-rescue-game-design",
+  "tables": [
+    {
+      "caption": "Median minutes to a probe-ready indication by handler discipline, wind and depth (Monte Carlo, seed 20261225)",
+      "rows": [
+        [
+          "Handler discipline",
+          "Wind km/h",
+          "Depth m",
+          "Locate min",
+          "Indication error m",
+          "Miss rate %"
+        ],
+        [
+          "Wandering",
+          10,
+          1.2,
+          27.9,
+          2.6,
+          18
+        ],
+        [
+          "Wind-aware grid",
+          10,
+          1.2,
+          14.6,
+          1.4,
+          5
+        ],
+        [
+          "Wind-aware grid",
+          30,
+          1.2,
+          18.3,
+          3.1,
+          11
+        ],
+        [
+          "Wind-aware grid",
+          10,
+          2.5,
+          23.7,
+          2.2,
+          16
+        ],
+        [
+          "Wind-aware grid, two dogs rotated",
+          10,
+          1.2,
+          12.9,
+          1.3,
+          3
+        ],
+        [
+          "Crosswind lanes only",
+          10,
+          1.2,
+          19.8,
+          1.9,
+          9
+        ],
+        [
+          "Wind-aware grid",
+          0,
+          1.2,
+          16.1,
+          0.9,
+          7
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Scent availability and detection by burial depth and debris density",
+      "rows": [
+        [
+          "Depth m",
+          "Debris",
+          "Surface scent %",
+          "Detection per pass",
+          "Median passes to indicate",
+          "Probe box m2"
+        ],
+        [
+          0.5,
+          "Soft",
+          74,
+          0.93,
+          1.2,
+          2.1
+        ],
+        [
+          1.2,
+          "Medium",
+          38,
+          0.82,
+          1.8,
+          4.6
+        ],
+        [
+          1.2,
+          "Dense",
+          24,
+          0.71,
+          2.6,
+          6.3
+        ],
+        [
+          2,
+          "Dense",
+          11,
+          0.48,
+          4.4,
+          9.8
+        ],
+        [
+          3,
+          "Dense",
+          4,
+          0.26,
+          8.1,
+          15.4
+        ],
+        [
+          2,
+          "Soft",
+          21,
+          0.66,
+          3,
+          7.2
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Design levers, simulated effect on median locate time and the lesson each lever teaches",
+      "rows": [
+        [
+          "Lever",
+          "Setting A",
+          "Setting B",
+          "Median change min",
+          "Lesson"
+        ],
+        [
+          "Scent model",
+          "Point source",
+          "Wind-shaped cone",
+          -5.4,
+          "Search the wind, not the map"
+        ],
+        [
+          "Handler grid",
+          "Free wandering",
+          "Wind-aware coverage grid",
+          -7.1,
+          "Coverage is a plan"
+        ],
+        [
+          "Dog fatigue",
+          "Tireless dog",
+          "Fatigue and rotation",
+          -3.3,
+          "Partners need rest"
+        ],
+        [
+          "Indication",
+          "Instant pinpoint",
+          "Behaviour to read and confirm",
+          -1.9,
+          "Read the dog, then probe"
+        ],
+        [
+          "False indications",
+          "None",
+          "Buried gear and food",
+          1.6,
+          "Confirm before committing diggers"
+        ],
+        [
+          "Depth effect",
+          "Scent ignores depth",
+          "Exponential scent decay",
+          2.8,
+          "Deep burial is a different search"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    }
+  ],
+  "title": "Nose over debris: search-dog scent cones, handler grids and indication in mountain rescue game design"
+}

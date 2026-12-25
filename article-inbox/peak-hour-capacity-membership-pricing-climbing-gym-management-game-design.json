@@ -1,0 +1,321 @@
+{
+  "abstract": "Objective: To design and evaluate peak-hour capacity and membership pricing mechanics for a climbing gym management game in which a check-in surge after work collides with fixed wall space. Method: An hourly Monte Carlo simulation with fixed seed 20261225 compared five policies over 180 simulated days each: flat access, an off-peak discount, peak slot reservation, a membership-heavy tariff, and adaptive yield pricing with a soft cap. Arrivals followed hour-specific Poisson rates, climbers stayed about 1.8 hours, and policies shifted demand through stated price elasticity assumptions. Result: Adaptive yield pricing gave the highest revenue per square metre, 123.75 currency units monthly, with mean peak occupancy of 80.0 climbers, a modelled peak wall wait of 1.5 minutes, and monthly churn of 4.3 percent. Flat access earned almost as much, 123.25, but peak occupancy reached 95.2 and the wall wait reached 16.2 minutes. Membership-heavy pricing filled the gym most yet earned least per square metre. Conclusion: The game should reward smoothing the peak, not merely filling the building. Visible occupancy, honest slot guarantees, and off-peak value protect both revenue and the climbing experience.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Peak-hour capacity and membership pricing in climbing gym management games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the pricing simulation, analysed the five policies and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given.",
+    "ethics": "No human participants or personal data were involved in this study; all climbers are simulated agents.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Little's law: mean occupancy L = arrival rate lambda x mean stay W; with lambda = 52 climbers per hour and W = 1.8 hours, L = 93.6 climbers before any cap.",
+    "Hourly occupancy: O(h) = 0.55 x A(h-1) + 0.27 x A(h-2) + A(h), where A(h) is admitted arrivals in hour h and the fractions encode session carry-over.",
+    "Peak shifting: lambda_peak(policy) = lambda_peak(base) x (1 - shift share), with shift shares 0.22 for the off-peak discount, 0.30 for adaptive pricing, and 0.10 for reservation.",
+    "Wall wait: W_wall = [38 x max(0, O - 75) / 75 + 6 if O > 90] x certainty factor, with certainty factor 0.45 for reservation, 0.60 for adaptive pricing, and 1.00 otherwise.",
+    "Monthly churn (%): C = 4.2 + 0.11 x max(0, peak occupancy - 80) + fee pressure - cap guarantee - cheap-fee relief + refusal penalty, with terms defined in the Method.",
+    "Revenue per square metre: R_m2 = (member count x monthly fee + day-pass revenue per month) / 1,200, where member count = monthly member visits / 8 visits per member."
+  ],
+  "keywords": [
+    "climbing gym",
+    "peak-hour capacity",
+    "membership pricing",
+    "price elasticity",
+    "management game design"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T18:10:00Z",
+  "references": [
+    {
+      "authors": "Hunicke, R., LeBlanc, M., & Zubek, R.",
+      "database": "aaai",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "source_site": "www.aaai.org",
+      "title": "MDA: A formal approach to game design and game research",
+      "url": "https://www.cs.northwestern.edu/~hunicke/pubs/MDA.pdf",
+      "year": 2004
+    },
+    {
+      "authors": "Deterding, S., Dixon, D., Khaled, R., & Nacke, L.",
+      "database": "acm",
+      "source": "Proceedings of the 15th International Academic MindTrek Conference",
+      "source_site": "dl.acm.org",
+      "title": "From game design elements to gamefulness: Defining gamification",
+      "url": "https://doi.org/10.1145/2181037.2181040",
+      "year": 2011
+    },
+    {
+      "authors": "Sheel, A. W.",
+      "database": "pubmed",
+      "source": "British Journal of Sports Medicine",
+      "source_site": "pubmed.ncbi.nlm.nih.gov",
+      "title": "Physiology of sport rock climbing",
+      "url": "https://doi.org/10.1136/bjsm.2003.008169",
+      "year": 2004
+    },
+    {
+      "authors": "Watts, P. B.",
+      "database": "springer",
+      "source": "European Journal of Applied Physiology",
+      "source_site": "link.springer.com",
+      "title": "Physiology of difficult rock climbing",
+      "url": "https://doi.org/10.1007/s00421-004-1203-9",
+      "year": 2004
+    },
+    {
+      "authors": "Faggian, S., Borasio, N., Vecchiato, M., Gatterer, H., Burtscher, M., Battista, F., Brunner, H., Quinto, G., Duregon, F., Ermolao, A., & Neunhaeuserer, D.",
+      "database": "elsevier",
+      "source": "Journal of Sport and Health Science",
+      "source_site": "www.sciencedirect.com",
+      "title": "Sport climbing performance determinants and functional testing methods: A systematic review",
+      "url": "https://doi.org/10.1016/j.jshs.2024.100974",
+      "year": 2025
+    },
+    {
+      "authors": "Little, J. D. C.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "A proof for the queuing formula: L = lambda W",
+      "url": "https://doi.org/10.1287/opre.9.3.383",
+      "year": 1961
+    },
+    {
+      "authors": "Gross, D., Shortle, J. F., Thompson, J. M., & Harris, C. M.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "www.wiley.com",
+      "title": "Fundamentals of Queueing Theory",
+      "url": "https://doi.org/10.1002/9781118625651",
+      "year": 2008
+    },
+    {
+      "authors": "Talluri, K. T., & Van Ryzin, G. J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "The Theory and Practice of Revenue Management",
+      "url": "https://doi.org/10.1007/b139000",
+      "year": 2004
+    },
+    {
+      "authors": "Elmaghraby, W., & Keskinocak, P.",
+      "database": "informs",
+      "source": "Management Science",
+      "source_site": "pubsonline.informs.org",
+      "title": "Dynamic pricing in the presence of inventory considerations: Research overview, current practices, and future directions",
+      "url": "https://doi.org/10.1287/mnsc.49.10.1287.17315",
+      "year": 2003
+    },
+    {
+      "authors": "Ryan, R. M., & Deci, E. L.",
+      "database": "pubmed",
+      "source": "American Psychologist",
+      "source_site": "pubmed.ncbi.nlm.nih.gov",
+      "title": "Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being",
+      "url": "https://doi.org/10.1037/0003-066X.55.1.68",
+      "year": 2000
+    },
+    {
+      "authors": "Yeomans, C., Karg, A., & Nguyen, J.",
+      "database": "taylor francis",
+      "source": "Managing Sport and Leisure",
+      "source_site": "www.tandfonline.com",
+      "title": "Who churns from fitness centres? Evidence from behavioural and attitudinal segmentation",
+      "url": "https://doi.org/10.1080/23750472.2024.2305896",
+      "year": 2024
+    },
+    {
+      "authors": "Sailer, M., & Homner, L.",
+      "database": "springer",
+      "source": "Educational Psychology Review",
+      "source_site": "link.springer.com",
+      "title": "The gamification of learning: A meta-analysis",
+      "url": "https://doi.org/10.1007/s10648-019-09498-w",
+      "year": 2020
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A climbing gym sells a strange product. The walls are fixed. The routes change slowly. Yet demand arrives in a rush. At six in the evening, office workers tap in together. The bouldering cave fills within minutes. Queues form under popular problems. Belayers wait for a free line. Meanwhile, the same gym stood half empty at ten in the morning. This mismatch is the core problem of the game studied here. How should a player price peak-hour capacity? How should memberships interact with that price? The question matters because both errors feel bad. Underpricing the peak creates crowding. Overpricing it creates resentment and empty mats.\n\nManagement games live or die by such tensions. A good mechanic turns a spreadsheet into a decision. The mechanics-dynamics-aesthetics framework separates rules, emergent behaviour, and felt experience [1]. Here the rules are prices, caps, and booking windows. The dynamics are shifting, queueing, and churn. The aesthetic should be the relief of a well-run evening session. Gamification research likewise warns that points alone do not create meaning [2]. A climbing gym game needs feedback that climbers would recognise. Wall density is such feedback. So is a fair queue. So is a membership that still feels like a bargain.\n\nThe setting also has physical texture. Sport climbing loads forearms, fingers, and shoulders in repeated short efforts [3]. Climbers therefore rest between attempts. They watch others. They queue socially, not only mechanically. Route difficulty and wall angle shape how long each attempt lasts [4]. A crowded cave changes behaviour in visible ways. People skip warm-up problems. They monopolise a board. They leave earlier than planned. Recent reviews of sport climbing performance stress how specific its demands are [5]. A management game should honour that specificity. Capacity is not a generic seat count. It is usable wall frontage, fall zones, and attention from staff.\n\nThis article makes a novel contribution to management game design. It treats peak-hour capacity as perishable inventory. An empty wall at noon cannot be stored. It cannot be sold again at six. Membership pricing then becomes a capacity tool, not only a revenue tool. A cheap unlimited membership may fill the peak. That can destroy the very experience members bought. A day pass may look profitable tonight. It may still crowd out a loyal member who churns next month. The game must make these delayed effects visible. Otherwise players learn the wrong lesson. They learn that full always means good.\n\nFive policies are compared in this study. Flat access charges one day price at all hours. The off-peak discount cuts quiet-hour prices and raises peak prices slightly. Peak slot reservation caps evening entry through booking. Membership-heavy pricing sells cheap memberships and expensive day passes. Adaptive yield pricing adjusts peak prices with forecast occupancy. It also keeps a soft cap as a safety valve. Each policy is plausible in a real gym. Each rewards a different player instinct. The simulation asks which instinct the game should reward.\n\nThree outcomes decide the comparison. The first is money, measured as revenue per square metre. Floor space is the scarcest asset in the building. The second is experience, measured by peak occupancy and wall wait. The third is retention, measured by modelled monthly churn. A policy that wins only tonight may lose the season. A policy that protects comfort may starve the business. The interesting design space lies between those extremes. Players should feel that trade-off every simulated week.\n\nThe check-in surge deserves special attention. Arrivals are not spread evenly across the evening. They bunch after work and after classes end. Occupancy then lags arrivals, because sessions last well over an hour. Even a modest surge can push wall density past comfort. The queue that follows is partly invisible. Climbers wait on mats, not in a line. A game interface must therefore show density by zone. The bouldering cave, lead wall, and training board need separate signals. One building-wide counter hides the real bottleneck.\n\nPrice elasticity is the player's main lever. Some climbers can shift to lunch or late evening. Students and shift workers often can. Parents and commuters often cannot. A discount therefore sorts customers by flexibility. It does not simply cut revenue. Used well, it moves demand into empty hours. Used badly, it subsidises people who would have paid full price. The game should show both effects honestly. That honesty is what makes pricing feel like strategy rather than gambling.\n\nThe rest of the article proceeds in four steps. The theoretical background links queueing, revenue management, and motivation. The method states the simulation in replicable detail. The development section reports results and turns them into mechanics. The conclusion states what the game should teach. Throughout, numbers come from one declared simulation. They are design evidence, not market forecasts. Their role is to rank mechanics and expose trade-offs.\n\nA concrete evening makes the problem vivid. At 17:40 the cave holds forty climbers. The lead wall holds thirty more. A school group arrives for a booked session. Two birthday parties check in behind them. Nobody has done anything wrong. Yet every queue lengthens at once. Staff start apologising for a product they already sold. That apology is the sound of mispriced capacity. The game should let players hear it early. It should also let them prevent it next week. Prevention, not apology, is the skill being trained.\n\nThe opposite failure is quieter. A gym priced for exclusivity feels calm and premium. It also wastes its mornings. Rent, insurance, and loan payments do not shrink at noon. Empty wall space still costs money every hour. Players must therefore chase utilisation and comfort together. Either goal alone is easy. Both together require the pricing craft studied here."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Queueing theory gives the first lens. Little's law links occupancy, arrival rate, and time in system [6]. In symbols, mean occupancy equals arrivals per hour multiplied by mean stay. The implication is blunt. If arrivals double and stays stay long, occupancy doubles. No pricing slogan escapes that arithmetic. A gym that admits everyone at six must hold everyone at seven. Sessions overlap. The peak therefore has memory. Decisions made at check-in echo for two hours.\n\nStandard queueing texts add variability to that picture [7]. Poisson arrivals bunch randomly even when average demand is stable. Service times vary as well. One climber projects a problem for forty minutes. Another leaves after three attempts. Variability creates queues below nominal capacity. A wall that looks adequate on average still jams on unlucky evenings. Game design should preserve that randomness. Deterministic arrivals would teach false confidence. Players should plan for distributions, not averages.\n\nCapacity itself needs careful definition. Fire-code capacity is a legal ceiling. Comfortable capacity is lower. Productive capacity is lower still. In this study, ninety concurrent climbers mark comfortable capacity. Above that level, wall density starts to bite. Fall zones overlap. Spotters stand closer. Route queues lengthen. The bouldering cave saturates first, because problems are short and social. Lead walls saturate differently, through belay pairs. A single cap is therefore a simplification. It is still a useful one for a game. Zone-level caps can refine it later.\n\nRevenue management gives the second lens. Airlines and hotels treat capacity as perishable inventory [8]. A seat unsold at departure is gone forever. Prices then vary by time, flexibility, and remaining stock. A climbing gym shares that structure. Tuesday noon wall space cannot be banked for Friday evening. Yet the analogy has limits. Airline passengers rarely meet again. Gym members form a community. They notice unfair prices. They talk at the chalk bowl. Yield tactics must therefore stay legible and defensible.\n\nDynamic pricing research stresses that response matters more than price level [9]. Customers shift, wait, substitute, or leave. Each response has a different value to the firm. A shifted climber still pays and still trains. A lost climber pays nothing and may not return. The game should model those responses separately. Collapsing them into one demand curve hides the strategy. Off-peak discounts aim at shifting. Peak surcharges aim at rationing. Reservations aim at certainty. These are different tools. They should not feel identical in play.\n\nMembership pricing complicates the picture further. A membership converts uncertain visits into stable revenue. It also creates a zero marginal price at the door. Members then rationally choose the most convenient hour. That hour is usually the peak. Cheap memberships can thus manufacture crowding. Expensive day passes protect members from casual crowding. They also block the beginner pipeline. Today's day-pass guest is next season's member. Pricing must balance harvest against cultivation.\n\nMotivation theory explains why crowding hurts beyond waiting. Self-determination theory links persistence to autonomy, competence, and relatedness [10]. A packed cave threatens all three. Autonomy shrinks when every problem has a queue. Competence feedback blurs when attempts are rushed. Relatedness frays when strangers compete for space. Price design can protect these needs. A guaranteed slot restores autonomy. A quiet off-peak session restores competence. A members' evening can restore relatedness. Mechanics should name these effects, not hide them.\n\nChurn research in fitness centres supports that view. Members who attend irregularly and feel dissatisfied leave at higher rates [11]. Behaviour and attitude together predict churn better than either alone. A game that tracks only revenue misses the warning signs. Attendance gaps should appear before cancellation. So should repeated peak frustration. The player then gets a chance to intervene. A guest pass, a technique class, or a freeze option can matter. Retention becomes gameplay, not bookkeeping.\n\nGamification evidence adds a final caution. Meta-analysis finds small positive effects for gamified learning on average [12]. Effects depend heavily on design quality. Badges for visiting at peak would be perverse here. They would reward exactly the behaviour that congests the gym. Better rewards celebrate off-peak exploration. A quiet-hours route passport could work. So could a streak that counts any visit, not peak visits. Incentives must point with the capacity gradient. Otherwise the game fights itself.\n\nPrice elasticity deserves precise language. Elasticity measures percentage demand change per percentage price change. Shifting elasticity is different from exit elasticity. The first moves demand across hours. The second destroys demand. Real gyms rarely know either value well. A game can make both visible through experiments. Players can run a discount week and watch the heat map. That experimental loop is the heart of the design. It turns pricing from a guess into a learned skill.\n\nFairness perception also shapes response. Climbers accept peak prices more readily when off-peak value is real. They accept caps more readily when booking is transparent. They resent surge prices that appear without warning. The interface should therefore publish tomorrow's prices today. It should show remaining slots honestly. It should never sell a guarantee it cannot keep. Trust is a resource in the simulation. It should deplete when promises break.\n\nTaken together, the theory predicts a ranking. Flat pricing should crowd the peak. Discounts should smooth demand but may leak revenue. Reservations should protect experience but turn people away. Cheap memberships should fill the building and strain it. Adaptive pricing with a soft cap should balance the three outcomes. The simulation tests those predictions. It also measures how large each effect is. Size matters for game balance. A dominant strategy would make the other tools decorative.\n\nSegmentation ties these threads together. Climbers differ in flexibility, income, and social attachment. A commuter values the 18:00 slot highly. A student values cheap midday access. A parent values weekend family hours. Uniform pricing treats these people as identical. Tiered pricing lets each group reveal itself. Self-selection does the sorting work. The manager only designs the menu. That menu design is a rich game decision. It rewards empathy as much as arithmetic.\n\nReference prices shape how menus are judged. Climbers anchor on the first price they paid. A later peak premium feels like a loss. An off-peak discount from a higher anchor feels like a gain. Framing therefore matters in the interface. Present the all-access price first. Then show off-peak savings against it. Present peak slots as guaranteed, not merely expensive. The same numbers can feel punitive or protective. Behaviour follows the feeling, not only the figure.\n\nCapacity also has a social multiplier. Climbers attract climbers up to a point. A lively cave signals quality and community. Beyond that point, the signal inverts. Crowding signals poor management instead. The turning point sits near comfortable capacity. Pricing should aim for lively, not packed. That target is subtle enough to sustain gameplay. Players will overshoot in both directions while learning. Overshooting is informative when feedback is fast. Weekly feedback loops therefore beat monthly ones.\n\nFinally, the theory warns against one-metric optimisation. Revenue per square metre can rise while churn quietly builds. Churn can fall while the gym slowly empties. Occupancy can look healthy while one zone suffocates. Balanced scorecards exist for this reason. The game should grade players on a composite. Yield, comfort, retention, and access all count. Access matters ethically as well as commercially. A gym that prices out beginners eats its future. The composite score should say so explicitly."
+    },
+    {
+      "title": "Method",
+      "text": "The study used an hourly Monte Carlo simulation. Each policy ran for 180 simulated days. The fixed random seed was 20261225 for every policy. Using one seed keeps weather-like luck comparable. Differences then reflect policy, not different random draws. The gym opened from 06:00 to 22:00. That gives sixteen hourly steps per day. Floor area was set at 1,200 square metres. Comfortable concurrent capacity was set at 90 climbers.\n\nBaseline arrival rates varied by hour. Attempted check-ins per hour were 8 at 06:00 and 12 at 07:00. They were 14, 11, 10, and 13 across the late morning. A lunch bump reached 22 at 12:00 and 18 at 13:00. Afternoon rates were 12, 14, and 24 at 14:00, 15:00, and 16:00. The evening surge peaked at 52, 68, 62, and 44. Those values cover 17:00 through 20:00. The final hour, 21:00, drew 24 attempts. Weekend demand scaled to 0.82 overall. Weekend late mornings rose by a factor of 1.55. Weekend evenings fell by a factor of 0.62.\n\nArrivals in each hour followed a Poisson distribution. The Poisson mean equalled the policy-adjusted rate [7]. Large means used a normal approximation with matching variance. This keeps the check-in surge stochastic. Some evenings bunch badly by chance alone. Players of the eventual game should face the same uncertainty. Mean occupancy still obeys Little's law [6]. The simulation simply adds realistic variance around that mean.\n\nSession length was modelled through carry-over fractions. Fifty-five percent of an hour's arrivals remained the next hour. About twenty-seven percent remained into the second hour. The implied mean stay is roughly 1.8 hours. That matches a typical bouldering or rope session. It also creates the crucial overlap. The 18:00 crowd still occupies walls at 19:30. Occupancy each hour equalled carry-over plus admitted arrivals. Wall density was tracked as concurrent climbers. Zone detail was summarised into that single measure.\n\nFive policies were compared under identical demand. Flat access charged 18 units for a day pass at all hours. Its membership cost 79 units monthly. The off-peak discount charged 20 at peak and 12 off peak. Its membership cost 84 units monthly. Peak slot reservation kept flat prices but capped occupancy at 85. Membership-heavy pricing charged 24 for day passes. Its membership cost only 59 units monthly. Adaptive yield pricing charged 23 at peak and 11 off peak. Its membership cost 86 units, with a soft cap of 95.\n\nPrice response entered through three stated assumptions. First, a demand multiplier scaled total attempts. Values ranged from 0.98 under reservation to 1.08 under cheap memberships. Second, a shift share moved peak attempts to shoulder hours. The off-peak discount shifted 22 percent of peak attempts. Adaptive pricing shifted 30 percent. Reservation shifted 10 percent through self-selection. Shifted attempts landed at 15:00, 16:00, and 21:00. Weights were 0.25, 0.45, and 0.30 respectively. These are reduced-form elasticity assumptions. They are declared so players and readers can challenge them.\n\nMember share of visits also varied by policy. It was 62 percent under flat access and reservation. It was 60 percent under the off-peak discount. It rose to 78 percent under membership-heavy pricing. It fell to 58 percent under adaptive pricing. Members were assumed to visit eight times monthly. Member count therefore equalled monthly member visits divided by eight. Membership revenue equalled members multiplied by the monthly fee. Day-pass revenue accumulated visit by visit. Total revenue was divided by six simulated months. Revenue per square metre divided monthly revenue by 1,200.\n\nAdmission rules differed where caps applied. Reservation admitted arrivals only up to its cap of 85. Adaptive pricing admitted up to its soft cap of 95. Turned-away attempts were counted explicitly. Uncapped policies admitted everyone. Their cost appeared as crowding instead. This contrast is deliberate. Caps convert hidden discomfort into visible refusal. The game should show players both currencies.\n\nWall wait was modelled from occupancy. Wait equalled 38 times excess occupancy above 75, divided by 75. Six extra minutes applied above 90 climbers. Reservation multiplied wait by 0.45, reflecting booked certainty. Adaptive pricing multiplied wait by 0.60. Table values evaluate that formula at mean peak occupancy. Peak hours were 17:00 to 20:00 on weekdays. The measure represents waiting for a wall or route. It excludes check-in desk time.\n\nMonthly churn was modelled in percentage points. The base rate was 4.2 percent. Each climber of mean peak occupancy above 80 added 0.11 points. Fees of 84 or more added 0.6 points of price pressure. The 59-unit membership subtracted 0.7 points. A cap guarantee subtracted 0.5 points. Turning away over 2 percent of attempts added 0.4 points. These coefficients are design assumptions, not estimates. They encode the direction found in fitness churn research [11]. Sensitivity to them is discussed later.\n\nAnalysis compared policies on three outcome families. Money outcomes were monthly revenue and revenue per square metre. Experience outcomes were peak occupancy, wall wait, and refusals. Retention was the modelled churn rate. No external dataset was used. All parameters appear in this section. A reader can rebuild the simulation from them. That replicability matters for game balancing. Designers must be able to rerun the experiment after tuning.\n\nTwo implementation details deserve explicit statement. First, shifted attempts were added before Poisson sampling. Shoulder-hour means therefore include expected shifted demand. Random bunching still applies to those hours. Second, caps were checked against occupancy before admission. Carry-over climbers thus consume cap space first. New arrivals receive only the remaining room. That ordering mirrors a real door policy. Members already inside are never expelled. The cap binds entry, not presence.\n\nRounding followed a simple convention. Visits and occupancy are reported to one decimal. Percentages use one decimal as well. Revenue per square metre uses two decimals. Member counts are rounded to whole people. Small rounding differences may appear if readers recompute. They do not affect any ranking reported here. The seed, rates, and coefficients fully determine the run. Rebuilding the model is an afternoon exercise. That transparency is intentional for a design study."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The results show a clear trade-off frontier. Table 1 summarises the five policies. Adaptive yield pricing earned the most per square metre. It reached 123.75 currency units monthly. Flat access followed closely at 123.25. The off-peak discount earned 120.77. Reservation earned 116.18. Membership-heavy pricing earned only 113.48. The spread between best and worst is about nine percent. In game terms, that spread is meaningful but not crushing. A player choosing comfort over yield stays solvent. That balance is exactly what the design needs.\n\nExperience outcomes separated the policies far more sharply. Mean peak occupancy under flat access was 95.2 climbers. That exceeds comfortable capacity of 90. The modelled peak wall wait reached 16.2 minutes. Membership-heavy pricing was worse still. Peak occupancy hit 102.9 climbers. Wall wait reached 20.1 minutes. By contrast, reservation held peak occupancy to 78.9. Its wall wait was only 0.9 minutes. Adaptive pricing held occupancy to 80.0. Its wall wait was 1.5 minutes. The off-peak discount sat between the extremes. Peak occupancy was 84.8, with a 5.0 minute wait.\n\nPeak share explains much of that pattern. Under flat access, 42.8 percent of visits fell in peak hours. Membership-heavy pricing kept the same 42.8 percent. Cheap memberships added volume without moving it. The off-peak discount cut peak share to 33.6 percent. Reservation cut it to 36.1 percent. Adaptive pricing cut it to 30.0 percent. Shifting, not shrinking, did the work. Adaptive pricing still served 400.2 visits daily. Flat access served 380.4. The smoother gym was also the busier gym overall. That finding should anchor the game's tutorial.\n\nRefusals tell the other side of the story. Reservation turned away 4.0 percent of attempts. That is roughly fifteen people daily. Adaptive pricing turned away only 0.3 percent. Its soft cap rarely binds, because prices move demand first. Uncapped policies turned away nobody at the door. They instead rationed by discomfort. Sixteen minutes of wall wait is a refusal in slow motion. The interface should make that equivalence explicit. A queue icon and a sold-out icon are both capacity signals.\n\nChurn results reinforce the ranking. Membership-heavy pricing produced 6.0 percent monthly churn. Flat access produced 5.9 percent. The off-peak discount produced 5.3 percent. Adaptive pricing produced 4.3 percent. Reservation produced the lowest churn, 4.1 percent. The cheap membership did not retain people best. Crowding overwhelmed the price advantage. This matches the fitness literature on dissatisfied casual attenders [11]. A bargain that cannot be enjoyed stops feeling like a bargain. The game should let players discover that reversal themselves.\n\nRevenue composition differed as much as revenue level. Membership-heavy pricing held about 1,203 members. Adaptive pricing held about 870 members. Flat access held about 885 members. Yet adaptive pricing earned the most money. Its day-pass mix carried higher yield per visit. Revenue per visit was 12.37 units under adaptive pricing. It was 12.96 under flat access. It fell to 11.03 under membership-heavy pricing. Volume alone did not compensate for low yield. The bouldering cave was fullest where money was thinnest.\n\nThese findings translate into five design mechanics. First, show a live occupancy heat map by zone. The bouldering cave, lead wall, and boards need separate density. Players cannot manage what the interface averages away. Second, publish tomorrow's price ladder today. Predictability preserves trust while prices vary [9]. Third, sell slot guarantees as a distinct product. Certainty has value beyond entry itself. Fourth, track member frustration as a visible stock. Repeated peak waits should raise a warning before churn hits. Fifth, reward off-peak exploration with recognition. A quiet-hours passport aligns incentives with capacity [12].\n\nThe membership menu needs particular care. A single unlimited tier invites peak congestion. The game should offer at least three tiers. An off-peak membership suits flexible climbers. An all-access membership suits commuters. A premium tier can bundle guaranteed peak slots. Each tier sorts members by flexibility and willingness to pay. That sorting is the real pricing skill [8]. Players should watch tier migration after each price change. Migration reveals elasticity more honestly than revenue alone.\n\nDay passes play a different role. They are the beginner pipeline and the tourist harvest. Pricing them punitively protects members tonight. It starves membership growth next season. The simulation's membership-heavy policy shows that trap. Day passes cost 24 units there. Casual conversion presumably suffered, even as member count swelled. A healthier design prices day passes by hour. Quiet-hour trials stay cheap and welcoming. Peak day passes carry the scarcity premium. New climbers then meet the gym at its best.\n\nStaffing interacts with capacity in ways worth modelling. Route setters refresh problems on a cycle. Fresh sets attract crowds to specific walls. A new bouldering set can spike cave density for days. The game can schedule setting as a demand lever. Setting on quiet mornings spreads the excitement. Setting before the evening surge concentrates it. Instructors matter too. Classes consume wall frontage but guarantee revenue. Their scheduling belongs in the same capacity ledger. Every booked class is inventory removed from open climbing.\n\nSafety gives crowding a harder edge. Dense fall zones raise collision risk. Tired climbers queueing for a board make poor decisions. The game need not simulate injuries graphically. It can model incident risk rising with wall density. Insurance and reputation costs then punish chronic overcrowding. That mechanism converts comfort into finance. It also gives the soft cap a principled justification. Caps stop looking like arbitrary rules. They become duty-of-care decisions.\n\nSeveral sensitivity checks qualify the ranking. If shifting elasticity halves, adaptive pricing weakens. Peak occupancy would climb toward the high eighties. Revenue would likely stay competitive through peak premiums. If churn sensitivity to crowding doubles, flat access collapses. Its churn would approach eight percent monthly. Reservation would then dominate on lifetime value. If members visit twelve times monthly instead of eight, membership revenue per member falls in value terms. Cheap tiers look even worse. The qualitative frontier survives these changes. Exact optima move, as they should in a living game.\n\nLimitations must be stated plainly. The simulation uses one gym and one demand profile. Real catchments differ by transit, income, and competition. Zone-level congestion is compressed into one occupancy measure. Elasticity values are assumptions, not measurements. Churn coefficients are design choices. Weather, holidays, and route-setting cycles are absent. None of this invalidates the design lesson. It does bound the claim. The numbers rank mechanics inside a stated model. They do not forecast any real gym's revenue.\n\nThe design contribution is therefore a playable frontier. Players choose where to sit between yield, comfort, and retention. No policy wins everything. Reservation wins experience and churn but loses revenue. Flat access nearly wins revenue but degrades evenings. Adaptive pricing wins revenue while protecting experience. It still demands active management and honest communication. That demand is the gameplay. A dominant passive strategy would end the game. Here, the best policy requires continued attention.\n\nFeedback design decides whether players learn this frontier. Weekly reports should show peak share, wall wait, and churn risk together. A revenue-only report teaches crowding. A comfort-only report teaches emptiness. The three numbers must share one screen. Sparklines by hour would help further. Players should see the surge flatten as discounts bite. Watching the six o'clock spike soften is satisfying. It makes abstract elasticity tangible. That tangibility is the aesthetic payoff promised by the framework [1].\n\nDifficulty can scale through demand growth. Early levels teach flat pricing and basic staffing. Later levels add commuter surges and competitor openings. A rival gym can poach off-peak members. A transit strike can dump unexpected crowds at noon. Each event stresses a different lever. Players who mastered shifting adapt quickly. Players who only raised prices struggle. The campaign thus teaches revenue management by experience. It never needs a lecture screen.\n\nA worked comparison clarifies the frontier. Consider moving from flat access to adaptive pricing. Daily visits rise from 380.4 to 400.2. Peak share falls from 42.8 to 30.0 percent. Mean peak occupancy falls by about fifteen climbers. Wall wait collapses from 16.2 to 1.5 minutes. Monthly churn falls from 5.9 to 4.3 percent. Revenue per square metre still rises slightly. Every stakeholder wins in that move. Members climb in calmer evenings. Beginners find cheap quiet hours. The owner earns marginally more. Such dominance is rare in management games. It identifies the strategy the tutorial should teach.\n\nNow consider moving from adaptive pricing to pure reservation. Wall wait improves from 1.5 to 0.9 minutes. Churn improves from 4.3 to 4.1 percent. Those gains are small. The costs are larger. Daily visits fall by about forty. Refusals jump to 4.0 percent of attempts. Revenue per square metre falls by 7.57 units. Certainty beyond a point stops paying. Players should feel that diminishing return. The soft cap captures most of the benefit. The hard cap mostly adds refusal.\n\nThe off-peak discount alone teaches a subtler lesson. It smooths demand respectably. Peak occupancy falls to 84.8 climbers. Wall wait falls to 5.0 minutes. Yet revenue per square metre drops below flat access. The discount leaks value to climbers who would have come anyway. It also lacks a peak premium strong enough to ration scarcity. Discounting without rationing is half a policy. The game should let players discover that incompleteness. A follow-up level can then introduce the missing half.\n\nMembership-heavy pricing is the cautionary tale. It maximises headcount and member count. Both numbers look like success on a dashboard. Underneath, wall density exceeds comfort by thirteen climbers. Waits pass twenty minutes at peak. Churn reaches the highest rate in the study. Revenue per square metre reaches the lowest. A naive scoreboard would crown this policy. A balanced scoreboard exposes it. Interface design is therefore part of game balance. What the dashboard celebrates, players will optimise.\n\nAccess and equity deserve explicit mechanics too. Peak premiums can exclude low-income climbers from prime time. Off-peak discounts partly compensate. Community hours can compensate further. The game could offer a weekly access quota. Discounted community slots fill otherwise empty hours. Reputation rises while marginal cost stays low. That mechanism aligns ethics with yield. It also mirrors real leisure-centre practice. Players learn that inclusion need not fight profitability.\n\nCompetition would sharpen every decision. A rival gym opening nearby changes elasticity overnight. Members gain an outside option. Price rises then trigger faster churn. Discounts must work harder to shift demand. The simulation holds competition constant. A campaign mode should not. Rival openings make excellent level events. They force players to re-derive their price ladder. Yesterday's optimum becomes today's liability. That re-derivation is the deepest replay value here.\n\nSeasonality offers another campaign layer. January brings resolution crowds. Summer empties evenings as climbers head outdoors. School holidays move family demand to midday. Each season reshapes the arrival profile. Prices that suited January misfit July. Players must re-tune rather than set and forget. The hourly model supports such profiles directly. Only the rate table changes between seasons. Design effort stays modest. Strategic depth grows substantially."
+    },
+    {
+      "title": "Conclusion",
+      "text": "This study asked how a climbing gym management game should price peak-hour capacity and memberships. The objective was a playable trade-off, not a single optimum. The method was an hourly simulation with declared seed, Poisson arrivals, and five pricing policies. The result was a clear frontier among revenue, experience, and retention. Adaptive yield pricing with a soft cap earned the most per square metre. It also kept peak occupancy near eighty and wall waits near ninety seconds. Flat access earned almost as much money. It did so by crowding evenings past comfortable capacity. Membership-heavy pricing filled the building most. It earned least per square metre and churned fastest.\n\nThe conclusion for design is direct. Reward smoothing the peak, not merely filling the building. Show wall density by zone, including the bouldering cave. Publish price ladders in advance so yield feels fair. Sell slot certainty as its own product. Track member frustration before it becomes churn. Offer membership tiers that sort climbers by flexibility. Price day passes by hour to protect both members and beginners. Let off-peak recognition pull demand into empty hours.\n\nPeak-hour capacity is perishable, social, and physical at once. Membership pricing is therefore capacity policy in disguise. A game that makes those links visible teaches real management. Players learn that a full gym can still be failing. They learn that a quieter evening can be worth more. They learn to read a check-in surge as inventory expiring in real time. That lesson is the contribution of this design. The six o'clock wall will always be contested. Good pricing decides whether the contest feels like a community or a queue.\n\nThree practical rules summarise the evidence. First, price the hour, not only the visit. Scarcity lives in specific hours. Uniform prices ignore that fact. Second, sell certainty separately from entry. A guaranteed slot is a premium product. Hopeful entry is a lesser one. Third, watch frustration as a leading indicator. Churn is a lagging indicator. By cancellation day, intervention is too late. Frustration warnings arrive while members can still be saved.\n\nThe study also shows what not to reward. Headcount alone is a trap. Member count alone is a trap. Even revenue alone misleads for a while. Each single metric crowns a flawed policy. The balanced frontier is the honest target. Game scoring should mirror that honesty. Players then internalise the right instincts. Those instincts transfer beyond climbing. Any capacity business faces the same surge. Studios, pools, courts, and clinics all rhyme.\n\nFuture design work can extend the model in several directions. Zone-level caps would separate cave from lead wall. Route-setting cycles would add demand pulses. Staffing and class schedules would compete for frontage. Competitor entry would move elasticity between levels. Seasonal profiles would force periodic re-tuning. Each extension reuses the same hourly core. The core has earned that reuse. It produced a legible frontier from declared assumptions.\n\nThe climbing gym remains an ideal teaching setting. Its capacity is visible on the wall. Its surge arrives with the evening commute. Its members form a community that talks back. Pricing decisions there have faces attached. That concreteness keeps the game humane. Numbers serve the climbers, not the reverse. A well-priced evening feels effortless to everyone inside. Achieving that effortlessness is the player's craft. This article has shown how the craft can be modelled, measured, and taught.\n\nOne final image captures the design goal. At 18:10 the door opens steadily, not frantically. The cave is lively but every problem is reachable. A member who booked a slot walks straight to the wall. A student on an off-peak pass finishes a quiet session. Nobody apologises for the product they sold. Revenue, comfort, and retention point the same way. That alignment did not happen by luck. It was priced, capped, and communicated into existence. Teaching players to create that evening is the purpose of the game. The simulation shows the evening is achievable. The mechanics proposed here make it playable."
+    }
+  ],
+  "slug": "peak-hour-capacity-membership-pricing-climbing-gym-management-game-design",
+  "tables": [
+    {
+      "caption": "Pricing policies over 180 simulated days each (seed 20261225, comfortable capacity 90 climbers)",
+      "rows": [
+        [
+          "Policy",
+          "Visits per day",
+          "Peak share (%)",
+          "Mean peak occupancy",
+          "Peak wall wait (min)",
+          "Turned away (%)",
+          "Monthly churn (%)",
+          "Revenue per m2 monthly"
+        ],
+        [
+          "Flat access",
+          "380.4",
+          "42.8",
+          "95.2",
+          "16.2",
+          "0.0",
+          "5.9",
+          "123.25"
+        ],
+        [
+          "Off-peak discount",
+          "396.9",
+          "33.6",
+          "84.8",
+          "5.0",
+          "0.0",
+          "5.3",
+          "120.77"
+        ],
+        [
+          "Peak slot reservation",
+          "358.7",
+          "36.1",
+          "78.9",
+          "0.9",
+          "4.0",
+          "4.1",
+          "116.18"
+        ],
+        [
+          "Membership-heavy",
+          "411.4",
+          "42.8",
+          "102.9",
+          "20.1",
+          "0.0",
+          "6.0",
+          "113.48"
+        ],
+        [
+          "Adaptive yield + soft cap",
+          "400.2",
+          "30.0",
+          "80.0",
+          "1.5",
+          "0.3",
+          "4.3",
+          "123.75"
+        ]
+      ],
+      "source": "Author's hourly Monte Carlo simulation described in the Method section; currency units are illustrative."
+    },
+    {
+      "caption": "Design levers, the model term each lever changes, and the behaviour rewarded",
+      "rows": [
+        [
+          "Design lever",
+          "Model term changed",
+          "Behaviour rewarded"
+        ],
+        [
+          "Off-peak discount",
+          "Shift share and off-peak price",
+          "Moving flexible climbers into empty hours"
+        ],
+        [
+          "Peak slot reservation",
+          "Occupancy cap and certainty factor",
+          "Selling guaranteed entry instead of hopeful entry"
+        ],
+        [
+          "Membership tiers by flexibility",
+          "Member share, fee, and peak share",
+          "Sorting members instead of flooding the peak"
+        ],
+        [
+          "Adaptive yield pricing",
+          "Peak price and shift share together",
+          "Rationing scarcity while keeping quiet hours cheap"
+        ],
+        [
+          "Soft cap as safety valve",
+          "Turned-away share",
+          "Protecting wall density on exceptional evenings"
+        ],
+        [
+          "Frustration tracking",
+          "Churn terms",
+          "Intervening before dissatisfied members cancel"
+        ]
+      ],
+      "source": "Author's design analysis linking mechanics to the simulation terms."
+    },
+    {
+      "caption": "Suggested in-game signals and the responses they should prompt",
+      "rows": [
+        [
+          "Signal shown to player",
+          "Meaning",
+          "Suggested response"
+        ],
+        [
+          "Bouldering cave density gauge",
+          "Zone wall density near comfort limit",
+          "Open overflow problems or pause cave entry"
+        ],
+        [
+          "Peak share sparkline",
+          "Share of visits in the evening surge",
+          "Deepen off-peak value or raise peak price"
+        ],
+        [
+          "Wall wait estimate",
+          "Minutes waiting for a route or problem",
+          "Add slots, staff, or a soft cap"
+        ],
+        [
+          "Member frustration stock",
+          "Repeated crowded visits by members",
+          "Offer guest passes, classes, or tier changes"
+        ],
+        [
+          "Turned-away counter",
+          "Attempts refused by caps",
+          "Release more slots or shift demand earlier"
+        ],
+        [
+          "Revenue per square metre",
+          "Yield of the scarcest asset, floor space",
+          "Compare policies on space, not headcount"
+        ]
+      ],
+      "source": "Author's interface design proposal derived from the simulation outcomes."
+    }
+  ],
+  "title": "The Six O'Clock Wall: Peak-Hour Capacity and Membership Pricing in a Climbing Gym Management Game"
+}

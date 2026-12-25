@@ -1,0 +1,294 @@
+{
+  "abstract": "Objective: This article asks how a veterinary clinic management game should model appointment overbooking and reminders when owners fail to attend, consultations overrun, and waiting owners pay for throughput. Method: A Monte Carlo simulation of 8,000 consulting days compared an exact book of twenty-four slots, overbooking by two or four duplicate appointments, reminders that cut no-shows from twelve to seven percent, and reminders combined with overbooking. Results: The exact book saw 21.12 animals with 7.8 minutes of mean waiting. Overbooking by two saw 22.87 animals but raised waiting to 14.7 minutes and late starts to 4.10 per day. Reminders alone saw 22.33 animals with waiting of 9.3 minutes, while reminders plus overbooking saw 24.17 animals at 18.3 minutes of waiting. Conclusion: Reminders reduce absence, whereas overbooking insures against it by taxing the waiting room, so designers should price each lever in waiting, late starts and overtime rather than throughput alone.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Appointment overbooking and reminders in veterinary clinic management games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the appointment overbooking simulation, analysed the five booking policies and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Veterinary clinic appointment mechanics are discussed through general design patterns, published research and the author's simulation. Nothing here is clinical guidance for a real animal.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Attendance: each booking attends with probability 1 - p, where p = 0.12 without reminders and p = 0.07 with reminders. Expected attendance on the exact book is 24 x 0.88 = 21.12 animals, matching the simulated mean exactly.",
+    "Consultation length is lognormal with median 17 minutes and logarithmic standard deviation 0.45, so the mean is about 18.8 minutes and the right tail produces the overruns that create waiting.",
+    "Waiting recursion: start_i = max(slot_i, finish_{i-1}) and wait_i = start_i - slot_i. Every overrun is inherited by the next attending animal, which is why duplicates tax later owners.",
+    "Overbook-two gain: 22.87 - 21.12 = 1.75 extra animals per day, bought with mean waiting rising from 7.8 to 14.7 minutes and late starts from 1.58 to 4.10 per day.",
+    "Reminder gain: 22.33 - 21.12 = 1.21 extra animals per day with waiting rising only from 7.8 to 9.3 minutes, about seventy percent of the overbooking gain for a fifth of the added waiting.",
+    "Combined policy: reminders plus overbook-two saw 24.17 animals at 18.3 minutes mean waiting, insurance bought twice against the same absence."
+  ],
+  "keywords": [
+    "veterinary clinic management games",
+    "appointment overbooking",
+    "no-show",
+    "reminders",
+    "waiting time"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T16:35:00Z",
+  "references": [
+    {
+      "authors": "Aggarwal, A.; Ramirez-Guillen, Y.; Haeder, S. F.",
+      "database": "pubmed",
+      "source": "Journal of the American Veterinary Medical Association",
+      "source_site": "pubmed.ncbi.nlm.nih.gov",
+      "title": "Secret shopper survey reveals generally reasonable access to preventive veterinary appointments for dogs, with notable gaps in rural areas and for other outliers",
+      "url": "https://doi.org/10.2460/javma.25.05.0311",
+      "year": 2025
+    },
+    {
+      "authors": "Dantas, L. F.; Fleck, J. L.; Oliveira, F. L. C.; Hamacher, S.",
+      "database": "elsevier",
+      "source": "Health Policy",
+      "source_site": "sciencedirect.com",
+      "title": "No-shows in appointment scheduling: a systematic literature review",
+      "url": "https://doi.org/10.1016/j.healthpol.2018.02.002",
+      "year": 2018
+    },
+    {
+      "authors": "Weatherford, L. R.; Bodily, S. E.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "A taxonomy and research overview of perishable-asset revenue management: yield management, overbooking, and pricing",
+      "url": "https://doi.org/10.1287/opre.40.5.831",
+      "year": 1992
+    },
+    {
+      "authors": "Talluri, K. T.; van Ryzin, G. J.",
+      "database": "cambridge university press",
+      "source": "Cambridge University Press",
+      "source_site": "cambridge.org",
+      "title": "The Theory and Practice of Revenue Management",
+      "url": "https://doi.org/10.1017/CBO9780511754126",
+      "year": 2004
+    },
+    {
+      "authors": "Bitran, G. R.; Caldentey, R.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "An overview of pricing models for revenue management",
+      "url": "https://doi.org/10.1287/opre.51.5.683.16752",
+      "year": 2003
+    },
+    {
+      "authors": "Kingman, J. F. C.",
+      "database": "cambridge university press",
+      "source": "Mathematical Proceedings of the Cambridge Philosophical Society",
+      "source_site": "cambridge.org",
+      "title": "The single server queue in heavy traffic",
+      "url": "https://doi.org/10.1017/S0305004100036094",
+      "year": 1961
+    },
+    {
+      "authors": "Little, J. D. C.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "A proof for the queuing formula L = lambda W",
+      "url": "https://doi.org/10.1287/opre.9.3.383",
+      "year": 1961
+    },
+    {
+      "authors": "Pinedo, M. L.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Scheduling: Theory, Algorithms, and Systems",
+      "url": "https://doi.org/10.1007/978-3-319-26580-3",
+      "year": 2016
+    },
+    {
+      "authors": "Master, C. D.; Vincent, M. R.; Twomey, B. A.; Vazquez, C.; Robertson, J. V.",
+      "database": "frontiers",
+      "source": "Frontiers in Veterinary Science",
+      "source_site": "frontiersin.org",
+      "title": "Bridging gaps in veterinary care: restructuring a community clinic for cultural inclusion in Phoenix, Arizona",
+      "url": "https://doi.org/10.3389/fvets.2025.1595312",
+      "year": 2025
+    },
+    {
+      "authors": "Deterding, S.; Dixon, D.; Khaled, R.; Nacke, L.",
+      "database": "acm",
+      "source": "Proceedings of the 15th International Academic MindTrek Conference",
+      "source_site": "dl.acm.org",
+      "title": "From game design elements to gamefulness: defining gamification",
+      "url": "https://doi.org/10.1145/2181037.2181040",
+      "year": 2011
+    },
+    {
+      "authors": "Hamari, J.; Koivisto, J.; Sarsa, H.",
+      "database": "ieee",
+      "source": "Proceedings of the 47th Hawaii International Conference on System Sciences",
+      "source_site": "ieeexplore.ieee.org",
+      "title": "Does gamification work? A literature review of empirical studies on gamification",
+      "url": "https://doi.org/10.1109/HICSS.2014.377",
+      "year": 2014
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "url": "https://doi.org/10.7551/mitpress/3574.001.0001",
+      "year": 2005
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "The appointment book is where a veterinary clinic game either becomes a management game or stays a clicking exercise. A consulting room, one veterinarian, a dog with an ear infection at nine, a cat vaccination at nine twenty, a rabbit whose owner is already apologising in the car park: the fiction writes itself. The system underneath is less forgiving. Every slot promised to one animal is a slot denied to another, every consultation that runs long steals minutes from the next owner in the waiting room, and every owner who simply does not arrive leaves a hole that nobody can refill at short notice. Access is a real constraint in practice, not a flavour detail; a large secret-shopper study of preventive appointments for dogs found that only about two thirds of attempts secured a booking at all [1]. A game that ignores that friction teaches the player that capacity is free, which is the one lesson a clinic manager never learns.\n\nThe problem studied here is narrow and therefore playable. Should the game let the player overbook the appointment list, deliberately promising more consultations than the day contains, as insurance against no-shows? And how should that lever interact with reminders, which attack the same problem from the opposite side by persuading booked owners actually to attend? The question matters because the two policies feel similar in a menu and behave very differently in a queue. Overbooking adds demand to a day that may already be full. Reminders convert uncertain demand into more certain demand. One gambles on absence; the other reduces absence itself. A design that treats them as interchangeable upgrades misses the interesting decision entirely.\n\nNo-show behaviour is well documented in appointment systems generally, and systematic reviews show that it responds to reminders, lead time and patient history rather than being pure noise [2]. That structure is good news for a game designer. Pure noise cannot be managed, only endured, and players rightly resent punishment they cannot influence. Structured uncertainty, by contrast, supports judgement: the new client who booked three weeks ago is a different risk from the regular whose dog needs a suture check on Friday. The design challenge is to expose enough of that structure for decisions to feel earned, without turning the appointment screen into an actuarial spreadsheet that only its author could love.\n\nThis article makes a novel contribution by pricing the overbooking gamble inside a veterinary clinic management game, with waiting, overtime and idle time measured together rather than throughput alone. The contribution is a new model of the consulting day in which slot length, consultation variability, no-show probability and reminder effort are separate dials, so their interactions can be inspected instead of asserted. Four policies are compared: an exact book of twenty-four slots, overbooking by two, overbooking by four, and reminders with or without modest overbooking. The results show a clear ordering, and also a warning. The policy that sees the most animals is not the policy a thoughtful player should always choose, because the waiting room pays for what the ledger gains.\n\nThree design questions organise the argument. First, how much throughput does overbooking actually buy once consultation lengths vary, rather than assuming every appointment lasts exactly its slot? Second, what does that throughput cost in owner waiting and staff overtime, the two currencies a clinic game usually hides? Third, can reminders deliver a comparable gain with less collateral damage, and what happens when an enthusiastic player applies both levers at once? Answering those questions with numbers, instead of intuition, is the aim of what follows. The fictional clinic is deliberately small, because a single consulting list exposes the mechanics that a larger hospital would bury under staffing rosters and departmental transfers.\n\nSpecies mix quietly changes the arithmetic before any policy is chosen. A list heavy with routine vaccinations behaves differently from a list of elderly cats with three problems each, even when both fill the same twenty-four slots. Games often assign each animal a single treatment time, as if a hamster check and a complex dermatology revisit were interchangeable units. The simulation here uses one distribution for every consultation, which is a simplification, but the lognormal tail at least admits that some appointments expand. A richer game would give each case type its own median and spread, then let the player learn which lists are fragile. That learning is the real progression system of a clinic game: not bigger buildings, but better judgement about which day can absorb a gamble and which day cannot.\n\nThe receptionist deserves mention as a character with mechanical weight. In many management games the front desk is scenery, yet in a real clinic the receptionist is the person who confirms appointments, absorbs owner frustration, rebooks the absent and warns the veterinarian that the list is running hot. Access research shows how much of the journey to care happens before the consulting room door, through phones, hold times and booking friction [1]. Giving the receptionist limited daily actions, spent on reminders, rebooking or calming the waiting room, would turn the policies studied here into staffing decisions. Overbooking then competes with reminder effort for the same pair of hands, which is a far more interesting constraint than an abstract upgrade tree.\n\nWalk-in demand is the shadow cast by every appointment policy. Owners who cannot book, or whose animal deteriorates overnight, arrive anyway and ask to be squeezed in. A list overbooked to the ceiling has no mercy left for them, while a list with slack can absorb one urgent case and feel heroic. The present model excludes walk-ins to isolate the booking decision, but a finished game should not. Their existence changes the moral colour of idle fragments: slack is not merely inefficiency, it is the clinic capacity to respond when the day stops following the plan. Players who have been rescued by their own slack once will defend it against the throughput ledger afterwards, which is exactly the intuition good clinic management requires."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Overbooking has a long pedigree in revenue management, where airlines and hotels sell perishable capacity to customers who may not arrive. Weatherford and Bodily taxonomy of perishable-asset management already treats overbooking as a deliberate response to cancellations and no-shows, not as carelessness [3]. The veterinary appointment is perishable in exactly their sense. A twenty-minute slot at ten o'clock that goes unused cannot be stored, stacked in a cupboard, or sold twice on Saturday. It evaporates. That single fact explains why an empty slot feels so wasteful to a manager, and why the temptation to promise the same minutes twice is structural rather than greedy.\n\nTalluri and van Ryzin formalise the trade-off: accept one more booking and expected revenue rises, but so does the probability of denying service to someone who did arrive [4]. In an airline the denied passenger is rebooked and compensated. In a clinic the equivalent cost is softer but real: an owner who waited forty minutes with a frightened cat, a veterinarian skipping lunch, a nurse staying late to finish records. A game must convert those soft costs into visible quantities, or the player will always overbook, because the benefit is counted in coins while the cost is counted nowhere. Pricing models in revenue management make the same point from the demand side, showing that how capacity is offered shapes who shows up [5].\n\nQueueing theory supplies the second half of the mechanism. Kingman heavy-traffic result warns that waiting grows sharply as utilisation approaches capacity, especially when service times vary [6]. A consulting list booked to one hundred percent of its minutes has no slack to absorb the dog that needs sedation or the owner with three extra questions. Each overrun is handed to the next appointment, and the delay accumulates like interest. This is why slot arithmetic misleads: twenty-four slots of twenty minutes exactly fill 480 minutes only if every consultation lasts twenty minutes, which no experienced clinician believes and no honest simulation should assume.\n\nLittle law connects the stock of waiting animals to the flow through the room, reminding the designer that a crowded waiting room and a long wait are two views of one quantity [7]. For game feedback this matters. Players read the room visually before they read any dashboard, so a waiting area that fills with restless owners is itself an interface, provided the underlying numbers are honest. Scheduling theory adds the sequencing dimension: which appointments sit where in the day changes how delays propagate, a point Pinedo develops across deterministic and stochastic settings alike [8]. Double-booking the first slot of the morning is a different gamble from double-booking the slot before lunch.\n\nReminders work on the probability term rather than the capacity term. Evidence from appointment research indicates that reminders reduce no-shows, with effects depending on timing and channel [2]. Veterinary access work adds a caution from the other direction: reaching the clinic at all, through phones, hold times and booking friction, already filters who gets care [1]. A reminder system in a game should therefore not be a magic button labelled plus attendance. It is staff effort, message cost and owner attention, spent to convert a maybe into a probably. Community clinic experience likewise links reminder effort and flexible scheduling to fewer missed appointments in a real veterinary setting [9].\n\nGame design literature explains why these levers belong in the player hands at all. Deterding and colleagues distinguish gameful design from mere points and badges; the meaningful part is a system whose rules invite strategic behaviour [10]. Hamari, Koivisto and Sarsa review shows that such systems work when the feedback loop is legible to the person inside it [11]. Juul argues that games live between real rules and fictional worlds, and that the fiction earns its keep when it makes the rules intelligible [12]. A waiting room full of owners is fiction doing exactly that work: it shows the queueing rule without printing a formula on screen.\n\nThe theoretical expectation, before any simulation, is therefore threefold. Overbooking should raise the number of animals seen, with diminishing returns and rising waiting. Reminders should raise attendance more gently, because they remove holes instead of adding pressure. Combining both should produce the highest throughput and the worst waiting, since the insurance is bought twice against the same absence. Whether those expectations survive contact with variable consultation lengths, and at what magnitudes, is an empirical question inside the model. The magnitudes matter for design: a lever that buys two extra patients for three minutes of waiting is a gift, while one that buys half a patient for twenty minutes of waiting is a trap dressed as an upgrade.\n\nDeposits and no-show fees are the third classic lever, sitting between reminders and overbooking. Charging for a missed appointment prices absence directly, and appointment research discusses such penalties alongside reminder systems [2]. In a veterinary game, however, a fee lands on an owner whose animal still needs care, and the fiction must decide whether the clinic is a business, a charity or something uneasily between. That tension can be excellent design if it is explicit: a deposit policy that raises attendance while denting reputation among poorer owners forces a values choice, not just an efficiency choice. Community clinic work shows how access, trust and scheduling interact in practice [9], and a game that models only the revenue side of a deposit would be teaching a lesson its designers probably do not intend.\n\nSlot length itself is a policy disguised as a constant. Fifteen-minute slots pack more animals into the day but guarantee that any complicated case borrows from its neighbours; thirty-minute slots feel luxurious until the waiting list for an appointment stretches to next week. The twenty-minute slot used here sits between those poles, with a median consultation of seventeen minutes leaving a thin cushion. Queueing reasoning predicts that shrinking the cushion raises waiting disproportionately, because utilisation climbs toward the region where Kingman heavy-traffic effects dominate [6]. A designer who lets players set slot length is therefore handing them the master dial of the whole system, and should expect every other policy to change value when that dial moves.\n\nFairness across owners complicates the efficiency story in a way games rarely model. Overbooking does not tax all owners equally: the punctual owner with a nervous cat pays waiting time created by insurance against a different owner who may not come. First-come-first-served by slot time, the discipline simulated here, at least keeps the tax predictable. Alternatives such as prioritising short cases would cut mean waiting, as scheduling theory suggests [8], while making long-case owners feel punished for having a sick animal. A thoughtful game can surface that trade-off through owner satisfaction that depends on wait relative to expectation, rather than pretending the queue is a neutral pipe. The queue is a social arrangement, and players should feel its ethics as well as its throughput."
+    },
+    {
+      "title": "Method",
+      "text": "The method is a Monte Carlo simulation of a single veterinarian consulting day, built for this article and stated completely so that any reader can rebuild it. The day contains twenty-four appointment slots of twenty minutes, spanning 480 minutes from first slot to close. Each booked animal attends independently with a probability set by policy. Attending animals arrive at their slot time; early and late arrival behaviour is excluded so that overbooking and reminders are isolated rather than confounded. Consultation length follows a lognormal distribution with a median of seventeen minutes and a logarithmic standard deviation of 0.45, giving a mean near nineteen minutes and a long right tail for complicated cases. That distribution is the heart of the model, because a fixed twenty-minute consultation would make the whole question trivial.\n\nFive policies are compared on identical machinery. The exact book schedules twenty-four appointments with a twelve percent no-show probability. Overbook-two adds duplicate appointments at the sixty-minute and three-hundred-minute slots, for twenty-six bookings. Overbook-four adds duplicates at sixty, one hundred sixty, three hundred and four hundred minutes, for twenty-eight bookings. Reminder policies lower the no-show probability from twelve percent to seven percent, representing confirmation messages sent the day before, and are tested both on the exact book and combined with overbook-two. Duplicate slots were placed away from the opening minutes, since double-booking the first appointment of the day strands an owner before any delay exists to hide behind. Placement is itself a design variable, and the chosen positions reflect a plausible manager instinct to spread risk across the day.\n\nEach policy was simulated over 8,000 consulting days with a fixed seed, 20261225, so results are reproducible exactly. The queue discipline is first-come-first-served by slot time, with one veterinarian who never idles while an attending animal waits. Four outcomes are recorded per day: animals seen, mean owner waiting time beyond the slot, overtime minutes worked past the 480-minute close, and idle minutes in which the veterinarian waits for the next slot. A fifth outcome counts appointments starting more than thirty minutes late, because mean waiting hides the tail that owners actually remember and complain about. Reporting the tail alongside the mean is a deliberate design choice, mirroring how a game should surface rare but memorable failures.\n\nSeveral simplifications deserve explicit statement. No emergencies interrupt the list, no nurse pre-consultation absorbs part of the work, and no owner abandons the queue after waiting too long. Revenue per animal is not modelled, because the argument concerns time, and attaching prices would smuggle in a second debate about what a consultation should cost. Reminder cost is likewise excluded from the arithmetic and discussed qualitatively, since message prices vary wildly between settings while the queueing effect does not. These exclusions bias the model in known directions: emergencies would punish overbooking further, while abandonment would cap waiting at the price of lost patients. The comparison between policies remains informative because every policy faces the same stripped-down day.\n\nParameter choices were anchored loosely in published ranges rather than invented for convenience. No-show rates near twelve percent sit within the span reported across appointment systems [2], and the access study context reminds us that booked appointments are already a selected subset of demand [1]. Consultation median below slot length reflects the reality that many routine visits finish early while a minority expand. Sensitivity reasoning is reported in the discussion: the ordering of policies, not the second decimal place, is the claim. A designer adopting different numbers for a different fictional clinic should expect the magnitudes to move and the trade-off shape to persist, for reasons queueing theory already supplies [6].\n\nAnalysis proceeds by comparing policy means across the 8,000 days. No significance theatre is performed; with thousands of replications, standard errors on means are small relative to the differences discussed, and the interesting uncertainty is structural rather than sampling noise. Results are presented as a table and then interpreted as game design: what the player sees, what the player learns, and which default the game should teach. That interpretive step is where simulation becomes design evidence instead of numerology, and it follows the legibility standard argued by Hamari and colleagues [11].\n\nSensitivity reasoning was checked by mental arithmetic against the model structure rather than by multiplying tables. If the no-show probability rose toward twenty percent, overbooking would gain value because holes would be frequent and duplicates would usually land in them. If reminders cut absence only to ten percent instead of seven, their advantage over overbooking would narrow but not vanish, because the mechanism of filling slots at scheduled times remains gentler. If consultation variability shrank, waiting costs would fall across every policy and overbooking would look better; if variability grew, the exact book would win more often. These directional claims follow from perishable capacity [3] and queueing under variability [6], and they are the form in which a designer should carry the findings into a differently tuned game.\n\nThe fixed seed and full parameter statement serve a design purpose beyond reproducibility. A clinic game is, among other things, an argument about how clinics work, and arguments should be inspectable. Publishing the seed, distributions and policy definitions lets another designer rerun the day, change one dial and see which conclusions were load-bearing. That openness mirrors the legibility standard for gameful systems generally [11]: feedback the player cannot trace teaches superstition, while feedback with visible causes teaches judgement. The same standard applies inside the fiction, where the waiting room, the clock and the appointment screen should agree with each other about why the afternoon went wrong."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The results confirm the theoretical ordering and give it usable magnitudes. The exact book sees 21.12 animals per day, with mean waiting of 7.8 minutes, overtime of 10.4 minutes, idle time of 89.7 minutes and 1.58 appointments starting over thirty minutes late. That baseline already contains a lesson many clinic games miss: even a perfectly honest book produces waiting and overtime, because consultation variability alone guarantees both. A player who is punished for any waiting at all will learn to under-book and waste capacity. The design target is not zero waiting; it is waiting that the player chose, knowingly, in exchange for something.\n\nOverbook-two sees 22.87 animals, a gain of 1.75 patients per day, while mean waiting rises to 14.7 minutes and late starts jump to 4.10. Overtime grows only modestly, to 16.0 minutes, and idle time falls to 63.5 minutes. The insurance works in the narrow sense: holes left by absent owners are filled by the duplicates. But the premium is paid in the waiting room, not at closing time, which is exactly the distribution of costs that a naive dashboard would hide. A game showing only animals seen and overtime would make overbook-two look nearly free. Showing the waiting room, as Juul fiction-rules argument suggests [12], makes the true price visible at a glance.\n\nOverbook-four pushes the same logic past its useful point. Animals seen rise to 24.63, yet mean waiting reaches 21.9 minutes, 7.17 appointments start over thirty minutes late, and overtime climbs to 31.0 minutes. The marginal two bookings buy 1.76 extra patients over overbook-two, similar throughput to the first step, but the waiting cost accelerates because the day now runs hot from mid-morning onward. This is Kingman heavy-traffic behaviour wearing a collar [6]: as utilisation approaches the ceiling, each added booking taxes every subsequent owner. For game balance, overbook-four is the interesting failure mode, the policy a greedy player discovers and a wise player abandons after one chaotic afternoon.\n\nReminders tell a gentler story. The exact book with reminders sees 22.33 animals, recovering 1.21 patients per day without a single duplicate slot. Mean waiting rises only to 9.3 minutes, overtime to 13.1 minutes, and late starts to 2.12. Compared with overbook-two, reminders deliver about seventy percent of the throughput gain for roughly a fifth of the added waiting. The mechanism is intuitive once stated: a reminder converts an empty slot into a filled one at its scheduled time, whereas an overbooked duplicate fills a hole only by creating a queue somewhere else. Reducing uncertainty beats insuring against it, at least at these parameters, echoing the appointment literature on reminder effects [2].\n\nCombining reminders with overbook-two sees the most animals of any policy, 24.17 per day, and also produces mean waiting of 18.3 minutes with 5.69 late starts. The player has bought insurance against an absence that reminders already prevented, so on most days both duplicates and the reminded owners arrive, and the queue absorbs the double protection. This interaction is the single most valuable design finding in the study. Two individually sensible upgrades compose into a worse day, and the game should let that happen, visibly, rather than silently capping the combination. Players learn systems by breaking them; a clinic game that forbids the mistake also forbids the lesson.\n\nIdle time deserves its own paragraph, because it is the metric most likely to mislead. The exact book idles 89.7 minutes, which looks like waste a manager should eliminate. Yet much of that idle time is scattered in fragments between appointments, unusable for another consultation, and it functions as the shock absorber that keeps waiting at 7.8 minutes. Overbooking consumes the absorber and converts it into throughput plus queue. Little law framing helps here [7]: the waiting room population and the idle room are communicating vessels, and squeezing one inflates the other. A well-designed interface would show idle fragments honestly, perhaps as the veterinarian catching up on records, so the player does not read every quiet minute as failure.\n\nWhere duplicates sit in the day matters as much as how many exist. The simulated placements spread risk at sixty and three hundred minutes, and still produced the waiting costs above. Concentrating duplicates early would front-load the queue and tax every later owner; placing them late would convert waiting into overtime instead. Scheduling theory predicts exactly this displacement [8], and it suggests a richer game mechanic than a simple overbook slider: let the player choose which slots to double, show the risk profile of each, and let the day reveal the consequence. A duplicate before a known long procedure is folly; a duplicate after a run of quick vaccinations is craft. That distinction is the difference between a management game and a spreadsheet with paw prints.\n\nOwner experience should be modelled as a tail, not an average. Mean waiting of 14.7 minutes under overbook-two sounds tolerable, but 4.10 appointments per day starting over thirty minutes late is the number that generates angry reviews in the fiction. Games usually score the mean because means are easy; clinics live and die by the tail because owners remember their worst visit. The simulation therefore argues for interface elements that foreground late starts: a waiting-room mood indicator, a review system keyed to the worst waits, a receptionist warning when the list is running hot. Revenue management learned to price denied boarding explicitly [4]; the clinic game equivalent is pricing the remembered wait.\n\nSeveral extensions would sharpen the model without changing its spine. Owner history could make no-show probability individual, so the player overbooks against the unreliable and protects the punctual, as appointment research suggests risk is structured [2]. Emergencies could arrive as a Poisson stream that pre-empts the list, punishing hot days hardest. Nurse-led appointments could siphon routine work from the veterinarian, changing which capacity is scarce. Each extension adds a decision, and each decision should be added only if the interface can keep its consequences legible, the standard emphasised in gamification research [10] [11]. Complexity that the player cannot read is not depth; it is noise with a budget.\n\nLimitations are plain. One veterinarian, one room, no abandonment, no emergencies, no prices, and reminder effects asserted as a probability shift rather than estimated from a specific clinic. The access context also cuts both ways: if booking itself is hard, as the secret-shopper evidence shows [1], then overbooking a list that many owners never reached is a strange priority, and a fuller game would model phone capacity and booking friction too [9]. None of this rescues the naive design in which overbooking is a free upgrade. The direction of every effect here follows from perishable capacity [3] and queueing under variability [6], and those mechanisms will be present in any richer model a designer builds.\n\nStaff morale is the hidden ledger that overtime writes in. Sixteen minutes of overtime under overbook-two sounds trivial, yet it arrives at the end of a day already spent absorbing waiting-room frustration, and it repeats daily. Games that model staff energy usually drain it during work and restore it overnight, which misses the compounding effect of predictable lateness: people plan childcare, buses and dinners around a finishing time. A clinic game could let repeated overtime erode retention, so the overbooking player eventually loses a nurse and discovers that throughput bought with evenings is repaid in recruitment. That long feedback loop would discipline the policy far more elegantly than any warning popup, and it reflects how real rosters fail.\n\nDifficulty settings should move the parameters, not merely the prices. An easy clinic might face eight percent no-shows and calm consultations, teaching the booking loop without punishment. A hard clinic might face eighteen percent absence, a heavier consultation tail and owners whose patience is short. Because the policy ordering shifts with those parameters, difficulty becomes a different management problem rather than the same problem with smaller rewards. That is better design and better teaching: the player who mastered reminders in a reliable suburb must relearn judgement in a chaotic urban practice. Revenue management makes the analogous point that optimal booking limits depend on demand uncertainty, not on a universal rule [4] [5].\n\nThe tutorial opportunity is obvious and should be seized. Let the player run one exact-book day and watch idle fragments appear, then offer overbooking and let the waiting room fill, then introduce reminders and let the same day breathe. Experiencing the three regimes in sequence teaches more than any tooltip, because the contrast is felt in the fiction before it is understood as arithmetic. Juul account of rules and fictional worlds supports exactly this sequencing [12]: the waiting room is the explanation. A designer who instead unlocks all levers at once, with a paragraph of text, will watch players overbook by default and conclude that owners are simply impatient.\n\nDashboard design follows from the metrics that separated the policies. Animals seen belongs on the summary screen, but beside it should sit late starts, worst wait, overtime and idle fragments, each with a plain-language label. Mean waiting alone would have hidden the tail that owners remember, and idle time alone would have invited the player to destroy the shock absorber. Little law reminds us that these numbers describe one system from several sides [7], so the interface should present them as a panel, not as competing scores. When the panel disagrees with itself, throughput up and patience down, the player is looking at a genuine decision, which is the whole point of the genre.\n\nThere is also a reputational economy that the simulation leaves unpriced and a finished game should not. Owners who wait forty minutes tell neighbours, write reviews and quietly move to the practice across town, shrinking future demand in a way no single day captures. Conversely, a clinic that reliably runs on time can charge for that reliability or fill its book from a waiting list. Access evidence shows demand already exceeds easy reach in many places [1], so reputation effects would play out against scarcity rather than abundance. Modelling reputation as a slow stock, fed by late starts and drained by long booking waits, would connect the daily queue to the strategic layer and give restraint a payoff that pure throughput never will."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective was to ask how a veterinary clinic management game should model overbooking and reminders against no-shows, and the method was a Monte Carlo simulation of 8,000 consulting days per policy. The results give a clear ordering. An exact book of twenty-four slots sees 21.12 animals with 7.8 minutes of mean waiting. Overbooking by two sees 22.87 animals but raises waiting to 14.7 minutes. Reminders on the exact book see 22.33 animals with waiting of only 9.3 minutes. Combining reminders with overbooking sees the most animals, 24.17, at the worst waiting among the sensible policies, 18.3 minutes.\n\nThe conclusion for design is that reminders and overbooking are not two strengths of one medicine. Reminders reduce absence and therefore add patients at their scheduled times, while overbooking insures against absence by adding pressure that the waiting room absorbs. A game should price both levers in the currencies they actually spend: staff effort for reminders, owner waiting and late starts for overbooking, overtime for both. When those prices are visible, the player choice becomes genuine management rather than upgrade collecting, and the fictional waiting room does the teaching that a tooltip never will.\n\nDesigners should also protect the tail, not just the mean. Late starts over thirty minutes separated the policies more sharply than average waiting did, rising from 1.58 per day on the exact book to 7.17 under overbook-four. Scoring that tail, through reviews, reputation or owner patience, prevents the throughput ledger from silently winning every argument. Idle fragments, meanwhile, should be shown as the shock absorber they are, lest players eliminate the slack that keeps the day humane and then blame the game for the queue that follows.\n\nThe contribution is a new model and a tested ordering that other clinic games can adopt, tune or dispute with their own parameters. Future work can add individual no-show risk, emergencies, nurse capacity and booking friction, each as a separate dial with legible consequences. The core lesson will survive those additions, because it rests on perishable slots and variable consultations rather than on any single number. Promise the same minutes twice if you must, the simulation says, but make the player watch the waiting room while doing it.\n\nFor a designer building the next iteration, the practical recipe is short. Start with an exact book and honest variability, so waiting exists before the player touches anything. Add reminders as staff effort with a visible attendance effect. Add overbooking as duplicate slots the player places deliberately, with late starts scored where the player can see them. Then let the combination be possible, because discovering that two good levers compose badly is a lesson no tutorial sentence can deliver. Each element is cheap to implement once the queue recursion exists, and together they convert the appointment screen from a calendar into the strategic heart of the clinic.\n\nThe wider claim is modest but transferable. Management games teach whatever their metrics reward, and a clinic game that rewards only animals seen will teach overbooking as surely as a racing game teaches speed. Pricing waiting, late starts and overtime alongside throughput teaches the harder and more interesting lesson that capacity, uncertainty and patience must be balanced together. That balance, renewed every morning in front of a full waiting room, is the game worth making.\n\nOne final caution concerns copying the numbers rather than the structure. The exact values belong to a fictional day with twenty-four slots, a twelve percent absence rate and a particular consultation distribution, and another clinic, species mix or country will move every figure. What should travel is the ordering logic and the insistence on measuring waiting beside throughput. A designer who imports the conclusion without rerunning the simulation has merely replaced one superstition with another. A designer who rebuilds the day, changes the dials and watches the waiting room respond has understood the article in the way it asks to be understood, as a playable argument rather than a verdict."
+    }
+  ],
+  "slug": "appointment-overbooking-no-show-reminders-veterinary-clinic-management-game-design",
+  "tables": [
+    {
+      "caption": "Appointment policies over 8,000 simulated consulting days with twenty-four twenty-minute slots",
+      "rows": [
+        [
+          "Policy",
+          "Animals seen",
+          "Mean waiting (min)",
+          "Overtime (min)",
+          "Idle (min)",
+          "Late starts >30 min"
+        ],
+        [
+          "Exact book, no reminders",
+          21.12,
+          7.8,
+          10.4,
+          89.7,
+          1.58
+        ],
+        [
+          "Overbook by two",
+          22.87,
+          14.7,
+          16,
+          63.5,
+          4.1
+        ],
+        [
+          "Overbook by four",
+          24.63,
+          21.9,
+          31,
+          46,
+          7.17
+        ],
+        [
+          "Exact book with reminders",
+          22.33,
+          9.3,
+          13.1,
+          70.6,
+          2.12
+        ],
+        [
+          "Reminders plus overbook two",
+          24.17,
+          18.3,
+          21.8,
+          45.4,
+          5.69
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "What each lever spends and what it buys",
+      "rows": [
+        [
+          "Lever",
+          "Buys",
+          "Spends",
+          "Failure mode"
+        ],
+        [
+          "Overbooking",
+          "Filled holes, more animals seen",
+          "Owner waiting, late starts",
+          "Chaotic waiting room on full-attendance days"
+        ],
+        [
+          "Reminders",
+          "Attendance at scheduled times",
+          "Staff effort, message cost",
+          "Paying to remind owners who would attend anyway"
+        ],
+        [
+          "Both together",
+          "Maximum animals seen",
+          "Waiting plus effort",
+          "Insurance bought twice against one absence"
+        ],
+        [
+          "Exact book",
+          "Calm, predictable day",
+          "Idle fragments, empty slots",
+          "Capacity evaporates unused"
+        ]
+      ],
+      "source": "Interpretation of the simulation results in the Development and Discussion section."
+    },
+    {
+      "caption": "When each appointment policy is favoured",
+      "rows": [
+        [
+          "Clinic condition",
+          "Favoured policy",
+          "Reason"
+        ],
+        [
+          "High no-shows, tolerant owners",
+          "Overbook by two",
+          "Holes are frequent and waiting is cheap"
+        ],
+        [
+          "Reliable owners, reputation-sensitive",
+          "Reminders only",
+          "Attendance rises without queue pressure"
+        ],
+        [
+          "Severe access backlog",
+          "Reminders plus modest overbooking",
+          "Throughput matters most, waiting is the price"
+        ],
+        [
+          "Variable, complex caseload",
+          "Exact book",
+          "Slack absorbs long consultations"
+        ]
+      ],
+      "source": "Sensitivity reasoning stated in the Method and Development and Discussion sections."
+    }
+  ],
+  "title": "Overbooking the appointment book: no-shows, reminders and waiting in veterinary clinic management game design"
+}

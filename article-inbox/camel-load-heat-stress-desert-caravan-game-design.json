@@ -1,0 +1,323 @@
+{
+  "abstract": "Objective: This article examines how a desert caravan trading game should model camel load and heat stress, where cargo weight, march timing, rest, water and animal condition compete across a crossing. Method: An original Monte Carlo simulation with fixed seed 20261225 compared five policies over 2,000 crossings each by a 40-camel caravan on an 840 kilometre route: heavy load with midday march, standard split dawn and dusk marching, light dawn-only marching, heavy night marching, and adaptive load with heat-triggered rest. Results: Adaptive management earned most, 9.7 thousand currency units, delivered 96.3 percent of cargo in 25.7 days and ended with herd condition 99.4. Heavy midday marching delivered the most cargo, 8,714 kilograms, but earned only 8.3 thousand, used 32,052 litres of water, averaged 3.9 lameness events and ended at condition 78.3. Standard split marching earned 8.5 thousand and arrived fastest. Light marching protected animals yet lost money in 28.1 percent of runs. Night marching preserved condition but navigation, cargo and labour costs held profit to 7.7 thousand. Conclusion: Games should treat camels as living capital, accumulate heat stress across days, price overload and lost condition honestly, and reward reading the day's heat over any fixed schedule.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Camel load and heat stress in desert caravan trading games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the caravan simulation, analysed the five policies and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given.",
+    "ethics": "No human participants, animals or personal data were involved in this study.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Heat stress update: S(t+1) = max(0, S(t) + hours x 1.3 x exposure x heatwave x (load/200)^1.6 - rest quality x (5 + 0.25 S(t))).",
+    "Column speed: v = max(2.4, 4.9 - 0.85 (load/200 - 0.7) - 0.014 max(0, mean stress - 18)) kilometres per hour.",
+    "Condition change: condition falls by 0.018 (S - 30) per day when stress S exceeds 30, and recovers slowly below S = 12.",
+    "Daily lameness hazard: h = 0.0007 + 0.00012 max(0, S - 45) + 0.001 max(0, load/200 - 1) per camel.",
+    "Delivered cargo: loaded kilograms x (1 - spoilage - night cargo loss) x (1 - 0.5 x deaths / 40).",
+    "Crossing profit: delivered kilograms x 3.4 x market multiplier minus daily, water, hire, lameness and condition-capital costs."
+  ],
+  "keywords": [
+    "desert caravan games",
+    "camel load",
+    "heat stress",
+    "march timing",
+    "trading game design"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T17:25:00Z",
+  "references": [
+    {
+      "authors": "Hansen, V.",
+      "database": "oxford academic",
+      "source": "Oxford University Press",
+      "source_site": "global.oup.com",
+      "title": "The Silk Road: A New History",
+      "url": "https://global.oup.com/academic/product/the-silk-road-9780195159318",
+      "year": 2012
+    },
+    {
+      "authors": "Abu-Lughod, J. L.",
+      "database": "oxford academic",
+      "source": "Oxford University Press",
+      "source_site": "global.oup.com",
+      "title": "Before European Hegemony: The World System A.D. 1250-1350",
+      "url": "https://global.oup.com/academic/product/before-european-hegemony-9780195067743",
+      "year": 1989
+    },
+    {
+      "authors": "Gaughan, J. B.; Mader, T. L.; Holt, S. M.; Lisle, A.",
+      "database": "oxford academic",
+      "source": "Journal of Animal Science",
+      "source_site": "academic.oup.com",
+      "title": "A new heat load index for feedlot cattle",
+      "url": "https://doi.org/10.2527/jas.2007-0305",
+      "year": 2008
+    },
+    {
+      "authors": "West, J. W.",
+      "database": "elsevier",
+      "source": "Journal of Dairy Science",
+      "source_site": "sciencedirect.com",
+      "title": "Effects of heat-stress on production in dairy cattle",
+      "url": "https://doi.org/10.3168/jds.S0022-0302(03)74043-5",
+      "year": 2003
+    },
+    {
+      "authors": "Silanikove, N.",
+      "database": "elsevier",
+      "source": "Livestock Production Science",
+      "source_site": "sciencedirect.com",
+      "title": "Effects of heat stress on the welfare of extensively managed domestic ruminants",
+      "url": "https://doi.org/10.1016/S0301-6226(99)00162-7",
+      "year": 2000
+    },
+    {
+      "authors": "Burger, P. A.; Ciani, E.; Faye, B.",
+      "database": "wiley",
+      "source": "Animal Genetics",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Old World camels in a modern world - a balancing act between conservation and genetic improvement",
+      "url": "https://doi.org/10.1111/age.12858",
+      "year": 2019
+    },
+    {
+      "authors": "Fitak, R. R.; Mohandesan, E.; Corander, J.; et al.",
+      "database": "nature",
+      "source": "Communications Biology",
+      "source_site": "nature.com",
+      "title": "Genomic signatures of domestication in Old World camels",
+      "url": "https://doi.org/10.1038/s42003-020-1039-5",
+      "year": 2020
+    },
+    {
+      "authors": "Laporte, G.",
+      "database": "informs",
+      "source": "Transportation Science",
+      "source_site": "pubsonline.informs.org",
+      "title": "Fifty Years of Vehicle Routing",
+      "url": "https://doi.org/10.1287/trsc.1090.0301",
+      "year": 2009
+    },
+    {
+      "authors": "Nahmias, S.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "Perishable Inventory Theory: A Review",
+      "url": "https://doi.org/10.1287/opre.30.4.680",
+      "year": 1982
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "taylor francis",
+      "source": "CRC Press",
+      "source_site": "routledge.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://doi.org/10.1201/9780429275217",
+      "year": 2019
+    },
+    {
+      "authors": "Costikyan, G.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Uncertainty in Games",
+      "url": "https://mitpress.mit.edu/9780262018968/uncertainty-in-games/",
+      "year": 2013
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A desert caravan game usually celebrates distance. The player buys goods in one oasis, loads camels, crosses a bright empty map and sells where prices are higher. The crossing itself is often reduced to a number of days, a food cost and a random bandit event. That reduction wastes the most interesting part of caravan trade. A real caravan is a living transport system. Its engines eat, drink, tire, limp and remember yesterday's heat. Its cargo capacity is not a fixed slot count. Capacity depends on load per animal, the hour of march, water, rest, terrain and the condition in which the animals must work again tomorrow. Historical caravan trade linked distant markets through exactly such managed animal labour [1]. A game that treats camels as trucks with humps misses the managerial heart of the desert.\n\nThe design problem is a three-way tension. Load more per camel and the same herd carries more saleable weight. March through the hot hours and the caravan arrives sooner, paying fewer daily wages and less feed. Rest longer, march at dawn or travel by night and the animals stay sounder, but the calendar stretches and fixed costs accumulate. None of these choices is free. Heavy loading raises heat production and joint strain. Midday marching adds solar load when the animal can least shed it. Night marching avoids heat but complicates navigation, loading, watering and guarding. Light loading protects the herd while spreading hire and handler costs over too little cargo. The player should feel all four pressures at once, in numbers that move every day.\n\nHeat stress is the mechanism that binds the system together. It is not a single bad afternoon. It accumulates when heat gained exceeds heat lost, and it recovers only partly during rest. A camel that ends one day depleted starts the next day closer to trouble. Condition then becomes capital. A caravan master can spend that capital for speed or cargo, but the bill arrives as lameness, slower pace, extra water, veterinary care and animals worth less at journey's end. Pre-modern trade systems endured because operators learned to protect such living capital across long routes [2]. Games should make that protection a decision, not a flavour note.\n\nThis article proposes a caravan model built from five linked stocks. They are cargo weight, accumulated heat stress, body condition, water and cash. It reports an original Monte Carlo simulation comparing five load, rest and march-timing policies. The simulation is stylised. Its numbers are design calibration, not a forecast for any real caravan. Its purpose is to preserve an ordering that designers should respect. The heaviest, hottest policy should deliver the most kilograms and still disappoint. The lightest policy should protect animals and still lose money too often. Night marching should help the animals while taxing navigation and labour. An adaptive policy, which reads the day's heat and rests before stress peaks, should win by judgement rather than by a single dominant setting.\n\nThe article proceeds in four steps. The theoretical background reviews heat load, livestock responses, camel adaptation, routing and perishable cargo. The method describes the simulation, its animal trajectories and its five policies. The development and discussion section translates results into interface, route and campaign design. The conclusion summarises a model that a designer could implement directly. Its decisions are small enough for daily play. Its consequences are slow enough to make a desert crossing feel earned.\n\nThe research problem can be stated plainly. How should a game make a player choose camel load, rest and march timing under heat stress, without turning the crossing into either a spreadsheet or a dice roll? The gap is that most trading games model transport as cost per distance. Caravan transport is cost per animal-day under changing thermal load. The contribution here is a new model joining those animal-days to cargo, water and market outcomes. It extends the usual buy, travel and sell loop with a herd whose condition carries memory. That extension matters because the best caravan decisions are often made days before their consequences become visible.\n\nA concrete scene shows the stakes. Dawn finds the caravan at a well, with a buyer waiting three legs away and a hot wind rising. Loading every camel to the limit could win the contract bonus. It could also leave two animals lame before the second well. Departing at noon saves half a day and spends the herd's coolest recovery hours. Waiting for dusk protects the animals and risks arriving after rival caravans. No option is obviously correct."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Heat load is more than air temperature. Animal science therefore builds indices from several environmental variables at once. A heat load index for feedlot cattle combines black-globe temperature, humidity and wind speed, because radiant heat and still air change what an animal must shed [3]. The lesson transfers directly to game design. A desert day should not be one temperature number. Sun exposure, wind, humidity near water, ground radiation and shade all alter the thermal burden. March timing matters precisely because it moves work into or out of the radiant peak. Two caravans crossing the same map on the same day can face different heat loads. The one marching at noon under still air is not playing the same system as the one resting in shade.\n\nHeat stress also has a time dimension. Reviews of dairy cattle show production falling as heat stress persists, through reduced intake, altered metabolism and diverted energy [4]. The animal is not simply hot or not hot. It is paying to cope, and payment continues after the hottest hour passes. A caravan game should copy that structure. Stress should accumulate during work, decay during effective rest and tax performance while it remains high. Pace, appetite, water demand and injury risk can all read from the same accumulated stock. That single stock gives the player a legible story. Yesterday's forced march explains today's slow column, without any scripted punishment event.\n\nWelfare research on extensively managed ruminants makes a related point. Heat stress in open systems depends on the animal's access to shade, water and behavioural choice, not only on climate [5]. Behaviour is a cooling technology. Animals seek shade, change posture, reduce activity and shift feeding to cooler hours when they can. A caravan master controls exactly those behaviours for the herd. Rest placement, shade, watering order and march hour are therefore management levers with physiological meaning. In game terms, they should change recovery rates, not merely add comfort points. A shaded midday halt beside water must outperform an unshaded halt on hot sand. Otherwise the map's oases and rock shelters are decoration.\n\nCamels are adapted to aridity, but adaptation is not immunity. Old World camels served cross-continental caravans for millennia, carrying people and goods while also providing milk, meat, wool and draught power [6]. Their value came from fitting harsh environments better than alternatives, not from escaping biology. Genomic work on Old World camels likewise treats them as multipurpose animals shaped by domestication under demanding conditions [7]. Designers should respect that nuance. A camel in a game should tolerate heat and water scarcity better than a horse. It should still lose condition under sustained overload. Specialisation raises the threshold. It does not remove the curve beyond the threshold.\n\nLoad is where economics meets physiology. Every extra kilogram is potential revenue, but it is also metabolic work performed in heat. The cost curve should bend upward. Moving from a light to a standard load may add little strain. Moving from standard to maximum load should add disproportionate stress, water demand and lameness risk. That convexity creates the interesting decision. Players will still overload sometimes, for a price spike, a deadline or a short final leg. They should do so knowingly, spending animal condition as a priced resource. A linear load cost invites a corner solution. A convex cost invites judgement about route length, season and the value of the herd after arrival.\n\nRest is the mirror image of load. Rest only helps if it is timed and resourced well. A halt at midday removes work from the radiant peak. Water and feed during that halt support recovery. Shade multiplies the benefit. By contrast, a short halt after a brutal morning may only pause accumulation. Games often treat rest as lost time with a healing bonus. A caravan model should treat rest as thermal management. The question is not whether the caravan stopped. The question is how much stored heat the herd shed, and at what cost in wages, feed, water and market delay. That framing makes the daily schedule a real strategy screen.\n\nNight marching is the classic escape from solar load, and it should carry its own taxes. Cooler air lowers heat stress and water demand. Darkness, however, slows navigation, hides footing hazards, complicates loading and guarding, and shifts labour into hours handlers dislike. Wells and settlements may also be harder to use at night. A game that makes night marching strictly superior has simply moved the dominant strategy. A game that prices its frictions creates a genuine alternative. Night travel suits heavy cargo, known routes and disciplined crews. It suits unknown terrain, fragile goods and tired handlers much less. The simulation below prices those frictions through navigation loss, cargo loss and higher daily labour cost.\n\nRouting theory adds the network view. Vehicle routing research has long studied how capacity, distance and service constraints interact across a route system [8]. A caravan route is a routing problem with living vehicles. Wells are refuelling stops with prices and queues. Oases are markets, repair points and information sources. Passes and dunes change speed and strain. The shortest line on the map may be the most expensive line for the herd. Designers should therefore let players choose legs, not only destinations. A longer leg through shade and water can beat a direct leg across exposed flats. Route choice then expresses animal management, not only geometry.\n\nCargo adds a final clock. Perishable inventory theory shows that stock which ages or deteriorates must be tracked by age and condition, not as a single count [9]. Caravan goods differ, but many share that logic. Spices lose aroma, textiles take dust and moisture, foodstuffs spoil, and fragile wares break when tired animals stumble. Heat and delay both tax cargo value. Speed therefore protects some goods while endangering the animals carrying them. That conflict is excellent game material. The player may rationally force a march for fresh produce and rationally dawdle with salt or metalware. One optimal pace for every cargo would flatten the trading game.\n\nThree modelling choices follow from this background. First, heat stress should be an accumulated stock per animal, driven by load, march hours, radiant exposure and recovery quality. Second, body condition should convert sustained stress into lasting capital loss, visible in pace, lameness and end-of-journey animal value. Third, water, cargo condition and cash should update daily, so every schedule choice shows its price before arrival. Together these choices create a caravan rather than a convoy icon. The player manages forty related but unequal animals across uncertain days. Arrival is then an outcome of accumulated judgement, not a timer expiring.\n\nHerd inequality deserves emphasis. Camels differ in age, strength, temperament and prior condition. The weakest animal sets the safe pace more often than the average animal does. A game showing only herd averages hides that constraint. A game showing the most stressed animals, the lame, the young and the recovering gives the player real work. Loads can be redistributed at halts. A struggling camel can be unloaded onto stronger companions, rested for a leg or left at an oasis. Each remedy costs time, cargo space or future capacity. Inequality thus becomes a source of decisions rather than noise.\n\nSeason and climate complete the theory. The same route is a different proposition in a mild month and in peak summer. Heat waves should arrive as forecastable risk, not pure surprise. A player who checks the sky, delays departure or chooses a shaded route should be rewarded for attention. Conversely, a contract deadline in the hottest week should pay enough to tempt real risk. Seasonal pricing of transport is historically natural and mechanically rich. It turns the calendar into part of the route, and departure date into a decision equal to load itself.\n\nHistorical practice reinforces the model from another direction. Caravan operators organised stages around wells, grazing, security and market days, not around abstract distance alone [1]. Relay systems and oasis networks spread risk across places where animals could recover and cargo could change hands [2]. A game map should therefore be a chain of meaningful stops. Each stop offers some mixture of water, shade, feed, repair, information and demand. Each leg between stops has exposure, footing and length. Choosing a route means choosing which recovery opportunities to buy and which hazards to accept. Distance becomes only one attribute among several, which is exactly how a desert should feel.\n\nThe physiology also warns against treating recovery as instant. Heat stored during work must be dissipated, and animals that begin the night still hot recover less completely [4][5]. Sleep, feeding and rumination compete with cooling. A caravan that marches late, loads early and rests briefly may never fully reset, even if each single day looks survivable. Accumulated fatigue is the hidden variable that separates a hard journey from a collapsing one. Games rarely model it because it is invisible until it matters."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation is an original Monte Carlo model written for this article in Python, run with fixed seed 20261225. It is the author's simulation, designed to compare game policies rather than estimate any real caravan's returns. Each run sends 40 camels across an 840 kilometre desert route. Five policies govern load per camel, march hours, timing, rest quality and related costs. Each policy was run 2,000 times. Reporting means over 2,000 runs keeps Monte Carlo noise small beside the policy differences discussed. The heat term follows the direction of the livestock literature, where radiant load, humidity and wind jointly shape thermal burden [3][4].\n\nEach camel starts with body condition drawn around 98 on a 0 to 101 scale. Daily maximum temperature is drawn around 41 degrees Celsius, with heat-wave days above 45 degrees multiplying stress. Heat stress accumulates per camel each day. The increment rises with march hours, a timing factor for radiant exposure, heat waves and load ratio raised to the power 1.6. Recovery during rest rises with rest quality and current stress, so stressed animals shed heat faster at first. Adaptive rest recovers twenty percent more effectively. Speed falls as load rises and as mean herd stress passes a threshold. The column therefore slows because of its own accumulated state.\n\nCondition converts stress into capital loss. When a camel's stress exceeds 30, condition falls in proportion to the excess. When stress stays below 12, condition recovers slowly. Lameness arrives through a daily hazard rising with stress above 45 and with load above the 200 kilogram reference. A lame event removes a block of condition and charges treatment cost. Death is possible only after condition collapses below 38, and it was rare in every policy. Water use rises with heat exposure, load and policy water discipline. Cargo spoilage accrues daily with heat exposure, plus a fixed handling loss for night marching.\n\nThe five policies span the design space. Heavy load with midday march carries 230 kilograms per camel for nine hot hours with poor rest. Standard load with split dawn and dusk marching carries 185 kilograms for eight cooler hours. Light load with dawn-only marching carries 140 kilograms for six and a half hours with generous rest. Heavy load with night march carries 220 kilograms in cool darkness, but navigation efficiency falls to 0.86, cargo loss rises and handler pay increases. Adaptive policy carries 205 kilograms, shortens marches on hot days, rests harder when herd stress peaks and pays slightly more for skilled judgement.\n\nThe adaptive rule is deliberately simple. Above 43 degrees, march hours fall to sixty percent and exposure drops. Between 40.5 and 43 degrees, hours fall to eighty-five percent. When any camel's stress exceeds 50, hours fall further. This rule uses only information a player could plausibly see. It does not know future weather. It does not optimise each animal individually. Its advantage, if any, must come from reacting early rather than heroically. That is exactly the behaviour a good interface should teach.\n\nRevenue equals delivered kilograms multiplied by 3.4 currency units and a market multiplier drawn around 1.0. Costs charge daily handler and feed cost per camel, water at 0.06 per litre, a fixed hire charge per camel, lameness treatment, rare animal loss and a condition penalty. The condition penalty prices lost animal capital at 4.5 units per point per camel. Without that term, a policy could burn the herd and call the ashes profit. Outcomes recorded are mean profit, profit standard deviation, journey days, delivered kilograms and percentage, final condition, lameness events, water use and losing-run share.\n\nThe procedure followed six explicit steps. First, policy criteria were fixed before any run. Second, weather and animal draws were generated independently for each run. Third, each policy's schedule rule was applied exactly as stated. Fourth, stress, condition, water and cargo were updated daily until arrival. Fifth, revenue and all costs were recorded per run. Sixth, means, standard deviations and losing shares were compared across policies. The protocol excludes external trade data by design. Its source is the stated parameter set. Its inclusion rule is every camel dispatched, including animals that arrived lame or depleted.\n\nTwo calibration choices deserve explicit defence. First, the condition penalty is large enough to matter but not so large that any condition loss ruins a crossing. A policy may still rationally spend some condition for a deadline or a price spike. Second, market variance is identical in structure across policies, so profit spread differences come from operations rather than from rigged demand. The heavy midday policy's wider spread therefore reflects its own exposure. More water bought, more lameness treated and more condition priced mean more ways for a bad week to compound."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The headline result is that judgement beat both force and caution. The adaptive policy earned mean profit of 9.7 thousand currency units, the highest of the five. It delivered 7,897 kilograms, or 96.3 percent of its loaded cargo. It arrived in 25.7 days with final herd condition of 99.4. Only 1.4 percent of its runs lost money. It did not carry the most cargo. It did not arrive fastest. It won by refusing the worst hours, resting before stress compounded and protecting the herd as capital. That is the core design lesson. The best caravan master is neither the boldest loader nor the gentlest. The best master reads the day and adjusts.\n\nHeavy load with midday march shows why temptation must remain in the game. It delivered the most cargo, 8,714 kilograms, and arrived in 24.8 days. On a simple sales screen, it looks like the winning policy. Its mean profit was nevertheless only 8.3 thousand, below both adaptive and standard policies. Final condition collapsed to 78.3. Lameness events averaged 3.9 per crossing, against 0.7 under adaptive management. Water use reached 32,052 litres, the highest of any policy. Profit standard deviation was 4.4 thousand, also the highest, and 3.0 percent of runs lost money. The policy spends the herd to buy kilograms. A game must show that spending while it happens, not only in an end-of-journey report.\n\nStandard load with split dawn and dusk marching was the quiet benchmark. It earned 8.5 thousand, arrived fastest at 22.9 days and delivered 7,106 kilograms at 96.0 percent. Final condition was 98.1, lameness averaged 0.6 events and only 0.8 percent of runs lost money. This policy should feel like competent routine. It is what an experienced operator does without special insight. Its existence matters for game balance. Adaptive play must beat routine by enough to reward attention, but not by so much that routine feels broken. Here the gap was 1.2 thousand, roughly fourteen percent. That is a healthy margin for skilled scheduling.\n\nLight load with dawn-only marching protected animals and starved the business. Final condition was 99.5, the best recorded, and delivery reached 96.4 percent. Yet it delivered only 5,396 kilograms across 27.0 days. Mean profit fell to 1.7 thousand, and 28.1 percent of runs lost money. Fixed hire, handler and feed costs were spread over too little cargo. This result guards against a sentimental design error. Kindness to animals is not automatically good management in a trading game. Underloading wastes the herd's capacity just as overloading wastes its health. The interesting optimum lies between, and it moves with route, season and prices.\n\nHeavy load with night march was the elegant alternative that paid for its elegance. It delivered 8,150 kilograms with final condition of 99.3, proving that cool hours protect animals even under heavy loads. Mean profit was still only 7.7 thousand. The journey took 25.8 days despite long marches, because navigation efficiency fell in darkness. Cargo loss and higher handler pay consumed the thermal advantage. Losing runs reached 3.8 percent, the highest after the light policy. Night marching should therefore be a specialist tool in the game. It suits known routes, valuable heat-sensitive cargo and crews paid for discipline. It should not be the universal answer to summer.\n\nWater tells a supporting story. Heavy midday marching used 32,052 litres. Adaptive management used 22,601 litres while carrying more than the standard policy. Night marching used only 18,137 litres, the least per kilogram delivered. Light dawn marching used 17,171 litres in total but spread it over far less cargo. Wells should therefore price water as a strategic input, not a flat toll. A cheap well before a hot leg changes optimal load. An expensive or crowded well rewards night travel and lighter loads. Water planning joins route, schedule and cargo into one decision.\n\nThese results translate into a daily decision loop. Each morning, the player sees forecast heat, wind, herd stress distribution, water remaining and distance to the next well. The player sets load redistribution, march hours, halt timing and pace. During the day, stress and water update visibly. At the halt, the player chooses shade, watering order, treatment for lame animals and whether to shed cargo. Meaningful play requires that actions and outcomes stay discernible and connected across that delay [10]. A forced midday march must visibly raise tomorrow's lameness risk. A shaded halt must visibly buy it back. Without that legibility, players will blame dice for consequences they actually chose.\n\nThe herd interface should show distributions before averages. A caravan card can display cargo kilograms, water litres, days of feed, mean condition and the five most stressed camels. Stress bands with plain words help: settled, warm, strained, at risk. Behind those words, each animal needs its own state, or redistribution has nothing to work on. The most important number may be animals above the strain threshold. That count converts abstract heat into an immediate choice. Rest now, unload the weakest, or accept that tomorrow starts with a slower column. Averages would hide the animal about to fail. Caravan management is management of the tail of the distribution.\n\nLoad planning deserves its own screen and its own skill. The player assigns cargo by weight, fragility and heat sensitivity across animals of different strength. A good loadmaster character narrows packing error and spots the camel quietly favouring a leg. The interface should warn when total cargo looks safe but distribution is cruel. It should also allow deliberate overload for a short final leg, priced honestly in stress. Schell's lens of consequence applies here: every loading choice should visibly consume future options, not merely maximise today's kilograms [11]. A load that wins the departure screen and loses the third day is a trap. The game should let players fall into it once, understand why and not again.\n\nRoute design should make wells, shade and markets interact. A direct exposed leg may save a day and cost condition. A shaded detour may preserve the herd and miss a price window. Wells can have prices, queues, quality and political access. Oasis markets can reward early arrival after a festival or punish late arrival after caravans glut supply. Those pressures are valuable design material. They must show their trade-offs before commitment, however. A player choosing a hot shortcut for a deadline is making a real decision. A player discovering the shortcut was hot only through animal deaths is being ambushed. Forecasts, scout reports and local advice can carry that information in fiction.\n\nCampaign pacing follows from herd memory. In early journeys, short legs teach load, water and halt timing. Later, longer crossings add heat waves, mixed cargo, contracts and rival caravans. A herd that ends one journey depleted should start the next journey depleted unless rested and fed. That continuity turns camels into named capital. Players will protect a veteran lead camel differently from a newly hired animal. Difficulty can move heat, well prices, market variance and lameness hazard without removing the system. A gentle game widens recovery and softens hazards. A demanding game narrows rest quality and makes forecasts less certain. The ordering should survive tuning. Adaptive scheduling stays best, routine stays sound, force stays tempting and costly.\n\nSeveral failure modes should be avoided explicitly. Do not make capacity a fixed slot count, or load stops being a decision. Do not let heat reset every morning, or yesterday stops mattering. Do not make every camel identical, or redistribution is theatre. Do not price water as a flat fee, or wells stop shaping routes. Do not let night marching dominate, or the schedule collapses to one answer. Do not hide condition loss until arrival, or players cannot learn. Each failure removes one tension that makes caravan trade managerial. Together they would leave a map, a timer and a price table.\n\nUncertainty should be priced, not merely sprinkled. Weather forecasts, market rumours and well reports can all be wrong in stated ways. Costikyan's treatment of uncertainty in games is useful here: players enjoy weighing known risks differently from blind randomness [12]. A forecast heat wave with seventy percent confidence invites a real gamble. A surprise heat wave with no warning invites resentment. The simulation's market multiplier and weather draws show why variance matters. Heavy midday marching had the widest profit spread. Light marching lost money most often despite animal safety. Risk in this system is not one number. It is the shape of outcomes each policy buys.\n\nPlaytesting should measure whether players can explain their own crossings. Designers can log loads, march hours, halt choices, water purchases, lameness and final condition against profit. They can ask players why a journey succeeded or failed. If players blame luck when stress warnings showed for days, feedback is too weak. If nobody ever overloads, temptation is priced too high. If everybody marches at night, its frictions are too faint. If nobody rests adaptively, the interface is not teaching the winning behaviour. The simulation establishes the economic ordering. Playtesting establishes whether that ordering is legible at the speed of play.\n\nOne further implication concerns contracts and reputation. A merchant who delivers intact cargo with a sound herd should earn better future contracts. A merchant who arrives fast with ruined camels and spoiled goods should not. Reputation can track delivery percentage, animal condition on arrival and promise keeping separately. That separation rewards stewardship as a commercial asset. It also mirrors the historical logic of caravan trade, where trust and repeat relationships carried value across seasons [1][2]. A game that tracks promises alongside kilograms will make rest feel like investment. A game that tracks only arrival day will teach players to burn animals for speed.\n\nStaffing is the hidden constraint that keeps the system honest. Loading forty camels, watering in order, checking feet, treating lameness and guarding at night all consume skilled hours. If those actions are free, optimal play becomes micromanagement without cost. If they are too expensive, the herd feels unmanageable. A caravan-master character with limited daily attention creates the right middle ground. Routine care can be delegated with wider error. The master's judgement is reserved for load distribution, schedule changes and crisis decisions. That division mirrors the wider management fantasy. Systems handle repetition. Judgement is spent where variance matters most.\n\nAccessibility should adjust information, not remove consequence. A relaxed mode can show clearer stress warnings, soften lameness hazards and let an assistant propose a sound schedule. A strict mode can hide exact stress, charge more for scouting and make forecasts drift. What must not change is the ordering of policies. Adaptive scheduling should remain best. Routine split marching should remain sound. Heavy midday force should remain tempting and costly. Light caution should remain safe for animals and thin for profit. Players who prefer delegation can hire that judgement at a wage. Players who love the herd can spend their own attention there.\n\nContract design can sharpen every one of these trade-offs. A contract might pay for arrival by a festival date, intact fragile cargo, or a herd fit for immediate rehire. Each clause rewards a different policy. Deadline bonuses tempt midday marching. Fragility clauses reward light loads and smooth night travel on known roads. Rehire clauses reward adaptive rest and honest loading. Players then choose contracts that fit their herd's current condition, rather than forcing every herd through one optimal routine. A depleted herd takes short, gentle work. A fresh herd bids for the lucrative hot crossing. The market for transport becomes a matching problem between animal capital and promises.\n\nRival caravans add social pressure without combat. Rivals can glut a market by arriving first, bid up well water, spread rumours and poach skilled handlers. Their visible choices also teach the system. A rival arriving early with ruined camels signals a spent herd. A rival arriving later with intact cargo and sound animals signals discipline worth imitating. Players learn the ordering by watching outcomes, not only by reading tooltips. That observational learning suits a trading game. The desert becomes a community of operators solving the same thermal problem with different appetites for risk.\n\nFailure should be instructive rather than merely expensive. When a camel goes lame, the game can show its recent load, stress history and warning signs. When cargo spoils, it can identify the hot legs and delayed halts responsible. When a crossing loses money despite full delivery, it can separate market bad luck from operational spending. That post-mortem turns loss into knowledge for the next contract. It also protects perceived fairness. Players accept harsh systems when causes are traceable. They resent gentle systems whose outcomes feel random."
+    },
+    {
+      "title": "Conclusion",
+      "text": "A desert caravan is a portfolio of living promises. Each camel carries cargo that heat can spoil, stress that rest only partly repays, condition that lameness can suddenly tax and capital value that must survive arrival. The simulation shows why the best policy was neither heaviest nor lightest. Adaptive loading at 205 kilograms, with heat-triggered rest, earned the highest mean profit at 9.7 thousand. It delivered 96.3 percent of cargo with herd condition of 99.4. Heavy midday marching delivered more kilograms and earned less, ending at condition 78.3. Light dawn marching protected the herd and lost money in 28.1 percent of runs.\n\nFor designers, the prescription is concrete. Model heat stress as an accumulated stock, not a daily dice roll. Make load cost convex, so maximum loading is a priced gamble. Let rest quality depend on shade, water and timing. Price night marching through navigation, cargo and labour frictions. Show the most stressed animals, not only herd averages. Charge condition loss as capital loss, so burning the herd cannot masquerade as profit. A game built this way turns a desert crossing into judgement. The successful player will not simply own the most camels. That player will know how much each animal should carry, when the column should move and when the bravest decision is to stop in the shade.\n\nThe practical test for any implementation is simple. A player should be able to look at a caravan and answer four questions. Which animals are approaching strain? How much water stands between the herd and the next well? What will tomorrow cost if today marches through noon? What condition will the herd be in when the cargo is sold? If the interface answers those questions, caravan trading becomes management rather than decoration. If it cannot, no amount of dune imagery will save it. The desert is only a strategy when the player can see what the heat is buying, what it is costing and when it has stopped being worth the price.\n\nThe wider lesson reaches beyond caravans. Any game whose transport, labour or machinery remembers yesterday becomes richer. Ships foul and tire crews. Horses need rest and shoeing. Trucks overheat, wear tyres and consume drivers. The caravan is an especially clear case because the engine is alive, the fuel is water and the road itself attacks the vehicle through heat. Modelling that attack as accumulated stress, priced in condition, gives players a system to master rather than a toll to pay."
+    }
+  ],
+  "slug": "camel-load-heat-stress-desert-caravan-game-design",
+  "tables": [
+    {
+      "caption": "Caravan policies over 2,000 simulated crossings by 40 camels on an 840 kilometre route",
+      "rows": [
+        [
+          "Policy",
+          "Mean profit (thousand)",
+          "Profit SD (thousand)",
+          "Days",
+          "Delivered kg",
+          "Delivered %",
+          "Final condition",
+          "Lameness events",
+          "Water litres",
+          "Losing runs %"
+        ],
+        [
+          "Heavy load, midday march",
+          8.3,
+          4.4,
+          24.8,
+          8714,
+          94.7,
+          78.3,
+          3.9,
+          32052,
+          3
+        ],
+        [
+          "Standard load, split dawn-dusk",
+          8.5,
+          3.5,
+          22.9,
+          7106,
+          96,
+          98.1,
+          0.6,
+          20022,
+          0.8
+        ],
+        [
+          "Light load, dawn only",
+          1.7,
+          2.8,
+          27,
+          5396,
+          96.4,
+          99.5,
+          0.8,
+          17171,
+          28.1
+        ],
+        [
+          "Heavy load, night march",
+          7.7,
+          4.1,
+          25.8,
+          8150,
+          92.6,
+          99.3,
+          0.9,
+          18137,
+          3.8
+        ],
+        [
+          "Adaptive load, heat-triggered rest",
+          9.7,
+          4,
+          25.7,
+          7897,
+          96.3,
+          99.4,
+          0.7,
+          22601,
+          1.4
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    },
+    {
+      "caption": "Design levers, the model term each lever changes, and the behaviour rewarded",
+      "rows": [
+        [
+          "Lever",
+          "Model term",
+          "Rewarded behaviour"
+        ],
+        [
+          "Load per camel",
+          "Stress increment and lameness hazard",
+          "Load to the route and season, not to the slot limit"
+        ],
+        [
+          "March timing",
+          "Radiant exposure factor",
+          "Move work into dawn, dusk or priced night hours"
+        ],
+        [
+          "Rest quality",
+          "Stress recovery rate",
+          "Halt in shade with water before stress compounds"
+        ],
+        [
+          "Load redistribution",
+          "Stress in the weakest animals",
+          "Protect the tail of the herd, not only the average"
+        ],
+        [
+          "Well and route choice",
+          "Water price and leg exposure",
+          "Trade distance for shade, water and market timing"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    },
+    {
+      "caption": "Suggested in-game caravan signals and responses",
+      "rows": [
+        [
+          "Signal",
+          "Meaning",
+          "Suggested response"
+        ],
+        [
+          "Animals above strain threshold rising",
+          "Stress accumulating faster than rest repays",
+          "Shorten march, halt in shade or unload the weakest"
+        ],
+        [
+          "Water use accelerating",
+          "Heat exposure or overload is biting",
+          "Buy water early, march cooler hours or shed load"
+        ],
+        [
+          "Column speed falling",
+          "Mean herd stress is taxing pace",
+          "Rest a full cycle before lameness converts delay into loss"
+        ],
+        [
+          "Condition falling across journeys",
+          "Herd capital is being spent for cargo",
+          "Rest and feed the herd or accept lower future capacity"
+        ],
+        [
+          "Forecast heat wave ahead",
+          "Tomorrow's exposure will spike",
+          "Delay departure, choose shade or price the gamble into the contract"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    }
+  ],
+  "title": "Load, shade and the hour of march: camel load and heat stress in desert caravan trading game design"
+}

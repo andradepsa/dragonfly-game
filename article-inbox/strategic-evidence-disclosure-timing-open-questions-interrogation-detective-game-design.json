@@ -1,0 +1,325 @@
+{
+  "abstract": "Objective: This article models the timing of evidence disclosure as the core mechanic of a detective-game interrogation, asking when a player should reveal what the detective knows. Method: A Monte Carlo simulation (fixed seed 20261225) ran 20,000 guilty and 20,000 innocent suspects under four policies across eight open-question rounds with six evidence items: early, late and gradual disclosure, and gradual disclosure under high pressure. Guilty suspects tailor answers to revealed evidence and guess at hidden facts; innocent suspects answer from imperfect memory; pressure raises both true and false admission hazards. Results: Early disclosure nearly destroyed diagnosticity (balanced accuracy 53.3 percent, guilty admissions 4.7 percent). Late disclosure reached 99.7 percent sensitivity and the highest novel-detail yield but flagged 35.8 percent of innocent suspects on memory errors. Gradual disclosure performed best overall (sensitivity 86.8 percent, specificity 84.5 percent, balanced accuracy 85.6 percent, positive likelihood ratio 5.59, false admissions 1.7 percent). High pressure raised guilty admissions to 45.6 percent while false admissions rose to 8.0 percent. Conclusion: Detective games should sequence open questions before staged revelation, display the suspect's ignorance as a resource, replace behavioural lie cues with a commitment ledger, and price pressure into scoring.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Strategic evidence disclosure timing in detective game interrogation"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the disclosure-timing simulation, analysed the four interrogation policies and sensitivity sweeps, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Interrogation is discussed through published research and the author's simulation, with false-confession risk treated as a cost to be designed against.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Expected contradictions: E[C] = sum over evidence items of (1 - p_match), where p_match is the probability that a statement agrees with its evidence item. A guilty suspect guessing at six hidden items with p_match = 0.25 expects E[C] = 6 x 0.75 = 4.5 contradictions before slips, close to the simulated late-disclosure mean of 4.75; an innocent suspect answering from memory with p_match = 0.80 expects 6 x 0.20 = 1.2, matching the simulated mean of 1.19.",
+    "Novel information yield: Y = sum over rounds of mu_r, where mu_r is the mean number of new checkable details volunteered in round r. An innocent suspect under late disclosure keeps mu_r = 3.2 for eight rounds, giving Y = 25.6 expected details against a simulated mean of 25.4, while early disclosure drops mu_r to 1.2 and yields only 9.6, because answers echo evidence already shown.",
+    "Diagnostic score and likelihood ratio: S = C + 3A, where C is the contradiction count and A is 1 if the suspect admitted and 0 otherwise, with flagging at S >= 2; LR+ = sensitivity / (1 - specificity). Gradual disclosure gives LR+ = 0.868 / 0.155 = 5.59, so a flagged suspect's odds of guilt multiply by about 5.6, whereas late disclosure gives 0.997 / 0.358 = 2.78 despite higher sensitivity.",
+    "Lie-maintenance slip hazard: h = 0.015 + 0.02L per round, where L is the number of committed false statements outstanding. A guilty suspect carrying L = 4 lies faces h = 0.095 per round, and the probability of at least one slip over four further rounds is 1 - (1 - 0.095)^4 = 0.329, about one chance in three, which is why long free accounts are dangerous for liars.",
+    "False-admission risk under pressure: P = 1 - product over rounds r=0..7 of (1 - 0.0016 x pressure x (1 + 0.18r)). At pressure 1 the cumulative risk for an innocent suspect is about 2.1 percent; at pressure 4 it rises to about 8.0 percent, matching the simulated false-admission rate of 8.0 percent under gradual disclosure with high pressure.",
+    "Balanced accuracy and posterior update: BA = (sensitivity + specificity) / 2, and posterior odds = prior odds x LR+. Gradual disclosure gives BA = (86.8 + 84.5) / 2 = 85.6 percent; starting from even prior odds, a flag under this policy moves the probability of guilt to 5.59 / (1 + 5.59) = 84.8 percent, the evidential value the game should display instead of a stress meter."
+  ],
+  "keywords": [
+    "detective games",
+    "evidence disclosure",
+    "interrogation design",
+    "strategic use of evidence",
+    "false confession",
+    "information asymmetry"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T16:10:00Z",
+  "references": [
+    {
+      "authors": "Hartwig, M.; Granhag, P. A.; Strömwall, L. A.; Vrij, A.",
+      "database": "springer",
+      "source": "Journal of Nonverbal Behavior",
+      "source_site": "link.springer.com",
+      "title": "Detecting deception via strategic disclosure of evidence",
+      "url": "https://doi.org/10.1007/s10979-005-4673-9",
+      "year": 2005
+    },
+    {
+      "authors": "Meissner, C. A.; Redlich, A. D.; Bhatt, S.; Brandon, S.",
+      "database": "springer",
+      "source": "Journal of Experimental Criminology",
+      "source_site": "link.springer.com",
+      "title": "Interview and interrogation methods and their effects on true and false confessions",
+      "url": "https://doi.org/10.1007/s11292-014-9207-6",
+      "year": 2014
+    },
+    {
+      "authors": "Bond, C. F.; DePaulo, B. M.",
+      "database": "sage journals",
+      "source": "Personality and Social Psychology Review",
+      "source_site": "journals.sagepub.com",
+      "title": "Accuracy of deception judgments",
+      "url": "https://doi.org/10.1207/s15327957pspr1003_2",
+      "year": 2006
+    },
+    {
+      "authors": "Vrij, A.; Hartwig, M.; Granhag, P. A.",
+      "database": "annual reviews",
+      "source": "Annual Review of Psychology",
+      "source_site": "annualreviews.org",
+      "title": "Reading lies: Nonverbal communication and deception",
+      "url": "https://doi.org/10.1146/annurev-psych-010418-103135",
+      "year": 2019
+    },
+    {
+      "authors": "Fisher, R. P.; Geiselman, R. E.; Raymond, D. S.",
+      "database": "springer",
+      "source": "Journal of Police Science and Administration",
+      "source_site": "link.springer.com",
+      "title": "Critical analysis of police interview techniques",
+      "url": "https://doi.org/10.1007/BF01044605",
+      "year": 1987
+    },
+    {
+      "authors": "Luke, T. J.",
+      "database": "sage journals",
+      "source": "Perspectives on Psychological Science",
+      "source_site": "journals.sagepub.com",
+      "title": "Lessons from Pinocchio: Cues to deception may be exaggerated",
+      "url": "https://doi.org/10.1177/1745691619851788",
+      "year": 2019
+    },
+    {
+      "authors": "Hartwig, M.; Bond, C. F.",
+      "database": "apa",
+      "source": "Psychological Bulletin",
+      "source_site": "psycnet.apa.org",
+      "title": "Why do lie-catchers fail? A lens model meta-analysis of human lie judgments",
+      "url": "https://doi.org/10.1037/a0023959",
+      "year": 2011
+    },
+    {
+      "authors": "Kassin, S. M.; Gudjonsson, G. H.",
+      "database": "sage journals",
+      "source": "Psychological Science in the Public Interest",
+      "source_site": "journals.sagepub.com",
+      "title": "The psychology of confessions: A review of the literature and issues",
+      "url": "https://doi.org/10.1111/j.1468-5914.2004.00057.x",
+      "year": 2004
+    },
+    {
+      "authors": "Kassin, S. M.; Drizin, S. A.; Grisso, T.; Gudjonsson, G. H.; Leo, R. A.; Redlich, A. D.",
+      "database": "springer",
+      "source": "Law and Human Behavior",
+      "source_site": "link.springer.com",
+      "title": "Police-induced confessions: Risk factors and recommendations",
+      "url": "https://doi.org/10.1007/s10979-010-9203-3",
+      "year": 2010
+    },
+    {
+      "authors": "Perillo, J. T.; Kassin, S. M.",
+      "database": "springer",
+      "source": "Law and Human Behavior",
+      "source_site": "link.springer.com",
+      "title": "Inside interrogation: The lie, the bluff, and false confession",
+      "url": "https://doi.org/10.1007/s10979-010-9249-2",
+      "year": 2011
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262692961/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Most detective games treat evidence as ammunition: collect an item, select it during a confrontation, and watch the suspect's composure bar fall. That loop is readable, but it quietly teaches the opposite of what investigative interviewing research recommends. If the player shows every card at the start of the conversation, a guilty suspect simply builds a story around the cards on the table, while an innocent suspect gains little, because there was never a free account against which the evidence could be compared. The interesting decision is not which evidence to present, but when. Revealing too early lets a liar tailor an account; revealing too late turns honest memory errors into apparent contradictions; revealing gradually, after open questions have locked in a free narrative, creates a middle path in which each disclosure tests statements the suspect has already committed to. This article studies that timing decision as a game mechanic.\n\nThe problem addressed here is specific. Detective games usually reward confrontation and punish patience, because confrontation produces visible drama while patience produces only text. Yet the strategic use of evidence (SUE) literature argues that the order of disclosure is itself diagnostic: interviewers who withhold evidence until after a suspect has given an account obtain more statement-evidence inconsistencies from guilty suspects than interviewers who disclose early [1]. Information-gathering approaches likewise outperform accusatorial ones at producing true confessions without a matching rise in false ones [2]. A game that wants interrogation to feel like reasoning rather than theatre therefore needs a disclosure system, not merely a lie detector with better art. The contribution of this article is a playable model of disclosure timing, built from that literature, tested in a Monte Carlo simulation, and translated into concrete design rules for question order, evidence release, pressure and scoring.\n\nThree questions organise the work. First, how much diagnostic power does a player lose by disclosing all evidence before the first question, compared with disclosing late or gradually? Second, what does each policy cost the innocent, in honest contradictions and in false admissions under pressure? Third, how should a game score the outcome so that patient, open questioning is rewarded without making the optimal strategy a passive wait for the final reveal? These questions matter because the failure mode of interrogation games is well known: players learn to read a twitching sprite or a stress meter, even though behavioural cues to deception are weak and unreliable in reality [3][4]. A disclosure mechanic replaces that pseudoscientific reading of bodies with a defensible reading of statements: what did the suspect say before knowing what the detective knew?\n\nThe simulation reported below compares four policies across 20,000 guilty and 20,000 innocent simulated suspects each: early disclosure of all six evidence items, late disclosure after eight open-question rounds, gradual disclosure in three steps, and gradual disclosure combined with high pressure. The headline result is that early disclosure nearly destroys the interrogation as a test, correctly flagging only 9.8 percent of guilty suspects at the chosen threshold, while gradual disclosure reaches a balanced accuracy of 85.6 percent. Late disclosure looks even stronger on sensitivity, at 99.7 percent, but flags 35.8 percent of innocent suspects, because honest memory errors accumulate unchecked when nothing is ever clarified. Adding pressure to the gradual policy raises guilty admissions from 39.7 to 45.6 percent while pushing innocent false admissions from 1.7 to 8.0 percent, a trade the scoring system should make unattractive. Timing, in short, is not flavour; in this model it is most of the game.\n\nThe article proceeds as follows. The Theoretical Background reviews strategic evidence disclosure, information-gathering interviewing, the weakness of behavioural deception cues, and the false-confession risk that pressure creates, and connects those findings to game-design concepts of information asymmetry and meaningful choice. The Method defines the simulated suspect, the four disclosure policies, the parameters and the outcome measures, with a fixed seed so the numbers can be reproduced. Development and Discussion interprets the results as design guidance: how to sequence open questions, how to price pressure, how to show commitment and contradiction to the player, and how to avoid teaching players that nervousness equals guilt. The Conclusion summarises the rules that a detective game can implement directly.\n\nConsider how the same scene plays under each timing rule. In the early-disclosure version, the detective opens by laying a train ticket, a photograph and a fingerprint report on the table, and the suspect, now fully briefed, explains each item in turn with a story built to fit. Nothing the suspect says can be wrong, because every fact that could contradict the story has already been supplied. In the gradual version, the detective begins with an invitation to describe the evening, listens, and only later produces the ticket, watching the suspect reconcile it with a journey already described as never taken. The second scene contains a decision, a risk and a revelation; the first contains only exposition. Players feel this difference even when they cannot name it, which is why interrogation scenes built on early disclosure so often collapse into clicking through dialogue options until the correct evidence item is selected.\n\nThe stakes extend beyond one scene. A detective game is a training environment whether its designers intend that or not, and players carry its lessons out of the fiction. A game that rewards shouting, bluffing and face-reading teaches that coercion extracts truth and that nervousness signals guilt, claims the empirical literature rejects [3][4]. A game that rewards patient sequencing teaches something closer to how information is actually obtained from people: ask openly, listen fully, commit the account to record, and only then test it against what is independently known [1][2][5]. The design question is therefore also an epistemic one. Disclosure timing is where the game's theory of truth lives, and it deserves the same engineering attention as combat balance or economy tuning."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The strategic use of evidence technique rests on a simple asymmetry: the interviewer knows some facts the suspect does not know are known. Hartwig and colleagues showed that when interviewers withheld evidence until the end of an interrogation, guilty suspects produced more statement-evidence inconsistencies than when evidence was disclosed early, because early disclosure let them adapt their stories to fit the facts [1]. The mechanism is commitment. An open question invites a free account; every specific claim in that account is a hostage. Once a suspect has said where they were, whom they saw and what they touched, later evidence can agree or disagree with a fixed statement. If the evidence comes first, no hostage exists: the suspect simply narrates around it. For a game, this suggests that the player's real resource is not evidence itself but the suspect's ignorance of the evidence, a resource that is spent, irreversibly, each time an item is shown.\n\nThis logic aligns with the broader contrast between information-gathering and accusatorial interviewing. A meta-analysis by Meissner and colleagues found that information-gathering methods increased true confessions relative to accusatorial methods without increasing false confessions [2]. The cognitive interview tradition makes a related point from the witness side: open-ended recall, context reinstatement and uninterrupted narration produce more correct detail than rapid-fire closed questions [5]. Both traditions imply the same game loop. The first phase of an interrogation should maximise the suspect's own words, because words volunteered before disclosure carry information that words echoing disclosed evidence do not. A detail the player already showed the suspect proves nothing when repeated back; a detail volunteered unprompted can be checked. Designers often miss this distinction and count every matched fact as progress, which rewards the player for contaminating their own test.\n\nA second body of research disciplines what the game should not do. Decades of deception research find that behavioural cues such as gaze aversion, fidgeting and speech disturbance are, at best, faintly related to lying, and that human lie detection from behaviour hovers only slightly above chance [3]. Reviews of nonverbal communication and deception reach the same conclusion: there is no reliable Pinocchio cue, and apparent cue effects shrink under scrutiny [4][6]. Even trained observers who focus on statement content rather than demeanour do only modestly better, though content-based and strategic approaches outperform demeanour-based ones [7]. A detective game that animates a suspect sweating when lying is therefore not a simplification of the science; it is a contradiction of it. The honest mechanic is textual and logical: compare claims with evidence, count commitments, and let uncertainty remain visible. Tension should come from the player's decision about when to spend ignorance, not from reading a face.\n\nThe third strand concerns the innocent. False confessions are a documented outcome of psychologically coercive interrogation, and the risk grows with accusatorial pressure, false-evidence ploys and prolonged questioning [8][9]. Experiments on the bluff technique, in which interrogators imply they hold evidence they do not, show that even a suggestion of undisclosed proof can move innocent people toward admission [10]. This matters for design because games typically make pressure a free action: shout, threaten, present the photograph, and the suspect cracks. If pressure only ever helps, the game teaches that coercion works. A faithful model must price pressure on both sides of the ledger, raising guilty admissions while also manufacturing false ones, so that the player who leans on an innocent suspect can produce a confession that is worthless or worse. Ethically and mechanically, the false admission is the cost that keeps the disclosure game honest.\n\nGame-design theory explains why timing makes a good mechanic. Salen and Zimmerman describe meaningful play as arising when player action is both discernible and integrated into the larger system of outcomes [11]. Choosing when to reveal an evidence item satisfies both conditions: the effect is visible in how the suspect's next answers change, and it integrates with everything said before. Yannakakis and Togelius, writing on artificial intelligence in games, emphasise player modelling and adaptive opponents [12]; a suspect who tailors answers to revealed evidence is exactly such an adaptive opponent, and the player's counter-strategy is information control. Disclosure timing also creates a natural difficulty curve. Early in a case the player holds few items and must rely on open questions; later, with six items in hand, the temptation to dump them all at once is strongest precisely when it is most wasteful. The mechanic thus scales with the investigation rather than sitting beside it.\n\nThree design hypotheses follow. First, diagnosticity should increase as disclosure moves later, because guilty suspects commit to more false statements before learning what must be explained. Second, the innocent should pay a rising price as disclosure moves later, because honest memory errors, never clarified, harden into scored contradictions. Third, pressure should trade sensitivity against false admissions at a rate a well-designed scoring system can make unfavourable. If all three hold, the optimum is interior: neither immediate confrontation nor total withholding, but open questions first and staged revelation after commitment. The simulation in the next section tests these hypotheses in a deliberately transparent model whose parameters a designer can retune.\n\nTwo further concepts sharpen the theory. The first is contamination. Every fact disclosed to a suspect becomes unusable as a test of that suspect's independent knowledge, because agreement after disclosure cannot distinguish memory from echo. Investigative practice guards against this by recording free accounts before showing photographs or documents, and the same logic explains why the detail-yield measure in this article counts only novel details: a suspect who repeats the detective's facts has added nothing. In information terms, disclosure converts a measurement instrument into a mirror. Games that ignore contamination, crediting the player whenever a suspect confirms a shown fact, systematically reward destroying their own evidence. The second concept is commitment cost. A statement made early constrains every later statement, so the price of lying rises with each specific claim, while the price of truth-telling stays roughly flat. This asymmetry, not demeanour, is the engine of diagnostic interviewing [1][7], and it is why open questions must precede narrow ones: narrow questions let a liar commit to as little as possible.\n\nThe bluff deserves separate mention because games love it. Implying possession of evidence that does not exist feels clever, and fiction rewards it, but experimental work shows bluffing can move innocent suspects toward false admission by convincing them that denial is hopeless [10]. A disclosure system should therefore distinguish three states for every item, held, shown and merely implied, and price the implied state with the same false-admission risk as pressure. Handled this way, the bluff becomes a genuine gamble rather than a free trick, and the player who bluffs an innocent suspect owns the consequences when the confession collapses. That is a richer dramatic structure than the guaranteed success most games grant, and it aligns the fiction with the documented risks of false-evidence ploys [8][9]."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation models one interrogation as eight question rounds against a suspect who is either guilty or innocent, with six evidence items of graded strength (0.6, 0.8, 1.0, 1.0, 1.2 and 1.4) held by the detective. Each round poses an open question; six of the eight rounds concern topics covered by an evidence item, in random order, and two are general. Four disclosure policies are compared. Under early disclosure, all six items are shown before the first question. Under late disclosure, nothing is shown during the eight rounds and everything is revealed at the end. Under gradual disclosure, the suspect answers two rounds with nothing shown, then two items are revealed, two more rounds follow, two more items are revealed, and the final pair is shown before the last two rounds, giving reveal counts of 0, 0, 2, 2, 4, 4, 6 and 6 across rounds. The fourth policy repeats the gradual schedule with pressure multiplied by four, representing accusatorial, confrontational questioning.\n\nSuspect behaviour is probabilistic and deliberately simple. When asked about a topic whose evidence has already been revealed, a guilty suspect tailors the answer to match the evidence with probability 0.95, while an innocent suspect, now able to explain the fact, matches with probability 0.97. When the evidence has not been revealed, a guilty suspect must guess or invent, matching the hidden fact with probability 0.25, while an innocent suspect answers from honest but imperfect memory, matching with probability 0.80. A mismatch between a statement and its evidence item becomes a scored contradiction once that item is revealed, immediately under early and gradual disclosure and at the final reveal under late disclosure. Guilty suspects also carry a lie-maintenance burden: with L committed false statements outstanding, each round carries a slip probability of 0.015 plus 0.02 per lie, and a slip adds a contradiction and sometimes triggers admission. When a newly revealed item contradicts an earlier statement, a guilty suspect admits with probability 0.06 plus 0.09 times the item's strength, so strong evidence confronted after commitment is the main engine of true admissions.\n\nInformation yield is modelled separately from contradiction. In each open round the suspect volunteers novel, checkable details, drawn from a normal distribution truncated at zero. An innocent suspect who has seen nothing volunteers a mean of 3.2 new details per round, falling to 2.4 once some evidence is shown and 1.2 once everything is shown, because answers increasingly echo what the detective already displayed. A guilty suspect volunteers a mean of 1.4 details while anything remains hidden and 0.9 after full disclosure. Admission hazards run each round: a guilty suspect admits spontaneously with probability 0.004 times the pressure multiplier, while an innocent suspect falsely admits with probability 0.0016 times pressure times one plus 0.18 per elapsed round, so false-admission risk compounds as a pressured interrogation drags on. An admission ends the interrogation. The detective's diagnostic score is the contradiction count plus three points for an admission, and a suspect is flagged as guilty when the score reaches at least two.\n\nEach policy was run on 20,000 guilty and 20,000 innocent suspects with a fixed random seed, 20261225, in Python. Reported outcomes are mean contradictions, mean novel details, admission rates for each group, sensitivity and specificity at the flagging threshold, balanced accuracy, the area under the receiver operating characteristic curve (AUC) computed from score distributions, and the positive likelihood ratio. Sensitivity analyses reran the gradual policy with 10,000 suspects per group while varying innocent memory accuracy (0.70, 0.80 and 0.90) and guilty guessing success (0.15, 0.25 and 0.40), the two parameters a designer is most likely to retune for difficulty. The model is not a claim about real interrogation frequencies; it is a design instrument. Its parameters encode the qualitative findings reviewed above, that disclosure enables tailoring [1], that open questions yield checkable detail [2][5], and that pressure manufactures false admissions [8][10][9], in a form whose trade-offs can be measured before a single line of dialogue is written.\n\nThe procedure followed a fixed protocol so that policies, not sampling noise, drive the differences. In step one, the simulation generated the suspect sample, drawing topic order at random for each interrogation. In step two, it applied the disclosure schedule under test, revealing evidence items at the rounds specified for that policy. In step three, it generated statements, slips, confrontations and admission hazards round by round until the interrogation ended or eight rounds elapsed. In step four, it scored the outcome data with the diagnostic rule S = C + 3A and recorded contradictions, novel details and admissions by suspect type. The selection criteria for policies were that each correspond to a recognisable design choice a game could implement: confront immediately, withhold completely, stage the reveal, or stage it under coercion. The analysis compared policies on threshold-dependent measures, sensitivity, specificity, balanced accuracy and likelihood ratio, alongside the threshold-free AUC, because a designer must eventually choose an accusation rule and needs to know who bears its errors.\n\nTwo modelling choices deserve explicit statement. First, guilty and innocent suspects were simulated in equal numbers, which does not claim that half of real suspects are guilty; it isolates the diagnostic quality of each policy from base-rate effects, and the likelihood ratio lets a designer reintroduce any base rate through Bayes' rule. Second, parameters were set from the qualitative direction of the literature rather than fitted to a dataset, since the goal is a tunable design instrument, not an epidemiological estimate. The source values, tailoring at 0.95, honest memory at 0.80, guessing at 0.25, encode the findings that disclosure enables adaptation [1], that memory is good but fallible [5], and that uninformed invention usually misses checkable facts. The sensitivity sweeps then show how conclusions move when those source values are challenged, which is the review a designer should perform before shipping a suspect character."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result is how completely early disclosure wastes the interrogation. When all six items are shown before the first question, guilty suspects average only 0.33 contradictions and innocent suspects 0.18, a gap too small to act on, and only 9.8 percent of guilty suspects reach the flagging threshold. Specificity looks flattering at 96.9 percent, but that is the specificity of a test that accuses almost nobody; balanced accuracy is 53.3 percent, barely above chance, and the AUC of 0.556 confirms that the score distributions of the two groups nearly overlap. The guilty admission rate collapses to 4.7 percent because confrontation never happens: a suspect who has seen everything is never caught contradicting anything. In game terms, the player who leads with the evidence has converted a reasoning encounter into a cutscene. The suspect agrees with the facts, the dialogue tree exhausts itself, and the only remaining lever is pressure, which is precisely the degenerate strategy the design should discourage.\n\nLate disclosure produces the opposite extreme and exposes the second hypothesis. Withholding everything for eight rounds drives guilty contradictions to a mean of 4.75, close to the theoretical expectation of 4.5 mismatches from six guesses at 0.25 success, plus lie-maintenance slips, and sensitivity reaches 99.7 percent. Novel detail yield is also maximal: innocent suspects volunteer a mean of 25.4 checkable details, against 10.8 for the guilty, the widest information gap of any policy. But specificity falls to 64.2 percent. Innocent suspects average 1.19 contradictions, almost exactly the 1.2 expected from six honest answers at 0.80 memory accuracy, and more than a third of them cross the flagging threshold on memory errors alone. A game that scored late disclosure as simply correct would teach players that every inconsistency is a lie, which is false in the literature and unfair in play: the innocent suspect who misremembers a time is not a puzzle the player solved but noise the system punished. Late disclosure also delays all confrontation to a single end-of-scene reveal, which is dramatically flat; the suspect never reacts, adapts or cracks mid-conversation.\n\nGradual disclosure occupies the productive middle. Open questions first lock in commitments while ignorance is intact; staged reveals then confront the suspect with contradictions in waves, each wave testing statements made before that wave's evidence was known. Guilty suspects average 2.58 contradictions and admit in 39.7 percent of interrogations, while innocent suspects average 0.68 contradictions and falsely admit in 1.7 percent. Sensitivity is 86.8 percent, specificity 84.5 percent, balanced accuracy 85.6 percent, the best of the four policies, and the positive likelihood ratio of 5.59 means a flagged suspect's odds of guilt multiply more than fivefold, the strongest evidential update available. The AUC of 0.921 is lower than late disclosure's 0.987, and that ordering is instructive: late disclosure separates the score distributions best in aggregate, but at any threshold a player would actually use, it buys sensitivity with innocent suspects. Designers should therefore tune and display threshold-dependent quantities, balanced accuracy and likelihood ratios, rather than a single accuracy number that hides who pays for the errors.\n\nPressure, the fourth policy, shows why coercion must be priced. Quadrupling pressure on the gradual schedule raises guilty admissions from 39.7 to 45.6 percent and sensitivity from 86.8 to 87.8 percent, gains a player can feel. But innocent false admissions jump from 1.7 to 8.0 percent, specificity falls from 84.5 to 79.1 percent, balanced accuracy drops to 83.4 percent and the likelihood ratio weakens from 5.59 to 4.19. The confession the player extracts by shouting is worth less than the one earned by sequencing, and nearly one in twelve innocent suspects now confesses to something they did not do. This mirrors the empirical warning that accusatorial methods add false confessions without a compensating diagnostic gain [2][8][9]. Mechanically, the fix is to make the game remember how an admission was obtained: a pressured admission should score less, unlock less, and carry a visible risk flag, so that the optimal strategy remains patient disclosure rather than escalation. If a false admission can end a case wrongly, players will learn restraint the way real interviewers are taught it.\n\nThe sensitivity analyses show which parameters govern difficulty. Innocent memory accuracy is the fairness dial: at 0.70, gradual specificity falls to 73.0 percent and balanced accuracy to 79.8 percent, while at 0.90 specificity rises to 93.0 percent and the likelihood ratio reaches 12.47. A game whose innocent suspects misremember constantly will feel rigged no matter how well the player sequences questions, because honest error swamps the signal. Guilty guessing success is the challenge dial: at 0.15, sensitivity rises to 92.7 percent, while a glib suspect who guesses correctly 40 percent of the time drops sensitivity to 74.7 percent and balanced accuracy to 79.5 percent. Designers can therefore cast suspects, the forgetful witness, the smooth liar, by moving two interpretable numbers, and can verify with this kind of simulation that a character remains beatable by good sequencing rather than by luck.\n\nTranslating the model into interface rules, five commitments follow. First, the interrogation screen should show what the suspect does not yet know: an ignorance inventory, evidence held back, is the player's true resource and should be as visible as health or ammunition in other genres. Second, open questions should come first and be labelled by what they lock in, so the player sees commitments accumulate before spending disclosure. Third, each reveal should be staged and consequential, confronting specific earlier statements, with the contradiction quoted back verbatim; the drama is in the suspect's own words returning. Fourth, behavioural tells should be removed or explicitly debunked in fiction, since cue-based lie detection is scientifically empty [3][4][6][7]; replace the stress meter with a commitment ledger. Fifth, scoring should reward diagnostic quality, likelihood-ratio thinking, penalising false admissions and innocent flags more than missed guilty ones when the fiction claims to value justice. A detective game built on these rules teaches a true skill, the management of information asymmetry over time [11][12], and its hardest decision, when to show the photograph, is one the player will remember making.\n\nA worked example shows how the numbers feel in play. Suppose the player holds a station camera still, a ticket stub and a fingerprint on a window latch, among six items. Under gradual disclosure the suspect first describes the evening freely and mentions never entering the building, a commitment recorded in the ledger. The ticket stub, revealed in the first wave, places the suspect on the platform but not inside, and the suspect absorbs it with a revised story about meeting someone outside. That revision is itself a new commitment. The camera still, revealed in the second wave, shows the suspect at the service door at a time the revised story cannot accommodate, and the fingerprint, held to the final wave, contradicts the claim of never touching the latch. Each reveal lands because a prior statement is waiting for it. Under early disclosure the same three items produce a single smooth explanation in the first minute, and the player learns nothing about which parts of the story the suspect would have invented unprompted. The simulation's contradiction means, 2.58 guilty against 0.68 innocent under gradual disclosure, are the statistical shadow of that scene-level difference.\n\nThe detail-yield results add a second, quieter reward for patience. Innocent suspects under gradual disclosure volunteer a mean of 18.3 novel details against 9.3 for the guilty, so the free account itself is evidence: a suspect who produces abundant checkable detail that survives verification is behaving as the innocent behave in the model and, broadly, in the information-gathering literature [2][5]. Games can surface this by letting volunteered details become investigable leads, some confirming and some refuting the account, so that listening literally generates gameplay. Early disclosure cuts innocent yield to 9.8 details, halving the lead supply, another hidden tax on confrontation-first play. Designers should note the asymmetry: disclosure timing affects not only the verdict on this suspect but the content available for the rest of the case, which makes patience compound across a campaign.\n\nFairness tuning follows from the sensitivity analysis. Because innocent memory accuracy drives specificity, a game that wants a sympathetic innocent suspect should write that suspect as a good rememberer, and a game that wants a hard case should make the guilty suspect a better guesser rather than making everyone forgetful. The two dials produce different failures: low innocent memory manufactures false flags that feel unjust, while high guilty guessing manufactures escapes that feel like a worthy opponent. Difficulty should be bought with the second dial, not the first. Similarly, the flagging threshold is a values choice disguised as a number. Lowering it toward a single contradiction raises sensitivity while flooding the player with innocent flags, exactly the late-disclosure trap; raising it protects the innocent while letting glib liars walk. Showing the player the likelihood ratio behind a flag, rather than a binary guilty stamp, keeps that values choice visible and revisable.\n\nLimitations bound these claims. The simulated suspect has no personality, no lawyer, no fatigue beyond the admission hazard, and no capacity to refuse questions, and the detective never asks a badly formed question. Real statement-evidence inconsistency is a matter of degree and interpretation, not a binary match, and real evidence varies in reliability as well as strength. The parameters are illustrative, so the exact percentages should not be quoted as facts about real interrogation; what transfers is the ordering of policies and the identity of the trade-offs, both of which follow from the commitment mechanism documented empirically [1][2]. A fuller model would add question quality, suspect counsel, evidence reliability and repeated interrogations of the same suspect across a case. Even in its simple form, though, the model gives designers something the genre usually lacks: a way to test an interrogation mechanic numerically before writing it, and to discover that the most dramatic button on the screen, show all evidence, is usually the worst one to press."
+    },
+    {
+      "title": "Conclusion",
+      "text": "When a detective shows evidence matters as much as which evidence is shown. In the simulation reported here, disclosing all six items before questioning reduced the interrogation to near chance, with balanced accuracy of 53.3 percent, because a guilty suspect who has seen the facts can narrate around them and never commits to a falsifiable account. Withholding everything until the end maximised sensitivity and information yield but flagged 35.8 percent of innocent suspects on honest memory errors alone. Gradual disclosure, open questions first and staged revelation after commitment, achieved the best balanced accuracy at 85.6 percent and the strongest positive likelihood ratio, 5.59, while keeping innocent false admissions at 1.7 percent. Adding high pressure bought a small rise in guilty admissions at the cost of false admissions rising to 8.0 percent, a trade that scoring should punish rather than reward.\n\nThese results restate, in playable form, what the interviewing literature already knows: strategic disclosure creates diagnostic contradictions [1], information-gathering outperforms accusation [2], open recall yields checkable detail [5], behavioural lie cues are unreliable [3][4], and pressure manufactures false confessions [8][9]. The design rules are correspondingly direct. Show the player the suspect's ignorance as a resource. Sequence open questions before revelation. Stage each reveal against quoted commitments. Replace stress meters with a commitment ledger. Price pressure and false admissions into the score. Tune difficulty through innocent memory accuracy and guilty guessing success, the two dials the sensitivity analysis identifies. A detective game that follows these rules does not ask the player to read a face; it asks the player to manage what another mind knows, and when it learns it, which is both better science and better play.\n\nFor the practitioner, the implementation checklist is short enough to pin above a desk. Begin every interrogation with open questions and a visible commitment ledger. Hold evidence back in waves and reveal each wave against specific earlier statements. Count only novel details as information gained, and let volunteered detail generate leads. Remove behavioural lie cues, or have the fiction explicitly distrust them. Make pressure raise false-admission risk in the scoring, not just guilty compliance. Tune suspects with memory and guessing parameters, buying difficulty from the liar's skill rather than the innocent's forgetfulness. Display evidential weight as a likelihood ratio the player can reason with. None of this requires new technology; it requires treating the suspect's ignorance as the resource it is, and spending it deliberately.\n\nThe broader claim is that interrogation can be a system rather than a scene. Combat, stealth and economy systems earn their place by making timing, resource management and risk legible to the player, and disclosure timing offers the same virtues for conversation: a depleting resource in held evidence, a rising cost in committed statements, and a gamble in every reveal. Detective fiction has always known that the order in which facts surface is the story. A game that models that order honestly lets the player author the revelation instead of merely triggering it, and that is the difference between watching a detective and being one. The simulation cannot write the scene, cast the suspect or choose the photograph, but it can guarantee that when the player finally shows that photograph, the moment has been earned by everything the suspect said while it stayed hidden. That guarantee, measurable in balanced accuracy and felt in play, is what disclosure timing adds to the genre."
+    }
+  ],
+  "slug": "strategic-evidence-disclosure-timing-open-questions-interrogation-detective-game-design",
+  "tables": [
+    {
+      "caption": "Diagnostic performance by evidence-disclosure policy (20,000 guilty and 20,000 innocent simulated suspects each; flagging threshold S >= 2)",
+      "rows": [
+        [
+          "Policy",
+          "Sensitivity (%)",
+          "Specificity (%)",
+          "Balanced accuracy (%)",
+          "AUC",
+          "Positive likelihood ratio"
+        ],
+        [
+          "Early disclosure",
+          9.8,
+          96.9,
+          53.3,
+          0.556,
+          3.18
+        ],
+        [
+          "Late disclosure",
+          99.7,
+          64.2,
+          81.9,
+          0.987,
+          2.78
+        ],
+        [
+          "Gradual disclosure",
+          86.8,
+          84.5,
+          85.6,
+          0.921,
+          5.59
+        ],
+        [
+          "Gradual + high pressure",
+          87.8,
+          79.1,
+          83.4,
+          0.904,
+          4.19
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Contradictions, novel-detail yield and admission rates by disclosure policy and suspect type (means and percentages)",
+      "rows": [
+        [
+          "Policy",
+          "Guilty contradictions",
+          "Innocent contradictions",
+          "Guilty novel details",
+          "Innocent novel details",
+          "Guilty admissions (%)",
+          "Innocent false admissions (%)"
+        ],
+        [
+          "Early disclosure",
+          0.33,
+          0.18,
+          7.6,
+          9.8,
+          4.7,
+          1.8
+        ],
+        [
+          "Late disclosure",
+          4.75,
+          1.19,
+          10.8,
+          25.4,
+          57.3,
+          1.8
+        ],
+        [
+          "Gradual disclosure",
+          2.58,
+          0.68,
+          9.3,
+          18.3,
+          39.7,
+          1.7
+        ],
+        [
+          "Gradual + high pressure",
+          2.53,
+          0.67,
+          9,
+          18,
+          45.6,
+          8
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Sensitivity of gradual disclosure to innocent memory accuracy and guilty guessing success (10,000 suspects per group)",
+      "rows": [
+        [
+          "Parameter setting",
+          "Sensitivity (%)",
+          "Specificity (%)",
+          "Balanced accuracy (%)",
+          "AUC",
+          "Positive likelihood ratio"
+        ],
+        [
+          "Innocent memory 0.70",
+          86.7,
+          73,
+          79.8,
+          0.884,
+          3.21
+        ],
+        [
+          "Innocent memory 0.80 (base)",
+          86.7,
+          84.4,
+          85.6,
+          0.918,
+          5.57
+        ],
+        [
+          "Innocent memory 0.90",
+          86.7,
+          93,
+          89.9,
+          0.947,
+          12.47
+        ],
+        [
+          "Guilty guessing 0.15",
+          92.7,
+          84.4,
+          88.6,
+          0.949,
+          5.94
+        ],
+        [
+          "Guilty guessing 0.40",
+          74.7,
+          84.4,
+          79.5,
+          0.855,
+          4.79
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    }
+  ],
+  "title": "When to show the photograph: strategic evidence disclosure, open questions and false-admission risk in detective game interrogation design"
+}

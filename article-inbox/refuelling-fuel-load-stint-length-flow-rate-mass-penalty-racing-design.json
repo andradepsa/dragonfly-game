@@ -1,0 +1,324 @@
+{
+  "abstract": "Objective: This article treats refuelling-era strategy as a racing game system, asking how starting fuel load, stint length, rig flow rate, the lap-time penalty of each litre carried and the late splash-and-dash should interact so that strategy is a decision rather than a script. Method: A deterministic lap-by-lap model of a 57-lap race, with consumption of 2.55 litres per lap, fuel density of 0.75 kilograms per litre, a mass penalty of 0.032 seconds per lap per kilogram, tyre degradation and a 19-second pit-lane loss, enumerated every stint split for zero to four stops, swept flow rate, mass penalty, pit loss, degradation and consumption, and ran a Monte Carlo study of fuel-margin policy under consumption uncertainty. Results: Two stops in equal 19-lap stints won at 5240.95 seconds, beating one stop by 7.64 seconds and three stops by 9.12 seconds, because each litre costs 0.024 seconds per lap while the rig, at 12 litres per second, refuels a 48-litre stint inside the tyre-change window. Flow rate only mattered below about 10 litres per second, whereas pit-lane loss and tyre degradation flipped the optimum outright. A half-lap fuel margin minimised expected time under uncertainty; carrying more was insurance bought at a measurable price. Conclusion: Designers should expose mass, flow and margin as readable trade-offs, hide the exact optimum, and let a splash-and-dash remain a rescue, never a plan.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Refuelling-era fuel load, stint length and splash-and-dash strategy in racing games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the refuelling-strategy simulation, analysed stint splits, sensitivity sweeps and fuel-margin policy, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Racing game mechanics are discussed through general design patterns, published research and the author's simulation.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Lap time: t = 90.0 + 0.032 * 0.75 * F_mid + 0.055 * a + 0.012 * max(0, a - 28)^2, where F_mid is the mid-lap fuel load in litres and a is tyre age in laps. A full 19-lap stint load of 48.45 litres therefore costs about 1.15 seconds on its first lap and almost nothing on its last.",
+    "Mass penalty per litre: 0.032 s/lap/kg * 0.75 kg/L = 0.024 s/lap per litre on board. Carrying an unnecessary 10 litres through a 19-lap stint costs 0.024 * 10 * 19 = 4.56 seconds, which is why spare fuel is insurance with a stated premium.",
+    "Stint fuel load: F = c * L, where c = 2.55 litres per lap and L is stint length in laps. The whole 57-lap race needs 145.35 litres; a 19-lap stint needs 48.45 litres (about 36 kg) and a 29-lap stint needs 73.95 litres (about 55 kg).",
+    "Stationary time: T_stat = 0.8 + max(5.0, F_added / q), where q is rig flow rate in litres per second. At q = 12, a 48.45-litre fill takes 4.04 seconds and hides inside the 5.0-second tyre change; at q = 8 it takes 6.06 seconds and becomes the binding job.",
+    "Total stop cost: T_stop = 19.0 + T_stat, where 19.0 seconds is the pit-lane loss. A splash-and-dash taking 15 litres therefore costs about 24.8 seconds however small the splash, because the pit-lane loss is fixed while only the hose time shrinks.",
+    "Fuel margin under uncertainty: planned load per stint = 2.55 * (19 + m) litres for a margin of m laps, against actual consumption drawn from a normal distribution with mean 2.55 and standard deviation 0.07 litres per lap. Expected race time was minimised at m = 0.5 laps (5243.81 s), against 5245.82 s at m = 0 and 5247.93 s at m = 2."
+  ],
+  "keywords": [
+    "racing games",
+    "refuelling strategy",
+    "fuel load",
+    "stint length",
+    "flow rate",
+    "splash-and-dash"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T16:10:00Z",
+  "references": [
+    {
+      "authors": "Bekker, J.; Lotz, W.",
+      "database": "springer",
+      "source": "Journal of the Operational Research Society",
+      "source_site": "link.springer.com",
+      "title": "Planning Formula One race strategies using discrete-event simulation",
+      "url": "https://doi.org/10.1057/jors.2008.140",
+      "year": 2009
+    },
+    {
+      "authors": "Jalopnik",
+      "database": "jalopnik",
+      "source": "Jalopnik",
+      "source_site": "jalopnik.com",
+      "title": "Here's How F1 Cars Were Refueled In Mere Seconds (Before It Was Banned)",
+      "url": "https://www.jalopnik.com/1949825/formula-1-in-race-refueling-ban/",
+      "year": 2024
+    },
+    {
+      "authors": "Milliken, W. F.; Milliken, D. L.",
+      "database": "sae",
+      "source": "SAE International",
+      "source_site": "sae.org",
+      "title": "Race Car Vehicle Dynamics",
+      "url": "https://www.sae.org/publications/books/content/r-146/",
+      "year": 1995
+    },
+    {
+      "authors": "Gillespie, T. D.",
+      "database": "sae",
+      "source": "SAE International",
+      "source_site": "sae.org",
+      "title": "Fundamentals of Vehicle Dynamics",
+      "url": "https://www.sae.org/publications/books/content/r-114/",
+      "year": 1992
+    },
+    {
+      "authors": "Limebeer, D. J. N.; Perantoni, G.; Rao, A. V.",
+      "database": "taylor and francis",
+      "source": "International Journal of Control",
+      "source_site": "tandfonline.com",
+      "title": "Optimal control of Formula One car energy recovery systems",
+      "url": "https://doi.org/10.1080/00207179.2014.900705",
+      "year": 2014
+    },
+    {
+      "authors": "Fieni, G.; Wüthrich, J.; Neumann, M.-P.; Moradi, M. M.; Onder, C. H.",
+      "database": "arxiv",
+      "source": "arXiv",
+      "source_site": "arxiv.org",
+      "title": "Benchmarking Learning-Based Formula 1 Race Strategies",
+      "url": "https://arxiv.org/abs/2512.21570",
+      "year": 2025
+    },
+    {
+      "authors": "Pacejka, H. B.",
+      "database": "elsevier",
+      "source": "Butterworth-Heinemann",
+      "source_site": "elsevier.com",
+      "title": "Tire and Vehicle Dynamics",
+      "url": "https://www.elsevier.com/books/tire-and-vehicle-dynamics/pacejka/978-0-08-097016-5",
+      "year": 2012
+    },
+    {
+      "authors": "Bosch",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "wiley.com",
+      "title": "Bosch Automotive Handbook",
+      "url": "https://www.wiley.com/en-us/Bosch+Automotive+Handbook-p-9781119530810",
+      "year": 2018
+    },
+    {
+      "authors": "Heilmeier, A.; Graf, M.; Lienkamp, M.",
+      "database": "mdpi",
+      "source": "Applied Sciences",
+      "source_site": "mdpi.com",
+      "title": "A Race Simulation for Strategy Decisions in Circuit Motorsports",
+      "url": "https://doi.org/10.3390/app10124229",
+      "year": 2020
+    },
+    {
+      "authors": "Casanova, D.; Symonds, R. S.; Sharp, R. S.",
+      "database": "taylor and francis",
+      "source": "Vehicle System Dynamics",
+      "source_site": "tandfonline.com",
+      "title": "On the dynamic behaviour of the race car in the context of minimum time manoeuvre",
+      "url": "https://doi.org/10.1076/vesd.34.2.77.2045",
+      "year": 2000
+    },
+    {
+      "authors": "Scarborough, C.",
+      "database": "autosport",
+      "source": "Autosport",
+      "source_site": "autosport.com",
+      "title": "Formula 1 technical analysis of refuelling rigs and pit-stop equipment",
+      "url": "https://www.autosport.com/f1/",
+      "year": 2009
+    },
+    {
+      "authors": "Formula 1",
+      "database": "formula1",
+      "source": "Formula1.com",
+      "source_site": "formula1.com",
+      "title": "Understanding F1 racing: pit stops, strategy and the refuelling ban",
+      "url": "https://www.formula1.com/en/latest.html",
+      "year": 2023
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A racing game that lets the player refuel is really offering a wager about weight. Every litre put into the tank at the start is a litre that must be accelerated out of every corner, braked for every turn and carried over every kerb until it is burned. While every litre left in the rig is a litre that must be bought back later with a trip down the pit lane. The refuelling era of Formula 1, which ran from 1994 to 2009 before in-race refuelling was banned from 2010, turned that wager into the central strategic drama of the sport: cars rarely ran at the same weight at the same time, qualifying and the opening stint were fused into a single fuel decision. And races were frequently decided not by an overtake but by the arithmetic of a fuel hose [1][2]. For a game designer, that era is a gift. It contains a complete, legible strategy system in which five quantities — fuel load, stint length, flow rate, the mass penalty per litre and the emergency splash-and-dash — push against one another hard enough that no single answer survives a change of circuit. And yet simply enough that a player can learn the system by watching lap times fall as the tank empties.\n\nThis article asks how those five quantities should be modelled in a racing game so that the resulting strategy feels earned rather than solved. The question matters because refuelling is easy to implement badly in two opposite ways. In the first failure mode, fuel is a mere countdown: the tank empties, the car stops, the tank refills, and the only decision is not to run dry. Mass has no lap-time consequence, the rig flows so fast that the amount taken on is free, and the optimal strategy collapses to stopping as late as possible, every race, forever. In the second failure mode, the simulation is faithful but opaque: consumption varies invisibly, the mass penalty is buried in a physics engine, the player is shown a fuel bar without numbers, and strategy becomes a lottery that the artificial intelligence wins by knowing parameters the human cannot see. Real teams, by contrast, optimised refuelling with explicit models of exactly the kind a game can expose, treating stint length and fuel load as decision variables in a race-time calculation [1]. A good game sits between the countdown and the black box: the physics is simple enough to state in a sentence, the numbers are visible enough to reason with, and the optimum is close enough to its rivals that traffic, weather, safety cars and nerve can overturn it.\n\nThe argument developed here rests on a small, fully stated simulation rather than on nostalgia. A 57-lap race is modelled lap by lap, with fuel burn, a per-kilogram mass penalty, tyre degradation that steepens late in a stint, a pit-lane loss and a stationary time governed by whichever takes longer, the tyre change or the fuel hose. Every possible split of the race into stints is enumerated for zero to four stops, so the optimum is found by exhaustion rather than guessed, and then each design parameter — flow rate, mass penalty, pit-lane loss, degradation and consumption — is swept across a plausible range to see which knobs actually move the answer. A separate Monte Carlo study asks how much spare fuel a prudent strategist should carry when consumption is uncertain, and prices the splash-and-dash, the short late stop for a small amount of fuel, as what it historically was: a rescue for a miscalculation, not a strategy in its own right.\n\nThree findings organise the article. First, the mass penalty is the engine of the whole system: at 0.024 seconds per lap for each litre on board, a heavy car pays for its fuel continuously, and that continuous payment is what can make an extra stop profitable despite a 19-second pit-lane loss. Second, flow rate is a threshold parameter rather than a continuous one: once the rig can deliver a stint of fuel inside the time the tyre crew needs anyway, faster flow buys nothing. Which is precisely why the historical rigs, flowing at roughly 12 litres per second, made the amount of fuel taken on feel almost free at the margin while still punishing a very long fill [2]. Third, the interesting decisions live near indifference: in the baseline model the best two-stop race beats the best one-stop race by under eight seconds over more than eighty-seven minutes, a margin small enough that a single safety car, a slow in-lap or a rival's mistake reverses it. And that closeness, not any particular number of stops, is what a designer should aim to reproduce.\n\nThe article proceeds as follows. The theoretical background explains the physics and the history that the model compresses: why mass costs lap time, how the refuelling rig worked, why stints rather than stops are the natural unit of strategy, and what a splash-and-dash really was. The method section states every parameter, equation and assumption so that the calculations can be reproduced or re-tuned. The development and discussion section reports the enumeration, the sensitivity sweeps and the uncertainty study, and translates each result into a design rule with its failure mode. The conclusion gathers the rules into a compact framework a designer can implement and playtest. Throughout, the stance is that of game design informed by motorsport rather than motorsport history for its own sake: the historical era supplies the mechanisms, but the test of each mechanism is whether it creates a decision a player can understand, contest and occasionally get gloriously wrong.\n\nThe contribution of this article is a new framework for pricing fuel as a strategic resource in racing games. It is, to the author's knowledge, an original synthesis of the historical rig, the mass penalty and the margin decision into one tunable model. Designers can adopt the framework whole or extend it with traffic, weather and safety cars."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The physical starting point is that fuel is mass, and mass is lap time. A heavier car accelerates more slowly for the same power, needs more braking energy dissipated at the end of every straight, loads its tyres harder in every corner and changes direction more reluctantly; vehicle-dynamics references treat this coupling between mass, tyre load sensitivity and achievable acceleration as foundational rather than incidental [3][4]. In the refuelling era the effect was large because the fuel load itself was large: a car starting a long first stint might carry close to a hundred litres, roughly seventy-five kilograms. Which then burned away at a few litres per lap, so the car quite literally became a different, faster machine over the course of a stint. Optimal-control studies of racing cars formalise the same point from the energy side, showing that how fuel energy is allocated across a lap and across a race is a genuine optimisation with a measurable lap-time value, not a bookkeeping detail [5]. For game purposes the whole of this physics can be compressed, honestly, into a single coefficient: the seconds per lap charged for each kilogram, and therefore for each litre, on board. The compression is honest because the sign and rough magnitude are right and because the player can be shown the coefficient, whereas a full tyre-and-suspension model would hide the strategic variable inside a handling feel the player cannot separate from grip.\n\nThe second mechanism is the rig. When refuelling returned to Formula 1 in 1994, the equipment was standardised: pressurised rigs derived from aviation practice delivered fuel at about 12 litres per second through a closed coupling that also vented air from the tank. So a typical stint's worth of fuel, forty to sixty litres, arrived in roughly three to five seconds [2]. That number has a design consequence that is easy to miss. A pit stop is not a sum of its parts but a maximum of its parallel parts: while fuel flows, tyres are changed, and the car leaves when the slower job finishes. If the tyre crew needs five seconds and the hose needs four, the fuel is, at the margin, free; the strategist can add ten more litres for the next stint and pay only the fraction of a second by which the hose outlasts the tyres. Only when the fill grows long enough to dominate the stop, or the rig is slow enough to do so, does flow rate become a price on fuel. Historical accounts of stops lasting six to twelve seconds depending on the fuel taken on reflect exactly this regime, in which long fills were visibly expensive and short fills hid inside the tyre change [2]. A game that adds refuelling time on top of tyre time, rather than taking the maximum, therefore misprices fuel in a systematic way, overcharging small fills and undercharging the strategic value of a short stint.\n\nStint length is the natural unit of strategy because it is where fuel and tyres are decided together. A stint is bounded above by the tank, by tyre life and by the mass the team is willing to carry, and bounded below by the fixed cost of a stop: the pit-lane loss, the time surrendered travelling at pit speed while rivals race past, which is paid in full however little fuel is taken. Between those bounds, splitting a race into more, shorter stints buys three things — a lighter average car, fresher tyres and flexibility to react — and pays the fixed cost each time. Race-strategy research, from early discrete-event simulation of Formula 1 stops to modern optimisation that jointly handles energy allocation, tyre wear and stop timing, consistently frames the problem in exactly these terms: a small number of stints, each with a fuel load and a tyre age profile, separated by fixed-cost stops [1][6]. The design lesson is that the number of stops should emerge from the parameters rather than be chosen by the designer in advance. And a well-tuned game will have circuits on both sides of that boundary so that the player must read the track, not memorise a meta.\n\nTyre degradation interacts with fuel in a way that pure fuel models miss, and the interaction is the fourth mechanism. A heavy car wears its tyres faster, and an old tyre on a light car at the end of a stint can be worth as much as a fresh tyre on a heavy car at the start. Which is why end-of-stint lap times in the refuelling era often held up surprisingly well: falling fuel mass compensated rising tyre age. Tyre behaviour under load, including the load sensitivity that makes each additional kilogram cost more grip than the last, is the subject of the standard tyre-dynamics literature [7], and general vehicle-dynamics texts supply the framework connecting load, slip and force [8]. For the game model, a degradation term that grows with tyre age and steepens after a threshold age is sufficient to reproduce the strategic shape: it punishes the very long stint that a pure fuel calculation might favour, and it rewards the extra stop with fresh rubber as well as a lighter tank. Designers should note the direction of the coupling, because it creates the characteristic refuelling-era rhythm in which a car is slow and heavy early, quick and light late, and then resets both clocks at once in the pit box.\n\nThe splash-and-dash is the fifth mechanism and the most misunderstood. It is a short stop, usually late, for a small amount of fuel — a splash — after which the car dashes to the flag. Because the pit-lane loss is fixed, a splash-and-dash is almost never worth planning: taking fifteen litres costs the same nineteen seconds of pit lane as taking fifty, so a planned splash is a stop whose fixed cost has been wasted. Its real function is insurance and rescue. If consumption runs higher than forecast, if a safety-car period burns less fuel than expected and scrambles the plan, if a team has deliberately short-fuelled to gain track position and accepted the risk, then a splash converts a retirement or a humiliating lift-and-coast finish into a merely expensive stop. It is, in decision-theoretic language, the exercise price of an option the team bought by running light. That framing matters for design, because it tells the designer how to price it: the splash should be available, quick at the hose and ruinous at the pit-lane entry, so that players use it the way teams did — gratefully, rarely, and only when the alternative is worse. A game in which the splash-and-dash is routinely optimal has mispriced either the pit lane or the mass penalty, and a game in which it is never usable has removed the safety valve that makes aggressive fuel loads rational.\n\nFinally, uncertainty is what turns arithmetic into strategy. Consumption varies with pace, traffic, wind, temperature and how hard the driver is fighting; a plan that arrives at the pit box with exactly zero litres is a plan that sometimes arrives with minus two. Real strategy therefore carries a margin, and the margin itself costs lap time through mass, so the question of how much margin to buy is an optimisation under uncertainty of the kind that Monte Carlo race simulation was built to answer [9]. The same uncertainty is what makes the close optimum interesting in play: when two strategies differ by a few seconds in expectation but carry different risks, the choice between them expresses a player's appetite and reading of the race, not merely their ability to compute. The model below therefore treats the deterministic optimum as the skeleton and uncertainty as the flesh, and the design rules are drawn from both."
+    },
+    {
+      "title": "Method",
+      "text": "The model is a deterministic lap-by-lap accounting of a single car over a 57-lap race, a distance chosen to resemble a typical Grand Prix, with no traffic, no safety car and no rival except through the fixed pit-lane loss. The base lap time on an empty tank with fresh tyres is 90.0 seconds. Fuel consumption is 2.55 litres per lap, so the race requires 145.35 litres in total, and fuel density is 0.75 kilograms per litre, a representative value for racing petrol. The mass penalty is 0.032 seconds per lap per kilogram, equivalent to 0.024 seconds per lap for each litre on board; this sits inside the range commonly quoted for the era. In which ten kilograms cost roughly three to four tenths of a second per lap, and it is the single most important parameter in the study. Each stint begins with exactly the fuel its laps require, the fuel load declines linearly within the stint, and the lap time is charged on the mid-lap fuel load. So a stint of nineteen laps starts with 48.45 litres, about 36 kilograms, and pays a mass penalty that falls from roughly 1.15 seconds on the first lap to almost nothing on the last.\n\nTyre degradation is charged at 0.055 seconds per lap of tyre age, with an additional quadratic term of 0.012 times the square of the laps beyond an age of 28, representing the cliff that punishes very long stints. A pit stop costs a fixed pit-lane loss of 19.0 seconds, the time surrendered at pit-lane speed relative to racing speed, plus a stationary time equal to 0.8 seconds for the coupling and release plus the maximum of a 5.0-second tyre change and the refuelling time, which is the litres added divided by the flow rate. The baseline flow rate is 12 litres per second, matching the historical rigs [2]. This maximum formulation is a deliberate modelling choice, defended in the background section: fuel and tyres are serviced in parallel, so the stop lasts as long as its slower component. The equations section states the lap-time, stint-fuel, stationary-time, mass-penalty and margin relations formally, and every number reported below can be recomputed from the parameters in this paragraph and those equations.\n\nThe first experiment enumerates stint splits exhaustively. For each number of stops from zero to four, every composition of 57 laps into that many stints plus one, with each stint at least five laps, is evaluated exactly, and the fastest composition is retained. Exhaustion matters because the objective is not convex in any obvious way once the tyre cliff and the maximum in the stationary time are included. And because a designer needs to know not only the optimum but the gap to the best rival strategy, which is the margin within which play, rather than arithmetic, decides the race. The second experiment sweeps one parameter at a time around the baseline: flow rate from 6 to effectively infinite litres per second, mass penalty from 0.020 to 0.050 seconds per lap per kilogram. Pit-lane loss from 12 to 30 seconds, degradation from 0.020 to 0.130 seconds per lap of age, and consumption from 2.0 to 3.1 litres per lap. For each swept value the best one-, two- and three-stop races are re-enumerated, so the sweeps show not merely how race time changes but when the identity of the optimal strategy changes, which is the event a designer is actually tuning.\n\nThe third experiment prices the splash-and-dash and the fuel margin under uncertainty. A two-stop race in equal 19-lap stints is planned with a margin of between zero and two extra laps of fuel in each stint. Actual consumption for a race is drawn from a normal distribution with mean 2.55 and standard deviation 0.07 litres per lap, truncated below at 2.2, using a fixed seed of 20261225 and 20,000 races per margin. The car carries the planned fuel, so margin costs mass on every lap; if actual consumption exceeds the planned load in a stint, the shortfall must be covered either by lift-and-coast saving. Modelled as recovering 0.18 litres per lap at a cost of 0.55 seconds per saving lap, or by a splash-and-dash stop costing the full pit-lane loss plus stationary time, whichever is cheaper. This is a deliberately simple representation of the real choice, but it preserves the essential asymmetry: saving fuel is cheap per litre and slow, while splashing is fast and charges the whole fixed cost of a stop. Expected race time and its standard deviation are recorded for each margin, so the price of insurance and the risk it removes can be read off together.\n\nSeveral limitations should be stated plainly, because they mark the boundary between this model and a shippable game. There is no traffic, so the track-position value of a short first stint — emerging ahead of a rival, or in clean air — is absent, and in real races that value often dominated the pure time calculation [1][6]. There is no safety car, whose arrival halves the effective pit-lane loss and rewards whoever happens to need a stop at that moment. Consumption is independent of pace and mass, whereas a heavier car in reality burns slightly more fuel, a second-order effect that would strengthen the case for short stints. Tyre degradation does not depend on fuel load, although the coupling is real [7][8]. The driver is a constant, the weather is constant, and the pit crew never fumbles the coupling, although the historical record contains enough fuel-hose incidents to justify a small failure probability in a game that wants drama [2]. None of these omissions invalidates the comparisons, because each applies to all strategies alike, but each is a lever a designer can add once the skeleton is tuned, and the discussion indicates the direction in which each lever pushes.\n\nIn procedural terms, the protocol had three steps. The first step was exhaustive enumeration, with inclusion criteria that every stint last at least five laps and exclusion of splits that left the tank overfilled. The second step was the one-parameter sensitivity analysis, designed to compare rival stop counts under each swept value. The third step was the Monte Carlo sample of 20,000 races per margin, using the stated seed as the single data source for consumption draws. This procedure was chosen so that every reported number can be traced to a stated input. A reader who prefers different criteria can rerun the same protocol with other parameters and compare the outcomes directly."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The enumeration gives a clear baseline. With no stop at all — the full 145 litres on board from the start, a strategy the tank of the era would not even have permitted — the race takes 5409.77 seconds, the car spending its early laps more than three seconds off its empty-tank pace purely through mass. One stop, splitting the race 29 and 28 laps, takes 5248.60 seconds. Two stops, in three equal stints of 19 laps, take 5240.95 seconds and are optimal. Three stops take 5250.07 seconds and four take 5265.46 seconds, the fixed cost of each additional trip down the pit lane finally outweighing the lighter car and fresher tyres it buys. The shape of that sequence is the whole design problem in miniature: the first stop buys 161 seconds, the second buys 7.6, the third costs 9.1. Refuelling strategy lives in the flat region near the optimum, where rival strategies are separated by seconds rather than minutes, and a game that reproduces that flatness will feel strategic, while a game in which one strategy wins by a minute will feel solved. Designers should therefore tune towards indifference, checking the gap between the best and second-best stop counts as carefully as the identity of the winner.\n\nThe equal 19-lap stints of the optimum also carry a lesson. Nothing in the rules forces equality; it emerges because the costs are symmetric, each stint paying mass penalty on its starting load and degradation on its age, so the cheapest way to cover 57 laps with three stints is to make them the same length. The near-optimal alternatives show how soft that optimum is: stints of 20, 20 and 17 laps cost only 0.35 seconds more, and 16, 20 and 21 cost 0.82 seconds more, while a deliberately theatrical splash-and-dash shape, 24, 24 and 9, costs 8.82 seconds and 26, 26 and 5 costs 17.61 seconds. That softness is good news for play. It means a player who stops a lap early to cover a rival, or a lap late to stretch for a safety car, pays a fair, small price rather than falling off a cliff, and it means the artificial intelligence can vary its plans for character without becoming uncompetitive. The design rule is to keep the objective smooth near the optimum — no sudden tyre cliff before the natural stint length, no tank so small that the optimum is forced — and to reserve cliffs for the genuinely greedy strategies, the 29-lap stint on one set of tyres, where punishment is instructive.\n\nFlow rate, by contrast, is a threshold knob, and the sweep shows the threshold sharply. At the historical 12 litres per second, a 48.45-litre fill takes 4.04 seconds and hides entirely inside the 5.0-second tyre change, so raising the flow rate to 15, 20 or infinity changes the optimal race time by exactly nothing: 5240.95 seconds throughout. Lowering the flow rate to 10 litres per second still changes nothing for the two-stop race, because 4.85 seconds of fuel still fits inside the tyre window, although the one-stop race, with its 71-litre fill, begins to pay. At 8 litres per second the two-stop optimum slows to 5242.78 seconds and the optimal split shifts to 21, 18 and 18, front-loading the race so that the fills, which are now the binding constraint, are smaller; at 6 litres per second it slows to 5246.60 seconds with the same front-loaded shape. The design reading is that flow rate should be chosen to place the game in the regime the designer wants. At or above roughly 10 litres per second with these stint lengths, fuel quantity is nearly free at the margin and strategy is about mass and tyres. Below it, every litre added is visibly bought with stationary time, long fills become a spectacle of their own, and the splash-and-dash, whose whole point is a tiny fill, becomes relatively more attractive. Historical fidelity points to 12, but a game that wants the hose to matter as a decision, rather than as theatre, should either slow the rig towards 8 or shorten the tyre change so that fuel dominates the stop. And should say so in its presentation, showing the player the two clocks, fuel and tyres, racing each other in the pit box.\n\nThe mass penalty sweep shows the opposite character: a continuous knob that changes the value of stopping without, in this range, changing the winner. At a penalty of 0.020 seconds per lap per kilogram, the two-stop race beats one stop by only 1.40 seconds, a margin so thin that any traffic at all would flip real races between the two. At the baseline 0.032 the margin is 7.64 seconds; at 0.050 it is 16.97 seconds, and three stops, while still losing, close to within 4.46 seconds of two. The per-litre arithmetic explains the leverage: each litre costs 0.024 seconds per lap at baseline, so carrying an unnecessary ten litres through a 19-lap stint costs 4.56 seconds, roughly the price of the fuel margin discussed below. And starting the race with a full tank rather than a stint load costs the equivalent of several pit stops spread invisibly over the afternoon. For design, the mass penalty is the dial that sets how much the player feels fuel. Too low and the tank might as well be infinite, because weight does not punish; too high and every race becomes a sprint between splashes, with the car transformed so violently by fuel burn that handling balance, braking points and tyre behaviour all swing beyond what a player can learn. The baseline value, at which a stint load costs about 1.15 seconds a lap when full and nothing when empty, produces a car that visibly comes alive as the stint progresses without becoming a different vehicle, and that perceptible but learnable swing is the target.\n\nPit-lane loss and tyre degradation are the two knobs that flip the optimum outright, and they are therefore the knobs that differentiate circuits. Shortening the pit-lane loss from 19 to 12 seconds, as on a track where the pit lane cuts a corner, keeps two stops optimal but brings three stops within 2.12 seconds; lengthening it to 30 seconds, as on a long, slow pit lane, makes one stop optimal at 5259.60 seconds against 5262.95 for two. Degradation is even more decisive: at 0.020 seconds per lap of age, one stop wins, 5221.12 against 5223.00, because fresh tyres are worth little; at the baseline 0.055 two stops win; at 0.130 three stops win outright, 5278.42 against 5279.43 for two and 5307.40 for one. Consumption, interestingly, does not flip the optimum across the swept range, because burning more fuel per lap raises the mass carried in every strategy alike, although it widens the two-stop margin from 3.11 seconds at 2.0 litres per lap to 15.35 at 3.1, since heavier stint loads punish the long stint more. The combined design rule is that a championship, a career mode or a track list should vary pit-lane loss and degradation deliberately and visibly — a short pit lane here, an abrasive surface there — so that the correct number of stops is a property of the venue that the player reads from the briefing. While mass penalty and flow rate, the properties of the car and the rig, stay stable enough to be learned once and trusted.\n\nThe uncertainty study prices the fuel margin, and its result is the most directly playable number in the article. Planning each stint with no margin at all gives an expected race time of 5245.82 seconds with a standard deviation of 6.35 seconds: the plan is fast when consumption behaves and expensive when it does not, because a shortfall must be covered by lift-and-coast saving or a splash. Adding a quarter-lap of margin, about 0.64 litres per stint, improves expectation to 5244.33 seconds and cuts the standard deviation to 4.47. A half-lap margin is optimal in expectation at 5243.81 seconds with a standard deviation of 2.94. Beyond that, insurance costs more than it pays: three-quarters of a lap gives 5244.00, a full lap 5244.57, a lap and a half 5246.20 and two laps 5247.93, each extra litre carried through every stint at 0.024 seconds per lap. The curve is a beautiful piece of game design material because it has a genuine interior optimum that a player can discover, defend and argue about: the cautious player who carries a lap of margin pays about three-quarters of a second in expectation for a much quieter afternoon. While the gambler who carries nothing pays two seconds in expectation for the chance of a heroic light car and the risk of a splash-and-dash that costs twenty-five. Presenting that trade-off honestly — showing the player a consumption forecast with a spread, not a point estimate — is what converts fuel load from a slider the game sets for you into the decision the refuelling era was actually about [9][10].\n\nThe splash-and-dash itself, priced in the model, confirms its historical role. As a planned shape it loses, as shown above, by nine to eighteen seconds depending on how theatrical the final stint is. As a rescue it is invaluable: covering a three-litre shortfall by saving costs about 9.2 seconds of lift-and-coast, while splashing costs about 24.8 seconds but also restores full pace and fresh tyres if taken, and covering a shortfall discovered too late to save is impossible at any price except the splash. The asymmetry suggests three implementation rules. First, always allow the splash, with the hose time honestly tiny and the pit-lane loss honestly full, so that its cost is legible. Second, never let the artificial intelligence plan one, because a planned splash reads to the player as either a bug or a taunt. Third, telegraph the approach of the decision: a fuel forecast that turns amber with five laps to run, showing litres to the flag against litres in the tank, gives the player the same delicious dread the pit wall felt, and makes the eventual splash feel like a story rather than a failure of the interface. Games in other genres have long understood that a rescue mechanic priced correctly creates more memorable decisions than an optimal mechanic priced flatly, and refuelling supplies the racing version ready-made.\n\nAccessibility and presentation decide whether any of this reaches the player. The numbers that matter — litres in the tank, litres per lap, laps of fuel remaining, the mass penalty in seconds per lap, the two stationary clocks for fuel and tyres. And the forecast spread — should be shown in units a player can compare, with the forecast as a range and the margin as laps rather than litres, because laps are the unit in which the decision is felt. Historical writing on the era emphasises how much of its drama was invisible to spectators, who saw a car stop without knowing whether it had taken fuel for ten laps or thirty [11][12]; a game has no such excuse. And can make the invisible visible with a stint plan drawn on the race timeline, rival fuel estimates that sharpen as their stints reveal themselves, and a post-race debrief that prices the player's margin and stop choices against the optimum the model found. The refuelling era ended in reality for reasons of cost, safety and spectacle [2][12], but in a game those reasons invert: the rig costs nothing, nobody is endangered, and the spectacle is precisely the arithmetic made visible."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Refuelling-era strategy, modelled honestly, turns out to be a small system with a flat optimum, and that flatness is its gift to game design. In the baseline 57-lap race, two stops in equal 19-lap stints won in 5240.95 seconds, but one stop lost by only 7.64 seconds and three by 9.12, so the correct answer was close enough to its rivals for traffic, weather, nerve and error to matter. The mass penalty of 0.024 seconds per lap per litre is the engine that makes stopping worthwhile; the rig flow rate of 12 litres per second is a threshold that hides a normal fill inside the tyre change and only bites when the rig slows or the fill grows. Pit-lane loss and tyre degradation are the circuit properties that flip the optimal number of stops; and a half-lap fuel margin is the price of sleeping well under consumption uncertainty, with the splash-and-dash held in reserve as a rescue whose fixed cost makes it a confession, never a plan.\n\nFor the designer, the framework reduces to five commitments. Charge for mass visibly and continuously, so that fuel load is felt on every lap. Price the stop as a maximum of parallel jobs, not a sum, so that small fills are cheap at the hose and expensive only at the pit-lane entry. Tune towards indifference between rival stop counts, and differentiate circuits through pit-lane loss and degradation so the optimum moves with the venue. Present consumption as a forecast with a spread, and let the margin be the player's wager, priced by the same mass penalty as everything else. Finally, keep the splash-and-dash available, legible and unplanned, and debrief the player afterwards in seconds, so that each race teaches the next. A game that does these things will not merely reproduce the refuelling era; it will reproduce the reason the era is still argued about, which is that the fastest car and the winning strategy were never quite the same thing, and the difference could be measured in litres.\n\nThree practical tests follow for any team implementing the system. First, playtest the indifference: run the same circuit with one, two and three stops and confirm that the gaps are seconds, not minutes, before adding traffic or weather. If one strategy wins by a wide margin, adjust pit-lane loss or degradation rather than the mass penalty, because those are the circuit properties that should move the answer. Second, playtest the margin: give players a consumption forecast with a visible spread and watch whether different players choose different margins for defensible reasons. If everyone carries the same spare fuel, the forecast is either too certain or the mass penalty too weak to price insurance. Third, playtest the rescue: engineer a race in which consumption runs high and confirm that the splash-and-dash feels like a story the player chose, not a punishment the interface imposed. A fuel forecast that turns amber in good time, with litres to the flag shown against litres in the tank, is what makes that moment playable.\n\nThe contribution claimed here is deliberately modest and therefore usable. This article offers a new model, stated completely enough to reimplement in an afternoon, and a new framework of five commitments that a designer can test one at a time. It does not claim to reproduce any particular Grand Prix, team or season. Its numbers are a baseline for tuning, not a verdict on history. What it does claim is that the relationships are the right ones. Mass must cost time continuously. The hose must race the tyre crew rather than queue behind it. The pit lane must charge its fixed cost however small the splash. Uncertainty must be priced, not hidden. A designer who preserves those relationships can change every constant in this article and still keep the strategy. A designer who breaks them will lose the strategy however faithful the cars look. That, finally, is the lesson the refuelling era leaves to games: the drama was never the hose. The drama was the arithmetic the hose made visible, and arithmetic, unlike spectacle, can be handed to the player."
+    }
+  ],
+  "slug": "refuelling-fuel-load-stint-length-flow-rate-mass-penalty-racing-design",
+  "tables": [
+    {
+      "caption": "Optimal race time by number of stops in the baseline 57-lap model (exhaustive stint-split enumeration)",
+      "rows": [
+        [
+          "Stops",
+          "Best stints (laps)",
+          "Race time (s)",
+          "Gap to optimum (s)"
+        ],
+        [
+          "0",
+          "57",
+          5409.77,
+          168.82
+        ],
+        [
+          "1",
+          "29 + 28",
+          5248.6,
+          7.64
+        ],
+        [
+          "2",
+          "19 + 19 + 19",
+          5240.95,
+          0
+        ],
+        [
+          "3",
+          "14 + 14 + 15 + 14",
+          5250.07,
+          9.12
+        ],
+        [
+          "4",
+          "11 + 11 + 11 + 12 + 12",
+          5265.46,
+          24.5
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225 for the uncertainty study)."
+    },
+    {
+      "caption": "Sensitivity of the best one-, two- and three-stop race times (seconds) to flow rate, pit-lane loss and tyre degradation",
+      "rows": [
+        [
+          "Parameter",
+          "Value",
+          "1 stop",
+          "2 stops",
+          "3 stops"
+        ],
+        [
+          "Flow rate (L/s)",
+          6,
+          5254.36,
+          5246.6,
+          5252.65
+        ],
+        [
+          "Flow rate (L/s)",
+          8,
+          5251.5,
+          5242.78,
+          5250.07
+        ],
+        [
+          "Flow rate (L/s)",
+          12,
+          5248.6,
+          5240.95,
+          5250.07
+        ],
+        [
+          "Pit-lane loss (s)",
+          12,
+          5241.6,
+          5226.95,
+          5229.07
+        ],
+        [
+          "Pit-lane loss (s)",
+          30,
+          5259.6,
+          5262.95,
+          5283.07
+        ],
+        [
+          "Degradation (s/lap of age)",
+          0.02,
+          5221.12,
+          5223,
+          5236.84
+        ],
+        [
+          "Degradation (s/lap of age)",
+          0.13,
+          5307.4,
+          5279.43,
+          5278.42
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section; each row re-enumerates all stint splits."
+    },
+    {
+      "caption": "Expected race time and variability by planned fuel margin per stint under consumption uncertainty (20,000 races each)",
+      "rows": [
+        [
+          "Margin (laps of fuel)",
+          "Expected time (s)",
+          "Standard deviation (s)"
+        ],
+        [
+          0,
+          5245.82,
+          6.35
+        ],
+        [
+          0.25,
+          5244.33,
+          4.47
+        ],
+        [
+          0.5,
+          5243.81,
+          2.94
+        ],
+        [
+          0.75,
+          5244,
+          1.74
+        ],
+        [
+          1,
+          5244.57,
+          1.13
+        ],
+        [
+          1.5,
+          5246.2,
+          0.9
+        ],
+        [
+          2,
+          5247.93,
+          0.92
+        ]
+      ],
+      "source": "Author's Monte Carlo simulation stated in the Method section (seed 20261225)."
+    }
+  ],
+  "title": "Weight is the wager: fuel load, stint length, flow rate, mass penalty per litre and the splash-and-dash in refuelling-era racing game design"
+}

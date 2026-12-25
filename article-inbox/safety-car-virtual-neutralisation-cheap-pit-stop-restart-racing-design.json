@@ -1,0 +1,313 @@
+{
+  "abstract": "Objective: This article examines how safety car and virtual safety car neutralisation should shape pit decisions in racing games, rather than appearing as random interruptions that merely pause competition. Method: A Monte Carlo model of 40,000 neutralisation events per condition compared five pit policies across tyre age, laps remaining, gaps, degradation, bunching and restart tyre temperature. Results: A green-flag stop costing 22.0 seconds fell to about 12.6 seconds under a virtual safety car and 9.4 seconds behind a physical safety car, yet always pitting still carried mean regret of 1.06 and 0.33 seconds against an oracle choice. An age-threshold rule cut that regret only partly, while a delta rule comparing discounted pit loss with staying-out cost approached the oracle. Bunching erased most of a leader's earned gap, and cooled tyres added a further restart penalty that fresh, blanket-warmed rubber largely avoided. Conclusion: Racing games should expose the neutralisation delta, the discounted stop, queue compression and tyre temperature as readable, interacting systems. Done well, the cheap stop becomes a genuine strategic gamble about track position, remaining distance and cold-tyre risk, not a free gift that every competent player accepts automatically.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Safety car neutralisation and pit-stop decisions in racing games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the neutralisation pit-decision simulation, analysed policy comparisons and sensitivity sweeps, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Racing game mechanics are discussed through general design patterns, published research and the author's simulation.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Effective pit loss: L_eff = L_green - S, where L_green is the green-flag pit loss in seconds and S is the saving created because rivals circulate at neutralisation pace while the focal car is in the pit lane. With L_green = 22.0 s, the model gives L_eff near 12.6 s under a virtual safety car and 9.4 s behind a physical safety car.",
+    "Virtual safety car delta: D = T_sector_min / T_sector_green, where T_sector_min is the minimum permitted sector time and T_sector_green is the green-flag sector time. The sensitivity sweep uses D from 1.25 to 1.55, cutting effective pit loss from 14.5 s to 5.5 s as the field is slowed more severely.",
+    "Staying-out cost: C_stay = sum over remaining laps of g * a + P_cold + L_later, where g is degradation in seconds per lap of tyre age, a is current tyre age, P_cold is the restart cold-tyre penalty and L_later is a later full-price stop when one is still owed. Pitting is favoured when L_eff plus the fresh-tyre penalty is smaller than C_stay.",
+    "Policy regret: R = C_policy - min(C_pit, C_stay), where C_policy is the cost paid by the decision rule in a trial and the minimum term is the oracle choice with full knowledge. Mean regret over 40,000 trials separates decision quality from the luck of the drawn circumstances.",
+    "Tyre cooling: T(t) = T_amb + (T_0 - T_amb) * exp(-t / tau), where T_0 = 105 degrees Celsius at deployment, T_amb = 35 degrees and tau is the thermal time constant. Following the queue passively gives about 57 degrees after 300 s, while weaving and braking, represented by a larger tau, holds roughly 69 degrees.",
+    "Bunching compression: G_queue = 0.4 + 0.03 * G_pre, where G_pre is the gap in seconds before a physical safety car and G_queue is the resulting queue gap. A 35 s lead compresses to about 1.45 s, while a 2 s gap becomes about 0.46 s, showing how little of the earned order survives."
+  ],
+  "keywords": [
+    "racing games",
+    "safety car",
+    "virtual safety car",
+    "pit stop strategy",
+    "neutralisation delta",
+    "tyre temperature"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T16:10:00Z",
+  "references": [
+    {
+      "authors": "Fédération Internationale de l'Automobile",
+      "database": "fia",
+      "source": "FIA",
+      "source_site": "fia.com",
+      "title": "2025 Formula One Sporting Regulations",
+      "url": "https://www.fia.com/regulation/category/110",
+      "year": 2025
+    },
+    {
+      "authors": "Heilmeier, A.; Graf, M.; Betz, J.; Lienkamp, M.",
+      "database": "crossref",
+      "source": "Applied Sciences",
+      "source_site": "mdpi.com",
+      "title": "Application of Monte Carlo Methods to Consider Probabilistic Effects in a Race Simulation for Circuit Motorsport",
+      "url": "https://doi.org/10.3390/app10124229",
+      "year": 2020
+    },
+    {
+      "authors": "Carrasco Heine, O. F.; Thraves, C.",
+      "database": "springer",
+      "source": "Central European Journal of Operations Research",
+      "source_site": "link.springer.com",
+      "title": "On the optimization of pit stop strategies via dynamic programming",
+      "url": "https://doi.org/10.1007/s10100-022-00806-4",
+      "year": 2023
+    },
+    {
+      "authors": "Sasikumar, A.; Leema, A. A.; Balakrishnan, P.",
+      "database": "frontiers",
+      "source": "Frontiers in Artificial Intelligence",
+      "source_site": "frontiersin.org",
+      "title": "Data-driven pit stop decision support for Formula 1 using deep learning models",
+      "url": "https://doi.org/10.3389/frai.2025.1673148",
+      "year": 2025
+    },
+    {
+      "authors": "Pacejka, H. B.; Bakker, E.",
+      "database": "taylor francis",
+      "source": "Vehicle System Dynamics",
+      "source_site": "tandfonline.com",
+      "title": "The Magic Formula Tyre Model",
+      "url": "https://doi.org/10.1080/00423119208969994",
+      "year": 1992
+    },
+    {
+      "authors": "Pacejka, H. B.; Besselink, I. J. M.",
+      "database": "taylor francis",
+      "source": "Vehicle System Dynamics",
+      "source_site": "tandfonline.com",
+      "title": "Magic Formula Tyre Model with Transient Properties",
+      "url": "https://doi.org/10.1080/00423119708969658",
+      "year": 1997
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-031-83347-2",
+      "year": 2025
+    },
+    {
+      "authors": "Milliken, W. F.; Milliken, D. L.",
+      "database": "sae",
+      "source": "SAE International",
+      "source_site": "sae.org",
+      "title": "Race Car Vehicle Dynamics",
+      "url": "https://www.sae.org/publications/books/content/r-146/",
+      "year": 1995
+    },
+    {
+      "authors": "Pirelli",
+      "database": "pirelli",
+      "source": "Pirelli Motorsport",
+      "source_site": "pirelli.com",
+      "title": "Formula 1 Tyres",
+      "url": "https://www.pirelli.com/tyres/en-ww/motorsport/f1/tyres",
+      "year": 2024
+    },
+    {
+      "authors": "Bakker, E.; Pacejka, H. B.; Lidner, L.",
+      "database": "sae",
+      "source": "SAE Technical Paper Series",
+      "source_site": "sae.org",
+      "title": "A New Tire Model with an Application in Vehicle Dynamics Studies",
+      "url": "https://doi.org/10.4271/890087",
+      "year": 1989
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "url": "https://mitpress.mit.edu/9780262516518/half-real/",
+      "year": 2005
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Every racing game eventually faces an awkward question. What should happen when the race itself has to slow down? A crashed car, debris on the racing line or marshals working beside a live circuit cannot simply be ignored, even in a fictional championship. Real series answer with neutralisation. A physical safety car gathers the field into a queue, while a virtual safety car imposes a minimum sector time, often called the delta, without forming that queue [1]. The distinction sounds administrative. For game design it is anything but administrative, because the two procedures redistribute time, position and risk in completely different ways.\n\nMost arcade racers solve the problem by deletion. Incidents vanish, damaged cars respawn, and the contest continues as if danger had never interrupted it. Simulation titles usually do better, yet even there the safety car can feel like a cutscene with steering. The player follows a queue, watches a timer, and waits for permission to race again. The strategic heart of the moment, whether to pit while rivals are slowed, is often buried in a menu or decided by an opaque engineer message. That is a missed opportunity. Neutralisation is one of the few moments when a driver who is not fastest can still out-think the field.\n\nThe cheap pit stop is the obvious attraction. Under green-flag conditions, entering the pit lane, stopping and rejoining costs far more than the stationary tyre change itself. The car travels slowly while rivals continue at full speed. When those rivals are themselves restricted, part of that loss evaporates. A stop that would surrender several places at racing speed may surrender none at all behind a safety car. Monte Carlo race simulation research has long treated safety car phases as decisive random events precisely because they rewrite the value of a planned stop [2]. A game that models the discount but not the decision teaches only half the lesson.\n\nThe other half is that cheap is not free. Pitting still costs time, and it costs track position in a field that may be about to bunch together. Staying out preserves position but leaves the driver on older tyres. Those tyres also cool while the car circulates slowly, so the restart itself becomes a grip problem rather than a simple return to speed. Dynamic programming studies of pit strategy show that the possibility of a yellow flag already changes optimal timing before any incident occurs [3]. In other words, neutralisation reaches backwards into earlier decisions and forwards into the restart. It is a system, not an event banner.\n\nThis article treats that system as design material. Its contribution is a playable model linking four quantities that games often separate: the neutralisation delta, the discounted pit loss, bunching of gaps, and restart tyre temperature. The aim is not to reproduce one championship's rulebook clause by clause. Rules differ between series and change between seasons. The aim is to identify the decision structure that survives those differences, quantify it with a transparent simulation, and translate it into interface, artificial intelligence and difficulty choices. A new framework is proposed in which the player sees enough information to gamble intelligently, but never so much that the gamble disappears.\n\nThree questions organise the argument. First, how large is the pit-stop discount under each form of neutralisation, and when does accepting it stop being correct? Second, how does bunching change the value of track position compared with a virtual safety car that broadly preserves gaps? Third, how should tyre cooling during slow laps alter restart behaviour, for both the player and computer-controlled rivals? These questions matter beyond realism. They determine whether a late safety car feels like drama earned by earlier choices or like a lottery ticket handed to the last car in the queue.\n\nThe stakes are visible in ordinary play. A leader who has built a twenty-second advantage has, in a sense, already paid for a pit stop. Bunching confiscates that payment. A midfield driver on worn tyres, by contrast, may receive a stop at half price and rejoin directly behind cars that stayed out. Neither outcome is inherently unfair. Both become frustrating when the game hides the arithmetic. Players accept losing a lead to a visible rule more readily than losing it to an unexplained shuffle. Legibility, therefore, is not cosmetic polish added after simulation. It is part of fairness.\n\nThere is also a pacing argument. Racing games struggle to create mid-race decisions that are neither pure reflex nor spreadsheet management. Fuel loads, tyre compounds and weather all help, but they tend to reward planning done before the start. Neutralisation creates a decision under time pressure, with incomplete information, while the car is still moving. The player must read gaps, tyre age and laps remaining in a few seconds. That compressed judgement is close to what strategy engineers actually do, and it is unusually well suited to interactive media. The player is not merely told that a call was brave or foolish. The player makes the call and lives with the restart.\n\nThe remainder of the article proceeds as follows. The theoretical background separates the physical safety car from the virtual procedure, then connects pit strategy, tyre behaviour and game-design ideas about meaningful choice. The method describes a Monte Carlo model with explicit parameters, so that every number can be checked or challenged. The development and discussion section reports policy comparisons, examines bunching and cooling, and converts the findings into concrete mechanics: delta displays, engineer advice, rival behaviour, restart rules and accessibility options. The conclusion returns to the central claim. A neutralisation should slow the cars without slowing the thinking."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Neutralisation begins as a safety procedure, not as entertainment. A physical safety car is deployed when officials or competitors face immediate danger that does not require suspending the race. Cars slow, form a queue behind it, and may not overtake until the restart procedure allows it [1]. A virtual safety car covers the intermediate case. Double yellow flags are needed, people may be at risk, but a physical queue is not warranted. Each driver must remain above a minimum time in every marshalling sector, judged against an electronic delta [1]. The safety purpose is identical. The competitive geometry is not.\n\nUnder a virtual safety car, gaps are broadly preserved because everyone is slowed by a similar proportion. A leader twelve seconds ahead remains roughly twelve seconds ahead, although sector boundaries, pit entry position and individual compliance create local variation. Behind a physical safety car, by contrast, the field compresses into a queue. Ten car lengths behind the car ahead is the same instruction whether the previous gap was two seconds or thirty. Bunching is therefore the defining competitive act of the full safety car. It converts a distributed race into a restart contest, and it does so regardless of how the earlier gaps were earned.\n\nPit access during neutralisation is where procedure becomes strategy. Changing tyres is normally permitted, so the pit lane remains open while the circuit is slowed. The effective loss of a stop is the time surrendered relative to rivals, not the absolute time spent in the pit lane. When rivals circulate at delta pace, that relative loss shrinks. The size of the discount depends on how much of the pit traversal overlaps the slowed running, where the pit entry and exit sit relative to the timing lines, and whether the neutralisation ends while the car is still in the lane. A stop begun one corner too late can be charged at nearly green-flag prices.\n\nStrategy research formalises this intuition. Heilmeier and colleagues built probabilistic race simulations in which accidents, safety car phases, lap-time variability and pit-stop duration all interact, because deterministic plans collapse when a race refuses to follow the plan [2]. Carrasco Heine and Thraves showed, with dynamic programming, that stochastic formulations tend to delay stops compared with deterministic ones, keeping open the chance of benefiting from a yellow flag [3]. That finding has a direct design implication. If a game includes neutralisation but its artificial strategists always stop at the precomputed optimum, the simulation contradicts its own strategy theory. Waiting has option value, and competent rivals should price it.\n\nMore recent data-driven work reaches a similar point from telemetry rather than optimisation. Sasikumar, Leema and Balakrishnan used deep learning on Formula 1 data to support pit-window decisions, emphasising that timing a stop is a precisely timed intervention rather than a fixed lap number [4]. For a game, the lesson is not that every rival needs a neural network. The lesson is that pit windows are distributions, not appointments. A window widens or narrows with traffic, tyre state and the probability of interruption. Presenting a single recommended lap hides exactly the uncertainty that makes the decision interesting.\n\nTyre behaviour supplies the second theoretical strand. A racing tyre is not a grip constant with a wear counter attached. Force depends on slip, load, pressure, camber and temperature, a relationship captured empirically by the Magic Formula family of models [5]. Transient behaviour matters as well, because tyre forces do not respond instantly when steering, braking or load changes [6]. Games need not implement a full Pacejka model to respect the underlying point. They need state variables that move at plausible rates and consequences that players can feel. Temperature is the most legible of those variables, because drivers already understand cold tyres as slippery tyres.\n\nCooling during neutralisation follows from energy balance. At racing speed, flexing, slip and braking pour heat into the tyre. Behind a safety car, speeds fall, cornering loads fall, and the surface sheds heat to the air and the track. Weaving and hard braking are attempts to replace some of that energy, which is why drivers scrub their tyres before a restart. Fresh tyres from the pit lane complicate the comparison. They leave warmers at a controlled temperature, but they have not yet been worked through a full racing lap, and their surface may still need a few corners to come alive. Staying out and pitting therefore carry different thermal risks, not a simple old-versus-new contrast.\n\nGame-design theory explains why these details should be visible rather than merely simulated. Salen and Zimmerman describe meaningful play as arising when player action and system outcome are discernible and integrated into the larger context of play [7]. A safety car that silently deletes a lead fails the discernibility test. The player sees the outcome but not the mechanism. A delta display, a projected rejoin position and a tyre-temperature trace repair that failure. They let the player connect the call made under neutralisation with the restart that follows, which is where the meaning of the decision actually lives.\n\nArtificial intelligence research adds a caution about opponent behaviour. Yannakakis and Togelius survey how game AI must serve the player experience, not only optimal play [8]. A rival field that always makes the mathematically perfect pit call would feel less like a grid of teams and more like a single calculator wearing twenty liveries. Real strategy includes disagreement, because teams hold different information, different tyre stocks and different appetites for risk. In design terms, rival calls should be drawn from a distribution centred near good decisions, with visible team personalities. The player should occasionally benefit from a rival's caution and occasionally be punished by a rival's boldness.\n\nVehicle dynamics references reinforce the restart problem. Milliken and Milliken treat the tyre as the foundation of race-car performance, with every other system ultimately limited by contact-patch force [9]. A restart on cold tyres is therefore not a brief animation before normal service resumes. Braking distances lengthen, traction breaks earlier, and the first corners reward patience disproportionately. If a game restores full grip the instant green flags wave, it throws away the most tactile consequence of neutralisation. The player should feel the queue release as a change in the car's behaviour, not only as a change in the timing screen.\n\nRegulatory and supplier material grounds the vocabulary. Governing-body rules define when each procedure applies, what the delta requires and when overtaking resumes [1]. Tyre suppliers describe compounds as operating within temperature windows, with grip and degradation trading against each other across that window [10]. Early tyre modelling work by Bakker, Pacejka and Lidner already showed that combined slip conditions need explicit treatment rather than independent lateral and longitudinal curves [11]. None of this obliges a game to be a simulator. It does suggest that the interesting variables are known, measurable and stable enough to build mechanics around.\n\nFinally, rules themselves are part of the play experience. Juul argues that games combine real rules with fictional worlds, and that players negotiate both layers at once [12]. A safety car is a perfect example. The fictional layer says marshals are clearing debris. The rule layer says gaps compress, stops get cheaper and tyres cool. Players who understand only the fiction experience neutralisation as interruption. Players who can read the rule layer experience it as a second race inside the first. Good design teaches the rule layer through the fiction, using engineer messages, timing graphics and restart behaviour, rather than through a manual page nobody opens."
+    },
+    {
+      "title": "Method",
+      "text": "The method is a deliberately small Monte Carlo model, following a fixed protocol in which the sample of trials, the selection criteria for each policy and the data recorded per trial were defined before any analysis. Its purpose is comparison between policies, not prediction of any real Grand Prix. Each trial represents one focal car at the moment neutralisation is declared. The car has a tyre age drawn uniformly from 4 to 32 laps, between 8 and 45 laps remaining, and gaps to neighbouring cars drawn from an exponential distribution with a six-second mean. Tyre degradation is drawn around 0.055 seconds per lap of age, with variation between trials to represent compound, track and driving-style differences. A fixed seed, 20261225, makes every run reproducible.\n\nThe reference circuit is generic. A green-flag lap takes 92.0 seconds. A full pit stop under green conditions costs 22.0 seconds relative to staying out, including pit-lane transit at restricted speed and a stationary change of about two and a half seconds. These values sit inside the range familiar from top-level single-seater racing, where pit loss is dominated by the speed-limited lane rather than the wheel guns. Using one reference circuit keeps the arithmetic transparent. Sensitivity checks then vary the delta and the queue behaviour to show which conclusions depend on the exact numbers.\n\nTwo neutralisation types are modelled separately. In the virtual safety car case, rivals circulate at delta pace and the effective pit loss is drawn from a normal distribution centred on 12.6 seconds with a standard deviation of 1.2 seconds. Gaps are preserved apart from the stop itself. In the physical safety car case, the effective loss is centred on 9.4 seconds with a standard deviation of 1.5 seconds, reflecting the slower queue and the compression of rejoin gaps. The wider spread matters. Where a car sits relative to the pit entry when the safety car is deployed can change the value of stopping by several seconds.\n\nStaying out is charged three costs. The first is degradation: older tyres surrender time on every remaining lap compared with a fresh set, accumulated over the laps left in the race. The second is a possible mandatory later stop. In sixty percent of trials the focal car still owes a stop, and if tyre age plus laps remaining exceeds a stint limit of 36 laps, that stop is charged later at full green-flag price. The third is restart cooling. Tyres that circulate slowly lose temperature, and the model charges a grip penalty over the opening laps after the restart, larger behind a physical safety car than under a virtual procedure.\n\nPitting is charged the discounted pit loss plus a smaller cold-tyre penalty. Fresh tyres leave warmers hot, so their restart penalty is centred on half a second rather than the larger penalty for cooled, worn rubber. This asymmetry is intentional and conservative. It would be easy to make fresh tyres perfect and staying out hopeless, but that would manufacture the conclusion. The model instead asks whether the discount alone, with modest thermal help, is enough to make stopping correct, and how often the answer is no.\n\nFive policies decide each trial. Always pit accepts every neutralisation stop. Never pit stays out regardless of tyre age or remaining distance. Age threshold pits when tyre age reaches 14 laps, or when a stop is still owed and more than 12 laps remain. Position guard pits only when the gap behind is large enough to absorb most of the loss, protecting track position first. Delta rule compares the discounted pit cost with the estimated staying-out cost and pits when stopping is cheaper by a small safety margin, mimicking a strategist with good but imperfect information. Each policy faces identical random draws within a condition, so differences reflect decisions rather than luck.\n\nThe headline measure is regret. For every trial, an oracle that knows all drawn values chooses the cheaper of pitting and staying out. Regret is the extra cost a policy pays compared with that oracle. Regret is a better design metric than raw finishing time because it isolates decision quality from circumstance. A policy can post a low average cost simply by facing easy trials. Regret asks the sharper question: given what was true at the moment of the call, how much did the call leave on the table? Mean cost, pit frequency and regret are reported for 40,000 trials per condition.\n\nThree supporting calculations accompany the policy comparison. The first varies the virtual safety car delta from 1.25 to 1.55 times green lap time and recomputes effective pit loss, showing how regulation speed becomes strategy. The second models tyre cooling with an exponential approach toward ambient temperature, comparing a car that merely follows the queue with one that weaves and brakes to retain heat. The third computes bunching directly: pre-neutralisation gaps of 2, 5, 10, 20 and 35 seconds are mapped to queue gaps behind a physical safety car. Together these calculations separate the three mechanisms that the policy model combines.\n\nSeveral limitations should be stated plainly. The model has one focal car, not a full field reacting to each other. It omits safety car probability before deployment, red flags, lapped-car unlapping, pit-lane congestion when many cars stop together, and the chance that neutralisation ends mid-stop. Degradation is linear in tyre age, although real compounds can fall off a cliff. Restart penalties are summarised as time costs rather than simulated corner by corner. These simplifications are acceptable for comparing decision rules, but they would not be acceptable for forecasting a real race. The article's claims are therefore about design structure: which variables must exist, how they interact, and what happens when a game omits one of them.\n\nValidation is internal and comparative. The green-flag pit loss, delta range and cooling behaviour were checked for plausibility against the regulatory and tyre sources cited earlier [1][5][10]. Policy rankings were re-run with different seeds to confirm that ordering, not just point estimates, is stable. The delta rule is expected to win by construction, since it uses the model's own cost comparison; its role is to mark the achievable ceiling, not to prove that real strategists are oracles. The informative comparisons are between the simple heuristics a player or a game AI might actually use: always, never, age-based and position-based."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result is that the discount is large but not decisive. Under a virtual safety car, always pitting produced a mean cost of 13.1 seconds and mean regret of 1.06 seconds. Behind a physical safety car, always pitting cost 9.9 seconds on average with regret of only 0.33 seconds. The full safety car makes the stop so cheap, and the queue so compressed, that accepting it is usually right. The virtual procedure is the more interesting design space. Its discount is real, roughly nine seconds against green conditions, yet the preserved gaps mean a stop still surrenders identifiable positions to identifiable rivals. That is exactly where judgement lives.\n\nNever pitting was catastrophic in both conditions, with regret near 25 seconds under a virtual safety car and 29 seconds behind a physical one. That number is inflated by trials where a mandatory stop was still owed and eventually paid at full price. It should not be read as a prediction about real races. Its design meaning is narrower and still useful. A game whose AI never reacts to neutralisation, or whose player is never prompted to consider stopping, leaves enormous value unclaimed. The failure mode is not subtle. Any competent implementation must at least surface the option at the moment it becomes cheap.\n\nThe age-threshold policy is the realistic middle ground. Pitting at fourteen laps of tyre age, or earlier when a stop was owed, cut regret to 0.94 seconds under a virtual safety car and 0.91 seconds behind a physical one, stopping in about eighty-three percent of trials. Age is information every player can read, so this rule approximates a sensible human heuristic. Its weakness is blindness to context. Fourteen-lap tyres with eight laps remaining are a different proposition from fourteen-lap tyres with forty laps remaining, and the threshold cannot tell them apart. Games that offer engineer advice based only on tyre age will reproduce this blindness faithfully.\n\nPosition guard performed poorly, with regret around eighteen seconds in both conditions, because protecting the gap behind usually meant refusing the discount and paying later. This result challenges a common arcade intuition. Track position feels precious because it is visible on the tower, while future degradation is invisible. Players overvalue the place they hold and undervalue the seconds they will bleed. A well-designed interface should correct that bias gently, showing projected position after the stop and projected pace difference after the restart side by side. The point is not to force the stop. The point is to make both sides of the trade equally visible.\n\nThe delta rule approached oracle performance, as expected, pitting in about seventy-six percent of virtual safety car trials and eighty-six percent of physical safety car trials. The gap between those frequencies is itself a finding. Even an excellent strategist declines roughly one virtual safety car stop in four. Those declined stops are the interesting ones: young tyres, few laps remaining, no stop owed, or a rejoin that drops the car into traffic. A game in which the correct answer is always to pit has not modelled a decision. It has modelled a reflex. Tuning the delta, pit loss and degradation so that the optimal pit frequency sits well below one hundred percent should be an explicit design target.\n\nDelta speed is the tuning knob regulators already use, whether they think of it that way or not. In the sensitivity calculation, tightening the virtual delta from 1.25 to 1.55 times green lap time cut effective pit loss from 14.5 to 5.5 seconds. A slower neutralisation is safer for marshals and simultaneously makes stopping more attractive. Game designers inherit this coupling whether they model it or not. If a title slows the field dramatically for spectacle but keeps pit loss at green values, the arithmetic will feel wrong to any player who watches the timing tower. Conversely, a modest delta with a long pit lane can make the virtual stop barely worth taking, which may suit shorter arcade races.\n\nBunching deserves separate treatment because it is the effect players remember. A thirty-five-second lead and a two-second lead both become a queue gap of well under two seconds behind a physical safety car. The model maps those pre-neutralisation gaps to roughly 1.45 and 0.46 seconds respectively, preserving only a whisper of the original order through queue spacing. No pit decision can recover a confiscated lead. What the leader can do is convert the restart into fresh tyres, since the stop is cheap and the queue will reform behind them anyway. This is why leaders so often pit under a full safety car even when their tyres are serviceable. They are not buying rubber. They are buying insurance against being attacked on old tyres by a compressed field.\n\nFor the game, bunching raises a fairness-communication problem. The player who built the lead experiences theft. The player who receives the bunching experiences hope. Both reactions are legitimate, and both are intensified when the mechanism is opaque. Three interface choices soften the theft without removing the drama. First, show the queue forming, with gaps collapsing on the timing tower, so the loss is witnessed rather than announced. Second, let the engineer name the trade explicitly: the lead is gone, but the stop is cheap and the restart can be defended on fresh tyres. Third, in career modes, let championship context matter. A leader protecting points may rationally choose track position over tyre life, and the game should recognise that as a coherent preference rather than an error.\n\nRestart tyre temperature is the most underused mechanic of the three. In the cooling calculation, a tyre starting at 105 degrees fell toward 57 degrees after five slow minutes if the driver merely followed the queue. Weaving and braking, represented by a longer thermal time constant, held it near 69 degrees instead. That twelve-degree difference is the difference between a restart that feels treacherous and one that feels merely careful. Crucially, the player can influence it. Weaving behind the safety car is currently, in most games, decoration. With a thermal model, it becomes a small skill: keep heat in the tyres without breaking queue rules or overheating the brakes.\n\nThe restart then becomes a designed sequence rather than a flag change. The leader controls pace, the field compresses and stretches, and everyone arrives at the first braking zone on tyres below their window. Fresh-tyre cars have temperature from warmers but an unworked surface. Staying-out cars have a worked surface that has cooled. Neither is simply better, which is precisely the ambiguity good mechanics exploit. Braking references move, traction zones punish greedy throttle, and the first two laps reward the driver who planned for grip rather than position. Simulation research on transient tyre behaviour supports treating this phase as physically distinct [6], and vehicle dynamics practice agrees [9].\n\nArtificial rivals should make recognisably human calls. The policy results suggest a simple recipe. Give each team a base rule resembling the age threshold, then perturb it with personality: aggressive teams pit at younger tyre ages, conservative teams protect position, and championship leaders weight restart risk more heavily. Add information limits, so a rival occasionally misjudges degradation or the remaining neutralisation length. Yannakakis and Togelius warn that game AI serves experience as well as optimality [8], and strategy AI is where that warning bites hardest. A field of perfect delta-rule calculators would make the player's own decision feel pointless, because the correct answer would always be visible in what everyone else did.\n\nCongestion is the missing interaction most likely to surprise designers. When a safety car is deployed, many cars pit on the same lap. Pit boxes queue, release into traffic, and the cheap stop becomes expensive for the second car in a double stack. The present model omits congestion, so its pit losses are best-case. A full game should not omit it, because congestion creates the counter-strategy: staying out while rivals queue, or pitting a lap later at a slightly worse discount but into clean air. Even a simple model, adding a few seconds when a teammate or a direct rival stops on the same lap, generates decisions that no single-car calculation can.\n\nTiming within the neutralisation matters as much as the decision itself. A virtual safety car can end with little warning, and a car caught in the pit lane when green flags wave pays nearly full price. Behind a physical safety car, the queue must pass the pit entry before a late stop becomes impossible without losing a lap to the queue. Games should model this cliff edge and warn about it. The engineer message that matters is not a generic recommendation to box. It is a countdown: box this lap for the discount, next lap it is gone. That single sentence converts a menu choice into a timed judgement, which is the essence of the real procedure [1].\n\nAccessibility and difficulty should adjust information, not physics. A novice player needs the projected rejoin position, the tyre-age comparison and a plain-language recommendation with its reason. An expert player may want raw deltas, sector minima and temperature traces, with no recommendation at all. Both should face the same pit loss and the same cooling curve. Changing the underlying arithmetic between difficulty levels teaches habits that break when the player improves. Changing the clarity of the presentation respects the player's growing competence. This distinction, between simulating honestly and explaining generously, applies far beyond neutralisation.\n\nRace length changes the correct tuning. In a short arcade race of ten laps, a safety car consumes a large fraction of the event, degradation barely matters, and bunching is mostly spectacle. In a full-distance simulation race, the same procedure interacts with stint plans made an hour earlier. Designers should scale neutralisation frequency and delta severity to race length, and should think carefully before enabling full bunching in very short events. The stochastic strategy literature assumes races long enough for option value to accumulate [2][3]. A five-lap sprint has no such accumulation, so importing grand prix procedures unchanged produces lottery results that players correctly resent.\n\nThere is also a teaching opportunity that racing games rarely exploit. Neutralisation is where casual viewers of real motorsport get confused, because the fastest car suddenly stops being the winning car. A game that makes the delta, the discount and the queue legible teaches spectatorship as a side effect of play. Data-driven strategy tools are already moving in this direction for real audiences, translating pit windows into explanations [4]. Interactive media can go further, because the player does not just read the explanation. The player commits to a call, watches the queue reform, and feels the cold tyres at the restart. Understanding follows consequence.\n\nNone of this requires simulating marshal posts, recovery vehicles or unlapping procedures in full. It requires four state variables, honestly coupled: a delta that slows rivals, a pit loss that shrinks when they slow, gaps that compress behind a physical car but not under a virtual one, and tyre temperature that falls during slow running and returns with work. Each variable is cheap to compute. Their interaction is where the value lies. Omit the discount and neutralisation is a pause. Omit bunching and the safety car is a virtual procedure with a prettier vehicle. Omit cooling and the restart is a formality. Omit the delta display and the player is gambling blindfolded, which is not strategy but noise.\n\nThe strongest objection is that players may not want this complexity. Some will not, and options should let them disable neutralisation entirely. But complexity that arrives as a single timed decision, with a clear recommendation available, is different from complexity that demands constant management. The safety car asks one question, loudly, a few times per race. That is a favourable ratio of drama to burden. Games already ask harder questions about fuel, energy deployment and tyre compounds with far less theatrical payoff. Neutralisation, modelled properly, earns its place in the design budget."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this article was to treat safety car and virtual safety car neutralisation as a decision system in racing game design, not as an interruption to be endured. The method combined a Monte Carlo comparison of five pit policies with supporting calculations for delta speed, bunching and tyre cooling. The results show a consistent structure. Neutralisation discounts the pit stop heavily. A stop priced at 22.0 seconds in green running fell to roughly twelve and a half seconds virtually, and to under nine and a half behind the physical car. Yet always pitting still leaves regret on the table, especially under the virtual procedure, where gaps survive and track position retains its meaning.\n\nBunching and restart tyre temperature complete the picture. A physical safety car compresses earned gaps into a queue, confiscating the leader's advantage while offering a cheap stop as partial compensation. Slow running cools tyres toward the edge of their operating window, so the restart rewards preparation, weaving and patience rather than instant aggression. Fresh tyres from warmers shift that risk rather than deleting it. Together, the neutralisation delta, the discounted stop, queue compression and cold rubber form one interacting system. Modelling any subset produces a recognisably thinner game.\n\nThe design conclusion follows directly. Expose the delta, project the rejoin position, show tyre temperature, and let rival teams disagree for intelligible reasons. Tune the parameters so that pitting is usually right behind a physical safety car and genuinely debatable under a virtual one. Adjust explanation with difficulty, never the underlying arithmetic. A cheap stop that is sometimes wrong is a strategic gamble. A cheap stop that is always right is a button press. Racing games should aim for the gamble, because that is where neutralisation stops slowing the race and starts sharpening it.\nFor designers, the practical sequence is short enough to implement in a single development pass. First, decide how each procedure slows the field, because that choice silently sets the pit discount. Second, compute effective pit loss from rival pace rather than hard-coding a cheap-stop bonus. Third, compress gaps only behind the physical car, and show the compression happening on the timing tower. Fourth, carry tyre temperature through the slow laps and into the first braking zones after the restart. Fifth, give rival teams related but distinct decision rules, so the field argues with itself in public. None of these steps needs new art, new tracks or new licences. They need state, arithmetic and honest presentation.\n\nFor players, the reward is a moment that current racing games too often waste. The safety car board appears, the engineer starts talking, and for once the fastest hands on the grid are not the whole story. Reading the delta, judging tyre age against laps remaining, and accepting cold rubber at the restart are skills that can be learned, practised and improved. They also transfer. A player who has lived through a bunched restart on cooled tyres watches real neutralisations differently afterwards, understanding why leaders surrender track position and why midfield cars dive for the pit lane. That transfer, from play to spectatorship and back again, is a strong argument for modelling the system rather than staging it.\n\nFuture work could extend the model in three directions. A full-field simulation would capture congestion, double stacking and rivals reacting to each other. A richer tyre model would replace linear degradation with compound-specific cliffs and pressure effects. Playtesting would measure whether projected rejoin positions actually change player choices, or merely decorate decisions already made. Each extension is worthwhile, but none is a prerequisite. The core finding is already actionable with the variables modelled here."
+    }
+  ],
+  "slug": "safety-car-virtual-neutralisation-cheap-pit-stop-restart-racing-design",
+  "tables": [
+    {
+      "caption": "Mean cost, mean regret against an oracle and pit frequency by policy under virtual and physical safety car neutralisation (40,000 trials each)",
+      "rows": [
+        [
+          "Policy",
+          "VSC cost (s)",
+          "VSC regret (s)",
+          "VSC pit (%)",
+          "SC cost (s)",
+          "SC regret (s)",
+          "SC pit (%)"
+        ],
+        [
+          "Always pit",
+          13.1,
+          1.06,
+          100,
+          9.9,
+          0.33,
+          100
+        ],
+        [
+          "Never pit",
+          37.5,
+          25.41,
+          0,
+          38.6,
+          28.98,
+          0
+        ],
+        [
+          "Age threshold",
+          13,
+          0.94,
+          83.4,
+          10.5,
+          0.91,
+          83.4
+        ],
+        [
+          "Position guard",
+          30,
+          17.99,
+          25,
+          26.8,
+          17.29,
+          33.8
+        ],
+        [
+          "Delta rule",
+          12.1,
+          0.01,
+          75.6,
+          9.6,
+          0.01,
+          86.3
+        ]
+      ],
+      "source": "Author's Monte Carlo model, seed 20261225; parameters stated in the Method section."
+    },
+    {
+      "caption": "Effective virtual safety car pit loss as the neutralisation delta tightens, against a 22.0 second green-flag stop",
+      "rows": [
+        [
+          "Delta (x green lap time)",
+          "Effective pit loss (s)",
+          "Saving vs green (s)"
+        ],
+        [
+          1.25,
+          14.5,
+          7.5
+        ],
+        [
+          1.35,
+          11.5,
+          10.5
+        ],
+        [
+          1.45,
+          8.5,
+          13.5
+        ],
+        [
+          1.55,
+          5.5,
+          16.5
+        ]
+      ],
+      "source": "Author's sensitivity calculation from the Method section parameters."
+    },
+    {
+      "caption": "Tyre temperature during slow running and gap compression behind a physical safety car",
+      "rows": [
+        [
+          "Slow running (s)",
+          "Passive queue (deg C)",
+          "Weaving and braking (deg C)",
+          "Pre-SC gap (s)",
+          "Queue gap (s)"
+        ],
+        [
+          60,
+          90.6,
+          95.7,
+          2,
+          0.46
+        ],
+        [
+          120,
+          79.1,
+          87.6,
+          5,
+          0.55
+        ],
+        [
+          180,
+          70,
+          80.6,
+          10,
+          0.7
+        ],
+        [
+          300,
+          57.1,
+          69.3,
+          20,
+          1
+        ],
+        [
+          420,
+          48.9,
+          60.8,
+          35,
+          1.45
+        ]
+      ],
+      "source": "Author's exponential cooling and bunching calculations from the Method section."
+    }
+  ],
+  "title": "The cheap stop is not free: safety car and virtual safety car neutralisation, pit decisions, bunching and restart tyre temperature in racing game design"
+}

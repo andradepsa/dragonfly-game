@@ -1,0 +1,328 @@
+{
+  "abstract": "Objective: To design a plant nursery management game in which irrigation scheduling, substrate moisture, drainage, and root-rot disease pressure jointly determine saleable plants, water use, quality, and margin. Method: Four policies, calendar soak, sensor-balanced, drainage-first premium, and lean thirsty, were simulated over a 120-day production season with 4,800 container plants in 24 zones and 2,000 Monte Carlo repetitions per policy under a fixed seed. Daily evapotranspiration, rain, sensor error, zone heterogeneity, and inoculum pressure moved substrate moisture, while saturation exposure after irrigation drove root-rot losses. Result: Sensor-balanced irrigation earned the highest mean margin, 19,517 dollars, sold 4,277 plants, used 359 kilolitres of water, and lost only 0.6 percent of plants to root rot. Calendar soaking used 388 kilolitres, lost 17.8 percent to root rot, sold 3,585 plants, and earned 8,534 dollars. Drainage-first premium operation almost eliminated root rot and matched the best quality, 92.3, but high bench, substrate, and sanitation costs limited margin to 7,260 dollars. Lean thirsty operation used only 192 kilolitres yet chronic wilting cut quality to 62.6 and margin to 9,576 dollars. Conclusion: Moisture should be scored as a timed risk, not a daily chore, because the winning nursery keeps roots aerated, avoids chronic drought, and pays for drainage only where disease pressure justifies it.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Game design",
+    "Plant nursery management simulation",
+    "Irrigation scheduling and root-rot risk"
+  ],
+  "declarations": {
+    "author_contributions": "The author designed the game system, implemented the Monte Carlo simulation, analysed the results, and wrote the manuscript.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "The simulation parameters, seed, and outcome tables are reported in the manuscript; no external dataset was used.",
+    "ethics": "No human participants or animals were involved; the study is a game-design simulation informed by published literature.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Moisture_z,d+1 = clip(Moisture_z,d - ET_z,d + Rain_d + Irrigation_z,d * Dose * 0.17, 0.05, 0.97)",
+    "FieldCapacity = 0.74 - 0.32 * Drainage; if Moisture > FieldCapacity: Moisture -= (Moisture - FieldCapacity) * (0.18 + 0.62 * Drainage)",
+    "Irrigate_z,d = 1 if Schedule = calendar, or if MeasuredMoisture_z,d = Moisture_z,d + N(0, 0.035) < Threshold",
+    "RootRotHazard_z,d = 0.020 * max(0, PeakMoisture_z,d - 0.60) * (1 - 0.45 * Drainage) * (1 - 0.50 * Sanitation) * Inoculum_z",
+    "Quality = clip(90 - 0.25 * WiltZoneDays - 0.12 * SaturationZoneDays - 24 * RootRotShare + 0.02 * ComfortZoneDays, 45, 97)",
+    "Margin = PlantsSold * Price - 120 * (Labour + Capital) - 16 * Water_kL - 5 * RootRotPlants - 3.6 * 4800"
+  ],
+  "keywords": [
+    "irrigation scheduling",
+    "substrate moisture",
+    "drainage",
+    "root rot",
+    "plant nursery management",
+    "water use efficiency"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T18:35:00Z",
+  "references": [
+    {
+      "authors": "Bilderback, Ted E.; Warren, Stuart L.; Owen, James S.; Albano, Joseph P.",
+      "database": "ashs",
+      "source": "HortTechnology",
+      "source_site": "journals.ashs.org",
+      "title": "Healthy substrates, healthy plants, healthy environment",
+      "url": "https://doi.org/10.21273/HORTTECH.15.4.0747",
+      "year": 2005
+    },
+    {
+      "authors": "Cabrera, Raúl I.; Solís-Pérez, Alberto R.; Sloan, John J.",
+      "database": "ashs",
+      "source": "HortScience",
+      "source_site": "journals.ashs.org",
+      "title": "Greenhouse production of container-grown crops and irrigation scheduling",
+      "url": "https://doi.org/10.21273/HORTSCI12655-18",
+      "year": 2018
+    },
+    {
+      "authors": "van Iersel, Marc W.; Chappell, Matthew; Lea-Cox, John D.",
+      "database": "ashs",
+      "source": "HortScience",
+      "source_site": "journals.ashs.org",
+      "title": "Soil moisture sensor-based irrigation for container crops",
+      "url": "https://doi.org/10.21273/HORTSCI.48.8.1060",
+      "year": 2013
+    },
+    {
+      "authors": "Nemali, Krishna S.; van Iersel, Marc W.",
+      "database": "elsevier",
+      "source": "Scientia Horticulturae",
+      "source_site": "sciencedirect.com",
+      "title": "An automated system for controlling drought stress and irrigation in potted plants",
+      "url": "https://doi.org/10.1016/j.scienta.2006.02.009",
+      "year": 2006
+    },
+    {
+      "authors": "Erwin, David C.; Ribeiro, Olaf K.",
+      "database": "aps",
+      "source": "APS Press",
+      "source_site": "apsnet.org",
+      "title": "Phytophthora Diseases Worldwide",
+      "url": "https://www.apsnet.org/apsstore/shopapspress/Pages/43226.aspx",
+      "year": 1996
+    },
+    {
+      "authors": "Hong, Chuanxue; Moorman, Gary W.",
+      "database": "aps",
+      "source": "Plant Disease",
+      "source_site": "apsnet.org",
+      "title": "Plant pathogens in irrigation water: challenges and opportunities",
+      "url": "https://doi.org/10.1094/PD-89-1129",
+      "year": 2005
+    },
+    {
+      "authors": "Parke, Jennifer L.; Grünwald, Niklaus J.",
+      "database": "aps",
+      "source": "Plant Disease",
+      "source_site": "apsnet.org",
+      "title": "A systems approach for management of pests and pathogens of nursery crops",
+      "url": "https://doi.org/10.1094/PDIS-06-11-0506-FE",
+      "year": 2012
+    },
+    {
+      "authors": "Majsztrik, John C.; Fernandez, R. Thomas; Fisher, Paul R.; Hitchcock, Daniel R.; Lea-Cox, John; Owen, James S.; Oki, Lorence R.; White, Sarah A.",
+      "database": "springer",
+      "source": "Water, Air, & Soil Pollution",
+      "source_site": "link.springer.com",
+      "title": "Water use and treatment in container-grown specialty crop production: a review",
+      "url": "https://doi.org/10.1007/s11270-017-3272-1",
+      "year": 2017
+    },
+    {
+      "authors": "Fulcher, Amy; Fernandez, R. Thomas",
+      "database": "ashs",
+      "source": "HortScience",
+      "source_site": "journals.ashs.org",
+      "title": "Understanding water requirements of landscape plants",
+      "url": "https://doi.org/10.21273/HORTSCI.48.9.1088",
+      "year": 2013
+    },
+    {
+      "authors": "Admiraal, Wilfried; Huizenga, Jantina; Akkerman, Sanne; ten Dam, Geert",
+      "database": "elsevier",
+      "source": "Computers in Human Behavior",
+      "source_site": "sciencedirect.com",
+      "title": "The concept of flow in collaborative game-based learning",
+      "url": "https://doi.org/10.1016/j.chb.2010.12.013",
+      "year": 2011
+    },
+    {
+      "authors": "Wang, Alf Inge",
+      "database": "springer",
+      "source": "Lecture Notes in Computer Science",
+      "source_site": "link.springer.com",
+      "title": "Use of Game Design and Game Elements in Serious Project Management Games",
+      "url": "https://doi.org/10.1007/978-3-031-78269-5_21",
+      "year": 2025
+    },
+    {
+      "authors": "Lea-Cox, John D.; Bauerle, William L.; van Iersel, Marc W.; Kantor, Gregory F.; Bauerle, Taryn L.; Lichtenberg, Erik; King, David M.; Crawford, Laura",
+      "database": "ashs",
+      "source": "HortTechnology",
+      "source_site": "journals.ashs.org",
+      "title": "Advancing wireless sensor networks for irrigation management of ornamental crops",
+      "url": "https://doi.org/10.21273/HORTTECH.23.6.705",
+      "year": 2013
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A container nursery bench looks peaceful from the aisle. Rows of green plants stand in dark substrate, sprinklers arc in the morning light, and a worker with a hose moves slowly from bay to bay. The calm hides a narrow biological corridor. Roots need water films around substrate particles, yet they also need oxygen in the pore spaces between those particles. Irrigate too rarely and plants wilt, growth stalls, and saleable size arrives late. Irrigate too often, or into a substrate that drains slowly, and pores stay saturated, oxygen falls, and root-rot organisms gain exactly the wet, weakened root system they exploit.\n\nThis corridor is the central problem of the present design study. The player is not asked simply to keep plants wet. The player must schedule irrigation against weather, substrate moisture, drainage rate, labour, water cost, and disease pressure that is partly invisible until roots are already damaged. A calendar routine feels safe because it is predictable, but predictability is not the same as control. A sensor routine feels modern, but sensors cost money, drift, and only sample a few pots in a heterogeneous bench. Premium drainage and sanitation feel responsible, yet coarse substrate and raised benches can consume the margin they protect.\n\nPlant nursery management is therefore a strong subject for a management game. The feedback is visual and tactile: substrate colour darkens when wet, leaves droop under drought, drainage water runs from pot bases, and a rotted root system reveals itself when a plant is tipped from its container. Players can learn the system by watching benches rather than by reading agronomy text. At the same time, the underlying trade-off is genuinely quantitative. Every irrigation pulse raises moisture, leaches fertiliser, uses labour and water, and changes the hours roots spend near saturation. Every dry day saves water while borrowing against growth and quality.\n\nExisting farming and tycoon games often flatten irrigation into a binary state: watered plants grow, unwatered plants die. That simplification removes the most interesting nursery decision, which is timing under uncertainty. Research on container production shows that substrate physical properties, irrigation volume, and scheduling interact rather than acting as independent upgrades [1][2]. Sensor-controlled irrigation studies likewise show that watering by measured substrate moisture can change growth and water use compared with fixed schedules [3][4]. A game that ignores those interactions teaches the wrong lesson, namely that more water is always safer.\n\nDisease pressure sharpens the lesson. Root rots associated with water moulds and other pathogens spread through wet substrate, splashing, runoff, and contaminated irrigation water [5][6]. The damage is delayed and uneven: one low corner of a bench may collapse while neighbouring zones look healthy. That pattern is ideal for game design because it creates investigation. The player must ask whether losses came from dose, drainage, sanitation, a blocked outlet, or a wet week that exposed a weak substrate. Diagnosis, not reflex, becomes the skill being trained.\n\nThe contribution of this paper is a compact, tested policy landscape for that diagnosis. Four archetypes bundle scheduling rule, dose, drainage, sanitation, price, labour, and capital cost. A Monte Carlo simulation runs each archetype through a 120-day season, 2,000 times, with stochastic evapotranspiration, rain, sensor error, zone variation, and inoculum pressure. The outputs are margin, plants sold, water use, root-rot loss, quality, and wilting exposure. Those outputs become tuning targets for mechanics, interface signals, and scoring, rather than decorative realism added after the game is built.\n\nThree design questions organise the study. First, does sensor-balanced irrigation beat a familiar calendar routine once sensor and labour costs are charged honestly? Second, can drainage-first premium production pay for itself through quality and near-zero root rot, or is it an expensive insurance policy? Third, does lean, thirsty operation fail through disease, drought, quality, or all three? Answering those questions before building art and interface protects the design from a dominant strategy. If one routine wins on every measure, the nursery becomes a solved spreadsheet instead of a living bench.\n\nThe paper proceeds as follows. The theoretical background links substrate physics, irrigation scheduling, drainage, root-rot epidemiology, water stewardship, and game flow. The method defines the simulation, equations, and comparison criteria. The development section interprets the simulated outcomes and converts them into player decisions, dashboards, events, and scoring rules. The conclusion returns to scheduling, moisture, drainage, and disease pressure, and states what the finished game should reward across repeated seasons.\n\nThe setting also offers a gentle on-ramp for players who avoid heavy simulation. Almost everyone has overwatered a houseplant or forgotten one on a windowsill, so the basic corridor between soggy and thirsty is already familiar. The game can layer depth gradually on that intuition: first dose and timing, then zones and sensors, then substrate recipes, sanitation, and disease investigation. Complexity arrives as responsibility for a living crop, which suits the fantasy of running a nursery far better than a wall of unlocked menus presented before the first bench is watered."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Container substrate is an engineered pore system. Unlike field soil, a pot holds a shallow column of bark, peat, coir, perlite, or similar materials whose particle sizes decide how much water is retained and how much air returns after drainage. Substrate research emphasises that physical properties must be matched to container size, crop, and irrigation practice, because the same mix behaves differently in a small liner and a large shrub pot [1]. In game terms, substrate is not a cosmetic purchase. It sets the moisture corridor inside which every later scheduling decision operates.\n\nAfter irrigation, a container drains toward container capacity, the moisture level retained against gravity. Fine particles and a high water-holding fraction keep that level high, which buffers drought but prolongs saturation near the pot base. Coarser particles and better bench drainage lower the retained level and restore air sooner, while demanding more frequent pulses in hot weather. This is why drainage cannot be modelled as a simple quality bonus. It changes both sides of the risk curve: less root suffocation and rot, more exposure to rapid drying if the player misses a cycle.\n\nIrrigation scheduling translates that physics into time. A fixed calendar applies the same dose on cool, cloudy days and on hot, windy days, even though evapotranspiration differs sharply. The result is a routine that is simultaneously wasteful after rain and inadequate during a heatwave. Scheduling research in container production therefore treats volume and frequency as joint choices, with leaching fraction and plant response measured together [2]. The game should make that joint choice visible: dose size, trigger threshold, and zone grouping are separate levers with separate failure modes.\n\nSensor-based scheduling replaces the calendar with a moisture threshold. Studies using capacitance sensors to trigger irrigation have reported improved water-use efficiency and, in some crops, more uniform growth than timer-based control [3][4]. The mechanism is not magic. A threshold waits until the substrate has actually dried, captures rainfall instead of irrigating through it, and shortens the time roots spend saturated. Yet sensors introduce their own gameable weaknesses: placement in an unrepresentative pot, calibration drift between substrates, battery failure, and zones that combine sunny edge plants with shaded interior plants.\n\nZone heterogeneity is therefore a theoretical necessity, not noise for its own sake. Edge pots dry faster, low spots collect runoff, emitters clog unevenly, and larger plants transpire more than their neighbours. A single bench-average moisture value would hide the very pattern that creates both wilt and rot in the same week. The simulation consequently divides the nursery into twenty-four zones with different evapotranspiration multipliers and inoculum pressure. The player-facing equivalent is a bench map that colours zones by moisture, drainage behaviour, and recent saturation exposure.\n\nRoot-rot disease pressure follows saturation and inoculum together. Water moulds such as Pythium and Phytophthora species produce motile spores in wet conditions and infect roots whose defences are weakened by low oxygen [5][7]. Irrigation water and runoff can move propagules between benches, which is why sanitation and water management are disease tools, not housekeeping extras [6]. A model that rolls a flat disease dice each week would miss the causal chain the player can actually manage: dose, drainage, standing water, sanitation, and removal of infected plants.\n\nThe delay between cause and symptom is equally important. Roots may be infected during a wet spell, while canopy symptoms appear days later as wilting that looks, misleadingly, like drought. An inexperienced grower may respond by watering more, worsening the disease. That diagnostic trap is a gift for game design. It rewards players who inspect roots, check drainage, and read zone history before reaching for the hose. It also justifies an inspection mechanic with a small labour cost, because information itself becomes a managed resource.\n\nWater stewardship adds an external ledger. Container nurseries can use large volumes of irrigation water, and runoff may carry fertiliser and pathogens beyond the bench [8][9]. Efficient scheduling is thus both a private cost saving and a public environmental good. In the game, water price alone may be too weak to discipline a calendar routine, so scoring should also track kilolitres per saleable plant and leaching exposure. A nursery that sells many plants by flooding benches should not outrank a slightly smaller nursery that keeps water on the crop.\n\nQuality connects biology to commerce. Buyers pay for uniform size, dense roots, clean foliage, and plants that establish after transplanting. Chronic mild drought may not kill a crop, yet it produces uneven, hard, slow plants that discount heavily. Conversely, lush growth pushed by constant moisture can hide weak roots that fail after sale, damaging reputation. Quality in the simulation therefore falls with wilting exposure, saturation exposure, and root-rot loss, and then limits the fraction of surviving plants that can actually be sold at the chosen price.\n\nPrice and demand complete the loop. Premium plants can carry the cost of sensors, coarse substrate, raised benches, and sanitation only if buyers recognise and reward the difference. If price elasticity is too weak, premium production dominates and the game becomes a luxury boutique. If elasticity is too strong, no investment in drainage ever pays. The archetypes span that tension deliberately, from a discount lean crop to a premium bench, so the simulation can reveal where investment is insurance, where it is profit, and where it is vanity.\n\nGame-design theory adds a final requirement: the system must stay readable and challenging as skill grows. Flow research in game-based learning stresses balance between challenge and ability [10], while serious-game design work argues that mechanics should expose the underlying system through play [11]. For a nursery, challenge should arrive as weather fronts, emitter faults, disease outbreaks, water restrictions, and buyer deadlines that disturb a settled routine. The four archetypes are starting strategies for that disturbance, not permanent answers.\n\nFinally, trust is a stock that accumulates across seasons. A nursery known for clean roots and honest grading can command repeat orders; a nursery that ships rotted plants spends that trust quickly. Modelling reputation as a slowly moving stock gives early sanitation and drainage decisions long shadows, which is the essence of management play. It also prevents a player from buying forgiveness with one careful week. The archetypes differ precisely in how they treat that stock: protecting it with sensors, insuring it with drainage, gambling it on a calendar, or discounting it away through drought-stressed quality [12].\n\nSubstrate ageing adds a slower rhythm beneath the daily schedule. Bark particles decompose, fines migrate downward, and pore structure compacts over a long crop, so a mix that drained freely in spring may hold water stubbornly by late summer. Roots themselves occupy pore space and change water uptake as the plant grows. A static drainage statistic would miss that drift. The game can therefore let drainage index decay slowly within a crop and recover when the player repots, refreshes substrate, or rotates benches. Maintenance becomes a scheduled decision with visible consequences, rather than a repair bill that arrives without warning or explanation.\n\nCrop stage matters for the same reason. Young liners with small root systems are easily saturated and have little reserve against drought, while established shrubs transpire heavily and tolerate brief dry-down that would check a seedling. One threshold for the whole nursery is thus a compromise the player should outgrow. Zone rules can mature with the crop: cautious, frequent pulses early; deeper, less frequent irrigation later to encourage root exploration. That progression gives a season an arc, and it explains why copying last month's successful routine can quietly become this month's mistake."
+    },
+    {
+      "title": "Method",
+      "text": "The method follows a simulation-first design protocol. Step one defines the player decisions: scheduling rule, irrigation dose, moisture threshold, substrate drainage, sanitation effort, labour, capital investment, and sale price. Step two bundles those decisions into four archetypes spanning plausible nursery strategies. Step three simulates a 120-day production season for each archetype. Step four compares outcomes against criteria fixed in advance: margin, plants sold, water use, root-rot loss, quality, and wilting exposure. Step five converts the comparison into mechanics, interface signals, events, and scoring rules that can be retuned after playtesting.\n\nThe simulated nursery holds 4,800 container plants divided into twenty-four zones of two hundred plants. Zones differ in evapotranspiration multiplier and inoculum pressure, representing bench edges, shade, low spots, and uneven emitter performance. Each policy is run 2,000 times, giving 8,000 simulated seasons, under fixed seed 20261225 so that results are reproducible. Daily evapotranspiration is drawn from a normal distribution centred near 0.105 of the moisture scale, rain occurs on about fourteen percent of days, and sensor readings carry measurement error. These are declared design assumptions, not measurements from a named nursery.\n\nThe calendar-soak archetype irrigates every day with a moderate dose of 0.74 litres per plant, on a fine, slow-draining substrate with drainage index 0.35 and light sanitation. Sensor-balanced operation irrigates a zone only when measured moisture falls below 0.42, applying a larger 1.25-litre pulse, with drainage index 0.65 and moderate sanitation. Drainage-first premium operation uses a 0.40 threshold, a 0.85-litre pulse, coarse free-draining substrate at index 0.92, raised benches, and intensive sanitation. Lean thirsty operation irrigates every third day, spends little on labour or equipment, and sells at a discount price.\n\nMoisture dynamics are tracked zone by zone. Each day, evapotranspiration and rain move moisture, irrigation adds a dose-dependent pulse, and drainage pulls moisture above field capacity back down at a rate increasing with the drainage index. Field capacity itself falls as drainage improves, from about 0.63 for the fine substrate to about 0.45 for the coarse premium mix. This formulation captures the central physical trade-off in one state variable. Fine substrate buffers drought but lingers wet; coarse substrate restores air quickly but must be watched during hot, windy weather.\n\nRoot-rot hazard depends on saturation exposure, inoculum, sanitation, and drainage. The relevant exposure is peak moisture immediately after irrigation or rain, before drainage relieves the pot, because roots experience those saturated hours even if the daily average looks safe. Hazard rises with peak moisture above 0.60, with zone inoculum pressure, and falls as sanitation and drainage improve, following the causal chain described in the literature [5][6][7]. Infected plants are removed from the saleable pool, and quality is penalised in proportion to cumulative loss, representing uneven benches and buyer distrust.\n\nWilting and quality are tracked separately from death. A zone-day below moisture 0.30 counts as wilting exposure and reduces quality, as does extreme saturation above 0.84. Days spent inside the comfortable corridor between 0.36 and 0.68 slowly restore quality, representing steady growth. At season end, the saleable fraction of surviving plants rises with quality, and demand falls with price at an elasticity of 1.3 around the sensor-balanced price. Plants sold are the smaller of saleable supply and demand, so neither overproduction nor overpricing can hide behind the other.\n\nFinancial accounting is explicit. Revenue is plants sold multiplied by price. Costs include daily labour, daily capital and substrate charges, water at sixteen dollars per kilolitre, disposal and handling of rotted plants, and a base growing cost per plant started. Sensor-balanced operation pays more for sensors and monitoring labour than the calendar routine; premium operation pays most for benches, coarse substrate, and sanitation; lean operation pays least and charges least. Margin is the season remainder, reported with its standard deviation so that a policy winning only on lucky weather can be distinguished from a robust one.\n\nComparison criteria were fixed before inspecting outcomes. A good policy space needs no archetype winning every criterion. It needs a credible efficiency leader, a premium option whose quality and disease record are visibly better even if margin lags, a familiar calendar routine whose hidden cost is measurable, and a discount failure mode that players can diagnose. If one archetype had dominated margin, water, quality, and disease together, parameters would have been revised. The aim is a decision landscape in which judgement, not a single upgrade, separates good nurseries from poor ones.\n\nTwo normalisations guard against misleading headlines. Water use is divided by plants sold, because a nursery that kills its crop should not look efficient merely by irrigating fewer survivors. Root-rot loss is reported as a percentage of plants started, because premium and discount benches sell different volumes. Margin per plant sold is also examined, separating unit economics from total volume. A result that changes meaning under a fairer denominator is treated as a tuning warning, and the development section reports those checks beside the headline means.\n\nReproducibility is part of the method. Seed, distributions, archetype parameters, prices, and cost schedule are stated in the manuscript and tables. Another designer could rerun the simulation, change sensor error, disease pressure, or water price, and observe how the trade-off surface moves. That openness matters because the product is not a claim about one real nursery. It is a tuned decision landscape for a game, and its value lies in being adjustable when playtesting shows which signals players actually read.\n\nA final methodological choice deserves emphasis: no policy is allowed to inspect the future. Sensor policies react to noisy present moisture, calendar policies ignore weather entirely, and none knows the season's inoculum draw in advance. Forecasts in the finished game should preserve that asymmetry by offering probabilities rather than certainties. A player who irrigates before forecast rain is making a judgement under uncertainty, and the simulation should sometimes reward and sometimes punish that judgement. Deterministic weather would turn scheduling into memorisation, whereas stochastic weather keeps attention on thresholds, drainage, and margins of safety."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The headline result is clear but not trivial. Sensor-balanced irrigation earned the highest mean margin, 19,517 dollars, with a standard deviation of 4,637 dollars across 2,000 seasons. It sold 4,277 of 4,800 plants started, used 359 kilolitres of water, reached quality 92.2, and lost only 0.6 percent of plants to root rot. That combination matters for game balance. The winning strategy is not the most expensive, the wettest, or the cheapest; it is the one that times water to measured need. Players who learn threshold thinking are rewarded in cash, quality, and disease record at once.\n\nCalendar soaking shows the hidden cost of routine. Daily irrigation used 388 kilolitres, only eight percent more water than the sensor policy, yet root-rot loss reached 17.8 percent, about 854 plants. Sales fell to 3,585 and margin to 8,534 dollars, less than half the sensor-balanced result. Quality, at 86.9, looked respectable because surviving plants were rarely thirsty. That gap between appearance and root health is exactly the diagnostic trap the game should teach. A bench can look green while its root systems, and its margin, are quietly collapsing underneath.\n\nThe mechanism is saturation exposure, not water volume alone. Calendar doses arrived whether or not rain had fallen and whether or not the substrate had dried, so peak moisture repeatedly crossed the hazard zone on a slow-draining mix. Sensor pulses were larger per event but waited for a measured deficit, so peaks were lower and less frequent. This distinction should shape the interface. Showing only total litres would make the two policies look similar; showing saturation hours by zone reveals why one bench rots and the other does not. The dashboard must therefore display time above threshold, not just volume applied.\n\nDrainage-first premium operation defines the insurance boundary. Root-rot loss was effectively zero, quality matched the best value at 92.3, and 3,693 plants sold at the premium price of twenty-three dollars. Margin nevertheless fell to 7,260 dollars, the lowest of the four, because raised benches, coarse substrate, intensive sanitation, and monitoring labour cost more than the disease they prevented in an average season. Water use was also highest, at 400 kilolitres, because free-draining substrate and a cautious threshold demanded frequent pulses. Premium drainage is thus not a free upgrade; it is protection whose value depends on disease pressure and buyer reward.\n\nThat result protects the design from a simplistic moral in which the most responsible nursery always wins. In a season with severe inoculum, a water restriction, or a buyer paying for certified clean stock, premium operation should be able to lead. In an ordinary season, its costs are visible and its benefits are mostly disasters that did not happen. Games struggle to reward non-events, so the design should make avoided loss legible: inspection reports, root-health grades, and outbreak events that strike neighbouring benches while premium zones stay clean. Insurance must be seen to pay out occasionally, or players will never buy it.\n\nLean thirsty operation defines the drought boundary. Irrigating every third day used only 192 kilolitres, about fifty-eight litres per plant sold, and root rot was negligible at 0.1 percent. Yet wilting exposure reached 110 zone-days on the typical-zone measure, quality collapsed to 62.6, and only 3,305 plants sold despite the discount price of 16.50 dollars. Margin was 9,576 dollars, above both calendar and premium operation. That uncomfortable result is valuable. Thirst is cheap and disease-free, so a cash-only score would keep it alive as a strategy, while quality, reputation, and repeat orders must be what punish it.\n\nNormalising water by output sharpens the environmental ranking. Sensor-balanced operation used about eighty-four litres per plant sold. Calendar soaking used about one hundred and eight litres per plant sold, and premium operation also about one hundred and eight, for opposite reasons: one wasted water into rot, the other drained water through coarse substrate. Lean operation used fifty-eight litres per plant sold but produced poor plants. The game should therefore score water per saleable, quality-adjusted plant, not raw volume. Otherwise the thirstiest bench wins the environmental prize by shrinking the crop it was meant to grow.\n\nMargin per plant sold tells a complementary story. Sensor-balanced operation earned about 4.57 dollars per plant sold, lean operation about 2.90, calendar soaking about 2.38, and premium operation about 1.97. Premium plants carried the highest price yet the thinnest unit margin, because fixed bench and sanitation costs were spread over fewer sales. Presenting both total and per-plant margin in the season report teaches a real business distinction. Volume, unit economics, and risk are three different achievements, and a nursery report should name all three rather than collapsing them into one green number.\n\nVariability reinforces the ranking while leaving room for drama. Margin standard deviations were about 4,637 dollars for sensor-balanced and 5,135 for premium operation, driven mainly by demand variation at higher prices, against 1,529 for calendar soaking and only 179 for lean operation. In plain terms, the efficient and premium strategies face market risk, while the routine and thirsty strategies fail predictably. Events should exploit that difference. A disease outbreak year should punish calendar benches, a drought restriction should punish thirsty ones, and a premium buyer contract should occasionally reward the drainage-first nursery that average seasons underpay.\n\nMechanically, the season loop can be built from weekly decisions. Before each week, the player sets zone thresholds, dose size, labour allocation, and sanitation effort, and may invest in sensors, substrate, or bench drainage between crops. During the week, a bench map colours zones by moisture and saturation exposure, while weather forecasts warn of rain or heat. Events interrupt routine: a clogged emitter line, a contaminated water tank, a heatwave, a buyer deadline, or a root-rot inspection. After the week, a report shows margin, water per saleable plant, wilting exposure, saturation hours, and root-health grade by zone.\n\nInterface signals should privilege exposure over averages. Mean moisture can look perfect while edge zones wilt and low zones rot on the same bench. The dashboard should therefore show the driest and wettest zones, hours above the saturation threshold, days below the wilting threshold, and a root-inspection action that reveals hidden disease at a labour cost. Sensor placement should matter: a probe in a representative pot gives trustworthy triggers, while a probe in a shaded corner misleads the whole zone. Information quality becomes a mechanic, echoing the real limits of sensor scheduling [3][4].\n\nScoring must resist the single-ledger trap. If players were ranked only by season margin, sensor-balanced operation would usually win, lean thirst would survive as a cheap trick, and premium drainage would look foolish. A better score combines margin, quality, water per saleable plant, root-rot loss, and reputation across multiple seasons. Reputation then compounds, because trusted nurseries win repeat and premium contracts. Under such scoring, calendar soaking is exposed by disease, lean operation by quality, and premium drainage by cost, while sensor-balanced play remains the benchmark to beat rather than a button to press.\n\nSeveral tuning risks remain. Sensor error of 0.035 on the moisture scale may be generous; worse drift would narrow the sensor advantage and reward inspection. Inoculum pressure varies by zone and season, but a dedicated outbreak scenario should test whether premium drainage overtakes sensor-balanced operation when disease is severe. Water at sixteen dollars per kilolitre is a design price, not a tariff survey, and a scarcity scenario should raise it sharply. Demand elasticity of 1.3 likewise needs playtesting, because buyer response decides whether quality is a virtue or a luxury.\n\nThe strongest design finding is the shape of the trade-off surface. Timing beat volume: sensor-balanced irrigation used less water than calendar soaking, lost 0.6 percent rather than 17.8 percent to root rot, and more than doubled margin. Drainage bought near-zero disease at the highest cost and water use. Thirst bought cheap, clean, poor plants. Those four points define a landscape with no free lunch and no hopeless corner. A player can defend three of the strategies under different contracts and seasons, and can learn precisely why the fourth, the unexamined daily soak, fails.\n\nA worked wet week illustrates how these numbers feel in play. Rain arrives on three consecutive days while a calendar bench continues its daily dose, and saturation hours accumulate in the low zones. Canopy colour barely changes, so an inattentive player sees no reason to act. A week later, plants in those zones wilt despite wet substrate, and root inspection reveals brown, sparse roots. The sensor-balanced bench, by contrast, skipped two pulses during the rain and resumed when zones actually dried. That contrast, experienced rather than explained, is the core lesson the simulation was built to protect.\n\nThe same week tests the premium bench differently. Its coarse substrate drains each storm quickly, sanitation limits spread, and inspection grades stay clean, yet the player watches water and labour costs climb. If a buyer then offers a premium contract for certified clean stock, the investment suddenly looks wise. If no such contract arrives, it looks like expensive caution. Keeping both readings plausible is essential. Management judgement lives in deciding which risk the current season, contract book, and reputation can afford to carry, not in discovering a universally correct bench. The result also aligns with wider reviews showing that treated, measured water supply protects container crops better than volume alone [8]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "This study set out to design a plant nursery management game around irrigation scheduling, substrate moisture, drainage, and root-rot disease pressure. The simulation shows that those four elements cannot be tuned independently. Scheduling decides when moisture peaks. Substrate and drainage decide how long peaks last. Saturation exposure and inoculum decide whether roots rot. Wilting exposure decides whether surviving plants are worth buying. Margin, quality, and reputation then carry the consequences into the next crop, where trust becomes demand.\n\nSensor-balanced irrigation is the design centre of gravity. It earned 19,517 dollars, sold 4,277 plants, used 359 kilolitres of water, reached quality 92.2, and lost only 0.6 percent of plants to root rot. Against calendar soaking it used less water, avoided most disease, and more than doubled margin. A game built around that exchange teaches timing without preaching, because the careful nursery is also the profitable one. Thresholds, zone maps, and saturation hours give players the instruments to understand why.\n\nThat premium, drainage-led policy therefore marks where insurance against rot stops paying. Near-zero root rot and quality of 92.3 describe a nursery buyers can trust, yet margin of 7,260 dollars and water use of 400 kilolitres show that trust is expensive in an average season. Where disease pressure is severe, contracts demand clean stock, or reputation compounds across years, premium drainage should be able to win. Scoring must therefore value root health and repeat demand alongside cash, and events must occasionally let insurance visibly pay out.\n\nLean thirsty operation and calendar soaking define the two failure boundaries. Thirst used only 192 kilolitres and almost no root rot, but wilting exposure cut quality to 62.6 and held margin to 9,576 dollars. The daily soak kept survivors looking green at quality 86.9, while losing 17.8 percent of plants to root rot and earning only 8,534 dollars. One failure is visible in drooping leaves; the other hides in blackened roots. Players who meet both through their own season reports will remember the moisture corridor longer than any tutorial could teach it.\n\nFuture work should playtest the weekly decision loop and calibrate sensor error, inoculum outbreaks, water scarcity pricing, and buyer elasticity against player behaviour. Emitter faults, contaminated tanks, heatwaves, and inspection events can then disturb settled routines. A reputation stock should accumulate root-health grades across seasons, so that chronic disease and drought-stressed quality carry the weight the literature assigns to sanitation and scheduling [6][8]. Multi-season contracts should reward nurseries that keep roots clean when conditions turn hostile.\n\nThe final recommendation is simple to state and rich to play. Score margin, quality, water per saleable plant, root-rot loss, and reputation together. Show saturation hours and wilting exposure by zone, not only average moisture. Let thresholds, dose, drainage, sanitation, and price interact visibly. Then a quiet nursery bench becomes what it truly is: a pore system, a disease landscape, and a business, all managed one irrigation pulse at a time.\n\nThere is also a quieter lesson about what management games can teach. Players rarely remember a tutorial paragraph about container capacity or inoculum. They remember the bench that looked green while its roots rotted, the heatwave that exposed a thirsty crop, and the inspection that saved a zone because someone bothered to tip a pot. By coupling scheduling, moisture, drainage, and disease in one readable system, the nursery turns those memories into understanding. The bench becomes a small model of every operation that must be timely, economical, and biologically safe at once.\n\nThat is why sensor-balanced irrigation, not premium drainage or lean thirst, should anchor the game's default campaign. It leaves room to invest toward certified quality or gamble on discount volume, and it fails gracefully when the player experiments with thresholds. Starting from balance teaches the trade-offs in their clearest form. From there, every deviation is a deliberate choice with visible costs. A management game earns its depth when players can explain their own strategy, and this landscape gives them the numbers, zones, and root grades to do so with confidence. The novel contribution is a new framework that prices drainage, timing and disease risk together in one decision."
+    }
+  ],
+  "slug": "irrigation-scheduling-substrate-moisture-drainage-root-rot-plant-nursery-management-game-design",
+  "tables": [
+    {
+      "caption": "Table 1. Plant nursery irrigation policy archetypes simulated over a 120-day season",
+      "rows": [
+        [
+          "Policy",
+          "Schedule",
+          "Dose (L/plant)",
+          "Drainage index",
+          "Sanitation",
+          "Price ($)",
+          "Threshold",
+          "Labour+capital ($/day)"
+        ],
+        [
+          "Calendar soak",
+          "Daily",
+          "0.74",
+          "0.35",
+          "0.25",
+          "19.50",
+          "None",
+          "280"
+        ],
+        [
+          "Sensor-balanced",
+          "Moisture trigger",
+          "1.25",
+          "0.65",
+          "0.65",
+          "20.50",
+          "0.42",
+          "375"
+        ],
+        [
+          "Drainage-first premium",
+          "Moisture trigger",
+          "0.85",
+          "0.92",
+          "0.95",
+          "23.00",
+          "0.40",
+          "450"
+        ],
+        [
+          "Lean thirsty",
+          "Every 3 days",
+          "1.00",
+          "0.30",
+          "0.15",
+          "16.50",
+          "None",
+          "205"
+        ]
+      ],
+      "source": "Author simulation design, seed 20261225"
+    },
+    {
+      "caption": "Table 2. Monte Carlo outcomes by policy, mean of 2,000 repetitions",
+      "rows": [
+        [
+          "Policy",
+          "Margin ($)",
+          "Plants sold",
+          "Water (kL)",
+          "Root rot (%)",
+          "Quality",
+          "Wilt zone-days",
+          "Water (L/sold)"
+        ],
+        [
+          "Calendar soak",
+          "8534",
+          "3585",
+          "388",
+          "17.8",
+          "86.9",
+          "0.0",
+          "108"
+        ],
+        [
+          "Sensor-balanced",
+          "19517",
+          "4277",
+          "359",
+          "0.6",
+          "92.2",
+          "0.0",
+          "84"
+        ],
+        [
+          "Drainage-first premium",
+          "7260",
+          "3693",
+          "400",
+          "0.0",
+          "92.3",
+          "0.1",
+          "108"
+        ],
+        [
+          "Lean thirsty",
+          "9576",
+          "3305",
+          "192",
+          "0.1",
+          "62.6",
+          "110.1",
+          "58"
+        ]
+      ],
+      "source": "Author simulation, seed 20261225"
+    },
+    {
+      "caption": "Table 3. Design mechanisms linking evidence to player decisions",
+      "rows": [
+        [
+          "Mechanism",
+          "Evidence signal",
+          "Player decision",
+          "Failure mode if ignored"
+        ],
+        [
+          "Saturation-hours gauge",
+          "Rot follows peak moisture and drainage",
+          "Lower dose, improve drainage, delay after rain",
+          "Green canopy over rotted roots"
+        ],
+        [
+          "Zone moisture map",
+          "Benches dry and wet unevenly",
+          "Group zones, place sensors representatively",
+          "Wilt and rot on the same bench"
+        ],
+        [
+          "Root inspection",
+          "Symptoms lag infection and mimic drought",
+          "Spend labour to tip pots and grade roots",
+          "Watering a diseased crop harder"
+        ],
+        [
+          "Sanitation and runoff control",
+          "Propagules move in water",
+          "Clean tanks, isolate outbreaks, manage runoff",
+          "Disease spreads between benches"
+        ],
+        [
+          "Multi-season scoring",
+          "Trust compounds into repeat demand",
+          "Balance margin, quality, water, and root health",
+          "Thirsty or flooded bench wins on cash"
+        ]
+      ],
+      "source": "Author synthesis of cited substrate, irrigation, root-rot, and game-design literature"
+    }
+  ],
+  "title": "Wet feet, dry leaves: irrigation scheduling, substrate moisture, drainage and root-rot pressure in a plant nursery management game"
+}

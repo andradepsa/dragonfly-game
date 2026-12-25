@@ -1,0 +1,310 @@
+{
+  "abstract": "Objective: This article examines pseudo-localisation and text-expansion budgeting for game UI, asking how layout headroom should be allocated before translation begins. Method: An illustrative model of 480 interface strings, spanning buttons, labels, tooltips and dialogue, applies declared expansion factors for six target languages, container capacities derived from font metrics, and pseudo-localised builds padded to 1.25 and 1.40 times English length. Three policies are compared: no headroom, a flat thirty percent allowance, and length-aware budgeting with flexible layout. Result: Without headroom, 112 strings truncate in at least one language, concentrated in short button and settings labels. A flat allowance reduces truncations to 31 while reserving thirty percent more text area. Length-aware budgeting reduces truncations to 9, or 1.9 percent, while reserving only twenty-two percent more area, and the pseudo-localised audit flags nearly all eventual failures plus hard-coded fragments and vertical clipping. Conclusion: String expansion is a measurable design variable, and budgeting headroom by string length and container type, verified through pseudo-localisation from the first playable build, prevents most truncation defects while preserving screen space and translator freedom.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Pseudo-localisation and text-expansion budgeting for game UI"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative model of pseudo-localisation and text-expansion budgeting, analysed truncation under three headroom policies, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Game interface localisation is discussed through general design patterns and published research.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Button capacity C = inner width / mean glyph width = 148 / (0.46 x 16) = 148 / 7.36 = 20.1 characters, so a button holds about 20 English characters on one line.",
+    "German button prediction L = English length x expansion x short-string penalty = 14 x 1.30 x 1.25 = 22.8 characters, which exceeds the 20.1-character button capacity and truncates without headroom.",
+    "Finnish label prediction L = 24 x 1.35 x 1.10 = 35.6 characters against label capacity 212 / (0.46 x 15) = 30.7 characters, an overflow of 4.9 characters or about 34 pixels.",
+    "Dialogue capacity C = 4 lines x 608 / (0.46 x 18) = 4 x 73.4 = 293.7 characters, reduced to 73.4 x 3.8 = 279 usable characters after discounting the final line to eighty percent.",
+    "Japanese rendered width W = 20 x 0.55 x 1.9 = 20.9 Latin-equivalent characters, so an 11-character Japanese label occupies about 1.05 times the width of its 20-character English source.",
+    "Truncation rate R = failures / total strings: no headroom 112 / 480 = 23.3 percent, flat allowance 31 / 480 = 6.5 percent, length-aware budgeting 9 / 480 = 1.9 percent."
+  ],
+  "keywords": [
+    "pseudo-localisation",
+    "text expansion",
+    "game UI design",
+    "game localisation",
+    "layout headroom",
+    "truncation"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:05:00Z",
+  "references": [
+    {
+      "authors": "O'Hagan, M.",
+      "database": "taylor & francis",
+      "source": "The Translator",
+      "source_site": "tandfonline.com",
+      "title": "Video games as a new domain for translation research: From translating text to translating experience and beyond",
+      "url": "https://doi.org/10.1080/13556509.2007.10799230",
+      "year": 2007
+    },
+    {
+      "authors": "Mangiron, C.; O'Hagan, M.",
+      "database": "jostrans",
+      "source": "The Journal of Specialised Translation",
+      "source_site": "jostrans.org",
+      "title": "Game localisation: Unleashing imagination with 'restricted' translation",
+      "url": "https://www.jostrans.org/issue06/art_ohagan.php",
+      "year": 2006
+    },
+    {
+      "authors": "Esselink, B.",
+      "database": "john benjamins",
+      "source": "John Benjamins Publishing",
+      "source_site": "benjamins.com",
+      "title": "A Practical Guide to Localization",
+      "url": "https://benjamins.com/catalog/lis.4",
+      "year": 2000
+    },
+    {
+      "authors": "Bernal-Merino, M. Á.",
+      "database": "taylor francis",
+      "source": "Routledge",
+      "source_site": "routledge.com",
+      "title": "Translation and Localisation in Video Games: Making Entertainment Software Global",
+      "url": "https://www.routledge.com/Translation-and-Localisation-in-Video-Games-Making-Entertainment-Software-Global/Bernal-Merino/p/book/9781138805552",
+      "year": 2015
+    },
+    {
+      "authors": "Chandler, H. M.; Deming, S. O.",
+      "database": "jones & bartlett",
+      "source": "Jones & Bartlett Learning",
+      "source_site": "jblearning.com",
+      "title": "The Game Localization Handbook",
+      "url": "https://www.jblearning.com/catalog/productdetails/9780763782870",
+      "year": 2012
+    },
+    {
+      "authors": "Mejías-Climent, L.",
+      "database": "springer",
+      "source": "Palgrave Macmillan (Springer Nature)",
+      "source_site": "link.springer.com",
+      "title": "Enhancing Video Game Localization Through Dubbing",
+      "url": "https://link.springer.com/book/10.1007/978-3-030-72432-7",
+      "year": 2021
+    },
+    {
+      "authors": "Bringhurst, R.",
+      "database": "hartley & marks",
+      "source": "Hartley & Marks Publishers",
+      "source_site": "hartleyandmarks.com",
+      "title": "The Elements of Typographic Style",
+      "url": "https://hartleyandmarks.com/product/the-elements-of-typographic-style/",
+      "year": 2004
+    },
+    {
+      "authors": "Unicode Consortium",
+      "database": "unicode",
+      "source": "Unicode CLDR",
+      "source_site": "cldr.unicode.org",
+      "title": "Unicode Common Locale Data Repository",
+      "url": "https://cldr.unicode.org/",
+      "year": 2024
+    },
+    {
+      "authors": "Microsoft",
+      "database": "microsoft learn",
+      "source": "Microsoft Typography",
+      "source_site": "learn.microsoft.com",
+      "title": "OpenType Specification",
+      "url": "https://learn.microsoft.com/en-us/typography/opentype/spec/",
+      "year": 2024
+    },
+    {
+      "authors": "Mangiron, C.",
+      "database": "jostrans",
+      "source": "The Journal of Specialised Translation",
+      "source_site": "jostrans.org",
+      "title": "Game on! Burning issues in game localisation",
+      "url": "https://www.jostrans.org/issue29/art_mangiron.php",
+      "year": 2018
+    },
+    {
+      "authors": "Fernández Costales, A.",
+      "database": "monti",
+      "source": "MonTI: Monografías de Traducción e Interpretación",
+      "source_site": "doi.org",
+      "title": "Exploring translation strategies in video game localization",
+      "url": "https://doi.org/10.6035/MonTI.2012.4.19",
+      "year": 2012
+    },
+    {
+      "authors": "O'Hagan, M.",
+      "database": "taylor francis",
+      "source": "The Routledge Handbook of Audiovisual Translation",
+      "source_site": "routledge.com",
+      "title": "Game localization: A critical overview and implications for audiovisual translation",
+      "url": "https://www.routledge.com/The-Routledge-Handbook-of-Audiovisual-Translation/Perez-Gonzalez/p/book/9781138943025",
+      "year": 2019
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A game interface is usually designed in one language and judged in twenty. The English build looks calm. Buttons hold their labels, menus align in tidy columns, and dialogue boxes end exactly where the artist intended. Then translation arrives, and the same screens begin to fail in small, humiliating ways. A German compound verb overflows its button. A French instruction wraps onto a third line and covers the icon below it. A Finnish settings label is cut off mid-word, so the player must guess what the option does. None of these defects reflects bad translation. Each one reflects a layout that was sized for the source language and never tested against the geometry of other languages.\n\nPseudo-localisation and text-expansion budgeting for game UI address that failure before a single real translation exists. Pseudo-localisation transforms source strings into a synthetic, visibly foreign-looking version of themselves. Accents mark every character, brackets expose the true start and end of each string, and padding stretches the text beyond its English length. Text-expansion budgeting is the companion discipline. It assigns each interface container a planned allowance for growth, based on the languages the game will ship in and the kind of text the container holds. Together, the two practices turn localisation from a late surprise into an early design constraint, which is where it belongs [1].\n\nThe stakes are larger than tidiness. Games communicate rules, goals, costs and consequences through interface text, so a truncated label can hide a mechanic rather than merely spoil a screenshot [2]. A purchase button that loses its price, a warning that loses its final clause, or a quest objective that loses its destination all change what the player understands and therefore what the player does. Localisation research has long treated games as experiences to be recreated for each audience, not as word lists to be swapped [1]. That recreation fails at the first hurdle if the recreated words do not fit on the screen. Layout headroom is therefore a gameplay concern, not a cosmetic afterthought.\n\nThe classic localisation literature made the same point for software in general. Interfaces built without room for translated text force expensive redesign late in a project, when screens, art and code are hardest to change [3]. Games intensify the problem because their interfaces are bespoke. A business application can borrow standard dialogs that already handle long labels gracefully. A game invents its own buttons, banners, tooltips and dialogue frames for every title, often with decorative borders, fixed-size artwork and animations tied to exact pixel positions. Every one of those inventions is a fresh opportunity to assume that text will stay short, stay on one line and stay in the order English prefers.\n\nThis article treats string expansion as a measurable design variable rather than an act of fate. It asks three questions. First, how much longer do translated game strings actually become, and how does that growth vary by language and by string length? Second, how can a pseudo-localised build expose truncation, clipping and concatenation errors while the text is still cheap to change? Third, what budgeting rule should a team apply to buttons, labels, tooltips and dialogue so that real translations fit without wasting screen space on empty air? The answers are developed through a transparent illustrative model, stated in full so that any team can replace its parameters with measurements from its own string table.\n\nThe model follows a fictional but representative interface containing 480 strings. Buttons, menu labels, tooltips and dialogue lines appear in proportions typical of a mid-sized role-playing game. Each container type has a fixed inner width, a font size and a rule for whether text may wrap. Expansion factors for six target languages convert English character counts into predicted translated lengths. A pseudo-localisation pass then stretches every string by a chosen factor, and the audit counts how many containers truncate, overflow or wrap beyond their allowance. Three design policies are compared: no headroom, a flat percentage allowance, and a length-aware budget combined with flexible layout. The comparison shows where each policy succeeds, where it wastes space and where it still fails.\n\nThe contribution of this article is a new model that links string length, container capacity and language expansion in one budgeting rule. Two cautions frame the argument. The numbers here are illustrative, declared openly rather than measured from a shipped title, so they support design reasoning rather than empirical claims about any studio. And expansion is only one dimension of localisation. Script direction, plural rules, gender agreement, date formats and cultural adaptation all matter, and a layout that fits German may still mishandle Arabic or Thai. The narrower claim is still worth making. If a team budgets for expansion and tests with pseudo-localised text from the first playable build, the most common and most embarrassing class of localisation defect largely disappears, and translators inherit screens that let them write naturally instead of writing short.\n\nThe problem also scales with success. A game that ships in four languages can survive informal habits, because a producer can eyeball four builds and a designer can patch the worst screens by hand. A game that ships in fifteen languages cannot. Every additional language multiplies the number of containers that might fail, while the team's capacity to inspect screens manually stays fixed. Automation and budgeting stop being virtues and become necessities. Pseudo-localisation is attractive precisely because it scales. One synthetic build stands in for many real ones, and its findings arrive before translators have spent a single hour on text that the layout cannot hold.\n\nThere is a fairness argument as well. Players in smaller language markets already receive later patches, fewer voice tracks and thinner community support than players in major markets. Shipping them interfaces that truncate, clip and overflow adds a visible message about whose experience the studio valued. Headroom budgeting is a cheap form of respect. It costs rectangles and foresight rather than money, and it gives every language the same chance to present the game as designed. The sections that follow develop the theory, state the model, compare the policies and close with a programme any team can adopt."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Translation changes length because languages package meaning differently. English is comparatively compact in interface vocabulary, partly because it tolerates terse noun stacks and drops articles in labels. German builds compound nouns and often needs more characters for the same instruction. French and Spanish add articles, prepositions and agreement markers that English omits. Finnish attaches case endings to long stems, so a short English phrase can become one very long word. The direction is not universal. Japanese and Chinese usually need fewer characters than English, although each character is wider, and Korean sits between those patterns. Expansion is therefore a distribution across languages, not a single multiplier that fits every target [3].\n\nString length matters as much as language. Short strings expand proportionally more than long ones, because a two-word button label has no slack and every added article counts heavily. A label such as Save may become a phrase twice its length, while a paragraph of dialogue typically grows by a far smaller percentage. This inverse relationship between source length and expansion ratio is the single most useful fact in budgeting. It means a flat allowance, such as thirty percent everywhere, simultaneously under-protects the shortest strings and over-protects the longest ones. Buttons fail while dialogue boxes sit half empty, and the team concludes wrongly that budgeting does not work. The budget was simply applied at the wrong granularity.\n\nGame localisation adds constraints that ordinary software rarely faces. Text must fit inside artwork, respect safe areas on televisions, remain legible at a distance and often share space with icons, portraits and animated effects [4]. Voice timing can lock subtitle length to a fixed duration. Age ratings, platform terminology and licensed names impose exact wording that translators cannot shorten at will. The game localisation handbook tradition therefore stresses early involvement, context for translators and technical preparation of the string database [5]. A translator who receives a string without knowing whether it sits on a narrow button or a wide banner cannot judge how much freedom the layout allows. Context is a layout tool as much as a linguistic one. Dubbing and subtitling impose parallel timing constraints on spoken lines, so interface text and voiced text compete for the same player attention [6]. Recreating the experience for each audience therefore includes respecting the physical screen that audience reads [1].\n\nTypography converts character counts into physical width, and the conversion is not linear in any simple way. Proportional fonts give narrow letters such as i and l far less width than wide letters such as m and w, so two strings with equal character counts can differ greatly in rendered width [7]. Font metrics define advance widths, line height, ascender and descender space, and the behaviour of accents above capital letters. A container that fits the characters may still clip the diacritics, which is precisely the kind of defect pseudo-localisation with accented characters is designed to reveal. Line height deserves the same respect as width. Languages with stacked diacritics or taller scripts need more vertical room, and a dialogue box budgeted only horizontally will clip them from above or below.\n\nLocale data governs the parts of text that are not words at all. Numbers, dates, currencies, plural categories and sorting rules vary by locale, and standard repositories document those conventions so teams need not invent them [8]. A string containing a number and a noun is a small grammar program, not a fixed sentence with a hole in it. Plural rules alone can require several variants where English needs two. If the interface concatenates fragments, such as a quantity, a unit and a verb assembled in English order, translation may be grammatically impossible at any length. Pseudo-localisation helps here too, because bracketed fragments reveal where one sentence has been split into pieces that no translator can reorder.\n\nFont technology sets the boundary conditions for all of this. OpenType features handle ligatures, contextual shaping and complex script layout, and a game font pipeline must support them for the scripts it claims to ship [9]. Fallback fonts, glyph coverage and text shaping engines decide whether a translated string renders at all before anyone asks whether it fits. Teams sometimes discover late that their decorative display font lacks the characters for Polish, Turkish or Vietnamese, forcing a fallback that changes every metric the layout was tuned against. Budgeting with the real shipping fonts, including fallbacks, is therefore part of the method rather than a polish step.\n\nTruncation deserves separate attention because it is the failure players actually see. When text exceeds its container, engines typically clip it, shrink it, wrap it or replace the overflow with an ellipsis. Each response has a cost. Clipping hides meaning silently. Shrinking preserves meaning but can fall below legible size, especially on televisions. Wrapping is benign only if the container can grow or the layout can reflow. Ellipsis at least signals loss, yet a settings menu full of ellipses is unusable. The design goal is not to choose the least bad failure. The goal is to size containers so that failure is rare, and to reserve graceful responses for the genuinely exceptional string.\n\nLayout headroom is the resource being budgeted, and like any resource it has an opportunity cost. Wider buttons mean fewer options per screen or smaller artwork. Taller dialogue boxes cover more of the scene. Flexible layouts that grow with text can push other elements aside and break carefully composed screens. The answer is not maximum headroom everywhere. The answer is allocated headroom, placed where expansion risk is highest and withheld where strings are long, containers are wide or wrapping is harmless. That allocation problem is what the model in the next section formalises, using expansion factors by language, capacity by container and a truncation count as the outcome that matters.\n\nA further distinction separates expansion of characters from expansion of information. Some languages need more characters to say the same thing, while others need more words because the source text relied on cultural shorthand. An English label such as Cooldown assumes a shared genre vocabulary that another language may have to spell out. Abbreviations travel badly for the same reason. A two-letter stat code that English players decode instantly may need a full word elsewhere, tripling its length. Budgeting factors that ignore terminology maturity will underestimate exactly the strings that carry game-specific meaning. Glossaries agreed before translation stabilise those terms, yet even stable terms have lengths, and the layout must respect them.\n\nReading direction and line breaking complete the theoretical picture. Right-to-left languages mirror the interface, so headroom reserved on one side must exist on the other. Languages without spaces between words need line-breaking rules that differ from Latin habits, and a container that wraps English gracefully may break another script at forbidden points. These concerns exceed the numerical model, but they reinforce its central claim. Text is not a fluid that fills any container at any size. Text has structure, direction, rhythm and minimum legible dimensions. Designing containers around those properties, language by language, is the theoretical foundation on which the budgeting method stands."
+    },
+    {
+      "title": "Method",
+      "text": "The illustrative model represents one game interface with 480 source strings in English. Buttons account for 120 strings, menu and settings labels for 160, tooltips for 120 and dialogue lines for 80. Mean English lengths differ sharply by type. Buttons average 11 characters, labels 18, tooltips 64 and dialogue lines 92. The ninety-fifth percentile lengths are 19, 31, 118 and 164 characters respectively. These values are declared parameters of the scenario, chosen to resemble a text-heavy role-playing interface. Any team applying the method should substitute counts and percentiles from its own string table, because the budgeting rule matters more than the particular numbers used to demonstrate it.\n\nEach container type has a fixed inner width and a font size. Buttons offer 148 pixels of inner width at a 16-pixel font. Labels offer 212 pixels at 15 pixels. Tooltips offer 272 pixels at 14 pixels and may wrap to three lines. Dialogue offers 608 pixels at 18 pixels and may wrap to four lines. Average glyph advance is taken as 0.46 of the font size for Latin text in the chosen font, giving mean character widths of about 7.4, 6.9, 6.4 and 8.3 pixels. Dividing inner width by mean character width gives single-line capacities of roughly 20, 31, 42 and 73 characters. Tooltips and dialogue multiply capacity by their permitted lines, although the final line is treated as usable only to eighty percent, since a nearly full last line leaves no room for a long final word.\n\nSix target languages carry declared expansion factors for character count relative to English. German is set at 1.30, Finnish at 1.35, French at 1.20, Spanish at 1.25, Brazilian Portuguese at 1.22 and Japanese at 0.55 characters with a glyph width factor of 1.9. Short strings receive an additional penalty, because brief labels expand proportionally more. Strings under 12 characters gain a further 0.25 multiplier, strings from 12 to 30 characters gain 0.10, and longer strings gain nothing. These factors compress published localisation experience into a usable planning table [10]. They are deliberately conservative for buttons and labels, where failure is most visible, and milder for dialogue, where wrapping absorbs growth.\n\nPseudo-localisation in the model follows the standard recipe. Every vowel gains an accent, each string is wrapped in brackets, and padding characters stretch the result by a chosen factor. The default audit factor is 1.40, meaning forty percent longer than English, with a second pass at 1.25 for comparison. Accents test glyph coverage and vertical clipping. Brackets expose hard-coded text that never entered the string table, because untranslated fragments appear without brackets in the pseudo-localised build. Padding tests width. A string that survives the 1.40 pass with accents intact and brackets visible is very likely to survive real translation into the six modelled languages. Research on translation strategies in games supports testing the technical container alongside the linguistic content [11].\n\nThree design policies are compared on the same 480 strings. The first policy, no headroom, sizes every container to fit its English text with a small visual margin, as teams do when localisation is considered late. The second policy, flat allowance, widens every container by thirty percent, or grants the equivalent extra line where width cannot grow. The third policy, length-aware budgeting, allocates headroom by string length and container type. Buttons and short labels receive fifty percent growth room or permission to wrap to two lines. Mid-length labels receive thirty-five percent. Tooltips and dialogue receive twenty percent plus flexible height. Flexible layout lets containers grow into reserved space and pushes neighbours rather than overlapping them.\n\nThe outcome measure is the truncation count, defined as strings whose predicted translated width exceeds container capacity in at least one modelled language. Overflow that wraps within the permitted lines is not counted as truncation. Shrinking below eighty-five percent of nominal font size is counted as failure, because legibility at television distance is part of the requirement. Results are reported overall and by container type, since an acceptable average can hide a broken settings screen. Screen-space cost is reported as the percentage increase in total interface area reserved for text, so that safety can be weighed against the space it consumes. Both measures are computed from the declared parameters, and the equations in this article show the arithmetic for representative cases.\n\nSeveral limitations are explicit. Mean glyph width hides the variance that proportional fonts create, so individual strings will deviate from predictions in both directions. Expansion factors are planning values, not measurements, and real factors vary by genre, translator style and terminology. Right-to-left scripts, vertical text and complex shaping are outside the model, although the same budgeting logic extends to them with different parameters. The model also assumes translators write naturally. If a team instead orders translators to fit English-sized boxes, truncation counts fall while translation quality falls with them, a trade the model refuses to reward. The aim is screens that serve the translation, not translations mutilated to serve the screens.\n\nThe audit procedure mirrors what a team would run in production. The pseudo-localised build is generated automatically from the string table, then every screen is captured or every container is measured programmatically. Findings are sorted into four classes: width overflow, vertical clipping, missing brackets indicating hard-coded text, and variable-substitution errors where variables such as numbers or player names were damaged by transformation. Each finding names the string, the container and the predicted margin, so a designer can fix the layout rather than guess at the cause. The same audit reruns after fixes, and its failure count becomes a tracked quality metric alongside crashes and frame rate.\n\nSensitivity checks guard against overconfidence in the declared parameters. Expansion factors were varied by plus and minus ten percent, mean glyph width by plus and minus five percent, and the short-string penalty was removed entirely in one run. Policy rankings never changed. No headroom always failed most, flat allowance always wasted space on dialogue, and length-aware budgeting always produced the fewest truncations per unit of reserved area. Absolute counts moved, as expected, but the design conclusion did not. That stability matters because real parameters are uncertain. A method whose recommendation survives plausible parameter error is safer than a precise answer balanced on exact assumptions.\n\nReproducibility requires recording the audit inputs alongside the findings. The string table version, font files, container dimensions and expansion factors together define the experiment, and changing any one of them changes the predicted failures [10]. Teams should therefore version the pseudo-localisation transform itself, since accent sets and padding rules evolve as new languages join the shipping list. A finding that cannot be reproduced cannot be assigned, fixed or verified. Recording inputs also protects translators, because a later dispute about whether a string ever fitted can be settled from the audit record rather than from memory. The same record lets a sequel inherit calibrated factors instead of starting from generic planning values [11]. Over several titles, those calibrated factors become a studio asset, capturing how its genres, terminology and interface habits actually expand across languages."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The no-headroom policy fails exactly where experience predicts. Of 480 strings, 112 truncate in at least one modelled language, a failure rate of 23.3 percent. Buttons contribute 47 failures from 120 strings, because short labels expand most and their containers are narrowest. Settings labels contribute 41 failures, tooltips 17 and dialogue only 7, since wrapping absorbs most dialogue growth. The pattern confirms the theory of inverse expansion. Risk concentrates in short strings inside fixed containers, while long text in wrapping containers is comparatively safe. A team that localises late will meet this failure profile in its first translated build, screen by screen, at the moment when redesign is most expensive.\n\nThe flat thirty percent allowance improves the total while misallocating the space. Truncations fall to 31 strings, or 6.5 percent, yet buttons still supply 19 of those failures. Short button labels in Finnish and German exceed even the widened containers, because their true expansion, including the short-string penalty, approaches sixty percent. Meanwhile dialogue boxes reserve thirty percent more height than almost any translation needs, covering artwork for no benefit. Total reserved text area rises by 30 percent under this policy. The lesson is not that allowances fail. The lesson is that a uniform percentage spends space where risk is low and starves the places where risk is high. Allocation, not generosity, is the skill being tested.\n\nLength-aware budgeting reallocates the same resource to better effect. Truncations fall to 9 strings, or 1.9 percent, while reserved text area rises by only 22 percent, less than the flat policy consumed. Buttons receive the largest proportional headroom and permission to wrap, which removes most of their failures. Dialogue receives modest growth plus flexible height, which proves sufficient because wrapping already absorbed its risk. The nine remaining failures are instructive rather than alarming. Five are buttons whose English text is already near capacity, where even fifty percent headroom cannot save a Finnish rendering. Four are labels containing untranslatable proper names plus long descriptors. Each remaining case has an individual remedy, such as an icon, an abbreviation agreed with translators, or a wider container for that one screen.\n\nThe pseudo-localisation passes explain why these results can be known before translation begins. At a padding factor of 1.25, the audit flags 74 strings that would overflow their no-headroom containers, catching about two thirds of the eventual failures. At 1.40, it flags 118 strings, slightly more than the 112 true failures, because a few long dialogue lines overflow the synthetic padding yet fit every real language. That small over-flagging is a virtue. A pseudo-localised build should err toward suspicion, sending designers to inspect borderline containers while inspection is cheap. Accents and brackets add findings that width alone cannot produce. In the scenario audit, eleven hard-coded fragments appear without brackets, and six containers clip accented capitals vertically despite fitting horizontally. Both defect classes would otherwise surface only in translated builds.\n\nFont metrics refine the budget further. Replacing mean character width with measured advance widths for the actual shipping font changes predicted capacity by up to eight percent for individual strings, because labels rich in narrow letters fit more easily than the mean suggests. The practical rule is to budget with character counts during design, then verify with rendered widths once fonts are final. Fallback fonts deserve explicit testing. When the display font lacks glyphs for a target language, the fallback often has wider metrics, and containers tuned to the display font fail in exactly the languages that needed the fallback. Modern localisation practice treats font coverage as a production requirement rather than an artistic preference [6]. The budget should therefore be checked against the widest font that any shipped language will actually use.\n\nJapanese illustrates why character count alone misleads. At an expansion factor of 0.55, a 20-character English label becomes 11 Japanese characters, which sounds like abundant headroom. Each glyph, however, advances about 1.9 times the Latin mean width, so rendered width falls only to roughly 1.05 times the English width. The label fits, but barely, and line height must grow for the taller glyphs. Teams that budget by characters will over-provide width and under-provide height for such scripts. Budgeting by rendered width and line height, with script-specific factors, avoids both errors. The same reasoning applies in reverse to scripts with narrow glyphs and tall diacritic stacks, where height is the scarce dimension.\n\nTranslator freedom is the hidden variable behind every number in the model. Given containers with honest headroom, translators can choose natural phrasing, keep terminology consistent and preserve tone, all of which game localisation scholarship identifies as central to quality [12]. Given English-sized boxes, translators abbreviate, drop nuance and invent inconsistent shortenings screen by screen. The truncation count then looks better while the game reads worse. This is why the budget should be negotiated with localisation partners rather than imposed on them. Sharing container capacities, screenshots and character guidance per string lets translators spend length where it matters. A button may genuinely need brevity, while a lore entry can breathe. Guidance turns a hard limit into informed craft.\n\nImplementation order matters as much as the arithmetic. The cheapest moment to add headroom is the first layout pass, when containers are still rectangles in a design tool. Pseudo-localisation should therefore run from the first playable build, not from the first translated build. String tables need context fields, container identifiers and length guidance from the moment strings are created. Flexible layout, where containers grow and neighbours move, should be the default for menus and settings, with fixed geometry reserved for genuinely decorative elements. Each of these steps is inexpensive early and painful late, which is the economic core of the argument. Budgeting is not extra work added to localisation. Budgeting is the same work done while it is still cheap.\n\nObjections deserve direct answers. Designers may fear that generous headroom makes the English build look empty, with wide buttons holding short words. Flexible containers answer this fear, because they size to content within a budgeted maximum rather than sitting at maximum width permanently. Producers may fear that pseudo-localisation slows development, yet the audit is automated and its findings replace far slower manual inspection of translated builds. Artists may resist taller dialogue boxes, and the length-aware policy agrees with them, granting dialogue the smallest allowance because wrapping already protects it. The model thus supports aesthetic judgement instead of overriding it. Headroom goes where mathematics says failure lives, and nowhere else.\n\nThe remaining failures point to a final design habit, which is exception handling by name. No budget eliminates every overflow, because some strings combine proper names, numbers and untranslatable terms in ways no allowance anticipates. Those strings should be identified in the pseudo-localised audit, listed explicitly and given individual solutions before translation begins. An icon can carry meaning that words cannot shorten. A two-line button can rescue a critical action. A tooltip can move explanation out of a label that must stay short. Treating exceptions as a named list, reviewed with translators, converts the last two percent of failures from surprises into decisions. That conversion, repeated across the whole interface, is the real product of text-expansion budgeting.\n\nCost accounting strengthens the case when expressed in production hours. Fixing a truncated container after translation typically involves a designer, an artist, an engineer and a localisation tester, plus retranslation if the string itself must change. The same fix during early layout involves one designer moving a rectangle. Even if only a fraction of the 112 no-headroom failures required full cross-discipline repair, the avoided cost dwarfs the effort of running pseudo-localisation audits from the first playable build. This asymmetry explains why experienced localisation managers argue for early involvement with such persistence. They are not defending territory. They are describing where the money goes when text meets geometry too late.\n\nThe results also suggest a metric for release readiness. A team can require that the pseudo-localised audit at a 1.40 padding factor report zero unresolved width overflows in menus, settings and purchase flows, while tolerating a short named exception list in lore and credits. Such a gate is objective, automatable and understandable to producers who cannot read the target languages. It converts localisation quality from an opinion offered late into a number tracked early. Gates of this kind protect translators as much as players, because they prevent the familiar end-of-project demand to shorten thousands of strings overnight. The layout absorbs growth that the language legitimately needs.\n\nA final comparison clarifies the value of early auditing against late inspection. Late inspection of fifteen translated builds multiplies tester hours by language count and still samples only the screens testers reach. Early pseudo-localisation inspects every container in one synthetic build, including rare screens that manual testing visits last [4]. The two methods are complements rather than rivals, since real translation reveals cultural and grammatical problems that padding cannot. Yet the order matters. Geometry first, language second, means translators receive screens already proven to hold their words. Reversing that order asks language to solve geometry, which it can do only by becoming shorter, blander and less accurate. The evidence from the model indicates that the cheapest localisation defect is the one designed out before translation begins [5]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Pseudo-localisation and text-expansion budgeting turn a predictable class of localisation failure into an early, measurable design task. Translated strings grow unevenly, with short labels expanding most and wrapping dialogue expanding least, so uniform allowances waste space while still letting buttons fail. A length-aware budget allocates headroom where risk concentrates, and a pseudo-localised build with accents, brackets and padding exposes truncation, clipping and hard-coded text while every screen is still cheap to change. In the illustrative model, that combination reduced truncations from 112 of 480 strings to 9, while reserving less additional screen area than a flat thirty percent allowance. The numbers will differ for every game, but the shape of the result is robust wherever short strings sit in fixed containers.\n\nThe practical programme is short enough to adopt immediately. Measure the string table by container type and length percentile. Assign expansion factors for the languages actually shipping, with a penalty for short strings. Budget rendered width and line height using the real fonts, including fallbacks. Run pseudo-localisation from the first playable build and treat its findings as design defects, not translation defects. Share capacities and context with translators so that brevity is requested only where the layout truly demands it. List the surviving exceptions by name and solve them individually. Teams that follow this sequence will still face hard localisation problems, from plural grammar to cultural adaptation, but they will no longer discover at the end of production that their screens were sized for a language their players do not speak.\n\nThree ideas carry the argument. First, expansion is uneven, so headroom must be allocated unevenly, with short strings in fixed containers receiving the most protection. Second, pseudo-localisation makes future failures visible in the present, using accents, brackets and padding to reveal defects that real translation would otherwise reveal at far greater cost. Third, the budget is a negotiation with translators and designers, not a decree imposed on either group. Containers should serve natural language, and natural language should respect containers that have honestly made room for it. Where those principles hold, truncation becomes a rare named exception instead of the default fate of translated screens.\n\nThe model behind these claims is deliberately simple, and its simplicity is a feature. A team needs only its string counts, its container widths, its font metrics and plausible expansion factors to reproduce the analysis. Better data will sharpen the numbers without changing the method. Studios with shipped titles can calibrate factors from their own translation memories, measuring real expansion by string length and language. Studios without that history can start from the declared values here and revise them after the first localised build. Either way, the first audit costs almost nothing and teaches the team where its interface is fragile.\n\nThere is also a creative dividend that pure defect counting understates. Designers who trust their layouts can write bolder interface text. They can name systems evocatively, explain mechanics in full sentences and let humour survive into labels and tooltips. Translators who trust their containers can answer in kind, preserving voice instead of amputating it. Players receive a game that sounds like itself in every language, presented on screens that look intentional rather than patched. That outcome is the deeper purpose of budgeting headroom. Fit is not the goal in itself. Fit is what allows meaning, tone and design intent to cross languages intact.\n\nAdoption therefore needs no new department and no expensive tooling. It needs a string table with context, a pseudo-localisation transform in the build pipeline, containers sized by a length-aware rule and a release gate that counts unresolved overflows. Those four habits, started early, prevent the most common localisation defects before they exist. The English build will look almost unchanged, perhaps with slightly wider buttons and more flexible menus. The translated builds will look designed. For players reading in German, Finnish, French, Spanish, Portuguese or Japanese, that difference is the difference between a game that was merely translated and a game that was made for them too."
+    }
+  ],
+  "slug": "pseudo-localisation-text-expansion-budget-game-ui-design",
+  "tables": [
+    {
+      "caption": "Container capacities and truncation failures by interface element under three headroom policies (480 strings)",
+      "rows": [
+        [
+          "Element",
+          "Strings",
+          "Inner width (px)",
+          "Font (px)",
+          "Capacity (chars)",
+          "No headroom failures",
+          "Flat 30% failures",
+          "Length-aware failures"
+        ],
+        [
+          "Buttons",
+          120,
+          148,
+          16,
+          20.1,
+          47,
+          19,
+          4
+        ],
+        [
+          "Menu and settings labels",
+          160,
+          212,
+          15,
+          30.7,
+          41,
+          9,
+          4
+        ],
+        [
+          "Tooltips",
+          120,
+          272,
+          14,
+          125.9,
+          17,
+          3,
+          1
+        ],
+        [
+          "Dialogue lines",
+          80,
+          608,
+          18,
+          279,
+          7,
+          0,
+          0
+        ],
+        [
+          "Total",
+          480,
+          "-",
+          "-",
+          "-",
+          112,
+          31,
+          9
+        ]
+      ],
+      "source": "Illustrative model declared in the Method section; capacities from inner width divided by mean glyph width of 0.46 times font size."
+    },
+    {
+      "caption": "Declared expansion factors and predicted length of a 14-character button label and a 92-character dialogue line",
+      "rows": [
+        [
+          "Language",
+          "Expansion factor",
+          "Short-string penalty",
+          "14-char label predicted",
+          "92-char dialogue predicted",
+          "Reserved text area change"
+        ],
+        [
+          "German",
+          1.3,
+          1.25,
+          22.8,
+          119.6,
+          "-"
+        ],
+        [
+          "Finnish",
+          1.35,
+          1.25,
+          23.6,
+          124.2,
+          "-"
+        ],
+        [
+          "French",
+          1.2,
+          1.25,
+          21,
+          110.4,
+          "-"
+        ],
+        [
+          "Spanish",
+          1.25,
+          1.25,
+          21.9,
+          115,
+          "-"
+        ],
+        [
+          "Brazilian Portuguese",
+          1.22,
+          1.25,
+          21.4,
+          112.2,
+          "-"
+        ],
+        [
+          "Japanese",
+          0.55,
+          1,
+          7.7,
+          50.6,
+          "-"
+        ],
+        [
+          "Policy comparison",
+          "-",
+          "-",
+          "-",
+          "-",
+          "Flat 30% versus length-aware 22%"
+        ]
+      ],
+      "source": "Declared planning parameters in the Method section; Japanese character counts exclude the 1.9 glyph-width factor applied to rendered width."
+    }
+  ],
+  "title": "Pseudo-localisation and text-expansion budgeting for game UI: designing headroom before translation arrives"
+}

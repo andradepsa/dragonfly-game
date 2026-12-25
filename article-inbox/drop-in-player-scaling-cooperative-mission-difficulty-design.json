@@ -1,0 +1,287 @@
+{
+  "abstract": "Objective: This article asks how drop-in scaling should adjust enemy health, enemy counts and rewards when a fourth gun joins a cooperative mission already in progress, or when a player leaves one. Method: A transparent illustrative scenario model compares linear, sublinear and hybrid health-plus-count scaling for parties of one to four players, using a solo baseline enemy of 1,200 health points and 200 damage per second per player. Join and leave transitions, skill spread and reward rates are computed from the same assumptions. Results: Linear health scaling freezes time-to-kill at 6.00 seconds and makes extra players feel pointless. Sublinear scaling with exponent 0.75 lowers four-player time-to-kill to 4.24 seconds, a 29.3 percent gain that rewards cooperation without trivialising fights. Stacking strong health and count growth overshoots, pushing total pool clear time to 8.61 seconds. Preserving the remaining health fraction at join and leave moments avoids both sudden healing and sudden collapse. Conclusion: Cooperative games should scale health sublinearly, add bodies modestly, rescale only unspawned or fraction-preserved enemies, and let per-player rewards rise gently so grouping is attractive but never compulsory.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Cooperative drop-in difficulty scaling"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative scenario model, performed all computations and wrote the manuscript.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "No external dataset was used. All numbers derive from the transparent illustrative scenario model stated in the article and can be recomputed from its assumptions.",
+    "ethics": "This article is a design analysis based on an illustrative model. It involved no human participants, animals or personal data, so no ethics approval was required.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Linear health scaling: H(n) = 1200 x n, so H(1)=1200, H(2)=2400, H(3)=3600, H(4)=4800; time-to-kill TTK(n)=H(n)/(200n)=6.00 s for every party size n.",
+    "Sublinear health scaling: H(n) = 1200 x n^0.75, so H(2)=2018, H(3)=2735, H(4)=3394; TTK(4)=3394/800=4.24 s, a (6.00-4.24)/6.00=29.3 percent cooperation dividend versus solo.",
+    "Aggressive hybrid pool: pool(n) = 1200 x (1+0.35(n-1)) x (1+0.6(n-1)); pool(4)=1200 x 2.05 x 2.8=6888, pool clear time=6888/800=8.61 s, slower than the 6.00 s solo baseline.",
+    "Modest hybrid pool: pool(n) = 1200 x (1+0.25(n-1)) x (1+0.45(n-1)); pool(4)=1200 x 1.75 x 2.35=4935, pool clear time=4935/800=6.17 s, per-target TTK=(1200 x 1.75)/800=2.62 s.",
+    "Fraction-preserved join transition: remaining health after joining = f x H(n+1); with f=0.40, H(3)=2735 and H(4)=3394, remaining health moves 1094 to 1358 and TTK moves 1094/600=1.82 s to 1358/800=1.70 s, with no visible healing.",
+    "Reward rate: per-player reward R(n)=100 x n^0.20 and clear time C(n)=12 x n^0.75/n minutes; R(4)=132.0, C(4)=8.49 min, reward per minute rises from 100/12=8.33 solo to 132.0/8.49=15.55 at four players, a ratio of 1.87."
+  ],
+  "keywords": [
+    "cooperative games",
+    "drop-in scaling",
+    "difficulty design",
+    "time-to-kill",
+    "reward scaling",
+    "player count"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T13:50:00Z",
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "MIT Press",
+      "source": "Rules of Play: Game Design Fundamentals",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "AAAI",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A Formal Approach to Game Design and Game Research",
+      "url": "https://www.cs.northwestern.edu/~hunicke/MDA.pdf",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "CRC Press",
+      "source": "The Art of Game Design: A Book of Lenses, Third Edition",
+      "source_site": "routledge.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Björk, S.; Holopainen, J.",
+      "database": "Charles River Media",
+      "source": "Patterns in Game Design",
+      "source_site": "routledge.com",
+      "title": "Patterns in Game Design",
+      "url": "https://www.routledge.com/Patterns-in-Game-Design/Bjork-Holopainen/p/book/9781584503545",
+      "year": 2005
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "MIT Press",
+      "source": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "source_site": "mitpress.mit.edu",
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "url": "https://mitpress.mit.edu/9780262101103/half-real/",
+      "year": 2005
+    },
+    {
+      "authors": "Adams, E.",
+      "database": "New Riders",
+      "source": "Fundamentals of Game Design, Third Edition",
+      "source_site": "pearson.com",
+      "title": "Fundamentals of Game Design",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/fundamentals-of-game-design/P200000003501",
+      "year": 2014
+    },
+    {
+      "authors": "Chen, J.",
+      "database": "University of Southern California",
+      "source": "MFA Thesis, USC School of Cinematic Arts",
+      "source_site": "jenovachen.com",
+      "title": "Flow in Games",
+      "url": "https://www.jenovachen.com/flowingames/Flow_in_games_final.pdf",
+      "year": 2007
+    },
+    {
+      "authors": "Fullerton, T.",
+      "database": "CRC Press",
+      "source": "Game Design Workshop: A Playcentric Approach to Creating Innovative Games, Fourth Edition",
+      "source_site": "routledge.com",
+      "title": "Game Design Workshop: A Playcentric Approach to Creating Innovative Games",
+      "url": "https://www.routledge.com/Game-Design-Workshop-A-Playcentric-Approach-to-Creating-Innovative-Games/Fullerton/p/book/9781138098770",
+      "year": 2019
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "Springer",
+      "source": "Artificial Intelligence and Games",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://link.springer.com/book/10.1007/978-3-319-63519-4",
+      "year": 2018
+    },
+    {
+      "authors": "Nguyen, C. T.",
+      "database": "Oxford University Press",
+      "source": "Games: Agency as Art",
+      "source_site": "global.oup.com",
+      "title": "Games: Agency as Art",
+      "url": "https://global.oup.com/academic/product/games-9780190052089",
+      "year": 2020
+    },
+    {
+      "authors": "Cairns, P.; Power, C.; Barlet, M.; Haynes, G.; Kaufman, C.; Beeston, J.",
+      "database": "SAGE",
+      "source": "Games and Culture",
+      "source_site": "journals.sagepub.com",
+      "title": "Enabled Players: The Value of Accessible Digital Games",
+      "url": "https://doi.org/10.1177/1555412019893877",
+      "year": 2021
+    },
+    {
+      "authors": "Koster, R.",
+      "database": "O'Reilly Media",
+      "source": "A Theory of Fun for Game Design, Second Edition",
+      "source_site": "oreilly.com",
+      "title": "A Theory of Fun for Game Design",
+      "url": "https://www.oreilly.com/library/view/a-theory-of/9781449368425/",
+      "year": 2013
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A cooperative mission rarely keeps the party it started with. Someone drops in during the second objective. Someone else disconnects while the boss is at half health. The game must answer a deceptively simple question in that instant. What should happen to the enemies already on screen, to the enemies not yet spawned, and to the rewards waiting at the end? Answer badly and the session curdles in one of two familiar ways. Either the new arrival makes every enemy a sponge, or the enlarged party melts encounters designed for fewer guns.\n\nPlayers feel both failures immediately, even when they cannot name the formula behind them. Salen and Zimmerman argue that meaningful play emerges when actions produce discernible, integrated outcomes [1]. A join event that silently triples a boss health bar breaks that contract. The fourth player's first shots appear to do nothing. Conversely, a join event that changes nothing makes the previous twenty minutes look foolish. Why struggle alone when one extra rifle halves every fight? Hunicke, LeBlanc and Zubek frame such effects through mechanics, dynamics and aesthetics [2]. Scaling is a mechanic. Its dynamic is the changing tempo of combat. Its aesthetic is whether cooperation feels generous, tense or exploitative.\n\nCommercial games have explored this space for decades, with visibly different philosophies. The Diablo series historically raised monster health and experience rewards as more heroes entered a game. Borderlands tied enemy toughness and loot quality to party size, advertising better drops for fuller groups. Warframe leans more on enemy density and mission structure than on simply inflating individual health bars. Deep Rock Galactic adjusts enemy numbers, health and damage across player counts and hazard levels. Left 4 Dead took yet another route. Its AI Director varied pacing, horde timing and special infected pressure according to the survivors' state, rather than applying one static multiplier. None of these answers is universally correct. Each encodes a judgement about what extra players are for.\n\nThat judgement is the real subject of this article. Extra players bring more than raw damage output. They bring revives, crowd control, target splitting, information and simple company. They also bring coordination costs, friendly obstruction, ammunition competition and wider skill variance. A scaling rule that only matches total damage per second therefore misses most of the phenomenon. Schell's lenses remind designers to ask what experience a system produces, not merely whether its arithmetic balances [3]. Perfect arithmetic can still produce a dull game. If four players face exactly four times the health, the fight lasts exactly as long as it did solo. Cooperation then offers safety and sociability, but no momentum. Many players will read that as a tax on playing together.\n\nThe opposite extreme is equally corrosive. If health barely rises, a full party deletes elites before their signature attacks appear. Boss mechanics built around phases, adds or positioning never get to speak. Björk and Holopainen describe such collapses as broken patterns of challenge and reward [4]. The encounter still exists in the data, but the intended pattern no longer occurs in play. Juul's account of games as rule systems with valued outcomes sharpens the point [5]. When the outcome becomes certain and fast, the rules stop generating the uncertainty that made the mission worth replaying.\n\nThis article therefore treats drop-in scaling as three linked decisions rather than one multiplier. First, how much should individual enemy health grow with party size? Second, how much should enemy count grow, given that extra bodies change positioning and incoming damage differently from extra health? Third, how should rewards grow, so that grouping is attractive without making solo play feel like a mistake? A fourth, often neglected decision concerns timing. The moment of joining or leaving needs its own transition rule, because applying a new multiplier to a half-dead enemy can heal it, execute it or punish the players who stayed.\n\nThe argument developed below is deliberately concrete. A small scenario model with stated assumptions produces comparable numbers for one to four players. Linear scaling, sublinear health scaling and a hybrid of health plus counts are placed side by side. The model is illustrative rather than empirical. No external dataset is used, and no claim is made that its constants fit any particular shipped game. Its value lies in transparency. Every number can be checked, challenged and replaced with a studio's own telemetry. Adams stresses that tuning begins with explicit assumptions that playtesting can then revise [6]. That is the spirit adopted here.\n\nThree conclusions preview the discussion. Sublinear health growth preserves a cooperation dividend, so fights genuinely shorten as friends arrive. Count growth should stay modest, because bodies multiply pressure in ways health does not. Finally, transition rules matter as much as steady-state multipliers. Preserving the remaining health fraction of living enemies, while applying full new scaling to future spawns, avoids the two most resented artefacts. The boss neither heals because help arrived nor collapses because someone left.\n\nThe contribution of this article is a new model that treats steady-state scaling and join/leave transitions as one design problem rather than two. It extends the usual multiplier discussion by pricing the cooperation dividend in seconds, by checking health and count as a product, and by testing the exact moments when parties change size. That combination is the original element. Studios often tune each piece separately and discover the seams only after launch, when players find them first."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Game design theory offers several lenses for the scaling problem, and they do not all point the same way. The mechanics-dynamics-aesthetics framework separates the rule from the behaviour it creates and from the feeling that behaviour produces [2]. A health multiplier is easy to implement and easy to reason about. Its dynamic, however, includes focus fire, overkill waste and the changing value of area damage. Its aesthetic may be tedium. Designers who only inspect the mechanic will miss both effects. This separation explains why two games with similar multipliers can feel entirely different in a full party.\n\nFlow theory supplies a second lens. Chen's work on flow in games argues that challenge and ability must grow together if engagement is to survive [7]. A party's collective ability rises when a skilled player joins. It rises less when a novice joins, and it can fall when the strongest player leaves. Static party-size scaling assumes every arrival adds the same ability. Real groups violate that assumption constantly. Any robust rule therefore needs headroom for skill spread, not just a mean case. It also needs to consider that ability is partly social. A calm shot-caller raises group performance without firing the highest-damage weapon.\n\nFullerton's playcentric approach adds a practical warning. Systems should be tested in the situations players actually create, including messy ones [8]. Drop-in play is messy by definition. Players join during boss fights, leave during extraction and reconnect thirty seconds later. A scaling rule tested only at mission start has not been tested where it matters. The transition moment deserves the same design attention as the steady state. It is also the moment players are most likely to notice and resent. A health bar visibly jumping upward reads as the game cheating, however sound the spreadsheet behind it.\n\nPatterns of cooperative play complicate the picture further. Björk and Holopainen catalogue patterns such as shared resources, complementary abilities and mutual goals [4]. Each pattern changes what an extra player contributes. A healer adds little damage but greatly extends party endurance. A crowd-control specialist reduces incoming damage rather than raising outgoing damage. Scaling purely against damage output punishes support-heavy groups twice. Their enemies grow tougher, while their actual damage barely rises. Conversely, four damage specialists may outrun scaling tuned for balanced parties. Role composition is thus a hidden variable in every multiplier.\n\nYannakakis and Togelius show how artificial intelligence can model players and adapt content to them [9]. The Left 4 Dead Director is the classic shipped example of that philosophy. It monitored survivor stress and modulated pacing, rather than fixing encounter size in advance. Adaptive systems promise finer control than party-size tables. They also introduce opacity. Players who cannot predict how the game responds may attribute every setback to manipulation. Nguyen's philosophy of games as agency made tangible is relevant here [10]. Players accept harsh rules they can read. They resist soft rules they cannot. A visible, predictable scaling table may therefore beat a smarter but inscrutable director for many cooperative games.\n\nAccessibility research reframes the question again. Cairns and colleagues argue for enabled players, meaning design that lets people participate meaningfully rather than merely be present [11]. Drop-in scaling touches that goal directly. If a less experienced friend joins and enemies immediately become sponges, the newcomer is blamed for the slowdown. If enemies barely change, the newcomer may never get to contribute before veterans clear the room. Good scaling protects the social act of inviting someone. It should never make hospitality feel like a difficulty spike. That social dimension rarely appears in tuning spreadsheets, yet it decides whether groups form at all.\n\nKoster's theory of fun emphasises learning and pattern mastery [12]. Scaling interacts with learning in both directions. Enemies that die too quickly teach nothing, because their behaviours never unfold. Enemies that survive too long teach only endurance, because the pattern was solved minutes ago. The interesting band lies between. A well-scaled elite lives long enough to show its attacks and demand a response. It then dies before repetition sets in. Time-to-kill is therefore not just a balance statistic. It is the window in which learning can happen.\n\nReward theory completes the frame. Salen and Zimmerman note that games structure desire through goals and feedback [1]. Rewards tell players which behaviour the game values. If per-player rewards fall as party size rises, the game quietly values solitude. If they rise steeply, it values recruitment and may punish anyone whose friends are offline. Schell similarly warns that reward schedules shape behaviour whether designers intend it or not [3]. Reward scaling must consequently be designed, not inherited as an afterthought from health scaling.\n\nTaken together, these lenses suggest four criteria for judging any drop-in rule. Fights should shorten somewhat as players join, preserving a cooperation dividend. Individual enemies should still live long enough to express their behaviour. Incoming pressure per player should not spike when bodies are added. Finally, rewards should make grouping attractive without making solo play irrational. The model in the next section turns those criteria into numbers.\n\nOne further distinction matters before numbers enter. Difficulty and duration are not synonyms, although scaling debates often merge them. An enemy can be dangerous for four seconds or harmless for forty. Health scaling mostly buys duration. Count scaling buys danger, through angles, interruption and target saturation. Damage scaling, deliberately excluded from the scenario below, buys lethality per mistake. Keeping those three apart clarifies every later choice. A designer who wants tension should add bodies or damage. A designer who wants ceremony should add health. Confusing the two produces the classic sponge: long, safe and boring. The four criteria stated above map cleanly onto this distinction. Tempo is duration. Behaviour expression needs a minimum duration. Pressure per player is danger. Reward rate is the incentive wrapped around both."
+    },
+    {
+      "title": "Method",
+      "text": "The method is a transparent scenario model, built for comparison rather than prediction. No external dataset is used. No telemetry from any shipped game informs the constants. The scenario is deliberately plain, so that any reader can recompute every figure with a pocket calculator. Adams recommends exactly this discipline at the start of tuning, before playtest data complicates the picture [6]. A model whose assumptions hide inside a black box cannot be argued with. This one can.\n\nThe baseline is a single representative enemy, best imagined as a sturdy elite rather than disposable fodder. Solo, it has 1,200 health points. Each player deals a sustained 200 damage per second against it. Solo time-to-kill is therefore 1,200 divided by 200, which equals 6.00 seconds. Six seconds is long enough for the enemy to perform two or three signature actions. It is short enough that a solo player does not feel stalled. Party sizes from one to four are examined, matching the common cooperative squad format. All players are initially assumed equal in output. That assumption is relaxed later, because skill spread turns out to matter.\n\nThree scaling families are compared. The first is linear health scaling, where enemy health equals 1,200 multiplied by party size. The second is sublinear health scaling, where health equals 1,200 multiplied by party size raised to the power 0.75. The exponent below one is the whole point. Health grows, but more slowly than the party's combined damage. The third family is a hybrid. Individual health and enemy count both grow, which is what many shipped games actually do. Two hybrid variants are tested, one aggressive and one modest, because their difference proves instructive.\n\nEnemy count enters through a separate baseline. A solo encounter fields eight enemies at once. Each enemy deals 15 damage per successful hit. Incoming pressure per player is approximated by total enemy damage potential divided by party size. This is a crude proxy, and it is labelled as such. Real pressure depends on targeting rules, cover, stagger and area denial. The proxy still reveals the direction of travel. If count grows faster than party size, each player faces more simultaneous threat. If it grows more slowly, each player faces less, even though the screen looks busier.\n\nRewards are modelled with the same sublinear logic. A solo mission completion pays 100 reward units per player. Per-player reward then scales with party size raised to the power 0.20. Mission clear time is assumed to follow the sublinear time-to-kill ratio, starting from a twelve-minute solo clear. Reward per minute can then be compared across party sizes. This captures the incentive players actually feel. Few players compute total payout in isolation. They compute payout against the clock, against effort and against the alternative of playing alone.\n\nTransition rules are modelled as discrete events. In the join case, a fourth player arrives while an enemy sits at 40 percent remaining health under three-player scaling. Three candidate rules are compared. The enemy can keep its absolute remaining health, keep its remaining fraction of the new maximum, or be reset to the new full maximum. In the leave case, a player departs from a four-player party with an enemy at 60 percent remaining health. The same three rules are evaluated in reverse. Time-to-kill immediately before and after the event is the comparison metric. A good rule should not produce a cliff in either direction.\n\nSensitivity analysis then disturbs the tidy assumptions. Player output is varied to 140 and 260 damage per second, representing weaker and stronger contributors around the 200 baseline. Mixed parties are examined, including three weaker players carried by one stronger player and the reverse. Join timing is varied through a twenty-second ramp, where scaling interpolates gradually instead of snapping instantly. These variants follow Fullerton's insistence on testing the messy cases players create [8]. They also honour Chen's warning that ability, not headcount, is what challenge must track [7].\n\nSeveral limitations should be stated plainly. The model ignores revives, crowd control, ammunition economies and boss phase thresholds. It treats damage as smooth, although real damage arrives in bursts with overkill waste. It assumes focus fire on one target, although real parties split targets constantly. None of this invalidates the comparison. It does mean the constants are starting points for playtesting, not answers. Yannakakis and Togelius make the same point about player models generally [9]. A model earns its keep by structuring the next experiment. The experiments suggested here are stated in the discussion.\n\nThe procedure followed a fixed protocol in five steps. Step one set the solo baseline and froze it. Step two applied each scaling family across party sizes one to four, using identical inputs so the comparison stayed fair. Step three computed transition cases at stated remaining-health fractions, because those fractions are the selection criteria players actually experience. Step four ran the sensitivity analysis over skill spread and ramp timing. Step five reviewed every derived figure against the four criteria from the theoretical background. Inclusion was limited to mechanics a typical four-player cooperative mission contains. Exclusion removed monetisation, matchmaking rating and hardware performance, which would have clouded the comparison. The data source for every figure is the stated scenario itself, and the analysis is arithmetic throughout, so any reader can audit the search for better constants by substituting their own."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "Linear scaling is the easiest rule to defend in a meeting and the hardest to love in a session. Enemy health runs 1,200, 2,400, 3,600 and 4,800 across party sizes one to four. Combined damage runs 200, 400, 600 and 800 per second. Time-to-kill therefore sits at exactly 6.00 seconds in every case. The arithmetic is impeccable. The experience is flat. A friend joins, the health bar stretches, and the fight lasts precisely as long as before. Only safety improves, because more players can revive and draw fire. Many groups will still enjoy that. But the game has quietly announced that extra guns change nothing about tempo. Salen and Zimmerman would call the outcome poorly integrated with the action [1]. The action says help arrived. The outcome says nothing changed.\n\nSublinear scaling tells a different story with a small change of exponent. With health proportional to party size raised to 0.75, the same enemy carries 1,200, about 2,018, about 2,735 and about 3,394 health. Time-to-kill falls to 6.00, 5.05, 4.56 and 4.24 seconds. The four-player party kills 29.3 percent faster than the solo player. That is a cooperation dividend players can feel without the fight collapsing. The elite still survives long enough to act. Its signature attack still appears. Koster's learning window stays open, because the pattern is shown before it is deleted [12]. Meanwhile the solo player is not punished with a slog. Six seconds solo against 4.24 seconds grouped is a nudge toward company, not a wall against solitude.\n\nThe exponent is a design dial, not a law of nature. An exponent of 1.0 is linear and dividend-free. An exponent near 0.5 would let a full party halve time-to-kill, risking trivialisation of mechanics built around endurance. The value 0.75 sits between those poles for this scenario. Studios with strong revive systems or generous crowd control might choose a higher exponent, because extra players bring survival value beyond damage. Studios whose fantasy is overwhelming force, as in much of Warframe, might choose lower. The contribution here is the framing. Pick the dividend deliberately, in seconds players can feel, rather than inheriting it from a multiplier nobody examined.\n\nCount scaling behaves differently, and the difference is easy to underestimate. Adding bodies changes geometry. More enemies means more angles of attack, more blocked doorways and more chances that someone is caught reloading. It also raises the value of area damage, which health scaling does not. In the aggressive hybrid tested here, individual health grows by a factor of one plus 0.35 per extra player, while count grows by one plus 0.6 per extra player. Per-enemy health reaches 2,460 at four players, and the count factor reaches 2.8. The total health pool therefore reaches 6,888, and pool clear time stretches to 8.61 seconds. That is slower than solo. The party brought four guns and the mission got longer. Few results would sour a group faster.\n\nThe modest hybrid shows that the idea itself is not at fault. With health growing by 0.25 per extra player and count by 0.45, the four-player pool is 4,935 health. Pool clear time is 6.17 seconds, close to the solo 6.00. Per-target time-to-kill, meanwhile, falls to 2.62 seconds, because individual enemies carry only 2,100 health against 800 combined damage. That combination feels busy and responsive. Targets pop satisfyingly, yet the encounter as a whole does not evaporate. Deep Rock Galactic gestures at this balance when fuller teams meet denser swarms rather than merely tougher bugs. The lesson generalises. Health and count are two dials whose product matters. Tuning each in isolation invites the aggressive hybrid's overshoot.\n\nIncoming pressure adds a further constraint. Starting from eight solo enemies dealing 15 damage per hit, the aggressive count factor produces about 22.4 enemies at four players. Total damage potential divided by party size falls from 120 solo to 84 per player. Each player is individually safer, even as the screen grows chaotic. That is usually desirable. Cooperation should feel safer per person. But the margin matters for revive design. If per-player pressure falls too far, downs become rare and revive mechanics atrophy. If count growth pushed pressure upward instead, joining a group would feel dangerous. Designers should therefore track pressure per player explicitly, rather than assuming busier automatically means harder.\n\nRewards complete the incentive picture. With per-player reward scaling at exponent 0.20, payouts run 100, about 115, about 125 and about 132 units. Clear time falls from twelve minutes solo to about 8.49 minutes at four players, following the sublinear tempo. Reward per minute consequently rises from 8.33 solo to 15.55 grouped, a ratio of about 1.87. That is a strong pull toward grouping. Whether it is too strong depends on the game's social goals. Borderlands historically advertised exactly this pull, promising better loot with more players. A game that also wants a healthy solo population might soften the exponent toward 0.10. The key point is that reward rate, not headline payout, drives behaviour. Schell's warning about reward schedules applies with full force [3].\n\nTransition rules are where scaling meets trust. Consider the join moment in detail. Three players face the sublinear enemy at about 2,735 maximum health, with 40 percent remaining, or about 1,094 health. Their combined damage is 600 per second, so the enemy would die in about 1.82 seconds. A fourth player joins. If absolute remaining health is preserved, the enlarged party deals 800 per second and finishes in about 1.37 seconds. Help visibly helped. If the remaining fraction is preserved against the new maximum of about 3,394, remaining health becomes about 1,358 and time-to-kill is about 1.70 seconds. The fight still shortens, but less abruptly. If the enemy resets to full new health, time-to-kill jumps to 4.24 seconds. The party is punished for being joined. Players notice that instantly, and they remember it.\n\nFraction preservation is the principled middle path. The health bar does not move at the moment of joining, because 40 percent remains 40 percent. No visible healing occurs. Yet future damage must chew through a somewhat larger pool, so the new player's contribution is partly absorbed by scaling. That absorption is honest. It is the same dividend logic applied mid-fight. Absolute preservation, by contrast, creates an exploit. Groups could whittle a boss down at low scaling, invite friends, and burst the remainder at high damage. Speedrunning communities would find that seam within a week. Juul's rule-bound outcomes cut both ways here [5]. If the rules permit the seam, optimising players will treat it as intended.\n\nThe leave moment mirrors the problem. Four players face an enemy at 60 percent of about 3,394, or about 2,036 health, dying in about 2.55 seconds. One player leaves. Fraction preservation sets remaining health to 60 percent of the three-player maximum, about 1,641, and time-to-kill becomes about 2.74 seconds. The remaining trio feels the loss, but gently. Absolute preservation leaves 2,036 health against 600 damage per second, stretching time-to-kill to about 3.39 seconds. That is a 23.7 percent penalty layered on top of losing a teammate, often through a disconnect nobody chose. Punishing the players who stayed for a departure they did not cause is poor design and worse hospitality. Cairns and colleagues' enabled-player lens applies directly [11]. The trio should be enabled to continue, not taxed for someone else's dropped connection.\n\nA grace ramp softens both transitions further. Instead of snapping from three-player to four-player scaling, interpolate over twenty seconds. Maximum health in the scenario moves from about 2,735 through about 2,900 at five seconds and about 3,065 at ten seconds, reaching about 3,394 at twenty. The newcomer gets a brief window of full impact. The party feels the arrival before the scaling catches up. A matching ramp on departure gives the remaining players time to reposition. Ramps also solve the reconnect problem. A player who drops and returns within the grace window never triggers a visible rescale at all. Fullerton's messy-case testing would surface exactly these scenarios [8]. They are not edge cases. In live games, they are Tuesday.\n\nSkill spread tests whether the tidy averages survive contact with real groups. At four players under sublinear scaling, uniform output of 140 damage per second stretches time-to-kill to 6.06 seconds. Uniform 260 output compresses it to 3.26 seconds. A mixed party of three weaker players and one stronger, totalling 680 damage per second, kills in about 4.99 seconds. Three stronger players carrying one weaker, totalling 920, kill in about 3.69 seconds. The spread is wide but survivable. Crucially, the carried party still beats the solo baseline of 6.00 seconds. Inviting a weaker friend does not make the mission slower than playing alone. That single property protects the social core of cooperative play. Linear scaling cannot promise it, because any below-average arrival drags the group behind the solo tempo.\n\nRole composition widens the spread further, in ways this model only gestures at. A healer who deals half damage but prevents downs may be worth more than a fourth gun. Scaling that counts heads rather than contribution will over-toughen enemies for support-heavy groups. Björk and Holopainen's complementary-ability pattern predicts exactly this friction [4]. Practical mitigations exist. Scaling can use a slightly lower exponent to leave headroom. It can weight recent damage contribution when a player joins mid-mission. Or it can follow the Director philosophy and adapt to observed party performance, as Yannakakis and Togelius describe [9]. Each option trades predictability for fit. Nguyen's agency argument suggests players forgive harsher numbers they understand sooner than kinder numbers they cannot read [10]. A published scaling table, shown in the mission lobby, is a cheap trust device.\n\nBoss design deserves a specific caution. Phase thresholds, enrage timers and add waves assume a fight duration band. Sublinear scaling compresses that band by design. A boss tuned for a six-second elite window solo, scaled to 4.24 seconds grouped, may skip a phase transition if thresholds are health-based. Designers should trigger phases on whichever comes first, health fraction or elapsed time. Alternatively, boss health can scale with a higher exponent than fodder, preserving ceremony where it matters. Diablo and Borderlands both treat bosses as special cases in various entries. The principle is consistent. Trash should melt a little faster with friends. Ceremonies should still be performed.\n\nWhat should a studio actually do with these numbers? Start from the felt dividend, not the multiplier. Decide how much faster a full party should clear than a solo player, perhaps twenty to thirty percent. Choose the health exponent that delivers it. Add count growth modestly, checking the product of both dials against pool clear time. Track incoming pressure per player so safety improves without vanishing. Set reward exponent so reward per minute pulls toward grouping at the strength the game's social model wants. Implement fraction preservation with a short grace ramp for joins, leaves and reconnects. Then playtest the messy moments specifically: joining at a boss, leaving during extraction, inviting a novice. Adams would call this tuning with explicit assumptions [6]. Chen would ask whether challenge still tracks ability [7]. Both questions belong in the same review meeting."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Drop-in scaling looks like a spreadsheet problem and behaves like a social one. The numbers decide whether inviting a friend feels generous or costly. They decide whether a disconnect is a shrug or a punishment. They decide whether a novice is welcomed or quietly blamed. This article has argued that those outcomes should be designed deliberately, in units players can feel, rather than inherited from whichever multiplier was easiest to implement.\n\nThe scenario model supports four concrete recommendations. First, scale individual enemy health sublinearly. An exponent of 0.75 in the scenario cut four-player time-to-kill from 6.00 to 4.24 seconds, a 29.3 percent cooperation dividend that preserves enemy behaviour while rewarding company. Linear scaling, by contrast, froze tempo entirely and taxed the act of grouping. Second, treat enemy count as a separate dial whose product with health must be checked. Aggressive health-plus-count growth pushed pool clear time to 8.61 seconds, slower than solo, while a modest hybrid held it near 6.17 seconds with livelier per-target kills. Third, preserve remaining health fraction at join and leave moments, ideally with a short grace ramp. That rule avoided both the healing boss and the punished trio. Fourth, let per-player rewards rise gently, and judge them by reward per minute. The scenario's rise from 8.33 to 15.55 units per minute shows how strong that pull can become, and therefore how carefully its exponent should be chosen.\n\nSensitivity analysis reinforced the social reading. Even a party of three weaker players carried by one stronger killed faster than the solo baseline. Hospitality survived the arithmetic. That property, more than any single constant, is what cooperative scaling should protect. A game whose maths makes players hesitate before sending an invitation has balanced itself against its own purpose.\n\nThe limitations remain real. This was an illustrative scenario model with no external dataset. Revives, crowd control, role composition, burst damage and boss phases were discussed but not fully modelled. The constants offered here are starting points for playtesting, not universal answers. Future work could fit exponents to telemetry from live missions, compare predicted and observed clear times by party size, and test whether published scaling tables change invitation behaviour. Adaptive direction, in the lineage of Left 4 Dead, could then be layered over a predictable base rather than replacing it.\n\nA fourth gun joining mid-mission should feel like cavalry arriving. With sublinear health, modest counts, fraction-preserved transitions and gentle reward growth, it can. The enemies remain dangerous, the fight quickens, and nobody is punished for playing together. That is the whole design in one sentence. Cooperation should be a dividend, never a tax.\n\nThere is also a communication lesson embedded in the arithmetic. Players cannot see exponents, but they can see health bars, timers and payout screens. A studio that publishes its scaling table in the lobby converts suspicion into strategy. Groups can then choose party size knowingly, the way they choose difficulty or hazard level. Deep Rock Galactic already normalises that kind of explicit choice. Borderlands normalised the promise that more players mean better loot. Combining both habits, explicit tables and honest incentives, would remove much of the folklore that surrounds cooperative scaling. Folklore thrives where systems hide. It withers where numbers are shown.\n\nFinally, the argument returns to the invitation. Every cooperative game depends on one player asking another to join, often mid-mission, often at short notice. Scaling rules either honour that moment or tax it. Sublinear health, modest counts, fraction-preserved transitions and gentle rewards honour it. They make the fourth gun feel like help, the departing player feel forgivable and the novice feel welcome. Designers cannot control whether friends are online. They can absolutely control whether the game rewards asking. That control is the real subject of drop-in scaling, and it is worth exercising on purpose."
+    }
+  ],
+  "slug": "drop-in-player-scaling-cooperative-mission-difficulty-design",
+  "tables": [
+    {
+      "caption": "Table 1. Enemy health and time-to-kill by party size under linear, sublinear and hybrid scaling (baseline 1,200 HP, 200 DPS per player).",
+      "rows": [
+        [
+          "Players",
+          "Linear HP",
+          "Linear TTK (s)",
+          "Sublinear HP (exp. 0.75)",
+          "Sublinear TTK (s)",
+          "Modest hybrid pool HP",
+          "Modest hybrid pool clear (s)"
+        ],
+        [
+          "1",
+          "1200",
+          "6.00",
+          "1200",
+          "6.00",
+          "1200",
+          "6.00"
+        ],
+        [
+          "2",
+          "2400",
+          "6.00",
+          "2018",
+          "5.05",
+          "2175",
+          "5.44"
+        ],
+        [
+          "3",
+          "3600",
+          "6.00",
+          "2735",
+          "4.56",
+          "3420",
+          "5.70"
+        ],
+        [
+          "4",
+          "4800",
+          "6.00",
+          "3394",
+          "4.24",
+          "4935",
+          "6.17"
+        ]
+      ],
+      "source": "Author's illustrative scenario model computations (baseline 1,200 HP, 200 DPS per player); no external dataset."
+    },
+    {
+      "caption": "Table 2. Join/leave transition rules and reward rates in the scenario model.",
+      "rows": [
+        [
+          "Case",
+          "Rule",
+          "Remaining HP",
+          "TTK after event (s)",
+          "Per-player reward",
+          "Reward per minute"
+        ],
+        [
+          "Join 3 to 4, 40% left",
+          "Absolute preserved",
+          "1094",
+          "1.37",
+          "132.0 at n=4",
+          "15.55 at n=4"
+        ],
+        [
+          "Join 3 to 4, 40% left",
+          "Fraction preserved",
+          "1358",
+          "1.70",
+          "132.0 at n=4",
+          "15.55 at n=4"
+        ],
+        [
+          "Join 3 to 4, 40% left",
+          "Reset to full",
+          "3394",
+          "4.24",
+          "132.0 at n=4",
+          "15.55 at n=4"
+        ],
+        [
+          "Leave 4 to 3, 60% left",
+          "Fraction preserved",
+          "1641",
+          "2.74",
+          "124.6 at n=3",
+          "13.66 at n=3"
+        ],
+        [
+          "Leave 4 to 3, 60% left",
+          "Absolute preserved",
+          "2036",
+          "3.39",
+          "124.6 at n=3",
+          "13.66 at n=3"
+        ],
+        [
+          "Solo baseline",
+          "No transition",
+          "1200",
+          "6.00",
+          "100.0 at n=1",
+          "8.33 at n=1"
+        ]
+      ],
+      "source": "Author's illustrative scenario model computations (baseline 1,200 HP, 200 DPS per player); no external dataset."
+    }
+  ],
+  "title": "A fourth gun joins mid-mission: drop-in scaling of enemy health, counts and rewards in cooperative games"
+}

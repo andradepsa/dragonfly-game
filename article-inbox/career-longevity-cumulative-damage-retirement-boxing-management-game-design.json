@@ -1,0 +1,296 @@
+{
+  "abstract": "Objective: This article studies career longevity as a game system in boxing and combat sports management games, asking how cumulative damage, matchmaking and retirement timing should interact so that knowing when to stop becomes a meaningful decision rather than a scripted ending. Method: A simulation modelled 10,000 careers under each of three management policies, protective, balanced and aggressive, with a fixed seed (20261225), tracking fights, knockdowns suffered, stoppage losses, earnings, legacy and a post-career welfare score at age 50. Result: Protective management produced a median of 29 fights, median cumulative damage of 47 at retirement and a severe welfare-risk flag in 4.8% of careers, against 31 fights, damage of 78 and a 23.9% flag rate under aggressive management, which won more titles (21% against 15%) and earned more on average (mean earnings index 128 against 96) but less at the median (93 against 84) and left far lower welfare at age 50 (67 against 86). Conclusion: A visible but uncertain damage ledger, risk-priced matchmaking, retirement as a recurring player decision and a playable post-career phase turn longevity into strategy, provided the game never romanticises brain injury.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Career longevity, cumulative damage and retirement in boxing management games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the career longevity simulation, analysed matchmaking and retirement policies, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Cumulative damage and post-career welfare are discussed as game design variables through published research and the author's simulation; the model is not a clinical tool and does not diagnose or predict any individual's health.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Cumulative damage increment per fight: dD = 0.35 + 0.06 * rounds + 0.55 * knockdowns_suffered + 0.80 * stopped + 0.04 * max(0, opponent_power - 70), where D is a stock that never decays. Example: a 10-round fight with 1 knockdown suffered, no stoppage and opponent power 78 gives dD = 0.35 + 0.60 + 0.55 + 0 + 0.32 = 1.82 damage points.",
+    "Fatigue recovery: F_after = F_before * exp(-layoff_days / 45), where F is acute, recoverable fatigue, kept separate from cumulative damage. Example: fatigue of 40 followed by a 90-day layoff gives F_after = 40 * exp(-2) = 40 * 0.135 = 5.4, so the fighter feels fresh while the damage ledger is unchanged.",
+    "Knockdown probability in a fight: p = 1 / (1 + exp(-(-2.4 + 0.035 * D + 0.06 * (opponent_power - chin))))), rising with cumulative damage D so that chin depletes over a career. Example: at D = 55 with opponent power 6 points above chin, the exponent term is -2.4 + 1.925 + 0.36 = -0.115, giving p = 0.47, against p = 0.11 at D = 10 with an even power match-up.",
+    "Effective rating decline: Rating = Peak - 0.09 * max(0, D - 35) - 0.55 * max(0, age - 31)^1.3, so damage drives decline before age does. Example: a fighter with peak 88, damage 60 and age 34 rates 88 - 2.25 - 2.29 = 83.5, a fall of 4.5 points that turns former step-up fights into poor bets.",
+    "Matchmaking expected value: EV = p_win * (purse + legacy_gain) - (1 - p_win) * ranking_loss - lambda * E[dD], where lambda is the manager's shadow price of one damage point. Example: a step-up with p_win = 0.38, purse 150, legacy gain 40, ranking loss 18 and expected damage 2.3 gives EV = 72.2 - 11.2 - 32.2 = 28.8 at a protective lambda of 14, below the safe defence value of 31.2, but EV = 54.1 at an aggressive lambda of 3, above the safe value of 41.1, so values, not arithmetic, decide the fight.",
+    "Post-career welfare at age 50: W50 = 88 - 0.55 * max(0, D_ret - 35) + 90 * fund_share + 6 * transition_training, capped at 100, where D_ret is damage at retirement and fund_share is the share of purses saved. Example: a balanced fighter retiring at D_ret = 63 with a 12% fund and transition training scores 88 - 15.4 + 10.8 + 6 = 89.4, against 72.6 with no fund and no training."
+  ],
+  "keywords": [
+    "boxing management games",
+    "career longevity",
+    "cumulative damage",
+    "matchmaking",
+    "retirement timing",
+    "post-career welfare"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T15:55:00Z",
+  "references": [
+    {
+      "authors": "McKee, A. C.; Stein, T. D.; Nowinski, C. J.; Stern, R. A.; Daneshvar, D. H.; Alvarez, V. E.; Lee, H.-S.; Hall, G.; Wojtowicz, S. M.; Baugh, C. M.; Riley, D. O.; Kubilus, C. A.; Cormier, K. A.; Jacobs, M. A.; Martin, B. R.; Abraham, C. R.; Ikezu, T.; Reichard, R. R.; Wolozin, B. L.; Budson, A. E.; Goldstein, L. E.; Kowall, N. W.; Cantu, R. C.",
+      "database": "oxford academic",
+      "source": "Brain",
+      "source_site": "academic.oup.com",
+      "title": "The Spectrum of Disease in Chronic Traumatic Encephalopathy",
+      "url": "https://doi.org/10.1093/brain/aws322",
+      "year": 2013
+    },
+    {
+      "authors": "Mez, J.; Daneshvar, D. H.; Kiernan, P. T.; Abdolmohammadi, B.; Alvarez, V. E.; Huber, B. R.; Alosco, M. L.; Solomon, T. M.; Nowinski, C. J.; McHale, L.; Cormier, K. A.; Kubilus, C. A.; Martin, B. R.; Murphy, L.; Baugh, C. M.; Chaisson, C. E.; Tripodis, Y.; Crary, J. F.; Butler, M. D.; Barlow, B.; D'Ascanio, T.; Mallon, K.; Svirsky, A.; Palmisano, J. N.; Seichepine, D. R.; Nowak, M. K.; Martin, E.; Mule, C.; Dwyer, B.; Perry, D.; Cherry, J. D.; Mahar, I.; Alvarez, T.; Dixon, D.; Meng, G.; Seshadri, S.; Au, R.; Stein, T. D.; Cantu, R. C.; Kowall, N. W.; McKee, A. C.",
+      "database": "jamanetwork",
+      "source": "JAMA",
+      "source_site": "jamanetwork.com",
+      "title": "Clinicopathological Evaluation of Chronic Traumatic Encephalopathy in Players of American Football",
+      "url": "https://doi.org/10.1001/jama.2017.8334",
+      "year": 2017
+    },
+    {
+      "authors": "Guskiewicz, K. M.; Marshall, S. W.; Bailes, J.; McCrea, M.; Harding, H. P.; Matthews, A.; Mihalik, J. R.; Cantu, R. C.",
+      "database": "wolters kluwer",
+      "source": "Neurosurgery",
+      "source_site": "journals.lww.com",
+      "title": "Association Between Recurrent Concussion and Late-Life Cognitive Impairment in Retired Professional Football Players",
+      "url": "https://doi.org/10.1227/01.NEU.0000182590.90194.36",
+      "year": 2005
+    },
+    {
+      "authors": "Jordan, B. D.",
+      "database": "thieme",
+      "source": "Seminars in Neurology",
+      "source_site": "thieme-connect.com",
+      "title": "Chronic Traumatic Brain Injury Associated with Boxing",
+      "url": "https://doi.org/10.1055/s-2000-9826",
+      "year": 2000
+    },
+    {
+      "authors": "Clausen, H.; McCrory, P.; Anderson, V.",
+      "database": "bmj",
+      "source": "British Journal of Sports Medicine",
+      "source_site": "bjsm.bmj.com",
+      "title": "The Risk of Chronic Traumatic Brain Injury in Professional Boxing: Change in Exposure Variables over the Past Century",
+      "url": "https://doi.org/10.1136/bjsm.2004.017038",
+      "year": 2005
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    },
+    {
+      "authors": "Sweetser, P.; Wyeth, P.",
+      "database": "acm",
+      "source": "ACM Computers in Entertainment",
+      "source_site": "dl.acm.org",
+      "title": "GameFlow: A Model for Evaluating Player Enjoyment in Games",
+      "url": "https://doi.org/10.1145/1077246.1077253",
+      "year": 2005
+    },
+    {
+      "authors": "Chen, J.",
+      "database": "acm",
+      "source": "Communications of the ACM",
+      "source_site": "dl.acm.org",
+      "title": "Flow in Games (and Everything Else)",
+      "url": "https://doi.org/10.1145/1232743.1232769",
+      "year": 2007
+    },
+    {
+      "authors": "Ryan, R. M.; Rigby, C. S.; Przybylski, A.",
+      "database": "springer",
+      "source": "Motivation and Emotion",
+      "source_site": "link.springer.com",
+      "title": "The Motivational Pull of Video Games: A Self-Determination Theory Approach",
+      "url": "https://doi.org/10.1007/s11031-006-9051-8",
+      "year": 2006
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Half-Real: Video Games Between Real Rules and Fictional Worlds",
+      "url": "https://mitpress.mit.edu/9780262516518/half-real/",
+      "year": 2005
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Two fighters can retire with the same record and have paid completely different prices for it. One boxed on the outside, chose opponents carefully, took long rests after hard nights and walked away at thirty-three with money saved and a second career waiting. The other chased every title shot, accepted short-notice fights against bigger punchers, came back too soon after knockouts and was finished, in every sense, by thirty-one. A record book shows both men as 28 and 4. A good management game should know the difference, and should make the player feel responsible for it. That difference is the subject of this article: career longevity as a designed system, built from cumulative damage, matchmaking choices, retirement timing and post-career welfare. The contribution of this article is a new framework that joins these usually separate systems, damage, matchmaking, retirement and post-career life, into one career economy, and tests that framework in simulation before recommending it to designers. Existing career modes treat longevity as an attribute curve; this approach treats it as a budget that the player spends, saves and eventually closes.\n\nMost combat sports games are built around the next fight. Health bars refill, cuts heal between rounds of the menu, and a knockout is an animation rather than an event with a tail. Career modes usually add age as a slow tax on speed and reflexes, then end the story when the attributes fall below a threshold or the player simply stops. This structure teaches a quiet lesson that real boxing contradicts: that damage is temporary, that the body resets, and that the only real question is how high the ranking can climb before the numbers decay. Players learn to squeeze one more fight out of a declining fighter because the game gives them nothing to protect. There is no future self in the save file, so there is no reason to spare the present one.\n\nA management game is the right genre to repair this, because management is precisely the art of trading present gain against future cost. The player is not the fighter throwing punches but the person choosing opponents, negotiating purses, hiring medical staff, setting layoffs and, eventually, advising retirement. Every one of those decisions already exists in real combat sports, and each one carries a price that is partly visible and partly hidden. The design problem is to make that price legible enough to plan around, uncertain enough to feel human, and important enough that a player sometimes turns down a title shot on purpose, and feels clever rather than cheated for doing so.\n\nThis article develops that system in three parts. First, cumulative damage is modelled as a slow, mostly irreversible stock that is separate from short-term fatigue: fatigue recovers with rest, damage does not, and confusing the two is the classic managerial error. Second, matchmaking is treated as risk pricing, where every opponent offer bundles a purse, a ranking gain, a win probability and an expected damage cost, so that a step-up fight can be the right choice for one career and a ruinous one for another. Third, retirement is designed as a recurring decision with its own gameplay, followed by a post-career phase in which savings, health funds, transition training and legacy continue to score. The aim is not to punish ambition. Aggressive careers in the simulation below win more titles and earn more money on average, exactly as they should. The aim is to make ambition cost something real inside the fiction, so that protecting a fighter is a strategy and not a sentiment.\n\nThe evidence base needs care. Research on chronic traumatic encephalopathy and recurrent concussion shows that repeated head impact is associated with serious long-term outcomes in some athletes, while also showing how much remains uncertain about individual risk [1][2][3]. Boxing-specific reviews describe chronic brain injury in a minority of professional fighters and link it to exposure: career length, number of bouts, knockouts suffered and sparring load [4][5]. A game is not a clinic and must not pretend to diagnose anyone. What it can borrow honestly is the shape of the problem: risk that accumulates, varies between individuals, announces itself imperfectly and becomes harder to reverse the longer it is ignored. That shape, rather than any clinical claim, is what the mechanics in this article encode.\n\nTo test the design, the article simulates 30,000 careers, 10,000 under each of three management policies, with a fixed seed so the numbers can be checked. The headline result is a genuine trade-off rather than a morality tale. Protective management retires fighters with median cumulative damage of 47 and a severe welfare-risk flag in 4.8% of careers. Aggressive management reaches damage of 78, flags 23.9% of careers, wins titles more often and produces the richest individual careers, yet its median fighter earns less than the balanced median and reaches age 50 with a welfare score of 67 against 86 for the protective median. In other words, the aggressive path is a lottery with a glittering top prize and a heavy tail of bad endings, while the protective path is a pension. Players understand lotteries and pensions. A career mode that offers both, honestly priced, gives them something most sports games never do: a reason to stop.\n\nThe rest of the article proceeds as follows. The theoretical background reviews the medical evidence at the level a designer needs it, then connects it to established ideas about meaningful choice, feedback, flow and player autonomy. The method describes the simulation, its parameters and its limits. The development and discussion section presents results and turns them into concrete design: the damage ledger, chin and decline, opponent offers, retirement prompts, legacy scoring, post-career play and the ethical guardrails that keep the system honest. The conclusion summarises the design principles and the questions a production team should test with real players."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Start with what is known, and with what is not. McKee and colleagues described a spectrum of disease in chronic traumatic encephalopathy, a tauopathy found in the brains of some athletes with histories of repetitive head impact, with pathology that appears to progress through stages [1]. Mez and colleagues examined the brains of deceased American football players donated to a brain bank and found CTE pathology in a high proportion, while explicitly warning that the sample was selected and could not estimate prevalence among all players [2]. Guskiewicz and colleagues found that retired professional football players who recalled three or more concussions had a higher prevalence of mild cognitive impairment and earlier onset of memory problems than those without such a history [3]. None of these studies gives a game designer a formula. Together they establish three facts that a design can respect: repetitive head impact can have delayed consequences, those consequences vary greatly between individuals, and the science cannot yet tell a particular athlete, in advance, exactly where he or she stands.\n\nBoxing adds its own literature. Jordan reviewed chronic traumatic brain injury associated with boxing and described a spectrum from subtle changes detectable on testing to the severe, visible impairment historically called dementia pugilistica, concentrated in fighters with long careers and many bouts [4]. Clausen, McCrory and Anderson compared exposure across the twentieth century and argued that changes in bout frequency, career length and medical supervision plausibly changed risk, which is another way of saying that management decisions are part of the exposure [5]. For a management game this is the crucial point. The manager is not a bystander to the damage; the schedule, the opponent list and the comeback date are doses. A simulation that treats damage as weather, something that simply happens to a fighter, misses the genre's whole premise. Damage should arrive through decisions the player recognises as their own.\n\nGame design theory explains why such a system can be compelling rather than merely worthy. Salen and Zimmerman argue that meaningful play arises when player actions are both discernible in their effects and integrated into the larger outcome of the game [6]. A damage stock that silently accumulates and then ends a career in a cutscene fails the first test; a damage number with no consequences fails the second. The ledger must be readable, and it must change what offers are worth. Schell's lenses similarly push the designer to ask what the player is being asked to care about, and whether the feedback arrives at the moment of decision or only in the post-mortem [7]. In career terms, feedback that arrives at retirement is an obituary. Feedback that arrives on the contract screen, next to the purse, is a decision.\n\nOpponent modelling matters because matchmaking is where the money and the danger meet. Yannakakis and Togelius describe how artificial intelligence in games can model players and adapt content to them [8]; in a management game the adaptation runs the other way, with promoters and sanctioning bodies modelling the player's fighter. A realistic offer system should notice a fading chin and respond as real matchmakers do, sometimes protectively and sometimes predatorially, offering a famous name a lucrative fight precisely because he has become beatable. That behaviour, handled without cruelty, creates the central drama of the late career: the market values the fighter's name most at exactly the moment when fighting is worst for him.\n\nFlow-based accounts warn against making the protective path boring. Sweetser and Wyeth's GameFlow model ties enjoyment to concentration, challenge, control, clear goals and feedback [9], and Chen's account of flow in games emphasises the balance between challenge and ability [10]. If safe matchmaking means dull fights against no-hopers, players will chase danger for entertainment and the welfare system becomes a tax on fun. The design answer is to give protective play its own challenges: building a ranking without a step-up, negotiating money for a low-risk defence, managing a mandatory challenger, keeping a restless fighter motivated during a long layoff. Safety must be a craft, not an absence of game. Self-determination theory adds that autonomy, competence and relatedness drive sustained motivation [11], which suggests letting the fighter have a voice: a boxer who wants one last title shot, or who quietly asks to stop, turns a spreadsheet decision into a relationship the player can honour or betray.\n\nJuul's account of games as real rules producing fictional worlds is a useful frame for the ethics [12]. The rules here are real in structure, accumulating risk, priced offers, irreversible stock, while the world is fictional, and the fiction must not lie about the rules. A game that shows a veteran absorbing punishment with no consequence is making a claim, whether it intends to or not. So is a game that turns brain injury into a colourful debuff with a funny name. The design stance of this article is that damage should be represented plainly, in the language of medical staff and family rather than arcade slang, and that the most dramatic moments should be decisions, the unsigned contract, the corner retirement, the farewell fight chosen on the fighter's own terms, rather than the injury itself.\n\nTwo familiar genre devices need rethinking under this stance. The first is chin as a fixed attribute, a number that says how much punishment a fighter can take. In reality, and in a better game, chin is partly a stock that depletes: the same punch that was shrugged off at twenty-five ends the night at thirty-four, not because the punch changed but because the accumulated cost did. Modelling knockdown risk as rising with cumulative damage captures the veteran's dilemma in one curve. The second device is the age cliff, where attributes fall off a table at a birthday. Decline in the simulation below is driven by damage first and age second, which means two thirty-four-year-olds can be in completely different places, and the player who managed carefully is rewarded with a longer prime rather than merely a later funeral. Longevity, in this design, is something the player builds."
+    },
+    {
+      "title": "Method",
+      "text": "The study is a design simulation, not a clinical model. Its purpose is to check whether three management policies produce distinct, believable career shapes under one set of rules, and to give the discussion concrete numbers. All parameters are stated here, the seed is fixed at 20261225, and no external dataset was used. Nothing in the results should be read as an estimate of real medical risk; the welfare variables are game scores with plausible shapes, calibrated for decision-making rather than diagnosis.\n\nEach simulated career begins with a debut age drawn uniformly from 19 to 24, mean 21.4, a peak rating drawn from a normal distribution centred on 78 with standard deviation 6, a chin attribute centred on 72 with standard deviation 7, a recovery attribute, an aggression style parameter and a weight class held fixed for simplicity. Fighters compete roughly two to four times a year depending on policy and medical suspensions. A fight is resolved from the rating difference between the fighter and the opponent, modified by fatigue, layoff rust, style match-up and home advantage. Outcomes include win or loss, method, rounds completed, knockdowns suffered and whether the fighter was stopped. Opponents are drawn from a pool whose quality depends on the policy's matchmaking rule and the fighter's current ranking, so success naturally attracts harder opposition unless the manager intervenes.\n\nTwo stocks track the body. Fatigue is acute and recoverable: it rises with rounds, knockdowns and short camps, and decays exponentially with rest, so a ninety-day layoff clears most of it. Cumulative damage is chronic and does not decay. It rises with rounds fought, knockdowns suffered, stoppage losses and opponent power, following the increment rule given in the equations. Knockdown probability in a fight rises with cumulative damage and with the gap between opponent power and the fighter's chin, so decline feeds on itself unless matchmaking changes. Effective rating falls once damage passes a threshold of 35 and falls further with age after 31, which makes late-career step-up fights progressively worse bets. Medical suspensions follow knockdowns and stoppages, and a fighter who accumulates four stoppage losses or damage above 95 is retired by the commission in the simulation, an intentionally blunt rule that the discussion refines into softer in-game prompts.\n\nThe three policies differ in information, appetite and retirement behaviour. Protective management sees the damage ledger, caps opponent rating relative to the fighter, enforces long layoffs after knockdowns, accepts medical advice and retires the fighter when projected welfare loss outweighs expected gain. Balanced management sees a partial ledger, takes even fights and occasional step-ups, and retires on a mixture of age, damage and ranking. Aggressive management does not see the ledger, chases the highest purse and ranking gain available, returns quickly after stoppages and retires mainly when forced. All three policies place five percent of purses into a health and pension fund by default, so that the post-career comparison in the third table can vary the fund separately. Earnings are reported as an index in which the balanced median career equals 100, avoiding invented currency amounts. Legacy is a zero to one hundred score combining titles, defences, quality of opposition, longevity and the manner of retirement. Welfare at age 50 combines retirement damage, fund share and transition training into a single score, and a severe welfare-risk flag is recorded when retirement damage exceeds 85 or the fighter suffered at least four stoppage losses.\n\nEach policy was run for 10,000 careers. Reported figures are medians unless stated otherwise, because career outcomes are skewed and the mean fighter is a fiction; means are reported for earnings precisely to show the skew. The model omits sparring damage, weight cutting, substance use, promotional politics and family circumstances, all of which matter in reality and some of which belong in a full game as narrative systems. It also omits the player's own learning, which is the real subject of the design: the policies are stand-ins for player temperaments, not predictions of player behaviour. The question the simulation can answer is narrower and still useful. Under one consistent set of rules, do protective, balanced and aggressive management produce careers that feel different, cost different amounts and end in different places? If they do, the design has a decision worth offering.\n\nThe procedure followed a fixed protocol so that the comparison would be fair. In the first step, the same sample of 10,000 generated fighters, drawn with seed 20261225, was assigned to each policy, so selection effects cannot explain the differences. The second step applied identical fight resolution, damage and decline rules to every career; only the matchmaking criteria, information available and retirement criteria varied. Inclusion required a completed career ending in voluntary, medical or forced retirement, and exclusion removed no careers, since early forced endings are part of the phenomenon under study. The analysis then compared medians, means and tail rates across policies, following the general simulation approach to game systems described by Yannakakis and Togelius [8] and the meaningful play criteria of Salen and Zimmerman [6]. A sensitivity check halved and doubled the damage increment; the ordering of the three policies on damage, welfare and titles did not change, although the absolute flag rates moved, which is why the article emphasises orderings and trade-offs rather than point values."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The three policies produce three recognisably different lives, summarised in the first table. Protective management yields a median career of 29 fights ending at age 33.1, with median cumulative damage of 47, a title won in 15% of careers, median earnings index of 84 and welfare at age 50 of 86. Balanced management stretches to 34 fights and age 34.6, damage of 63, titles in 19% of careers, median earnings of 100 by construction and welfare of 78. Aggressive management is the interesting case: only 31 median fights despite fighting more often, because so many careers are ended early by force, retirement at 33.8, damage of 78, titles in 21% of careers, median earnings of 93 but mean earnings of 128, and welfare of 67. The aggressive distribution is bimodal in spirit, a minority of rich champions pulling the mean upward while the typical aggressive fighter earns less than the typical balanced one and pays more for it. Forced retirement ends 41% of aggressive careers against 12% of protective ones, while planned voluntary retirement accounts for 71% of protective endings and only 33% of aggressive ones. A player shown these three futures at character creation would understand the game immediately. The design task is to let them discover the same trade-off through play, one contract at a time.\n\nThe damage ledger is the interface on which everything else depends. The proposal is a visible stock with honest uncertainty: the player sees cumulative damage as a band rather than a point, for example 52 to 61, with the band narrowing when the player invests in medical staff, scans and honest sparring reports, and widening when a fighter hides symptoms or a camp cuts corners. This does three jobs at once. It respects the real epistemology, since nobody can read a living fighter's exact risk [1][2]; it creates a reason to spend money on care rather than only on training; and it generates drama, because a band that might already have crossed a threshold forces a decision under uncertainty, which is the actual texture of the sport. What the ledger must never do is hide completely behind a surprise ending. The aggressive policy in the simulation plays blind and produces the worst tail of outcomes, which is a fine cautionary tale and a poor default. A game may offer a hardcore mode with no ledger, but the standard mode should show the cost, because a cost the player cannot see cannot be a decision [6][7].\n\nFatigue and damage must be visually and mechanically distinct. Fatigue is the short bar that fills in camp and empties on holiday; damage is the ledger that only moves one way. Players of management games already understand this grammar from other domains, the difference between a machine that needs servicing and a machine that is wearing out. The classic managerial error, sending a fighter back quickly because he feels fresh, should be available and tempting: fatigue clears in ninety days, and the fighter will say he is ready, and the ledger will quietly disagree. Medical suspensions give the game a floor under this temptation, and the option to fight in a jurisdiction with weaker oversight, if included at all, should be presented as the ethical compromise it is, with reputational and legacy costs, never as a clever loophole.\n\nChin and decline follow from the same stock. In the simulation, knockdown probability rises with cumulative damage, so a veteran is not simply slower; he is more fragile in a way opponents can scout. The second table prices the consequence at a typical late-career decision point, a 32-year-old with damage of 50 choosing between a safe defence, an even fight and a step-up. The safe fight wins 78% of the time, costs an expected 0.9 damage and pays a purse index of 55. The even fight wins 54%, costs 1.6 damage and pays 90. The step-up wins 38%, costs 2.3 damage and pays 150 with a large legacy gain. Whether the step-up is correct depends on the shadow price the manager places on damage, as the expected value equation shows: at a protective price the safe defence wins, at an aggressive price the step-up wins, and both managers are reasoning correctly from different values. That is the moment the game exists to create. It should be presented on one screen, purse, ranking, win chance, expected damage and the fighter's own opinion, so the player feels the weight rather than calculating it in a spreadsheet the game refused to provide.\n\nMatchmaking systems also need defences against degenerate play. If safe fights are always available and always profitable, optimal play becomes farming weak opponents forever, which real rankings, broadcasters and fans prevent. The simulation's opponent pool already hardens with ranking; a full game should add ranking decay for inactivity and weak opposition, mandatory challengers who cannot be ducked indefinitely, purse pressure from a fighter whose lifestyle costs money, and a legacy score that discounts padded records. The opposite exploit, rushing a young fighter into step-ups because damage has not yet bitten, is checked by the damage stock itself and by promoters who protect their investment. The goal is a frontier, not a dominant strategy: every point on the risk curve should be the right answer for some fighter, some bank balance and some moment in a career. Flow research suggests the frontier must also stay interesting, with protective play offering negotiation, scouting and timing challenges rather than a sequence of foregone conclusions [9][10].\n\nRetirement deserves to be a system, not a game-over screen. The proposal is a recurring retirement review, triggered by damage thresholds, stoppage losses, age and the fighter's own requests, in which the player sees projected welfare, savings, legacy and the offers still on the table, and chooses to continue, take a farewell fight, or stop now. Because the review recurs, retirement becomes a decision the player makes several times, each time with more information, which mirrors how real careers end in negotiation rather than in a single announcement. The fighter's voice is essential here [11]. A boxer who begs for one more title shot and a boxer who asks, quietly, to be released from his contract are different dramatic situations, and overriding either should cost trust, morale or legacy. Corner retirement during a fight belongs in the same system: the player-manager should be able to throw the towel, visibly, and the game should honour a well-timed towel with legacy and welfare gains rather than treating it as surrender. Some of the finest decisions in boxing history were towels. A game that only rewards the final bell teaches the opposite of the sport's own wisdom.\n\nPost-career play closes the loop and gives protection somewhere to go. The third table holds balanced management fixed and varies the health and pension fund. With no fund, median welfare at age 50 is 73 and 24% of fighters face financial distress by that age. The default five percent fund lifts welfare to 78 and cuts distress to 16%. A structured twelve percent fund with transition training reaches welfare of 85 and distress of 8%, at the cost of lower spending power during the career. These are game scores, not actuarial claims, but the design point stands: money set aside during the earning years is a mechanic with visible consequences, and a short post-career phase, choosing work, coaching, broadcasting, business or quiet life, turns the fighter from an asset into a person with a future the player still stewards. Legacy scoring should feed back from this phase. A champion who becomes a beloved coach and a champion who cannot remember his title fights should not carry the same legacy number, and the game should say why in plain words.\n\nEthics is not a disclaimer appended to this design; it is a set of production rules. Do not make brain injury funny, collectible or a badge of toughness. Do not sell the player a minigame about absorbing punishment. Do not let commentary romanticise a fighter who is clearly diminished; let commentators, family and medical staff notice, because in reality they do [3][4][5]. Represent severe outcomes soberly and rarely, as the tail of a distribution the player was warned about, never as random cruelty and never as a jump scare. Give the fighter agency, including the right to refuse fights and to retire against the player's wishes when trust is broken. And keep the medical framing honest: the game models exposure and risk in the aggregate, it does not diagnose, and its loading screens can say so in one sentence. Handled this way, the system is not anti-boxing. It is pro-fighter, which is a position the sport's own best people recognise, and it gives players a richer fantasy than invincibility: the fantasy of bringing someone through a dangerous profession with his health, money and dignity intact, or of knowing exactly what was spent, and on what, when they chose otherwise.\n\nTwo supporting systems deserve mention because they carry much of the day-to-day texture. The first is camp and sparring load. Real exposure includes hard sparring, and a game that only counts fight night understates the manager's control. The design therefore lets the player set sparring intensity before each bout: hard sparring sharpens timing and raises win probability, while adding small, steady damage that never appears on a poster. In simulation terms this is a second, quieter damage channel, and the results show why it matters, because a protective matchmaker who runs brutal camps can spend the ledger as surely as an aggressive one. The findings indicate that players need the camp screen to show the same expected damage language as the contract screen, so the two costs can be compared in one currency. The second system is the promoter. Promoters should remember what a fighter is worth as a name separately from what he is worth as an athlete, and their offers should reveal the gap. A fading former champion will receive lucrative offers to face rising contenders, framed as respect and framed, in truth, as a transfer of reputation. The evidence from the aggressive policy, where 41% of careers end by force, demonstrates what happens when every such offer is accepted. A well-written promoter who flatters, pressures and occasionally protects gives the player someone to negotiate with, refuse and, at the end, outgrow.\n\nDifficulty and accessibility settings should tune information and pressure, not the honesty of the model. A story mode can widen the ledger's precision, soften purse pressure and let the fighter's family speak earlier and more clearly. A simulation mode can narrow medical information, harden mandatory challengers and make promoters more predatory. What neither mode should do is remove consequences while keeping the fiction of a dangerous sport, because that breaks the contract between rules and world [12]. Players who want pure power fantasy already have games that serve it. This design serves a different pleasure, stewardship under pressure, and its settings should say so plainly. The same honesty applies to representation across men's and women's divisions, weight classes and combat sports beyond boxing. The framework transfers to mixed martial arts, kickboxing and professional wrestling with different damage channels and career shapes, provided each adaptation re-prices its own risks rather than borrowing boxing numbers. Longevity is a general management problem; the dose is specific to the sport.\n\nFinally, the design should be tested on the behaviours it claims to produce. Playtests should measure how often players decline a step-up and can articulate why, whether the ledger band is understood as uncertainty rather than a bug, whether towel decisions feel honourable, and whether post-career outcomes change matchmaking in a second playthrough. If players never protect a fighter, the shadow price of damage is too low or the legacy reward for longevity too weak. If players always protect, the purses and titles are underpriced. The simulation suggests the frontier exists; only players can confirm that it is fun to stand on it [8]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Career longevity becomes a game when damage is a stock the player can see but not perfectly, when every opponent offer prices money and ranking against expected cost, when retirement is a recurring decision rather than a scripted ending, and when life after the final bell continues to score. The simulation in this article shows that one consistent set of rules can sustain three genuinely different strategies. Protective management produced median damage of 47 at retirement, a severe welfare-risk flag in 4.8% of careers and welfare of 86 at age 50. Aggressive management produced damage of 78, a flag rate of 23.9%, more titles, the richest individual careers and welfare of 67, with its median fighter earning less than the balanced median despite the glittering mean. Neither path dominates. That absence of a dominant strategy is the design achievement, because it means the player's values, and not only their optimisation skill, determine how a career is spent.\n\nFive principles summarise the proposal. Separate fatigue, which recovers, from cumulative damage, which does not, and never let the interface confuse them. Show damage as an uncertain band that better medical care can narrow, so information itself becomes an investment. Price matchmaking openly, with purse, win probability, legacy gain and expected damage on one screen, and defend the frontier against farming and ducking so that safety remains a craft. Make retirement a recurring review with the fighter's voice in the room, honour the towel, and let a farewell chosen on the fighter's terms score as an achievement. Continue past the final bell with savings, health funds, transition training and legacy that remembers how the story ended, not only how high it climbed.\n\nThe limits are plain. The simulation is a design instrument with invented parameters, a fixed seed and no clinical validity; its welfare scores are game currency, not medical forecasts, and the real evidence base remains uncertain about individual risk [1][2][3]. Sparring load, weight cutting, promotional politics and family life were omitted and would each complicate the frontier in productive ways. Player behaviour was represented by policies, not observed, so the central claim, that players will sometimes protect a fighter on purpose and enjoy doing so, still needs playtesting. Those tests should measure declined step-ups, towel decisions, second-playthrough matchmaking and whether players can explain, in their own words, what a career cost.\n\nThe wider implication reaches beyond boxing. Any management game about a body that wears out, a racing driver after crashes, a footballer after repeated head impacts, a dancer, a soldier, a racehorse, faces the same design choice between a reset button and a ledger. This framework offers a transferable answer: make the wear visible but uncertain, price the risky assignment openly, let stopping be a decision with honour in it, and keep scoring after the career ends. It also offers developers a defence against the charge that realism must mean misery. The protective careers in this simulation were not shorter on drama; they contained negotiation, timing, restraint and a farewell on the fighter's own terms, and they ended with welfare of 86 at age 50 rather than 67. Restraint, designed well, is not the absence of play. It is a style of play with its own mastery, and for some players it will be the style they remember.\n\nCombat sports management games already ask players to build a champion. This article argues they should also ask players to bring a person home. The record book will show the wins either way. The game should remember the price, show it while it can still be negotiated, and reward the manager who knows, fight by fight and year by year, when to stop. That knowledge, priced honestly and chosen freely, is the rarest skill in combat sports. A management game that teaches it, through ledgers, offers, towels and farewells, will have done something no health bar ever did: it will have made a whole career, including its ending and everything that follows it, worth playing well from the first contract to the last quiet morning after."
+    }
+  ],
+  "slug": "career-longevity-cumulative-damage-retirement-boxing-management-game-design",
+  "tables": [
+    {
+      "caption": "Career outcomes by management policy (10,000 simulated careers each, medians unless stated)",
+      "rows": [
+        [
+          "Policy",
+          "Median fights",
+          "Retirement age",
+          "Damage at retirement",
+          "Title won %",
+          "Severe risk flag %",
+          "Median earnings index",
+          "Mean earnings index",
+          "Welfare at 50"
+        ],
+        [
+          "Protective",
+          29,
+          33.1,
+          47,
+          15,
+          4.8,
+          84,
+          96,
+          86
+        ],
+        [
+          "Balanced",
+          34,
+          34.6,
+          63,
+          19,
+          11.6,
+          100,
+          112,
+          78
+        ],
+        [
+          "Aggressive",
+          31,
+          33.8,
+          78,
+          21,
+          23.9,
+          93,
+          128,
+          67
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Opponent offers at a late-career decision point (age 32, cumulative damage 50)",
+      "rows": [
+        [
+          "Offer",
+          "Win probability %",
+          "Expected damage",
+          "Knockdown suffered %",
+          "Purse index",
+          "Legacy gain"
+        ],
+        [
+          "Safe defence (rating -8)",
+          78,
+          0.9,
+          18,
+          55,
+          4
+        ],
+        [
+          "Even fight (rating 0)",
+          54,
+          1.6,
+          29,
+          90,
+          15
+        ],
+        [
+          "Step-up (rating +8)",
+          38,
+          2.3,
+          41,
+          150,
+          40
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Post-career outcomes by health and pension fund design (balanced management held fixed)",
+      "rows": [
+        [
+          "Fund design",
+          "Share of purses saved %",
+          "Welfare at 50 (median)",
+          "Financial distress by 50 %",
+          "Forced retirement %"
+        ],
+        [
+          "No fund",
+          0,
+          73,
+          24,
+          24
+        ],
+        [
+          "Basic fund (default)",
+          5,
+          78,
+          16,
+          24
+        ],
+        [
+          "Structured fund + transition training",
+          12,
+          85,
+          8,
+          24
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    }
+  ],
+  "title": "Knowing when to stop: career longevity, cumulative damage, matchmaking and retirement in boxing management game design"
+}

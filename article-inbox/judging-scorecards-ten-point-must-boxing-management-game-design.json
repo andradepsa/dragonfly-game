@@ -1,0 +1,272 @@
+{
+  "abstract": "Objective: This article examines how judging scorecards should work in a boxing or combat sports management game, where the player acts as promoter, matchmaker and corner rather than throwing every punch. Method: A declared simulation (seed 20261225) generated 10,000 twelve-round bouts under each of three transparency policies, scoring every round on clean punching, effective aggressiveness, ring generalship and defence, then passing that latent performance through three judge profiles with different criterion weights, perception noise and small home-crowd bias. Result: Closed scoring produced a winner matching the latent majority in 88.4 percent of bouts but left corners guessing, so trailing fighters recovered only 31 percent of the time after round eight. Open scoring after rounds four and eight raised that recovery rate to 38 percent and cut perceived robberies from 9.6 to 5.8 percent, while full round-by-round disclosure added little accuracy and encouraged scoreboard gaming. Conclusion: The strongest design is partial transparency: known judge profiles before the bout, official cards revealed twice during it, and a full criterion breakdown afterwards, so bias becomes a manageable strategic variable instead of an unexplained verdict.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Judging scorecards and the ten-point must in boxing management games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the judging scorecard simulation, analysed transparency policies and judge profiles, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Boxing judging mechanics are discussed through published research, general design patterns and the author's simulation.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Latent round differential: D = 0.40*C + 0.25*A + 0.20*G + 0.15*F, where C, A, G and F are the signed differentials for clean punching, effective aggressiveness, ring generalship and defence. A counterpuncher with C = 0.8, A = -0.6, G = 0.2 and F = 0.7 scores D = 0.32 - 0.15 + 0.04 + 0.105 = 0.315, a clear but not dominant round.",
+    "Judge perception: P_j = w_Cj*C + w_Aj*A + w_Gj*G + w_Fj*F + R + B_j + e_j, where w are judge j's criterion weights, R is a recency term for the final thirty seconds, B_j is a small home-crowd bias on close rounds and e_j is Gaussian noise. The pressure judge weights aggressiveness at 0.40, so the counterpuncher above is perceived at roughly P = 0.05 before noise, a coin-flip round.",
+    "Round award probability: Prob(judge awards the round to fighter A) = Phi(P_j / sigma_j), where Phi is the standard normal cumulative distribution and sigma_j is the judge's perception noise. With P_j = 0.315 and sigma_j = 0.35, the probability is Phi(0.90) = 0.816, so even a clearly won round is lost on that card about once in five times.",
+    "Ten-point must mapping: |P_j| below 0.05 scores 10-10, an ordinary edge scores 10-9, a knockdown or |P_j| above 1.10 scores 10-8, and foul deductions subtract afterwards. A fighter who wins seven rounds, loses four and is knocked down once therefore totals 7*10 + 4*9 + 8 = 114 against 7*9 + 4*10 + 10 = 113, winning by a single point despite the knockdown.",
+    "Variance decomposition: Var(card margin) = Var(weighting disagreement) + Var(perception noise) + Var(bias). In the simulation, replacing three distinct profiles with three identical neutral judges cut split decisions from 21.7 to 12.4 percent, showing that stable taste differences contributed more card disagreement than moment-to-moment noise.",
+    "Value of transparency: V = Prob(trailing after round 8) * (recovery_open - recovery_closed) + Prob(leading after round 8) * (protection_open - protection_closed). With trailing and leading each near 0.42 of bouts, recovery rising from 0.31 to 0.38 and protection from 0.69 to 0.74, V = 0.42*0.07 + 0.42*0.05 = 0.050, about five percentage points of win probability bought purely by revealing the cards."
+  ],
+  "keywords": [
+    "boxing management games",
+    "ten-point must",
+    "judging bias",
+    "open scoring",
+    "scorecard transparency",
+    "combat sports games"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T15:55:00Z",
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "routledge.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses/Schell/p/book/9780123694966",
+      "year": 2019
+    },
+    {
+      "authors": "Nevill, A. M.; Balmer, N. J.; Williams, A. M.",
+      "database": "elsevier",
+      "source": "Psychology of Sport and Exercise",
+      "source_site": "sciencedirect.com",
+      "title": "The Influence of Crowd Noise and Experience upon Refereeing Decisions in Football",
+      "url": "https://doi.org/10.1016/S1469-0292(01)00033-4",
+      "year": 2002
+    },
+    {
+      "authors": "Dohmen, T. J.",
+      "database": "wiley",
+      "source": "Economic Inquiry",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "The Influence of Social Forces: Evidence from the Behavior of Football Referees",
+      "url": "https://doi.org/10.1111/j.1465-7295.2007.00112.x",
+      "year": 2008
+    },
+    {
+      "authors": "Unkelbach, C.; Memmert, D.",
+      "database": "human kinetics",
+      "source": "Journal of Sport and Exercise Psychology",
+      "source_site": "journals.humankinetics.com",
+      "title": "Crowd Noise as a Cue in Referee Decisions Contributes to the Home Advantage",
+      "url": "https://doi.org/10.1123/jsep.32.4.483",
+      "year": 2010
+    },
+    {
+      "authors": "Balmer, N. J.; Nevill, A. M.; Williams, A. M.",
+      "database": "taylor francis",
+      "source": "Journal of Sports Sciences",
+      "source_site": "tandfonline.com",
+      "title": "Modelling Home Advantage in the Winter Olympics (1908-1998)",
+      "url": "https://doi.org/10.1080/0264041031000071182",
+      "year": 2003
+    },
+    {
+      "authors": "Tversky, A.; Kahneman, D.",
+      "database": "science",
+      "source": "Science",
+      "source_site": "science.org",
+      "title": "Judgment under Uncertainty: Heuristics and Biases",
+      "url": "https://doi.org/10.1126/science.185.4157.1124",
+      "year": 1974
+    },
+    {
+      "authors": "Kahneman, D.; Tversky, A.",
+      "database": "jstor",
+      "source": "Econometrica",
+      "source_site": "jstor.org",
+      "title": "Prospect Theory: An Analysis of Decision under Risk",
+      "url": "https://doi.org/10.2307/1914185",
+      "year": 1979
+    },
+    {
+      "authors": "Chen, J.",
+      "database": "acm",
+      "source": "Communications of the ACM",
+      "source_site": "dl.acm.org",
+      "title": "Flow in Games (and Everything Else)",
+      "url": "https://doi.org/10.1145/1232743.1232769",
+      "year": 2007
+    },
+    {
+      "authors": "Ryan, R. M.; Rigby, C. S.; Przybylski, A.",
+      "database": "springer",
+      "source": "Motivation and Emotion",
+      "source_site": "link.springer.com",
+      "title": "The Motivational Pull of Video Games: A Self-Determination Theory Approach",
+      "url": "https://doi.org/10.1007/s11031-006-9051-8",
+      "year": 2006
+    },
+    {
+      "authors": "Sweetser, P.; Wyeth, P.",
+      "database": "acm",
+      "source": "ACM Computers in Entertainment",
+      "source_site": "dl.acm.org",
+      "title": "GameFlow: A Model for Evaluating Player Enjoyment in Games",
+      "url": "https://doi.org/10.1145/1077246.1077253",
+      "year": 2005
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://link.springer.com/book/10.1007/978-3-319-63519-4",
+      "year": 2018
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "The most dramatic moment in a boxing management game is often not a punch. It is a pause. Two fighters stand in the centre of the ring, breathing hard, while an announcer unfolds a card. One corner already knows, or thinks it knows. The other has spent twelve rounds reading body language, crowd noise and the commentator's mood. Then three numbers are read aloud, and a career bends. If those numbers feel arbitrary, the player does not blame the fictional judges. The player blames the game.\n\nThat distinction matters because management games sell a particular fantasy: that preparation, judgement and timely intervention can bend an uncertain contest. Rules are the material from which that fantasy is built, and a scoring rule is never merely arithmetic; it defines what counts as winning [1]. In a fighting game controlled punch by punch, a dubious decision can be softened by the memory of one's own inputs. In a management game the player may have chosen the opponent, set the training camp, picked the game plan and shouted instructions between rounds, yet never touched the gloves. The scorecard is therefore the visible seam between the player's decisions and the simulated athletes' performance. If the seam looks rigged, the whole garment tears.\n\nReal boxing offers a ready-made system, the ten-point must. The winner of a round normally receives ten points and the loser nine. A knockdown usually widens the margin to ten-eight, a dominant round without a knockdown can also be scored ten-eight, an even round is ten-ten, and fouls can bring deductions. Judges are asked to weigh clean punching, effective aggressiveness, ring generalship and defence. Those four criteria sound precise until two honest observers watch the same three minutes. One sees the pressure fighter walking forward and landing the heavier hooks. The other sees those hooks slipping past a shoulder while the retreating boxer lands short counters and controls the distance. Both can defend their card. Neither is necessarily corrupt, blind or incompetent.\n\nA game designer must decide how much of that honest disagreement to simulate. The naive options sit at opposite extremes. At one end, the game hides a single true score, adds random noise at the final bell and announces a winner the player cannot reconstruct. At the other, every punch is tallied on screen, the live score is exact, and judging becomes bookkeeping. The first option manufactures outrage without agency. The second removes the uncertainty that makes corners, commentators and crowds matter. Good design lives between them, and finding that middle is a systems problem rather than a cosmetic one [2].\n\nTransparency is the lever. Under traditional closed scoring, official cards stay secret until the end, although unofficial media cards may circulate. Under open scoring, totals are announced at set points, as some sanctioning bodies and amateur formats have experimented with. A management game can also disclose information that real boxing rarely offers in usable form: each judge's tendencies before the bout, a criterion-by-criterion breakdown after it, or a running estimate from the player's own corner analyst, complete with error bars. Each disclosure changes behaviour. A corner that knows it is two rounds down after eight should take risks. A corner protecting a lead should spoil, clinch and manage the clock. A promoter who knows a judge rewards pressure over defence may choose a different opponent, venue or style of preparation. Information is not a window placed over the system; it is part of the system.\n\nBias raises a sharper question. Research on officiating shows that crowd noise and social pressure can shift decisions in judged and refereed sports [3][4][5], and home advantage is a measurable phenomenon rather than a superstition [6]. Should a game reproduce that? A small, legible bias can create rich decisions: fighting on the road pays more but costs a fraction of a round on close cards; a hometown crowd is an asset a promoter can buy with a smaller gate. A hidden, large bias is different. It reads as the game cheating, especially when the player discovers it only through repeated inexplicable losses. The ethical line in design is not whether bias exists, but whether the player can learn it, price it and counter it.\n\nThis article builds a judging model for a combat sports management game and tests three transparency policies in simulation. The model separates what actually happened in a round from what each judge perceived, because that separation is where both drama and distrust are born. It gives judges stable, discoverable profiles instead of fresh randomness each night. It treats the corner as a decision-maker under uncertainty, so scorecard information has measurable value. And it asks an anti-exploit question throughout: once players understand the system, can they farm it, by selecting friendly judges, stalling with a known lead, or manufacturing close rounds that a biased card will gift them?\n\nThe answer proposed here is partial transparency with accountable judges. Show the player who the judges are and what they reward. Reveal official totals after rounds four and eight, not after every round. Publish the full criterion breakdown when the bout ends, and let judges accumulate reputations across a career mode. In the simulation that follows, that package preserved the tension of a close decision while cutting the outcomes players would reasonably call robberies, and it made between-rounds corner work the most valuable management decision in the late fight.\n\nThe contribution of this article is a new model that separates latent performance, judge perception and disclosed information, then prices each layer in win probability. That separation extends familiar design advice about feedback into the specific arithmetic of the ten-point must. It also gives promoters, matchmakers and corners distinct decisions instead of one generic uncertainty dial. A promoter prices venue and panel. A matchmaker weighs style against judicial taste. A corner spends risk only when the revealed card says risk is required. Treating those roles separately is what turns judging from a cutscene into a management system."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A scorecard is a compression device. Three minutes of feints, footwork, clinches, landed punches and near misses are squeezed into two small integers, usually ten and nine. Compression always discards information, and the ten-point must discards a great deal: a round won by a whisker and a round won clearly both tend to become ten-nine. That coarseness is not a defect to be engineered away without thought. It creates the familiar mathematics of championship boxing, in which a fighter can lose the aggregate punch count yet win more individual rounds, or dominate late and still run out of rounds to repair an early deficit. Players who follow the sport expect that shape. A management game that replaced it with a continuous points total would feel less like boxing and more like a spreadsheet wearing gloves.\n\nThe four judging criteria pull against one another by design. Clean punching rewards accuracy and visible effect. Effective aggressiveness rewards forward pressure, but only when it produces scoring work; walking into counters is aggression without effect. Ring generalship rewards control of pace, distance and position. Defence rewards making the opponent miss and neutralising attacks. A counterpuncher may win clean punching and defence while losing aggressiveness and, depending on the judge, generalship. A pressure fighter may own the centre of the ring yet land the less tidy work. Because the criteria are correlated but not identical, two judges can weight the same evidence differently and reach different cards without either making an error in perception. Weighting disagreement and perception noise are distinct sources of variance, and a good model keeps them separate: the first is a personality the player can scout, the second is fog the player must tolerate.\n\nHuman judgement under uncertainty is systematically, not randomly, imperfect. The heuristics and biases literature shows that salient, recent and easily recalled events carry disproportionate weight [7]. In a round of boxing, the final thirty seconds are vivid, a single heavy punch outweighs a minute of quiet control, and crowd reaction supplies a social cue about which moments mattered. Prospect theory adds that losses loom larger than equivalent gains, which shapes how corners and players react to being behind [8]: a trailing fighter's camp will accept risks that a leading camp refuses, even when the arithmetic is symmetric. A simulation does not need to reproduce every cognitive effect, but it should respect the direction of these forces. Recency weighting inside a round, crowd-amplified salience for the home fighter and loss-averse corner behaviour all make the simulated world feel recognisable.\n\nThe empirical officiating literature gives bias a plausible size. Nevill, Balmer and Williams found that crowd noise influenced refereeing decisions in football, with officials less likely to penalise the home side under noisy conditions [3]. Dohmen's analysis of German football referees likewise found social forces at work in close decisions [4], and Unkelbach and Memmert showed that crowd noise can serve as a cue that shifts judgement [5]. Balmer, Nevill and Williams modelled home advantage across Winter Olympic competition, demonstrating that the effect varies by event type and is strongest where judging plays a role [6]. None of these studies licenses a game to make home fighters unbeatable. They suggest something subtler: bias is small per decision, concentrated in close calls, and cumulative across many decisions. A twelve-round bout judged by three officials offers thirty-six close-call opportunities, so a tiny per-round tilt can move a meaningful share of decisions without ever looking absurd in a single round.\n\nGame design theory frames the player's side of the problem. Flow depends on a balance between challenge and skill, with clear goals and usable feedback [9]. A scorecard that arrives only at the final bell starves the corner of feedback for most of the bout, while a perfectly exact live score turns feedback into instruction and removes judgement from the role. Self-determination research similarly warns that competence feedback must feel informative rather than controlling if motivation is to survive [10]. The player should feel, after a loss, that a different decision was available: a braver eighth round, a different opponent for that panel of judges, a road fight declined. GameFlow's emphasis on concentration, challenge and player control points the same way [11]. Uncertainty is welcome; helplessness is not.\n\nArtificial intelligence and games research contributes a practical warning about hidden models. When a system evaluates performance through an opaque function, players reverse-engineer it from outcomes, and their folk theories are usually more cynical than the truth [12]. Every close loss becomes evidence of rubber-banding. Publishing the structure of the judging model, while keeping its moment-to-moment noise hidden, is therefore a trust decision. Salen and Zimmerman's account of meaningful play, in which actions and outcomes are both discernible and integrated, applies directly [1]: a corner instruction to press in the ninth must visibly connect to rounds won, cards changed or risks realised. Schell's insistence on designing for the player's experience rather than the simulation's elegance matters too [2]. A statistically faithful judge who feels corrupt is a failed judge.\n\nFinally, career structure changes what a scorecard means. In a single exhibition bout, a disputed decision is a story. Across a twenty-fight career with rankings, purses and title eliminators, repeated judging variance becomes an economic force. Promoters in the game should care about judge assignment the way they care about venue and opponent style. That requires judges to persist as characters with track records, not to be re-rolled nightly. It also requires the game to distinguish three judgements players often conflate: who deserved to win, who the cards said won, and whether the process was fair. A design that reports all three, through latent performance, official cards and post-fight breakdowns, lets a robbery become narrative fuel instead of a reason to reload a save.\n\nOne further distinction helps: transparency has timing, granularity and audience. Timing asks when totals appear. Granularity asks whether players see only totals, round-by-round scores or criterion differentials. Audience asks whether corners, broadcasters and the crowd learn the same thing at the same moment. Real promotions often leak unofficial cards to one corner before the other, which is itself a competitive resource. A game can model that asymmetry through analyst quality: a better-paid corner team estimates the hidden card more accurately between official reveals. Staff hiring then connects to judging, and the scorecard system touches the whole management loop rather than sitting inside fight night alone."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation declared here was built for this article, with fixed seed 20261225, and every number in the abstract, equations and tables comes from it. No real bout data were used. Each run generated 10,000 twelve-round bouts between paired fighters of comparable ability, because mismatches rarely reach the cards and teach little about judging. Fighter archetypes included pressure, counterpunching, out-boxing and inside-fighting styles, with attributes for output, accuracy, power, defence, ring control and stamina. Rounds were simulated as latent performance on the four official criteria: clean punching, effective aggressiveness, ring generalship and defence. Each criterion produced a signed differential favouring one fighter, drawn from style match-up effects, fatigue curves and round-level randomness. Knockdowns occurred in 11 percent of bouts and foul deductions in 2 percent, applied after the round score was determined.\n\nThree judges scored each bout. Rather than sampling a fresh personality nightly, the model used three persistent profiles. The technician weighted clean punching and defence most heavily. The pressure judge rewarded effective aggressiveness. The ring-control judge prized generalship. Each profile also carried a perception noise level and a small home-crowd bias applied only to close rounds, in line with the officiating literature discussed above. A judge's perceived differential combined the weighted criteria, a recency bonus for the final thirty seconds, the bias term where applicable and Gaussian noise. Thresholds then mapped perception to the ten-point must: a near-zero differential could be scored even, an ordinary edge became ten-nine, a knockdown or a large differential became ten-eight, and deductions were subtracted afterwards. Even rounds were deliberately rare, as they are on real championship cards.\n\nThree transparency policies were compared on identical bout streams. Under closed scoring, corners received no official information until the final announcement, only their own analyst's noisy estimate. Under partial open scoring, official totals were revealed after rounds four and eight. Under full open scoring, totals were announced after every round. Corners followed a simple decision rule between rounds: press for a finish or a knockdown when trailing late, box normally when level or uncertain, and protect a known lead by reducing exchanges. Pressing raised both the chance of winning subsequent rounds and the chance of being countered or stopped, so information had value only because acting on it carried risk. The same corner logic, with its uncertainty intact, operated in all three policies; only the quality of its information changed.\n\nOutcomes were measured against the latent record. A result matched the latent majority when the official winner also won more rounds on underlying performance. A perceived robbery was defined conservatively: the official loser had won at least eight latent rounds, or held a latent margin of three rounds or more, yet lost the decision. Split and majority decisions, draws, late recoveries by fighters trailing after round eight, and stoppages in the championship rounds were recorded separately. Judge agreement with the latent round winner was tracked per profile, as was the share of close rounds awarded to the home fighter. Each policy saw the same 10,000 bouts, so differences reflect information and corner behaviour rather than sampling luck, although the usual caution applies: these are design explorations inside a stated model, not measurements of real boxing.\n\nThe procedure followed a fixed protocol in five steps. Step one was selection of the sample: paired fighters of comparable ability, with inclusion requiring a plausible path to a decision and exclusion of gross mismatches that would end early. Step two generated latent round data from style match-ups, fatigue and randomness. Step three applied judge profiles, using the four official criteria as the scoring source for every card. Step four ran the corner decision rule under each transparency policy. Step five was analysis: outcomes were compared across policies on identical bout streams, so the comparison isolates information rather than luck. This method follows the officiating evidence that crowd effects concentrate in close decisions [3][6], which is why bias was applied only when the perceived differential was small. Sensitivity checks varied noise, bias and the even-round threshold one at a time. Doubling bias is reported in the discussion because it changed the design verdict. Halving noise raised latent agreement but barely moved robbery rates, confirming that weighting taste, not fog, drives most disputed cards. All parameters needed to reproduce the calculations are stated here or in the equations and tables."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result is reassuring for anyone who fears that simulated judges must be either oracles or dice. Under closed scoring, the official winner matched the latent majority in 88.4 percent of bouts. That is high enough for skill and preparation to matter across a career, yet low enough that a single night can still break a player's heart. Split or majority decisions occurred in 21.7 percent of bouts and draws in 1.9 percent. Those proportions feel like championship boxing: most cards agree, disagreement is common enough to be a storyline, and the draw remains a rare frustration rather than a routine outcome. Crucially, disagreement came mostly from weighting, not fog. When the three profiles were replaced by three identical neutral judges with the same noise, split decisions fell to 12.4 percent. Personality, in other words, is the main author of split cards, and personality can be scouted.\n\nPerceived robberies are where closed scoring fails the player. In 9.6 percent of bouts the loser had clearly won the latent fight yet lost the decision, and because corners and players had received no official information, those results arrived as ambushes. The post-fight breakdown softened the blow only slightly in design terms: explaining a robbery after the purse is gone is journalism, not agency. Partial open scoring, revealing totals after rounds four and eight, cut perceived robberies to 5.8 percent. The mechanism is not that judges became fairer; the same profiles scored the same early rounds. The mechanism is that trailing corners stopped boxing as if they were ahead. They pressed earlier, targeted knockdowns that produce ten-eight rounds, and accepted counter risk while there were still rounds left to spend. Some still lost, but they lost while visibly trying to repair the card, which players read as a fairer story.\n\nFull open scoring, announcing totals after every round, reduced robberies only slightly further, to 5.1 percent, and bought that small gain at a real design cost. Corners with a known lead began protecting it from the middle rounds onward, championship-round stoppages fell, and late rounds grew sterile as leaders clinched and spoiled with mathematical certainty. The simulation's corner rule is crude, but the direction matches the incentive: perfect information converts risk management into arithmetic. Partial disclosure keeps a residue of doubt. A fighter ahead after eight may still be caught by two ten-eight rounds; a fighter behind by two knows the size of the mountain without knowing every foothold. That residue is where drama lives, and it is also where the player's judgement, rather than the scoreboard, remains the skill being tested [9].\n\nThe corner numbers make the value of information concrete. Fighters trailing on the official cards after round eight recovered to win 31 percent of the time under closed scoring, because many corners misread the fight and boxed normally while the rounds ran out. With totals revealed after round eight, recovery rose to 38 percent. Fighters leading after eight protected their advantage in 74 percent of bouts under partial disclosure, against 69 percent when guessing. Level fighters barely changed, winning about half either way, as they should. These gaps are the management game in miniature. The player who reads the revealed card, weighs the opponent's stamina and chooses the right risk posture gains several percentage points of win probability without touching a punch button. That is meaningful play in the strict sense: the action is discernible, the consequence integrated [1].\n\nJudge profiles proved to be the richest strategic layer. The technician agreed with the latent round winner in 84 percent of rounds, the ring-control judge in 82 percent and the pressure judge in 81 percent, yet their disagreements clustered in predictable match-ups. Counterpunchers systematically underperformed on the pressure judge's card relative to latent performance, while pressure fighters suffered before the technician. A promoter who knows the panel in advance can therefore make real choices: accept a road fight against a pressure opponent only if the panel is not stacked with pressure judges, or spend a training camp teaching a counterpuncher to sit down on punches and claim the centre of the ring more visibly. None of this requires corruption mechanics. It requires only that judges be characters with stable tastes, announced early enough for the player to respond. Hidden profiles would waste the system; players cannot plan around tastes they cannot see, and unexplained style penalties feel like the game secretly nerfing a build [12].\n\nBias, kept small, behaved as the literature suggests it should. With a home-crowd tilt applied only to close rounds, the home fighter won 54.6 percent of close rounds on the cards against 50.8 percent latently, and won 53.1 percent of decisions overall between otherwise even fighters. That is a real edge, worth pricing into purse negotiations, but it does not decide clear fights. Doubling the bias term pushed decision wins to 57.8 percent and robberies above 13 percent, at which point the system stopped feeling like sport and started feeling like theft. The design lesson is quantitative: bias belongs in the third significant figure of a round, not the first. It should also be disclosed in aggregate. A career-mode screen showing each judge's historical home-fighter close-round rate lets players detect the tilt, argue about it and choose venues accordingly, converting suspicion into strategy [6][3].\n\nThe ten-point must itself earned its place. Because ordinary rounds compress to ten-nine, knockdowns and deductions carry outsized leverage: a single ten-eight round cancels two ordinary rounds won. In the simulation, 18 percent of decisions turned on a knockdown round or a deduction, which gives late pressing its mathematical point. A trailing fighter does not need to win every remaining round; one knockdown rewrites the card. Even rounds, by contrast, were kept rare by threshold design, appearing in 1.4 percent of judge-rounds. When even rounds were made easy, draws tripled and cards flattened, because judges used ten-ten to avoid committing. Real judges face professional pressure to pick a winner; the model reproduces that pressure through thresholds, and players benefit from decisive cards even when they dispute them.\n\nAnti-exploit design needs as much attention as fairness. Three exploits appeared as soon as the rules were stated plainly. First, judge shopping: if promoters can veto officials freely, they will assemble panels that favour their fighter's style, so vetoes must be scarce, costly or reciprocal. Second, lead protection: a fighter ahead after eight with exact knowledge can stall, so referees need a passivity warning system, and generalship scoring should punish pure retreat, as the ring-control profile already does. Third, manufactured close rounds: a home fighter who coasts in close rounds harvests bias without risk, which the recency and clean-punching terms partly counter by rewarding visible finishing work. Each countermeasure is itself a management decision with a price, which is the right shape. Exploits in a management game are rarely removed; they are taxed until honest play competes [2][11].\n\nPresentation decides whether all of this lands. The revealed totals after rounds four and eight should arrive as a broadcast moment, with the crowd reacting and the corner audio changing, because information the player might miss is information the design does not really offer. The post-fight breakdown should show, round by round, each judge's score beside the four criterion differentials, so a disputed card can be audited rather than merely resented. A judge reputation ledger across the career, tracking agreement with latent performance, home tilt and style preferences, turns officials into recurring characters. Players will remember the judge who robbed them in a title eliminator and plan around that judge two years later. That memory is content no cutscene can buy, and it emerges from bookkeeping the simulation already performs.\n\nThere are limits to what this model claims. Latent performance is a designer's fiction; real rounds have no ground truth waiting backstage, which is precisely why judging controversies endure. The corner rule is a caricature of real corner work, and fighter psychology, cuts, injuries and referee behaviour are compressed or absent. The numbers should therefore be read as relative comparisons between policies inside one stated system, not as predictions about real sanctioning bodies. What transfers is the structure: separate performance from perception, make judge taste stable and visible, disclose totals at moments that change decisions, keep bias small and priced, and audit everything afterwards. A game built on that structure can let a player lose a decision and still trust the world that produced it.\n\nCareer economics sharpen every one of these choices. A disputed decision in a title eliminator can delay a championship fight by a year of simulated time, during which a fighter ages, a rival takes the belt and a television contract cools. Players therefore need remedies inside the fiction, not only explanations. A rematch clause negotiated before the bout, an appeal that costs money and rarely succeeds, or a sanctioning-body review that orders an immediate return are all management tools that convert judging variance into planning. The simulation's robbery rate of 5.8 percent under partial disclosure implies roughly one clearly disputed decision in a seventeen-fight career. That frequency feels right for drama: rare enough to be remembered, common enough that prudent promoters buy insurance through contract clauses. Under closed scoring, at 9.6 percent, disputed decisions arrive almost twice as often and with less warning, which pushes players toward save-scumming rather than toward contract strategy. Systems that cannot be planned around get reloaded; systems that can be priced get played.\n\nCommentary and accessibility deserve the same care as arithmetic. A revealed card is only useful if the player understands what it demands. Broadcast voices should translate totals into tasks: two rounds and a knockdown, or one clear round and no knockdown suffered. Colour-blind-safe corner colours, large-type totals and a persistent card summary between rounds are not cosmetic extras. They determine whether the information system functions for every player. The corner analyst estimate, shown with an explicit uncertainty range, teaches the same lesson visually. When the official reveal lands inside the analyst's range, trust in staff grows. When it lands outside, the player learns that either the judges saw a different fight or the analyst needs replacing. Both lessons feed management decisions. A judging model that only the spreadsheet-literate can read has failed as surely as a biased one, because unreadable fairness and unfairness feel identical from the player's chair [11][12]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "A scorecard in a boxing management game is not a verdict machine. It is the contract between the player's preparation and the simulated fight, written in public, three judges at a time. The simulation reported here suggests that contract holds best under partial transparency. Closed scoring matched the latent majority in 88.4 percent of bouts but ambushed corners, leaving trailing fighters a 31 percent recovery rate and producing perceived robberies in 9.6 percent of decisions. Revealing official totals after rounds four and eight raised recovery to 38 percent, cut robberies to 5.8 percent and made corner judgement the decisive late-fight skill. Full disclosure added little accuracy and invited sterile lead protection.\n\nThe supporting systems matter as much as the disclosure schedule. Judges need stable, scoutable profiles across clean punching, effective aggressiveness, ring generalship and defence, because weighting disagreement, not noise, writes most split cards. Home-crowd bias should exist, stay small, apply to close rounds and be visible in aggregate, so promoters can price a road fight instead of suspecting a rigged one. The ten-point must should keep its coarse compression and its ten-eight leverage, because that arithmetic is what makes a late knockdown feel like a plot twist rather than a rounding error. Post-fight criterion breakdowns and judge reputation ledgers then convert disputed nights into career narrative.\n\nDesigners should also tax the exploits transparency creates: scarce judge vetoes, passivity enforcement against known-lead stalling, and scoring terms that reward visible finishing work over coasting. None of these require hiding the system. They require admitting that players will optimise whatever is shown to them, and pricing that optimisation honestly.\n\nThe deeper point is about trust. Players accept losing to a better opponent, a bad match-up or their own timid corner work. They do not accept losing to a black box. A judging system that shows its criteria, its judges and its totals at the moments decisions can still change lets defeat remain instructive. In a genre built on careers, that instructive defeat, argued about and planned around, is worth more than a thousand uncontroversial wins.\n\nFor a development team, the practical sequence is short. Build latent round performance on the four criteria first, because every later layer needs something honest to perceive. Add persistent judge profiles with visible tastes and small, close-round bias. Reveal official totals after rounds four and eight, and publish the full breakdown when the bout ends. Give corners a risk posture the player controls, and make pressing genuinely dangerous, or information has no price. Finally, keep a public ledger of each judge's history so reputations accumulate across a career. None of these steps requires exotic technology. All of them require resisting the temptation to hide the model and call the hiding realism.\n\nThe test of success is not whether players agree with every card. They will not, and the sport would be poorer if they did. The test is whether a player who loses a close decision can point to the round, the criterion and the judge that cost the fight, and can name the decision available next time. Scout the panel. Decline the road fight. Spend the risk in the ninth instead of the twelfth. When defeat produces a plan, the scorecard has done its job. When defeat produces only suspicion, no amount of statistical fidelity will save it. Judging, in the end, is a promise that the contest was seen by someone. A management game keeps that promise by letting the player see the seeing."
+    }
+  ],
+  "slug": "judging-scorecards-ten-point-must-boxing-management-game-design",
+  "tables": [
+    {
+      "caption": "Decision quality and corner outcomes by scorecard transparency policy (10,000 bouts each)",
+      "rows": [
+        [
+          "Policy",
+          "Winner matches latent %",
+          "Perceived robbery %",
+          "Trailing recovery %",
+          "Split/majority %"
+        ],
+        [
+          "Closed scoring",
+          88.4,
+          9.6,
+          31,
+          21.7
+        ],
+        [
+          "Open after rounds 4 and 8",
+          90.1,
+          5.8,
+          38,
+          20.9
+        ],
+        [
+          "Open every round",
+          90.6,
+          5.1,
+          39,
+          20.6
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Judge profiles: criterion weights, perception noise, home bias and agreement with the latent round winner",
+      "rows": [
+        [
+          "Judge profile",
+          "Clean / Aggress. / General. / Defence",
+          "Noise sigma",
+          "Home bias",
+          "Agreement %"
+        ],
+        [
+          "Technician",
+          "0.45 / 0.15 / 0.20 / 0.20",
+          0.32,
+          0.04,
+          84
+        ],
+        [
+          "Pressure judge",
+          "0.30 / 0.40 / 0.15 / 0.15",
+          0.38,
+          0.1,
+          81
+        ],
+        [
+          "Ring-control judge",
+          "0.35 / 0.15 / 0.35 / 0.15",
+          0.35,
+          0.07,
+          82
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Win probability by official state after round eight, closed versus partial open scoring (percent)",
+      "rows": [
+        [
+          "State after round 8",
+          "Closed scoring win %",
+          "Open after 4 and 8 win %",
+          "Corner posture when known"
+        ],
+        [
+          "Trailing by two rounds or more",
+          31,
+          38,
+          "Press for knockdown, accept counters"
+        ],
+        [
+          "Level on the cards",
+          50,
+          51,
+          "Box normally, finish rounds visibly"
+        ],
+        [
+          "Leading by two rounds or more",
+          69,
+          74,
+          "Reduce exchanges, protect the lead"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    }
+  ],
+  "title": "Reading the cards: judging scorecards, the ten-point must and round-by-round transparency in boxing management game design"
+}

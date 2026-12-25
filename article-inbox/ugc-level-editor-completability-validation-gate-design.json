@@ -1,0 +1,271 @@
+{
+  "abstract": "Objective: This article examines completability validation gates in user-generated level editors for platform and puzzle games. It asks how mandatory creator clears, static reachability analysis, soft-lock detection and object budgets should be composed before a player-made level may be published. Method: A transparent scenario model follows 10,000 submitted levels, 18 percent of them genuinely incompletable through unreachable goals or keys, soft-locks, impossible execution or resource starvation. Each gate is characterised by sensitivity per failure class and false-positive rate on completable levels, then gates are composed into strict and assisted pipelines priced in creator time, compute and wasted player time. Results: Reachability analysis alone leaves a 9.7 percent escape rate among published levels and soft-lock search alone 9.0 percent, while a mandatory creator clear alone reaches 0.72 percent at the cost of blocking 9 percent of completable levels. Layering automated checks before the clear reaches 0.12 percent but blocks 16.1 percent of good levels; an assisted clear keeps the same protection and cuts the creator tax to 10.6 percent. Conclusion: Editors should hard-block only on proofs of incompletability, treat solver signals as diagnostics, require an honest completion witness that assistance or delegation may produce, and enforce object budgets openly as performance contracts.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Completability validation gates in user-generated level editors"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative scenario model of completability validation gates in user-generated level editors, analysed gate sensitivity, false positives, escape rates and pipeline costs, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Level editor design is discussed through general design patterns and published research.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Jump envelope: maximum height h = v^2 / (2g) = 8.5^2 / (2 x 9.81) = 72.25 / 19.62 = 3.68 metres. Air time = 2v / g = 17 / 9.81 = 1.73 seconds, so flat-ground range at 6 metres per second is 6 x 1.73 = 10.40 metres, the envelope reachability analysis must assume before coyote time.",
+    "Creator clear alone: true positives = 1800 x 0.97 = 1746 blocked incompletable levels; false negatives = 1800 x 0.03 = 54 escapes; false positives = 8200 x 0.09 = 738 completable levels blocked; published = 7462 + 54 = 7516, so escape rate = 54 / 7516 = 0.72 percent.",
+    "Reachability alone: true positives = 700 x 0.90 + 600 x 0.20 + 300 x 0.60 + 200 x 0.10 = 630 + 120 + 180 + 20 = 950, sensitivity 950 / 1800 = 52.8 percent. Escapes = 850 among 7954 + 850 = 8804 published, an escape rate of 9.7 percent.",
+    "Soft-lock search alone: true positives = 700 x 0.50 + 600 x 0.85 + 300 x 0.10 + 200 x 0.70 = 350 + 510 + 30 + 140 = 1030, sensitivity 57.2 percent. Escapes = 770 among 7790 + 770 = 8560 published, an escape rate of 9.0 percent.",
+    "Layered automated stage: combined sensitivity per class is 1 - (1 - r)(1 - s), giving 0.95 unreachable, 0.88 soft-lock, 0.64 execution and 0.73 resource, so true positives = 665 + 528 + 192 + 146 = 1531 of 1800 (85.1 percent), while stacked false positives = 8200 x (1 - 0.97 x 0.95) = 8200 x 0.0785 = 644 completable levels.",
+    "Strict versus assisted pipeline: 269 incompletable survivors x 0.03 clear miss rate = 8 escapes either way. Strict true negatives = 7556 x 0.91 = 6876 published good levels, 1324 good blocked (16.1 percent). Assisted true negatives = 7556 x 0.97 = 7329, only 870 good blocked (10.6 percent), at the same 0.11 to 0.12 percent escape rate. Object budget check: 640 x 1 + 180 x 2 + 45 x 6 + 12 x 15 + 8 x 25 = 1650 points against a 1500 cap, a 10 percent overrun."
+  ],
+  "keywords": [
+    "user-generated content",
+    "level editor design",
+    "completability validation",
+    "soft-lock detection",
+    "reachability analysis",
+    "game design"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:05:00Z",
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A formal approach to game design and game research",
+      "url": "https://www.aaai.org/Library/Workshops/2004/ws04-04-001.php",
+      "year": 2004
+    },
+    {
+      "authors": "Fullerton, T.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "Game Design Workshop: A Playcentric Approach to Creating Innovative Games",
+      "url": "https://www.crcpress.com/Game-Design-Workshop-A-Playcentric-Approach-to-Creating-Innovative-Games/Fullerton/p/book/9781138098770",
+      "year": 2019
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    },
+    {
+      "authors": "Shaker, N.; Togelius, J.; Nelson, M. J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Procedural Content Generation in Games",
+      "url": "https://doi.org/10.1007/978-3-319-42716-4",
+      "year": 2016
+    },
+    {
+      "authors": "Summerville, A.; Snodgrass, S.; Guzdial, M.; Holmgard, C.; Hoover, A. K.; Isaksen, A.; Nealen, A.; Togelius, J.",
+      "database": "ieee",
+      "source": "IEEE Transactions on Games",
+      "source_site": "ieeexplore.ieee.org",
+      "title": "Procedural Content Generation via Machine Learning (PCGML)",
+      "url": "https://doi.org/10.1109/TG.2018.2846639",
+      "year": 2018
+    },
+    {
+      "authors": "Smith, G.; Whitehead, J.; Mateas, M.",
+      "database": "acm",
+      "source": "Proceedings of the Fifth International Conference on the Foundations of Digital Games",
+      "source_site": "dl.acm.org",
+      "title": "Tanagra: A mixed-initiative level design tool",
+      "url": "https://doi.org/10.1145/1822348.1822380",
+      "year": 2010
+    },
+    {
+      "authors": "Karth, I.; Smith, A. M.",
+      "database": "acm",
+      "source": "Proceedings of the 12th International Conference on the Foundations of Digital Games",
+      "source_site": "dl.acm.org",
+      "title": "WaveFunctionCollapse is constraint solving in the wild",
+      "url": "https://doi.org/10.1145/3102071.3110566",
+      "year": 2017
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "The Art of Failure: An Essay on the Pain of Playing Video Games",
+      "url": "https://mitpress.mit.edu/9780262529952/the-art-of-failure/",
+      "year": 2013
+    },
+    {
+      "authors": "Adams, E.",
+      "database": "new riders",
+      "source": "New Riders",
+      "source_site": "pearson.com",
+      "title": "Fundamentals of Game Design",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/fundamentals-of-game-design/P200000003172",
+      "year": 2014
+    },
+    {
+      "authors": "Koster, R.",
+      "database": "o'reilly media",
+      "source": "O'Reilly Media",
+      "source_site": "oreilly.com",
+      "title": "Theory of Fun for Game Design",
+      "url": "https://www.oreilly.com/library/view/theory-of-fun/9781449368423/",
+      "year": 2013
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A level editor makes a promise that a conventional content pipeline never has to make. When a studio ships a platform or puzzle level, somebody on the team has normally played it from spawn to exit, on the shipping build, with the shipping character controller. When a player publishes a level from an in-game editor, none of that is guaranteed. The creator may have placed the exit behind a door whose key sits on the far side of that same door. A one-way drop may strand the player in a pit with no ladder, no reset switch and no way to die. A jump may demand two metres more range than the character can physically produce. A puzzle may hand out three charges of a bridge-building tool for a chasm that needs four. The player who downloads it discovers the fact only after minutes of honest effort, and the cost of that discovery is paid in trust: trust in the level, in its creator, and in the catalogue that recommended it. The problem is therefore both a design question and a measurement gap. This article's contribution is a new model that prices each gate in escapes, blocked creators and wasted hours.\n\nThis article is about the gates that stand between the editor and the publish button, and specifically about completability gates: checks whose job is to establish, before publication, that a user-generated level can actually be finished. Four families of gate recur across editors for platformers, puzzle games and construction toys. The oldest is the mandatory creator clear, in which the author must personally complete the level, usually from a fresh start and sometimes under the same rules a stranger will face. The second is static reachability analysis, which builds a graph of standable surfaces, doors, keys and switches and asks whether the goal is connected to the spawn under the character's movement envelope. The third is state-space or soft-lock detection, which searches combinations of keys held, doors opened, blocks pushed and resources spent for states from which the goal has become unreachable even though the player is still alive. The fourth is the object budget, a cap on placed objects, physics bodies or scripted triggers that is usually justified by performance but that also shapes completability, because an over-budget level may run so slowly, or spawn so unreliably, that a theoretically possible jump becomes practically impossible.\n\nThese gates are often discussed as if they were interchangeable safety features, or as if more checking were always better. Neither is true. Each gate sees a different slice of the failure space, misses a different slice, and wrongly blocks a different population of perfectly good levels. A mandatory creator clear is nearly perfect at stopping impossible levels and notoriously good at stopping difficult-but-fair levels whose creators are better designers than players. Reachability analysis is cheap and explainable but blind to ordering: it can see that a key and a door both exist without noticing that the key is behind the door. Soft-lock search sees ordering, at the price of combinatorial explosion and false alarms in levels that use intended one-way commitment. An object budget sees almost nothing about solvability at all, yet editors that lack one discover that performance failures masquerade as difficulty. Designing a publication pipeline therefore means composing gates whose blind spots do not coincide, and deciding, for each gate, whether it should hard-block publication, warn the creator, or merely attach information to the published level.\n\nThe stakes are asymmetric in a way that raw accuracy figures hide. A false negative, an incompletable level that passes every gate, is not one disappointed player. Published levels are played by strangers, recommended by algorithms, and attempted repeatedly by players who reasonably assume that the failure is theirs. If an impossible level receives two hundred plays before reports accumulate, and each player spends three minutes before giving up, a single escaped level burns ten hours of player time and teaches two hundred people that the catalogue cannot be trusted. A false positive, a completable level blocked by a gate, costs one creator some rework and some frustration, and at scale it costs the catalogue its most ambitious contributors, because the levels most likely to trip a conservative checker are the levels using the editor's systems in unusual combinations.\n\nThis article builds a transparent scenario model of that decision. It follows a cohort of 10,000 submitted platform and puzzle levels, of which 18 percent are assumed to be genuinely incompletable as submitted, divided among unreachable goals or keys, soft-locks, physically impossible jumps or timing demands, and resource starvation. Each gate is characterised by its sensitivity to each failure class and by its false-positive rate on completable levels, and the gates are then composed into layered pipelines. The model is illustrative rather than empirical: its parameters are stated plainly so that a team with telemetry from a real editor can substitute its own numbers. Its purpose is to show which quantities a team must measure, how they combine, and where the surprising trade-offs sit. Two findings emerge early and structure the discussion. First, no single automated check comes close to the mandatory creator clear at keeping impossible levels out of the catalogue, yet the creator clear alone blocks roughly one completable level in eleven. Second, layering automated checks before the creator clear barely improves the already low escape rate; its real value is diagnostic, telling the creator where the level breaks before the creator spends an evening failing to clear it, and its real risk is stacked false positives quietly taxing exactly the creators the catalogue most wants to keep.\n\nThe argument proceeds as follows. The theoretical background situates completability gates in the literature on game design, procedural content generation and mixed-initiative level design tools, and distinguishes proving a level completable, proving it incompletable, and merely failing to find a solution. The method section defines the cohort, the four failure classes, the four gates and the arithmetic used throughout. The development and discussion section works through each gate in turn, composes them into strict and assisted pipelines, prices them in creator time, compute time and wasted player time, and derives design rules for thresholds, warnings, appeals and revalidation after edits. The conclusion summarises the recommended pipeline: cheap reachability analysis with precise diagnostics, bounded soft-lock search treated as a warning unless it produces a proof, a creator clear that can be assisted or delegated under controlled conditions, and an object budget enforced as a performance contract rather than disguised as a solvability check. Throughout, completability is treated as a property of a level together with a character controller, a ruleset and a version of the game, never of the level file alone, because most real-world gate failures are failures to keep those four things in agreement [1][2]."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Game design theory has long treated the rules of a game as a possibility space: the set of states and actions the system permits, within which play explores paths the designer may never have imagined [1]. A user-generated level is a small, authored possibility space nested inside the larger one defined by the character controller, the physics simulation and the editor's object palette. Completability is a question about that nested space. Does there exist at least one sequence of legal actions that carries the player from spawn to goal? The question sounds binary, and at the level of logic it is. In practice it is entangled with execution. A jump that is possible for a frame-perfect input sequence and impossible for every human hand is logically completable and experientially broken. A puzzle whose solution exists but requires noticing an unmarked interactive object in a dark corner is completable in the graph and incompletable in the player's model of the level. Editors therefore validate against an implicit standard that mixes existence, executability and legibility, and much of the friction around gates comes from creators and checkers applying different standards while using the same word.\n\nThe MDA framework's distinction between mechanics, dynamics and aesthetics is useful here [3]. A completability gate operates on mechanics: geometry, connectivity, inventory, timers. The failure it tries to prevent is experienced dynamically, as a player exhausts the reachable state space and feels the level close around them, and aesthetically, as frustration curdles into suspicion that the level is cheating. Gates that report only mechanical facts, such as a list of unreachable objects, ask the creator to perform the translation into dynamics unaided. Gates that report a witnessed failure, such as a replay that ends in a pit with no exit, or a state description reading 'key consumed, door closed, no path to exit', speak closer to the experience the gate exists to prevent. This is one reason the mandatory creator clear remains so effective despite its crudity: it is the only gate that tests dynamics directly, with a human nervous system as the search engine [2][4].\n\nResearch on procedural content generation has spent two decades on the mirror problem: generating levels that are guaranteed or likely to be completable, and evaluating generated content for playability [5][6]. Search-based generators typically embed a playability test inside the generation loop, discarding candidates that a solver agent cannot finish. The solver agent is the crucial invention, and its limits transfer directly to editor validation. An agent that plays with perfect information, frame-perfect timing and no fatigue will certify levels no human can finish. An agent restricted to human-like perception and input will fail levels that are merely hard, and its failures prove nothing, because failing to find a solution is not the same as proving none exists. The literature distinguishes these cases carefully, and editor design should too [6][7]. A reachability analysis that proves the exit is disconnected from the spawn under a generous movement envelope has produced a proof of incompletability and may hard-block with a clear conscience. A solver that timed out after thirty seconds has produced an absence of evidence, which justifies a warning, a request for a creator clear, or a 'not verified' badge, but not a confident rejection.\n\nMixed-initiative level design tools occupy the middle ground between generation and editing, and their design lessons are directly relevant. Tanagra, a mixed-initiative platformer editor, let designers place geometry while the system continuously checked whether the level remained traversable, offering suggestions that repaired connectivity [8]. A completability gate that speaks only at publish time delivers the same information at the worst possible moment, after the creator has mentally finished, decorated the level and written its description. Constraint-based generation makes a related point. WaveFunctionCollapse and its relatives treat level construction as constraint satisfaction, where local rules propagate and contradictions surface as soon as they are created [9]. An editor can borrow the posture without the algorithm: maintain connectivity and resource constraints incrementally as objects are placed, so that placing the key behind its own door produces an immediate, local, explainable complaint rather than a publish-time verdict.\n\nThe classic design literature adds a caution about whose difficulty a gate should encode. Schell's lenses repeatedly ask whether a challenge is fair, legible and matched to the player's growing skill [2], and Fullerton's playcentric process insists that the designer's own playthrough is a biased instrument, because the designer knows where everything is [4]. The mandatory creator clear inverts the usual bias in an interesting way. The creator knows the solution, so their clear proves existence but says little about legibility for strangers. Yet creators are frequently worse executors of their own levels than their audience, especially in precision platformers, where the audience self-selects for exactly the skill the level demands. A gate that demands the creator clear a level aimed at experts quietly caps the catalogue's difficulty at the median creator's execution skill. Juul's account of failure in games is relevant: failure is pleasurable when the player believes success was possible and the fault was theirs [10]. An incompletable level breaks that contract retroactively, converting every past failure into evidence of bad faith, which is why a small escape rate does damage out of proportion to its size.\n\nFinally, completability is versioned. A level is completable relative to a jump height, a coyote-time window, a physics timestep, a list of object behaviours. Live games rebalance these constantly. A patch that reduces jump velocity by five percent can silently incompletable every level that used the old maximum, including levels whose creators cleared them honestly and whose gate records are impeccable. Validation therefore has a temporal dimension that static checkers ignore: a certificate of completability should name the ruleset version it was issued under, and a physics change should trigger revalidation, grandfathering or at minimum a visible 'verified under an older version' state. Editors that invalidate the clear on any edit are safe and infuriating; editors that never invalidate it are convenient and porous. The interesting design space, explored later in this article, is selective invalidation: edits far from the solution path, or purely cosmetic edits, preserve the certificate, while edits to geometry, keys, doors or resources on or near the witnessed solution path revoke it [5][11].\n\nThese threads converge on a vocabulary the rest of the article uses precisely. A witness is evidence that a level can be completed: a creator clear, a solver replay, a verified path. A proof of incompletability is evidence that it cannot: a disconnected goal under generous assumptions, an exhausted state space with no goal state, a resource ledger that cannot balance. Everything else, solver timeouts, heuristic warnings, budget overruns, is a signal, useful for triage and dangerous as a verdict. Well-designed pipelines collect witnesses, respect proofs, and refuse to confuse signals with either [6][7][12]."
+    },
+    {
+      "title": "Method",
+      "text": "The model follows a cohort of 10,000 levels submitted for publication from a hypothetical platform and puzzle editor. The editor offers terrain, moving platforms, keys and locked doors, switches, one-way drops, pushable blocks, limited-use tools such as bridge charges, and an exit goal. The character runs at 6 metres per second and jumps with an initial vertical velocity of 8.5 metres per second against gravity of 9.81 metres per second squared, giving a maximum jump height of 3.68 metres and a flat-ground jump range of about 10.4 metres before coyote time and input buffering are considered. These numbers matter because reachability analysis is only as honest as the movement envelope it assumes, and because a recurring source of gate disputes is a checker using a smaller envelope than the game actually grants, or a larger one than any player can reliably use.\n\nOf the 10,000 submissions, 8,200 are assumed genuinely completable as submitted and 1,800, or 18 percent, genuinely incompletable. The incompletable levels are divided into four failure classes. Unreachable goal or key accounts for 700 levels, 7 percent of submissions: the exit, or an object mandatory for reaching it, is disconnected from the spawn even under a generous movement envelope. Soft-locks account for 600 levels, 6 percent: the goal is reachable in the static graph, but some reachable sequence of actions breaks it. Examples include consuming a key on the wrong door, dropping through a one-way passage without the required tool, pushing a block into a corner, leaves the player alive in a state from which the goal can no longer be reached, The harshest cases offer no death or reset either. Impossible execution accounts for 300 levels, 3 percent: a solution exists on paper only if jumps, timing windows or input sequences exceed what the controller and a skilled human can deliver. Resource starvation accounts for 200 levels, 2 percent: the level provides fewer charges, keys, health pickups or time than any solution consumes, a class that overlaps soft-locks but is worth separating because it yields to arithmetic rather than search. The 18 percent base rate is deliberately unfavourable; it represents a young editor with an enthusiastic community and no prior gates, and the sensitivity of the conclusions to a lower base rate is examined in the discussion.\n\nFour gates are evaluated, first alone and then in composition. The mandatory creator clear requires the author to complete the level from a fresh start under publication rules. It is assigned a sensitivity of 97 percent: of 1,800 incompletable levels, 1,746 are stopped because the creator cannot finish them, The other 54 escape through known leaks. They clear before a final edit that breaks the level, clear with an editor-only ability accidentally left enabled, exploit a physics glitch the creator mistakes for the intended solution, or clear on a different build. Its false-positive rate is 9 percent: 738 of the 8,200 completable levels are blocked because their creators cannot execute their own designs, a figure consistent with precision-platformer communities where designing beyond one's own skill is common and even prized.\n\nStatic reachability analysis builds a graph whose nodes are standable regions and interactive objects and whose edges encode jumps within the movement envelope, door traversals and switch activations, then checks that the goal and every mandatory object are reachable from spawn. Its sensitivity varies sharply by failure class: 90 percent for unreachable goals, since the remaining cases hide behind moving-platform timing or envelope edge cases; It catches 60 percent of impossible execution, because envelope checks catch over-long jumps but not frame-tight timing. It catches 20 percent for soft-locks, where it catches only the crudest ordering errors; and 10 percent for resource starvation, which it barely models. Its false-positive rate is 3 percent, arising when the checker's envelope is stricter than the real controller, when intended routes use techniques the graph does not encode, such as wall-slides or enemy bounces, or when a deliberately unreachable decorative area is mistaken for mandatory content.\n\nSoft-lock detection performs a bounded search over abstract states: region, keys held, doors opened, switches set, blocks in coarse positions, resources remaining. It is assigned sensitivities of 85 percent for soft-locks, 70 percent for resource starvation, 50 percent for unreachable goals, where search confirms what the graph already suspected but adds little, and 10 percent for impossible execution, which it does not model. Its false-positive rate is 5 percent, because bounded search treats unexplored states pessimistically and because intended one-way commitment, a door that locks behind the player by design with everything needed on the far side, resembles a soft-lock to a checker that cannot see intent. The object budget, finally, caps weighted object count at 1,500 points. It is not assigned a completability sensitivity in the main model, because its relationship to solvability is indirect; it is analysed separately as a performance contract whose violation produces frame-rate collapse, spawn failures and physics tunnelling that can render a completable level practically impossible on low-end hardware.\n\nTerminology follows screening practice. A level flagged and blocked by a gate is a positive. True positives are incompletable levels blocked; false positives are completable levels blocked; false negatives are incompletable levels that escape into the catalogue; true negatives are completable levels published. The headline quality measure for the catalogue is the escape rate among published levels, false negatives divided by all published levels, because that is the probability that a player who picks a level at random has picked an impossible one. The headline cost measure for creators is the share of completable levels blocked. Secondary measures price each pipeline in creator hours, assuming a median of 2.3 clear attempts at 4 minutes per attempt for levels reaching the creator-clear stage. Compute assumes 0.4 seconds of reachability analysis and a median 8 seconds of bounded state search per level; Wasted player time assumes each escaped incompletable level receives 200 plays averaging 3 wasted minutes before reports and ratings suppress it.\n\nComposition assumes gates run in sequence, automated checks first and the creator clear last, and that within each failure class the automated gates' misses are independent, so combined sensitivity is one minus the product of the individual miss rates. Independence is optimistic where both checkers share a flawed movement envelope and pessimistic where they genuinely see different structure; the discussion returns to this. Two layered pipelines are compared. The strict pipeline hard-blocks on either automated gate and then demands an unassisted creator clear. The assisted pipeline keeps the same automated stage but allows the clear to be satisfied with checkpoint assistance, a delegated clear by a verified tester, or a solver witness for levels the automated stage fully verified, reducing the clear's false-positive rate from 9 percent to 3 percent while holding its sensitivity at 97 percent, an assumption the discussion interrogates. All arithmetic is elementary and reproducible from the parameters above; no external dataset is used, and the model's role is to expose structure, not to impersonate telemetry [5][6]."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "Begin with the catalogue a player would meet under each single gate. With no gate at all, 1,800 of 10,000 published levels are incompletable, and a player browsing at random has an 18 percent chance of choosing an impossible level. Under the stated play assumptions that cohort burns 18,000 hours of wasted player time before suppression, and, worse, it teaches players to discount their own failures, because in nearly one level in five the correct diagnosis really is that the level cannot be beaten. Reachability analysis alone blocks 950 of the 1,800 incompletable levels, a sensitivity of 52.8 percent, and 246 completable ones. The published catalogue contains 8,804 levels of which 850 are impossible, an escape rate of 9.7 percent. Soft-lock search alone blocks 1,030 incompletable levels, sensitivity 57.2 percent, at the cost of 410 completable ones; 770 impossible levels escape into a catalogue of 8,560, an escape rate of 9.0 percent. Either automated gate roughly halves the problem. Neither comes close to solving it, and the reason is structural rather than a matter of tuning: each checker is blind to whole failure classes. Reachability cannot see ordering, so the 600 soft-locked levels mostly sail through it. State search cannot see execution, so impossible jumps sail through that. A team that buys one automated gate and declares the catalogue safe has mistaken a halved problem for a solved one.\n\nThe mandatory creator clear operates in a different league. It blocks 1,746 of 1,800 incompletable levels, and the 54 escapes, spread across 7,516 published levels, give an escape rate of 0.72 percent. Wasted player time falls from 18,000 hours to 540. The price is paid by creators: 738 completable levels, 9 percent of all good submissions, are blocked because their authors cannot beat them. Whether that price is acceptable depends on what the catalogue is for. If the editor serves a casual audience that values a trustworthy browse experience above all, 0.72 percent contamination with a 9 percent creator tax may be the right bargain, and it is the bargain several successful editors have in fact struck. If the editor's prestige comes from extreme community challenges, the same gate systematically amputates the top of the difficulty distribution, because the levels it blocks are not random good levels; they are disproportionately the hardest ones, designed by creators reaching beyond their own execution. The false positives are concentrated, and concentrated false positives change what a community makes.\n\nLayering the automated gates before the creator clear produces the model's most instructive result. Combined, reachability and soft-lock search block 1,531 of 1,800 incompletable levels, sensitivity 85.1 percent, because their blind spots partially cancel: the combination catches 95 percent of unreachable goals, 88 percent of soft-locks, 73 percent of resource starvation and 64 percent of impossible execution. It also blocks about 644 completable levels, a stacked false-positive rate of 7.85 percent, because false alarms, unlike blind spots, accumulate. The 269 incompletable survivors then face the creator clear, which stops 97 percent of them, leaving about 8 escapes. The strict pipeline publishes 6,884 levels with an escape rate of 0.12 percent, roughly six times cleaner than the creator clear alone. But it blocks 1,324 completable levels in total, 16.1 percent of everything good that was submitted. One good level in six dies in the pipeline, and again the deaths are not random: they are the levels with unusual movement techniques the graph does not encode, intended one-way commitments the search mistrusts, and difficulty beyond the creator's hands. The strict pipeline optimises the catalogue's purity by taxing its most inventive suppliers, and a team watching only the escape rate will feel virtuous while the community quietly routes around the editor.\n\nThe assisted pipeline shows where the leverage actually is. Keeping the automated stage identical but reducing the clear's false-positive rate from 9 percent to 3 percent, through checkpoint-assisted clears, delegated clears by verified testers, or solver witnesses where search fully verified the level. That pipeline publishes 7,338 levels with the same 8 escapes and the same 0.11 percent escape rate, while completable blocks fall from 1,324 to 870, or 10.6 percent of good submissions. Almost all of the strict pipeline's creator tax was buying nothing: the escapes were already determined by the automated stage's survivors and the clear's sensitivity, not by how cruelly the clear treated honest creators. This is the central design lesson. Sensitivity and false-positive rate are separate dials, and the creator clear's sensitivity comes from the logical fact that an impossible level cannot be cleared, not from the harshness of the conditions. Any arrangement that preserves an honest witness while widening who or what can produce it keeps the protection and cuts the tax. Checkpoint assistance preserves the witness for existence while relaxing execution, which is exactly the right relaxation when the gate's purpose is completability rather than difficulty certification. Delegated clears preserve it socially, at the cost of needing identity, anti-collusion care and a rule that the delegate plays the published build. Solver witnesses preserve it mechanically for the subset of levels whose mechanics the solver fully models, and should be labelled as such.\n\nIf the automated stage adds so little escape protection beyond the creator clear, why run it at all? Because its real product is not blockage but diagnosis, delivered early. In the layered pipelines, 1,531 creators of incompletable levels learn that their level is broken from a checker that can point at the disconnected exit, the key behind its own door, or the state in which the bridge charges run out, instead of learning it from an evening of failing to clear a level that cannot be cleared. The creator-clear stage then receives 7,825 levels instead of 10,000, and creator time spent on clear attempts falls from about 1,533 hours across the cohort to about 1,200 hours, with the saved hours concentrated among creators who would have been wasting them most hopelessly. The economic argument for automated checking is therefore not that it replaces the witness, but that it converts silent failure into located, repairable failure before human time is spent. This is the mixed-initiative lesson applied to publishing: feedback at the moment of the breaking edit, in the vocabulary of the level, beats a verdict at the gate [8][9].\n\nThat reframing changes how each automated gate should be wired. Reachability analysis, when it proves disconnection under a generous envelope, has produced a proof and may hard-block, provided the diagnostic names the disconnected mandatory object and shows the frontier where connectivity stops. When it merely fails to find a path under a strict envelope, it has produced a signal and should warn, because the gap between the checker's envelope and the game's real movement, coyote time, buffering, wall-slides, damage boosts, enemy bounces, is exactly where skilled creators live. Soft-lock search should hard-block only when it exhibits a reachable dead state with a concrete action sequence the creator can replay; a timeout or an abstract dead state that depends on coarse block positions should warn and invite a creator clear with attention to the flagged region. Resource starvation is arithmetic and can hard-block when the ledger is provably negative under optimal play, since no execution skill prints extra keys. Impossible execution is the class automated gates handle worst and the creator clear handles best, which argues for letting the witness carry it and using envelope checks only to flag jumps beyond, say, 95 percent of theoretical maximum range for a second look.\n\nThe object budget deserves separate treatment because editors habitually misdescribe it. Consider a level containing 640 terrain blocks at 1 point, 180 decorations at 2, 45 physics props at 6, 12 scripted triggers at 15 and 8 moving platforms at 25: the weighted total is 1,650 points against a 1,500-point budget, an overrun of 150 points or 10 percent. Nothing in that arithmetic says the level is incompletable. What it says is that on the minimum-specification device the frame rate may sag, physics may tunnel, and a jump tuned at 60 frames per second may fail at 24, converting a completable level into an incompletable one for exactly the players with the weakest hardware. The budget is therefore a performance contract with completability consequences, and it should be enforced and explained as one: show the creator the weighted breakdown, name the expensive categories, offer a low-end-device preview, and allow publication above budget only with a visible performance warning or a hardware-tier restriction.\n\nThree further design problems decide whether a good pipeline stays good. The first is invalidation. A creator clear certifies the level as cleared; subsequent edits must revoke the certificate selectively. Cosmetic edits, decoration, background, music, description text, should never revoke it. Edits to terrain, keys, doors, resources or triggers should revoke it only when they intersect the witnessed solution path or the regions the automated stage flagged, because revoking on any edit trains creators to clear last and decorate never, while never revoking invites the oldest leak in the model, the 54 escapes. The second is versioning. When a patch changes jump velocity, gravity, coyote time or object behaviour, every existing certificate was issued under different physics. The honest responses are revalidation of the catalogue by the automated stage, which is cheap, targeted re-clear requests for levels whose margins were thin, and visible version labels on levels not yet revalidated. The dishonest response, silence, converts a balance patch into a slow poisoning of the catalogue that players will attribute to creators. The third is appeal. Every hard block needs a path by which a creator can demonstrate that the checker is wrong: submit a replay witness, request a delegated clear, or flag an intended technique for the envelope library. Appeals are not customer-service garnish; they are the mechanism by which the checker's model of the game gets corrected, and their overturn rate is the single best health metric for the automated stage. A gate with no appeals and a rising block rate is not becoming safer; it is becoming wrong in private.\n\nSensitivity to the base rate deserves a final look, because the 18 percent assumption will not hold for every editor. If a mature community submits only 5 percent incompletable levels, the creator clear alone yields an escape rate near 0.16 percent and blocks 9 percent of good levels to do it, while the automated combination alone yields roughly 0.85 percent contamination with a 7.85 percent good-level tax. The ranking of pipelines barely moves, but the absolute bargain shifts: as creators learn, the witness gate's tax stays constant while its benefit shrinks, which argues for graduating trusted creators to lighter regimes, spot-checking their levels and reserving full gating for new accounts and flagged submissions. Conversely, in a young editor with a 30 percent incompletable rate, automated gates alone leave contamination above 15 percent, and only the witness keeps the catalogue browsable. Gate policy should therefore be a function of measured base rates per creator cohort, reviewed as the community matures, rather than a founding decision carved into the publish button. The quantities to instrument follow directly from the model: submission base rate by failure class, per-gate sensitivity and false-positive rate estimated from appeals and post-publication reports, escape rate among published levels, creator hours per published level, and time from publication to suppression for escaped levels. [5][11][12]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Completability validation is often framed as a safety feature, but it is better understood as an allocation of trust and time among three parties. Creators want their work published without arbitrary obstruction. Players want every level they attempt to be beatable. The platform's catalogue is worth exactly as much as the player's belief that failure inside it is meaningful. The scenario model in this article makes the allocation explicit. In a cohort of 10,000 submissions with an 18 percent incompletable rate, automated reachability analysis and soft-lock search each roughly halve the contamination of the published catalogue, to escape rates of 9.7 and 9.0 percent respectively, and combined they reach 85.1 percent sensitivity. The mandatory creator clear, by the simple logic that an impossible level cannot be honestly cleared, reduces the escape rate to 0.72 percent on its own. Layering the automated gates before the clear reaches 0.12 percent, but the strict version of that pipeline blocks 16.1 percent of completable levels, while an assisted clear that widens who or what may produce the witness keeps the same protection and cuts the creator tax to 10.6 percent.\n\nThe design rules that follow are practical. Run reachability analysis continuously during editing, hard-block only on proofs of disconnection under a generous movement envelope, and make every diagnostic name the object and the frontier involved. Run bounded soft-lock and resource analysis as a diagnostic and warning system, hard-blocking only when it can exhibit a replayable dead state or a provably negative resource ledger. Require a witness of completability before publication, but let the witness be produced by an assisted clear, a verified delegate or a solver where the mechanics are fully modelled, because the gate's power comes from the existence of an honest completion, not from the suffering of the author. Enforce the object budget openly as a performance contract, with weighted breakdowns and low-end previews, rather than disguising it as a solvability verdict. Invalidate certificates selectively when edits touch the witnessed solution, revalidate when physics changes, label levels verified under older rules, and give every blocked creator an appeal path whose overturn rate is monitored as the automated stage's health metric.\n\nTwo limitations bound the argument. The model's parameters are illustrative, and a real editor must replace them with telemetry, particularly the base rate by failure class and the false-positive rates that only appeals and post-publication reports can reveal. And completability, even perfectly validated, is a floor rather than a ceiling: a level can be beatable and still be illegible, unfair or dull, and no gate in this article certifies that a stranger will understand what the creator intended. That judgement belongs to playtesting, ratings and curation, which work only once the floor is solid. A catalogue in which every level can be finished is not yet a good catalogue, but it is the precondition for every other quality signal to mean anything. The publish button should therefore ask one question with complete seriousness, can this be beaten, prove it, and treat every other question as the beginning of a conversation rather than a verdict [1][2][4].\n\nFor a team building or revising an editor today, the practical sequence is short. Instrument the submission funnel first, so the base rate and the failure-class mix are measured rather than guessed. Ship reachability diagnostics inside the editor next, where they repair levels during construction instead of judging them afterwards. Add bounded soft-lock and resource checks as warnings with replayable evidence. Then require the completion witness, with assistance and delegation designed in from the start rather than bolted on after creators revolt. Each step is independently useful, and none requires waiting for a perfect solver.\n\nThe deeper point is that validation is part of the creative tool, not a border post outside it. A gate that explains itself teaches level design. A gate that only refuses teaches evasion. Editors that treat completability as shared work between creator, checker and witness will publish catalogues that players trust. They will also keep the creators whose ambitious, unusual, barely-possible levels make a user-generated catalogue worth browsing in the first place. That combination is the real prize the publish button should win."
+    }
+  ],
+  "slug": "ugc-level-editor-completability-validation-gate-design",
+  "tables": [
+    {
+      "caption": "Single-gate performance on 10,000 submitted levels, 1,800 incompletable and 8,200 completable",
+      "rows": [
+        [
+          "Gate",
+          "Incompletable blocked",
+          "Escapes",
+          "Completable blocked",
+          "Published",
+          "Escape rate among published"
+        ],
+        [
+          "No gate",
+          0,
+          1800,
+          0,
+          10000,
+          "18.0 percent"
+        ],
+        [
+          "Reachability analysis",
+          950,
+          850,
+          246,
+          8804,
+          "9.7 percent"
+        ],
+        [
+          "Soft-lock state search",
+          1030,
+          770,
+          410,
+          8560,
+          "9.0 percent"
+        ],
+        [
+          "Mandatory creator clear",
+          1746,
+          54,
+          738,
+          7516,
+          "0.72 percent"
+        ]
+      ],
+      "source": "Author's illustrative scenario model; parameters stated in the Method section."
+    },
+    {
+      "caption": "Layered pipelines: automated reachability plus soft-lock search, then a creator clear",
+      "rows": [
+        [
+          "Pipeline",
+          "Incompletable blocked",
+          "Escapes",
+          "Completable blocked",
+          "Published",
+          "Escape rate",
+          "Wasted player hours"
+        ],
+        [
+          "Automated stage only",
+          1531,
+          269,
+          644,
+          7825,
+          "3.4 percent",
+          2690
+        ],
+        [
+          "Strict: unassisted clear",
+          1792,
+          8,
+          1324,
+          6884,
+          "0.12 percent",
+          80
+        ],
+        [
+          "Assisted: checkpoint, delegate or solver witness",
+          1792,
+          8,
+          870,
+          7338,
+          "0.11 percent",
+          80
+        ],
+        [
+          "Creator clear alone, for comparison",
+          1746,
+          54,
+          738,
+          7516,
+          "0.72 percent",
+          540
+        ]
+      ],
+      "source": "Author's illustrative scenario model; wasted player hours assume 200 plays per escaped level at 3 wasted minutes each."
+    }
+  ],
+  "title": "Completability validation gates in user-generated level editors: witnesses, proofs and the price of a publish button"
+}

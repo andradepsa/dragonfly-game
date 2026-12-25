@@ -1,0 +1,265 @@
+{
+  "abstract": "The objective of this article is to explain how hit-stop, also called hitlag or freeze frames, shapes impact feel, timing, readability, and accessibility in action games. Hit-stop briefly slows or pauses animation at the moment a blow connects, while input, sound, particles, and camera effects may continue on separate clocks. The method combines game design theory, game feel literature, accessibility guidance, and comparative analysis of Street Fighter, Super Smash Bros., Hollow Knight, Celeste, and God of War. The analysis separates five jobs: confirming contact, communicating weight, preserving the player's next decision, distinguishing weapons and enemies, and remaining safe for players sensitive to flashing or abrupt motion. Results show that a few frames can make a light strike feel crisp and a heavy blow feel enormous, while a few frames too many can make controls feel unresponsive, combos unreadable, and repeated combat exhausting. Effective tuning depends on who is frozen, for how long, at what frame rate, with what sound and camera support, and whether the pause is information or merely decoration. The article concludes with a practical specification: scale hit-stop by impact class, protect input buffering, separate attacker and victim clocks, avoid flash-dependent feedback, offer intensity controls, and test at real frame rates with real players. Good hit-stop holds an instant long enough to be felt, then gives time back before the player notices it was taken.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Hit-stop, freeze frames and impact feel"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived, researched, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All data used are from the cited published sources and the worked example shown; no new dataset was generated.",
+    "ethics": "No human participants, animals, or personal data were involved in this educational article.",
+    "funding": "This work received no specific funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "t_{\\text{hold}} = \\frac{n_{\\text{frames}}}{f_{\\text{rate}}} \\times 1000 \\text{ (hold duration in milliseconds from frame count and frame rate)}",
+    "B = \\sum_{i} t_{i} \\times r_{i} \\text{ (borrowed time per second from hold durations } t_i \\text{ and hit rates } r_i \\text{)}"
+  ],
+  "keywords": [
+    "hit-stop",
+    "hitlag",
+    "freeze frames",
+    "game feel",
+    "accessibility"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T07:50:00Z",
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "source": "MIT Press",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Swink, S.",
+      "database": "elsevier",
+      "source": "Morgan Kaufmann, Elsevier",
+      "title": "Game Feel: A Game Designer's Guide to Virtual Sensation",
+      "url": "https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282",
+      "year": 2009
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "taylor francis",
+      "source": "CRC Press, Taylor and Francis Group",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Capcom",
+      "source": "Capcom",
+      "title": "Street Fighter 6",
+      "url": "https://www.streetfighter.com/6/",
+      "year": 2023
+    },
+    {
+      "authors": "Nintendo",
+      "source": "Nintendo",
+      "title": "Super Smash Bros. Ultimate",
+      "url": "https://www.smashbros.com/en_US/",
+      "year": 2018
+    },
+    {
+      "authors": "Team Cherry",
+      "source": "Team Cherry",
+      "title": "Hollow Knight",
+      "url": "https://www.hollowknight.com/",
+      "year": 2017
+    },
+    {
+      "authors": "Maddy Makes Games",
+      "source": "Maddy Makes Games",
+      "title": "Celeste",
+      "url": "https://www.celestegame.com/",
+      "year": 2018
+    },
+    {
+      "authors": "Santa Monica Studio; Sony Interactive Entertainment",
+      "source": "PlayStation",
+      "title": "God of War Ragnarok",
+      "url": "https://www.playstation.com/en-us/games/god-of-war-ragnarok/",
+      "year": 2022
+    },
+    {
+      "authors": "Jonasson, M.; Purho, P.",
+      "source": "Game Developers Conference, GDC Vault",
+      "title": "Juice It or Lose It",
+      "url": "https://www.gdcvault.com/play/1016487/Juice-It-or-Lose",
+      "year": 2012
+    },
+    {
+      "authors": "World Wide Web Consortium",
+      "source": "W3C Recommendation",
+      "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "year": 2023
+    },
+    {
+      "authors": "Microsoft",
+      "source": "Microsoft Learn",
+      "title": "Xbox Accessibility Guidelines",
+      "url": "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines",
+      "year": 2024
+    },
+    {
+      "authors": "Isbister, K.",
+      "source": "MIT Press",
+      "title": "How Games Move Us: Emotion by Design",
+      "url": "https://mitpress.mit.edu/9780262034913/how-games-move-us/",
+      "year": 2016
+    },
+    {
+      "authors": "Juul, J.",
+      "source": "MIT Press",
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "url": "https://mitpress.mit.edu/9780262101103/half-real/",
+      "year": 2005
+    },
+    {
+      "authors": "Sweetser, P.; Wyeth, P.",
+      "database": "acm",
+      "source": "Computers in Entertainment, ACM",
+      "title": "GameFlow: A Model for Evaluating Player Enjoyment in Games",
+      "url": "https://doi.org/10.1145/1077246.1077253",
+      "year": 2005
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "title": "MDA: A Formal Approach to Game Design and Game Research",
+      "url": "https://www.cs.northwestern.edu/~hunicke/pubs/MDA.pdf",
+      "year": 2004
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A sword lands. For an instant, almost too short to name, the world holds its breath. The attacker stops mid-swing, the enemy stops mid-recoil, and then motion crashes back in with sound, particles, and knockback. Players rarely describe that held instant in technical language. They say the hit felt heavy, crunchy, solid, or satisfying. They may also say the opposite: that a weapon felt like a wet noodle, that a boss shrugged off blows, or that controls turned to mud in a crowd. Behind those judgments sits a small timing device with outsized influence. Hit-stop, also called hitlag or freeze frames, is the brief slowing or pausing of animation at the moment of contact.\n\nGames are systems of rules made playable through feedback [1]. Damage numbers, health bars, and hit reactions belong to the rule system, but the player experiences them through timing. A blow that removes ten health points can feel trivial or devastating depending on how long the frame holds, how the sound decays, how far the camera moves, and how quickly control returns. Swink's account of game feel treats that loop between input, simulation, and sensory response as the core of virtual sensation [2]. Hit-stop intervenes directly in the loop. It inserts a deliberate delay between contact and continuation, and asks the player's nervous system to read that delay as mass.\n\nThe device is old, economical, and everywhere. Fighting games use it to make strikes readable at speeds where full animation would blur into noise. Platformers use a few frozen frames to confirm that a nail, a stomp, or a dash has connected. Action games use longer holds for executions, parries, and heavy weapons, turning a successful decision into a small ceremony. Schell argues that every design choice should serve the intended experience [3]. Hit-stop serves several experiences at once: power, clarity, rhythm, and sometimes dread. The same pause that makes a hero feel mighty can make a victim feel helpless when it is applied to the player without care.\n\nThis article examines five linked problems. First, what exactly is frozen during hit-stop: attacker, victim, whole scene, camera, particles, sound, or only selected animation clocks? Second, how long should the hold last, and how does that answer change between thirty, sixty, and higher frame rates? Third, how should duration scale by weapon, enemy, damage, and game state, so that a dagger, a hammer, a parry, and a killing blow do not all speak in the same voice? Fourth, how does hit-stop interact with input buffering, combo timing, and readability when many actors fight at once? Fifth, what does accessibility require when freeze frames are paired with flashing, screen shake, and abrupt motion that some players need reduced?\n\nThe examples are deliberately varied. Street Fighter represents the competitive fighting tradition, where hit-stop helps players confirm contact and plan the next input inside strict timing windows [4]. Super Smash Bros. represents a platform fighter where hitlag grows with damage and shapes both spectacle and escape from combos [5]. Hollow Knight represents a precise two-dimensional action game where a short freeze confirms nail strikes against fast, dangerous enemies [6]. Celeste represents a precision platformer that uses brief pauses, screen effects, and generous input handling to keep difficulty humane [7]. God of War represents cinematic third-person combat, where heavy weapons, camera work, and sound design sell mass at a larger scale [8]. Comparing them prevents a common error: treating one genre's favorite duration as a law of perception.\n\nThe central claim is simple. Hit-stop is not decoration added after combat works. It is a timing instrument, and instruments are judged by honesty, legibility, and fit. Honesty means the length and shape of the hold must correspond to something real: impact class, damage, resistance, or a decision the player just made. Legibility means the player must still be able to read the next threat and issue the next command. Fit means intensity must be adjustable, because sensitivity to flashing, shake, and stutter differs across bodies and displays. The sections that follow build that claim from theory, method, and comparative cases, then turn it into a specification a team could implement and test.\n\nThe contribution of this article is a framework that treats hit-stop as borrowed time. Every frozen frame is taken from the player's future: from combo rhythm, from reaction to a second enemy, from the feeling that the character obeys the hand. Borrowed time must be repaid with information, emotion, or both. A hold that confirms a parry repays its cost. A hold that merely repeats the same celebration on every light jab, hundreds of times per hour, spends attention without buying anything new. Much design advice treats hit-stop as juice, a seasoning to add until combat feels good. That metaphor hides the accounting. Time is the scarcest resource in an action game, and spending it, even three frames at a time, is a design decision with compounding interest [2][3].\n\nThere is also a fairness argument. In competitive and difficult games, timing is information. If hit-stop varies unpredictably, players cannot learn when they may act again. If it freezes the victim longer than the attacker without a readable rule, combos feel like theft rather than skill. If accessibility settings remove flashing but also remove the only confirmation that a hit connected, some players receive less information than others. A designer cannot equalize reflexes, and should not try. But the timing signal itself can be consistent, legible, and adjustable for everyone. That is a responsibility of the system, not a burden for the player to absorb [1]."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Hit-stop works because perception reads duration as weight. In ordinary life, heavy collisions take time: bodies deform, momentum transfers, sound blooms and decays. A game cannot simulate that physics at full fidelity, and usually should not. Instead it borrows the cue. By holding the contact pose for a few frames, it tells the eye that something resisted something else. Swink describes game feel as the sensation of control and response shaped by such cues [2]. The freeze is a lie about physics that tells the truth about force, provided its length matches the blow it celebrates.\n\nThe vocabulary matters because several effects are often bundled under one name. Hit-stop or hitlag usually means animation time slows or stops for attacker, victim, or both. Freeze frames can mean the whole rendered scene holds. Slow motion stretches time without stopping it. Hitstun is different again: it is the period in which a struck character cannot act, a rule state rather than a presentation choice. Screen shake moves the camera. Flashing changes brightness or color. Particles, sound, and controller vibration add their own envelopes. A team that calls all of these juice cannot tune any of them precisely. Separating the clocks is the first theoretical move: simulation time, animation time, camera time, audio time, and input time can each be held, slowed, or left alone [2][9].\n\nJuice, in the influential sense popularized by talks on screenshake and feedback, means abundant responsive feedback that makes interaction feel alive [9]. Hit-stop is one ingredient in that abundance, and like other ingredients it has a dose-response curve. At zero frames, fast strikes may pass without registration; the player sees health fall but feels no contact. At two to four frames in a sixty-frame-per-second game, a light hit gains a crisp edge. At eight to twelve frames, a heavy blow gains ceremony. Beyond that, the same device begins to tax rhythm, delay recovery, and blur the boundary between one action and the next. The curve shifts with genre, but the shape, too little, enough, too much, is remarkably stable.\n\nFrame rate turns duration from a count into a time. Four frames at sixty frames per second last about sixty-seven milliseconds. Four frames at thirty last about one hundred thirty-three milliseconds, twice as long, and feel like a different design. At one hundred twenty frames per second, four frames last about thirty-three milliseconds and may barely register. Specifications written only in frames therefore break when a game ships on new hardware, adds a performance mode, or stutters under load. Hunicke, LeBlanc, and Zubek's mechanics-dynamics-aesthetics framework reminds designers that a mechanic is experienced through dynamics over time. Hit-stop should be authored in milliseconds, converted to frames at runtime, and tested in every mode the game offers.\n\nReadability is the second job. In a fighting game, players must distinguish hit from block, light from heavy, and punishable recovery from safe pressure, often while planning an input that must land within a few frames. Hit-stop creates a readable beat at contact, a punctuation mark in the sentence of an exchange [4]. In Smash Bros., hitlag similarly marks the instant of connection before launch, giving both players a shared moment to understand what happened [5]. The pause is thus not only emotional. It is grammatical. It separates cause from consequence so the mind can assign credit and blame correctly.\n\nThat grammar depends on consistency. Salen and Zimmerman treat rules as the structures that make play meaningful [1]. If identical hits freeze for different lengths without a visible reason, the player cannot build a model. Variation is welcome when it encodes a rule: heavier weapons hold longer, armored enemies resist differently, killing blows earn a longer beat, and higher damage in Smash Bros. increases hitlag in a way players learn to read [5]. Variation is harmful when it encodes only the designer's mood. The player should be able to finish the sentence: it froze longer because.\n\nAccessibility sets hard edges around that meaning. The Web Content Accessibility Guidelines warn that flashing content can provoke seizures and must be limited in frequency and area [10]. Hit-stop itself is a pause, not a flash, but it is often paired with white impact frames, inverted colors, and rapid brightness changes. Those companions carry the risk. Microsoft's game accessibility guidance stresses adjustable intensity, alternatives to single-channel information, and respect for motion sensitivity [11]. A player who reduces flashing or shake should still receive contact confirmation through sound, vibration, animation, or a gentler hold. Removing the signal entirely is not accessibility; it is unequal information.\n\nEmotion is the third job, and it should not be dismissed as soft. Isbister shows how games move players through designed emotional cues, including the small triumphs of contact and mastery [12]. A parry freeze says, you read that correctly. A heavy-weapon hold says, this object is dangerous. A long freeze on the player character when struck says, you are vulnerable, which can build dread or resentment depending on frequency and fairness. Juul's account of games as half-real, between rules and fiction, helps explain why the same milliseconds can feel like power in one fiction and punishment in another [13]. Timing never arrives without meaning.\n\nFlow research adds a warning about repetition. Sweetser and Wyeth's GameFlow model links enjoyment to concentration, control, feedback, and challenge balance [14]. Hit-stop supports feedback and control when it clarifies, but it interrupts concentration when it fires constantly in crowds, on every projectile tick, or during damage-over-time effects. Frequency is therefore part of duration. Three frames once per deliberate strike is punctuation. Three frames ten times per second is stutter. Designers must budget not only how long each hold lasts, but how often the game is allowed to borrow time.\n\nFinally, hit-stop interacts with the hand. Input buffering lets a player press the next command slightly early and have it execute when recovery ends. If animation freezes but buffering continues, the hold feels like emphasis. If input is swallowed during the freeze, the same hold feels like disobedience. Celeste is instructive here beyond combat: its reputation for humane difficulty rests on forgiving timing windows, coyote time, and buffering that respect intention [7]. Combat games need the same respect. The freeze may stop the character. It must never stop listening to the player [2][7]."
+    },
+    {
+      "title": "Method",
+      "text": "This article uses analytical review and comparative case analysis. Sources were selected in three layers. The first layer is design theory: Salen and Zimmerman on rules and play [1], Swink on game feel [2], Schell on design lenses and player experience [3], and the mechanics-dynamics-aesthetics framework [15]. The second layer is feedback and accessibility literature: work and talks on juice and screenshake [9], the Web Content Accessibility Guidelines on flashing [10], Microsoft's game accessibility guidance [11], Isbister on emotion by design [12], Juul on rules and fiction [13], and GameFlow [14]. The third layer is the games themselves, treated as primary cases through their official presentations and long-standing community practice [4][5][6][7][8].\n\nFive cases were chosen for contrast rather than popularity alone. Street Fighter isolates competitive one-on-one timing, where both players read the same freeze and plan inside it. Super Smash Bros. adds damage-scaled hitlag and launch physics, so the hold itself carries state information. Hollow Knight adds fast exploration combat against enemies that punish hesitation, testing whether confirmation helps or endangers. Celeste adds precision platforming, where brief pauses and forgiving input handling protect intention under difficulty. God of War adds cinematic scale, heavy weapons, and camera-driven impact. If a principle survives all five contexts, it is probably about perception rather than one genre's fashion. If it survives only one, the article says so.\n\nEach case was examined through the same six questions. Who is frozen: attacker, victim, scene, camera, or some combination? How long does the hold last in milliseconds, and how does it scale with weapon, damage, or outcome? What continues during the hold: sound, particles, vibration, input buffering, enemy timers? How does the hold affect the next decision, including combos, escapes, and reaction to a second threat? What flashing, shake, or abrupt motion accompanies it? What can the player adjust, and does adjustment preserve the information the effect carries? Keeping the questions constant makes differences visible instead of anecdotal.\n\nTwo simple models support the comparison. The first converts frames to milliseconds at a given frame rate, because a specification that changes meaning between performance modes is not a specification. The second treats each hold as borrowed time: duration multiplied by frequency gives the share of combat time spent frozen, which can be compared across weapons and encounters. A light attack freezing fifty milliseconds twice per second borrows a tenth of the fight. That arithmetic does not decide whether the loan is worthwhile, but it prevents teams from calling a large cost small because each installment looked tiny. Neither model replaces playtesting. Together they turn arguments about feel into quantities a team can repeat after a balance or performance change.\n\nThe method has limits that should be stated plainly. This is a design analysis, not a laboratory experiment with recruited participants. Claims about weight, readability, and fairness are grounded in theory, standards, and observed practice, not in new performance data. Official game pages describe features and intent, not internal timing tables, so duration discussion stays at the level players can observe and communities have documented through play. Community preference is treated as evidence of fit, not proof of optimality, because fashion and imitation shape what players praise. Those limits argue for the final recommendation: measure, test with real players at real frame rates, then measure again.\n\nDefaults were recorded separately from possibilities. A game may offer excellent intensity sliders while shipping a default that flashes hard, shakes hard, and freezes long during the very hours when a new player decides whether combat feels fair. Conversely, a gentle default with no adjustment may abandon players who need stronger confirmation or weaker motion. Both dimensions matter. Each case was therefore judged on what a new player receives without touching a menu and on what a motivated player can eventually achieve. Presets for reduced flashing, reduced shake, and reduced hit-stop were counted as part of the design, because theoretical accessibility that nobody can find is not practical accessibility [10][11].\n\nEncounter density was treated as a variable rather than a backdrop. The same hold was considered in a duel, in a small group fight, against a large boss, and in a crowd where several hits land within a second. Timing that feels ceremonial against one enemy can feel like a slideshow against eight. Recording all four densities prevents a common error: tuning impact on a training dummy and discovering after release that real encounters ask different questions. Weapons were considered the same way, since a dagger, a hammer, a projectile, and a parry make different promises and should not share one duration by default.\n\nFinally, input handling during the freeze was checked as a separate system. Buffer windows, cancel windows, and recovery times decide whether a hold reads as emphasis or as disobedience. A design can freeze animation while continuing to accept and store inputs, then execute them on the first unfrozen frame. It can also extend buffer windows by exactly the hold duration, preserving the rhythm the player learned in training. What it cannot do, without cost, is swallow inputs silently and then blame the player for dropping a combo. That check, who keeps listening while time is held, turned out to separate satisfying cases from frustrating ones more cleanly than raw duration alone [2][7]."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "Street Fighter shows hit-stop as grammar under pressure. Exchanges are fast, recovery windows are exact, and both players must know whether an attack hit, was blocked, or whiffed before committing to the next move [4]. A short freeze at contact creates the beat in which that knowledge arrives. The attacker confirms and continues pressure or a combo. The defender recognizes the state and plans escape or punishment. Crucially, the hold is consistent enough to learn. Players build timing into muscle memory, including the freeze itself, so removing it would not simply speed the game up; it would break rhythms that training installed. Consistency is what lets a pause become part of skill rather than an interruption of skill.\n\nSuper Smash Bros. shows hit-stop as state information. Hitlag grows as damage rises, so the hold before launch quietly reports how dangerous the next flight will be [5]. At low damage, contact is a tap and play continues. At high damage, the frozen instant stretches, both players understand that the stock may end, and the defender's directional influence and the attacker's follow-up planning happen inside a shared, legible beat. The same device also creates risk. Longer hitlag on multi-hit moves and in crowded free-for-all matches can make characters feel trapped in syrup, and players sensitive to stutter experience the spectacle as friction. Scaling by damage is honest because the rule is visible. It still needs caps, because information that arrives too slowly stops being information.\n\nHollow Knight shows hit-stop as confirmation in a dangerous room. The knight's nail strikes are quick, enemies are often faster than they look, and a missed read costs health that is slow to recover [6]. A brief freeze on contact tells the player: that connected, now move. The emphasis matters because the alternative, sliding past an enemy unsure whether the strike landed, invites a second reckless swing. Yet the same freeze carries danger when a second enemy approaches or a boss pattern continues on its own clock. If the world keeps moving while the player is held, confirmation can become a trap. The design lesson is to decide, per encounter type, whether enemy timers share the freeze or the player is being charged extra for information.\n\nCeleste shows the humane version of the principle outside traditional combat. Its difficulty is severe, but its timing systems respect intention: generous buffering, coyote time, and brief pauses at moments of success or impact keep failure attributable to decisions rather than to swallowed inputs [7]. When Madeline dashes into a crystal, stomps an enemy, or triggers a screen transition, small holds and effects punctuate the action without stealing the next one. The lesson for combat design is direct. A freeze that preserves buffered input feels like emphasis. A freeze that eats input feels like the game arguing with the hand. Players forgive hard games. They do not forgive games that misreport what they pressed.\n\nGod of War shows hit-stop as mass at cinematic scale. Heavy axe throws, shield parries, and execution beats use longer holds, deep sound, camera impulse, and vibration to sell objects that should feel older and stronger than the enemies they strike [8]. At this scale, duration is characterization. A light combo taps; a charged heavy attack lands like a verdict. The risk is frequency and crowd density. Ceremony that thrills against a single ogre becomes exhaustion when every draugr in a pack demands the same held instant, and camera shake layered on freeze can turn readability into weather. Cinematic impact therefore needs a budget: reserve the longest holds for decisions and outcomes that deserve them, and let ordinary contact stay crisp.\n\nAcross the five cases, who is frozen matters as much as how long. Freezing both attacker and victim creates a shared beat and preserves relative timing, which suits duels and combos. Freezing only the victim while the attacker recovers creates advantage and can feel like dominance, but it must be a stated rule or it reads as theft. Freezing only the attacker, as in some recoil and weapon-feel designs, sells resistance without punishing the target's planning. Freezing the whole scene, including projectiles and hazards, protects the player during ceremony. Freezing the player while hazards continue is the most dangerous choice and should be rare, brief, and clearly signaled. Teams should name the clocks in their specification, not merely the duration [1][2].\n\nDuration should be authored in milliseconds and scaled by impact class. As a starting grid for a sixty-frame-per-second action game, light contact often lives near thirty to seventy milliseconds, medium strikes near seventy to one hundred twenty, heavy blows near one hundred twenty to two hundred, and exceptional beats such as parries, breaks, and killing blows may exceed that with care. These are starting points for testing, not commandments. A slow tactical game can afford more. A high-speed fighter may need less. What matters is the ratio between classes: if light and heavy holds feel identical, the weapon set loses its voice; if heavy holds are five times longer, rhythm collapses whenever the heavy weapon is correct to use.\n\nWeapon tuning follows from that ratio. Daggers and rapid strikes need short, crisp holds or none on every tick, with emphasis reserved for finishers, because their fantasy is speed and their frequency is high. Swords and spears sit in the middle, confirming contact without breaking flow. Hammers, greatswords, and charged attacks earn longer holds because their wind-up already promised consequence; the freeze is the promise kept. Projectiles usually need less freeze on the shooter and clearer reaction on the target, since the player's body was not part of the collision. Damage-over-time, multi-hit beams, and summons should rarely freeze the player at all. Their information can travel through sound, numbers, and enemy reaction without borrowing the player's time [3][9].\n\nEnemy tuning is the mirror image. Small, fragile enemies can freeze and fly, advertising player power. Armored or massive enemies should often resist the full hold: a shorter freeze, a spark, a sound of deflection, and continued menace communicate that the blow landed but did not rule. Bosses need special care. Freezing a boss on every hit can trivialize patterns and look absurd; never freezing anything against a boss makes weapons feel like toys. A common solution is asymmetric: brief confirmation on the player side, limited interruption on the boss side, and longer ceremony only on phase breaks, staggers, and parries. The fiction and the rule then agree: this creature is heavy, and your best decisions still matter [13].\n\nCrowds impose a frequency budget. When several hits land within a second, holds should merge, shorten, or yield to a priority system: killing blows and player damage outrank ordinary contact, and ordinary contact outranks damage ticks. Without such a budget, borrowed time compounds into stutter, and stutter is read as poor performance even when it was authored on purpose. Performance and design must also be distinguished in testing. A frame drop caused by rendering load and a freeze caused by hit-stop may look similar to a player, but they have opposite meanings. One says the machine failed. The other says the blow mattered. If players cannot tell them apart, the effect has failed regardless of intent [14].\n\nSound, camera, and vibration should support the hold without multiplying its risks. A deep transient at contact, a brief ducking of other audio, and a decay that bridges the frozen frames make duration feel intentional. Camera impulse can sell direction, but shake plus freeze plus flash is a triple dose of disruption. Each channel should have its own intensity control, and reducing one should not silence the others. Controller vibration deserves the same respect: a short pulse confirms contact for players who cannot rely on visual flash, while constant buzzing during long holds becomes noise. Redundant channels are how information survives adjustment [11][12].\n\nAccessibility specification begins with flashing. Impact frames that invert the screen, strobe white, or alternate bright colors must respect limits on flash frequency and area, and games should offer a reduce-flashing option that replaces strobes with gentler cues [10]. Motion sensitivity requires separate control of screen shake and, where possible, hit-stop intensity itself. Some players will want shorter holds because stutter distresses them. Others, including some players with low vision, may want stronger confirmation through sound or vibration rather than longer visual freeze. Independent sliders, sensible presets, and a preview in a safe training space turn those needs into settings a player can actually find and trust [11].\n\nInput protection is the cheapest accessibility and fairness feature in the whole system. Buffer windows should extend by the hold duration, cancel windows should be measured in unfrozen time or clearly include the freeze, and training modes should display timing honestly. If a combo drops because the freeze ate an input, the game has taught the player that correct execution is unreliable. No amount of crunch compensates for that lesson. Conversely, when buffering is generous, players experience hit-stop as rhythm rather than resistance, and designers gain freedom to use slightly longer holds for heavy weapons without paying in frustration [2][7].\n\nA concrete specification follows. Author hit-stop in milliseconds by impact class, with separate values for attacker, victim, scene, and camera. Scale by weapon class and enemy resistance, cap total frozen time per second, and merge overlapping holds by priority. Keep sound, particles, and vibration on their own envelopes with independent intensity. Protect input buffering across every hold. Replace flash-dependent confirmation with redundant cues and offer reduce-flashing, reduce-shake, and hit-stop intensity controls. Test in duels, crowds, boss fights, and every frame-rate mode, with new players, expert players, and players who use accessibility settings. Rules and fiction meet in that held instant, and both must agree [1][15].\n\nImplementation order matters because teams rarely rebuild combat at once. The cheapest high-value change is usually separating the clocks, so a designer can freeze animation without freezing input or hazards by accident. Next comes converting frame counts to milliseconds and adding caps, which protects the design across performance modes and crowd sizes. Intensity controls and flash reduction come after, turning individual needs into defaults the next player inherits. Only then should a team chase finer weapon-by-weapon tuning, because fine tuning on top of tangled clocks merely memorizes accidents. Each step can be tested by the same question: can the player say what happened, what it cost, and what they may do next?\n\nTesting should include players who were not in the room when the timing was tuned. Developers know when recovery ends; they cannot unknow it, so their rhythm tests are optimistic. New players reveal whether confirmation teaches or merely interrupts. Expert players reveal whether holds break trained combos or become part of them. Players using reduced flashing and shake reveal whether information truly travels through other channels. A short protocol suffices: strike a dummy, fight a crowd, parry a boss, take damage while surrounded, and report where time felt stolen rather than spent. Each report points at a duration, a clock, or a channel that can be fixed by name instead of by argument."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Hit-stop is small, but it is not minor. It is where simulation becomes sensation, where a few borrowed milliseconds either earn trust or spend it, and where players with different sensitivities either receive the same information or quietly receive less. Street Fighter shows the freeze as grammar for competitive timing. Super Smash Bros. shows it scaling with damage into shared information. Hollow Knight shows confirmation inside danger. Celeste shows timing systems that respect intention. God of War shows ceremony reserved for mass and decision. No single duration wins all five contexts, and that is the finding, not a failure to find one.\n\nThree principles travel across contexts. First, honesty: the hold must correspond to impact class, resistance, or outcome, in a rule the player can learn and state. Second, legibility under pressure: the next threat and the next input must survive the pause, with buffering protected and crowd frequency budgeted. Third, fit: flashing, shake, vibration, and hit-stop intensity must be independently adjustable, with redundant cues so that reducing one channel never removes the information itself.\n\nDesigners who treat hit-stop as borrowed time will argue about it with measurements instead of taste. They will author milliseconds rather than frame counts, name the clocks they freeze, compute the share of combat spent held, watch beginners learn from confirmation, and ask whether ceremony is reserved for moments that deserve it. Players will still say a weapon feels heavy or hollow without knowing why. That mystery is healthy when the timing underneath it is honest. The held instant should make force legible, then give time back.\n\nThe objective was to explain how hit-stop shapes impact feel, timing, readability, and accessibility, and the method was to compare design theory, accessibility guidance, and five contrasting games. The result is that duration, scaling, frozen clocks, input protection, accompanying flash and shake, and intensity controls form one system rather than a seasoning added at the end. Short holds confirm light contact. Longer holds, used sparingly, sell heavy weapons, parries, and killing blows. Caps and priority rules keep crowds readable. Redundant sound and vibration keep confirmation available when flashing is reduced. That is the practical specification this article contributes: scale by impact, protect input, separate clocks, avoid flash dependence, offer intensity controls, and test at real frame rates.\n\nA new framework of this kind also changes how arguments about feel should be settled. Instead of asking whether a game has enough juice, a team can ask which hits borrow time, how much they borrow per second, who is frozen while hazards move, and whether a player using accessibility settings still knows contact occurred. Instead of debating a favorite frame count, a team can measure milliseconds across performance modes and watch whether combos survive. Instead of treating accessibility as a late menu addition, a team can treat equal timing information as a release criterion. The held instant is where an action game keeps its promise about force. Design it as an instrument, test it as an instrument, and let skill, rather than stutter, decide the fight.\n\nThere is a final, practical test that any team can run before shipping. Record ten ordinary fights and mark every held instant on a timeline, with its duration, its cause, and what the player was trying to do at that moment. If the marks cluster on deliberate strikes, parries, and killing blows, hit-stop is serving decision and drama. If they cluster on damage ticks, crowd contact, and effects the player did not choose, the system is taxing attention without buying information. That timeline, reviewed beside accessibility settings and frame-rate modes, turns an argument about taste into evidence. It also gives future balance patches a baseline: when a weapon changes, the team can see whether its voice changed with it, or whether timing drifted by accident while nobody was watching the clock."
+    }
+  ],
+  "slug": "hit-stop-freeze-frames-impact-feel-timing-accessibility-design",
+  "tables": [
+    {
+      "caption": "Hit-stop tuning by impact class, with frozen clocks and main risk",
+      "rows": [
+        [
+          "Impact class",
+          "Starting hold at 60 fps",
+          "Who is frozen",
+          "Best use",
+          "Main risk"
+        ],
+        [
+          "Light strike or dagger tick",
+          "30 to 70 ms",
+          "Attacker and victim briefly",
+          "Crisp contact confirmation",
+          "Frequency turns punctuation into stutter"
+        ],
+        [
+          "Medium sword or spear hit",
+          "70 to 120 ms",
+          "Attacker and victim",
+          "Readable combo rhythm",
+          "Crowds compound borrowed time"
+        ],
+        [
+          "Heavy hammer or charged blow",
+          "120 to 200 ms",
+          "Attacker, victim, camera impulse",
+          "Mass and commitment rewarded",
+          "Recovery feels unresponsive"
+        ],
+        [
+          "Parry, break, or killing blow",
+          "150 to 300 ms, sparingly",
+          "Scene or both actors",
+          "Ceremony for a correct decision",
+          "Spectacle interrupts next threat"
+        ],
+        [
+          "Damage tick or multi-hit beam",
+          "0 to 30 ms, usually none",
+          "Victim reaction only",
+          "Information without stealing time",
+          "Constant freeze destroys flow"
+        ]
+      ],
+      "source": "Synthesis of Swink [2], juice and screenshake practice [9], and the five cases [4][5][6][7][8]"
+    },
+    {
+      "caption": "Accessibility and readability test matrix for a hit-stop specification",
+      "rows": [
+        [
+          "Test scene",
+          "Failure to look for",
+          "Measurement",
+          "Pass condition",
+          "Fix if failed"
+        ],
+        [
+          "Duel at full speed",
+          "Hit and block feel identical",
+          "Player identification of contact state",
+          "State named correctly in a glance",
+          "Separate hold, sound, and reaction by state"
+        ],
+        [
+          "Crowd fight, many hits",
+          "Frozen time compounds into stutter",
+          "Frozen milliseconds per second",
+          "Under the authored frequency budget",
+          "Merge, shorten, or prioritize holds"
+        ],
+        [
+          "Boss with continuing hazards",
+          "Player held while danger moves",
+          "Damage taken during freeze",
+          "No unavoidable damage from the hold",
+          "Freeze hazards or shorten player hold"
+        ],
+        [
+          "Reduced flashing enabled",
+          "Contact confirmation disappears",
+          "Cue check without strobe or inversion",
+          "Sound, vibration, or motion still confirms",
+          "Add redundant non-flash cues"
+        ],
+        [
+          "Performance mode at 30 fps",
+          "Frame-count hold doubles in time",
+          "Hold duration in milliseconds",
+          "Same milliseconds as 60 fps mode",
+          "Author in milliseconds, convert at runtime"
+        ]
+      ],
+      "source": "Worked example by the author, following WCAG [10] and Xbox Accessibility Guidelines [11]"
+    }
+  ],
+  "title": "The Held Instant: Hit-Stop, Freeze Frames, Impact Feel, Timing and Accessibility in Game Design"
+}

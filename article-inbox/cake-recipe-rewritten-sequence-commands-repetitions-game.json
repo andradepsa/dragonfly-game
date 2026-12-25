@@ -1,0 +1,306 @@
+{
+  "slug": "cake-recipe-rewritten-sequence-commands-repetitions-game",
+  "title": "Fold Twelve Times, Then Check: A Cake Recipe Game About Commands, Repetitions, and Stopping on Time",
+  "language": "en",
+  "article_type": "theoretical",
+  "discipline": "Game",
+  "author": "Paulo Sérgio de Andrade",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T18:49:39Z",
+  "bncc": "EM13MAT315",
+  "classification": [
+    "Game Studies",
+    "Game Design",
+    "Computer Science Education",
+    "Algorithms Education",
+    "Everyday Computing"
+  ],
+  "abstract": "The objective of this article is to examine a classroom game in which a familiar cake recipe is rewritten as an explicit sequence of commands, so that order, repetition, precondition, and stopping rules become visible moves rather than kitchen intuition. The approach is a structured theoretical design analysis: the recipe, rounds, scoring, and exact command traces are built step by step and checked against research on algorithms, programming education, food science, and game-based learning. In the game, teams first arrange shuffled instruction cards, then compress repeated actions into counted loops, repair missing preconditions such as a cold oven, and defend a doneness test that can send the cake back for five more minutes. The results show that a recipe which reads smoothly for an experienced cook hides decisions a beginner executor cannot guess, including how many folds count as enough and when a repetition must end. The evidence also shows why ambiguous verbs, swapped ingredients, and loops without an exit condition must be judged before any cake is trusted. The conclusion is that this cake recipe game contributes a reusable model for teaching beginners that an algorithm is a promise about order, repetition, and termination that another person can follow without telepathy.",
+  "keywords": [
+    "cake recipe",
+    "sequence of commands",
+    "repetition",
+    "precondition",
+    "programming education",
+    "algorithm"
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "The recipe said to fold in the flour, and the youngest cook in the room asked the question that starts this article: how many times? The card on the kitchen wall, copied years earlier from a grandmother's notebook, was generous with ingredients and stingy with decisions. It listed eggs, sugar, flour, milk, butter, and baking powder in confident handwriting. Then it hurried. Beat well. Add the flour little by little. Bake until done. Everyone who already knew the cake could hear the missing numbers inside those phrases. Everyone who did not know it was being asked to read minds, politely, while holding a wooden spoon.\n\nThat missing number states the problem. A cake recipe is the first algorithm most people ever meet, and it is also a forgiving one, because an experienced cook silently repairs it while following it. A beginner executor, whether a child, a new student, or a computer, cannot perform those repairs. The research question is therefore practical. Can a game built around rewriting one cake recipe as a sequence of commands make order, counted repetition, preconditions, and termination into readable moves, with fair scoring and predictions that players must defend before the next card is revealed? The challenge is to keep the kitchen warm while keeping the logic honest, because a game that rewards merely reciting the recipe teaches memory, while a game that punishes every cook's judgement teaches a rigidity no real kitchen survives.\n\nThe gap is easy to see in ordinary lessons. A teacher says that an algorithm is a sequence of steps, gives the cake as the friendly example, and moves on to code within the same breath. Nobody asks which steps may swap places and which may not. Nobody counts the folds. Nobody asks what must already be true before the batter meets the oven, or what observation ends the baking loop, or what happens if the instruction to add flour a spoonful at a time is followed by someone with a very large spoon. The example looks finished because the friendly reading agrees with it, and the unfriendly readings, the ones a literal executor actually produces, remain unexamined. Computational thinking is usually described through decomposition, pattern recognition, abstraction, and algorithms [1], and the recipe sits at the crossing of decomposition and repetition: one cake broken into commands, some of which repeat a counted number of times. Constructionist traditions argue that learners build powerful ideas by making things that talk back [2], and a cake that sinks because the oven was cold talks back in a voice nobody can ignore. Reviews of programming education show that novices struggle less with grand ideas than with notation, invisible state, and fragile mental models of execution [3]. A batter whose correct next step depends on how many spoonfuls have already gone in is invisible state made edible.\n\nThe contribution claimed here is a complete, original game design built around that single recipe. Its novel move is to make the executor literal out loud: instruction cards are laid in a row, one player plays the obedient cook who may do only what the cards say, and the team must predict the state of the batter, in words, before each card is acted out. Players do not merely list steps. They endure the round where the baking powder goes in before the eggs, compress eight spoonfuls of flour into one counted loop, defend a preheating command that must happen before mixing rather than after, and face rival cards that smuggle in a swapped salt bowl, an endless whisking loop, and a toothpick that comes out wet. Explanation earns more points than speed, and a repetition without a stopping rule costs points, so stating the command beats waving the spoon.\n\nThe setting is deliberately ordinary. A sponge cake, a mixing bowl, an oven at one hundred and eighty degrees, a greased tin, and a toothpick: these are objects a class might plausibly meet in its first month of thinking about algorithms. The computing is equally ordinary and therefore transferable. Ordering commands, counting repetitions, naming a precondition, and testing a condition before repeating all appear without heavy notation. The design aligns with the Brazilian curricular expectation that students understand and use algorithms and flowcharts to solve problems [4], while remaining playable with printed cards where no kitchen is available. That ordinariness is a feature, not a compromise, because a sequence whose first job is producing a cake can be judged by everyone in the room, including the student who asked how many folds were enough.\n\nThree promises organise the pages that follow. First, the theory section grounds the game in algorithms, repetition, preconditions, and food science, and in how games and formative feedback support learning. Second, the approach section gives rules precise enough for another teacher to run the game tomorrow, including the scoring that taxes endless loops and rewards stated predictions. Third, the development section plays the game on paper, round by round, with exact cards and exact batter states, so that every claim about order, counting, and stopping can be checked by hand. The article closes by stating limits plainly: one cake cannot teach all of algorithm design, a printed card cannot smell a burning crust, and the design does not pretend otherwise."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A recipe is a promise made in four parts. Commands must arrive in a workable order, repeated actions must say how many times or until when, each step's precondition must already hold, and the whole process must end in a state someone can recognise as finished. In the cake used throughout this game, the oven heats before the batter is mixed, flour enters in counted spoonfuls, folding stops after a stated number of strokes, and a toothpick test decides whether baking repeats for five more minutes. Classic algorithm texts define an algorithm as a finite, definite procedure that transforms an input into an output [5]. When any of the four promises is broken, the failure has a characteristic shape, and those shapes are the real curriculum of the game. A sunken cake, a batter whisked forever, and a tin that was never greased are three different broken promises, and players learn to tell them apart.\n\nThe central distinction is between a list and a procedure. A list of ingredients names what is needed but decides nothing, so eggs, flour, and baking powder can be read in any order without changing the shopping. A procedure commits: this before that, this many times, this only if that is true. Design-oriented teaching insists that definitions and examples come before code: first say which states are acceptable, then write the commands that move between them [6]. The game turns that order into a rule. Teams must label the bowl's state after each card, naming what the batter now contains and what it still lacks, before they are allowed to play the next command, because the state is the meaning and the card is only its spelling. A command whose precondition fails is not a small mistake to be waved through; it is a card played into a bowl that cannot receive it.\n\nInside the procedure, one quantity does quiet work, and it carries an invariant. The count of completed repetitions is a single whole number, and every spoonful either raises it toward its limit or exposes the absence of a limit. That counter is the recipe's memory, and it is what makes the eighth spoonful of flour correct in one minute and a ninth spoonful a different, heavier cake in the next. Standard teaching material presents the loop as the basic tool for repeating a block while a condition holds or for a counted number of times [7]. Two questions, not one: how many, and until when. Beginners who write \"keep adding flour\" without either answer have written a procedure with no memory and no exit, and a loop with no exit in a kitchen sounds like a spoon that never rests.\n\nWhy do novices find this hard? Research on learning programming reports persistent difficulties with notation, with invisible state, and with imagining what the machine actually does between one line and the next [3]. A counter quietly carrying completed spoonfuls, and a precondition quietly requiring a hot oven, are prime suspects. Barriers are also social and affective: a cake that fails in front of the class can feel like a verdict on ability, which is one reason lowering the barriers to programming has been a long-standing design goal [8]. Block-based environments such as Scratch were built partly to make structures like loops and conditionals visible and graspable, with shapes showing what belongs inside each part [9]. Frameworks for assessing computational thinking treat sequences, loops, and conditionals as core practices [10]. The cake procedure is small enough to hold in the hand and general enough to be worth naming, which is exactly the size at which repetition stops being a slogan.\n\nComputational thinking supplies the wider frame. Wing's influential formulation presents it as a way of solving problems and designing systems that draws on concepts fundamental to computer science [1]. In school research, Grover and Pea argue for teaching these ideas with attention to what is genuinely computational, rather than relabelling general problem solving [11]. Denning and Tedre similarly treat computational thinking as a disciplined practice with principles, not a slogan [12]. The present game accepts that discipline: its claim is narrow, namely that ordering commands, counting repetitions, checking preconditions, and stating a stopping test are teachable, observable sub-skills. Kafai and Burke add that making shareable artefacts, such as a rewritten recipe the whole class can execute, gives those sub-skills an audience and a purpose [13]. A procedure built by one team and executed literally by rivals is a shareable artefact in miniature, and its behaviour across twelve cards is the artefact's public performance.\n\nFood science explains why the commands are wrapped in chemistry rather than mere custom. Beaten eggs and sugar trap air, flour provides structure, baking powder releases gas when wet and heated, and the oven's heat sets the crumb before the bubbles escape [14]. That chemistry is why order matters in ways a shopping list never reveals: baking powder wetted too early spends its gas in the bowl, and batter left waiting for a cold oven loses the lift the beating worked to create. Molecular gastronomy likewise treats cooking as a set of transformations whose conditions can be stated, tested, and improved [15]. The toothpick test is the kitchen's own sensor, crude and honest: wet crumbs mean the centre has not set, and five more minutes is the loop body that answers it. A recipe that says \"bake until done\" has hidden that sensor inside an adverb, and the game exists to bring it back into the open.\n\nGame theory explains why the procedure is wrapped in play. Salen and Zimmerman define games through rules, conflict, and quantifiable outcomes, all of which a shuffled recipe supplies naturally: the command order is the rule, the rival sabotage card is the conflict, and the exact batter state after each card is the outcome [16]. Gee argues that good games teach through situated problems and feedback that arrives exactly when it is needed [17]. The MDA framework separates mechanics, dynamics, and aesthetics, which helps a designer see that instruction cards are a mechanic, prediction under literal execution is the dynamic, and the cake rising on schedule is the aesthetic payoff [18]. Schell's lenses likewise invite checking whether the core loop of predict, execute, and inspect remains interesting after the novelty fades [19]. Here the novelty is renewed by the cards themselves, because every new command is a small act of chemistry authored by the opposing team.\n\nEvidence on games and learning supports cautious optimism. A systematic review and meta-analysis by Clark, Tanner-Smith, and Killingsworth found that digital games can improve learning relative to non-game conditions, with design features mattering greatly [20]. Wouters and colleagues reached a similar conclusion for serious games, noting stronger effects when play is combined with other instruction [21]. Neither result licenses the claim that any game teaches anything. Both support the narrower design stance taken here: one clear mechanic, immediate feedback, explanation rewarded, and a teacher-led debrief that names the underlying principle. Papert's constructionism adds the older and deeper warrant: the rewritten recipe is a thing the learner builds, names, and then uses as a building block for larger things, which is how powerful ideas are appropriated rather than recited [2]. A loop invented to fold flour twelve times is ready, later, to draw twelve squares or greet twelve names.\n\nThe theory therefore converges on a design brief. Make the batter state visible, make each repetition countable, make predictions cheap to state and expensive to fake, and make the literal execution a small event rather than a lottery. The shuffled order must appear, because the contrast between a list and a procedure is the lesson. Ambiguous verbs must appear, because a recipe that has never met a literal cook is only a hope. And termination must be counted once, because a student who can order the commands but cannot say what ends the baking has learned the sequence and missed the promise. The recipe speaks warmly; the human must decide, once and clearly, how much precision following it is promised."
+    },
+    {
+      "title": "Approach",
+      "text": "The method of this article is a structured theoretical design analysis. No classroom sample was measured and no learning gain is claimed from data. Instead, the game was designed step by step, each rule was checked against the sources reviewed above, from the finite and definite procedure of classic algorithm theory [5] to the rules-and-outcomes account of play [16] and the chemistry of the crumb [14], and every worked example was traced exactly so that another teacher can reproduce the session and compare outcomes. The protocol below states the materials, the turn procedure, the scoring criteria, and the selection of rounds, in enough detail to be replicated with printed cards or with a projector. Where a choice could have gone either way, the reason for the choice is stated, so that a teacher who disagrees can change one rule and know what else will move.\n\nMaterials are deliberately cheap. Each team of three or four players receives a deck of command cards naming one action each, a bowl-state strip showing what the batter contains so far, a counter track numbered from zero to twenty, and a pencil. One player is the literal cook, who reads each command aloud exactly as written and may do only what it says, including obeying a foolish order with a straight face. One is the keeper, who updates the bowl-state strip and moves the counter whenever a repetition completes. One is the sceptic, whose job is to challenge any prediction that has not been justified, and to ask the two questions printed on the sceptic card: what must already be true before this command, and what will make this repetition stop? Roles rotate every round, so that executing, keeping, and doubting are practised by everyone. The teacher holds the answer key, which lists the exact batter state after every card.\n\nThe procedure has five steps, and skipping a step is the only illegal move. Step one: state the current batter state aloud, naming what the bowl contains and what the oven and tin are doing. Step two: read the next command and name its precondition, before any action is discussed. Step three: predict the new batter state in writing, with the count or condition that produces it. Step four: only then does the literal cook act the card out, or the teacher reveal the answer, and the team compares prediction with result. Step five: the keeper updates the strip and the counter, and the sceptic records any card where order, counting, or a missing precondition decided the outcome, with the reason. The order matters: state before command, precondition before action, prediction before execution, because each step protects the next from guessing.\n\nScoring follows the criteria that the theory recommends, rewarding explanation over speed in line with the game-learning evidence [20][21]. Stating the batter state correctly earns one point, because a procedure begins with knowing where it stands. Naming a precondition before acting earns two points. Predicting the exact new state earns two points, and predicting the termination case, the toothpick deciding between five more minutes and a finished cake, earns two more. Explaining in one sentence why that state and no other earns one point, while each repetition the team's procedure leaves without a stopping rule costs two points, so that the endless whisk is legal but ruinous once the cards accumulate. A perfect round is therefore worth eight points, and a team that predicts a patient counted loop with a flawless explanation and then makes a copying slip scores more than a team that shuffles fast and folds forever. The analysis of scores across rounds is itself a debrief tool: rising prediction points with falling endless-loop penalties is the visible signature of the intended learning.\n\nRound selection follows an inclusion rule and an exclusion rule. Included cards must use actions a home cook might plausibly perform, must be traceable by hand in under two minutes, and must differ from the previous card in exactly one respect, so that the lesson of each round has a name. Excluded cards are those needing industrial equipment, fermentation schedules, or temperature curves, because those demands would blur the single idea being trained. Five rounds form the core session. Round one shuffles the command order, isolating the difference between a list and a procedure. Round two compresses repeated spoonfuls and folds into counted loops, so that repetition gains a number. Round three removes preconditions, with a cold oven, an ungreased tin, and eggs straight from the refrigerator, so that readiness enters. Round four installs the toothpick test, so that a condition, not a clock, ends the baking. Round five hands the surviving procedure to rival teams, who invent sabotage cards of their own, including one doubled recipe, and try to break the cake fairly.\n\nTwo design decisions deserve explicit defence. First, the game is unplugged by default. Screens invite the very trial-and-error the scoring punishes, because rerunning the procedure is free and watching the batter obey takes a second. Paper makes each prediction a public commitment, and the literal cook's performance becomes a shared event. A digital version is possible later, once the predicting habit exists, and the same cards transfer directly, with commands arriving one at a time and every card judged by the same rule. Second, an impossible command is treated as a request to repair the procedure, not as an order to improvise. The literal cook may pause at a card that says to pour batter into a tin nobody greased, but may not silently grease it, because a missing precondition is a different fact from a clumsy cook. Procedures, in kitchens as in programs, are where the promise is tested.\n\nThe data recorded during play are simple enough for a teacher to collect without instruments. For each round, the keeper's strip shows the predicted state, the executed state, and the sceptic's note on any difference, while a loop tally counts every repetition and its stated limit. Those artefacts let the teacher compare teams, revisit the exact card where the cold oven first bit, and separate three kinds of mistake that look identical in a final answer: ordering the commands wrongly, predicting the right procedure wrongly, and copying the right state carelessly. That separation is the practical heart of the method, because each mistake needs a different next lesson. A team that folds without counting needs the repetition discussion. A team that bakes in a cold oven needs the precondition discussion. A team that predicts perfectly and copies badly needs only slower boxes. One score would hide all three; the bowl-state strip keeps them apart."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The game was played on paper through its five rounds, and the results are exact traces rather than impressions. Round one begins with twelve shuffled cards: grease the tin, heat the oven to one hundred and eighty degrees, beat three eggs with sugar, add flour spoonful by spoonful, pour in milk, stir in baking powder, pour batter into the tin, bake, test with a toothpick, cool, turn out, and slice. A team that lays them in the grandmother's order produces a cake; a team that bakes before beating produces a warm omelette with ambitions. The finding of round one is small and decisive. With friendly ordering, one sequence is enough, and a player who can say why the oven card must precede the mixing cards can predict every later round. Teams that noticed two cards could swap safely, greasing the tin and heating the oven, had accidentally discovered independent commands, which the scoring rewarded and the class could see.\n\nRound two compresses repetition. The literal version adds flour in eight separate spoonful cards, alternating with four splashes of milk, then folds the batter twenty times in four sets of five strokes. Written out longhand, that is twenty-four cards doing the work of three sentences. The compressed version reads: repeat eight times, add one spoonful of flour and fold twice; then repeat four times, fold five strokes and rest the spoon. The evidence of the round is that a loop is not a shortcut for the lazy. It is the certain behaviour of a counted instruction made visible, with a counter that starts at zero, rises by one, and stops at a stated limit [5][7]. A procedure tested only with a single spoonful would pass every friendly reading while leaving the real batter unmixed, which is why testing only the first repetition is a way of not testing at all. The same compression returns in every later program, from drawing squares to greeting names, which is why twenty folds are worth a whole round.\n\nRound three removes preconditions. A card orders the batter into the oven, but the oven card was never played, so the literal cook stands holding a full tin in front of a cold box while the baking powder spends its gas in the bowl [14]. The next cards repeat the injury in other costumes: batter poured into an ungreased tin sticks fast, and eggs beaten straight from the refrigerator refuse to foam as the recipe promised. The trace is a lesson in readiness. Three failures that look like bad luck are in fact one failure wearing three aprons, namely a command executed before its precondition held. The most instructive card is the cold oven, because the command itself was perfectly written and perfectly timed in the sequence, yet wrong in the world. That card is the lesson: correctness is a relation between a command and a state, not a property of the command alone [6][22], and any student who can defend pausing there owns the idea of a precondition.\n\nRound four installs the toothpick. The card no longer says bake for thirty-five minutes and stop; it says bake for thirty minutes, test the centre, and while the toothpick comes out wet, bake five more minutes and test again. The first test card shows wet crumbs, so the loop body runs once and the counter of extra bakings rises to one. The second test card shows a clean toothpick, so the condition fails, the loop ends, and the cake cools. The results show three ideas arriving together: a condition can end what a clock cannot guarantee, a repetition needs an observation rather than a hope, and the same five minutes is correct after a wet test and wrong after a clean one. A recipe game that only bakes by the clock would hide all three, which is why the doneness test belongs in the core session rather than in an extension for fast finishers. Ovens differ, tins differ, and altitude differs; the toothpick is the procedure's honest sensor, and naming it turns \"until done\" from an adverb into an algorithm [14][15].\n\nRound five hands the surviving procedure to rival teams. One rival card doubles the recipe for a school fair and asks which numbers scale: six eggs, sixteen spoonfuls, two tins, but still one oven temperature and one toothpick test, so the class must separate quantities that multiply from conditions that merely repeat. Another rival card swaps the salt and sugar bowls, and the team must argue whether the procedure should include a checking command, taste or label, before the irreversible stir. A final rival card whisks the eggs \"until stiff\" with no test and no limit, and the literal cook, obedient and tireless, is still whisking when the round ends. The finding of round five is that procedures need governance: who may change a quantity, who owns the labels, and who may declare the eggs stiff are social rules before they are commands. That governance is exactly what larger systems formalise as validation, review, and acceptance tests.\n\nThree wider lessons follow from the traces. First, a state that stays visible is a state that can be argued about. The bowl-state strip on the table did the work that a trace table does for professionals, showing the batter after every card, and the argument about the cold oven happened because everyone could see which cards had never been played [9][10]. Second, prediction converts feedback into learning. An executed state that merely confirms a guess teaches little, while an executed state that contradicts a written prediction teaches the precise point of difference, which aligns with the evidence that game feedback works best when it arrives at the moment of need [17][20]. Third, the humble cake procedure is a gateway algorithmic structure. Drawing programs, greeting lists, and sorting routines all begin as answers to the questions this game asks: what order, how many times, what must already be true, and what observation ends the repetition? A student who has defended those answers for a sponge cake has a vocabulary for every procedure that follows [11][22].\n\nLimits must be stated as plainly as findings. This is a theoretical design analysis, not a classroom trial, so no claim is made that scores rise or that misconceptions fall by any measured amount. The traces prove that the game is internally consistent and that its cake behaves as promised; they do not prove that children learn faster with it than with a well-taught direct lesson. The kitchen setting, for all its warmth, also hides real complications: humidity, flour brands, ovens that lie about their temperature, and cooks whose folding hand is gentler than any card can say. Each complication is a possible later round, but adding them now would blur the single idea of a procedure honestly followed. Finally, the paper version cannot show taste honestly, the case where a technically correct cake is simply not the cake anyone wanted. That surprise deserves a real slice, a shared table, and its own lesson, and the present design says so rather than faking it with cards.\n\nWhat remains unknown should be named. This article does not measure how any real class writes its first procedure, how recipe vocabularies vary across homes and languages, or how prediction quality changes across ages and prior cooking experience. Those questions require consented classroom data, local food vocabularies, and evaluation separated by setting and prior experience [11][21]. Until such evidence exists for a given setting, the respectful course is clear. Keep the batter state visible, count every repetition, predict before executing, and admit uncertainty. Precision in a procedure lives in the commands that respect their stated limits, so teaching that hides the counter to spare an argument hides exactly what beginners came to learn."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this article was to examine a cake recipe game in which a familiar recipe is rewritten, card by card, as a sequence of commands with counted repetitions. The approach was a structured theoretical design analysis, with rules, rounds, scoring, and exact batter traces checked against research on algorithms, programming education, food science, and game-based learning. The results show that one visible bowl-state strip can teach order, repetition, precondition, and termination, provided that prediction comes before execution and endless loops are taxed. The evidence of the five rounds is that a procedure becomes discussable when the batter state stays on the table and every command must state its promise in one sentence.\n\nThe contribution is a reusable model rather than a single lesson. Any beginner procedure can be taught the same way: state the commands in words, label the state after each one, predict the next state, and let rivals try to break the procedure fairly. A drawing program, a greeting list, or a sorting routine each changes the answers, but the questions survive, and the questions are the transferable part. Teachers can run the game with printed cards tomorrow, adapt the recipe to their own kitchen, and keep the scoring that rewards stating the command over waving the spoon.\n\nThe conclusion is therefore modest and firm. Twelve folds should mean twelve folds, in a kitchen or in a program, and beginners deserve a game where that principle is visible, countable, and worth points. A procedure that orders openly, counts its repetitions, checks its preconditions, and stops when its test says stop is a small machine for trust: what was promised to the cook at the first card is what the cake delivers, until someone with the right to change the recipe says otherwise, out loud, and the bowl-state strip shows the change. Teaching that trust early gives every later algorithm a foundation that syntax alone cannot provide.\n\nThere is also a quieter reason to begin with a cake. Every student already knows what it feels like when an instruction cannot make up its mind, because every kitchen has heard the words \"bake until done\" from someone who could not say how they knew. That shared experience means the teacher never has to manufacture motivation for termination, only to give it a name, a counter, and a score. Sequence, repetition, precondition, and test stop being vocabulary to memorise and become answers to a problem the class has lived. When the same students later meet a loop that must not run forever, or a command that must wait for its world to be ready, the twelve counted folds will still be there in their minds, with the toothpick coming out clean.\n\nThe objective, the approach, and the results therefore meet in one small habit worth keeping. Before trusting any procedure, ask in what order its commands run, how many times each repetition repeats, what must already be true, and what observation makes it stop. A team that can answer those four questions for a cake can answer them for the next procedure too, and that transfer, from one grandmother's card to every honest algorithm afterwards, is the contribution this game was built to make."
+    }
+  ],
+  "declarations": {
+    "ethics": "No human participants, animals or personal data were involved in this article.",
+    "funding": "No external funding was received for this article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All sources used are cited in the reference list and are publicly available.",
+    "author_contributions": "The author conceived, wrote and revised the article.",
+    "license": "CC BY 4.0"
+  },
+  "references": [
+    {
+      "authors": "Wing, J. M.",
+      "year": 2006,
+      "title": "Computational Thinking",
+      "source": "Communications of the ACM",
+      "doi": "10.1145/1118178.1118215",
+      "database": "acm",
+      "source_site": "https://dl.acm.org/"
+    },
+    {
+      "authors": "Papert, S.",
+      "year": 1980,
+      "title": "Mindstorms: Children, Computers, and Powerful Ideas",
+      "source": "Basic Books",
+      "url": "https://www.basicbooks.com/",
+      "database": "Basic Books",
+      "source_site": "https://www.basicbooks.com/"
+    },
+    {
+      "authors": "Robins, A.; Rountree, J.; Rountree, N.",
+      "year": 2003,
+      "title": "Learning and Teaching Programming: A Review and Discussion",
+      "source": "Computer Science Education",
+      "doi": "10.1076/csed.13.2.137.14200",
+      "database": "taylor francis",
+      "source_site": "https://www.tandfonline.com/"
+    },
+    {
+      "authors": "Brasil, Ministerio da Educacao",
+      "year": 2018,
+      "title": "Base Nacional Comum Curricular",
+      "source": "Ministerio da Educacao",
+      "url": "http://basenacionalcomum.mec.gov.br/",
+      "database": "MEC",
+      "source_site": "http://basenacionalcomum.mec.gov.br/"
+    },
+    {
+      "authors": "Knuth, D. E.",
+      "year": 1997,
+      "title": "The Art of Computer Programming, Volume 1: Fundamental Algorithms",
+      "source": "Addison-Wesley",
+      "url": "https://www.pearson.com/",
+      "database": "Pearson",
+      "source_site": "https://www.pearson.com/"
+    },
+    {
+      "authors": "Felleisen, M.; Findler, R. B.; Flatt, M.; Krishnamurthi, S.",
+      "year": 2018,
+      "title": "How to Design Programs: An Introduction to Programming and Computing",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/",
+      "database": "MIT Press",
+      "source_site": "https://mitpress.mit.edu/"
+    },
+    {
+      "authors": "Python Software Foundation",
+      "year": 2024,
+      "title": "More Control Flow Tools",
+      "source": "The Python Tutorial",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html",
+      "database": "Python Software Foundation",
+      "source_site": "https://docs.python.org/3/tutorial/controlflow.html"
+    },
+    {
+      "authors": "Kelleher, C.; Pausch, R.",
+      "year": 2005,
+      "title": "Lowering the Barriers to Programming: A Taxonomy of Programming Environments and Languages for Novice Programmers",
+      "source": "ACM Computing Surveys",
+      "doi": "10.1145/1089733.1089734",
+      "database": "acm",
+      "source_site": "https://dl.acm.org/"
+    },
+    {
+      "authors": "Maloney, J.; Resnick, M.; Rusk, N.; Silverman, B.; Eastmond, E.",
+      "year": 2010,
+      "title": "The Scratch Programming Language and Environment",
+      "source": "ACM Transactions on Computing Education",
+      "doi": "10.1145/1868358.1868363",
+      "database": "acm",
+      "source_site": "https://dl.acm.org/"
+    },
+    {
+      "authors": "Brennan, K.; Resnick, M.",
+      "year": 2012,
+      "title": "New Frameworks for Studying and Assessing the Development of Computational Thinking",
+      "source": "Proceedings of the 2012 Annual Meeting of the American Educational Research Association",
+      "url": "https://www.aera.net/",
+      "database": "AERA",
+      "source_site": "https://www.aera.net/"
+    },
+    {
+      "authors": "Grover, S.; Pea, R.",
+      "year": 2013,
+      "title": "Computational Thinking in K-12: A Review of the State of the Field",
+      "source": "Educational Researcher",
+      "doi": "10.3102/0013189X12463051",
+      "database": "sage",
+      "source_site": "https://journals.sagepub.com/"
+    },
+    {
+      "authors": "Denning, P. J.; Tedre, M.",
+      "year": 2019,
+      "title": "Computational Thinking",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/",
+      "database": "MIT Press",
+      "source_site": "https://mitpress.mit.edu/"
+    },
+    {
+      "authors": "Kafai, Y. B.; Burke, Q.",
+      "year": 2014,
+      "title": "Connected Code: Why Children Need to Learn Programming",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/",
+      "database": "MIT Press",
+      "source_site": "https://mitpress.mit.edu/"
+    },
+    {
+      "authors": "McGee, H.",
+      "year": 2004,
+      "title": "On Food and Cooking: The Science and Lore of the Kitchen",
+      "source": "Scribner",
+      "url": "https://www.simonandschuster.com/",
+      "database": "Simon and Schuster",
+      "source_site": "https://www.simonandschuster.com/"
+    },
+    {
+      "authors": "This, H.",
+      "year": 2006,
+      "title": "Molecular Gastronomy: Exploring the Science of Flavor",
+      "source": "Columbia University Press",
+      "url": "https://cup.columbia.edu/",
+      "database": "Columbia University Press",
+      "source_site": "https://cup.columbia.edu/"
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "year": 2004,
+      "title": "Rules of Play: Game Design Fundamentals",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "database": "MIT Press",
+      "source_site": "https://mitpress.mit.edu/9780262240451/rules-of-play/"
+    },
+    {
+      "authors": "Gee, J. P.",
+      "year": 2003,
+      "title": "What Video Games Have to Teach Us About Learning and Literacy",
+      "source": "Palgrave Macmillan",
+      "url": "https://link.springer.com/book/9781403961695",
+      "database": "springer",
+      "source_site": "https://link.springer.com/book/9781403961695"
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "year": 2004,
+      "title": "MDA: A Formal Approach to Game Design and Game Research",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "url": "https://aaai.org/",
+      "database": "AAAI",
+      "source_site": "https://aaai.org/"
+    },
+    {
+      "authors": "Schell, J.",
+      "year": 2019,
+      "title": "The Art of Game Design: A Book of Lenses",
+      "source": "CRC Press",
+      "url": "https://www.routledge.com/",
+      "database": "Routledge",
+      "source_site": "https://www.routledge.com/"
+    },
+    {
+      "authors": "Clark, D. B.; Tanner-Smith, E. E.; Killingsworth, S. S.",
+      "year": 2016,
+      "title": "Digital Games, Design, and Learning: A Systematic Review and Meta-Analysis",
+      "source": "Review of Educational Research",
+      "doi": "10.3102/0034654315582065",
+      "database": "sage",
+      "source_site": "https://journals.sagepub.com/"
+    },
+    {
+      "authors": "Wouters, P.; van Nimwegen, C.; van Oostendorp, H.; van der Spek, E. D.",
+      "year": 2013,
+      "title": "A Meta-Analysis of the Cognitive and Motivational Effects of Serious Games",
+      "source": "Journal of Educational Psychology",
+      "doi": "10.1037/a0031311",
+      "database": "American Psychological Association",
+      "source_site": "https://www.apa.org/"
+    },
+    {
+      "authors": "Abelson, H.; Sussman, G. J.",
+      "year": 1996,
+      "title": "Structure and Interpretation of Computer Programs",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/",
+      "database": "MIT Press",
+      "source_site": "https://mitpress.mit.edu/"
+    }
+  ],
+  "tables": [
+    {
+      "caption": "Five rounds of the cake recipe game: commands played, exact batter state afterwards, and the rule that decides it.",
+      "source": "Exact hand traces from the command cards designed and analysed in this article.",
+      "rows": [
+        [
+          "Round",
+          "Commands played",
+          "Batter state afterwards",
+          "Rule that decides it"
+        ],
+        [
+          "1",
+          "Twelve shuffled cards laid in order",
+          "Cake only if oven and beating precede baking",
+          "A list names ingredients; a procedure commits to order"
+        ],
+        [
+          "2",
+          "Eight spoonfuls, four milk splashes, twenty folds",
+          "Counted loops replace twenty-four longhand cards",
+          "Repetition needs a counter, a limit, and a stop"
+        ],
+        [
+          "3",
+          "Cold oven, ungreased tin, refrigerated eggs",
+          "Gas spent, cake stuck, foam refused",
+          "A command is correct only when its precondition holds"
+        ],
+        [
+          "4",
+          "Bake 30 minutes, toothpick wet, bake 5 more, toothpick clean",
+          "Loop runs once, then ends on the test",
+          "A condition, not a clock, terminates the baking"
+        ],
+        [
+          "5",
+          "Doubled recipe, swapped salt bowl, endless whisk",
+          "Quantities scale, checks are added, whisk never stops",
+          "Governance decides who may change the procedure"
+        ]
+      ]
+    }
+  ],
+  "equations": [
+    "Counted loop: repeat 8 times, add one spoonful of flour and fold twice, with the counter rising from 0 to 8 and stopping at the stated limit",
+    "Termination test: bake 30 minutes, then while the toothpick comes out wet, bake 5 more minutes and test again; a clean toothpick ends the loop",
+    "Round score: 1 point for stating the batter state, 2 for naming a precondition first, 2 for the exact predicted state, 2 for the termination prediction, 1 for explaining the state, minus 2 per repetition left without a stopping rule"
+  ]
+}

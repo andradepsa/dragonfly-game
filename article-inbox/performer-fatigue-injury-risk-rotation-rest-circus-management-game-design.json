@@ -1,0 +1,305 @@
+{
+  "abstract": "Objective: This article examines how a circus management game should model performer fatigue and injury risk, where accumulated load, cast rotation, rest days, understudies and physiotherapy interact across a touring season. Method: An original Monte Carlo simulation with fixed seed 20261225 compared five policies over 1,000 twelve-week seasons of 72 shows each, every show requiring 12 performers: a fixed cast of 12 with no rotation, simple rotation across 16 artists, a weekly cap of four shows per artist, fatigue monitoring with a rest threshold of 60 plus physiotherapy, and an expanded roster of 20 with understudies. Results: The fixed cast collapsed, with 15.04 time-loss injuries per season, 60.26 understaffed shows, show quality of 61.8 and profit of 692,269 currency units. Simple rotation reached 954,141 with 4.59 injuries. The weekly load cap produced the fewest injuries, 0.93, the lowest mean fatigue, 27.1, and the highest profit, 995,409. Fatigue monitoring reached 977,401 with 1.84 injuries, while the expanded understudy roster gave the best quality, 85.3, and no understaffed shows but lower profit, 950,220, after wages. Conclusion: Games should model fatigue as accumulated state with a steep injury curve, offer load caps and rotation as first-class tools, price understudy depth against profit, and reward prevention over treatment.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Performer fatigue, injury risk, rotation and rest in circus management games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the cast-policy simulation, analysed the five fatigue-management policies and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given.",
+    "ethics": "No human participants, animals or personal data were involved in this study.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Fatigue update: F(next) = clamp(F + load - recovery, 0, 100), with show load uniform between 12.5 and 17.5 points, multiplied by 1.15 for stars, and overnight recovery of 6 points.",
+    "Recovery: a rested artist recovers 15 fatigue points on a show day (18 with physiotherapy); the weekly dark day recovers 26 points for the whole company (32 with physiotherapy).",
+    "Injury risk per show: p = fragility x (0.001 + 0.000008 x max(0, F - 45)^2 + 0.012 if F > 85), so risk bends sharply upward above fatigue 45.",
+    "Effective contribution: skill - 0.05F - 0.22 x max(0, F - 35); show quality is the lineup mean minus 4 points per performer missing below twelve.",
+    "Revenue per show: 11,000 + 55 x quality + 300 per star performing - 2,500 if the ring is understaffed.",
+    "Season profit: revenue - 850 per artist per week in wages - 1,200 per week for physiotherapy where present - 8,000 per time-loss injury, summed over 72 shows."
+  ],
+  "keywords": [
+    "circus management games",
+    "performer fatigue",
+    "injury risk",
+    "cast rotation and understudies",
+    "workload management"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T16:50:00Z",
+  "references": [
+    {
+      "authors": "Shrier, I.; Meeuwisse, W. H.; Matheson, G. O.; Wingfield, K.; Steele, R. J.; Prince, F.; Hanley, J.; Montanaro, M.",
+      "database": "sage",
+      "source": "American Journal of Sports Medicine",
+      "source_site": "journals.sagepub.com",
+      "title": "Injury patterns and injury rates in the circus arts: an analysis of 5 years of data from Cirque du Soleil",
+      "url": "https://doi.org/10.1177/0363546508330388",
+      "year": 2009
+    },
+    {
+      "authors": "Long, A. S.; Ambegaonkar, J. P.; Fahringer, P. M.",
+      "database": "pubmed",
+      "source": "Medical Problems of Performing Artists",
+      "source_site": "pubmed.ncbi.nlm.nih.gov",
+      "title": "Musculoskeletal injury profile of circus artists: a systematic review of the literature",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28282479/",
+      "year": 2017
+    },
+    {
+      "authors": "Greenspan, S.; et al.",
+      "database": "bmj",
+      "source": "BMJ Open Sport and Exercise Medicine",
+      "source_site": "bmjopensem.bmj.com",
+      "title": "Untangling risk factors including discipline-specific exposure for injuries in preprofessional and professional circus artists in the USA",
+      "url": "https://doi.org/10.1136/bmjsem-2023-001551",
+      "year": 2023
+    },
+    {
+      "authors": "Shrier, I.; Mattiello, R.; Caron, M.; Verhagen, E.; Steele, R. J.",
+      "database": "wolters kluwer",
+      "source": "Clinical Journal of Sport Medicine",
+      "source_site": "journals.lww.com",
+      "title": "Observed injury rates did not follow theoretically predicted injury risk patterns in professional human circus artists",
+      "url": "https://doi.org/10.1097/JSM.0000000000001045",
+      "year": 2022
+    },
+    {
+      "authors": "Gabbett, T. J.",
+      "database": "bmj",
+      "source": "British Journal of Sports Medicine",
+      "source_site": "bjsm.bmj.com",
+      "title": "The training-injury prevention paradox: should athletes be training smarter and harder?",
+      "url": "https://doi.org/10.1136/bjsports-2015-095788",
+      "year": 2016
+    },
+    {
+      "authors": "Soligard, T.; et al.",
+      "database": "bmj",
+      "source": "British Journal of Sports Medicine",
+      "source_site": "bjsm.bmj.com",
+      "title": "How much is too much? (Part 1) International Olympic Committee consensus statement on load in sport and risk of injury",
+      "url": "https://doi.org/10.1136/bjsports-2016-096581",
+      "year": 2016
+    },
+    {
+      "authors": "Halson, S. L.",
+      "database": "springer",
+      "source": "Sports Medicine",
+      "source_site": "link.springer.com",
+      "title": "Monitoring training load to understand fatigue in athletes",
+      "url": "https://doi.org/10.1007/s40279-014-0253-z",
+      "year": 2014
+    },
+    {
+      "authors": "Kellmann, M.; et al.",
+      "database": "human kinetics",
+      "source": "International Journal of Sports Physiology and Performance",
+      "source_site": "journals.humankinetics.com",
+      "title": "Recovery and performance in sport: consensus statement",
+      "url": "https://doi.org/10.1123/ijspp.2017-0759",
+      "year": 2018
+    },
+    {
+      "authors": "Russell, J. A.",
+      "database": "dove medical press",
+      "source": "Open Access Journal of Sports Medicine",
+      "source_site": "dovepress.com",
+      "title": "Preventing dance injuries: current perspectives",
+      "url": "https://doi.org/10.2147/OAJSM.S36529",
+      "year": 2013
+    },
+    {
+      "authors": "Allen, N.; Nevill, A.; Brooks, J.; Koutedakis, Y.; Wyon, M.",
+      "database": "jospt",
+      "source": "Journal of Orthopaedic and Sports Physical Therapy",
+      "source_site": "jospt.org",
+      "title": "Ballet injuries: injury incidence and severity over 1 year",
+      "url": "https://doi.org/10.2519/jospt.2012.3893",
+      "year": 2012
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "routledge.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://doi.org/10.1201/9780429275217",
+      "year": 2019
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A circus management game usually begins with a tent, a ring and a promise. The player books a town, raises the big top, hires a juggler, a clown and an aerialist, sets the ticket price and watches the seats fill. Performers in that familiar loop are assets with a skill number, a wage and perhaps a morale bar. They perform on Monday, they perform on Saturday, and unless the script forces a dramatic accident, they perform forever. Anyone who has watched a real troupe load out at midnight and raise the tent again at dawn knows that this is the one thing circus artists cannot do. The body that catches a partner on the flying trapeze on Friday night is the same body that must catch her again on Saturday, with shoulders that remember every catch, wrists that remember every handstand and a nervous system that has slept in a moving caravan between the two. The scarcest resource in a circus is not canvas, diesel or ticket demand. It is recoverable human tissue, and it depletes on a schedule the audience never sees.\n\nThat depletion contains a complete management problem, and it is one that management games rarely model. The novel contribution of this article is a new framework that treats accumulated performer fatigue, not act quality or ticket pricing, as the core management decision of a circus game. Every show deposits load into specific bodies. Rest, rotation, understudies and physiotherapy withdraw that load at different rates and different prices. Injury risk does not rise politely in proportion to effort; it stays low while performers are fresh, then climbs steeply once fatigue passes a threshold, which is why a troupe can look invincible for a month and then lose three artists in a week. The epidemiology of professional circus supports exactly this picture of frequent minor problems and rarer serious ones: five years of Cirque du Soleil data recorded a show injury rate of 9.7 per 1,000 artist performances, with most injuries minor but acrobats carrying the highest risk of long absences [1]. A systematic review of circus injury studies likewise found rates of roughly 7 to 9 injuries per 1,000 exposures, concentrated in the spine, ankle and soft tissues [2]. A game that ignores this structure teaches the player that artists are interchangeable machines. A game that models it teaches scheduling, succession and care.\n\nThis article asks how a circus management game should represent performer fatigue, injury risk, cast rotation, rest days, understudies and physiotherapy so that protecting artists becomes a genuine strategic choice rather than decoration or a random punishment. The obvious implementations are both bad. At one extreme, a fixed cast that performs every show with no fatigue system turns hiring into a one-time optimisation: buy the twelve best artists the budget allows and never think about their bodies again. At the other extreme, a random injury dice roll after every show punishes the player for events no decision could have prevented, and the rational response is to save-scum or to stop caring. Real troupes live between those poles. They rotate acts, build understudies for every aerial number, schedule dark days, watch for the small pains that precede big ones, and accept that resting a star tonight is cheaper than losing her for a month. A good game should reproduce that rhythm of protection.\n\nThe design proposed here therefore treats each performer as a body with a fatigue state that rises with every show, falls with rest, and converts into injury probability through a curve that steepens sharply at high fatigue. The player chooses a roster size, decides who performs and who rests, sets a weekly load cap or a fatigue threshold, hires understudies who may be less brilliant but are fresh, and buys physiotherapy that speeds recovery. Each policy trades wages and star power against show quality, injury counts, lost performances and the humiliation of an understaffed ring. Because fatigue accumulates quietly and injury arrives suddenly, no policy is free, and because artists differ in skill and fragility, no policy is certain. The interesting decision is not which twelve artists are best. It is how much brilliance the player is willing to bench tonight in order to still have a company in week ten.\n\nTo compare those policies without pretending that a game model is a medical instrument, the article uses an original Monte Carlo simulation of one thousand twelve-week seasons. Each season contains six shows a week, seventy-two shows in total, and every show needs twelve performers in the ring. Artists carry a skill rating, an individual fragility multiplier and a fatigue score from zero to one hundred. Performing adds load, resting removes it, stars carry heavier acts, and injury probability per show grows with the square of fatigue above a threshold. Five management policies are run under the same ticket prices and wages: a fixed cast of twelve with no rotation, simple rotation across sixteen artists, a weekly cap of four shows per artist, fatigue monitoring with a rest threshold and physiotherapy, and an expanded roster of twenty with understudies. The results are read as design evidence rather than as medical or financial forecasts: they show which levers create meaningful separation between strategies, which costs are too small to matter, and where a game should place its thresholds, warnings and rewards.\n\nThree findings shape the argument. First, a fixed cast does not merely underperform; it collapses, because injuries remove artists who have no replacements and the survivors absorb even more load. Second, a simple weekly load cap, the cheapest rule to explain and to implement, protects artists better than a fatigue-monitoring threshold set too permissively, because the cap prevents accumulation instead of reacting to it. Third, an expanded roster of understudies produces the best shows and never leaves the ring understaffed, but its wage bill makes it the least profitable of the protective policies. That last result is the most useful for game design, because it creates a real choice between safety, quality and profit instead of a single correct answer. The sections that follow develop the injury and workload background, state the simulation in reproducible detail, and translate the numbers into mechanics, interface cues, difficulty settings and failure states for a circus management game."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Circus performance is athletic work performed as art, and its injury profile reflects both halves of that description. The large Cirque du Soleil cohort remains the reference point: 1,376 artists sustained 18,336 show- or training-related injuries over five years, most of them minor, with a show injury rate of 9.7 per 1,000 artist performances and acrobats showing the highest rate of injuries causing more than fifteen missed performances [1]. Two features of that picture matter for game design. The first is frequency: minor problems are not rare accidents but a routine cost of the work, so a game in which injury is a once-a-season event understates the background level of damage. The second is concentration: risk is not spread evenly across the company, because aerial and acrobatic acts load shoulders, spines, wrists and ankles in ways that clowning or juggling do not. A systematic review of the circus literature reached compatible conclusions, reporting injury rates between 7.37 and 9.27 per 1,000 artist exposures, with the spine and ankle most frequently injured and most injuries involving soft tissue [2]. For a game, that suggests act-specific load: an aerialist should accumulate fatigue faster, and in different body systems, than a ground act of similar billing.\n\nMore recent work complicates any simple ranking of dangerous acts, which is itself a useful design lesson. A prospective study of pre-professional and professional circus artists in the United States found the highest injury rates in aerial work combined with ground elements, at 5.93 per 1,000 exposures, and in aerial work alone at 4.26, while also showing that intrinsic factors such as age and health history modified risk [3]. A decade of data from a professional company similarly found that observed injury rates did not follow the theoretical risk classification that coaches and therapists had predicted across physical stressors, acrobatic complexity, qualifications and residual risk [4]. In other words, even experts cannot perfectly rank who will break. A game should honour that uncertainty. Performers can carry hidden or partly visible fragility, acts can carry different load profiles, and the player's monitoring tools can be informative without being prophetic. If the interface ever displays an exact injury probability, the decision degenerates into arithmetic; if it displays fatigue bands, recent load and warning signs, the decision remains judgement.\n\nThe mechanism connecting schedule to injury is workload, and sports medicine has spent a decade refining how load should be counted. The training-injury prevention paradox holds that appropriately high chronic workloads can protect athletes, while rapid spikes in acute load raise injury risk, so the problem is not work itself but badly distributed work [5]. The International Olympic Committee consensus statement on load in sport similarly warns that both excessive and insufficient loading, and especially abrupt changes, are associated with injury and illness [6]. Circus schedules are almost designed to violate these principles. A touring company may perform six or seven shows a week, travel overnight, rehearse new acts in the morning and repeat the same maximal catches, lifts and landings nightly, because the audience has paid to see the trick that nearly fails. There is no opponent to rotate against and no off-season inside a tour. The load is monotonous as well as high, and monotony matters: the same tendon, loaded the same way, without variation or recovery, is the classic recipe for overuse injury. A game model can capture this with a single fatigue state per performer, provided the state rises with shows, falls with rest, and punishes concentration of shows in the same bodies.\n\nFatigue is the bridge between load and injury, and it must be modelled as a state with memory rather than as a daily coin flip. Monitoring research in elite sport treats fatigue as the product of accumulated training stress, inadequate recovery, sleep disruption and psychological strain, detectable through performance decrements and subjective markers before it becomes injury [7]. Recovery science adds that rest is not merely the absence of work: sleep, nutrition, physiotherapy and psychological detachment each contribute, and recovery debt compounds when they are skipped [8]. Dance medicine, the closest cousin of circus medicine, shows the same pattern in another aesthetic discipline. Reviews of dance injury prevention emphasise workload management, screening and early treatment of minor complaints [9], and a year-long study of a professional ballet company found high injury incidence with many problems managed while dancers continued to perform [10]. That last detail is crucial for a game. Artists rarely move cleanly from healthy to injured. They pass through a zone of performing hurt, at reduced quality, compensating with other muscles and raising the risk of a worse injury. A fatigue score that first erodes show quality and only later produces time-loss injury reproduces that zone and gives the player something to observe and act on.\n\nRotation and understudies are the troupe's structural answer, and they work by spreading a fixed total load across more bodies. The arithmetic is unforgiving in both directions. A season of seventy-two shows needing twelve performers each demands 864 performer-shows. Spread across twelve artists, that is seventy-two shows each, every show, with no cover for illness or injury. Spread across sixteen, it averages fifty-four each, and across twenty, about forty-three. But averages conceal the managerial problem, because the load is not fungible. A star aerialist cannot be replaced by a spare juggler; an understudy must have rehearsed the specific act, with the specific partner, at performance height. Real companies therefore build redundancy act by act, and the understudy is usually slightly less spectacular than the principal, which is why resting the star costs ticket appeal tonight. Games should preserve that asymmetry. If understudies are identical clones, rotation is free and the decision vanishes. If they are noticeably weaker, every rest day is a visible trade between tonight's applause and next month's availability, which is exactly the trade real artistic directors describe.\n\nRest days and physiotherapy operate on the recovery side of the ledger, and they differ in a way games can exploit. A dark day, with no show, recovers the whole company at once but earns nothing, so its cost is obvious and its benefit diffuse. Bench rest for an individual artist recovers one body while the show continues, but requires roster depth. Physiotherapy, sports massage, strength conditioning and medical screening accelerate recovery and catch minor problems early; in the Cirque du Soleil data most injuries required few treatments and caused at most one missed performance, which is what an embedded therapy team buys [1]. In game terms, physiotherapy is a purchasable recovery rate and an early-warning system, while rest is a scheduling decision. Both should show diminishing returns. The first rest day after a hard week restores a great deal; the fourth consecutive day adds little fitness and may cost sharpness. Likewise, a physio room cannot out-treat a schedule that reloads the same shoulder every night. The simulation below encodes that hierarchy by letting physiotherapy improve recovery rates modestly while leaving load policy as the dominant lever.\n\nGame design theory explains why these mechanics belong in the core loop rather than in a medical minigame. In rules-based accounts of play, a meaningful choice is one whose consequences are visible, delayed and attributable to the player [11]. Resting an aerialist is precisely that: the cost is immediate and visible in tonight's weaker act, the benefit is delayed and probabilistic, and when the rested artist is still performing in week eleven while a rival's star is in a sling, the player understands why. Lens-based design practice adds that systems should be tuned by watching the experience they produce, not only the arithmetic [12]. A fatigue system tuned too harshly produces a hospital simulator in which the player benches everyone and the show never sparkles. Tuned too softly, it produces the immortal cast the genre already has. The target experience is stewardship: the player should feel responsible for specific bodies, learn which artists are fragile, protect a favourite through a hard tour leg, and occasionally gamble on a tired star for a sold-out Saturday, knowing exactly what the gamble risks. That feeling cannot be scripted. It emerges when load, recovery, quality and injury are coupled tightly enough that every scheduling decision echoes for weeks."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation is an original Monte Carlo model written for this article and run in Python with a fixed seed, 20261225, so that the reported numbers can be reproduced from the parameters stated here. The protocol follows a clear procedure: define the sample of simulated seasons, state the selection criteria for policies, generate the data step by step, and compare outcomes through a common analysis. This method is a design model informed by circus injury epidemiology [1][2] and workload research [5][6], not a substitute for medical measurement. It simulates one thousand independent twelve-week seasons under each of five cast-management policies, holding ticket prices, wages and show demand constant across policies. Each season contains six shows per week and one dark rest day, seventy-two shows in total, and every show requires twelve performers in the ring. The weekly structure is a deliberate simplification. It gives fatigue somewhere to accumulate, gives rest a natural rhythm, and avoids modelling travel, rehearsal and individual acts, which would add many parameters without changing the load-management question. A full game would place these weeks inside a tour with towns, weather, animal acts and pricing; here the company is isolated so that the effect of fatigue policy can be seen cleanly.\n\nEach performer is described by three attributes drawn at the start of a season. Skill is drawn uniformly between 72 and 96 and represents act quality when fresh. Fragility is drawn uniformly between 0.7 and 1.4 and multiplies injury probability, representing the individual differences in tissue tolerance, injury history and technique that epidemiology consistently finds [3][4]. Fatigue begins between 0 and 15 on a scale from 0 to 100. The three most skilful artists are designated stars: their acts are heavier, so their load per show is multiplied by 1.15, and each star in the lineup adds a box-office premium, because audiences pay to see named artists. That coupling is deliberate. The performers the player most wants in the ring are precisely the performers whose bodies are being spent fastest, which is the central tension of real casting.\n\nFatigue dynamics are kept transparent. Performing in a show adds load drawn uniformly between 12.5 and 17.5 points, multiplied by 1.15 for stars, and overnight recovery then removes 6 points, so a show day nets roughly 9 points of fatigue for an ordinary artist and about 11 for a star. An available artist who is rested on a show day recovers 15 points, or 18 with a physiotherapy programme. On the weekly dark day the whole company recovers 26 points, or 32 with physiotherapy. An injured artist recovers 10 points of fatigue per day while absent. Fatigue is bounded between 0 and 100. These numbers encode the hierarchy described in the background literature: rest is the main recovery mechanism, physiotherapy accelerates it modestly, and no recovery rate can compensate for performing every night [7][8]. A fixed-cast artist therefore gains about 54 points of fatigue in a six-show week and sheds only 26 on the dark day, so fatigue ratchets upward week after week until injury intervenes. That ratchet, not any single show, is the engine of the results.\n\nInjury is modelled as a time-loss event, meaning an injury serious enough to remove the artist from performance, rather than the far more frequent minor complaints recorded in medical-attention data [1]. After each show, a performer's injury probability is the fragility multiplier times a base rate of 0.001, plus 0.000008 times the square of fatigue above 45, plus a further 0.012 if fatigue exceeds 85. At fatigue 45 the probability is about one in a thousand per show. At fatigue 65 it is roughly four in a thousand. At fatigue 85 it exceeds two percent per show, and near the ceiling of 100 it approaches four percent, so an exhausted artist performing nightly is likely to break within a month. The quadratic form is the model's central assumption and it follows the workload literature: risk is modest inside a managed range and rises steeply once load outruns recovery [5][6]. An injured artist is absent for a duration drawn uniformly between 7 and 28 days, representing the mixture of strains, sprains and overuse problems that dominate circus injury profiles [2]. Each injury also carries a direct cost of 8,000 currency units for treatment, replacement rehearsal and administration, separate from the shows the artist misses.\n\nShow quality and revenue translate bodies into money. A performer's effective contribution is skill minus 0.05 times fatigue, minus a further 0.22 times fatigue above 35, so tired artists first lose polish and then lose precision, the performing-hurt zone described in dance medicine [9][10]. Show quality is the mean contribution of the lineup, minus 4 points for each performer missing below the required twelve. Revenue per show is 11,000 currency units plus 55 per quality point, plus 300 for each star performing, minus a 2,500 penalty if the ring is understaffed. Artists cost 850 per week in wages. A physiotherapy programme, where a policy includes one, costs 1,200 per week. Profit is revenue minus wages, physiotherapy and injury costs over the season; tent, travel and other fixed costs are excluded because they do not differ between policies. The absolute currency values are illustrative. What matters is the relative price of a roster place, a star appearance, an injury and a quality point, because those ratios decide which policy wins.\n\nThe five policies differ only in roster size and selection rule. The first, fixed cast, employs exactly twelve artists and performs whoever is available, with no rotation; it represents a troupe that trusts its opening-night company. The second, simple rotation, employs sixteen and rests the artists who have performed most often that week, rotating by count alone without looking at fatigue. The third, weekly load cap, also employs sixteen but forbids any artist from performing more than four shows in a week, choosing the freshest eligible artists first; only if injuries make twelve eligible artists impossible does it break the cap, again choosing the freshest. The fourth, fatigue monitoring, employs sixteen with physiotherapy, rests any artist whose fatigue reaches 60, and otherwise picks the lineup maximising skill adjusted for fatigue; if too few artists are below the threshold, it fills the ring with the least fatigued of the remainder. The fifth, expanded understudies, employs twenty artists with the same monitoring and physiotherapy rules, representing a company that has bought genuine depth. The seed is reset to 20261225 for each policy, so differences between policies are not driven by different random companies. Demand is fixed and minor non-time-loss injuries are not modelled separately, so the results are conservative design evidence rather than a forecast for any real circus."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The headline result is that cast policy separates the season far more than its wage bill suggests. Under a fixed cast of twelve, mean fatigue at show time reaches 78.9, the ninetieth percentile sits at the ceiling of 100, and the company suffers 15.04 time-loss injuries per season, losing 208.0 performer-shows to absence. Because there are no replacements, 60.26 of the 72 shows are understaffed, show quality collapses to 61.8, and season profit is 692,269 currency units despite the smallest wage bill. The mechanism is a death spiral that any player will recognise once it is visible. Fatigue ratchets upward because six shows a week add more load than one dark day removes. Injuries then remove artists, the survivors cannot rest because the ring must be filled, and their fatigue climbs still faster. The fixed cast is not a risky strategy that sometimes pays; in this model it is a slow guarantee of a broken company. That is the correct first lesson for a circus game, and it mirrors the epidemiology: at high accumulated load, injury stops being bad luck and becomes scheduling made visible [1][5]. A tutorial that lets the player run a fixed cast for a month and watch the treatment room fill will teach more than any tooltip.\n\nSimple rotation across sixteen artists transforms the season without any medical sophistication. Mean fatigue falls to 46.2, injuries fall to 4.59 per season, lost performer-shows fall to 58.0, only 0.75 shows are understaffed, quality rises to 80.4 and profit rises to 954,141. The gain over the fixed cast is about 262,000 currency units, bought with four extra wages. Yet the ninetieth percentile of fatigue is still 82.7, deep inside the steep part of the injury curve, and 4.59 time-loss injuries remains a heavy toll. The reason is that rotation by count is blind. It rests artists because they have performed often, not because they are tired, so a fragile aerialist and a robust clown receive the same schedule, and stars, whose acts are heavier, accumulate fatigue faster than the count reveals. Rotation by count is the policy of a manager with a spreadsheet of appearances and no eyes. It is vastly better than neglect, and it is the natural baseline a game should offer as an automatic option, but it leaves the most informative variable, fatigue itself, unused. Players who inspect individual artists should be able to beat the automatic rotation, which is exactly the skill gradient a management game wants.\n\nThe weekly load cap is the surprise of the simulation, and the most instructive row in the table. Capping every artist at four shows per week, on the same sixteen-artist roster and without physiotherapy, produces the lowest mean fatigue of any policy at 27.1, a ninetieth percentile of only 38.7, just 0.93 injuries per season, 12.8 lost performer-shows, no understaffed shows, quality of 83.2 and the highest profit of all five policies at 995,409. The cap wins because it prevents accumulation rather than reacting to it. An artist who performs at most four shows, rests on at least two show days and takes the dark day cannot ratchet upward: the weekly load is bounded by construction, whatever the artist's fragility or star status. This is the training-injury prevention paradox expressed as a scheduling rule [5][6]. The cap does not need to know who is fragile. It simply refuses to let anyone's week become dangerous, and it forces the manager to use the whole roster evenly, which quietly builds understudy readiness as a side effect. For game design, the cap is a gift: one sentence of rules text, one number for the player to tune, and it outperforms the more elaborate medical apparatus. A designer should therefore present load caps as a first-class management tool, perhaps as company policy settings the player can set per act type, rather than hiding protection inside a physio upgrade tree.\n\nFatigue monitoring with a rest threshold of 60 and physiotherapy, also on sixteen artists, reaches quality of 82.6 and profit of 977,401, with 1.84 injuries and 25.6 lost performer-shows. It is a strong policy, but it is beaten by the simple cap on injuries, fatigue and profit, and the reason exposes a trap in threshold design. A threshold of 60 permits artists to work deep into the zone where injury probability is already several times its base rate, and because selection maximises skill adjusted for fatigue, the system keeps sending the best artists out until they cross the line, concentrating load on stars precisely as a box-office-minded manager would. Physiotherapy accelerates recovery, but it cannot out-treat a threshold that licenses dangerous fatigue. The lesson is not that monitoring is useless; it is that the threshold is the policy, and 60 is too permissive. A threshold near 45, where the injury curve begins to bend, or monitoring combined with a weekly cap, would very likely dominate either rule alone. Games should let players discover this. Show the fatigue distribution, mark the zone where risk steepens, charge for the physio room, and let an over-permissive threshold fail in the instructive way it fails here: not catastrophically, but measurably worse than the boring rule the player thought they had outgrown. That is a meaningful choice with delayed, attributable consequences [11].\n\nThe expanded roster of twenty with monitoring and physiotherapy produces the best shows in the simulation: quality of 85.3, the highest revenue at 1,180,364, no understaffed shows, 1.47 injuries and mean fatigue of 37.5. It is also, at 950,220, the least profitable of the four protective policies, because four additional wages across twelve weeks cost more than the quality and safety they buy at these prices. This is the healthiest possible result for game balance. Depth is genuinely valuable: it is the only policy that combines top quality with complete insurance against absence, and on a tour with higher ticket prices, a reputation system or penalties for cancelled shows, it would win outright. But at ordinary prices the player must choose between the safest company and the most profitable one, and that choice can flip with circumstances. A wealthy company in a capital city should buy understudies. A poor troupe on a rural circuit should cap load and accept the occasional thin night. A designer can move the optimum by tuning wages, ticket prices, injury costs and the understaffed penalty, rather than scripting a correct roster size. Lens-based tuning of exactly this kind, watching the experience each price ratio produces, is how such systems stay interesting across a long campaign [12].\n\nSeveral secondary mechanics follow from the numbers. First, warnings should be tied to the fatigue distribution, not to individual injury events. By the time an artist is injured, the managerial failure happened weeks earlier; the interface should flag artists crossing fatigue 45, show a company load chart by week, and report how many performer-shows were delivered above the risk bend. Second, understudies need act-specific readiness. In this model any artist can fill any place, which flatters rotation; a fuller game should require an understudy to have rehearsed the act, so depth must be built deliberately for aerial numbers where risk concentrates [3]. Third, return from injury deserves its own decision. An artist returning after three weeks is deconditioned, and reloading them immediately to a full schedule is a known route to re-injury; a graded return, with capped shows for two weeks, gives the player a humane choice with a visible cost. Fourth, difficulty should be tuned through schedule density and prices, not by hiding fatigue. A hard tour performs seven shows a week in expensive towns; an easy one performs five. The player who can see fatigue can respond to either. Finally, the game should remember. An artist carried through a season uninjured, a star rested before the big Saturday who then flies, an understudy who saves the show: these are the stories stewardship mechanics exist to generate, and they only occur when bodies, not just budgets, are simulated."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Performer fatigue is a small system with the structure of a good management game. Load accumulates in specific bodies, recovery is slow and purchasable only at the margin, injury risk bends sharply upward once fatigue passes a threshold, stars are both the most valuable and the most heavily loaded artists, and depth costs wages every week whether or not it is needed. The Monte Carlo comparison of one thousand seasons shows that a fixed cast collapses into understaffed shows and cascading injuries. Simple rotation rescues the season but remains blind to who is actually tired. A weekly load cap of four shows, the simplest rule tested, produces the fewest injuries and the highest profit. Fatigue monitoring with physiotherapy is strong but is undermined by a threshold set too permissively, which licenses work inside the dangerous zone. An expanded roster of understudies gives the best and safest shows while earning the least of the protective policies. Those results give a designer concrete tuning targets: load per show that outruns overnight recovery, a risk curve that bends near fatigue 45, roster depth priced so that safety and profit genuinely compete, and feedback that shows accumulation before it shows casualties.\n\nThe design recommendation is therefore to model artists as bodies with memory rather than as skill numbers with wages. Give each performer a fatigue state, an act-specific load, a fragility the player learns over time, and a recovery rate improved by rest days and physiotherapy. Give the player the real tools of the trade: rotation, weekly load caps, fatigue thresholds, understudies rehearsed act by act, dark days and graded returns from injury. Reward prevention at least as much as treatment, so that the boring cap competes with the expensive physio room. Let upgrades change parameters the player has felt, let difficulty change schedule density and prices rather than hiding information, and let reputation carry the memory of cancelled shows and broken stars into future bookings. Built that way, protecting artists becomes neither decoration nor drudgery. It becomes the quiet weekly decision on which the whole tour depends, which is exactly what it is in a real company deciding whether the aerialist flies tonight.\n\nThere is a broader point about respect for the player's intelligence and for the work being simulated. Circus games often treat artists as collectible acts: rarer, shinier, more spectacular. Spectacle matters, but the simulation shows that stewardship matters in a different currency. The most profitable policy is the one that refuses to overuse anyone. The best shows come from the company that bought depth. The worst season comes from the manager who never rested anybody. None of those is a reflex test. They are habits of care, and a management game is uniquely placed to reward habits of care because it runs for seasons rather than minutes. If the player finishes a tour having learned to cap the aerialists' week, to distrust a fatigue score in the sixties, to rehearse an understudy before one is needed and to bench a beloved star on a quiet Tuesday so she can fly on Saturday. Then the game has taught something true about the circus as well as something useful about running one. That is a worthwhile ambition for a system built from load, rest and a ring that must be filled twelve bodies at a time."
+    }
+  ],
+  "slug": "performer-fatigue-injury-risk-rotation-rest-circus-management-game-design",
+  "tables": [
+    {
+      "caption": "Cast-management policies over 1,000 simulated twelve-week seasons with 72 shows requiring 12 performers each",
+      "rows": [
+        [
+          "Policy",
+          "Profit per season",
+          "Show quality",
+          "Injuries per season",
+          "Lost performer-shows",
+          "Understaffed shows"
+        ],
+        [
+          "Fixed cast, no rotation (12)",
+          692269,
+          61.8,
+          15.04,
+          208,
+          60.26
+        ],
+        [
+          "Simple rotation (16)",
+          954141,
+          80.4,
+          4.59,
+          58,
+          0.75
+        ],
+        [
+          "Weekly load cap of four shows (16)",
+          995409,
+          83.2,
+          0.93,
+          12.8,
+          0
+        ],
+        [
+          "Fatigue monitoring below 60 plus physiotherapy (16)",
+          977401,
+          82.6,
+          1.84,
+          25.6,
+          0.05
+        ],
+        [
+          "Expanded understudies plus monitoring (20)",
+          950220,
+          85.3,
+          1.47,
+          20.5,
+          0
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Mean and ninetieth-percentile fatigue at show time by policy",
+      "rows": [
+        [
+          "Policy",
+          "Mean fatigue",
+          "90th percentile fatigue",
+          "Interpretation"
+        ],
+        [
+          "Fixed cast, no rotation (12)",
+          78.9,
+          100,
+          "Fatigue ratchets to the ceiling; injury becomes scheduling"
+        ],
+        [
+          "Simple rotation (16)",
+          46.2,
+          82.7,
+          "Count-based rest is blind to who is actually tired"
+        ],
+        [
+          "Weekly load cap of four shows (16)",
+          27.1,
+          38.7,
+          "Accumulation is prevented by construction"
+        ],
+        [
+          "Fatigue monitoring below 60 plus physiotherapy (16)",
+          42,
+          67.1,
+          "Threshold licenses work inside the risky zone"
+        ],
+        [
+          "Expanded understudies plus monitoring (20)",
+          37.5,
+          62.8,
+          "Depth buys quality and insurance at wage cost"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Design levers, the model term each lever changes, and the behaviour it should reward",
+      "rows": [
+        [
+          "Lever",
+          "Model term",
+          "Rewarded behaviour"
+        ],
+        [
+          "Weekly load cap",
+          "Maximum shows per artist per week",
+          "Prevent accumulation instead of reacting to it"
+        ],
+        [
+          "Fatigue threshold",
+          "Rest trigger on the fatigue state",
+          "Bench artists before risk bends upward, near fatigue 45"
+        ],
+        [
+          "Understudies",
+          "Roster depth and lineup quality",
+          "Buy insurance act by act, accepting weaker cover tonight"
+        ],
+        [
+          "Dark rest day",
+          "Whole-company recovery rate",
+          "Trade a day of revenue for a company-wide reset"
+        ],
+        [
+          "Physiotherapy programme",
+          "Recovery rate on rest days",
+          "Accelerate recovery and catch minor problems early"
+        ]
+      ],
+      "source": "Author's design synthesis from the simulation parameters in the Method section."
+    }
+  ],
+  "title": "The body keeps the schedule: performer fatigue, injury risk, rotation and rest in circus management game design"
+}

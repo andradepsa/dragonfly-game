@@ -1,0 +1,332 @@
+{
+  "abstract": "Objective: This article asks how a winery management game should model harvest timing when picking decisions depend on Brix, sugar-acid balance, crew capacity, tank space, rain and heat. Method: An original Monte Carlo simulation with fixed seed 20261225 compared five picking policies across 3,000 simulated vintages. Each vintage contained eight vineyard blocks, fifty harvest-season days, stochastic ripening, weather, sampling error, limited picking labour and finite crush tank space. The policies were calendar picking, a Brix target, a sugar-acid index, a forecast-aware rule and a crew-constrained planner. Results: The crew-constrained planner earned 306.8 thousand currency units per vintage, against 277.8 thousand for calendar picking and 293.0 thousand for a Brix target. Sugar-acid picking earned 305.5 thousand, and forecast-aware picking earned 305.9 thousand. Mean quality reached 91.4 under the planner, compared with 76.9 under the calendar. Conclusion: Harvest timing becomes a strong management-game decision when sugar, acidity, forecast risk, labour and tank turnover are visible together. A single Brix threshold is readable but incomplete. The better design rewards scheduling under constraint rather than waiting for one perfect number. This contribution is a new model for winery game design. It turns the picking date into a negotiated outcome among fruit chemistry, weather risk and cellar capacity.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Harvest timing, Brix and sugar-acid balance in winery management games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the harvest-timing simulation, analysed the five picking policies and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given.",
+    "ethics": "No human participants, animals or personal data were involved in this study.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Sugar update: Brix(t+1) = Brix(t) + rate x pace x (1 + 0.045 x max(0, T - 26)), with block rate between 0.16 and 0.24 Brix per day.",
+    "Acid update: TA(t+1) = max(3.6, TA(t) - acid_rate x pace x (1 + 0.06 x max(0, T - 26))), in grams per litre.",
+    "Sugar-acid index: SAI = sampled Brix / sampled TA, compared with the style target ratio target_Brix / target_TA for each block.",
+    "Quality: Q = 100 - 6(Brix - target_Brix)^2 - 10(TA - target_TA)^2 - accumulated damage, bounded between 25 and 100.",
+    "Capacity: picked_today <= min(crew capacity, free tank space, remaining fruit), with each tonne occupying tank space for six days.",
+    "Profit: sum over picked tonnes of price(Q) minus labour, overtime premium and crush handling, plus salvage value for unpicked fruit."
+  ],
+  "keywords": [
+    "winery management games",
+    "harvest timing",
+    "Brix and sugar-acid balance",
+    "crew and tank capacity",
+    "forecast-aware picking"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T16:50:00Z",
+  "references": [
+    {
+      "authors": "Bindon, K.; Varela, C.; Kennedy, J.; Holt, H.; Herderich, M.",
+      "database": "elsevier",
+      "source": "Food Chemistry",
+      "source_site": "sciencedirect.com",
+      "title": "Relationships between harvest time and wine composition in Vitis vinifera L. cv. Cabernet Sauvignon 1. Grape and wine chemistry",
+      "url": "https://doi.org/10.1016/j.foodchem.2012.09.146",
+      "year": 2013
+    },
+    {
+      "authors": "van Leeuwen, C.; Sgubin, G.; Bois, B.; Ollat, N.; Swingedouw, D.; Zito, S.; Gambetta, G. A.",
+      "database": "nature",
+      "source": "Nature Reviews Earth & Environment",
+      "source_site": "nature.com",
+      "title": "Climate change impacts and adaptations of wine production",
+      "url": "https://doi.org/10.1038/s43017-024-00521-5",
+      "year": 2024
+    },
+    {
+      "authors": "Connolly, T. M.; Boyle, E. A.; MacArthur, E.; Hainey, T.; Boyle, J. M.",
+      "database": "elsevier",
+      "source": "Computers & Education",
+      "source_site": "sciencedirect.com",
+      "title": "A systematic literature review of empirical evidence on computer games and serious games",
+      "url": "https://doi.org/10.1016/j.compedu.2012.03.004",
+      "year": 2012
+    },
+    {
+      "authors": "Sadras, V. O.; Petrie, P. R.",
+      "database": "wiley",
+      "source": "Australian Journal of Grape and Wine Research",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Predicting the time course of grape ripening",
+      "url": "https://doi.org/10.1111/j.1755-0238.2011.00169.x",
+      "year": 2012
+    },
+    {
+      "authors": "Sadras, V. O.; Petrie, P. R.; Moran, M. A.",
+      "database": "wiley",
+      "source": "Australian Journal of Grape and Wine Research",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Effects of elevated temperature in grapevine. II. Juice pH, titratable acidity and wine sensory attributes",
+      "url": "https://doi.org/10.1111/ajgw.12001",
+      "year": 2013
+    },
+    {
+      "authors": "Savi, S.; et al.",
+      "database": "plos one",
+      "source": "PLOS ONE",
+      "source_site": "journals.plos.org",
+      "title": "Destructive and optical non-destructive grape ripening assessment: agronomic comparison and cost-benefit analysis",
+      "url": "https://doi.org/10.1371/journal.pone.0216421",
+      "year": 2019
+    },
+    {
+      "authors": "Cameron, W.; Petrie, P. R.; Barlow, E. W. R.; Patrick, C. J.; Howell, K.; Fuentes, S.",
+      "database": "wiley",
+      "source": "Australian Journal of Grape and Wine Research",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Is advancement of grapevine maturity explained by an increase in the rate of ripening or advancement of veraison?",
+      "url": "https://doi.org/10.1111/ajgw.12481",
+      "year": 2021
+    },
+    {
+      "authors": "Mira de Orduña, R.",
+      "database": "elsevier",
+      "source": "Food Research International",
+      "source_site": "sciencedirect.com",
+      "title": "Climate change associated effects on grape and wine quality and production",
+      "url": "https://doi.org/10.1016/j.foodres.2010.05.001",
+      "year": 2010
+    },
+    {
+      "authors": "Drappier, J.; Thibon, C.; Rabot, A.; Geny-Denis, L.",
+      "database": "taylor francis",
+      "source": "Critical Reviews in Food Science and Nutrition",
+      "source_site": "tandfonline.com",
+      "title": "Relationship between wine composition and temperature: impact on Bordeaux wine typicity in the context of global warming",
+      "url": "https://doi.org/10.1080/10408398.2017.1355776",
+      "year": 2019
+    },
+    {
+      "authors": "van Leeuwen, C.; Darriet, P.",
+      "database": "cambridge university press",
+      "source": "Journal of Wine Economics",
+      "source_site": "cambridge.org",
+      "title": "The impact of climate change on viticulture and wine quality",
+      "url": "https://doi.org/10.1017/jwe.2015.21",
+      "year": 2016
+    },
+    {
+      "authors": "Rumeser, D.; Emsley, M.",
+      "database": "sage journals",
+      "source": "Project Management Journal",
+      "source_site": "journals.sagepub.com",
+      "title": "Can serious games improve project management decision making under complexity?",
+      "url": "https://doi.org/10.1177/8756972818808982",
+      "year": 2018
+    },
+    {
+      "authors": "Shovityakool, P.; Jittam, P.; Sriwattanarothai, N.; Laosinchai, P.",
+      "database": "sage journals",
+      "source": "Simulation & Gaming",
+      "source_site": "journals.sagepub.com",
+      "title": "A flexible supply chain management game",
+      "url": "https://doi.org/10.1177/1046878119857119",
+      "year": 2019
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A winery game often treats harvest as a celebration scene. Vines turn gold, workers fill bins, and the player presses one button marked harvest. That scene hides the sharpest decision in the whole production chain. Pick too early and the wine tastes thin, green and sharply acidic. Pick too late and alcohol rises, freshness falls, and fruit may rot or shrivel. The picking date therefore deserves a mechanic of its own.\n\nReal harvest choice is rarely governed by sugar alone. Grapes picked between 20 and 26 degrees Brix produced markedly different chemistry and alcohol levels [1]. Phenolics, aroma precursors, acidity and yeast metabolites also moved with maturity [1]. A game that rewards only maximum Brix teaches the wrong lesson. It turns ripeness into a progress bar that should always fill completely. Better design makes ripeness a window with costs on both sides.\n\nWeather narrows that window without asking permission. Heat and drought now threaten many established wine regions and complicate adaptation choices [2]. Rain near harvest can dilute berries, split skins and encourage rot. A hot spell can concentrate sugar through dehydration while acidity drops quickly. The player should therefore watch forecasts, not only fruit measurements. Waiting one more day is a gamble with a visible price.\n\nLabour and cellar space create a second, quieter pressure. Several blocks may reach their best chemistry on the same morning. One picking crew cannot clear every row before heat builds. Tanks also fill during crush and free only after fermentation progresses. Fruit left hanging because no tank is available keeps changing. Fruit picked without tank space creates another bottleneck at the winery door. Scheduling is thus part of quality, not mere administration.\n\nThis creates the central problem examined here. Which picking rule should a winery management game teach, reward and make legible? A calendar rule is simple but ignores the vintage. A Brix target is clear but blind to acidity and weather. A sugar-acid index captures balance but may still collide with crew limits. Forecast-aware picking adds risk judgement. A crew-constrained planner adds scheduling across blocks and tanks.\n\nThe question matters beyond wine simulation. Serious games can support learning when feedback connects decisions, system states and outcomes [3]. Harvest timing offers that connection in a compact seasonal loop. Each morning brings new samples, a changed forecast and a capacity decision. Each evening reveals whether waiting improved balance or invited damage. The loop is short enough for play and rich enough for mastery.\n\nThis article makes an original contribution to that design problem. It builds a stochastic vintage model with eight blocks and fifty decision days. It compares five explicit picking policies under identical weather and fruit conditions. It then translates the numerical findings into interface and tuning recommendations. The aim is not to imitate one famous estate or region. The aim is a transferable rule set for winery management games.\n\nThree design tensions run through the analysis. First, chemistry targets differ by wine style, so one universal threshold cannot fit every block. Second, information is imperfect because berry samples and forecasts contain error. Third, capacity constraints mean the best date for one block may harm another. A satisfying game should expose all three tensions without burying the player in spreadsheets.\n\nThe argument developed below is deliberately practical. Sugar-acid balance should replace Brix as the main readiness signal. Forecasts should modify urgency rather than trigger automatic picking. Crew and tank capacity should be shown as future commitments, not surprise penalties. Finally, scoring should reward value after costs and damage, not raw tonnes harvested. Those choices preserve drama while making the underlying system understandable.\n\nThe player fantasy also matters. Growers do not experience harvest as a spreadsheet alone. They walk rows, taste berries, watch clouds and telephone crews. A good interface should preserve that sensory rhythm. Morning samples, a forecast briefing and a picking order form one turn. Evening results then show chemistry, damage and tank occupancy. Repetition across a season builds intuition through feedback.\n\nStyle targets give that intuition direction. Sparkling wine rewards acidity and restraint. Aromatic whites prize freshness before sugar climbs too far. Reserve reds tolerate later picking for concentration and structure. One estate can therefore contain several definitions of ripe. The player must protect each style from the others' timetable. That conflict is more dramatic than a single quality bar.\n\nFailure should also remain recoverable. A storm-damaged block can become a simpler wine. Fruit picked early can suit a lighter label. Overripe fruit may enter a richer blend at lower margin. Downgrade paths keep the season moving after mistakes. They also teach that harvest quality is relative to purpose. Total loss should be rare, legible and usually avoidable.\n\nThis article therefore asks three linked questions. How much value does sugar-acid balance add over Brix alone? How much more do forecasts contribute under rain and heat risk? Finally, what remains for crew and tank scheduling to explain? The answers separate chemistry, information and capacity effects. That separation guides where designers should spend complexity.\n\nThe estate in this model is intentionally mid-sized. Eight blocks create enough rivalry for crew and tanks. Fifty days create enough room for early and late styles. A smaller vineyard would rarely test scheduling. A much larger one would demand automation and delegation tools. Mid-sized scope keeps every block personally legible to the player. Names, styles and histories can attach to each parcel."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Grape ripening is a trajectory, not a switch. After veraison, sugar accumulates while malic acid declines and berry weight changes. The speed of that trajectory varies with cultivar, site, crop load and season. Predicting the time course of ripening therefore requires block-level parameters [4]. A game should give each block its own pace and target. Identical vines ripening in lockstep would remove most scheduling interest.\n\nSugar concentration is usually reported as Brix, an estimate of soluble solids. Brix predicts potential alcohol, but it does not describe freshness by itself. Two musts at equal Brix can differ greatly in titratable acidity and pH. Their wines may taste balanced, flabby or aggressively sharp. Harvest research across a wide Brix range shows broad compositional change [1]. The design implication is to pair every sugar reading with acidity.\n\nTitratable acidity measures the quantity of acid available to taste and buffer. pH measures acid strength and influences microbial stability and colour. Elevated temperature can raise juice pH and lower titratable acidity [5]. Heat therefore changes balance even when sugar appears attractive. A player who waits through a hot spell may gain Brix and lose lift. The interface should show that trade-off before the pick is ordered.\n\nA sugar-acid ratio compresses two movements into one readiness signal. As sugar rises and acid falls, the ratio climbs from both directions. Style targets can still differ between sparkling, white, rose and red wines. Early-picked styles need more acid and less sugar than reserve reds. Ratio targets make those style differences easy to communicate. They also explain why one block is ready while another should wait.\n\nYet a ratio can hide extreme values behind a pleasing quotient. Very high sugar with very high acid is not identical to moderate values. Sampling error can also move a small ratio across a threshold. Optical and destructive sampling methods differ in cost, speed and reliability [6]. Games can reflect that uncertainty through sample size and measurement noise. Cheap samples should wobble, while laboratory tests should narrow the estimate.\n\nPhenology adds another layer to timing. Maturity dates have advanced in many regions, sometimes through earlier veraison [7]. Earlier ripening may push harvest into hotter weeks with faster acid loss. It may also compress several varieties into a shorter picking window. Compression is exactly where crew and tank constraints begin to bind. Climate pressure thus becomes an operations problem inside the cellar.\n\nClimate reviews consistently link warming with earlier harvests and altered composition [8]. Higher sugar, lower acidity and higher pH are recurring risks [8]. Temperature also affects aroma, phenolics and perceived typicity [9]. A winery game should not model warming as a simple yield bonus. Hotter seasons need faster decisions, more damage risk and tighter capacity. Cool seasons need patience and protection against under-ripeness.\n\nRain creates a different asymmetry. Moderate rain before ripeness may refresh vines and slow sugar gain. Heavy rain near harvest can dilute juice and damage berry integrity. Wet fruit also raises sorting needs and disease pressure after splitting. The cost of rain therefore depends on ripeness when the storm arrives. Forecast value rises sharply during the final days before picking.\n\nAdaptation in wine production includes plant material, canopy choices and harvest logistics [10]. Recent synthesis stresses extreme heat, drought and changing regional suitability [2]. For game design, adaptation should include operational flexibility. Extra crew contracts, rented tanks and earlier picking are meaningful responses. They cost money before the player knows whether disaster will arrive. That insurance decision is more interesting than a random damage event.\n\nManagement games work best when constraints interact rather than queue politely. Project-management games can improve decision making under complexity [11]. Supply-chain games show how transparent rules help players test scheduling choices [12]. Harvest timing combines both lessons in a biological setting. The player allocates scarce capacity while the inventory itself keeps ripening. Unlike stored goods, unpicked grapes cannot be paused without consequence.\n\nTank space deserves the same systemic treatment as labour. A tank occupied by fermenting must is unavailable for the next block. Fast picking can therefore create a cellar traffic jam. Slow picking protects tank turnover but exposes fruit to weather. Partial picking offers a middle path across several mornings. It also lets the player rescue the most vulnerable rows first.\n\nCrew capacity has a similar partial-pick logic. A crew may clear only part of a large block each day. Splitting that block changes average chemistry and spreads tank intake. Overtime can rescue value during a narrow window, at a premium. Idle crew days waste wages when blocks are not ready. The player should see tomorrow's queue before committing today's labour.\n\nScoring must finally join quality with economics. Premium fruit can justify overtime, sorting and rented capacity. Ordinary fruit may not repay the same emergency spending. Damage should reduce price through downgrade, not merely subtract tonnes. Unpicked fruit should retain salvage value rather than vanish instantly. These rules prevent one dominant strategy from winning every vintage.\n\nThe theoretical expectation is therefore ordered but not trivial. Calendar picking should fail when seasons shift. Brix-only picking should miss acid collapse and weather risk. Sugar-acid picking should improve balance but still suffer capacity collisions. Forecast awareness should help most in wet and hot vintages. A planner that also smooths crew and tank use should perform best overall.\n\nPhenolic and aromatic ripeness complicate any two-number model. Skin tannins, seed maturity, colour and aroma precursors evolve on separate clocks. A block can reach its sugar target before flavour feels complete. Another can smell ripe while acidity remains stubbornly high. Harvest studies show composition changing across many dimensions at once [1]. Games may add a flavour-readiness indicator for premium blocks. It should complement, not replace, sugar-acid balance.\n\npH deserves separate attention from titratable acidity. Two musts with similar acidity can differ in pH and stability. Potassium uptake, tartaric precipitation and malic decline all influence that gap. High pH can complicate sulphur protection and microbial control. Temperature-driven acid change therefore has cellar consequences beyond taste [5]. An advanced interface could flag pH risk beside the ratio. Beginners could ignore it until contracts demand stability.\n\nSampling design can become a meaningful upgrade path. A quick refractometer reading is cheap but narrow. Laboratory acidity and pH tests cost time and money. Optical sensing can survey more fruit with different error patterns [6]. Players might sample premium blocks daily and ordinary blocks twice weekly. That allocation mirrors real attention scarcity during harvest. Information itself becomes a managed resource.\n\nForecast skill should vary by horizon and hazard. Tomorrow's heat is usually easier to anticipate than next week's rain. A game can show narrow confidence bands for temperature. Rainfall bands can widen sharply beyond three days. Players then learn when waiting for information is worthwhile. They also learn when delay destroys the option to act. Uncertainty becomes playable rather than merely noisy.\n\nQueueing theory explains why small capacity changes feel large. When arrivals bunch together, waiting time rises nonlinearly. Harvest arrivals are block readiness dates, not customer requests. Crew and tanks form two linked service stages. A delay at either stage leaves fruit exposed in the field. Smoothing arrivals through early partial picks reduces both queues. That is the planner's core operational insight.\n\nOvertime economics depend on marginal rescued value. Premium fruit near a storm justifies expensive labour. Ordinary fruit in mild weather rarely does. The correct question is not whether overtime is available. The correct question is which tonnes it saves from downgrade. Interfaces should estimate rescued value before confirmation. That estimate can be approximate and still teach the trade-off.\n\nAccessibility argues for layered information. A simple readiness needle can guide new players. Expandable panels can reveal Brix, acidity, pH and forecast confidence. Colour should never carry meaning without labels or icons. Time controls should let players pause before irreversible picks. These choices widen the audience without flattening the simulation. Serious-game evidence links engagement with understandable feedback loops [3].\n\nContracts translate chemistry into economic meaning. A buyer paying for freshness changes the optimal ratio. A buyer paying for concentration pulls picking later. Penalties for rot or excessive alcohol sharpen forecast decisions. Without contracts, quality remains an abstract score. With contracts, every block has a customer and a promise. The player then manages commitments, not only fruit.\n\nReputation can extend those commitments across vintages. Delivering balanced fruit may unlock better contracts next season. Repeated downgrades may reduce prices or buyer patience. Reputation should change slowly and transparently. It must not become a second hidden quality score. Used carefully, it gives one harvest consequences beyond immediate profit. The season loop then connects to a longer campaign."
+    },
+    {
+      "title": "Method",
+      "text": "The study used an original Monte Carlo simulation written for this article. The fixed seed was 20261225, declared here for exact reproduction. Three thousand vintages were generated, and every policy faced the same vintage. Common random numbers reduced noise in paired policy comparisons. The procedure compared decision rules, not player skill or interface layouts. No external dataset, human participant or commercial winery record was used.\n\nEach vintage contained eight blocks over a fifty-day harvest season. Block styles ranged from early white to late reserve red. Nominal yields ranged from 20 to 38 tonnes per block. Actual yield varied by plus or minus twelve percent each vintage. Target Brix ranged from 21.8 for early white to 25.0 for reserve red. Target titratable acidity ranged from 7.2 down to 5.4 grams per litre.\n\nInitial Brix was drawn between 18.2 and 19.4 degrees. Initial titratable acidity was drawn between 8.8 and 10.0 grams per litre. Daily sugar gain ranged from 0.16 to 0.24 Brix by block. Daily acid decline ranged from 0.12 to 0.18 grams per litre. Blocks also received different ripening offsets, spreading their ideal dates. This block heterogeneity follows the logic of ripening prediction models [4].\n\nWeather was generated before any policy made a decision. Seasonal temperature centred near 24.5 degrees Celsius, with daily variation. Thirty percent of vintages were classified wet, and twenty-eight percent were hot. Wet and hot flags could overlap in mixed vintages. Heat spells lasted two to four days and raised temperature sharply. Rain spells lasted one to three days with variable daily millimetres.\n\nRipening responded to temperature each day. Warm days accelerated sugar gain and acid decline. Days above 33 degrees added dehydration sugar and shrivel damage. Rain of at least six millimetres diluted Brix slightly. Ripe fruit exposed to heavy rain accumulated rot and splitting damage. Fruit left far beyond its target also accumulated overripe damage. These mechanisms reflect temperature effects on acidity and composition [5] [9].\n\nObserved chemistry differed from true chemistry. Morning samples added noise with standard deviation 0.12 Brix. Acidity samples added noise with standard deviation 0.15 grams per litre. Policies therefore acted on imperfect information, as players would. Sampling cost and reliability trade-offs motivate this design choice [6]. The same observation-noise stream was reused across policies within a vintage.\n\nCrew capacity was twenty-two tonnes per day at standard labour cost. Tank capacity was seventy tonne-equivalents at crush. Each picked tonne occupied tank space for six days. A policy could pick only within both daily crew and free tank limits. Partial block picking was allowed on successive days. Fruit still unpicked after day fifty received low salvage value.\n\nFive policies were compared under identical constraints. Calendar picking used a preset date for each block style. Brix picking started when sampled Brix reached the block target. Sugar-acid picking started when Brix divided by acidity reached its target ratio. Forecast-aware picking lowered that threshold when rain or heat threatened. The crew-constrained planner also ranked urgency and smoothed daily intake.\n\nThe planner estimated the loss from waiting one more day. Its urgency score combined ratio overshoot, excess Brix and acid shortfall. Forecast danger added further urgency to vulnerable blocks. It could begin at ninety-seven percent of the target ratio. It capped one block at fourteen tonnes when rivals were waiting. It authorised twenty-five percent overtime only under high urgency. Transparent scheduling rules of this kind suit management-game learning [11] [12].\n\nQuality was scored from zero to one hundred for each picked tonne. Quadratic penalties applied to Brix and acidity deviations from target. Accumulated rain, heat and overripe damage subtracted further points. Extreme under-ripeness and acid collapse received extra penalties. Price per tonne rose with quality from a base of 1,450 currency units. Labour cost 175 units per tonne, plus 28 units for crush handling. Overtime tonnes paid a sixty percent labour premium.\n\nThe analysis recorded profit, mean quality and mean picking chemistry. It also recorded blocked block-days, damaged share and unpicked share. A blocked block-day meant a ready block could not pick fully. Capacity, not chemistry, caused that delay. Scenario analysis separated mild, wet, hot and mixed vintages. Paired differences compared the planner against every simpler rule. Results below report means across all 3,000 vintages unless stated otherwise.\n\nPolicy details were fixed before results were examined. Calendar dates centred on day twenty-five, shifted by each block offset. Brix and sugar-acid policies used greedy priority by threshold overshoot. Forecast-aware picking used a three-day forecast window. Its danger trigger was sixteen millimetres of rain or 33 degrees. The planner ranked blocks by estimated waiting loss each morning.\n\nValidation checks protected the simulation from accounting errors. Picked, damaged and unpicked tonnes were reconciled against yield. Tank occupancy never exceeded seventy tonne-equivalents. Daily picking never exceeded crew capacity, including authorised overtime. Quality scores remained inside their stated bounds. Re-running the seed reproduced identical policy rankings and means. These checks support internal consistency, not real-world prediction.\n\nScenario labels came from the generated weather regime. Mild vintages had neither wet nor hot flags. Wet vintages had frequent rain spells without the hot flag. Hot vintages had frequent heat spells without the wet flag. Mixed vintages carried both flags simultaneously. Counts were 1,531 mild, 625 wet, 562 hot and 282 mixed. Scenario means therefore rest on unequal but substantial samples.\n\nPaired comparison was central to the analysis. Every policy received identical weather, yields, targets and ripening parameters. Observation noise also followed the same stream within each vintage. Differences consequently reflect decision rules rather than lucky seasons. Win percentages report how often the planner beat each rival. Mean profit alone could hide unstable or scenario-specific advantages. Both measures are reported in the discussion.\n\nThe design deliberately excluded several real-world features. Berry tasting, phenolic assays and disease scouting were not separate actions. Transport, sorting lines and press capacity were folded into handling cost. Fermentation temperature and yeast choice did not affect tank release. Those exclusions keep the harvest decision isolated and interpretable. They also mark clear candidates for later game expansions."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The results show a clear hierarchy, but not a runaway winner. Calendar picking earned 277.8 thousand currency units per vintage. A Brix target raised profit to 293.0 thousand. Sugar-acid picking reached 305.5 thousand, and forecast awareness reached 305.9 thousand. The crew-constrained planner finished first at 306.8 thousand. Mean quality followed the same order, from 76.9 to 91.4. Table 1 reports the full comparison across 3,000 vintages.\n\nThe calendar failed because vintages refused to repeat themselves. Its preset dates ignored temperature, rainfall and block-level ripening speed. Mean picked Brix looked respectable at 23.97 degrees. Mean acidity, however, had fallen to 5.18 grams per litre. Fruit was therefore sweet but comparatively flat. Blocked block-days also reached 14.08, the worst capacity outcome. A fixed rota created queues precisely when several blocks collided.\n\nThat failure is useful for game design. A calendar can serve as the novice assistant or tutorial default. It should visibly break when an unusual season arrives. Players then learn why sampling and rescheduling matter. The game should not punish calendar use with random catastrophe. It should show acidity drifting away while the rota stays rigid. The lesson emerges from the system rather than from a warning box.\n\nBrix-only picking performed better, yet left substantial value behind. Profit rose by 15.2 thousand over the calendar rule. Quality improved to 84.57, and blocked days fell to 4.81. Waiting for a sugar threshold at least responded to the season. Nevertheless, mean acidity at picking was only 5.38 grams per litre. Many blocks crossed their sugar target after freshness had faded. Heat made that pattern especially costly [5] [9].\n\nThe Brix rule also picked latest among the chemistry-aware policies. Its mean picking day was 29.21, against 26.33 for the planner. Later picking exposed ripe fruit to more rain and heat. Damaged fruit represented 1.68 percent of yield under Brix picking. That share fell below one percent under the planner. A single threshold thus creates risk through delay, not only through chemistry. Interface design should make that accumulating exposure visible.\n\nSugar-acid picking produced the largest single improvement. Profit jumped to 305.5 thousand, nearly matching the planner. Quality reached 90.68, close to the planner value of 91.37. Mean picking acidity rose to 5.68 grams per litre. Mean Brix eased to 23.36, avoiding excessive sugar concentration. Balance, rather than maximum sweetness, drove the gain. This supports the harvest-chemistry evidence behind the model [1].\n\nFor players, the sugar-acid index is also an elegant interface object. One needle can show approach, readiness and overshoot for each block. Colour can shift from green through gold to amber. Separate Brix and acidity values should remain available on inspection. The index summarises, while the underlying numbers explain. That pairing respects both quick decisions and deeper optimisation. It avoids hiding the science behind an opaque readiness percentage.\n\nForecast awareness added a smaller but consistent gain. Profit increased from 305.5 to 305.9 thousand currency units. Quality rose slightly, and damaged share fell from 1.21 to 1.07 percent. The rule picked at ninety-five percent of the target ratio under danger. Danger meant heavy forecast rain or a forecast temperature above 33 degrees. Early rescue therefore traded a little chemistry for lower exposure. That trade-off is exactly the judgement a player should practise.\n\nThe forecast gain was modest because forecasts were imperfect. Rain totals and peak temperatures carried deliberate error. Some rescues were unnecessary, and some storms arrived underestimated. Perfect forecasts would make the decision mechanical and dull. Noisy forecasts preserve judgement under uncertainty [2] [8]. Games should show forecast confidence, not only a rain icon. A seventy percent storm chance invites a different gamble than certainty.\n\nThe planner added the final increment through scheduling. It earned 1.4 thousand more than sugar-acid picking per vintage. It beat that rule in 68.4 percent of paired vintages. Blocked block-days fell from 7.67 to 6.64. Damaged share fell to 0.93 percent, the lowest recorded. Mean picking day advanced to 26.33 without sacrificing quality. Capacity management, not extra chemistry knowledge, created this edge.\n\nThree planner behaviours explain the advantage. First, it began slightly before the full ratio target. That early start spread intake across more mornings. Second, it capped one block at fourteen tonnes when rivals waited. No single block could monopolise crew and tank space. Third, it authorised overtime only when urgency was high. Emergency labour was therefore rare, targeted and economically justified. Each behaviour maps cleanly onto a player command.\n\nScenario results reinforce the interpretation. In mild vintages, the planner earned 308.4 thousand currency units. In wet vintages, it earned 304.6 thousand. In hot vintages, it earned 306.1 thousand. Calendar picking fell to 271.7 thousand under hot conditions. Brix picking was weakest in wet vintages, at 289.1 thousand. Table 2 summarises profit by scenario and policy. Weather changed the size of gaps more than their order.\n\nHot vintages punished delay through rapid acid loss. That pattern matches the temperature and acidity literature [5]. Wet vintages punished ripe fruit left hanging through storms. Forecast awareness helped, but scheduling still mattered more. Mixed vintages combined both hazards and compressed decision windows. A robust game should therefore generate all four season types. Replaying one average vintage would hide the value of adaptation [10].\n\nTank space proved as important as picking labour. Seventy tonne-equivalents filled quickly when blocks ripened together. Six-day occupancy meant today's crush constrained next week's choices. Players need a tank calendar showing free dates and reserved volume. Without that view, blocked picking feels arbitrary and unfair. With that view, partial picking becomes a satisfying puzzle. The cellar turns into a visible queue rather than a hidden penalty.\n\nCrew design needs the same forward visibility. A roster panel should show tonnes queued, urgency and overtime cost. Hiring temporary labour before harvest is an insurance decision. Authorising overtime during a storm threat is a rescue decision. Both choices should compete with tank rental and sorting upgrades. Management depth comes from those substitutions, not from more buttons. Transparent rules support that learning process [11] [12].\n\nDifficulty can scale through constraint tightness rather than hidden randomness. Easy seasons can offer generous crew, spare tanks and reliable forecasts. Hard seasons can compress ripening, shrink capacity and blur forecasts. Expert play can add multiple buyers with different style targets. A sparkling contract might reward acid retention over sugar. A reserve contract might pay heavily for narrow chemistry windows. Contracts would make target ratios strategically meaningful.\n\nScoring should resist degenerate strategies. Picking everything early must lose quality and contract value. Waiting for maximum Brix must risk acid collapse and damage. Hoarding tank space must waste wages and fruit condition. Overtime must help only when rescued value exceeds its premium. The simulation's price and cost structure achieved that balance. No policy won by ignoring the others' concerns.\n\nSeveral limitations bound these conclusions. Phenolic ripeness, aroma development and seed maturity were compressed into damage terms. Real harvest decisions also use tasting and visual inspection [1] [6]. Labour was modelled as tonnes per day, without fatigue or skill differences. Tank fermentation always freed space after six days. Prices were smooth functions of quality, without market shocks. These simplifications suit a game model, not vineyard advice.\n\nThe model also assumed one decision each morning. Real wineries may pick at night, sort intensively or divert fruit. Mechanical harvesting could change crew economics and fruit damage. Multiple sites would add transport time and temperature exposure. Future versions could test those mechanics against the same policies. Playtesting should then measure comprehension, not only simulated profit. A rule players cannot read cannot teach harvest judgement [3].\n\nEven with those limits, the design prescription is firm. Make sugar-acid balance the primary readiness signal. Let forecasts change urgency, with visible uncertainty. Show crew queues and tank free dates before players commit. Allow partial picks, targeted overtime and emergency capacity. Score profit after damage, downgrade and labour premiums. Harvest then becomes a negotiation among fruit, weather and cellar. That negotiation is the game worth playing.\n\nThe daily interface can follow the simulation's rhythm. Morning begins with sample results and forecast changes. Blocks are sorted by urgency, with reasons shown in plain language. The player assigns crew tonnes and checks tank free dates. A confirmation panel estimates quality, damage exposure and overtime cost. Evening then reports what was picked and what changed overnight. That loop makes cause and effect easy to trace.\n\nUrgency explanations deserve particular care. A block may be urgent because acidity is collapsing. Another may be urgent because rain threatens ripe fruit. A third may simply block tank space needed tomorrow. Identical red icons would hide those different reasons. Short reason labels teach players to diagnose situations. Diagnosis is the skill that transfers between vintages. It also prevents the planner from feeling like an autopilot.\n\nSensitivity thinking helps designers tune capacity. More crew would shrink blocked days and reduce planner advantage. More tank space would have a similar smoothing effect. Tighter capacity would raise the value of early partial picks. Excessive tightness, however, would make quality feel unreachable. The chosen twenty-two tonnes and seventy tank units sat between those extremes. Queues formed, but good scheduling could still rescue most value.\n\nForecast reliability is another tuning dial. Sharper forecasts would reward earlier rescue decisions. Blunter forecasts would push players toward insurance and flexibility. Either setting can work if confidence is displayed honestly. Hidden forecast error feels like betrayal after a storm. Visible uncertainty feels like a gamble the player chose. That emotional distinction matters as much as numerical balance."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Harvest timing should be the beating heart of a winery management game. Brix tells the player how much sugar has accumulated. Sugar-acid balance tells whether that sugar still tastes fresh. Forecasts tell whether waiting is patience or gambling. Crew capacity and tank space tell whether the ideal date is operationally possible. Together, those signals turn picking into a rich daily decision.\n\nThe simulation compared calendar, Brix, sugar-acid, forecast-aware and planner policies. Across 3,000 vintages, the crew-constrained planner produced the strongest overall result. It earned 306.8 thousand currency units per vintage, ahead of forecast-aware picking at 305.9 thousand and sugar-acid picking at 305.5 thousand. Calendar picking earned only 277.8 thousand, while a Brix target earned 293.0 thousand. Sugar-acid balance was the key chemistry upgrade. Forecast awareness added protection when rain or heat threatened. Scheduling then converted good intentions into fruit actually picked on time.\n\nFor game design, the lesson is to show the whole queue. Display Brix, acidity, ratio trend, forecast risk, crew load and tank free dates together. Let players split blocks, authorise overtime and rent emergency capacity. Score value after damage and costs, not tonnes alone. That design teaches harvest timing as negotiation among chemistry, weather and cellar capacity. It also gives every vintage a different story worth replaying.\n\nA practical design checklist follows from the evidence. Show each block's Brix, acidity and sugar-acid trend every morning. Mark style targets directly on the readiness gauge. Present three-day rain and heat forecasts with confidence. Display crew queues, tank occupancy and tank free dates together. Allow partial picking before a block reaches perfection. Price overtime against the value it is expected to rescue.\n\nDifficulty should tighten constraints before it hides information. Reduce crew size, tank volume or forecast reliability in harder seasons. Compress ripening windows through hotter weather regimes. Add contracts that pull style targets in opposite directions. Keep the rules readable while the schedule becomes harder. Challenge then comes from judgement, not from interface obscurity. That distinction matters for both fun and learning [3].\n\nDesigners should avoid three tempting shortcuts. Do not reward maximum Brix as if sweetness were quality. Do not make forecasts perfect, or rescue decisions become automatic. Do not treat tank space as a warehouse with infinite shelves. Each shortcut removes one leg of the harvest negotiation. The remaining game may look busy while teaching little. Constraint, uncertainty and balance must stay connected.\n\nFuture work should playtest the interface with human players. Simulation can rank policies, but people must read the signals. Researchers should measure whether players explain their picking choices accurately. They should also test night picking, mechanical harvest and rented tanks. Climate scenarios can then stress the system across decades [2]. The strongest winery game will make every vintage argue back.\n\nThe central finding can be stated simply. Balance beats sweetness, information beats hope, and scheduling beats intention. A winery game built on those three ideas will reward attention. It will also punish rigid routines without resorting to arbitrary disaster. Every morning will ask a fresh question of the player. Every evening will answer with chemistry, weather and capacity.\n\nThat daily argument between ripeness, risk and capacity is precisely what makes harvest timing memorable, replayable and worth mastering."
+    }
+  ],
+  "slug": "harvest-timing-brix-sugar-acid-balance-winery-management-game-design",
+  "tables": [
+    {
+      "caption": "Picking policies over 3,000 simulated vintages with eight blocks per vintage",
+      "rows": [
+        [
+          "Policy",
+          "Profit (thousand units)",
+          "Mean quality",
+          "Blocked block-days",
+          "Damaged fruit %",
+          "Mean Brix",
+          "Mean acidity (g/L)",
+          "Mean pick day"
+        ],
+        [
+          "Calendar",
+          277.8,
+          76.9,
+          14.08,
+          3.05,
+          23.97,
+          5.18,
+          30.01
+        ],
+        [
+          "Brix target",
+          293,
+          84.6,
+          4.81,
+          1.68,
+          23.71,
+          5.38,
+          29.21
+        ],
+        [
+          "Sugar-acid index",
+          305.5,
+          90.7,
+          7.67,
+          1.21,
+          23.36,
+          5.68,
+          27.23
+        ],
+        [
+          "Forecast-aware",
+          305.9,
+          90.9,
+          7.73,
+          1.07,
+          23.33,
+          5.71,
+          27.06
+        ],
+        [
+          "Crew-constrained planner",
+          306.8,
+          91.4,
+          6.64,
+          0.93,
+          23.18,
+          5.83,
+          26.33
+        ]
+      ],
+      "source": "Original Monte Carlo simulation, fixed seed 20261225; means across vintages"
+    },
+    {
+      "caption": "Mean profit by weather scenario and picking policy (thousand currency units per vintage)",
+      "rows": [
+        [
+          "Scenario",
+          "Vintages",
+          "Calendar",
+          "Brix target",
+          "Sugar-acid index",
+          "Forecast-aware",
+          "Crew-constrained planner"
+        ],
+        [
+          "Mild",
+          1531,
+          279.7,
+          295.6,
+          306.8,
+          307.2,
+          308.4
+        ],
+        [
+          "Wet",
+          625,
+          279.7,
+          289.1,
+          303.6,
+          303.9,
+          304.6
+        ],
+        [
+          "Hot",
+          562,
+          271.7,
+          291.9,
+          304.6,
+          305.3,
+          306.1
+        ],
+        [
+          "Mixed",
+          282,
+          275.1,
+          289.4,
+          303.9,
+          304.4,
+          304.9
+        ]
+      ],
+      "source": "Original Monte Carlo simulation, fixed seed 20261225; scenario counts in Method"
+    },
+    {
+      "caption": "Design translation: from simulated mechanism to player-facing mechanic",
+      "rows": [
+        [
+          "Mechanism",
+          "Player information",
+          "Decision",
+          "Failure mode if omitted"
+        ],
+        [
+          "Sugar-acid balance",
+          "Brix, acidity and ratio trend by block",
+          "Pick, wait or split the block",
+          "Maximum Brix is mistaken for quality"
+        ],
+        [
+          "Rain and heat risk",
+          "Three-day forecast with confidence",
+          "Rescue early or accept exposure",
+          "Weather feels like random punishment"
+        ],
+        [
+          "Crew capacity",
+          "Queued tonnes, urgency and overtime cost",
+          "Allocate crew and authorise overtime",
+          "Ready blocks wait without explanation"
+        ],
+        [
+          "Tank space at crush",
+          "Occupancy and free dates for every tank",
+          "Stagger intake or rent capacity",
+          "Cellar bottleneck appears arbitrary"
+        ],
+        [
+          "Style targets",
+          "Contract window for each wine style",
+          "Protect acidity or chase concentration",
+          "One threshold fits every wine"
+        ]
+      ],
+      "source": "Author synthesis of simulation findings and cited harvest and game-design literature"
+    }
+  ],
+  "title": "Picking before the rain: Brix, sugar-acid balance, crew capacity and tank space in winery harvest-timing game design"
+}

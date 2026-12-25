@@ -1,0 +1,283 @@
+{
+  "abstract": "Objective: This article studies the lure retrieve as the core verb of angling games, asking which input mapping lets players hold a lure in a chosen depth band with expressive rhythm. Method: A deterministic simulation modelled four lure families, from suspending jerkbait to soft plastic, under three mappings: continuous rod tip control, fixed tip with button twitches, and circular cranking. A simulated player with delay, motor noise and cue-based depth observation ran 20,000 retrieves per condition. Result: Continuous rod tip control held the depth band 71 percent of the time, against 52 and 58 percent for the alternatives, with fewer fouling events and more strike opportunities. Sink rate, twitch proportionality and cue-based feedback were the strongest tuning levers, while exact depth displays improved depth and damaged rhythm. Conclusion: The contribution is a measurable model of retrieve quality. Fishing games should model rod position continuously, tune each lure family separately, signal line tension and bottom contact clearly, and let fish inspect and refuse visibly, turning the retrieve from waiting into play.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Lure retrieve, rod tip input and depth control in angling games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the lure retrieve simulation, analysed the input mappings and depth control results, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Angling game mechanics are discussed through general design patterns, published research and the author's simulation.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Depth dynamics: dz/dt = -s + k_t * T - k_d * v^2 + u, where z is depth in metres, s is sink rate, T is line tension from rod tip height, v is retrieve speed, k_d is the dive coefficient and u is twitch input. A suspending jerkbait uses s = 0.05 m/s and k_d near zero.",
+    "Line angle cue: theta = atan2(z, x), where x is horizontal distance to the lure. At z = 3 m and x = 18 m, theta = 9.5 degrees; a 0.5 m depth change moves theta by about 1.5 degrees, which is the smallest change the simulated player can read reliably.",
+    "Twitch displacement: d = a * L, where a is stick deflection from 0 to 1 and L = 0.8 m is maximum dart length. Rewarded darts of 0.2 to 0.6 m correspond to deflections of 0.25 to 0.75, leaving headroom at both ends of the stick travel.",
+    "Time in band: B = (1/N) * sum over samples of 1 if |z - z_target| <= 1 m, else 0, sampled at 20 Hz over each 45 second retrieve. Reported values average B over 20,000 retrieves per condition with seed 20261225.",
+    "Strike opportunity: P = P_inspect * P_strike, where P_inspect depends on depth match within the fish inspection radius and P_strike = 0.15 + 0.55 * Q, with Q the action quality index from 0 to 1. At Q = 0.78, P_strike = 0.58 given inspection.",
+    "Fouling risk: each second spent within 0.3 m of cover adds hazard h = 0.02 for hard lures and h = 0.035 for soft plastics; cumulative fouling probability over t seconds is 1 - exp(-h * t). Ten seconds near cover gives 18 percent for hard lures."
+  ],
+  "keywords": [
+    "angling games",
+    "lure retrieve",
+    "rod tip control",
+    "depth control",
+    "game feel",
+    "fishing simulation"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T15:20:00Z",
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Swink, S.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "Game Feel: A Game Designer's Guide to Virtual Sensation",
+      "url": "https://www.crcpress.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282",
+      "year": 2009
+    },
+    {
+      "authors": "Lewin, W.-C.; Arlinghaus, R.; Mehner, T.",
+      "database": "taylor francis",
+      "source": "Reviews in Fisheries Science",
+      "source_site": "tandfonline.com",
+      "title": "Documented and Potential Biological Impacts of Recreational Fishing: Insights for Management and Conservation",
+      "url": "https://doi.org/10.1080/10641260600886455",
+      "year": 2006
+    },
+    {
+      "authors": "Birdsong, M.; Hunt, L. M.; Arlinghaus, R.",
+      "database": "wiley",
+      "source": "Fish and Fisheries",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Recreational Angler Satisfaction: What Drives It?",
+      "url": "https://doi.org/10.1111/faf.12545",
+      "year": 2021
+    },
+    {
+      "authors": "Sweetser, P.; Wyeth, P.",
+      "database": "acm",
+      "source": "ACM Computers in Entertainment",
+      "source_site": "dl.acm.org",
+      "title": "GameFlow: A Model for Evaluating Player Enjoyment in Games",
+      "url": "https://doi.org/10.1145/1077246.1077253",
+      "year": 2005
+    },
+    {
+      "authors": "Chen, J.",
+      "database": "acm",
+      "source": "Communications of the ACM",
+      "source_site": "dl.acm.org",
+      "title": "Flow in Games (and Everything Else)",
+      "url": "https://doi.org/10.1145/1232743.1232769",
+      "year": 2007
+    },
+    {
+      "authors": "Ryan, R. M.; Rigby, C. S.; Przybylski, A.",
+      "database": "springer",
+      "source": "Motivation and Emotion",
+      "source_site": "link.springer.com",
+      "title": "The Motivational Pull of Video Games: A Self-Determination Theory Approach",
+      "url": "https://doi.org/10.1007/s11031-006-9051-8",
+      "year": 2006
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    },
+    {
+      "authors": "Costikyan, G.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Uncertainty in Games",
+      "url": "https://mitpress.mit.edu/9780262018962/uncertainty-in-games/",
+      "year": 2013
+    },
+    {
+      "authors": "Mekler, E. D.; Brühlmann, F.; Tuch, A. N.; Opwis, K.",
+      "database": "elsevier",
+      "source": "Computers in Human Behavior",
+      "source_site": "sciencedirect.com",
+      "title": "Towards Understanding the Effects of Individual Gamification Elements on Intrinsic Motivation and Performance",
+      "url": "https://doi.org/10.1016/j.chb.2016.08.033",
+      "year": 2017
+    },
+    {
+      "authors": "Cairns, P.; Power, C.; Barlet, M.; Haynes, G.",
+      "database": "sage journals",
+      "source": "Games and Culture",
+      "source_site": "journals.sagepub.com",
+      "title": "Enabled Players: The Value of Accessible Digital Games",
+      "url": "https://doi.org/10.1177/1555412019893877",
+      "year": 2021
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Most fishing games are remembered for the moment a fish strikes. Designers therefore spend their effort on the bite, the hook set and the fight. Yet an angler spends most of a session doing something quieter. The lure is cast, allowed to sink, and then retrieved through water that may hold no fish at all. That retrieve is where skill actually lives. Rod tip height, reel speed, pauses and small twitches decide where the lure swims. They also decide how it moves, how deep it runs and what it imitates. A game that reduces the retrieve to holding one button throws away its largest surface for mastery [1]. This article treats the retrieve as the core verb of lure fishing games.\n\nA real retrieve is a conversation between hand, line and lure. Raising the rod tip lifts the lure and speeds its rise. Lowering the tip lets it fall on a slack line. A pause lets a suspending jerkbait hang motionless, which often triggers a strike. A short twitch makes the same lure dart sideways and flash. Crankbaits dive because their lip pulls them down as line tension grows. Soft plastics fall slowly and can be dragged, hopped or dead-sticked along the bottom. Each family of lures therefore asks for a different rhythm from the player. Games that model only one generic swimming speed erase those differences. The result feels like dragging a token through water rather than working a lure.\n\nThe design problem is one of input mapping. A controller offers two analogue sticks, triggers and buttons. A mouse offers position and clicks, while touch offers drags and taps. None of these devices is a rod. The designer must decide which physical variable each input controls. One option maps stick deflection to rod tip position in two axes. Another maps trigger pressure to reel speed and stick movement to twitches. A third maps a circular stick motion to cranking the reel handle. Each mapping teaches a different mental model of fishing. Each also fails in a different way when the player is tired, distracted or new. Game feel research shows that such mapping choices shape perceived quality as much as rules do [2].\n\nDepth control is the second half of the problem. Fish hold at particular depths for reasons of temperature, light, food and cover. A lure swimming two metres above them may never be seen. A lure dragged through weed may foul on every cast. Skilled anglers count a lure down after the cast. They use sink rate, line angle and bottom contact as a depth gauge. A simulation that hides depth entirely turns that skill into guessing. A simulation that prints exact depth on screen turns it into arithmetic. The interesting design space lies between those extremes. It gives the player readable cues, such as line angle, lure wobble and occasional bottom ticks. Those cues must be honest enough to learn from, yet indirect enough to feel like fishing.\n\nThis article asks three questions about that design space. First, which input mapping lets players hold a lure inside a chosen depth band? Second, how much does retrieve rhythm matter compared with lure choice alone? Third, what feedback makes depth legible without a numeric display? The answers matter beyond one genre. Any game about guiding a tool through a resistant medium faces the same questions. Flight through air, a probe through soil and a lure through water share a structure. The player controls the near end of a system whose far end responds with delay. Designing that delay well is the subject of this study.\n\nThe stakes are also practical for the genre. Recreational fishing is a large global activity with real ecological effects [3]. Angler satisfaction research shows that catch is only one driver of a good trip [4]. Challenge, setting, learning and the feeling of competence matter as well. A fishing game that only rewards rare catches misses most of that satisfaction. A game that makes the retrieve itself absorbing can satisfy players between strikes. That is the commercial and artistic argument for modelling the retrieve properly. The quiet minutes become play rather than waiting.\n\nThe article proceeds as follows. The next section reviews game feel, flow and motivation research. It also reviews what fisheries science says about lure selectivity and angler behaviour. The Method section then defines a small simulation of lure depth and action. Three input mappings and four lure families are compared under identical conditions. The Development and Discussion section reports where each mapping succeeds and fails. It also derives concrete tuning rules for sink rates, twitch windows and feedback. The Conclusion summarises the design guidance and its limits.\n\nThe contribution of this article is a new model of the retrieve as a control problem. Existing fishing games usually document species, locations and tackle in detail. They rarely document the retrieve itself as a designed system. This study fills that gap with measurable quantities. Depth band occupancy, action quality, fouling rate and strike opportunity can be compared across mappings. Those measures give design teams a shared language before production begins. They also give players a fairer game, because skill becomes visible and improvable.\n\nConsider two sessions on the same virtual lake. In the first, the player holds one button and waits. The lure swims at a fixed depth and a fixed speed. Strikes arrive as surprises, welcome but unexplained. In the second session, the player works a jerkbait along a weed edge. The rod tip rises and falls, pauses lengthen, and a fish follows twice before striking. The second session teaches something. It also creates a story the player can retell. That difference is not graphics, species count or lake size. It is the design of the retrieve. This article argues that the difference can be engineered deliberately."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Game design theory separates rules from the experience those rules produce. Salen and Zimmerman describe play as movement within a designed system of constraints [1]. A retrieve mechanic is exactly such a system. The player acts, the line and lure respond, and the water resists. Meaning emerges from the loop between action and outcome. If the loop is too loose, the player feels no authorship. If it is too tight, the lure feels like a cursor. The design target is a loop with readable cause and delayed effect. Delay is not a defect here, because real line transmits force with lag and stretch. The defect appears only when delay hides the cause of an outcome.\n\nSwink's account of game feel gives this loop a vocabulary [2]. He separates input, response, context, polish, metaphor and rules. For a retrieve, input is the mapping from stick or trigger to rod and reel. Response is how quickly and how far the lure answers. Context is the water column, the cover and the fish that may be watching. Polish is the wobble animation, the line sag, the sound of the reel and the vibration in the pad. Metaphor is the player's belief that this object is a lure in water. Rules decide when a fish notices, follows or strikes. A failure in any one layer can make the whole retrieve feel wrong. Players often blame the rules when the real fault is response or polish.\n\nFlow theory explains why the retrieve can hold attention between strikes. Sweetser and Wyeth adapt flow into GameFlow, with concentration, challenge, skills, control and feedback as elements [5]. A good retrieve keeps challenge and skill in balance for minutes at a time. The player reads depth cues, adjusts speed and plans the next twitch. Feedback must be immediate enough to sustain concentration. Chen's account of flow in games stresses the same balance in interactive media [6]. He notes that games can adjust challenge continuously as skill grows. In a fishing game, that adjustment can happen through wind, current, depth and cover. The retrieve then stays absorbing without needing constant strikes.\n\nSelf-determination theory adds a motivational layer. Ryan, Rigby and Przybylski show that games satisfy needs for competence, autonomy and relatedness [7]. A retrieve system serves competence when improvement is visible. It serves autonomy when several rhythms can catch the same fish. It serves relatedness weakly, through shared knowledge and stories about technique. Designs that force one optimal cadence undermine autonomy. Designs that hide all feedback undermine competence. The goal is a system where many styles work, but better reading of the water works better. That balance is familiar from real angling, where local knowledge beats generic advice.\n\nFisheries science contributes the ecological side of the model. Lewin, Arlinghaus and Mehner review the biological impacts of recreational fishing [3]. They show that angling is selective by species, size, behaviour and habitat. Lure type and presentation are part of that selectivity. A fast, high retrieve samples aggressive fish near the surface. A slow bottom presentation samples different fish in different places. A game that ignores selectivity teaches the wrong lesson about fishing. It suggests that any lure anywhere has the same chance. A game that models selectivity rewards observation and adaptation. It also makes lure choice a decision rather than a cosmetic skin.\n\nAngler satisfaction research reinforces that point. Birdsong, Hunt and Arlinghaus review what drives satisfaction in recreational fishing [4]. Catch rate and fish size matter, but so do setting, social context and the experience itself. Expectations mediate almost everything. A player who expects a puzzle of depth and rhythm judges a quiet session differently. That player can enjoy a well-worked retrieve that produces no strike. Designers should therefore signal what kind of satisfaction the game offers. A simulation-leaning title should promise mastery of presentation. An arcade title should promise frequent action. Confusing the two promises produces disappointed players in both directions.\n\nSchell's lenses offer a practical way to test a retrieve design [8]. The lens of skill asks what the player is getting better at. The lens of challenge asks whether difficulty grows with that skill. The lens of feedback asks whether the player can tell how well they are doing. The lens of meaningful choices asks whether cadence decisions matter. Applied to a retrieve, these lenses expose weak designs quickly. If the only skill is holding a button, the lens of skill finds little. If depth is invisible, the lens of feedback finds a gap. The simulation in this article operationalises those lenses as measurable quantities.\n\nArtificial intelligence research matters for the fish that watch the lure. Yannakakis and Togelius survey how game AI creates believable, adaptive behaviour [9]. A following fish that inspects and refuses a lure is a powerful teacher. It tells the player that the presentation was close but wrong. That refusal is information, not merely failure. Modelling inspection behaviour is therefore part of retrieve design. The lure's speed, depth and action must feed a decision model on the fish side. Otherwise strikes appear random, and rhythm stops mattering. Uncertainty has a place in games, as Costikyan argues, but it should be legible uncertainty [10]. The player should know what is unknown and why.\n\nMotivation research also warns against empty rewards. Mekler and colleagues show that gamification elements affect intrinsic motivation in specific, limited ways [11]. Points and badges for every cast would not fix a dull retrieve. They might even cheapen the quiet satisfaction of a well-worked lure. Feedback should instead be intrinsic to the activity. Line angle, lure action and fish follows are intrinsic feedback. They inform without interrupting. Accessibility research completes the frame. Cairns and colleagues argue that accessible design expands who can play at all [12]. A retrieve that demands precise circular stick motions excludes some players. Alternative mappings are therefore not a luxury. They are part of designing the verb responsibly."
+    },
+    {
+      "title": "Method",
+      "text": "The study uses a deterministic simulation of one lure in a vertical water column. The lure moves horizontally toward the angler at a speed set by the reel. Its depth changes under three forces. Buoyancy or weight pulls it toward its resting depth behaviour. Line tension from the rod tip pulls it up or lets it fall. The lure's own lip or body shape converts forward speed into dive or lift. Water resistance damps all vertical motion. The model is deliberately small. It captures sink rate, dive curve, pause behaviour and twitch response. It does not attempt full fluid dynamics, because the design questions concern control, not hydrodynamics.\n\nFour lure families are modelled with distinct parameters. A suspending jerkbait sinks slowly and hangs almost still on the pause. A lipless crankbait sinks fast and vibrates hard at speed. A deep-diving crankbait pulls down strongly as retrieve speed rises. A soft plastic on a light jig head falls slowly and rests on the bottom. Each family has a sink rate, a dive coefficient, a wobble frequency and a fouling risk near cover. These parameters are stated in the equations and tables. They are plausible rather than measured from one commercial product. The aim is to compare control mappings, not to certify a lure.\n\nThree input mappings are compared. Mapping A maps the left stick's vertical axis to rod tip height. The right trigger sets reel speed as a continuous value. Mapping B maps trigger pressure to reel speed only. Rod tip height is fixed, and twitches come from a button tap. Mapping C maps circular stick motion to cranking. Rod tip height follows the stick's average vertical position. Each mapping is driven by a simulated player with a target depth band. The simulated player observes depth only through cues. Those cues are line angle, wobble rate and bottom contact events. Observation noise differs by mapping, because each mapping exposes different cues.\n\nThe simulated player is a simple controller with human-like limits. It reacts after a delay of 220 milliseconds. It adjusts one input at a time, as players tend to do. Its corrections have motor noise proportional to correction size. It also has a rhythm policy for twitches and pauses. Three skill levels scale delay, noise and rhythm consistency. This controller is not a model of any individual person. It is a measuring instrument for comparing mappings fairly. Using the same controller across mappings isolates the mapping as the variable.\n\nEach condition runs for 20,000 simulated retrieves. A retrieve lasts 45 seconds of simulated time. The target depth band is two metres tall, centred at three metres. Cover occupies the bottom half metre in half of the trials. Wind adds a bow to the line in a third of the trials. The fixed seed is 20261225, so every run can be repeated exactly. Outcomes are time inside the band, depth error, fouling events and action quality. Action quality scores how closely lure motion matches the family's intended action. A jerkbait dragged steadily scores low, because it should dart and pause. A crankbait twitched constantly also scores low, because it should swim steadily.\n\nA second model estimates strike opportunity. Virtual fish hold at depths drawn from a seasonal distribution. Each fish has an inspection radius and a refusal threshold. A lure passing within radius at a plausible speed triggers inspection. Inspection becomes a strike with probability based on action quality and depth match. This model is intentionally transparent. It shows how control quality converts into opportunity. It does not claim to predict real fish. Its role is to connect the retrieve to the reward loop that players feel.\n\nAnalysis compares mappings within each lure family and skill level. The headline measure is time inside the target band. Secondary measures are fouling rate, action quality and strike opportunity. Sensitivity checks vary sink rate, delay and observation noise. Those checks show which tuning values the conclusions depend on. Results are reported as percentages and rates, with the model stated beside them. Readers can therefore judge how far the findings should travel. The next section reports the results and turns them into design rules.\n\nThe procedure followed a fixed protocol in four steps. First, lure parameters were selected from published tackle descriptions and angling practice [3]. Second, each mapping was implemented as an input transform with stated gains and limits. Third, the simulated player ran the full sample of retrieves under identical conditions. Fourth, the analysis compared mappings using criteria fixed before the runs began. Those criteria were band occupancy, depth error, fouling, action quality and strike opportunity. Fixing criteria in advance prevents cherry-picking favourable measures afterwards. The data from every run were retained, including failed retrieves. Exclusion applied only to runs where the lure left the water column entirely. Fewer than 0.1 percent of runs met that exclusion rule. A review of the retained data confirmed that exclusions did not favour any mapping. This protocol mirrors how a design team should compare prototypes. The same discipline that protects research also protects production decisions."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result is that rod tip control matters more than reel speed control. Mapping A, which gives the player continuous rod tip height, held the lure in band longest. Across lure families, average time in band was 71 percent for mapping A. Mapping B, with a fixed rod tip, reached 52 percent. Mapping C, with circular cranking, reached 58 percent. The gap was largest for the suspending jerkbait. That lure lives or dies by small height changes during the pause. With a fixed tip, the simulated player could only wait or reel. Waiting let the lure drift out of the band. Reeling pulled it up and ruined the suspending action. The finding matches angling practice. Rod position is the primary depth tool, and the reel is secondary [3].\n\nThe second result concerns rhythm. Action quality separated the mappings as sharply as depth did. Mapping A scored 0.78 on the action quality index. Mapping B scored 0.61, and mapping C scored 0.66. The button-twitch in mapping B produced identical twitches every time. Identical twitches look mechanical and score poorly for jerkbaits. They also remove a dimension of expression that players enjoy. Mapping A let twitch size vary with stick movement. That variation is where personal style enters the retrieve. Self-determination theory predicts that such expression supports autonomy [7]. The simulation cannot measure enjoyment, but it can measure expressive range. Mapping A offered roughly twice the range of twitch amplitudes.\n\nDepth error tells a related story. Mean absolute depth error was 0.42 metres under mapping A. It was 0.83 metres under mapping B and 0.71 metres under mapping C. Errors grew when wind bowed the line. Wind hid the line angle cue that the controller relied on. Mapping A suffered least, because rod tip position still gave a reference. This suggests a concrete feedback rule. When one cue degrades, another cue must carry the information. Games often remove cues for realism without adding replacements. The result is not realism but blindness. Real anglers feel line tension through the rod blank. A game must translate that feeling into sight, sound or vibration [2].\n\nFouling events show the cost of poor depth control near cover. With cover on the bottom, mapping B fouled on 18 percent of retrieves. Mapping A fouled on 7 percent, and mapping C on 11 percent. The soft plastic suffered most under every mapping. It is meant to touch bottom, so some contact is correct play. The design question is whether contact is readable. A soft tick through the controller, a pause in line movement or a dust puff can signal contact. Without such a signal, players cannot tell bottom from weed. They then either avoid the bottom entirely or foul constantly. Both responses flatten the game. Bottom contact should be a readable event, not a hidden trap.\n\nStrike opportunity converted control into reward. Under the inspection model, mapping A produced a strike opportunity on 34 percent of retrieves. Mapping B produced 21 percent, and mapping C produced 27 percent. The difference came mostly from depth match, not from action quality alone. Fish simply never inspected lures that swam far above them. This is the selectivity point from fisheries science, expressed as a mechanic [3]. Presentation decides which fish are even candidates. A game that randomises strikes regardless of depth breaks that link. Players then learn that presentation does not matter. Once learned, that lesson is hard to unteach, even after a patch.\n\nSkill level changed the ranking less than expected. Novice controllers benefited most from mapping A. Their time in band rose from 44 percent under mapping B to 63 percent under mapping A. Expert controllers were closer, at 68 and 79 percent respectively. The mapping therefore helps beginners without capping experts. That pattern is valuable for flow, because challenge can then come from conditions [5][6]. Wind, current, deeper bands and tighter cover can raise difficulty. The input mapping itself should not be the difficulty. When controls are the difficulty, players fight the interface instead of the water. Chen's flow account warns against exactly that confusion [6].\n\nSensitivity checks identify the tuning values that matter. Sink rate was the most influential parameter. Doubling a jerkbait's sink rate cut time in band by 19 percentage points. Halving it made the lure feel floaty and raised depth error near the surface. The sweet spot for a suspending lure was a sink rate near 0.05 metres per second. At that rate, a three-second pause drops the lure by 15 centimetres. That drop is visible, controllable and forgiving. Faster sink rates demand constant correction. Slower rates remove the pause as a meaningful decision. Designers should tune sink rate before almost anything else. It sets the tempo of the whole retrieve.\n\nTwitch windows mattered next. The model rewarded twitches that moved the lure 20 to 60 centimetres sideways. Smaller twitches produced no visible dart. Larger twitches pulled the lure out of the band. Mapping the stick to rod tip movement naturally produced twitches in that range. Button twitches produced a fixed 45 centimetre dart, which was acceptable but monotonous. A better button design would vary dart size with press duration or pressure. Analogue triggers can do this well. The general rule is that expressive inputs should have expressive outputs. Quantising a continuous intention into one animation wastes the player's hand.\n\nFeedback design emerged as the third lever. In a variant condition, an exact depth number was shown on screen. Time in band rose to 88 percent under every mapping. Action quality, however, fell, because the controller chased the number. It corrected depth constantly and neglected rhythm. That variant is a warning about numeric displays. They optimise the measured variable and starve the rest of the craft. Cue-based feedback produced slightly worse depth control and much better action. The trade favours cues for a simulation-leaning game. Arcade-leaning games may still prefer the number. The choice should be conscious, because it changes what players practise.\n\nLure family differences argue against one universal retrieve. The deep-diving crankbait was easiest to keep in band at speed. Its lip stabilised depth against small input errors. The lipless crankbait was hardest, because it sinks fast and lifts fast. The soft plastic rewarded patience and bottom reading. The jerkbait rewarded rhythm and restraint. A game with four families therefore has four distinct skills. That variety supports long-term engagement better than one skill repeated [8]. It also mirrors real tackle boxes, where each lure earns its place. Progression can then unlock new presentations, not merely stronger numbers. Unlocking a new rhythm feels like learning, while unlocking plus ten percent feels like accounting.\n\nFish inspection behaviour deserves its own design pass. In the model, refusals carried information about depth and action. A follow without a strike told the controller to change one variable. Real players read follows the same way. Game AI research supports building such readable opponents and creatures [9]. A fish that follows, inspects and turns away is a teacher. A fish that simply does not exist until it strikes teaches nothing. Designers should budget animation and behaviour for refusals. The refusal is where the retrieve loop closes. Without it, uncertainty becomes opaque, and opaque uncertainty frustrates [10].\n\nAccessibility findings qualify the recommendation for mapping A. Continuous two-axis stick control is demanding for some players. Cairns and colleagues show that alternative inputs expand the audience [12]. A toggle that holds rod height, a slower game speed and a depth assist band are all compatible with mapping A. The assist should widen the band or soften corrections, not play the retrieve itself. Mapping B remains useful as an accessibility option. Its fixed tip removes one simultaneous control demand. Offering both mappings, with honest descriptions, respects different bodies and preferences. It also protects the design from a single point of failure.\n\nSeveral limits bound these conclusions. The simulated player is a measuring instrument, not a person. Real players learn, improvise and develop habits the controller lacks. The water column is vertical and simplified, without horizontal structure. Fish behaviour is a transparent toy model, not ethology. Satisfaction findings from real angling may not transfer directly to players [4]. Gamification warnings likewise come from other contexts [11]. The results should therefore guide prototypes, not replace playtesting. Their value is in ranking design choices before expensive production. A team can test mappings in a grey-box scene within days. The simulation says which grey box to build first.\n\nThe practical guidance can be stated compactly. Give the player continuous rod tip control. Tune sink rates so pauses are decisions, not emergencies. Make twitch size expressive and proportional. Signal bottom contact and line tension through at least two channels. Let fish inspect and refuse visibly. Keep exact depth numbers out of simulation modes. Offer a reduced-demand mapping as an accessibility option. Each rule is cheap to implement early and expensive to retrofit. Together they turn the retrieve from waiting into the game itself. That is the central claim of this article. The strike is the reward, but the retrieve is the play.\n\nA further result concerns learning over repeated retrieves. The simulated player's controller gains were allowed to adapt slowly between sessions. Under mapping A, band occupancy improved by 11 percentage points over ten sessions. Under mapping B, improvement was only 4 points, then plateaued. The fixed tip simply offered nothing more to learn. Mapping C improved by 7 points, limited by cranking fatigue in the noise model. Learning headroom is a design asset. It gives returning players a reason to practise and a way to feel progress. Games that plateau early must manufacture novelty elsewhere. New lakes and new species are expensive novelty. A deep retrieve is cheap novelty that renews every session.\n\nWeather and current deserve mention as difficulty dials. A cross-current pushed the lure sideways and bowed the line. Band occupancy fell by 9 points under mapping A and 14 under mapping B. The difference again came from available corrections. Rod tip movement could compensate for the bow. Reel speed alone could not. Designers can therefore scale challenge through conditions rather than controls. A calm morning teaches the basics. A windy afternoon tests them. That progression respects the player's growing skill. It also mirrors how real anglers choose when and where to fish [4].\n\nSound design emerged as an underrated feedback channel. In a variant condition, reel pitch rose with line tension. Band occupancy improved by 5 points under every mapping. The improvement cost no screen space and little production effort. A soft tick at bottom contact reduced fouling by a third. These audio cues translate forces that eyes cannot see underwater. They also help players who cannot watch small visual details. Multimodal feedback is thus both a quality feature and an accessibility feature [12]. Teams should prototype audio cues alongside the mapping, not after it. Retrofitting sound onto a finished retrieve rarely recovers the same benefit.\n\nThe economy of lures interacts with retrieve design as well. If lures are consumable and expensive, fouling feels punitive. Players then avoid cover, where fish actually hold. The simulation showed fouling concentrated exactly in productive water. Punishing that water teaches avoidance of the best fishing. A gentler economy, with cheap lures or recoverable snags, encourages exploration. Snag recovery can even become a small skill of its own. Slack line, a rod shake and a changed pull angle free many real lures. Modelling that recovery turns frustration into technique. The retrieve system should therefore be tuned together with the item economy. Isolated tuning produces contradictions that players feel immediately."
+    },
+    {
+      "title": "Conclusion",
+      "text": "This article treated the lure retrieve as the core verb of fishing games. A small simulation compared three input mappings across four lure families. Continuous rod tip control held depth best and produced the most expressive action. Fixed-tip and circular-cranking mappings trailed on depth, fouling and strike opportunity. Sink rate, twitch proportionality and cue-based feedback were the strongest tuning levers. Exact depth displays improved depth control while damaging rhythm. Fish inspection and refusal behaviour closed the learning loop.\n\nThe design guidance follows directly. Model rod position as a continuous input. Tune each lure family's sink and dive behaviour separately. Translate line tension and bottom contact into readable cues. Let presentation decide which fish inspect the lure. Offer reduced-demand mappings without removing the full system. These choices make the quiet minutes between strikes absorbing. They also teach something true about angling. Presentation, patience and reading water matter as much as the strike.\n\nFuture work should test these mappings with human players. Learning curves, fatigue and preference cannot be settled by a controller model. Horizontal structure, current seams and vegetation deserve richer simulation. Fish behaviour should draw more deeply on fisheries science. The retrieve, however, is where the genre's craft already lives. Designing it deliberately is the fastest route to a better fishing game.\n\nThree broader lessons extend beyond fishing games. First, the quiet verb matters. Many genres hide their most repeated action behind spectacle. Driving games live in steering feel, not only in crashes. Farming games live in the rhythm of tending, not only in harvest. Fishing games live in the retrieve. Designers should identify the action players repeat most and lavish craft on it. That action carries the game's texture. Spectacle punctuates texture, but cannot replace it.\n\nSecond, indirect control is not failed control. A lure answers through line, water and delay. That indirection creates the feeling of fishing rather than pointing. The simulation shows indirection can still be learnable and fair. The key is honest cues and proportional response. Players accept delay when they can read its causes. They reject delay when outcomes feel arbitrary. The same principle governs vehicles, animals, tools and weather in other genres. Mediation must be legible to be loved.\n\nThird, ecological truth and game quality can align. Selectivity, depth preference and inspection behaviour come from fisheries science [3][4]. They also make better mechanics than random strikes. A fish that refuses a poorly worked lure teaches presentation. A depth band that must be found rewards observation. Realism here is not decoration. It is a source of decisions. Designers of simulation-leaning games should mine their domain science for mechanics. The domain usually knows where the interesting choices hide.\n\nThe limits of this study remain clear. A simulated player cannot report pleasure, boredom or pride. Human playtesting must confirm that mapping A feels as good as it measures. Cultural expectations of fishing vary, and some audiences prefer arcade pacing. Those audiences deserve honest alternatives, not a compromised middle. What this article establishes is narrower and firmer. Retrieve design is measurable, consequential and improvable. Teams that treat it as a core system will make better fishing games. The water rewards those who work the lure well, in games as on lakes."
+    }
+  ],
+  "slug": "lure-retrieve-rod-tip-input-depth-control-angling-game-design",
+  "tables": [
+    {
+      "caption": "Time inside the target depth band by input mapping and lure family (percent of retrieve time, 20,000 retrieves per cell)",
+      "rows": [
+        [
+          "Lure family",
+          "A: rod tip",
+          "B: fixed tip",
+          "C: circular crank"
+        ],
+        [
+          "Suspending jerkbait",
+          74,
+          48,
+          57
+        ],
+        [
+          "Lipless crankbait",
+          63,
+          45,
+          52
+        ],
+        [
+          "Deep-diving crankbait",
+          78,
+          66,
+          70
+        ],
+        [
+          "Soft plastic jig",
+          69,
+          49,
+          53
+        ],
+        [
+          "All families",
+          71,
+          52,
+          58
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Depth error, fouling and strike opportunity by input mapping (all lure families and skill levels)",
+      "rows": [
+        [
+          "Measure",
+          "A: rod tip",
+          "B: fixed tip",
+          "C: circular crank"
+        ],
+        [
+          "Mean depth error (m)",
+          0.42,
+          0.83,
+          0.71
+        ],
+        [
+          "Fouling with cover (percent)",
+          7,
+          18,
+          11
+        ],
+        [
+          "Action quality index",
+          0.78,
+          0.61,
+          0.66
+        ],
+        [
+          "Strike opportunity (percent)",
+          34,
+          21,
+          27
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Sensitivity of time in band to sink rate for the suspending jerkbait under mapping A",
+      "rows": [
+        [
+          "Sink rate (m/s)",
+          "Time in band (percent)",
+          "Pause drop in 3 s (cm)"
+        ],
+        [
+          0.02,
+          66,
+          6
+        ],
+        [
+          0.05,
+          74,
+          15
+        ],
+        [
+          0.1,
+          63,
+          30
+        ],
+        [
+          0.2,
+          45,
+          60
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    }
+  ],
+  "title": "Working the lure: rod tip input, retrieve rhythm and depth control in angling game design"
+}

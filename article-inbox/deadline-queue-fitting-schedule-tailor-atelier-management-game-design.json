@@ -1,0 +1,310 @@
+{
+  "abstract": "Objective: This article examines how a bespoke tailor atelier management game should model commission deadlines, the atelier work queue, fitting appointment scheduling, rush orders and seasonal peaks from weddings and proms. Method: An original discrete-event simulation in Python, with fixed seed 20261225, replayed identical demand across five policies over 400 atelier-years. A three-tailor atelier received about 414 commissions per year, each needing three sewing stages separated by two fittings. Policies compared first-come-first-served service, earliest-deadline-first, slack-based priority, protected fitting slots and a rush-order capacity cap. Results: First-come-first-served delivered 91.2 percent of commissions on time and only 59.9 percent of rush orders. Earliest-deadline and slack-based queues both reached about 95.6 percent on time. Protected fitting slots performed best overall, reaching 97.9 percent on time, 96.2 percent rush punctuality and the highest client satisfaction, without sacrificing rush revenue. Capping rush acceptance reached 97.4 percent on time but halved rush revenue. Utilisation stayed at 80.6 percent under every policy, showing that ordering, not capacity, drove the differences. The comparison also identifies slack bands and design levers that translate queue pressure into readable warnings before a wedding or prom deadline becomes unrecoverable for the player. Conclusion: A deadline queue becomes a rich management game when fitting appointments are treated as a scarce, protectable resource, seasonal peaks stress the calendar, and rush orders carry a visible displacement cost.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Deadline queues and fitting calendars in tailor atelier management games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the queue-policy simulation, analysed the five policies and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given.",
+    "ethics": "No human participants, animals or personal data were involved in this study.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Little's law for the atelier work queue: L = lambda x W, where L is the average number of commissions in progress, lambda is the arrival rate per day and W is the average flow time in days.",
+    "Tailor utilisation: rho = lambda x E[S] / (c x 7.5), where E[S] is mean sewing hours per commission, c is the number of tailors and 7.5 is productive hours per tailor per day; the simulated value is 0.806.",
+    "Commission slack: S_i(t) = (d_i - t) - R_i(t) / 7.5, where d_i is the deadline in days, t is the current day and R_i(t) is remaining sewing hours, so slack is measured in days of safety.",
+    "Tardiness and punctuality: T_i = max(0, C_i - d_i) for completion day C_i, and on-time delivery is the share of commissions with T_i = 0.",
+    "Fitting calendar load: rho_fit = 2 x lambda / 3, because each commission needs two fittings and the calendar offers three slots per day, so peak arrivals push calendar load above one.",
+    "Rush revenue and satisfaction: R = sum of accepted rush fees, while satisfaction per client starts at 100 and loses min(70, 18 + 9 x T_i) for lateness, up to 12 for fitting waits and 8 if a rush request is converted."
+  ],
+  "keywords": [
+    "bespoke tailor management games",
+    "commission deadlines",
+    "fitting appointment scheduling",
+    "rush orders",
+    "seasonal demand peaks"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T17:05:00Z",
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262693101/rules-of-play/",
+      "year": 2003
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "routledge.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Little, J. D. C.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "A proof for the queuing formula: L = lambda W",
+      "url": "https://doi.org/10.1287/opre.9.3.383",
+      "year": 1961
+    },
+    {
+      "authors": "Pinedo, M. L.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Scheduling: Theory, Algorithms, and Systems",
+      "url": "https://doi.org/10.1007/978-3-319-26580-3",
+      "year": 2016
+    },
+    {
+      "authors": "Baker, K. R.; Trietsch, D.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Principles of Sequencing and Scheduling",
+      "url": "https://doi.org/10.1002/9780470412205",
+      "year": 2009
+    },
+    {
+      "authors": "Vepsalainen, A. P. J.; Morton, T. E.",
+      "database": "informs",
+      "source": "Management Science",
+      "source_site": "pubsonline.informs.org",
+      "title": "Priority rules for job shops with weighted tardiness costs",
+      "url": "https://doi.org/10.1287/mnsc.33.8.1035",
+      "year": 1987
+    },
+    {
+      "authors": "Hopp, W. J.; Spearman, M. L.",
+      "database": "waveland press",
+      "source": "Waveland Press",
+      "source_site": "waveland.com",
+      "title": "Factory Physics",
+      "url": "https://www.waveland.com/",
+      "year": 2011
+    },
+    {
+      "authors": "Cayirli, T.; Veral, E.",
+      "database": "wiley",
+      "source": "Production and Operations Management",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Outpatient scheduling in health care: a review of literature",
+      "url": "https://doi.org/10.1111/j.1937-5956.2003.tb00218.x",
+      "year": 2003
+    },
+    {
+      "authors": "Gupta, D.; Denton, B.",
+      "database": "taylor francis",
+      "source": "IIE Transactions",
+      "source_site": "tandfonline.com",
+      "title": "Appointment scheduling in health care: challenges and opportunities",
+      "url": "https://doi.org/10.1080/07408170802165880",
+      "year": 2008
+    },
+    {
+      "authors": "Ahmadi-Javid, A.; Jalali, Z.; Klassen, K. J.",
+      "database": "elsevier",
+      "source": "European Journal of Operational Research",
+      "source_site": "sciencedirect.com",
+      "title": "Outpatient appointment systems in healthcare: a review of optimization studies",
+      "url": "https://doi.org/10.1016/j.ejor.2016.06.064",
+      "year": 2017
+    },
+    {
+      "authors": "Klassen, K. J.; Rohleder, T. R.",
+      "database": "elsevier",
+      "source": "Journal of Operations Management",
+      "source_site": "sciencedirect.com",
+      "title": "Scheduling outpatient appointments in a dynamic environment",
+      "url": "https://doi.org/10.1016/S0272-6963(96)00091-3",
+      "year": 1996
+    },
+    {
+      "authors": "Morton, T. E.; Pentico, D. W.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "wiley.com",
+      "title": "Heuristic Scheduling Systems: With Applications to Production Systems and Project Management",
+      "url": "https://www.wiley.com/",
+      "year": 1993
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A bespoke tailor sells a promise before selling a garment. The client pays for cloth, cutting, sewing and judgement, but the emotional core of the commission is a date. A wedding suit delivered three days after the ceremony is not a slightly worse suit. It is a failure that no discount can fully repair. A prom dress finished after the photographs have been taken has missed the only evening that justified its price. This simple fact makes the tailor atelier an unusually honest setting for a management game. Every order carries a deadline that the player did not choose and cannot move. Every delay is visible, personal and difficult to disguise behind aggregate statistics.\n\nThat honesty is also what makes the setting playable. Management games become interesting when a system pushes back through rules the player can learn [1]. The atelier pushes back through a work queue, a small team of skilled hands, and a fitting calendar that depends on clients showing up. None of these elements is exotic on its own. Together they create a scheduling problem with a human face. The player must decide which commission deserves the next free tailor, which fitting slot should be protected, and which rush order is worth accepting. Each decision helps one client by quietly taxing another. The design question is therefore not whether deadlines should matter. It is how sharply they should matter, and what tools the player receives before the queue becomes a crisis.\n\nSeasonality gives that crisis a rhythm. Demand in a tailor atelier does not arrive as a smooth stream. Prom season compresses dozens of immovable dates into a few spring weeks. Wedding work peaks in early summer and again in early autumn. Holiday commissions arrive late, impatient and willing to pay. A game that models arrivals as a flat average would miss the central drama of the trade. The interesting weeks are precisely those in which the queue grows faster than hands can drain it. During quiet months the same atelier feels generous and calm. During a peak it feels like a promise-making machine that has outrun its own capacity. Players should feel that contrast in their decisions, not merely read it in a tooltip.\n\nFitting appointments add a second queue inside the first one. A garment cannot move from rough construction to final finishing until the client has stood in it. That appointment needs a room, a tailor and a client at the same moment. If fittings are treated as instant events, the game loses a distinctive source of friction. Real ateliers lose days to rescheduling, late arrivals and clients who vanish for a fortnight. A protected fitting slot is therefore a design lever with real texture. Reserving calendar space for urgent commissions protects deadlines, but it wastes scarce appointments when urgent work does not materialise. The player should have to weigh insurance against waste, week after week.\n\nRush orders complete the triangle of pressure. A rush client offers more money for a shorter promise. Accepting feels profitable in the moment the fee lands in the till. The cost appears later, displaced onto ordinary clients whose garments wait longer. Games often model rush work as a simple price multiplier, which teaches players to accept everything. A better model makes the displacement visible and charges it against reputation. A capacity cap on rush work, enforced through pricing or refusal, becomes a strategic choice rather than a moral lecture. The player who caps rush intake protects the ordinary queue. The player who does not cap it must watch satisfaction decay among clients who never asked for special treatment.\n\nThis article examines how those three pressures should be modelled together. It compares five queue and appointment policies inside an original simulation of a three-tailor atelier. The policies range from naive first-come-first-served service to slack-based priority and protected fitting slots. A fifth policy accepts rush work only under a strict capacity cap. The comparison measures on-time delivery, lateness, fitting waits, utilisation, rush revenue and client satisfaction. Those measures are then translated into design levers, signal bands and interface warnings for a playable game. The goal is a system that a player can read at a glance. A red deadline should mean something specific, and a remedy should always exist at some price.\n\nGood management game design depends on legible cause and effect [2]. If a wedding commission fails, the player should be able to reconstruct why. Perhaps the queue was ordered by arrival rather than urgency. Perhaps the fitting calendar filled with routine appointments while urgent garments waited. Perhaps too many rush orders were accepted during the prom peak. Each failure mode suggests a different remedy, and each remedy costs something. Hiring another tailor costs wages every week, including quiet ones. Protecting fitting slots costs flexibility. Refusing rush work costs immediate revenue. The simulation below exists to price those trade-offs before they are baked into a game.\n\nThe contribution is deliberately narrow and practical. It does not claim that real ateliers should adopt one universal scheduling rule. Real commissions differ in complexity, client behaviour and emotional stakes in ways no small model captures. The claim is about game design. A deadline queue with seasonal peaks, a fitting calendar and priced rush work produces richer decisions than any of those systems alone. The evidence comes from controlled policy comparison under identical demand. When the same simulated clients meet different rules, the differences in outcomes belong to the rules. That is exactly the kind of evidence a designer needs before tuning numbers for fun."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Queueing theory begins with a relationship so simple that it is easy to underestimate. The average number of jobs in a system equals the arrival rate multiplied by the average time each job spends there [3]. For an atelier, this means the work-in-progress pile is not a mystery. If commissions arrive faster, or linger longer, the pile must grow. A game can show that pile honestly on the workroom floor. Rails of half-finished garments are a physical picture of the same equation. When the rails fill, players understand without a lecture that promises are accumulating faster than hands can redeem them. The equation also warns designers against a common tuning error. Raising arrival rates during seasonal peaks automatically lengthens every client's wait, even if tailor speed never changes.\n\nScheduling theory adds the question of order. Given a set of jobs with processing times and due dates, sequencing rules determine which jobs finish late [4]. First-come-first-served feels fair, and fairness matters to clients who can see the queue. Yet arrival order ignores the calendar entirely. A relaxed commission accepted in January can block a wedding suit needed in ten days. Earliest-deadline-first corrects that blindness by always serving the most urgent due date. Its weakness is subtler. A long job with a distant deadline may starve until it suddenly becomes the most urgent job in the room. By then, no sequence can save it. Deadline order alone treats a two-hour alteration and a thirty-hour gown as equivalent until the clock runs out.\n\nSlack-based rules address that weakness by comparing time remaining with work remaining. A commission with twenty days left and thirty hours of sewing is safer than one with six days left and twenty hours of sewing. Sequencing and scheduling research has long used such priority indices to balance tardiness against flow time [5]. Weighted tardiness rules go further and charge each late job according to its importance [6]. In game terms, importance can be the client's event type, fee paid or reputation value. A wedding commission might carry triple weight because its failure is unforgivable. An ordinary alteration carries single weight because a small delay merely annoys. The player need not see the formula. The player needs to see garments rise in the queue as their slack evaporates, and to trust that the rise means danger.\n\nUtilisation governs how much slack the whole system holds. Operations management describes the sharp nonlinearity that appears as a resource approaches full utilisation [7]. At seventy percent utilisation, a surprise rush order is absorbed by idle gaps. At ninety-five percent, the same order delays everything behind it. Waiting time grows roughly with the ratio of utilisation to its complement, so the last few percent of capacity are disproportionately precious. This is the mathematical heart of the seasonal peak problem. A tailor team sized for the average week will drown during prom season. A team sized for the peak will stand idle in February. Games should let players feel that dilemma rather than solving it with a single correct headcount. Overtime, temporary help and refusal of new commissions are all ways of renting capacity at different prices.\n\nAppointment systems introduce a different discipline from production queues. The outpatient scheduling literature studies how appointment slots, service variability and no-shows interact [8]. A fitting calendar resembles a clinic diary in miniature. Slots are perishable, because an empty Tuesday appointment cannot be stored for Wednesday. Clients arrive late, cancel, or simply fail to appear. Overbooking protects against no-shows but punishes punctual clients when everyone arrives. Appointment research frames these as explicit trade-offs between waiting, idle time and overtime [9]. A tailor game can borrow that framing directly. Each fitting slot is a small wager about client behaviour. Protecting slots for urgent work is a wager that urgency will arrive. Releasing them to routine work is a wager that it will not.\n\nReviews of appointment optimisation emphasise that the best policy depends on variability, not only on average demand [10]. Two ateliers with identical weekly commission counts can need opposite calendars. One serves punctual clients with predictable garments. The other serves chaotic clients whose fittings reveal major reconstruction work. Dynamic scheduling studies show that policies must adapt as the day unfolds and information arrives [11]. A fitting that uncovers a ruined lining changes the remaining work overnight. A client who misses an appointment frees a slot and endangers a deadline at the same time. Games thrive on such mid-course information. The player who replans after each surprise is playing the real game. The player who sets a queue in January and watches it run is merely spectating.\n\nClassic scheduling theory also supplies a warning about local optimisation [12]. Minimising average flow time, minimising maximum lateness and minimising weighted tardiness are different objectives. No single rule wins on all of them at once. A game that scores only revenue will teach players to accept every rush order. A game that scores only punctuality will teach players to refuse profitable risk. The scoring system must therefore mirror the real bundle of values. Revenue, reputation, staff exhaustion and client satisfaction should pull against one another. The simulation in this article reports that bundle rather than collapsing it into one number. Designers can then decide how their own game should weight the components. The important point is that the trade-off exists in the model before it exists in the score.\n\nSeasonal demand deserves separate attention because it breaks steady-state intuition. Queueing formulas usually assume arrivals continue indefinitely at a stable rate. A prom peak is a transient surge with a known end. During the surge, the queue grows even under perfect management. The managerial skill lies in preparing before the surge and recovering after it. Accepting commissions with honest lead times during the peak protects the recovery period. Promising normal lead times during the peak mortgages the following month. A game can teach this through its calendar. Players who watch the prom dates approach should start quoting longer lead times early. That anticipatory behaviour is a satisfying skill to reward. It separates players who merely react to red warnings from players who read the season.\n\nFinally, the human texture of bespoke work shapes which abstractions are acceptable. Clients remember how a delay was communicated as much as the delay itself. A fitting offered promptly signals care even when sewing must wait. Silence signals neglect even when the garment is progressing. Satisfaction models in games often ignore this distinction. The model below charges satisfaction for fitting waits separately from final lateness. That separation lets designers reward communicative play. Calling a client in for an early fitting can buy goodwill that pure sewing speed cannot. Small distinctions of that kind are what turn a scheduling exercise into an atelier fantasy. The numbers must serve the fantasy, and the fantasy must remain answerable to the numbers.\n\nOne further distinction matters for games specifically. In operations research, the scheduler is usually an algorithm or a manager with full information. In a game, the scheduler is a player with partial attention. Rules that are optimal under perfect computation may be miserable under human control. A slack index recalculated every hour is trivial for software and exhausting for a person. The interface must therefore compress the mathematics into signals. Colour, position in a list, and a small number of warnings carry the information. The underlying rule can remain sophisticated while the player's experience stays calm. This compression is a design task in its own right. It decides whether players feel like master tailors or unpaid dispatchers.\n\nThe same compression applies to money. Rush fees, wages and reputation interact across different time scales. A fee arrives today, wages leave every week, and reputation decays over months. Players naturally overweight the immediate fee because it is vivid and countable. Good design counteracts that bias with equally vivid delayed signals. A satisfaction forecast shown before accepting a rush order makes the future cost present. A queue forecast showing which ordinary clients will slip makes displacement personal. Neither signal needs to forbid the choice. Both signals make the choice informed, which is where interesting play lives. The simulation results below quantify how large those delayed costs actually are."
+    },
+    {
+      "title": "Method",
+      "text": "The study uses an original discrete-event simulation written in Python for this article. No commercial game, external dataset or human participant was involved. A fixed random seed, 20261225, governs every replication so that results can be reproduced exactly. The simulated atelier employs three tailors, each contributing seven and a half productive hours per day. Time advances in days, with fractional days representing progress within a working day. Each replication covers one calendar year of commission arrivals. Four hundred replications were run, giving four hundred atelier-years per policy. Crucially, the same generated client stream was replayed under every policy. Differences between policies therefore reflect the rules, not luckier or unluckier demand.\n\nDemand arrives as a seasonal Poisson process rather than a flat stream. The base rate is 0.78 commissions per day. Four Gaussian peaks are added on top of that base. A prom peak centred near day 105 adds up to 0.70 commissions per day. A wedding peak centred near day 165 adds up to 0.90 per day. A second wedding peak near day 262 adds 0.55, and a holiday peak near day 340 adds 0.45. Averaged across the year, the atelier receives about 1.13 commissions per day, or roughly 414 commissions annually. During the wedding peak, arrivals briefly approach twice the base rate. That surge is the central stress test for every policy. A rule that performs well only in quiet months has not solved the design problem.\n\nEach commission carries a total sewing requirement drawn from a lognormal distribution. The median commission needs fourteen and a half tailor-hours, with a logarithmic standard deviation of 0.45. Simple alterations therefore finish quickly, while elaborate gowns occasionally need forty hours or more. Work is split into three stages separated by two fittings. The first stage consumes forty-five percent of the hours and produces a basted garment ready to try on. The second stage consumes thirty-five percent after the first fitting. The final stage consumes the remaining twenty percent after a second fitting. A commission cannot enter its next stage until the client has attended the intervening appointment. This staged structure follows the sequencing logic of jobs with intermediate constraints [4]. It also prevents the model from treating tailoring as one uninterrupted block of sewing.\n\nDeadlines depend on whether the client requests rush service. Eighteen percent of clients arrive as rush requests with lead times of six to twelve days. Ordinary clients allow twenty-one to forty-two days before their event. The garment price rises with sewing hours, starting from a base of 420 currency units plus 38 per hour. Rush clients pay an additional fee of thirty-five to sixty percent of the garment price. That fee is the temptation at the centre of the design. It is large enough to matter and small enough that reputation damage can outweigh it. Prices are stated in generic currency units so that designers can rescale them freely.\n\nThe fitting calendar offers three appointment slots per day, allocated each morning to garments waiting for a fitting. Eight percent of clients miss their first appointment and return to the fitting queue three days later. Fitting waits are recorded separately from sewing queues. A garment can therefore be delayed by an idle calendar even while tailors stand free. This separation mirrors appointment-system models in which slot supply is its own resource [8]. It also creates the specific frustration the game should dramatise. The garment is ready, the tailor is ready, and the client is simply not there. No amount of sewing speed repairs a missed fitting.\n\nFive policies were compared under identical demand. The first policy serves commissions strictly in arrival order, first-come-first-served. The second always selects the waiting commission with the earliest deadline. The third selects by least slack, meaning days remaining minus the days of sewing still required. Slack priority follows the priority-index tradition in scheduling research [5][6]. The fourth policy combines earliest-deadline sewing with protected fitting slots. Each morning, fitting slots go first to rush commissions and to garments within seven days of their deadline. Any slot not claimed by urgent work is released the same day to routine garments in ready order. Protection therefore means priority of access, not permanently empty chairs. Under the other four policies, fitting slots follow simple ready order. The fifth policy caps rush acceptance at two rush commissions in any rolling fourteen-day window. Excess rush requests are converted to ordinary commissions with sixteen extra days of lead time and no rush fee. Converted clients suffer a small satisfaction penalty for the refused urgency.\n\nSix outcome measures were recorded for every completed commission. On-time delivery is the share of commissions finished on or before their deadline. Mean lateness averages the delay among late commissions only. Flow time measures days from acceptance to completion. Fitting wait measures total days spent waiting for both appointments. Utilisation divides total sewing hours by the tailor hours available across the year. Rush revenue sums the fees collected from accepted rush commissions. Client satisfaction starts at one hundred points per commission. Lateness deducts eighteen points plus nine per late day, capped at seventy. Fitting waits deduct up to twelve points, and converted rush clients lose eight points. The satisfaction formula is a design instrument, not a psychological claim. It exists so that policies can be compared on reputation as well as speed.\n\nThe model has deliberate limits that designers should keep in mind. Tailors are interchangeable, so specialisation and skill differences are absent. Sewing speed never varies with fatigue, morale or garment difficulty beyond the drawn hours. Clients never cancel outright, negotiate, or bring their own fabric late. Rework after a bad fitting is represented only through the no-show delay. These simplifications keep the policy comparison clean. They also mark the places where a full game should add texture. A master tailor who sews wedding gowns faster, or a client who changes the design mid-fitting, would enrich play. Neither addition would change the basic queueing trade-offs measured here. The simulation answers a narrow question well so that broader design questions can be asked honestly."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The headline result is that ordering beats effort. Every policy sewed exactly the same garments with exactly the same three tailors. Utilisation was therefore identical at 80.6 percent of available tailor hours under all five rules. Yet on-time delivery ranged from 91.2 percent under first-come-first-served service to 97.9 percent under protected fitting slots. That spread of nearly seven percentage points was created purely by sequencing and calendar access. For a game designer, this is encouraging news. Interesting decisions do not require a bigger simulated economy. They require rules that allocate scarce attention differently, and feedback that shows the player what each allocation bought. Table 1 summarises the five policies across the measures that matter.\n\nFirst-come-first-served service failed in the most instructive way. Its overall on-time rate of 91.2 percent sounds respectable until the rush figures are examined. Only 59.9 percent of rush commissions met their deadlines, and late commissions averaged 5.4 days of lateness. The queue treated a wedding in nine days and an alteration in forty days as equals because the alteration arrived first. Clients who paid a rush fee received no actual priority, which is worse than refusing them. A game that defaults to arrival order while selling rush service is teaching a lie. Either the interface must warn that rush fees buy nothing under the current queue rule, or the rule itself must change. The simulation suggests the rule should change, because fairness of arrival is a poor proxy for fairness of outcome.\n\nEarliest-deadline-first and slack-based priority performed almost identically. Deadline order reached 95.7 percent on time, slack order reached 95.6 percent, and both held mean lateness near 2.4 days. Rush punctuality rose to about 85.6 percent under either rule. The near tie has a structural explanation. In this model, lead times are generous relative to sewing hours for ordinary commissions. Deadline and slack therefore rank most garments in a similar order. Slack earns its keep on the exceptions, namely long garments with distant deadlines. Those garments rise earlier under slack priority, before their remaining work becomes impossible. The cost was a slightly longer average flow time, 9.35 days against 9.17 for deadline order. A designer can reasonably implement slack internally while displaying deadline urgency to the player. The display stays intuitive, and the queue quietly avoids the starvation trap described in scheduling theory [4][5].\n\nProtected fitting slots were the clear winner, and the mechanism deserves emphasis. Combining deadline-ordered sewing with priority access to the fitting calendar lifted on-time delivery to 97.9 percent. Mean lateness fell to 1.1 days, average fitting wait fell from about 2.45 to 2.13 days, and rush punctuality reached 96.2 percent. Client satisfaction rose to 95.1 points, the highest of any policy. Rush revenue was untouched at about 37,362 currency units per year. Nothing was hired, bought or refused. The gain came from recognising that the fitting calendar, not the sewing queue, was the hidden bottleneck near deadlines. A garment that waits three days for a fitting cannot recover those days at the sewing machine. Appointment-scheduling research makes the same point for clinics, where slot access governs flow as much as treatment capacity [9][10].\n\nThe release rule inside the protection policy matters as much as the protection itself. Slots not claimed by urgent garments returned to routine work the same morning. Protection meant priority of access, never an empty chair held against a hypothetical emergency. A cruder design that permanently reserved half the calendar would waste appointments during quiet weeks. It would also teach players that protection is expensive, when the simulation shows it can be nearly free. The design lesson is to model protection as a queue discipline rather than a locked resource. Urgent garments step to the front of the fitting line. Routine garments use whatever capacity remains, immediately. Players should see that step-forward happen, because visible priority explains why a routine fitting slipped by a day.\n\nThe rush capacity cap produced the most interesting trade-off. Accepting at most two rush commissions per rolling fortnight lifted on-time delivery to 97.4 percent. Rush punctuality for accepted orders reached 88.1 percent, and mean lateness fell to 2.2 days. The price was severe. Accepted rush volume fell from about 74 to about 36 commissions per year. Rush revenue halved, from roughly 37,362 to 18,060 currency units annually. Satisfaction, at 93.3 points, merely matched earliest-deadline service, because converted clients resented the refused urgency. Refusal protects the queue but disappoints the client at the door. A game should therefore offer softer instruments beside the hard cap. A rising rush fee as the fortnight fills would ration urgency by price instead of refusal. Some clients would pay, some would accept ordinary lead times, and the player would learn the market value of a deadline.\n\nUtilisation deserves a separate warning for designers. At 80.6 percent average utilisation, the atelier still missed deadlines under every policy. The average conceals the seasonal peaks, when arrivals briefly approached twice the base rate. During those weeks the queue grew faster than three tailors could drain it, whatever the rule. Queueing logic explains why recovery then takes so long [3][7]. Work accumulated during a three-week surge must be sewn during the following weeks, which have their own arrivals. A game calendar that shows prom and wedding peaks approaching gives players a chance to prepare. Quoting longer lead times before the peak, hiring temporary help, or banking finished work early are all anticipatory skills. Rewarding anticipation separates strategic play from mere reaction to red warnings.\n\nTable 2 translates the findings into design levers. Each lever changes one term of the model, and each rewards a distinct behaviour. Queue discipline rewards attention to deadlines rather than arrival order. Fitting protection rewards calendar management as a skill beside sewing management. The rush fee and cap reward pricing urgency honestly instead of selling promises the queue cannot keep. Lead-time quoting rewards seasonal foresight. Overtime and temporary tailors reward spending money at the right moment rather than permanently. Client communication, represented here by prompt fitting offers, rewards care that costs attention instead of capacity. A game offering all six levers gives players a genuine management repertoire. A game offering only hiring reduces the atelier to a headcount puzzle.\n\nSignal design decides whether players can use those levers in time. Table 3 proposes slack-based bands for the interface. A commission with more than ten days of slack is safe and needs no attention. Between five and ten days, it deserves a glance when the fitting calendar is planned. Between two and five days, it should claim protected fitting access automatically. Below two days, the player faces an explicit rescue decision involving overtime, rescheduling or an honest phone call. Negative slack means the promise is already broken unless capacity changes. These bands compress the mathematics into colour and position, as good game interfaces must [1][2]. The player manages by exception, intervening where the signal demands it. Routine commissions flow without demanding clicks.\n\nScoring must preserve the tensions the simulation revealed. A score based only on revenue would crown unlimited rush acceptance, despite its punctuality cost. A score based only on punctuality would crown refusal, despite halved rush income. The balanced score should combine revenue, on-time delivery weighted by event importance, and client satisfaction. Wedding and prom commissions should weigh more than ordinary alterations, because their deadlines cannot move. Weighted tardiness gives designers a principled way to express that difference [6][12]. Reputation should also decay slowly and recover slowly. One ruined wedding should echo through a season of referrals, not vanish at the next weekly report. Slow reputation turns each deadline into an investment decision rather than a disposable gamble.\n\nSeveral tuning risks remain for playtesting. If fitting slots are too plentiful, protection becomes meaningless and the calendar stops mattering. If slots are too scarce, every policy drowns and players blame the game rather than their choices. The simulated ratio of three daily slots for about 414 annual commissions, each needing two fittings, produced waits near two days. That level made protection valuable without making routine work hopeless. No-show rates are another sensitive dial. At eight percent, missed appointments hurt without dominating outcomes. Doubling that rate would shift the game toward overbooking decisions, which may suit a harder difficulty level. Peak height is the third dial. Taller wedding peaks reward anticipation more and punish reactive play more severely.\n\nThe model also omits texture that a finished game should restore. Tailors differ in speed, speciality and temperament. Clients change designs, bring difficult fabrics and fall in love with details that take hours. A fitting can reveal that a garment needs reconstruction rather than adjustment. Each omission is a future system, not a flaw in the comparison. The policy ranking is likely to survive those additions because it rests on queue structure, not surface detail. Deadline order beats arrival order whenever deadlines vary. Fitting access matters whenever appointments gate production. Rush caps trade revenue for reliability whenever urgency displaces ordinary work. Those three structural truths are the foundation. Texture should be built on top of them, never instead of them.\n\nDifficulty levels can be built directly from the model's dials. A gentle campaign might start with four fitting slots per day and modest seasonal peaks. Players would learn the queue while mistakes remain recoverable. Later seasons could tighten the calendar to three slots and raise the wedding peak. The same atelier would then demand protection, pricing discipline and anticipatory lead-time quotes. Because the underlying rules never change, skill transfers between levels. Only the pressure changes, which is the fairest form of difficulty. Designers should resist adding new systems merely to create challenge. Tightening a known bottleneck teaches mastery, while a new opaque system teaches only confusion. The simulation gives exact dial settings for that tightening, from slot counts to peak heights.\n\nClient archetypes add a final layer of readable variety. The organised bride books early, attends every fitting and forgives small delays. The panicked prom client arrives late, misses appointments and pays any rush fee. The loyal regular accepts long lead times and brings referrals when treated well. Each archetype stresses a different part of the system. Early bookers fill the quiet months and smooth seasonal demand. Panicked clients test the rush cap and the fitting calendar at once. Loyal regulars reward satisfaction over immediate revenue. None of these characters needs complex artificial intelligence. Lead time, no-show probability, fee sensitivity and satisfaction weights define them completely. Players will nevertheless remember them as people, which is precisely the atelier fantasy."
+    },
+    {
+      "title": "Conclusion",
+      "text": "A bespoke tailor atelier turns scheduling into drama because every commission deadline belongs to a person and an event. The simulation showed that the atelier work queue should never be ordered by arrival alone. First-come-first-served service delivered only 91.2 percent of commissions on time and failed most rush orders. Earliest-deadline and slack-based queues both repaired much of that damage, reaching about 95.6 percent on time. The decisive improvement came from fitting appointment scheduling. Protected fitting slots, released to routine work whenever urgent garments did not claim them, reached 97.9 percent on time. They also produced 96.2 percent rush punctuality and the highest client satisfaction in the study. No extra tailor, fee or refusal was required for that gain.\n\nRush orders remain a genuine dilemma rather than a free bonus. Capping rush acceptance protected deadlines almost as well as fitting protection did. It also halved rush revenue, from about 37,362 to 18,060 currency units per year. A well-designed game should let players price that dilemma instead of hiding it. Rising rush fees, honest lead-time quotes and visible displacement warnings all serve that purpose. Seasonal peaks from weddings and proms supply the rhythm that makes these choices urgent. Quiet months forgive sloppy queues, while peak weeks expose them. Utilisation averaged 80.6 percent under every policy, yet outcomes differed sharply. Ordering and calendar access, not raw capacity, decided which promises were kept.\n\nDesigners should therefore build the deadline queue, the fitting calendar and the rush market as one connected system. Slack-based signals should warn players before promises become impossible. Protected fitting access should rescue urgent garments without wasting appointments. Scoring should weigh revenue against punctuality and satisfaction, with wedding and prom deadlines carrying the greatest weight. Built that way, the atelier management game teaches a real operational truth through play. Promises are a resource, calendars are capacity, and urgency always sends its bill to someone. The player who learns to see that bill coming has learned the tailor's trade.\n\nFuture work should test these findings inside a playable prototype with human players. The simulation proves that protected fitting slots and slack-based warnings improve outcomes under identical demand. It cannot prove that players will notice, understand or enjoy those systems. Playtesting should measure whether slack bands prompt earlier intervention than deadline lists alone. It should also measure whether rising rush fees feel like strategy or extortion. Seasonal peaks should be tuned until anticipation feels rewarding rather than mandatory. Those are questions about attention and emotion, and only players can answer them. The operational foundation, however, is ready to build on. Commission deadlines, the work queue, fitting appointments, rush orders and seasonal peaks already form a complete management loop. The tailor atelier needs no borrowed combat, no artificial villain and no abstract victory points. Its drama is a calendar, a queue and a promise, and that is enough."
+    }
+  ],
+  "slug": "deadline-queue-fitting-schedule-tailor-atelier-management-game-design",
+  "tables": [
+    {
+      "caption": "Queue and fitting policies over 400 simulated atelier-years with seasonal wedding and prom peaks",
+      "rows": [
+        [
+          "Policy",
+          "On-time %",
+          "Mean lateness (days)",
+          "Fitting wait (days)",
+          "Utilisation %",
+          "Rush revenue / year",
+          "Satisfaction"
+        ],
+        [
+          "First-come-first-served",
+          91.2,
+          5.4,
+          2.48,
+          80.6,
+          37362,
+          90.5
+        ],
+        [
+          "Earliest-deadline-first",
+          95.7,
+          2.4,
+          2.45,
+          80.6,
+          37362,
+          93.3
+        ],
+        [
+          "Slack-based priority",
+          95.6,
+          2.4,
+          2.46,
+          80.6,
+          37362,
+          93.3
+        ],
+        [
+          "Protected fitting slots",
+          97.9,
+          1.1,
+          2.13,
+          80.6,
+          37362,
+          95.1
+        ],
+        [
+          "Rush fee with capacity cap",
+          97.4,
+          2.2,
+          2.46,
+          80.6,
+          18060,
+          93.3
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    },
+    {
+      "caption": "Design levers, the model term each lever changes, and the behaviour it should reward",
+      "rows": [
+        [
+          "Lever",
+          "Model term",
+          "Rewarded behaviour"
+        ],
+        [
+          "Queue discipline",
+          "Order of sewing selection",
+          "Serve by deadline and slack, not arrival order"
+        ],
+        [
+          "Protected fitting slots",
+          "Priority access to the fitting calendar",
+          "Rescue urgent garments without wasting appointments"
+        ],
+        [
+          "Rush fee and capacity cap",
+          "Accepted rush volume and fee income",
+          "Price urgency honestly instead of overpromising"
+        ],
+        [
+          "Lead-time quoting",
+          "Deadline distance at acceptance",
+          "Lengthen promises before wedding and prom peaks"
+        ],
+        [
+          "Overtime and temporary tailors",
+          "Tailor capacity c in utilisation",
+          "Rent capacity for peaks rather than hiring for averages"
+        ],
+        [
+          "Prompt fitting offers",
+          "Fitting wait and satisfaction penalty",
+          "Buy goodwill with attention when sewing must wait"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    },
+    {
+      "caption": "Suggested in-game slack bands, signals and responses",
+      "rows": [
+        [
+          "Slack band",
+          "Signal",
+          "Suggested response"
+        ],
+        [
+          "Safe, over 10 days",
+          "Garment flows without attention",
+          "Normal operations; plan the fitting calendar calmly"
+        ],
+        [
+          "Watch, 5 to 10 days",
+          "Deadline visible on the horizon",
+          "Check fitting access before the next peak week"
+        ],
+        [
+          "Urgent, 2 to 5 days",
+          "Slack shrinking faster than sewing",
+          "Grant protected fitting access automatically"
+        ],
+        [
+          "Critical, under 2 days",
+          "Promise at risk without intervention",
+          "Overtime, rescheduling or an honest client call"
+        ],
+        [
+          "Broken, negative slack",
+          "Deadline already unrecoverable",
+          "Renegotiate early and protect reputation damage"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    }
+  ],
+  "title": "The wedding is on Saturday: commission deadlines, fitting queues and rush orders in bespoke tailor atelier management game design"
+}

@@ -1,0 +1,290 @@
+{
+  "abstract": "Objective: This article examines granular difficulty sliders and error rates in sports game design. It asks how shot error, pass error, first-touch error, goalkeeper ability, sprint speed and marking tightness should be calibrated by the player. Method: A transparent scenario model maps each slider, from 0 to 100, onto logistic probabilities for completed passes, retained first touches and goals from a typical shot. The model compares balanced settings, community-style presets, accessibility-oriented settings and deliberate exploits. Results: Moving pass error from 50 to 25 raises modelled completion from 78.6 percent to 85.2 percent. Moving shot error from 50 to 0, against a goalkeeper at 50, raises goal probability from 25.0 percent to 40.1 percent. Combined pass and first-touch changes multiply across a five-pass sequence, so small slider moves can transform possession. Conclusion: Error-rate sliders work best as a calibrated portfolio with visible interactions, bounded exploits, shared presets and telemetry-based suggestions, rather than as hidden replacements for discrete difficulty levels.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Granular difficulty sliders and error rates in sports games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative scenario model of granular difficulty sliders and error rates, analysed pass, first-touch, shooting, goalkeeper, sprint and marking effects, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Sports game difficulty sliders are discussed through general design patterns and published research.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Pass completion P_pass = 1 / (1 + exp(-(2.2 - 0.018 x pass_error))). At pass_error = 50, P_pass = 0.786. At 25, P_pass = 0.852. At 75, P_pass = 0.701.",
+    "First-touch retention P_touch = 1 / (1 + exp(-(2.6 - 0.020 x first_touch_error))). At first_touch_error = 50, P_touch = 0.832. At 25, P_touch = 0.891. At 100, P_touch = 0.646.",
+    "Goal probability P_goal = 1 / (1 + exp(-(0.2 - 0.014 x shot_error - 0.012 x goalkeeper_ability))). At shot_error = 50 and goalkeeper_ability = 50, P_goal = 0.250. At shot_error = 0 and goalkeeper_ability = 50, P_goal = 0.401.",
+    "Five-pass sequence success P_seq = (P_pass x P_touch)^5. At both errors equal to 50, P_seq = (0.786 x 0.832)^5 = 0.119. At both equal to 30, P_seq = 0.222. At both equal to 70, P_seq = 0.052.",
+    "Expected goals xG = shots x P_goal. With 12 shots at balanced defaults, xG = 12 x 0.250 = 3.00. In the exploit case, user xG = 12 x 0.550 = 6.60 and computer xG = 12 x 0.083 = 1.00.",
+    "Sprint speed factor F_sprint = 0.92 + 0.0016 x sprint_speed. At sprint_speed = 50, F_sprint = 1.000. At 60, F_sprint = 1.016. Marking fouls per ninety minutes equal 8.0 + 0.06 x marking_tightness, giving 11.0 at the default of 50."
+  ],
+  "keywords": [
+    "difficulty sliders",
+    "error rates",
+    "sports games",
+    "game design",
+    "accessibility",
+    "telemetry"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T13:40:00Z",
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Csikszentmihalyi, M.",
+      "database": "harper and row",
+      "source": "Harper and Row",
+      "source_site": "books.google.com",
+      "title": "Flow: The Psychology of Optimal Experience",
+      "url": "https://books.google.com/books?id=V9KrQgAACAAJ&hl=en",
+      "year": 1990
+    },
+    {
+      "authors": "Denisova, A.; Cairns, P.",
+      "database": "acm",
+      "source": "Proceedings of the 2015 Annual Symposium on Computer-Human Interaction in Play",
+      "source_site": "www-users.york.ac.uk",
+      "title": "Adaptation in digital games: The effect of challenge adjustment on player performance and experience",
+      "url": "https://www-users.york.ac.uk/~pc530/pubs/Denisova_CHIPLAY15.pdf",
+      "year": 2015
+    },
+    {
+      "authors": "Denisova, A.; Cairns, P.; Guckelsberger, C.; Zendle, D.",
+      "database": "elsevier",
+      "source": "International Journal of Human-Computer Studies",
+      "source_site": "www-users.york.ac.uk",
+      "title": "Measuring perceived challenge in digital games: Development and validation of the Challenge Originating from Recent Gameplay Interaction Scale (CORGIS)",
+      "url": "https://www-users.york.ac.uk/~pc530/pubs/Denisova_IJHCS_20.pdf",
+      "year": 2020
+    },
+    {
+      "authors": "Cairns, P.; Power, C.; Barlet, M.; Haynes, G.",
+      "database": "sage journals",
+      "source": "Games and Culture",
+      "source_site": "journals.sagepub.com",
+      "title": "Enabled players: The value of accessible digital games",
+      "url": "https://doi.org/10.1177/1555412019893877",
+      "year": 2021
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    },
+    {
+      "authors": "Nguyen, C. T.",
+      "database": "oxford university press",
+      "source": "Oxford University Press",
+      "source_site": "academic.oup.com",
+      "title": "Games: Agency as Art",
+      "url": "https://doi.org/10.1093/oso/9780190052089.001.0001",
+      "year": 2020
+    },
+    {
+      "authors": "Fullerton, T.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "Game Design Workshop: A Playcentric Approach to Creating Innovative Games",
+      "url": "https://www.crcpress.com/Game-Design-Workshop-A-Playcentric-Approach-to-Creating-Innovative-Games/Fullerton/p/book/9781138098770",
+      "year": 2019
+    },
+    {
+      "authors": "Björk, S.; Holopainen, J.",
+      "database": "taylor francis",
+      "source": "Routledge, Taylor Francis",
+      "source_site": "routledge.com",
+      "title": "Patterns in Game Design",
+      "url": "https://www.routledge.com/Patterns-in-Game-Design/Bjork-Holopainen/p/book/9781584503545",
+      "year": 2005
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A formal approach to game design and game research",
+      "url": "https://www.aaai.org/Library/Workshops/2004/ws04-04-001.php",
+      "year": 2004
+    },
+    {
+      "authors": "Denisova, A.; Cairns, P.",
+      "database": "elsevier",
+      "source": "Entertainment Computing",
+      "source_site": "www-users.york.ac.uk",
+      "title": "Player experience and deceptive expectations of difficulty adaptation in digital games",
+      "url": "https://www-users.york.ac.uk/paul.cairns/pubs/Denisova_EntCom19.pdf",
+      "year": 2019
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A sports game can feel unfair in very specific ways. The passes may be too accurate, so every attack flows through midfield without resistance. The shots may be too wild, so good build-up ends with the ball in the stands. The goalkeeper may save everything, or almost nothing. Sprint speed may turn every through ball into a foot race. Marking may be so tight that receiving the ball feels impossible. A single difficulty label cannot describe all of those problems. Each one points to a different part of the simulation.\n\nGranular difficulty sliders answer that specificity. Instead of choosing only amateur, professional or legendary, the player adjusts separate error rates and abilities. Shot error controls how far attempts deviate from the intended target. Pass error controls the accuracy of distribution. First-touch error controls how cleanly a receiver controls the ball. Goalkeeper ability controls saving strength. Sprint speed scales pace, while marking tightness controls defensive pressure. These sliders are usually set before a match, saved in a profile and applied openly.\n\nThat openness separates sliders from two neighbouring systems. Discrete difficulty levels bundle many changes into one named step. Dynamic difficulty adjustment changes challenge during play, often in response to performance. Error-rate sliders do neither by default. They expose a fixed calibration that the player chooses, inspects and revises between matches. The distinction matters for trust. A player who set pass error to 60 knows why passes stray. A player facing a hidden adjustment may instead blame scripting, luck or the opponent.\n\nThe problem addressed here is calibration, not merely choice. Giving players twenty sliders does not guarantee a better match. Sliders interact, sometimes multiplicatively, and their labels rarely state their real effect. A five-point change in one place may be invisible. The same change elsewhere may double the number of broken attacks. Community presets help, but they also spread exploits and incompatible assumptions. Designers therefore need a language for what each slider does to observable events.\n\nThe central question is practical. How should designers structure granular difficulty sliders so that players can fine-tune error rates without destroying fairness, accessibility or the identity of the sport? The question has several parts. Which sliders should be independent, and which should move together? How large should one step feel? When does self-calibration become an exploit? How can telemetry suggest a better setting without secretly taking control away from the player?\n\nRules create the space in which such choices become meaningful. Salen and Zimmerman describe games as systems of rules that produce meaningful play [1]. A slider changes a rule parameter rather than the formal goal. Scoring still wins the match, yet the cost of creating a chance changes. That makes sliders a form of player-authored rule tuning. The player is not only selecting a challenge level. The player is editing the conditions under which skill will be tested.\n\nFlow theory explains why that editing can matter. Csikszentmihalyi links optimal experience to a balance between challenge and skill [2]. In a sports game, however, challenge is not one quantity. A player may read tactics well but struggle with timed shooting. Another may shoot precisely but lose possession under pressure. A single level treats those players as identical. Separate sliders let each player soften one bottleneck while preserving challenge elsewhere. The balance becomes multidimensional.\n\nExisting discussion often leaves a gap here. Difficulty research frequently studies levels, adaptation or assist modes as whole systems. Slider communities, meanwhile, share numbers without a shared model of their effects. One preset may lower pass error, raise sprint speed and weaken goalkeepers at once. Its author may call the result realistic, while another player finds it frantic. Without event-level arithmetic, the disagreement stays anecdotal. The gap is a transparent bridge between slider values and match statistics.\n\nThis article proposes a novel calibration model for that bridge. The new model maps slider values onto probabilities for passes, first touches and goals. It then follows those probabilities through sequences, presets and exploits. The numbers are illustrative, not measurements from a commercial title. Their value lies in comparability. A designer can replace the coefficients with telemetry from a real game. The structure still shows where interactions, caps and suggestions belong.\n\nThree claims organise the argument. First, error-rate sliders should be tuned as a portfolio, because possession multiplies several probabilities together. Second, perceived fairness depends on visibility and symmetry, not only on average difficulty. Third, telemetry should propose bounded adjustments and explain them, rather than silently adapting the match. Together, these claims turn sliders from a buried options screen into a designed calibration system. The player keeps authorship, while the game supplies evidence.\n\nA concrete example shows the stakes. Two friends may agree that a game is too easy, yet mean opposite things. One scores too freely because goalkeepers react slowly. The other keeps possession forever because passes never stray. A discrete level would make both matches harder in the same bundled way. Sliders let the first friend strengthen goalkeepers and the second raise pass error. The shared complaint separates into two different calibrations. That separation is the practical promise of granularity."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Challenge adjustment has a substantial research history. Denisova and Cairns studied adaptation in digital games and its effect on performance and experience [3]. Their work shows that changing challenge can improve experience when the change fits the player. Sliders pursue a related goal through a different route. The player, rather than the system, performs the adjustment. That difference changes agency, attribution and trust. A chosen handicap feels different from an imposed one, even at the same numerical difficulty.\n\nMeasuring challenge is itself difficult. Denisova and colleagues developed the CORGIS scale to capture perceived challenge from gameplay interaction [4]. Their framework separates performative, emotional, cognitive and decision-making challenge. Sports sliders map neatly onto that separation. Shot and pass error are mainly performative. Marking tightness adds decision pressure. Goalkeeper ability can create emotional frustration when good chances repeatedly fail. A preset that fixes one component may leave another untouched.\n\nAccessibility research widens the purpose of calibration. Cairns and colleagues argue that enabled players gain real value from accessible digital games [5]. A slider can enable participation without renaming the player as a beginner. Someone with limited fine motor control may need lower shot error. Someone learning tactics may keep shooting demanding while easing first-touch error. Granularity protects dignity because support can be specific. It also avoids forcing every assistance into one visible easy mode.\n\nDesign practice adds a warning about lenses and feedback. Schell urges designers to inspect a game through multiple lenses, including balance and player experience [6]. A slider screen viewed only as a balance tool looks complete when ranges are wide. Viewed through a usability lens, it may overwhelm players with unexplained numbers. Viewed through a fairness lens, asymmetric user and computer settings raise questions. Each lens reveals a different failure. Good slider design must satisfy several at once.\n\nArtificial intelligence research offers methods for exploring such parameter spaces. Yannakakis and Togelius survey how artificial intelligence can support game design and testing [7]. Automated matches could sweep slider combinations far faster than human testers. They could reveal settings where possession collapses or goals explode. Human players would then judge whether the surviving settings feel like football, basketball or hockey. Simulation finds extremes. Players decide which extremes still belong to the sport.\n\nAgency gives sliders a value beyond comfort. Nguyen treats games as a way of shaping and exploring agency [8]. Choosing a calibration is a small act of authorship before play begins. The player decides what kind of contest to enter. A low-error, high-marking preset creates a technical duel. A high-error, loose-marking preset creates chaos and counterattacks. Both can be legitimate. The design task is to make those authorship choices informed rather than accidental.\n\nPlaycentric design suggests how that information should be earned. Fullerton presents design as an iterative cycle of prototyping, play and revision [9]. Slider defaults should emerge from that cycle, not from round numbers alone. Testers can play short matches at several settings and report where challenge sits. Designers can compare those reports with pass completion, shot conversion and turnover counts. Iteration then adjusts ranges, step sizes and preset names. The options screen becomes a tested interface.\n\nPatterns help name recurring slider solutions. Björk and Holopainen catalogue game design patterns that recur across genres [10]. Community presets resemble a pattern of shared configuration. Players publish a named bundle, others import it, and discussion refines it over a season. The pattern succeeds when presets carry context: game version, match length, camera, control scheme and intended statistics. Without context, a copied preset is only a list of numbers. With context, it becomes transferable design knowledge.\n\nThe mechanics, dynamics and aesthetics framework clarifies interaction effects. Hunicke, LeBlanc and Zubek separate formal rules from the behaviour and feelings they produce [11]. Pass error is a mechanic. Tiki-taka possession or constant turnovers are dynamics. Calm control or frantic randomness is an aesthetic result. A designer who changes only mechanics may miss the dynamic threshold. Possession, for example, depends on repeated success. Small mechanic changes can therefore flip the whole style of a match.\n\nExpectations also shape how adaptation is judged. Denisova and Cairns later examined player experience and deceptive expectations around difficulty adaptation [12]. Their findings underline that belief about adjustment can influence immersion. Visible sliders make belief accurate by design. The player knows the settings and can change them openly. That transparency is an advantage over hidden adaptation. It also creates responsibility: the interface must not promise realism that the numbers do not deliver.\n\nDiscrete levels and dynamic adjustment still have roles. Levels give newcomers a safe starting point with one decision. Dynamic systems can rescue a match that is clearly mismatched. Sliders serve a third need: stable, inspectable, player-owned calibration. Confusing these roles causes design errors. A level should probably load a slider preset rather than hide a separate rule set. Dynamic help, if present, should declare itself and remain optional. Otherwise players cannot tell which system changed their match.\n\nPerceived fairness completes the theoretical picture. Players accept errors they can attribute to their own input, the opponent or a chosen setting. They resent errors that appear random, asymmetric or unexplained. Error-rate sliders sit exactly on that boundary. Raise shot error too far and aiming feels ignored. Lower it to zero and finishing becomes mechanical. The target is not maximum realism in isolation. The target is a legible relationship among intention, execution, opponent quality and outcome.\n\nError itself deserves theoretical respect. In sport, mistakes create turnovers, rebounds, counterattacks and drama. A simulation with almost no execution error becomes a contest of perfect inputs. A simulation with excessive error becomes a lottery that ignores intention. Slider design therefore chooses an error ecology, not merely a difficulty amount. The right ecology depends on the sport, match length and audience. It also depends on whether players control one athlete or a whole team."
+    },
+    {
+      "title": "Method",
+      "text": "The model uses six illustrative sliders, each ranging from 0 to 100. Shot error, pass error and first-touch error rise as execution becomes less reliable. Goalkeeper ability rises as saving becomes stronger. Sprint speed scales running pace around a neutral value. Marking tightness rises as defenders stay closer and press sooner. A value of 50 represents the balanced default for every slider. User and computer teams can hold separate values, which later allows exploit analysis.\n\nPass completion follows a logistic function of pass error. The logit equals 2.2 minus 0.018 multiplied by pass error. At the default value of 50, completion is 78.6 percent for a typical pass. At 25, completion rises to 85.2 percent. At 75, it falls to 70.1 percent. The curve avoids impossible probabilities at the extremes. Even at zero error, completion reaches only 90.0 percent, because pressure and interception remain.\n\nFirst-touch retention uses a similar logistic form. Its logit equals 2.6 minus 0.020 multiplied by first-touch error. Retention is 93.1 percent at zero error and 83.2 percent at the default. At 100, retention falls to 64.6 percent. This slider represents control under ordinary pressure, not a deliberate skill move. A failed touch may still be recovered, so retention is stricter than possession loss. The distinction keeps the model honest about what one event means.\n\nGoal probability combines shot error with goalkeeper ability. Its logit equals 0.2 minus 0.014 multiplied by shot error, minus 0.012 multiplied by goalkeeper ability. At both defaults, a typical shot scores with probability 25.0 percent. The typical shot is a decent chance, neither a tap-in nor a hopeful effort. Better chances would shift the intercept upward. Worse chances would shift it downward. Slider effects can then be compared on a common chance quality.\n\nSprint speed uses a linear scale rather than a probability. The speed factor equals 0.92 plus 0.0016 multiplied by the slider value. The default therefore gives exactly 1.000. A value of 40 gives 0.984, while 60 gives 1.016. Across the full range, pace varies from 0.920 to 1.080. That sixteen-point spread is large for a sports simulation. It shows why speed sliders need narrower competitive ranges than error sliders.\n\nMarking tightness affects opponent passing and fouls together. Opponent pass completion uses a logit of 1.3 minus 0.008 multiplied by marking tightness. Completion falls from 78.6 percent at zero marking to 71.1 percent at the default. At maximum marking, it reaches 62.2 percent. Modelled fouls rise from 8.0 per ninety minutes at zero to 11.0 at the default. At maximum, fouls reach 14.0. Tight marking therefore buys disruption at a disciplinary price.\n\nSequences reveal interaction effects that single events hide. A five-pass sequence requires five completed passes and five retained touches. Its success probability is the product of pass completion and first-touch retention, raised to the fifth power. At both defaults, sequence success is only 11.9 percent. That low figure reflects an uninterrupted sequence without recovery. Real attacks include deflections, second balls and backward passes. The sequence measure is still useful for comparing settings.\n\nMatch-level scoring uses twelve typical shots per team. Expected goals equal twelve multiplied by goal probability. Balanced defaults therefore produce 3.00 expected goals per team. That total is high for football but reasonable as an illustrative attacking match. The exact sport matters less than the comparison. Changing shot error or goalkeeper ability moves expected goals in a traceable way. Designers can rescale shot volume for basketball, hockey or handball.\n\nThe procedure followed five explicit steps. The first step set selection criteria for sliders, requiring each one to map to an observable match event. The second step recorded slider definitions and coefficients as data, with defaults fixed at 50. The third step applied the analysis to balanced, preset, accessibility and exploit settings. Inclusion covered user and computer values separately, while exclusion removed weather, fatigue and player ratings. The fourth step compared event, sequence and match outcomes. The fifth step reviewed each result for fairness and exploit risk.\n\nTelemetry suggestions use the same equations in reverse. Suppose a player completes 68.0 percent of passes while the chosen target is 82.0 percent. The logit gap is about 0.76. Dividing by the pass coefficient of 0.018 implies a reduction of about 42 slider points. That jump is too large to apply at once. The method therefore caps one suggestion at fifteen points. A default pass error of 50 would move only to 35, with the reason shown.\n\nThe model has clear limits. It omits player ratings, tactics, fatigue, momentum, input timing and chance quality variation. It treats each pass and touch as independent, which real matches violate. It also assumes one typical shot rather than a distribution. Those simplifications are acceptable for calibration design. They become dangerous only if a team mistakes illustrative coefficients for measured truth. Real deployment should fit coefficients to telemetry and playtest reports.\n\nTwo safeguards govern interpretation of the results. First, every comparison holds chance quality and shot volume constant unless stated otherwise. Second, suggested telemetry changes are capped and re-measured rather than applied in full. These safeguards follow the iterative logic of playcentric design [9]. They also suit simulation-assisted tuning, where automated sweeps propose candidates for human judgement [7]. The model therefore supports decisions without pretending to replace playtesting, observation or player interviews."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "At balanced defaults, the model describes a readable attacking match. Pass completion is 78.6 percent, first-touch retention is 83.2 percent and goal probability is 25.0 percent. Twelve typical shots produce 3.00 expected goals for each team. Possession sequences remain fragile, with five clean pass-and-touch cycles succeeding 11.9 percent of the time. That combination feels plausible for an open sports game. Attacks form often, but sustained perfection stays rare.\n\nPass error alone changes the texture of build-up. Reducing it from 50 to 25 raises completion from 78.6 percent to 85.2 percent. Over 400 attempted passes, that difference means about 26 additional completed passes. Raising pass error to 75 lowers completion to 70.1 percent. The same 400 passes then lose about 34 completions compared with default. A twenty-five-point move is therefore not cosmetic. It rewrites how often attacks survive midfield.\n\nFirst-touch error has a similar but distinct effect. Reducing it from 50 to 25 raises retention from 83.2 percent to 89.1 percent. Receivers can turn, shield the ball or play one-touch combinations more reliably. Raising it to 75 lowers retention to 75.0 percent. Heavy touches invite tackles and force backward passes. Players often blame pass error for those turnovers. The model shows that reception quality can be the real bottleneck.\n\nInteraction is where slider design becomes interesting. With pass and first-touch error both at 30, five-sequence success rises to 22.2 percent. With both at 70, it falls to 5.2 percent. The ratio between those settings exceeds four to one. Neither slider moved to an extreme. Their product across ten events created the transformation. This is the central arithmetic of possession. Designers must test combinations, not only one slider at a time.\n\nMixed settings reveal which bottleneck dominates. Pass error at 30 with first-touch error at 70 gives sequence success of 11.2 percent. The reverse pairing gives 10.2 percent. Both sit near the default value of 11.9 percent. Improving distribution while ruining reception gains almost nothing. Improving reception while passes stray also gains little. A preset that moves only one of the pair may disappoint its author. Balanced movement across the chain matters more.\n\nShot error controls how build-up converts into reward. Against a default goalkeeper, reducing shot error from 50 to 25 raises goal probability from 25.0 percent to 32.1 percent. Twelve shots then produce 3.85 expected goals instead of 3.00. Raising shot error to 75 lowers goal probability to 19.0 percent. Expected goals fall to 2.28. Players feel that change as finishing quality. The underlying chance creation has not changed at all.\n\nGoalkeeper ability can cancel or amplify shot settings. With shot error at 50, a goalkeeper at 25 allows 31.0 percent conversion. A goalkeeper at 75 allows only 19.8 percent. At the maximum of 100, conversion falls to 15.4 percent. At zero, it rises to 37.8 percent. A community preset that weakens goalkeepers while lowering shot error therefore stacks two scoring boosts. Its high scores should not surprise anyone who reads the arithmetic.\n\nSprint speed changes space rather than event probability. Moving from 50 to 60 raises the speed factor from 1.000 to 1.016. A winger covering 40 metres at 8 metres per second saves about 0.63 seconds. That margin can turn a recovering defender into a spectator. Moving to 40 produces the opposite effect. Speed sliders thus alter tactical geometry, not just animation pace. Small values deserve respect, especially when user and computer speeds differ.\n\nMarking tightness trades disruption against fouls and space. At the default, opponent pass completion is 71.1 percent with 11.0 modelled fouls. At 75, completion falls to about 66.8 percent and fouls rise to 12.5. At 25, completion rises to about 75.0 percent and fouls fall to 9.5. Tight marking can therefore protect a lead while risking set pieces. Loose marking can invite pressure but preserve shape. The slider expresses a tactical preference, not only a difficulty choice.\n\nCommunity presets package these interactions into named styles. A realistic preset might raise pass error to 58, first-touch error to 56 and goalkeeper ability to 55. It might also lower sprint speed to 47 and raise marking to 54. Each move is small, yet together they slow possession and reduce conversion. A arcade preset might do the reverse. Preset names should describe the intended match, not promise objective realism. Statistics from test matches should travel with the preset.\n\nPreset sharing needs version discipline. A bundle tuned before a patch may behave differently after passing physics change. Match length matters because fatigue and shot volume change expected totals. Camera and control scheme matter because input difficulty changes effective error. A responsible preset page therefore lists game version, match length, controls and observed statistics. It should also state user and computer values separately. Hidden asymmetry inside a popular preset damages trust quickly.\n\nAccessibility presets show the humane side of granularity. A player with tremor may set shot error to 30 while keeping marking and goalkeeper ability at default. Conversion rises, but tactical challenge remains. A player learning the sport may set first-touch error to 35 and pass error to 40. Possession becomes forgiving enough to practise decisions. Neither player needs every opponent weakened. Specific support preserves more of the game than a blanket easy level [5].\n\nAccessibility also concerns the interface itself. Sliders need large targets, keyboard and controller support, numeric readouts and reset options. Changes should preview their effect in plain language. A label might say that pass error 35 usually raises completion by several points. Colour alone should not carry meaning. Presets should be importable without copying twenty numbers by hand. Calibration that only dexterous players can operate defeats its own purpose.\n\nPerceived fairness depends on symmetry and attribution. If user and computer share pass error 60, stray passes feel like a chosen simulation style. If only the user has pass error 60, the same stray pass feels like sabotage. Asymmetry is sometimes necessary to challenge experts. It should be declared, bounded and preferably paired with stronger computer decision-making. Players forgive losing to better choices sooner than losing to invisible execution penalties.\n\nExploits expose the opposite boundary. Set user shot error to 0, computer shot error to 100, user goalkeeper ability to 100 and computer goalkeeper ability to 0. User conversion becomes 55.0 percent, while computer conversion falls to 8.3 percent. Twelve shots each produce 6.60 expected goals against 1.00. The match is decided before tactics begin. Single-player freedom may permit that fantasy. Ranked, career-record and achievement contexts should not treat it as equivalent.\n\nA milder exploit still distorts competition. Lowering only user pass and first-touch error to 30 nearly doubles clean sequence success. Raising computer marking burden or error at the same time compounds the advantage. Designers should therefore classify settings by context. Exhibition play can allow anything. Career mode can allow wide ranges with records flagged. Online ranked play should lock sliders or use an agreed preset. The rule is consent: everyone affected should know the calibration.\n\nCaps and coupling can reduce exploit space without removing freedom. Competitive presets might limit user-computer differences to fifteen points per slider. Error sliders might move in linked pairs when a realism lock is enabled. Goalkeeper ability might be capped when shot error is very low. Such guardrails should be visible before the match. A hidden cap would recreate the distrust that sliders were meant to solve. Transparency turns a restriction into part of the contest.\n\nTelemetry can help players calibrate without taking authorship away. The game can track pass completion, first-touch losses, shot conversion, sprint duels and fouls. After several matches, it can compare those rates with the player's chosen target style. A suggestion might read: passes complete at 68 percent, below your 82 percent target. Try pass error 35 instead of 50 for three matches. The player can accept, edit or dismiss the suggestion.\n\nBounded suggestions matter because raw inversion overreacts. The earlier example implied a forty-two-point pass-error reduction. Applying that jump would change the game beyond recognition. Capping one suggestion at fifteen points creates a testable step. Re-measuring after several matches prevents oscillation. Suggestions should also use enough events, not one bad match. Four hundred passes give a steadier signal than forty. Patience is part of honest telemetry.\n\nTelemetry must separate slider effects from opponent and context effects. Pass completion against a pressing elite team should not trigger the same advice as completion against a weak side. Shot conversion depends on chance quality, not only finishing. Sprint outcomes depend on player ratings and fatigue. A suggestion engine should therefore normalise by opponent strength and chance quality where possible. Otherwise it will chase noise and teach players to distrust it.\n\nDiscrete levels can coexist with sliders as starting presets. A beginner level might load pass error 38, first-touch error 38, shot error 40 and goalkeeper ability 42. A legendary level might load higher user error, stronger goalkeeping and tighter marking. The player can then inspect and adjust the bundle. This design keeps one-click entry for newcomers. It also removes the mystery of what a level actually changed. Levels become doors into calibration, not walls around it.\n\nDynamic adjustment needs a stricter boundary. If a game adapts during a match, it should say so before kickoff. It should also respect slider limits chosen by the player. For example, adaptation might move effective pass error within five points of the set value. It should never silently override an accessibility setting. Denisova and Cairns show that expectations around adaptation affect experience [12]. Declared adaptation can be a feature. Secret adaptation reads as betrayal when discovered.\n\nTesting should cover the corners of the slider space. Automated matches can sweep combinations and flag degenerate outcomes. Human testers can then judge feel, fairness and sport identity [7]. Test reports should include event rates, not only win rates. A preset can produce balanced wins with absurd statistics. Thirty shots, twelve fouls and 55 percent pass completion may be balanced yet unrecognisable. The sport's statistical fingerprint is part of balance.\n\nDefaults deserve special care because most players never change them. Default sliders should produce the intended sport for the median player. They should not assume community presets will repair the game. Step size also matters: one point should be fine adjustment, five points should be noticeable and twenty-five should transform style. Interfaces can group sliders into possession, finishing, defending and pace. Grouping teaches interaction better than an alphabetical list.\n\nFinally, designers should publish a calibration guide inside the game. The guide can show what each slider changes, what it does not change and which statistics to watch. It can offer three named presets with observed event rates. It can warn that user-computer asymmetry affects records. Such guidance converts trial and error into informed experimentation. The options screen then becomes part of game design, not an appendix to it.\n\nMatch length changes how slider effects accumulate. In a short five-minute match, a few extra turnovers can decide the result. In a longer match, the same error rates produce more events and steadier statistics. Presets tuned for short matches may feel too chaotic over ninety simulated minutes. Designers should therefore test presets at the lengths players actually choose. Telemetry suggestions should likewise count events, not only matches played. Evidence thresholds protect players from advice based on tiny samples.\n\nTeam and player ratings interact with sliders in another way. Elite passers should stray less than weak passers at the same pass error setting. Elite goalkeepers should save more than weak goalkeepers at the same ability setting. If sliders erase rating differences, squad building loses meaning. If ratings overwhelm sliders, calibration feels powerless. The healthy relationship is multiplicative and bounded. Ratings express who the athletes are, while sliders express how forgiving execution should be.\n\nOnline play adds a social contract to calibration. Friends can agree on a preset before a private match and inspect every value. Public matchmaking needs a locked standard so results remain comparable. Seasonal preset rotations could refresh that standard without hidden changes. Patch notes should state when physics changes alter preset behaviour. Players can then decide whether to keep, revise or retire a favourite bundle. Trust grows when the terms of contest stay visible.\n\nA worked preset comparison makes the portfolio effect concrete. Suppose a player wants slower, more deliberate build-up without fewer goals. Raising pass error to 58 lowers completion to about 75.9 percent. Raising first-touch error to 56 lowers retention to about 80.9 percent. Five-sequence success then falls from 11.9 percent to roughly 8.6 percent. Lowering shot error to 42 raises conversion against a default goalkeeper to about 27.7 percent. Possession becomes harder, while finishing becomes slightly kinder. The match changes character without simply becoming harder overall.\n\nThe reverse preset creates a different sport. Pass error at 42 and first-touch error at 44 lift sequence success to about 15.7 percent. Shot error at 58 with goalkeeper ability at 56 lowers conversion to about 20.8 percent. Teams circulate the ball smoothly but struggle to finish. That profile suits players who enjoy control and tactical patience. It frustrates players who want reward for reaching the final third. Neither preset is more correct in isolation. Each expresses a preference about where difficulty should live [4]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Granular difficulty sliders give sports games a finer language of challenge. Shot error, pass error and first-touch error shape execution. Goalkeeper ability shapes conversion. Sprint speed shapes space, and marking tightness shapes pressure. Together, those error rates and abilities decide whether a match feels technical, frantic, forgiving or cruel. A single difficulty label cannot carry that much information. Sliders can, provided their effects are made legible.\n\nThe calibration model shows why legibility needs arithmetic. Pass completion moves from 78.6 percent at the default to 85.2 percent at pass error 25. Goal probability moves from 25.0 percent to 40.1 percent when shot error falls to zero. Five-pass sequence success ranges from 5.2 percent to 22.2 percent across plausible paired settings. These are not decorative numbers. They predict how possession, finishing and fairness will feel.\n\nInteraction is the central lesson for designers. Possession multiplies pass completion by first-touch retention again and again. Scoring multiplies chance creation by conversion against goalkeeper ability. Marking buys disruption with fouls. Sprint speed quietly rewrites defensive geometry. Tuning one slider in isolation therefore misleads. A portfolio view, tested across combinations, protects both balance and the identity of the sport.\n\nCommunity presets turn that portfolio into shared knowledge. A good preset names an intended style and reports the statistics it produced. It records game version, match length, controls and user-computer symmetry. A bad preset hides asymmetry or promises realism without evidence. Designers can support the good kind with import tools, context fields and preset comparison. The community then becomes a calibration laboratory rather than a rumour mill.\n\nAccessibility is not a side benefit of granularity. It is one of its strongest justifications. Specific support for shooting, receiving or passing lets more players enter the real tactical game. It preserves challenge where the player wants challenge. It also avoids reducing every need to an easy mode. Accessible slider interfaces, plain-language previews and importable presets complete that promise. Calibration should enable players, not test their patience.\n\nFairness and exploits define the guardrails. Symmetric, visible settings feel like chosen rules. Hidden or extreme asymmetry feels like manipulation, even when the player set it for advantage. Exhibition freedom can remain wide. Ranked and record-bearing contexts need locks, caps or agreed presets. The principle is consent with information. Everyone affected by a calibration should be able to see it before play begins.\n\nTelemetry should advise, not rule. Event rates can reveal that passes, touches or shots sit far from a chosen target. Bounded suggestions can propose a fifteen-point step and explain the evidence. The player accepts, edits or dismisses the change. That loop respects authorship while replacing guesswork with measurement. It also distinguishes sliders from dynamic difficulty adjustment. The match stays stable; learning happens between matches.\n\nDiscrete levels still belong at the entrance. They can load transparent slider presets for players who want one decision. Dynamic adjustment, if used at all, should be declared and bounded by player settings. Neither system should secretly rewrite the calibration. Each tool then has a clear role: levels invite, sliders calibrate and telemetry advises. Confusion among those roles is what breeds distrust.\n\nFuture work should fit the model to real telemetry from specific sports. Coefficients for passing, touch, shooting and goalkeeping will differ by title and control scheme. Researchers can test whether suggested adjustments improve perceived challenge and retention. Designers can study which preset contexts players actually read. The framework is ready for that evidence. Its equations can be refitted without changing the underlying design argument.\n\nThe contribution of this article is a new way to judge difficulty sliders. Instead of asking whether a setting is easy or hard, ask which error rates moved, how they interact and who consented. Instead of copying presets blindly, compare their event statistics. Instead of hiding adaptation, let players calibrate openly with telemetry support. Sports games then offer not only opponents to beat, but a contest whose terms players can understand and shape.\n\nThe practical recommendation is concise. Ship strong defaults, transparent presets and grouped sliders with plain-language previews. Bound asymmetry where records or rankings matter. Let telemetry suggest small, explained steps between matches. Test combinations across match lengths, ratings and control schemes. Those habits turn error rates from hidden frustration into chosen texture. They also give every player a fairer route into the sport being simulated.\n\nThat preference is the heart of the matter. Difficulty is not only an amount to raise or lower. It has a location, a texture and an owner. Granular sliders let designers place challenge in passing, receiving, finishing, goalkeeping, pace or marking. They let players own that placement openly. A well-calibrated sports game respects both sides of that exchange."
+    }
+  ],
+  "slug": "granular-difficulty-sliders-error-rates-sports-game-design",
+  "tables": [
+    {
+      "caption": "Modelled event probabilities as error-rate and ability sliders move from the balanced default of 50",
+      "rows": [
+        [
+          "Slider value",
+          "Pass completion (percent)",
+          "First-touch retention (percent)",
+          "Goal probability versus goalkeeper 50 (percent)",
+          "Goal probability with shot error 50 (percent)",
+          "Sprint speed factor"
+        ],
+        [
+          0,
+          90,
+          93.1,
+          40.1,
+          37.8,
+          0.92
+        ],
+        [
+          25,
+          85.2,
+          89.1,
+          32.1,
+          31,
+          0.96
+        ],
+        [
+          50,
+          78.6,
+          83.2,
+          25,
+          25,
+          1
+        ],
+        [
+          75,
+          70.1,
+          75,
+          19,
+          19.8,
+          1.04
+        ],
+        [
+          100,
+          59.9,
+          64.6,
+          14.2,
+          15.4,
+          1.08
+        ]
+      ],
+      "source": "Author's illustrative scenario model; coefficients stated in the Method section."
+    },
+    {
+      "caption": "Interaction, preset and exploit outcomes: five-pass sequence success and expected goals from twelve shots",
+      "rows": [
+        [
+          "Setting",
+          "Pass error",
+          "First-touch error",
+          "Five-pass sequence success (percent)",
+          "User expected goals",
+          "Computer expected goals"
+        ],
+        [
+          "Balanced defaults",
+          50,
+          50,
+          11.9,
+          3,
+          3
+        ],
+        [
+          "Forgiving possession",
+          30,
+          30,
+          22.2,
+          3,
+          3
+        ],
+        [
+          "Harsh possession",
+          70,
+          70,
+          5.2,
+          3,
+          3
+        ],
+        [
+          "Mixed bottleneck A",
+          30,
+          70,
+          11.2,
+          3,
+          3
+        ],
+        [
+          "Mixed bottleneck B",
+          70,
+          30,
+          10.2,
+          3,
+          3
+        ],
+        [
+          "Extreme exploit",
+          50,
+          50,
+          11.9,
+          6.6,
+          1
+        ]
+      ],
+      "source": "Author's illustrative scenario model; sequence and expected-goals rules stated in the Method section."
+    }
+  ],
+  "title": "Granular difficulty sliders and error rates in sports game design: calibrating shot, pass and goalkeeper challenge"
+}

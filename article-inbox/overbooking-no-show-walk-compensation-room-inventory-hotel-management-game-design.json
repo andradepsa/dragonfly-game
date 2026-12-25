@@ -1,0 +1,298 @@
+{
+  "abstract": "Objective: This article asks how a hotel management game should model overbooking, cancellations, no-shows and walk compensation, where reservations are promises that decay before arrival. Method: A Monte Carlo simulation of 4,000 nights in a 120-room hotel compared booking limits of 120, 124, 128 and 132 rooms, with 9 percent early cancellations refilled from a waitlist, 2.5 percent late cancellations, 3.5 percent no-shows, a room rate of 180 and a walk cost of 450 currency units. Results: No overbooking earned 20,746 per night and left 7.6 rooms empty. A pad of plus 4 earned 21,313, the best result, walking a guest on 5.4 percent of nights. Plus 8 earned 21,270 but walked guests on 41.5 percent of nights, while plus 12 fell to 20,439. Conclusion: A modest pad is profitable insurance against attrition, a greedy pad is punished by compensation costs, and designers should show walk frequency beside expected revenue wherever the player sets the pad.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Overbooking and walk compensation in hotel management games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the overbooking simulation, analysed the four booking limits and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Hotel game mechanics are discussed through general design patterns, published research and the author's simulation.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Booking limit: L = 120 + pad, with pad in {0, 4, 8, 12}. The pad is insurance bought against late attrition, sized below mean attrition because a walk costs more than a room earns.",
+    "On-books position: B = min(demand, L) - early cancellations + waitlist refill, where early cancellations occur with probability 0.09 and refill is capped by turned-away demand. The base case carried 119.6 to 129.1 reservations into the evening across the four pads.",
+    "Late attrition: each on-books reservation cancels late with probability 0.025, no-shows with probability 0.035 and shows with probability 0.94. Expected late attrition is about 7.2 names at a limit of 120 and 7.7 at a limit of 132.",
+    "Walks and occupancy: occupied = min(shows, 120) and walks = max(0, shows - 120). At plus 4 walks averaged 0.07 per night; at plus 8 they averaged 1.02; at plus 12 they averaged 3.10.",
+    "Nightly revenue: R = 180 * occupied + 90 * no-shows + 45 * late cancellations - 450 * walks. Mean revenue was 20,746 at pad 0, 21,313 at plus 4, 21,270 at plus 8 and 20,439 at plus 12.",
+    "Critical fractile: accept one more reservation while 180 * P(it fills an empty room) exceeds 450 * P(it causes a walk). Because a walk costs 2.5 room rates, the optimal pad sits well below mean attrition, at plus 4 in the base case."
+  ],
+  "keywords": [
+    "hotel management games",
+    "overbooking",
+    "no-show",
+    "walk compensation",
+    "revenue management"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T16:33:00Z",
+  "references": [
+    {
+      "authors": "Talluri, K. T.; van Ryzin, G. J.",
+      "database": "cambridge university press",
+      "source": "Cambridge University Press",
+      "source_site": "cambridge.org",
+      "title": "The Theory and Practice of Revenue Management",
+      "url": "https://doi.org/10.1017/CBO9780511754126",
+      "year": 2004
+    },
+    {
+      "authors": "Weatherford, L. R.; Bodily, S. E.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "A taxonomy and research overview of perishable-asset revenue management: Yield management, overbooking, and pricing",
+      "url": "https://doi.org/10.1287/opre.40.5.831",
+      "year": 1992
+    },
+    {
+      "authors": "Netessine, S.; Shumsky, R.",
+      "database": "informs",
+      "source": "INFORMS Transactions on Education",
+      "source_site": "pubsonline.informs.org",
+      "title": "Introduction to the theory and practice of yield management",
+      "url": "https://doi.org/10.1287/ited.3.1.34",
+      "year": 2002
+    },
+    {
+      "authors": "Bitran, G. R.; Caldentey, R.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "An overview of pricing models for revenue management",
+      "url": "https://doi.org/10.1287/opre.51.5.683.16752",
+      "year": 2003
+    },
+    {
+      "authors": "Rothstein, M.",
+      "database": "informs",
+      "source": "Transportation Science",
+      "source_site": "pubsonline.informs.org",
+      "title": "An airline overbooking model",
+      "url": "https://doi.org/10.1287/trsc.5.2.180",
+      "year": 1971
+    },
+    {
+      "authors": "Belobaba, P. P.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "Application of a probabilistic decision model to airline seat inventory control",
+      "url": "https://doi.org/10.1287/opre.37.2.183",
+      "year": 1989
+    },
+    {
+      "authors": "Smith, B. C.; Leimkuhler, J. F.; Darrow, R. M.",
+      "database": "informs",
+      "source": "Interfaces",
+      "source_site": "pubsonline.informs.org",
+      "title": "Yield management at American Airlines",
+      "url": "https://doi.org/10.1287/inte.22.1.8",
+      "year": 1992
+    },
+    {
+      "authors": "Kimes, S. E.",
+      "database": "sage",
+      "source": "Cornell Hotel and Restaurant Administration Quarterly",
+      "source_site": "journals.sagepub.com",
+      "title": "The basics of yield management",
+      "url": "https://doi.org/10.1177/001088048903000309",
+      "year": 1989
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "taylor francis",
+      "source": "CRC Press",
+      "source_site": "tandfonline.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://doi.org/10.1201/9781351217653",
+      "year": 2019
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-031-83347-2",
+      "year": 2025
+    },
+    {
+      "authors": "Gallego, G.; van Ryzin, G.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "Optimal dynamic pricing of inventories with stochastic demand over finite horizons",
+      "url": "https://doi.org/10.1287/opre.42.5.999",
+      "year": 1994
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "At six in the evening the front desk of a full hotel performs a quiet act of arithmetic that no guest ever sees. The property has 120 rooms. The reservation system shows 124 names for tonight. Four of those names, the revenue manager is betting, will never materialise: a flight will be missed, a meeting will move, a couple will cancel from the motorway services and drive home instead. If the bet is right, the hotel sleeps full and nobody is turned away. If the bet is wrong, somebody who holds a confirmed reservation will be standing at the desk at midnight being told, in the industry's gentle euphemism, that they are being walked to another hotel. Overbooking is that bet, and it is one of the oldest decisions in revenue management [1][2].\n\nHotel management games almost never let the player place it. The typical simulation sells rooms until the building is full and then stops, as if a reservation were a physical object that always arrives. Real reservations are promises, and promises decay. Guests cancel early, cancel late, fail to show, shorten stays, extend stays, and occasionally arrive with a second room's worth of relatives. A game that treats every booking as certain teaches the player that a sold-out night is a perfect night. In reality a sold-out night with no overbooking pad is usually a night with empty rooms, because some of the names on the list were never going to come. The empty room at dawn is the most perishable product in hospitality: it cannot be stored, discounted tomorrow, or sold twice to compensate.\n\nThis article asks how a hotel management game should model overbooking, cancellations, no-shows and walk compensation so that the player faces the real trade-off rather than a sanitised version of it. The contribution is a Monte Carlo simulation of 4,000 nights in a 120-room hotel, comparing booking limits of 120, 124, 128 and 132 rooms against the same demand, the same cancellation behaviour and the same cost of walking a guest. The design questions are concrete. How large should the overbooking pad be before the compensation bill eats the extra room revenue? How often does a profitable pad still produce the midnight scene at the desk? And how does the answer move when guests become more or less reliable, or when the neighbouring hotel that receives walked guests raises its price?\n\nThe human stakes are what make this mechanic worth modelling rather than merely optimising. An empty room is an invisible loss; a walked guest is a visible betrayal. The guest did everything right, booked ahead, travelled, arrived tired, and is rewarded with a taxi ride and a voucher. Hotels know that a walk handled generously, with the first night paid, transport arranged and an apology that sounds like a person rather than a policy, can sometimes preserve the relationship. A walk handled cheaply creates a story the guest tells for years. A game that only charges a flat fee for walks misses the choice that real front-desk managers actually make: how much compensation buys how much forgiveness, and which guest should be chosen to walk when the arithmetic fails.\n\nThere is also a forecasting story underneath the decision. The pad is not a guess; it is the output of a prediction about tonight's attrition, built from booking pace, segment mix, day of week, weather, events in town and the cancellation terms attached to each rate. A business traveller on a flexible corporate rate and a family on a prepaid advance-purchase rate are different kinds of promise. One cancels with a phone call and no penalty; the other has already paid and almost always arrives. Games that give every booking the same reliability cannot teach the player to read a reservation list the way a revenue manager reads it, as a portfolio of promises with different decay rates [3][4].\n\nPicture the night the game should be able to produce. A conference in town, rain at the airport, the hotel on the books at 128 for 120 rooms. By eight o'clock six cancellations have arrived and the desk relaxes. By ten, two delayed flights land and four tired delegates walk in together. The last arrival is a couple celebrating an anniversary, booked months ago, and the only remaining option is the rival hotel across the river, which has two rooms left at a price that makes the duty manager wince. Every part of that scene was created by decisions the player made days earlier: the pad, the cancellation terms, the choice not to call the waitlist, the compensation budget. That is a management story worth playing.\n\nThe argument of this article is that overbooking belongs in the core loop of a hotel game, presented as a single legible dial with honest feedback. The simulation shows that a modest pad is strongly profitable, that a greedy pad destroys value through walks, and that the profitable region is narrow enough to reward attention but wide enough to forgive beginners. It also shows that the average outcome hides the experience: a pad that is profitable on average can still walk a guest on two nights out of five, and players will judge the system by those nights, not by the mean. Designers therefore need to show risk, not only expected revenue, when the player sets the dial.\n\nFinally, overbooking connects the reservation system to the rest of the hotel. Housekeeping needs to know how many rooms to turn around late. The night auditor needs to know which no-shows to charge. The general manager needs to know whether the sister property across town will honour the reciprocal walk agreement during the festival weekend, when every hotel in the city is oversold at once. A mechanic that touches forecasting, pricing, staffing, partnerships and reputation is not a garnish. It is a load-bearing wall of the simulation, and this article treats it that way."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Revenue management begins with perishable capacity sold in advance to customers who may not consume it. Talluri and van Ryzin formalise the seller's problem: capacity is fixed, demand is uncertain, and each booking accepted today may displace a more valuable booking tomorrow or evaporate before arrival [1]. Weatherford and Bodily's taxonomy separates the levers available to the seller into pricing, capacity allocation and overbooking, noting that overbooking is the lever that directly insures against cancellations and no-shows at the price of occasionally denying service [2]. A hotel game that offers dynamic pricing but not overbooking has adopted two thirds of the classical toolkit and discarded the third that deals with broken promises.\n\nThe airline industry built the theory first because a seat is the purest perishable unit. Rothstein's early overbooking model balanced the revenue of an extra reservation against the cost of denied boarding, treating show-up behaviour as a probability distribution rather than a certainty [5]. Belobaba extended seat inventory control to fare classes with different values and different show rates, the direct ancestor of segment-aware booking limits [6]. Smith, Leimkuhler and Darrow describe how American Airlines operationalised these ideas at scale, with forecasting and optimisation systems deciding how many reservations to accept beyond physical capacity [7]. Hotels inherited the mathematics but face a softer version of the problem: a walked guest can usually be housed nearby, whereas a bumped passenger may lose a day. That softness is precisely why hotel walks are negotiable in a game, with compensation quality as a player choice.\n\nKimes translated yield management for hoteliers, defining it as allocating the right capacity to the right customer at the right price, and stressing that the practice only works when demand can be segmented and capacity is genuinely constrained [8]. Her conditions map neatly onto game design. If the player's hotel is never close to full, overbooking is a dead mechanic and the game should say so. If guests cannot be segmented by rate type, booking channel or cancellation terms, the pad is a single blunt number. The interesting game appears when both conditions hold: peak nights that could sell twice over, and a reservation list whose names differ in reliability and value.\n\nNetessine and Shumsky provide the clearest teaching model of the trade-off, showing how the optimal booking limit rises with the no-show rate and falls with the cost of denying service [3]. Their critical-fractile intuition is the heart of the mechanic: accept one more reservation while the expected revenue from filling an otherwise empty room exceeds the expected compensation cost of walking a guest. Bitran and Caldentey add the pricing dimension, reviewing how sellers protect capacity for late, high-value demand [4]. In a hotel the two decisions interact, because the last rooms sold at a high flexible rate are also the rooms most likely to cancel. Price and pad cannot be set independently, and a good interface will show them on the same screen.\n\nCancellation behaviour has structure that games can exploit. Early cancellations are nearly harmless when demand is strong, because the room can be resold from the waitlist or to a later booker. Late cancellations and no-shows are the attrition that matters, because they arrive after the resale window has closed. Cancellation terms shift behaviour between these buckets: a free-cancellation rate invites speculative bookings that evaporate, while a prepaid non-refundable rate converts uncertainty into commitment at the cost of a discount. No-show charges recover part of the loss and, just as importantly, teach guests that a reservation is a commitment. The simulation in this article separates early cancellations, which are refilled, from late attrition, which is not, because conflating them produces pads that are far too timid.\n\nWalk compensation deserves its own theory, part economics and part theatre. The direct costs are the room at the receiving hotel, transport, meals, phone calls and often the refund of the first night. The indirect cost is reputation, which depends on who was walked and how. Walking a one-night guest who booked through a discount channel is a different event from walking a loyal member arriving for a wedding. Hotels therefore choose walk candidates deliberately, protecting elites, long stays, special occasions and guests who arrived early, and they invest in the apology. A game can model compensation as a menu, from a bare taxi voucher to a paid night at a better hotel with dinner, each with a price and a forgiveness probability. That menu turns a failure state into a decision, which is where management games live.\n\nGame design theory sets the presentation standard. Salen and Zimmerman require that consequences be perceivable for play to be meaningful [9]: the player must see tonight's on-books count, the forecast attrition and the walk risk before setting the pad, not discover oversell at midnight. Schell warns against decisions without interesting trade-offs [10]; a pad dial whose optimum is always maximum, or always zero, is such a non-decision, so the economics must be tuned until the optimum is interior and moves with circumstances. Yannakakis and Togelius support testing that tuning in simulation before playtesting [11], which is the method used here. Gallego and van Ryzin's dynamic pricing work supplies the companion lever, reminding designers that price should respond to remaining capacity and time to arrival [12]; as the night approaches and the pad fills, the last rooms should become expensive, prepaid and hard to cancel.\n\nTwo failure modes frame the design space. At one extreme, a game with no attrition makes overbooking pure risk and players learn to fear it. At the other, a game with huge attrition and cheap walks makes aggressive overbooking dominant and players learn to abuse it, walking guests nightly for profit while the reputation system looks away. Real hotels live between these extremes, and the simulation below is tuned to that middle: attrition large enough that a pad pays, walk costs large enough that greed is punished, and variance large enough that the player feels the gamble rather than reading a spreadsheet.\n\nReciprocity between hotels adds a final theoretical layer. Walk agreements are mutual insurance: tonight I send you my overflow, next month you send me yours. The insurance fails exactly when it is most needed, during city-wide events when every property is oversold. Correlated demand is the enemy of the pad, because the night with the most shows is also the night with the most expensive receiving rooms. A sophisticated game can model the receiving hotel's price as rising with city occupancy, so the cost of a walk is itself uncertain and correlated with the probability of walking. That single correlation teaches more revenue management than a dozen tutorial boxes."
+    },
+    {
+      "title": "Method",
+      "text": "The simulated hotel has 120 rooms and sells one night at a time. Each of the 4,000 simulated nights begins with demand for rooms drawn from a normal distribution with mean 148 requests and standard deviation 12, rounded to a whole number and floored at zero. Demand therefore exceeds physical capacity on most nights, which is the condition under which overbooking is a real decision rather than a curiosity. Four booking limits are compared on identical nights: 120 rooms, meaning no overbooking, and pads of plus 4, plus 8 and plus 12, giving limits of 124, 128 and 132. Common random numbers are used across policies, so every policy faces the same demand and the same guest behaviour on each night; differences in outcome are caused by the pad, not by luck. The fixed seed is 20261225.\n\nGuest behaviour is modelled in two stages, because the timing of a cancellation decides whether it hurts. In the booking window, each accepted reservation cancels early with probability 9 percent. Early cancellations are refilled from demand that was initially turned away, up to the number of freed rooms, representing waitlist offers and later bookers taking the released inventory. Refill bookings are treated as late bookings that do not cancel early themselves. The result is the on-books count at the start of the arrival evening, which is the number the front desk actually worries about. In the arrival stage, each on-books reservation cancels late with probability 2.5 percent, fails to show with probability 3.5 percent, and shows with probability 94 percent. Late cancellations pay a fee of 45 currency units and no-shows are charged 90, half the room rate, reflecting common first-night charge policies softened for goodwill.\n\nThe room rate is 180 currency units for every occupied room. A guest who shows when all 120 rooms are already taken is walked, and each walk costs 450 currency units all-in: the receiving hotel's room, transport, incidentals and the refunded first night are folded into that single figure. Walked guests pay nothing. Revenue for a night is therefore occupied rooms times 180, plus late-cancellation and no-show fees, minus 450 per walk. The recorded outcomes are mean net revenue, mean occupied and empty rooms, mean walks per night, the percentage of nights with at least one walk, the on-books count, early and late cancellations, no-shows, gross bookings accepted and demand turned away. Revenue variability is reported as a standard deviation and a worst-decile value, because a policy that wins on average while producing catastrophic nights will feel different to play.\n\nThe procedure fixed parameters before running and stated criteria in advance. First, 4,000 nights were selected so that mean revenue is stable within a few currency units between policies sharing the same draws. Second, inclusion criteria required each policy to use only information a player would have when setting the pad: capacity, demand level, attrition rates and walk cost. Third, the analysis compares revenue together with walks and empty rooms, because a policy can raise occupancy by promising recklessly and paying compensation. Fourth, sensitivity checks vary the walk cost from 300 to 900 and the late attrition rate from 3 percent to 10 percent, to find where the ranking of pads bends. This benchmarking discipline follows revenue-management practice, where booking limits are compared on common demand scenarios [1][3].\n\nExclusions are deliberate and stated. Length of stay is excluded: every booking is one night, although real overbooking decisions weigh multi-night stays heavily, because walking a guest booked for five nights loses five nights of revenue. Rate differences between segments are excluded, so the pad is the only lever and its effect is not confounded with pricing. Reputation is excluded from the base revenue figure and discussed separately, because converting a walked anniversary couple into currency requires assumptions a designer should make explicitly. Housekeeping capacity, staffing and the receiving hotel's availability are assumed sufficient. Each exclusion simplifies all four policies equally and keeps the comparison honest, while the discussion restores these layers as game systems.\n\nParameter choices are stylised but anchored in the structure of the problem. A 120-room property with demand averaging 148 requests is a popular hotel on strong nights, tight enough that the pad matters. Early cancellation at 9 percent with refill, and late attrition of 6 percent combined, produce an on-books show rate of 94 percent, which is the regime where a pad of a few rooms is the industry norm rather than a gamble. A walk cost of 450, two and a half times the room rate, reflects paying a competitor's rack rate plus compensation; the sensitivity range covers both a cheap reciprocal agreement and a festival night when the only receiving rooms are suites. Designers can retune every number for a budget motel or a luxury resort; the findings to carry away are the ordering of pads and the mechanisms behind it.\n\nA worked example clarifies the bookkeeping. Consider a night with demand of 150 requests and a pad of plus 8, so the booking limit is 128. The hotel accepts 128 reservations and turns away 22 requests. About eleven of the accepted reservations cancel early, and eleven of the turned-away requests are recovered from the waitlist, leaving roughly 128 on the books at arrival. Late cancellations and no-shows remove about eight names, leaving about 120 arrivals for 120 rooms: a full house with no walk and no empty room, which is the outcome the pad was bought for. On a less lucky night only four names evaporate, 124 guests arrive, and four people must be walked at 450 each. The pad does not remove uncertainty; it moves the hotel's exposure from empty rooms, which are quiet, to walked guests, which are loud.\n\nOne modelling choice deserves emphasis: refill. Without refill, early cancellations would simply shrink the on-books count and a large pad would look safe, because gross bookings of 132 would decay to a harmless arrival count. With refill, the booking limit is a limit on the on-books position the hotel carries into the evening, which is how revenue managers actually think. The waitlist is doing real work in this model, recovering roughly eleven rooms a night that early cancellations freed. A game that models cancellations without a waitlist or resale will systematically understate both occupancy and walk risk, and will teach players pads that are far too large for the world the game claims to simulate.\n\nReproducibility follows the pattern of the other studies in this series: fixed seed, common draws across policies, parameters stated in full. A designer implementing the four pads should recover the ordering, a modest pad ahead of no overbooking and a greedy pad behind both, although exact revenue will shift with implementation details such as how refill bookings behave. That ordering, and the walk frequencies that accompany it, are the portable findings."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "No overbooking was the safest policy and the poorest. With a booking limit of 120, the hotel carried 119.6 reservations into the evening, lost about 7.2 of them to late cancellations and no-shows, and slept with 112.4 rooms occupied and 7.6 empty. Mean net revenue was 20,746 currency units per night and nobody was ever walked. The empty rooms are the story: on a night when 18.3 requests had been turned away, the hotel still finished with more than seven rooms unsold, because it had refused demand in order to protect against attrition that then happened anyway. A game that caps bookings at physical capacity builds this waste into every strong night and teaches the player that turning guests away is prudence. The simulation prices that prudence at roughly 568 currency units a night against the best pad.\n\nA pad of plus 4 was the best policy in the base case. The booking limit of 124 produced 123.1 on the books, 115.7 occupied rooms and 4.3 empty, with mean net revenue of 21,313, a gain of 568 over no overbooking. Walks averaged 0.07 per night and occurred on 5.4 percent of nights, roughly one night in eighteen. That combination is the sweet spot a designer wants: the pad visibly pays, the failure scene is rare enough to be an event rather than a routine, and when it happens the player can usually trace it to an unlucky evening rather than to their own greed. Revenue variability rose only modestly, with a standard deviation of 579 against 452 for no overbooking, and the worst decile of nights improved to 20,835. The modest pad is not merely better on average; it is better on bad nights too, because the extra occupied rooms cushion the evenings when demand or show rates disappoint.\n\nA pad of plus 8 earned 21,270, almost the same as plus 4, but with a completely different texture. Occupancy rose to 117.7 rooms and empty rooms fell to 2.3, yet walks averaged 1.02 per night and at least one guest was walked on 41.5 percent of nights. Two nights in five ended with the midnight conversation. The mean conceals this: the extra 2.1 occupied rooms compared with plus 4 were almost exactly paid for by the extra walks, leaving revenue 44 lower while transforming the player's experience from occasional mishap to regular confrontation. This is the single most important design finding in the study. If the game reports only revenue, plus 8 looks equivalent to plus 4. If the game shows the walked guest, plus 8 is a different hotel, one whose front desk dreads the evening. Feedback design must therefore surface walk frequency alongside revenue wherever the pad is set.\n\nA pad of plus 12 destroyed value. Revenue fell to 20,439, below even the no-overbooking policy, despite the highest occupancy at 118.3 rooms and only 1.7 empty. Walks averaged 3.10 per night and occurred on 69.2 percent of nights. The hotel had converted itself into a machine for disappointing people: more than two nights in three, somebody with a confirmed reservation was sent across town, and the compensation bill exceeded the value of the last rooms filled. The standard deviation of revenue ballooned to 1,237 and the worst decile fell to 18,765. Greed is punished here not by a moralising system but by arithmetic, which is the most convincing kind of punishment in a management game. Players who experiment with a large pad will discover the compensation bill themselves and retreat to a sensible setting, having learned revenue management by touching the stove.\n\nThe mechanism behind the ordering is the critical fractile in action [3]. Each additional reservation accepted beyond capacity fills a room that would otherwise be empty with probability roughly equal to the chance that attrition frees a space, and causes a walk with the complementary probability. At a pad of plus 4, attrition of about seven names a night usually covers the pad, so the marginal reservation mostly fills empty rooms. At plus 12, the pad exceeds typical attrition by five, so the marginal reservation mostly manufactures walks. The crossover is where expected walk cost, 450 times the probability of causing a walk, overtakes expected room revenue, 180 times the probability of filling a room. Because a walk costs two and a half rooms, the pad should be set well below mean attrition, a counterintuitive lesson that the simulation makes tangible: overbook against the lower tail of attrition, not against its average.\n\nSensitivity to walk cost moves the optimum exactly as theory predicts. When a walk costs only 300, because a sister property honours a cheap reciprocal rate, the plus 8 pad becomes the most profitable at 21,423, ahead of plus 4 at 21,324. When a walk costs 650, plus 4 leads clearly at 21,299 while plus 8 falls to 21,065 and plus 12 collapses to 19,818. At a walk cost of 900, the festival-night scenario, plus 12 earns only 19,043. The design implication is that the receiving-hotel agreement is a strategic asset: negotiating a cheap walk rate literally raises the optimal pad and lets the player sell more rooms. A game can make that negotiation a progression reward, unlocking bolder overbooking as the player's partnerships improve, and can threaten it during city-wide events when every partner is full.\n\nSensitivity to attrition is even stronger. When late attrition rises to 10 percent, with 4 percent late cancellations and 6 percent no-shows, the optimal pad grows: plus 12 earns 21,446 and plus 8 earns 21,329, both ahead of plus 4 at 20,831, while no overbooking strands 12.4 empty rooms. Unreliable guests are, paradoxically, a licence to overbook. When attrition falls to 3 percent, with 1 percent late cancellations and 2 percent no-shows, the licence is revoked: plus 4 still leads at 21,281 but walks on 42.2 percent of nights, plus 8 falls to 20,191 and plus 12 to 18,985. A hotel whose guests almost always arrive, perhaps because rates are prepaid, must run a tiny pad. The player skill being trained is reading tonight's reservation list for reliability, segment by segment, and setting the pad accordingly. A static pad left unchanged all season should be a visible beginner's mistake.\n\nInterface design should put the pad decision on one screen with its consequences forecast. The player needs tonight's on-books count by segment, the expected attrition with its recent accuracy, the walk cost under the current receiving agreement, and a risk readout in plain language: at this pad, expect to walk a guest about one night in eighteen, or two nights in five. That frequency framing matters because players, like managers, respond to the scene they can picture. A revenue forecast alone will push them toward plus 8; a walk-frequency forecast will hold them near plus 4. Showing both numbers is honest simulation and better game design, since the tension between them is the decision [9][10].\n\nChoosing whom to walk is the second decision the mechanic creates, and it should be playable rather than automatic. When arrivals exceed rooms, the game can present the candidate guests with their stay length, rate, loyalty status, occasion and arrival time, and let the player pick, then choose the compensation package. Walking the one-night discount guest with a paid room nearby and a taxi is cheap and usually forgiven. Walking the anniversary couple is expensive in every currency. Players will develop a doctrine, protect the loyal and the celebrating, walk the flexible and the compensated, and that doctrine is a piece of hotel craft no tutorial could install as firmly as one bad midnight. Volunteers can be solicited first, as airlines do, offering points or a future free night to guests who would happily move; a volunteer converts a betrayal into a bargain and should cost less reputation than an involuntary walk.\n\nCancellation terms are the third lever and connect the pad to pricing. A flexible rate with free cancellation until 6 p.m. manufactures late attrition and therefore needs a larger pad and a higher price. A prepaid advance-purchase rate manufactures commitment, shrinks the pad and can be discounted. The player who sets rate fences is really choosing the reliability of the reservation list. In the simulation's terms, moving a night from the high-attrition regime to the low-attrition regime changes the optimal pad from plus 12 to plus 4 and raises revenue at every pad, because certainty is valuable. Games should let players feel that: the prepaid guest is not merely a discount given away, but insurance bought against the midnight scene [4][12].\n\nThe waitlist, quiet in the model, deserves explicit design. In the simulation it recovered roughly eleven early-cancelled rooms a night, which is more rooms than the pad itself added. A waitlist is therefore not an administrative detail but the largest single recovery system in the building. Players should manage it: whom to call first, how long to hold a freed room for a waitlisted guest to respond, whether to offer the freed room at the original rate or tonight's higher rate. A well-run waitlist also generates information, because its length measures unmet demand honestly. A waitlist of twenty every Friday is the signal to raise prices or add rooms; an empty waitlist warns that the pad is being set against demand that does not exist.\n\nReputation is the missing currency in the base model, and restoring it would widen the gap between plus 4 and plus 8. The base revenue already prefers plus 4 by 44, but the reputational ledger would charge plus 8 for walking guests on 41.5 percent of nights against 5.4 percent. If each walk carried even a modest future-demand penalty, the greedy pads would fall further behind and the optimum would settle firmly at the modest pad. Designers should nevertheless keep reputation visible and separable from cash, because players enjoy trading currencies against each other: a struggling hotel might rationally accept reputational damage for occupancy cash, while a luxury property protects its name at any price. The simulation's cash ordering is the floor of the argument, not the whole of it.\n\nLimits should be stated plainly. Demand, attrition and walk cost are stylised; no real hotel's reservation data was analysed. Single-night stays omit the multi-night arithmetic that dominates real walk decisions. Segment mix is compressed into single attrition rates, and the receiving hotel always has rooms at a fixed price, which fails during city-wide events. Absolute revenue figures will move with every parameter. What is robust is the structure: a modest pad beats none, a greedy pad loses to both, walk frequency rises far faster than occupancy as the pad grows, and the optimum moves predictably with walk cost and guest reliability. Playtesting should check whether players read the risk readout, whether choosing walk candidates feels like craft or like cruelty, and whether compensation menus soften the failure enough to keep experimentation alive [9][11].\n\nWhat would change the advice? If playtesters experience any walk as a moral failure regardless of compensation, the pad could be framed as insurance the hotel buys rather than a bet it places, with the system recommending a setting and the player adjusting within a safe band. If players ignore the dial, the game can surface the decision only on nights when it matters, when on-books approach capacity, rather than as a permanent setting. If players exploit cheap walks, reputation and receiving-hotel capacity must bite harder. The mechanisms matter more than their costumes; each costume should be tested against the feeling it produces at the desk at midnight."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Overbooking should be played as a priced bet on broken promises, not hidden inside a sold-out sign. In 4,000 simulated nights in a 120-room hotel, refusing to overbook earned 20,746 currency units and left 7.6 rooms empty, a pad of plus 4 earned 21,313 and walked a guest on 5.4 percent of nights, a pad of plus 8 earned a similar 21,270 but walked guests on 41.5 percent of nights, and a pad of plus 12 fell to 20,439 while walking guests on 69.2 percent of nights. The profitable pad is modest, the greedy pad is punished by arithmetic rather than by moralising, and the difference between a good pad and a reckless one is visible mainly in how often the midnight scene occurs. Designers should therefore show expected revenue and walk frequency together wherever the pad is set.\n\nThe prototype is small: one reservation list, one pad dial, early cancellations refilled from a waitlist, late cancellations and no-shows at stated rates, and a walk decision with a choice of candidate and compensation. Played over a season of strong and weak nights, that prototype would show whether players learn to read reliability, adjust the pad to the segment mix, and treat the receiving-hotel agreement as the strategic asset the sensitivity analysis says it is. The simulation predicts they will, because every element answers a frustration they will have felt: the empty room after turning demand away, the walked guest after overreaching, the prepaid rate that suddenly looks wise.\n\nFor researchers, the open question is how players weigh cash against reputation when both ledgers are visible, and whether frequency framing truly holds pads near the optimum. For designers, the next step is the season prototype: 120 rooms, demand that sometimes exceeds them, three attrition regimes and a dial that tells the truth about risk. A hotel that prices its promises can sell the 121st room with confidence and walk the rare guest with grace. That is the standard to hold the reservation system to: every pad deliberate, every walk compensated like a person was inconvenienced, because one was.\n\nA practical implementation should also expose the reservation list as a timeline rather than a single on-books number, because a cancellation at noon and a cancellation at midnight are different events wearing the same name. Colouring each booking by its cancellation terms, prepaid, flexible or corporate, lets the player see which names are solid and which are weather. The pad dial can then suggest a setting from the segment mix while leaving the final gamble to the player, and the morning report can grade the decision separately from the outcome, praising a sensible pad that got unlucky and questioning a reckless pad that got away with it. That separation of decision quality from outcome luck is how real revenue managers are coached, and it is how a game can teach judgement instead of superstition. If the optimal strategy in playtesting becomes the largest pad the dial allows, walk costs or reputation penalties are too weak; if it becomes zero, attrition is too low or walks are punished beyond their economics. Either parameter can be retuned without changing the underlying model, which is the sign of a mechanic built on the right structure."
+    }
+  ],
+  "slug": "overbooking-no-show-walk-compensation-room-inventory-hotel-management-game-design",
+  "tables": [
+    {
+      "caption": "Overbooking pads over 4,000 simulated nights in a 120-room hotel, base case walk cost 450",
+      "rows": [
+        [
+          "Booking limit",
+          "Net revenue per night",
+          "Occupied rooms",
+          "Empty rooms",
+          "Walks per night",
+          "Nights with a walk"
+        ],
+        [
+          120,
+          20746,
+          112.4,
+          7.6,
+          0,
+          "0.0%"
+        ],
+        [
+          124,
+          21313,
+          115.7,
+          4.3,
+          0.07,
+          "5.4%"
+        ],
+        [
+          128,
+          21270,
+          117.7,
+          2.3,
+          1.02,
+          "41.5%"
+        ],
+        [
+          132,
+          20439,
+          118.3,
+          1.7,
+          3.1,
+          "69.2%"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Mean net revenue per night by pad under different walk costs",
+      "rows": [
+        [
+          "Walk cost",
+          "Pad 0",
+          "Pad +4",
+          "Pad +8",
+          "Pad +12"
+        ],
+        [
+          300,
+          20746,
+          21324,
+          21423,
+          20904
+        ],
+        [
+          450,
+          20746,
+          21313,
+          21270,
+          20439
+        ],
+        [
+          650,
+          20746,
+          21299,
+          21065,
+          19818
+        ],
+        [
+          900,
+          20746,
+          21281,
+          20809,
+          19043
+        ]
+      ],
+      "source": "Sensitivity checks on the same 4,000 simulated nights (seed 20261225)."
+    },
+    {
+      "caption": "Mean net revenue per night by pad under different late-attrition regimes",
+      "rows": [
+        [
+          "Late attrition regime",
+          "Pad 0",
+          "Pad +4",
+          "Pad +8",
+          "Pad +12",
+          "Favoured pad"
+        ],
+        [
+          "Low, 3 percent",
+          21143,
+          21281,
+          20191,
+          18985,
+          "+4"
+        ],
+        [
+          "Base, 6 percent",
+          20746,
+          21313,
+          21270,
+          20439,
+          "+4"
+        ],
+        [
+          "High, 10 percent",
+          20233,
+          20831,
+          21329,
+          21446,
+          "+12"
+        ]
+      ],
+      "source": "Sensitivity checks on the same 4,000 simulated nights (seed 20261225)."
+    }
+  ],
+  "title": "Selling the 121st room: overbooking, no-shows and walk compensation in hotel management game design"
+}

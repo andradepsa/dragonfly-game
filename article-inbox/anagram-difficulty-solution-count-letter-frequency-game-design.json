@@ -1,0 +1,339 @@
+{
+  "abstract": "Objective: This article examines how anagram difficulty can be calibrated before release rather than discovered through frustrated players, using solution count, letter frequency, repeated letters, vowel ratio, word familiarity and scramble distance as explicit design variables. Method: A transparent illustrative model scores candidate words on a 0 to 100 difficulty index, combining length, the logarithm of the number of accepted solutions, a Zipf familiarity term, deviation from a vowel ratio of 0.40, a normalized scramble-distance measure and a repeated-letter adjustment. Worked examples from TABLE and LISTEN to QUEUE and RHYTHM are converted into predicted sixty-second solve probabilities, median solve times, level bands and timer allowances. Result: Familiar words with several accepted solutions cluster near a difficulty of 35 to 39 and a predicted solve rate near 86 to 90 percent, whereas a single-solution word with no conventional vowel such as RHYTHM reaches 62.4 and a predicted solve rate of about 31 percent, despite having the same length as LISTEN. Solution density alone is misleading, because QUEUE has a high density among its distinct permutations yet remains hard through vowel crowding and low familiarity. Conclusion: Fair anagram levels should publish their accepted-solution policy, score every scramble rather than every dictionary word in isolation, balance bands by predicted solve rate, scale timers and hints to difficulty, and refit the illustrative coefficients with telemetry before treating them as measurements.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Anagram difficulty calibration and fair word-game level design"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative anagram difficulty model from solution count, letter frequency, repeated letters, vowel ratio, word familiarity and scramble distance, analysed worked examples, level bands, timers, hints and scoring, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Anagram game design is discussed through general design patterns and published research.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Difficulty index D = 38 + 3.2(L - 5) - 6 ln(S) + 4.5(4.0 - Zipf) + 35|v - 0.40| + 14d - 3.5R. LISTEN (L = 6, S = 8, Zipf = 5.0, v = 0.333, d = 0.83, R = 0): D = 38 + 3.2 - 12.48 - 4.5 + 2.33 + 11.62 = 38.18. RHYTHM (L = 6, S = 1, Zipf = 4.2, v = 0, d = 0.83, R = 1): D = 38 + 3.2 - 0 - 0.9 + 14.0 + 11.62 - 3.5 = 62.42.",
+    "Distinct permutations P = L! / product of letter-multiplicity factorials, and solution density = S / P. TABLE: 5! = 120, density 4/120 = 3.33 percent. LISTEN: 6! = 720, density 8/720 = 1.11 percent. BANANA: 720/(3! x 2!) = 60, density 1/60 = 1.67 percent. RHYTHM: 720/2! = 360, density 1/360 = 0.28 percent. QUEUE: 120/(2! x 2!) = 30, density 1/30 = 3.33 percent, yet D = 57.1, showing density alone misleads.",
+    "Scramble distance d = 0.6 x (fraction of letters displaced from a solution position) + 0.4 x (fraction of solution bigrams not preserved). A six-letter scramble displacing five letters and breaking four of five bigrams gives d = 0.6 x 0.833 + 0.4 x 0.8 = 0.50 + 0.32 = 0.82, contributing 14 x 0.82 = 11.48 difficulty points. A fully displaced scramble preserving no bigram gives d = 1.0 and contributes the maximum 14 points.",
+    "Predicted sixty-second solve probability p = 1 / (1 + exp((D - 55)/9)). TABLE, D = 35.5: p = 1/(1 + exp(-2.17)) = 0.897. LISTEN, D = 38.2: p = 0.866. PLANET, D = 47.4: p = 0.700. QUEUE, D = 57.1: p = 0.442. RHYTHM, D = 62.4: p = 1/(1 + exp(0.82)) = 0.305.",
+    "Median solve time among solvers T = 6 exp(D/30) seconds, and timer allowance A = 30 + 1.2D seconds. TABLE: T = 6 exp(1.18) = 19.6 seconds, A = 73 seconds. PLANET: T = 6 exp(1.58) = 29.1 seconds, A = 87 seconds. RHYTHM: T = 6 exp(2.08) = 48.1 seconds, A = 105 seconds. A fixed 60-second clock therefore leaves TABLE roomy and squeezes RHYTHM twice.",
+    "Hint and scoring check: a strong hint modeled as D reduced by 9 moves PLANET from 47.4 to 38.4, raising p from 0.700 to 0.864, and RHYTHM from 62.4 to 53.4, raising p from 0.305 to 0.544. Points of 50 + 1.5D give TABLE 103 points with expected value 0.897 x 103 = 92.4, against RHYTHM 144 points with expected value 0.305 x 144 = 43.9, so mastery scoring must reward hard attempts more strongly."
+  ],
+  "keywords": [
+    "anagram difficulty",
+    "solution count",
+    "letter frequency",
+    "word familiarity",
+    "scramble distance",
+    "game design"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:25:00Z",
+  "references": [
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A formal approach to game design and game research",
+      "url": "https://www.aaai.org/Library/Workshops/2004/ws04-04-001.php",
+      "year": 2004
+    },
+    {
+      "authors": "Brysbaert, M.; New, B.",
+      "database": "springer",
+      "source": "Behavior Research Methods",
+      "source_site": "link.springer.com",
+      "title": "Moving beyond Kucera and Francis: A critical evaluation of current word frequency norms and the introduction of a new and improved word frequency measure for American English",
+      "url": "https://doi.org/10.3758/BRM.41.4.977",
+      "year": 2009
+    },
+    {
+      "authors": "Brysbaert, M.; Mandera, P.; McCormick, S. F.; Keuleers, E.",
+      "database": "springer",
+      "source": "Behavior Research Methods",
+      "source_site": "link.springer.com",
+      "title": "Word prevalence norms for 62,000 English lemmas",
+      "url": "https://doi.org/10.3758/s13428-018-1077-9",
+      "year": 2019
+    },
+    {
+      "authors": "Balota, D. A.; Yap, M. J.; Hutchison, K. A.; Cortese, M. J.; Kessler, B.; Loftis, B.; Neely, J. H.; Nelson, D. L.; Simpson, G. B.; Treiman, R.",
+      "database": "springer",
+      "source": "Behavior Research Methods",
+      "source_site": "link.springer.com",
+      "title": "The English Lexicon Project",
+      "url": "https://doi.org/10.3758/BF03193014",
+      "year": 2007
+    },
+    {
+      "authors": "Kuperman, V.; Stadthagen-Gonzalez, H.; Brysbaert, M.",
+      "database": "springer",
+      "source": "Behavior Research Methods",
+      "source_site": "link.springer.com",
+      "title": "Age-of-acquisition ratings for 30,000 English words",
+      "url": "https://doi.org/10.3758/s13428-012-0210-4",
+      "year": 2012
+    },
+    {
+      "authors": "North American Scrabble Players Association",
+      "database": "naspa",
+      "source": "NASPA Word List",
+      "source_site": "scrabbleplayers.org",
+      "title": "NASPA Word List (NWL)",
+      "url": "https://www.scrabbleplayers.org/w/NASPA_Word_List",
+      "year": 2023
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "url": "https://mitpress.mit.edu/9780262516518/half-real/",
+      "year": 2005
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Csikszentmihalyi, M.",
+      "database": "harpercollins",
+      "source": "Harper and Row",
+      "source_site": "harpercollins.com",
+      "title": "Flow: The Psychology of Optimal Experience",
+      "url": "https://www.harpercollins.com/products/flow-mihaly-csikszentmihalyi",
+      "year": 1990
+    },
+    {
+      "authors": "Cairns, P.; Power, C.; Barlet, M.; Haynes, G.",
+      "database": "sage journals",
+      "source": "Games and Culture",
+      "source_site": "journals.sagepub.com",
+      "title": "Enabled players: The value of accessible digital games",
+      "url": "https://doi.org/10.1177/1555412019893877",
+      "year": 2021
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "An anagram looks like the simplest possible word puzzle. The designer chooses a word, shuffles its letters, and asks the player to put them back. No board geometry, physics simulation or branching narrative is required. Yet anyone who has playtested word games knows that two scrambles of identical length can produce opposite experiences: one resolves in a pleasurable flash, the other sits on the screen while the player rotates the same letters, suspects that the puzzle is broken, and eventually closes the game. The difference is rarely length alone. It is the interaction of how many answers the lexicon accepts, how familiar those answers are, whether the letter set contains a workable vowel skeleton, whether repeated letters shrink or confuse the search space, and how thoroughly the scramble has destroyed the visual chunks by which readers normally recognize words.\n\nThat interaction matters commercially as well as aesthetically. Casual word games promise short sessions and a steady sense of competence. If early levels contain an accidentally brutal item, new players do not conclude that the calibration model was incomplete; they conclude that the game is unfair or that they are bad at it. If later levels contain accidental trivialities, experienced players feel that progression has stalled. Difficulty calibration is therefore a retention mechanism, a fairness mechanism and a content-production mechanism at once. A designer who can score a candidate scramble before release can assemble levels with a deliberate ramp, reserve genuinely hard items for expert modes, and detect outliers in a procedurally generated pack without manually solving thousands of puzzles. The formal approach to game design associated with the MDA framework reminds us that a small mechanical choice, such as which letters are shown in which order, propagates into dynamics of search and aesthetics of mastery or frustration [1].\n\nThis article develops such a scoring approach for English anagram games. The central claim is that difficulty belongs to a presented scramble in a stated lexicon for a stated audience, not to a word in the abstract. LISTEN is not intrinsically easy and RHYTHM is not intrinsically hard in every context. LISTEN becomes easier because a typical word list also accepts SILENT, ENLIST, INLETS and TINSEL, so several search paths can succeed. RHYTHM becomes harder because it has essentially one common solution, no letter from the conventional vowel set, and an unfamiliar consonant cluster that offers few pronounceable intermediate fragments. Change the accepted lexicon, allow proper names, add a first-letter hint, or present the letters in a nearly solved order, and the same target word changes difficulty. Calibration must therefore score the whole item: target, alternatives, scramble, timer, hint policy and audience.\n\nSix variables organize the analysis. First, solution count measures how many distinct accepted words can be formed from the letter multiset. Second, letter frequency captures whether the tiles themselves are common building blocks or rare letters such as J, Q, X and Z that constrain placement. Third, repeated letters reduce the number of distinct permutations while also creating equivalence between tiles, which can either help pattern recognition or produce sterile rearrangements. Fourth, vowel ratio describes the pronounceability of the letter set: too few vowels starve syllable formation, while too many, as in QUEUE, crowd the word with vowel sequences whose order is hard to guess. Fifth, word familiarity, measured through corpus frequency, prevalence and age of acquisition, estimates whether the player possesses the answer as a usable vocabulary item at all. Sixth, scramble distance measures how far the displayed order is from a solution order, including whether familiar bigrams survive as clues.\n\nThe article proceeds in four steps. The theoretical background explains why each variable should affect solving and why simple proxies such as word length or permutation count fail. The method defines a transparent illustrative difficulty index with declared coefficients, worked examples, a logistic solve-probability conversion, a median-time estimate and level bands. The development and discussion section applies the model to level design, timers, hints, scoring, lexicon governance, accessibility, localization and telemetry-based refitting. The conclusion states a practical calibration checklist. Throughout, the numbers are a scenario model, not a claim that the coefficients have been estimated from a player sample. Their purpose is to make assumptions visible enough to be tested, replaced and improved, which is preferable to the common alternative of hiding the same assumptions inside an unexamined word list."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Word familiarity is the foundation on which anagram solving rests. A player cannot reliably reconstruct a word that is not in, or only weakly represented in, their vocabulary, however elegant the letter set may be. Corpus research therefore distinguishes raw frequency from the proportion of people who know a word. SUBTLEX-US, built from film and television subtitles, showed that subtitle frequency predicts lexical-decision performance well because it approximates everyday exposure better than some written corpora [2]. Word-prevalence norms extend that logic by estimating how many speakers know a word, catching items that are frequent in a specialized corpus but unfamiliar to most players [3]. The English Lexicon Project adds behavioral measures such as lexical-decision and naming latencies for tens of thousands of words, reminding designers that recognition speed varies even among words of the same length [4]. Age-of-acquisition norms add a further dimension: words learned early tend to be processed differently from words learned late, which matters when a family game and an expert crossword game draw from the same dictionary [5].\n\nSolution count changes the task from recall of one target to search over a set of acceptable endpoints. If the letter multiset supports eight accepted words, a player who cannot find the designer's intended answer may still succeed through another route, and partial letter arrangements are more likely to snap into a real word. This is one reason LISTEN feels generous. Conversely, a single-solution item offers no rescue: every near miss is simply wrong, even when the player has produced a plausible but unlisted string. Official word lists used in competitive Scrabble, such as the NASPA word list in North America, illustrate how much depends on lexicon governance, because validity is a rule-bound decision rather than a natural fact [6]. A casual game that silently uses a tournament lexicon will accept obscure words that confuse beginners, while a game that uses a small everyday dictionary will reject valid words that experienced players expect to count. Both choices can be fair if disclosed and applied consistently; both feel unfair when hidden.\n\nLetter frequency operates at a smaller grain than word familiarity. Common letters such as E, A, R, S and T combine into many English fragments, so a scramble containing them offers numerous pronounceable intermediate states. Rare letters behave differently. J, Q, X and Z are visually salient and strongly constrain placement, which can help an expert who knows their usual partners, but they also raise the chance that the player fixates on the rare tile and cannot build a syllable around it. JAZZ is short and familiar, yet its double Z and single vowel make its structure unusual. QUEUE contains Q without the expected U pattern being sufficient, because the remaining letters are mostly vowels. Letter-frequency scoring should therefore not simply punish rarity. It should ask whether the rare letter has its conventional companions, whether the resulting bigrams exist in English, and whether the player is likely to know the pattern. A rare letter in a familiar frame can be a satisfying hook; a rare letter in an unfamiliar frame is a wall.\n\nRepeated letters have a dual effect that simple length measures miss. Mathematically, duplicates reduce distinct permutations: BANANA has only sixty distinct arrangements rather than seven hundred and twenty, because its three As and two Ns are interchangeable. That smaller space can make systematic search easier, and the repeating pattern itself is a strong visual cue once noticed. Psychologically, however, duplicates can also generate many rearrangements that look almost identical, so the player feels they have tried everything while having explored only a narrow family of orders. Tile-based interfaces add a further subtlety: swapping two identical tiles is not a meaningful move, and an interface that counts it as one, or that requires exact tile identity rather than letter identity, manufactures difficulty that has nothing to do with vocabulary. The design question is thus not whether repeats are good or bad, but whether the interface and the scoring model recognize equivalence and pattern.\n\nVowel ratio captures the syllabic affordance of the letter set. English words typically need vowel nuclei around which consonants can be organized, and a ratio near two vowels in five letters or two in six gives the player several ways to form pronounceable chunks. At the extremes, search degrades. RHYTHM, with Y doing vowel work but no A, E, I, O or U, denies the player the usual anchoring strategy of placing a vowel and building outward. QUEUE has the opposite problem: four of its five letters are vowels, so consonant framing almost disappears and the order of vowel letters must be recalled as spelling rather than constructed as sound. The penalty should therefore be based on deviation from a workable middle range, not on a monotonic preference for more vowels. It should also be softened for words whose unusual pattern is itself famous, which is one reason familiarity and vowel ratio must be modeled together rather than in isolation.\n\nScramble distance is the variable most directly under the designer's control after the word is chosen. A shuffle that leaves the first letter in place, preserves a recognizable suffix such as ING or TION, or keeps several original bigrams intact is a different puzzle from a shuffle that displaces every letter and breaks every familiar pair. Random shuffling does not guarantee a consistent distance: for short words, a random permutation has a substantial chance of leaving letters fixed or even reproducing a solution. Designers sometimes respond by demanding maximal displacement, but maximal distance is not always maximal quality. A completely scrambled long word can become an undifferentiated letter soup in which no fragment invites a start, whereas a scramble preserving one misleading chunk can create an interesting false path. Juul's account of games as rule systems with valued outcomes helps frame the point: the scramble is part of the rules of the encounter, and its distance should be tuned to the intended outcome rather than left to chance [7]. Schell's lenses similarly direct attention to whether the player's experience of challenge matches the designer's intention [8].\n\nFinally, difficulty is experienced relative to skill, time and stakes. Flow theory predicts that challenge far above skill produces anxiety and challenge far below skill produces boredom, with engagement in the channel between [9]. In a sixty-second anagram, a hard item may be exhilarating for an expert and humiliating for a beginner; without a timer, the same item may be a pleasant background puzzle. Accessibility research adds that difficulty should not be manufactured by interface barriers unrelated to the intended skill, such as tiny tiles, color-only distinctions or drag interactions that some players cannot perform reliably [10]. A calibration model must therefore separate lexical difficulty, which the game is about, from presentational difficulty, which it usually is not. The method below scores the lexical and scramble components, then treats timers, hints and interface choices as explicit modifiers rather than silent multipliers."
+    },
+    {
+      "title": "Method",
+      "text": "The model is an illustrative scenario built for design comparison. It is not fitted to telemetry, and its coefficients should be read as declared assumptions that a production team can replace with estimates from its own players. That transparency is deliberate. A hidden difficulty label inherited from a word list cannot be debated; a formula with stated weights can be challenged line by line, tested against solve rates, and revised when the evidence arrives. The model follows the spirit of experience-driven and player-modeling approaches in game artificial intelligence, where a computational model is useful insofar as it predicts and improves player experience [11], while remaining simple enough to run in a spreadsheet over an entire content pack.\n\nEach candidate item is described by six inputs. L is word length in letters. S is the number of distinct solutions accepted by the game's stated lexicon, including the intended target. Zipf is a familiarity score on an approximate one-to-seven logarithmic frequency scale, informed by the kind of norms reported in subtitle-frequency and prevalence research [2][3]. The vowel ratio v is the count of A, E, I, O and U divided by L, with Y not counted as a vowel in the base model so that RHYTHM registers its unusual structure. Scramble distance d lies between zero and one and combines displacement and bigram destruction: d equals 0.6 times the fraction of letters not in a solution position plus 0.4 times the fraction of solution bigrams not preserved adjacently in the scramble. R is the number of repeated-letter extras, computed as the sum over distinct letters of multiplicity minus one, so BANANA has R equal to three and QUEUE has R equal to two.\n\nThe difficulty index D is defined as 38 plus 3.2 times (L minus 5), minus 6 times the natural logarithm of S, plus 4.5 times (4.0 minus Zipf), plus 35 times the absolute deviation of v from 0.40, plus 14 times d, minus 3.5 times R. The intercept of 38 places a five-letter, single-solution, moderately familiar, well-voweled, thoroughly scrambled word in the low fifties before other adjustments, which the solve-probability conversion below treats as a genuinely challenging but attainable item. Length adds 3.2 points per letter beyond five. Solution count enters logarithmically, so moving from one solution to two helps more than moving from seven to eight, reflecting diminishing rescue value. Familiarity adds 4.5 points for each Zipf unit below four and subtracts symmetrically above it. Vowel deviation is penalized in both directions. Scramble distance can contribute at most fourteen points, enough to move an item across a band but not enough to make a familiar multi-solution word brutal. Repeated extras subtract 3.5 points each in the base model, representing the smaller distinct-permutation space, although the discussion qualifies that assumption for interfaces that mishandle identical tiles.\n\nWorked examples make the arithmetic concrete. TABLE is treated as five letters with four accepted solutions, Zipf familiarity 5.2, vowel ratio 0.40, scramble distance 0.80 and no repeats, giving D equal to 35.5. LISTEN is six letters with eight solutions, Zipf 5.0, vowel ratio one third, scramble distance 0.83 and no repeats, giving D equal to 38.2. The extra letter is almost exactly paid for by the abundance of solutions. PLANET, also six letters but with two solutions in the scenario lexicon, namely PLANET and PLATEN, and Zipf 4.8, scores 47.4. ORANGE, six letters, one common solution, Zipf 5.0 and vowel ratio 0.50, scores 51.8, showing that a familiar single-solution word can still sit in the challenge band. QUEUE scores 57.1 because low familiarity and extreme vowel crowding outweigh its short length and repeats. RHYTHM scores 62.4, the hardest worked example, driven chiefly by the vowel-deviation penalty of fourteen points. BANANA scores 38.6 despite a single solution, because familiarity, a workable vowel ratio and three repeated extras compensate. JAZZ scores 44.4, harder than its four letters suggest, because of its vowel ratio and lower familiarity, partly offset by the repeated Z.\n\nTwo derived quantities translate D into player-facing predictions. The predicted probability of solving within sixty seconds without a hint is modeled logistically as p equal to one divided by one plus the exponential of (D minus 55) divided by 9. At D equal to 55 the predicted solve rate is fifty percent; every nine points of difficulty roughly multiply the odds of failure by e. TABLE at 35.5 predicts about 89.7 percent success, LISTEN at 38.2 about 86.6 percent, PLANET at 47.4 about 70.0 percent, QUEUE at 57.1 about 44.2 percent and RHYTHM at 62.4 about 30.5 percent. Median solve time among solvers is modeled as T equal to 6 times the exponential of D divided by 30, in seconds. That gives roughly 19.6 seconds for TABLE, 21.4 for LISTEN, 29.1 for PLANET, 40.2 for QUEUE and 48.1 for RHYTHM. The two conversions are consistent in spirit: hard items are both less likely to be solved and slower when solved, so a fixed sixty-second timer squeezes them twice.\n\nLevel bands are defined from D and the corresponding predicted solve rate. Warm-up items score below 38 and should solve above roughly eighty-seven percent of the time for the target audience. Standard items score from 38 to below 48, with predicted solve rates from about eighty-seven down to sixty-nine percent. Challenge items score from 48 to below 58, spanning roughly sixty-nine to forty-two percent. Expert items score 58 and above, below about forty-two percent, and should normally carry a hint, a longer timer, or an explicit expert label. Timer allowance is modeled as 30 plus 1.2 times D seconds, rounded, which yields about 73 seconds for TABLE, 87 for PLANET and 105 for RHYTHM. The allowance is not presented as an optimal timer; it is a scaling rule that prevents a single fixed clock from silently reclassifying every expert item as a speed test.\n\nSeveral checks guard the model against its own simplifications. Distinct permutations are computed as L factorial divided by the product of letter-multiplicity factorials, and solution density as S divided by that count. LISTEN has eight solutions among 720 permutations, a density of 1.11 percent. TABLE has four among 120, or 3.33 percent. BANANA has one among sixty, or 1.67 percent, while RHYTHM has one among 360, or 0.28 percent. QUEUE is the warning case: one solution among thirty distinct permutations gives a density of 3.33 percent, equal to TABLE, yet QUEUE is far harder in the model because density ignores familiarity and vowel structure. Any calibration that sorted by density alone would place QUEUE in the warm-up band and be wrong in a way players would immediately feel.\n\nThe scenario parameters are intentionally round and inspectable. A real team would estimate S from its actual lexicon rather than assuming counts, take familiarity from published norms matched to its audience [2][3][5], compute scramble distance from the generated shuffle, and then fit the weights by logistic regression on observed solves, with player skill as a covariate or random effect. Until that fitting is done, D should be used for relative ordering, outlier detection and band assembly, not quoted as a measured property of English. The equations and tables that follow preserve the same numbers used in the text so that a reader can reproduce every claim from the stated inputs.\n\nThe procedure follows a fixed protocol. Selection criteria define inclusion and exclusion for candidate words, source data are recorded for every item, and the analysis compares predicted difficulty with observed outcomes at each step of the method."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first design consequence is that content pipelines should score scrambles, not just words. A word list can tell a team that PLANET is a common six-letter noun; it cannot tell them whether the generated shuffle preserves the misleading chunk PLAN, leaves the initial P in place, or accidentally spells PLATEN, which some players will submit and the game must either accept or reject according to its stated lexicon. Scoring at generation time lets the pipeline reject degenerate shuffles, cap scramble distance by band, and guarantee that a level labeled standard does not contain an expert item wearing a standard label. This is a production-quality issue as much as a difficulty issue. Procedural generation without a difficulty filter produces variance that players experience as unfairness, because they cannot distinguish an intended challenge spike from a generator accident. Salen and Zimmerman's emphasis on meaningful play is relevant here: a failure is meaningful when the player can attribute it to their own search, and arbitrary when it is attributable to an unexamined shuffle [12].\n\nLevel assembly should then be done by band quotas rather than by length quotas. A common production rule, such as five-letter words for the first world and six-letter words for the second, feels orderly in a spreadsheet and fails in play, because TABLE and QUEUE are both five letters while LISTEN and RHYTHM are both six. A better rule specifies the distribution of D within a level or session: for example, an opening session might draw mostly warm-up items with one standard item as a gentle stretch, while a daily challenge might mix standard and challenge items with a single expert finisher. The predicted solve rates give that rule teeth. If a ten-item session is assembled from items averaging a seventy percent solve probability, the expected number solved is seven, and the probability of a flawless run is low enough to feel earned but not so low as to feel rigged. Designers can tune session-level emotions, such as generosity, tension or mastery, by choosing the band mixture explicitly instead of hoping that length will do the work.\n\nFairness begins with the accepted-solution policy. Because solution count is a difficulty variable, the lexicon is part of the difficulty design, and players deserve to know its shape. A game need not publish its entire dictionary, but it should state whether proper nouns, plurals, verb inflections, archaic forms and offensive words are accepted, and it should accept every solution its own difficulty model counted. The worst outcome is a model that assumes eight solutions for LISTEN while the validator accepts only the intended target, because the item then plays much harder than its band while the dashboard insists it is easy. The opposite error also matters: a validator that accepts obscure tournament words can let a player solve through a word they do not know by brute-force rearrangement, which may be delightful in an expert mode and confusing in a children's mode. Competitive word lists demonstrate that lexicon choice is a governed, versioned decision [6]; casual games should borrow that governance even when they choose a friendlier list.\n\nTimer design follows from the solve-probability and median-time conversions. A fixed sixty-second clock is not neutral across bands. For TABLE, with a predicted median near twenty seconds and a solve rate near ninety percent, sixty seconds is roomy. For RHYTHM, with a median near forty-eight seconds among solvers and a solve rate near thirty percent, the same clock converts a vocabulary challenge into a speed challenge and punishes reflective solvers, older players and players using assistive input. Scaling the allowance with D, as in the thirty-plus-1.2D rule, keeps the intended skill in focus. Where a fixed timer is central to the fantasy, such as a head-to-head duel, the fair response is to match opponents on items of similar D and to disclose that speed is part of the contest, rather than pretending that identical clocks make unequal items equal. Accessibility guidance reinforces the distinction between challenge that belongs to the game and barriers that merely accompany it [10].\n\nHints should be priced by their effect on difficulty, not by a flat fee. Revealing a first letter, fixing a vowel position, or removing one decoy tile in a variant with extra letters each changes the search space by an amount that depends on the item. In the scenario model, a strong hint can be represented as reducing effective D by about nine points. Applied to PLANET, that moves D from 47.4 to 38.4 and predicted solve probability from about 70.0 percent to about 86.4 percent. Applied to RHYTHM, it moves D from 62.4 to 53.4 and predicted probability from about 30.5 percent to about 54.4 percent. The same hint is therefore worth more, in probability terms, on the harder item, which argues for hint costs that scale with band or for a limited hint budget per session rather than a uniform coin price. It also argues for graduated hints: a vowel-position hint preserves more of the puzzle than a first-letter reveal, and a definition hint tests a different skill altogether, shifting the task toward vocabulary recall. Designers should decide which skill a hint is meant to rescue.\n\nScoring creates its own fairness problem. If points increase only modestly with difficulty while solve probability falls sharply, rational players farm easy items and avoid hard ones, and leaderboards reward volume over mastery. In the worked examples, a points rule of fifty plus 1.5 times D awards about 103 points for TABLE and 144 for RHYTHM, but expected points per attempt are roughly 92 for TABLE and only 44 for RHYTHM after multiplying by predicted solve probability. A mastery-oriented game that wants players to attempt expert items must close that gap through larger difficulty multipliers, streak bonuses that survive a hard failure, separate expert leaderboards, or rewards for personal-best difficulty cleared. Conversely, a relaxation-oriented game may deliberately keep expected value higher on easy items, because its promise is calm completion rather than conquest. The model does not dictate the value judgment; it makes the incentive visible so the judgment is chosen rather than stumbled into. Research on player modeling likewise suggests that players accept risk more readily when its terms are legible and the system adapts to demonstrated skill [11].\n\nRepeated letters deserve specific interface attention. Because identical tiles are interchangeable, the game should validate by letter sequence, never by tile identity, and should avoid animations or sounds that imply a swap of identical letters was a meaningful move. Sorting or grouping identical tiles can help players see pattern structure in words such as BANANA, but it can also give away the pattern that makes the item satisfying, so grouping belongs in hints or accessibility options rather than as a silent default. The base model subtracts 3.5 points per repeated extra; telemetry may show that the true effect is non-monotonic, helping when the pattern is regular, as in BANANA, and hurting when duplicates create many near-identical dead ends, as can happen with double consonants in longer words. That is exactly the kind of coefficient a fitted model should be allowed to revise, possibly by interacting repeats with length and familiarity instead of treating them as a universal discount.\n\nVowel ratio and letter frequency together suggest a generation strategy for new content. Rather than sampling words uniformly from a dictionary, which overproduces obscure items because most dictionary words are uncommon, a team should sample from familiarity strata matched to the band being filled, then filter by vowel ratio and solution count, then generate scrambles to a target distance. For warm-up bands, high-familiarity words with at least two solutions and vowel ratios between 0.33 and 0.50 are reliable raw material. For expert bands, the team can deliberately select single-solution words with unusual but learnable patterns, such as consonant clusters or silent letters, while avoiding words whose difficulty comes only from obscurity. The distinction matters for perceived fairness: players accept being beaten by a clever pattern they can learn from, and resent being beaten by a word they have never seen. Prevalence norms help enforce that distinction by separating known-but-tricky from simply unknown [3].\n\nThe same framework exposes cultural and linguistic bias. Familiarity norms are population-specific, and a difficulty model fitted on one audience will misprice items for another. Words tied to school curricula, regional food, sports or technology carry different familiarity across age groups and countries. English learners may know a word's meaning but not its spelling, which reverses the usual anagram assumption. A fair game therefore offers difficulty labels relative to a stated audience, allows players to choose a gentler lexicon without stigma, and avoids using anagram performance as a proxy for intelligence or general language worth. Localization is not translation of the word list; each language needs its own familiarity norms, vowel structure, letter-frequency profile and lexicon governance. A language with transparent spelling and rich inflection will produce different solution-count behavior from English, and importing English coefficients would miscalibrate every band.\n\nOffensive and accidental strings are a further governance issue created by scrambling. A shuffle can accidentally display a slur or profanity even when the target is innocent, and the solution set can contain words a family game does not want to reward. The generation pipeline should screen displayed scrambles and accepted solutions against a blocklist, with human review for edge cases, because automated filters both miss coded terms and overblock innocent words containing banned substrings. This screening interacts with difficulty: removing a solution reduces S and raises D, so the score must be recomputed after filtering, not before. The same applies when a team removes proper nouns or plurals from acceptance. Every lexicon decision is a difficulty decision, and the pipeline should treat it that way in version control, with the lexicon version recorded alongside each item's score.\n\nTelemetry closes the loop. Once items are live, observed solve rate, time to solve, hint use, abandonment and repeated-attempt patterns can be compared with predictions item by item. Large residuals are diagnostic. An item predicted easy but solved rarely may have an uncounted lexicon rejection, a misleading scramble, a familiarity mismatch for the actual audience, or an interface problem with repeated tiles. An item predicted hard but solved quickly may have a preserved chunk that the scramble-distance measure undervalued, or a solution the model did not count. Fitting a logistic model with player skill, ideally in an item-response framework, separates item difficulty from audience ability and prevents the common error of declaring items harder merely because beginners attempted them. Sample size discipline matters: estimating a solve rate within about five percentage points at ninety-five percent confidence near fifty percent requires roughly 384 attempts, so small-sample items should be shrunk toward their band prediction rather than relabeled after a handful of plays.\n\nThere are limits the model does not hide. It treats familiarity as a single number, ignores semantic priming from level themes, and assumes scramble distance can be summarized by displacement and bigram loss, although a single preserved suffix can matter more than several preserved bigrams elsewhere. It does not model the aha experience, in which a solver suddenly sees the word whole, nor the social setting in which friends shout suggestions. It assumes a solo player with a stated lexicon and a sixty-second reference window. Those limits argue for using D as a calibration prior that telemetry updates, not as a verdict. They also argue for qualitative playtesting alongside the numbers, because players can report the difference between a hard item that felt fair and a hard item that felt rigged, a distinction no solve rate captures by itself. Schell's lenses and the MDA framework both insist that the experienced game, not the spreadsheet, is the final object of design [8][1].\n\nA practical production workflow follows. First, fix the audience and lexicon version. Second, compute L, S, familiarity, vowel ratio and repeats for every candidate, and generate scrambles to band-specific distance targets. Third, score D, assign bands, and inspect outliers manually, especially single-solution items in early bands and multi-solution items in expert bands. Fourth, set timers, hint prices and points from predicted solve probability rather than from length. Fifth, screen scrambles and solutions for offensive strings and recompute scores after any removal. Sixth, release with telemetry that records item identifier, lexicon version, scramble, band, outcome, time and hints. Seventh, refit coefficients on a schedule and move items between bands when evidence warrants, communicating changes as calibration rather than silently rewriting history. Each step is inexpensive compared with acquiring a player who churns after one unfair level."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Anagram difficulty is not a property of a word alone. It emerges from the number of solutions a stated lexicon accepts, the familiarity of those solutions to a stated audience, the vowel structure and letter composition of the set, the equivalence created by repeated letters, and the distance between the displayed scramble and any solution order. Length correlates with several of these variables, which is why length-based level design sometimes appears to work, but the worked examples show how badly it can mislead: TABLE and QUEUE share a length and sit more than twenty difficulty points apart. LISTEN and RHYTHM share a length and differ by about twenty-four points, with predicted sixty-second solve rates near eighty-seven and thirty-one percent respectively.\n\nThe illustrative index developed here makes those differences computable before release. Its formula rewards multiple solutions logarithmically, penalizes unfamiliarity and vowel-ratio deviation in both directions, charges for scramble distance, and discounts repeated-letter extras, producing scores that map to solve probabilities, median times, level bands and timer allowances. The specific coefficients are assumptions to be replaced by fitted values, and the article has treated them that way throughout. What should not be replaced is the discipline: declare the lexicon, score the presented scramble, assemble levels by predicted solve rate, price hints and points by their effect on probability, screen accidental strings, and refit with telemetry while respecting sample-size limits.\n\nFairness is the thread connecting the technical and ethical choices. Accepting every counted solution, disclosing the shape of the lexicon, scaling timers so that vocabulary rather than input speed is tested, separating lexical challenge from interface barriers, and recognizing that familiarity norms describe a population rather than a universal player all protect the player's ability to attribute success and failure to their own search. That attribution is what makes a hard anagram satisfying instead of suspicious. A player who fails RHYTHM in an expert band with a fair timer and an available hint has been beaten by a pattern they can learn. A player who fails QUEUE in a warm-up band because the pipeline sorted by length has been beaten by the production process.\n\nFor a team starting tomorrow, the checklist is short. Name the audience and freeze a lexicon version. Compute solution count, familiarity, vowel ratio and repeats for every candidate. Generate scrambles to a target distance and screen them. Score, band and inspect outliers. Set timers, hints and scoring from predicted probability. Instrument every attempt with item and lexicon identifiers. Refit, relabel and repeat. None of this requires a large research program; it requires treating difficulty as a designed quantity rather than a discovered accident. Word games promise a particular pleasure, the moment when scattered letters become a word the player already owned. Calibration protects that moment by ensuring that the scatter is challenging for the reasons the designer intended, and no harder than the label on the level claims.\n\nThe contribution of this article is to connect measurements that are usually kept apart. Lexical research can estimate whether players know a word, and game-design research can explain why challenge must remain legible and fair. The new model proposed here joins those perspectives in a single scoring routine that a production team can run over an entire content pack. It extends difficulty calibration beyond word length and permutation counting, which the QUEUE example shows to be unreliable guides. It also treats the scramble, timer, hint and lexicon as parts of one item rather than as separate production decisions. That integration is the practical advance: a designer can see, before release, whether an item is hard because its pattern is clever, because its answer is obscure, or because the shuffle destroyed every helpful fragment.\n\nFuture work should replace the illustrative coefficients with estimates from observed play. A fitted version would estimate separate weights for solution count, familiarity, vowel deviation, scramble distance and repeats, and would test interactions such as whether repeated letters help only in familiar words. It would also model player skill explicitly, so that item difficulty is not confused with the ability of whoever happened to attempt the item. Cross-language studies would show which parts of the framework travel and which must be rebuilt from local norms. Until those estimates exist, the present index should be used for ordering, banding and outlier detection, with its assumptions stated openly. Used that way, it already improves on inherited labels, because every disagreement with the score points to a specific variable that can be inspected, debated and measured."
+    }
+  ],
+  "slug": "anagram-difficulty-solution-count-letter-frequency-game-design",
+  "tables": [
+    {
+      "caption": "Worked anagram examples under the illustrative difficulty model: inputs, difficulty index, predicted sixty-second solve rate and median solve time",
+      "rows": [
+        [
+          "Word",
+          "Length",
+          "Solutions S",
+          "Zipf familiarity",
+          "Vowel ratio",
+          "Scramble d",
+          "Repeats R",
+          "Difficulty D",
+          "Solve % in 60s",
+          "Median time (s)"
+        ],
+        [
+          "TABLE",
+          5,
+          4,
+          5.2,
+          0.4,
+          0.8,
+          0,
+          35.5,
+          89.7,
+          19.6
+        ],
+        [
+          "LISTEN",
+          6,
+          8,
+          5,
+          0.33,
+          0.83,
+          0,
+          38.2,
+          86.6,
+          21.4
+        ],
+        [
+          "BANANA",
+          6,
+          1,
+          5.1,
+          0.5,
+          0.67,
+          3,
+          38.6,
+          86,
+          21.7
+        ],
+        [
+          "JAZZ",
+          4,
+          1,
+          4.6,
+          0.25,
+          0.75,
+          1,
+          44.4,
+          76.6,
+          26.3
+        ],
+        [
+          "PLANET",
+          6,
+          2,
+          4.8,
+          0.33,
+          0.83,
+          0,
+          47.4,
+          70,
+          29.1
+        ],
+        [
+          "ORANGE",
+          6,
+          1,
+          5,
+          0.5,
+          0.83,
+          0,
+          51.8,
+          58.7,
+          33.8
+        ],
+        [
+          "QUEUE",
+          5,
+          1,
+          3.8,
+          0.8,
+          0.8,
+          2,
+          57.1,
+          44.2,
+          40.2
+        ],
+        [
+          "RHYTHM",
+          6,
+          1,
+          4.2,
+          0,
+          0.83,
+          1,
+          62.4,
+          30.5,
+          48.1
+        ]
+      ],
+      "source": "Author's illustrative scenario model; parameters and formulas stated in the Method section."
+    },
+    {
+      "caption": "Level bands derived from difficulty index D, with predicted solve-rate range, scaled timer allowance and hint policy",
+      "rows": [
+        [
+          "Band",
+          "D minimum",
+          "D maximum",
+          "Solve % at band top",
+          "Solve % at band bottom",
+          "Timer at band midpoint (s)",
+          "Hint cost (% of item points)"
+        ],
+        [
+          "Warm-up",
+          0,
+          38,
+          99.8,
+          86.9,
+          53,
+          10
+        ],
+        [
+          "Standard",
+          38,
+          48,
+          86.9,
+          68.6,
+          82,
+          15
+        ],
+        [
+          "Challenge",
+          48,
+          58,
+          68.6,
+          41.8,
+          94,
+          20
+        ],
+        [
+          "Expert",
+          58,
+          75,
+          41.8,
+          9.8,
+          110,
+          25
+        ]
+      ],
+      "source": "Author's illustrative scenario model; solve probability p = 1/(1+exp((D-55)/9)), timer allowance 30 + 1.2D seconds."
+    }
+  ],
+  "title": "Calibrating anagram difficulty: solution count, letter frequency and scramble distance in fair level design"
+}

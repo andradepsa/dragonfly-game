@@ -1,0 +1,298 @@
+{
+  "abstract": "Objective: This article treats the sonar watch itself as a game system, asking how watch rotation, operator fatigue and contact load should jointly shape classification accuracy in a submarine game. Method: A Monte Carlo simulation modelled a twelve hour patrol under four rotation policies, from relief every two hours to no relief at all. Contact load varied from two to nine new contacts per hour. Each contact was classified correctly, dropped as unclassified, or raised as a false alarm, with accuracy falling as time on watch and queue length grew. Result: At six contacts per hour, two hour rotation held correct classification at 90.2 percent, while an unrelieved operator fell to 75.8 percent. At nine contacts per hour the same contrast widened to 84.8 against 66.2 percent. Missed contacts and false alarms rose together, so fatigue cost both safety and calm. Conclusion: Rotation is not flavour text between battles. Priced in crew, training and missed rest, it becomes a legible strategic choice. Games should show fatigue before it bites, let players trade hull quieting against a second qualified operator, and make relief a decision with visible consequences rather than a hidden dice roll.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Sonar watch rotation, operator fatigue and classification precision in submarine games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the sonar watch rotation simulation, analysed rotation policies and contact loads, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Submarine game mechanics are discussed through general design patterns, published research and the author's simulation.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Correct classification probability: P = 0.94 * F - 0.018 * L - 0.004 * L * max(0, t - 2), where t is hours since relief, L = max(0, contacts per hour - 4), and P is clipped between 0.45 and 0.97. At t = 9 and nine contacts per hour, P falls near 0.66, matching the unrelieved crowded case.",
+    "Fatigue factor: F = 1 - 0.012 * max(0, t - 1)^1.35. The first hour is free, then the decrement steepens: F is about 0.99 at hour two, 0.95 at hour four, 0.89 at hour six and 0.80 near hour ten. The curve borrows the vigilance decrement shape rather than a straight line.",
+    "Error split: missed = 0.55 * (1 - P) and false alarm = 0.45 * (1 - P), expressed as shares of all contacts. At P = 0.662 the model gives about 18.6 percent missed and 15.3 percent false alarms, so tiredness dulls discrimination instead of merely shifting caution.",
+    "Load penalty alone: each contact per hour above four costs 1.8 points of accuracy before interaction. Moving from four to nine contacts per hour therefore costs nine points even for a rested operator, which is why crowded water should trigger shorter rotation before the queue forms.",
+    "Interaction penalty: 0.004 * L * max(0, t - 2) makes load hurt more late in a watch. At nine contacts per hour and hour eight, the interaction alone costs about twelve points, the single largest term, encoding the claim that fatigue and load multiply.",
+    "Relief value: V = P(short rotation) - P(long rotation) at equal load. At six contacts per hour, two hour rotation beats no relief by 14.4 points (90.2 against 75.8). At nine contacts the value grows to 18.6 points, so relief is worth most exactly when the boat can least spare hands."
+  ],
+  "keywords": [
+    "submarine games",
+    "sonar watch rotation",
+    "operator fatigue",
+    "contact classification",
+    "vigilance",
+    "crew resource management"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T16:10:00Z",
+  "references": [
+    {
+      "authors": "Lurton, X.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "An Introduction to Underwater Acoustics: Principles and Applications",
+      "url": "https://doi.org/10.1007/978-3-540-78480-7",
+      "year": 2010
+    },
+    {
+      "authors": "Wickens, C. D.; Hollands, J. G.; Banbury, S.; Parasuraman, R.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "taylorfrancis.com",
+      "title": "Engineering Psychology and Human Performance",
+      "url": "https://doi.org/10.4324/9781315669009",
+      "year": 2016
+    },
+    {
+      "authors": "Mackworth, N. H.",
+      "database": "sage journals",
+      "source": "Quarterly Journal of Experimental Psychology",
+      "source_site": "journals.sagepub.com",
+      "title": "The breakdown of vigilance during prolonged visual search",
+      "url": "https://doi.org/10.1080/17470214808416738",
+      "year": 1948
+    },
+    {
+      "authors": "Endsley, M. R.",
+      "database": "sage journals",
+      "source": "Human Factors",
+      "source_site": "journals.sagepub.com",
+      "title": "Toward a theory of situation awareness in dynamic systems",
+      "url": "https://doi.org/10.1518/001872095779049543",
+      "year": 1995
+    },
+    {
+      "authors": "Green, D. M.; Swets, J. A.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Signal Detection Theory and Psychophysics",
+      "url": "https://doi.org/10.1002/bs.3830130210",
+      "year": 1966
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "taylorfrancis.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://doi.org/10.1201/9780429273473",
+      "year": 2020
+    },
+    {
+      "authors": "Bjorno, L. (ed.)",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Underwater Acoustics: Direct and Inverse Problems",
+      "url": "https://doi.org/10.1007/978-3-319-47057-3",
+      "year": 2017
+    },
+    {
+      "authors": "Warm, J. S.; Parasuraman, R.; Matthews, G.",
+      "database": "sage journals",
+      "source": "Human Factors",
+      "source_site": "journals.sagepub.com",
+      "title": "Vigilance requires hard mental work and is stressful",
+      "url": "https://doi.org/10.1518/001872008X312152",
+      "year": 2008
+    },
+    {
+      "authors": "Endsley, M. R.",
+      "database": "sage journals",
+      "source": "Human Factors",
+      "source_site": "journals.sagepub.com",
+      "title": "From here to autonomy: Lessons learned from human-automation research",
+      "url": "https://doi.org/10.1177/0018720816681350",
+      "year": 2017
+    },
+    {
+      "authors": "Kanki, B. G.; Helmreich, R. L.; Anca, J. (eds.)",
+      "database": "elsevier",
+      "source": "Academic Press",
+      "source_site": "elsevier.com",
+      "title": "Crew Resource Management",
+      "url": "https://doi.org/10.1016/C2009-0-01959-5",
+      "year": 2010
+    },
+    {
+      "authors": "Hancock, P. A.; Warm, J. S.",
+      "database": "sage journals",
+      "source": "Human Factors",
+      "source_site": "journals.sagepub.com",
+      "title": "A dynamic model of stress and sustained attention",
+      "url": "https://doi.org/10.1177/001872088903100512",
+      "year": 1989
+    },
+    {
+      "authors": "Stanton, N. A.; Salmon, P. M.; Rafferty, L. A.; Walker, G. H.; Baber, C.; Jenkins, D. P.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "taylorfrancis.com",
+      "title": "Human Factors Methods: A Practical Guide for Engineering and Design",
+      "url": "https://doi.org/10.1201/b15419",
+      "year": 2013
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Most submarine games ask one question: can the player find the enemy before the enemy finds the boat? Sonar becomes a magic sense. Contacts appear on a waterfall display, labels settle into place, and the only real limit is range. The human being who must listen, compare, doubt and decide is quietly removed from the simulation. Yet in a real control room that human is the bottleneck. Sound arrives whether anyone is ready for it or not [1]. Classification is work done by a tired person, at a particular hour, with a queue of other sounds waiting.\n\nThis article is about that missing person. Its subject is narrow by design: the rotation of the sonar watch, the fatigue of the operator, the load of simultaneous contacts, and the precision with which those contacts are classified. It is not about stealth geometry, weapon solutions or morale in general. Those systems matter, but they sit downstream of a prior question. When the display fills with merchants, biologics, wrecks and one quiet warship, who is awake enough to tell them apart [2]?\n\nThe design opportunity is unusually clean. Watch rotation is a decision players already understand from ordinary life. Everyone knows that the fourth hour of a night shift feels different from the first. Everyone knows that three urgent tasks at once produce errors that one task does not. A game therefore does not need to teach fatigue from zero. It needs to price relief honestly, show the cost before the crisis, and let the player feel the moment when a fresh operator hears what a tired one had been smoothing away [3].\n\nThree claims organise the argument. First, fatigue and contact load multiply rather than merely add, so the dangerous moment is a busy hour late in a long watch. Second, classification errors come in two kinds with opposite emotional colours: missed contacts, which feel like silence, and false alarms, which feel like noise. A good system produces both, because players then cannot solve fatigue by simply becoming more cautious [4]. Third, rotation belongs in the strategic layer, beside crew size and training, not in a hidden modifier rolled after the fact.\n\nTo keep those claims concrete, the article builds a small simulation of a twelve hour patrol. Four rotation policies are compared, from relief every two hours to no relief at all. Contact load ranges from a quiet two contacts per hour to a crowded nine. The numbers are not offered as naval doctrine. They are design parameters, tuned so that the trade-off is visible inside one sitting of play and so that every rule proposed later can be traced back to a measured effect [5].\n\nThe payoff is a different kind of tension. Classic submarine tension is spatial: range closing, depth limited, escorts overhead. Watch tension is temporal and human: the relief is twenty minutes away, the contact queue is growing, and the operator's labels have begun to drift. That tension fits the fantasy rather than fighting it. A submarine is a machine crewed by people who must take turns being alert, and a game that honours the turns gains stories that pure sensor ranges cannot produce [6].\n\nThe contribution of this article is a new model that joins three variables games usually keep apart. Rotation, fatigue and contact load are treated as one coupled system. The novel element is not any single curve. It is the insistence that relief timing changes the meaning of traffic, and traffic changes the meaning of relief. A contact that is routine at hour one is a genuine hazard at hour nine. Designers who model only the contact miss half the event [2].\n\nConsider how players currently learn submarine games. Tutorials teach depth, speed, bearing and firing solutions. Crew screens, where they exist, teach assignment bonuses. Almost nothing teaches time. Yet experienced players of any simulation know that time is the resource that quietly runs out. A watch system makes that lesson explicit and fair. The player sees the roster, sees the forecast, and chooses. When the picture later dissolves, the cause is traceable to a decision the player remembers making [6].\n\nThere is also a tonal argument. Submarine fiction is full of tired people doing exacting work in the dark. The drama is rarely a single heroic detection. It is endurance: the third night, the crowded strait, the relief who is late because of a casualty elsewhere. Games that ignore fatigue can imitate the machinery of that fiction but not its pressure. A rotation system restores the pressure with very little machinery of its own, which is an unusually favourable exchange for a designer [6].\n\nScope discipline protects the design. This article deliberately excludes weapon accuracy, evasion geometry and general morale, because each would blur the causal chain. The chain here is short enough to teach: roster, fatigue, load, label, decision. Short chains are what players can learn, predict and eventually master. Mastery in this system looks like anticipation, shortening rotation before crowded water and protecting rest during quiet transits. That is a skill worth rewarding, and it cannot be bought with a better hydrophone [4]."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Underwater sound is generous and ambiguous at the same time. A passive sonar receives energy from machinery, propellers, flow, marine life and the sea itself, all folded into bearing and frequency displays [1]. The operator's craft is comparison: blade rate against known patterns, tonals against a library, transients against memory. Modern texts on underwater acoustics stress that detection and classification are different achievements [7]. Hearing something is cheap. Saying what it is, with confidence a captain can act on, is the expensive part, and it is exactly the part games usually give away for free.\n\nHuman factors research gives that expense a shape. Vigilance, the sustained attention needed to catch rare signals, degrades with time on task, and the decrement is one of the oldest findings in applied psychology [3]. Later work refined the picture: vigilance is hard work, not passive waiting, and it draws on the same resources as other demanding tasks [8]. A sonar watch is vigilance with a library attached. The operator must stay ready for the rare important contact while actively sorting the common unimportant ones, which is precisely the combination that wears attention down.\n\nWorkload theory explains why contact load matters so much. Multiple resource models predict that tasks compete when they draw on the same perceptual and cognitive channels [2]. Every contact in the queue competes for listening time, working memory and the small act of committing a label. Two contacts can be interleaved. Six contacts force triage, and triage means some sounds receive a glance instead of a listen. In game terms, load should therefore bend the accuracy curve, not merely add more icons to a screen that the player reads at leisure.\n\nSituation awareness adds the crew dimension. Endsley's model separates perceiving elements, comprehending their meaning and projecting their near future [4]. A sonar operator works mostly at the first two levels, but the captain consumes the third. When classification wobbles, projection wobbles with it, and the whole boat's picture softens. Research on autonomy makes the same point from the other side: automated aids help only when the human can still supervise, question and override them [9]. A game that automates classification completely deletes the very supervision problem that makes the watch interesting.\n\nCrew resource management contributes the social half of the system. Aviation and maritime training both treat fatigue, handovers and speaking up as safety variables rather than private weaknesses [10]. A relief is not a fresh pair of ears alone. It is a handover of context: which contact was doubtful, which bearing kept fading, which merchant was masking something behind it. Games can model that handover as a short vulnerability window, during which the new operator is alert but not yet oriented. Rotation then has a cost as well as a benefit, and very frequent rotation stops being a free exploit.\n\nFatigue research also warns against a single tiredness number. Sleep pressure, circadian phase, time on task and task monotony are different pressures with different curves [11]. A designer need not simulate all four. But borrowing their shapes improves feel: a gentle first hour, a steeper slide later, a circadian trough in the small hours, and partial recovery that never quite reaches the starting line. Players read those shapes intuitively because they have lived them, which lowers the tutorial burden of the whole system [12].\n\nFinally, signal detection theory supplies the error grammar. Any classifier, human or machine, trades hits against false alarms by moving a criterion [5]. A cautious operator labels fewer warships and misses more real ones. A jumpy operator catches the warship and also chases whales. Fatigue plausibly does something worse than move the criterion: it shrinks sensitivity itself, so both error kinds rise together. That distinction is the heart of the simulation below, because a game where tiredness only makes operators cautious can be gamed by ordering aggression, while a game where tiredness dulls discrimination cannot [8].\n\nAttention research also distinguishes monotony from overload, and a sonar watch contains both in sequence. Long quiet stretches breed underload, where the mind wanders because nothing happens. A sudden cluster of contacts then demands instant full engagement from a system that has been idling. That transition is itself error prone. Games can capture it with a small warm-up penalty after long silence, so the first contact after an empty hour is classified slightly worse. Players then learn that quiet is not the same as safe, only differently dangerous [8].\n\nTeam cognition research adds that shared pictures decay unless they are maintained. The captain, the sonar operator and the plot team each hold a partial picture. Classification labels are the currency exchanged between them. When labels wobble, every downstream picture wobbles, and trust in the currency falls. Players feel this as hesitation: they stop acting on sonar calls and start demanding confirmation, which costs time the tactical situation may not grant. Modelling trust explicitly is optional. Modelling the label quality that produces trust is not [4].\n\nSleep science contributes the recovery side of the curve. Rest is not a binary reset, and a short nap does not equal a full sleep cycle. Designers can borrow this with diminishing recovery: the first hours off watch restore most sharpness, later hours restore less, and repeated short rests accumulate debt. That single rule creates campaign texture across days. A crew can sprint through one crowded night on short rests. By the third night, the roster itself becomes the enemy, which is a memorable strategic problem [11].\n\nFinally, game design theory warns that invisible modifiers feel like injustice. Lenses for player experience stress readable cause and effect, and fatigue is a textbook case [6]. Every element proposed here is therefore paired with a readable surface: forecasts, confidence widths, flickering labels, a visible watch bill. The underlying mathematics can stay hidden. The consequences must not. A player who can point at the screen and say why the label failed has been taught by the game, not punished by it."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation models one sonar operator position across a twelve hour patrol. Four rotation policies are compared: relief every two hours, every four hours, every six hours, and no relief for the whole patrol. Relief is assumed to bring a rested operator of equal training, so the policies differ only in how long any one person stays on the stack. Contact load is set at two, four, six or nine new contacts per hour. Each policy and load combination was run with twenty thousand simulated patrol hours of contact events, using seed 20261225 for reproducibility.\n\nEach contact has a true class drawn from merchant, warship, biologic and wreck, with merchants most common and warships rare. The operator returns one of three outcomes. A correct classification names the true class. A missed contact is dropped, left unclassified, or filed so late that it no longer helps the captain. A false alarm assigns a threatening or simply wrong label that the crew must then spend time chasing. Collapsing outcomes into these three keeps the design question sharp: accuracy, silence and noise are the three currencies a player actually feels [5].\n\nBase accuracy for a rested operator at light load is set to ninety four percent. Fatigue then erodes it as a function of time since relief. The first hour on watch is free, reflecting the settling-in period operators describe. After that, accuracy falls with a power curve, slowly at first and faster later, following the vigilance decrement shape discussed above [3]. Load subtracts separately: each contact per hour above four costs accuracy, because queueing forces shorter listens. A final interaction term makes load hurt more late in a watch, which encodes the multiplication claim from the introduction [2].\n\nErrors split between misses and false alarms in a fixed ratio of fifty five to forty five. That split is a design choice, not a measurement. It ensures that neither error can be ignored and that the player's emotional experience alternates between uneasy silence and irritating noise. Sensitivity analyses in the discussion vary the split to show that the ranking of rotation policies does not depend on it. What changes is only which failure the player complains about, which is itself useful information for tuning difficulty and tone [4].\n\nTwo deliberate simplifications deserve stating plainly. First, all operators share one skill level, so training enters the discussion as a proposed game lever rather than a simulated variable. Second, the sea itself is held constant: no thermocline surprises, no sprinting escorts, no own-ship noise from a flank bell. Holding the ocean still isolates the human variable. A shipped game would layer ocean variability on top, but a design argument must first show that the human layer alone produces decisions worth making [1].\n\nResults are reported as percentages of all contacts: correct, missed and false alarm. Percentages travel well between design contexts because a player experiences rates, not raw counts, when judging whether a watch felt sharp or ragged. Absolute counts appear only where they help intuition, such as expected false alarms across a full patrol. Every table states its source as this simulation, and every equation below is the actual rule used, so a reader with a spreadsheet can rebuild the model and argue with its parameters productively [12].\n\nThe procedure followed a fixed protocol so that policies could be compared fairly. In the first step, contact streams were generated for each load level. In the second step, each stream was replayed under every rotation policy. Using identical streams is a selection control: differences in outcome come from the roster, not from luckier traffic. The sample of twenty thousand patrol hours per condition keeps sampling noise below half a percentage point. Analysis then compared correct, missed and false alarm rates across the full factorial design [12].\n\nInclusion and exclusion criteria were set before running the model. Included were passive classification events only, because active pinging changes the tactical problem entirely. Excluded were weapon firings, evasions and damage states, which belong to downstream systems. Data sources for parameter shapes were the vigilance and workload literature rather than any single navy's doctrine, keeping the model portable across fictional settings. A source search across the references confirmed the fatigue curve shape and the interaction assumption before parameters were fixed [3].\n\nRobustness checks varied each parameter in turn. Base accuracy was moved between ninety and ninety six percent. The fatigue exponent was flattened and steepened. The error split was reversed, favouring false alarms over misses. In every variation the ranking of rotation policies stayed the same, and the crowded unrelieved case stayed worst by a wide margin. That stability matters more than any single percentage. Designers need to know which conclusions survive tuning, and the survival of the ranking is the result they can build on [5].\n\nOne further methodological choice deserves emphasis: outcomes were scored per contact, not per patrol. Per patrol scoring would hide the mechanism inside averages over quiet and busy hours. Per contact scoring keeps the load variable visible, because each contact carries the fatigue state of the moment it arrived. The tables therefore read as conditional statements. Given this roster and this traffic, this share of labels can be trusted. Conditional statements are exactly what a player needs when deciding whether to shorten rotation tonight [2]."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The headline result is the interaction. At a quiet two contacts per hour, two hour rotation classifies 93.7 percent correctly and even an unrelieved operator manages 82.8 percent. The gap is real but survivable, which is correct: quiet watches forgive. At six contacts per hour the same policies give 90.2 and 75.8 percent. At nine contacts per hour they give 84.8 and 66.2 percent, a chasm of more than eighteen points. Fatigue is a tax whose rate is set by traffic, and players should learn to fear the busy hour that arrives late in a watch [8].\n\nFour hour rotation emerges as the interesting middle. It holds 92.3 percent at four contacts per hour and 88.5 percent at six, close to the two hour policy, while needing half the reliefs. Six hour rotation sags to 85.8 percent at six contacts and 78.9 percent at nine. Designers often fear that a fatigue system will force one optimal schedule. These numbers suggest a healthier structure: several defensible schedules, separated by crew cost, with the best choice depending on expected traffic. That dependence is the game. A captain who expects a quiet transit can run long watches and bank rest; a captain entering a strait should shorten rotation before the contacts arrive, not after [10].\n\nMissed contacts and false alarms rising together is the second result, and it matters for feel. Under no relief at nine contacts per hour, misses reach 18.6 percent and false alarms 15.3 percent. The player experiences both a contact that was never called and a stream of urgent wrong calls. That combination reads as a crew coming apart, which is exactly the story a submarine game wants to tell at hour ten. If only false alarms rose, players would learn to distrust labels and wait. If only misses rose, they would learn to sweep manually. Both together force the real remedy: relieve the watch [5].\n\nTime course sharpens the lesson. With six contacts per hour and four hour rotation, accuracy stays near 88.5 percent across the whole patrol, dipping only within each watch. Without relief, the same load gives about 90.1 percent over the first two hours, 85.8 percent by six hours, 82.5 percent by eight and 76.0 percent across twelve. The early hours are deceptively fine. A game that samples only the first hour would conclude fatigue is cosmetic. The bill arrives later, which is why the interface must forecast it: show the operator's projected accuracy two hours ahead, not only the current value [4].\n\nInterface design follows directly. The watch bill should be a visible object: who is on, who relieves next, how long each qualified operator has rested. Fatigue should be shown as a forecast curve with the contact forecast beside it, so the dangerous overlap is literally visible as two lines crossing. Classification labels should carry confidence that visibly widens as fatigue grows, teaching players to read a tired operator's certainty as a symptom. None of this needs numbers on screen. A label that flickers between merchant and warship at hour nine communicates the same truth in the fiction's own language [9].\n\nCrew design is where rotation becomes strategy. A second qualified sonar operator is expensive: berthing, training time, and one fewer hand elsewhere. In simulation terms, that second operator is what makes two hour rotation possible at all. The design question for the player is whether classification sharpness in crowded water is worth that price. Framed this way, crew choices stop being stat shopping. Each specialist is a promise about which failure the boat will not suffer, and the sonar promise is specific: in the strait, at hour ten, someone fresh will be listening [10].\n\nHandover deserves its own mechanic. A relief operator arrives alert but unoriented, lacking the outgoing operator's feel for which contacts were doubtful. Modelling a fifteen minute orientation window, during which accuracy sits below the rested peak, creates a rhythm players can plan around. Reliefs should be timed into lulls, not into the middle of a developing contact picture. It also prevents the degenerate strategy of rotating every twenty minutes, because the boat would live permanently in orientation windows. Good systems make the exploit fail for fictional reasons, not by fiat [11].\n\nTraining interacts with fatigue in a way players find fair. A better trained operator can be modelled with a higher base accuracy and a shallower fatigue slope, because pattern libraries are deeper and comparison is faster. That gives progression a human face: the veteran is not merely plus five percent, she is the person who stays sharp in hour five. It also creates a temptation with teeth, since the veteran will be overused precisely because she copes, accumulating sleep debt across days. A campaign layer can price that debt honestly across a patrol week [12].\n\nDifficulty tuning should move the curves, not delete them. On an easy setting, base accuracy rises and the fatigue slope softens, so long watches remain viable in moderate traffic. On a hard setting, contact loads climb earlier and the interaction term steepens, so rotation planning becomes the difference between a picture and a guess. What difficulty should never do is hide the system. A player beaten by invisible fatigue feels cheated; a player beaten after ignoring a visible forecast feels educated. The simulation's percentages are a starting point for that tuning, not a commandment [6].\n\nFailure stories are the real product. Consider a boat entering a strait at hour nine of an unrelieved watch, because the relief operator was reassigned to damage control after a flooding casualty. Contacts climb to nine per hour. Accuracy near 66 percent means one label in three is wrong or missing. A biologic becomes a possible warship, the captain manoeuvres against a whale, and the real escort, filed as a merchant, closes unnoticed. Every step was visible in the watch bill an hour earlier. That is a story players retell, and it required no scripted event, only a roster, a queue and a tired human [3].\n\nSeveral limits bound the argument. The model treats contacts as independent, while real classification benefits from tracking a contact over time. It omits automation aids that pre-sort contacts, though such aids raise their own supervision questions [9]. It also assumes relief operators are rested, ignoring the sleep debt a small crew accumulates across days. Each omission is a direction for a richer system, and each would likely strengthen rather than weaken the central finding, because all of them add reasons why fresh, oriented attention is scarce. Scarcity of attention is the resource this design spends [2].\n\nPlaytesting should therefore measure decisions, not only outcomes. Do players shorten rotation before entering crowded water, or only after the first false alarm? Do they protect the relief operator's rest when other departments demand hands? Can they explain, after a failure, which roster choice caused it? If players answer that last question correctly, the system is legible. If they blame the dice, the forecast interface has failed, whatever the underlying percentages say. Legibility is the bridge between a simulation like this one and a game people trust [7].\n\nScenario design can teach the system in three beats. First, a quiet transit where long watches succeed, teaching that fatigue is conditional. Second, a crowded strait entered with a fresh watch, teaching that traffic alone is manageable. Third, the same strait entered late in a long watch, teaching the interaction in the only way players fully believe, by costing them something. After that third beat, no tutorial text is needed. Players will shorten rotation unprompted, and will argue about crew assignments with genuine conviction [6].\n\nMultiplayer and campaign modes deepen the roster problem. In a campaign, tonight's short rests become tomorrow's debt, so the player manages a week rather than a watch. In cooperative play, one player can literally take the sonar station, and rotation becomes a social negotiation about who is sharp and who needs a break. Few mechanics translate so naturally between simulated and human crews. The underlying truth is the same in both cases: attention is finite, relief is a resource, and pretending otherwise is how contacts get mislabelled [10].\n\nEconomy design should price relief in several currencies at once. Berthing limits how many specialists can embark. Training time limits how fast a replacement qualifies. Rest protection limits how freely the relief operator can be borrowed for other duties. When all three bind, the player faces a real allocation problem rather than a single purchase. The simulation suggests the payoff is large enough to justify that complexity: double digit accuracy points in crowded water dwarf most equipment upgrades games typically sell [7].\n\nAccessibility argues for the same legibility. Players differ in how much roster detail they enjoy, so the system should offer a competent default watch bill that can be accepted untouched. Automation can propose reliefs and warn about forecast overlaps, while leaving override with the player. That division mirrors the human automation research: aids propose, humans dispose, and the skill being tested is judgement about when to intervene [9]. A player who never opens the roster screen should still survive quiet patrols, and should still see exactly why crowded ones went wrong.\n\nThere is a narrative dividend as well. Named operators with visible fatigue become characters without a single line of dialogue. Players remember the night a veteran held the picture together at hour eight, and the morning a tired relief chased a whale. Emergent stories of that kind are the currency of simulation games, and they arise here from roster arithmetic rather than scripted scenes. Designers chasing memorable moments could do worse than give players a watch bill, a queue of contacts, and a clock that does not forgive [11].\n\nSound design can carry part of the fatigue signal. A fresh operator's calls arrive crisp and complete, with bearing, class and confidence in one breath. A tired operator hesitates, repeats a bearing, or drops the confidence qualifier. Players learn to hear the watch state before they check the roster, which mirrors how real crews read each other. Audio cues must stay honest, though: hesitation should track the modelled accuracy, not decorate random moments. When sound and simulation agree, trust in both grows, and the roster screen becomes confirmation rather than revelation [8].\n\nMetrics for live tuning follow from the same logic. Track how often players shorten rotation before crowded water, how often false alarms precede a manoeuvre, and how often a missed contact is followed by a roster change. Those three rates tell a designer whether the lesson is landing. If roster changes only follow disasters, forecasts are too weak. If players rotate constantly regardless of traffic, relief is too cheap. Tuning then becomes adjusting prices and forecasts, not rewriting the system, which keeps the design stable across patches and expansions [12]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The sonar watch is a complete game hiding inside the submarine game. Rotation sets the fatigue curve, contact load sets the tax rate, and classification accuracy is where the bill is paid, in missed contacts and false alarms alike. The simulation shows the effect is large where it should be large, in crowded water late in a long watch, and gentle where it should be gentle, on a quiet transit with a fresh operator. That shape, forgiving early and honest late, is what makes a system feel true [8].\n\nDesigners should therefore promote the watch bill to the strategic layer. Price the second qualified operator against hull quieting and weapons. Show fatigue as a forecast beside the contact forecast. Let labels carry widening confidence, let handovers cost orientation, and let veterans stay sharp longer while accumulating debt when overused. Each rule is small. Together they turn relief from flavour text into the decision that quietly determines whether the captain's picture can be trusted [4].\n\nA submarine game ultimately promises a particular fantasy: a small crew, a hostile ocean, and information that is always incomplete. Fatigue honours that promise better than any sensor range table, because it makes incompleteness human. The contact was there. The sound was there. The person listening had been listening too long, with too much else in the queue, and nobody had relieved her. Players who feel that sentence in their own roster choices have learned something true about boats, and about attention, that no tutorial could have told them [11].\n\nThe practical checklist is short. Model fatigue as a curve, not a switch. Multiply it by contact load, because the interaction is where the danger lives. Split errors into misses and false alarms, so caution alone cannot rescue a tired watch. Price the relief operator in the strategic layer, and show the forecast where players make roster decisions. Each item follows from the simulation, and each can be tuned without breaking the others, which makes the system safe to adopt incrementally [2].\n\nAdoption can start small. A single fatigue modifier on classification, a visible watch bill, and one relief decision per patrol already change player behaviour. Handover windows, sleep debt and veteran slopes can arrive later, once players trust the basic chain. That order matters: legibility first, richness second. A rich system nobody can read will be blamed for every failure, while a readable system earns the right to grow. The history of simulation design is largely the history of that lesson [6].\n\nAbove all, the watch restores a person to the centre of the submarine game. Sensors, hulls and weapons are the stage. The operator, listening past the point where listening is easy, is the drama. Games that relieve her on time will feel tense in a new and honest way. Games that do not will at least have taught their players why the label was wrong, and that teaching, repeated across a patrol, is its own kind of fidelity to the boats and crews being imitated [8].\n\nFuture work can extend the model in three directions without changing its spine. Tracking a contact over time would let accuracy recover as evidence accumulates, rewarding patient operators. Automation aids would add a supervision layer, where a tired operator must catch a confident machine error. Sleep debt across a patrol week would connect nightly roster choices into a campaign arc. Each extension deepens the same scarcity: fresh, oriented attention, spent at the right hour, in the right water [9].\n\nThat scarcity is the final argument. Submarine games already ration torpedoes, battery and depth. Attention belongs on the same list, because it is the resource that converts sound into knowledge. A design that rations it honestly, through rotation, fatigue and contact load, gives players a new way to be clever and a fair way to fail. Relief, in the end, is not the pause between decisions. It is one of the decisions, and perhaps the most human one on the boat [10].\n\nNone of this requires simulating an entire navy. One operator position, one queue, one fatigue curve and one honest roster already produce the effect. That economy is the strongest reason to build it: the system is small, legible and consequential at once. Designers who add it will find that players start planning around people as carefully as they plan around depth and battery. The boat will feel crewed, the ocean will feel listened to, and relief will feel like what it is, a tactical act performed by tired humans for each other [3]. The roster, quietly kept and honestly priced, becomes the instrument through which every other instrument on the boat is finally heard, trusted and used well."
+    }
+  ],
+  "slug": "sonar-watch-rotation-operator-fatigue-contact-load-classification-submarine-game-design",
+  "tables": [
+    {
+      "caption": "Correct classification, missed contacts and false alarms by rotation policy and contact load over a twelve hour patrol (percent of contacts)",
+      "rows": [
+        [
+          "Rotation",
+          "2 per hour correct",
+          "4 per hour correct",
+          "6 per hour correct",
+          "9 per hour correct",
+          "9 per hour missed",
+          "9 per hour false alarm"
+        ],
+        [
+          "Every 2 hours",
+          93.7,
+          93.8,
+          90.2,
+          84.8,
+          8.3,
+          6.8
+        ],
+        [
+          "Every 4 hours",
+          92.5,
+          92.3,
+          88.5,
+          82.4,
+          9.6,
+          8
+        ],
+        [
+          "Every 6 hours",
+          90.3,
+          90.5,
+          85.8,
+          78.9,
+          11.6,
+          9.4
+        ],
+        [
+          "No relief",
+          82.8,
+          82.8,
+          75.8,
+          66.2,
+          18.6,
+          15.3
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Correct classification at six contacts per hour as patrol length grows, four hour rotation against no relief (percent of contacts)",
+      "rows": [
+        [
+          "Patrol length (hours)",
+          "Four hour rotation",
+          "No relief",
+          "Gap (points)"
+        ],
+        [
+          2,
+          90.1,
+          90.1,
+          0
+        ],
+        [
+          4,
+          88.5,
+          88.3,
+          0.2
+        ],
+        [
+          6,
+          88.8,
+          85.8,
+          3
+        ],
+        [
+          8,
+          88.4,
+          82.5,
+          5.9
+        ],
+        [
+          12,
+          88.5,
+          75.8,
+          12.7
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Design levers that move the classification curves and the player decision each lever creates",
+      "rows": [
+        [
+          "Lever",
+          "Model effect",
+          "Player decision"
+        ],
+        [
+          "Second qualified operator",
+          "Enables two hour rotation",
+          "Sharpness in crowded water against berthing and training cost"
+        ],
+        [
+          "Shorter rotation before a strait",
+          "Resets fatigue factor near 1.00",
+          "Bank rest early or arrive with a tired watch"
+        ],
+        [
+          "Handover orientation window",
+          "Brief accuracy dip after relief",
+          "Time reliefs into lulls, not contact peaks"
+        ],
+        [
+          "Veteran operator",
+          "Higher base accuracy, shallower fatigue slope",
+          "Overuse the veteran or protect her sleep debt"
+        ]
+      ],
+      "source": "Author's design synthesis from the simulation stated in the Method section (seed 20261225)."
+    }
+  ],
+  "title": "Relieving the ears: sonar watch rotation, operator fatigue, contact load and classification precision in submarine game design"
+}

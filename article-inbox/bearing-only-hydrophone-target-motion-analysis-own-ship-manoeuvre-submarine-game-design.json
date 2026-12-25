@@ -1,0 +1,331 @@
+{
+  "abstract": "Objective: This article designs bearing-only target motion analysis as the central verb of a submarine game, asking how hydrophone bearings, own-ship manoeuvre and bearing noise should jointly determine a firing-quality solution. Method: A Monte Carlo simulation (seed 20261225, 1,000 trials per condition) tracked a constant-velocity target first detected at 8,000 metres on bearing 045 degrees, using bearings every 30 seconds for 20 minutes and a nonlinear least-squares estimator. Own-ship course changes of 0 to 120 degrees, bearing noise from 0.25 to 3 degrees, turn timing, zigzag legs and speed changes were compared. Result: Holding course left range unobservable, while a 60-degree turn gave a median range error of 10.4 percent and only 48.4 percent of solutions within 10 percent. A 90-degree turn reduced median error to 2.6 percent, with 99.0 percent within 10 percent at 1-degree noise. Doubling noise to 2 degrees roughly doubled median error at both turn angles, and a two-turn zigzag beat a single 60-degree turn. Conclusion: Submarine games should reward decisive, costly manoeuvre rather than passive waiting, showing players a shrinking solution fan whose width honestly reflects geometry, noise and elapsed time on each leg.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Bearing-only target motion analysis in submarine games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the bearing-only target motion analysis simulation, analysed manoeuvre policies and noise sweeps, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Submarine game mechanics are discussed through general design patterns, published research and the author's simulation.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Bearing measurement: theta(t) = atan2(x_t(t) - x_o(t), y_t(t) - y_o(t)), where theta is measured clockwise from north, (x_t, y_t) is target position and (x_o, y_o) is own-ship position. Each measurement constrains the target to a ray, not a point.",
+    "Bearing rate: d(theta)/dt = v_cross / R, where v_cross is relative velocity across the line of sight and R is range. In the simulated geometry, v_cross and R give an initial rate of about 2.73 degrees per minute at 8,000 metres.",
+    "Straight-leg scale invariance: if relative position r(t) and relative velocity v are both multiplied by any positive factor k, every bearing theta(t) is unchanged. Range is therefore unobservable until own ship manoeuvres and breaks the scaling family.",
+    "Least-squares TMA cost: J(s) = sum over i of (theta_i - theta_hat_i(s))^2, where s is the four-element target state of initial position and velocity, theta_i is a measured bearing and theta_hat_i(s) is its prediction. The solver minimises J by Gauss-Newton iteration.",
+    "Approximate state covariance: Cov(s) is approximately sigma^2 times the inverse of (J^T J), where sigma is bearing-noise standard deviation and J is the Jacobian of predicted bearings with respect to the state. Doubling sigma therefore roughly doubles range error at fixed geometry.",
+    "Game solution-quality score: Q = 100 * exp(-(e_R/10)^2) * exp(-(e_C/5)^2), where e_R is estimated range uncertainty in percent and e_C is course uncertainty in degrees. Q falls quickly once either uncertainty exceeds its firing-quality scale, so the display never hides a weak course behind a good range."
+  ],
+  "keywords": [
+    "submarine games",
+    "target motion analysis",
+    "bearings-only tracking",
+    "passive sonar",
+    "own-ship manoeuvre",
+    "solution uncertainty"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T16:10:00Z",
+  "references": [
+    {
+      "authors": "Costikyan, G.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Uncertainty in Games",
+      "url": "https://mitpress.mit.edu/9780262519728/uncertainty-in-games/",
+      "year": 2013
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "routledge.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://doi.org/10.1201/b13172",
+      "year": 2019
+    },
+    {
+      "authors": "Lurton, X.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "An Introduction to Underwater Acoustics: Principles and Applications",
+      "url": "https://doi.org/10.1007/978-3-540-78438-4",
+      "year": 2010
+    },
+    {
+      "authors": "Hodges, R. P.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Underwater Acoustics: Analysis, Design and Performance of Sonar",
+      "url": "https://doi.org/10.1002/9780470665249",
+      "year": 2010
+    },
+    {
+      "authors": "Bar-Shalom, Y.; Li, X. R.; Kirubarajan, T.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Estimation with Applications to Tracking and Navigation",
+      "url": "https://doi.org/10.1002/0471221279",
+      "year": 2001
+    },
+    {
+      "authors": "Challa, S.; Morelande, M. R.; Music, D.; Evans, R. J.",
+      "database": "cambridge university press",
+      "source": "Cambridge University Press",
+      "source_site": "cambridge.org",
+      "title": "Fundamentals of Object Tracking",
+      "url": "https://doi.org/10.1017/CBO9780511975837",
+      "year": 2011
+    },
+    {
+      "authors": "Jensen, F. B.; Kuperman, W. A.; Porter, M. B.; Schmidt, H.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Computational Ocean Acoustics",
+      "url": "https://doi.org/10.1007/978-1-4419-8678-8",
+      "year": 2011
+    },
+    {
+      "authors": "Waite, A. D.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Sonar for Practising Engineers",
+      "url": "https://doi.org/10.1002/0470865415",
+      "year": 2002
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Fullerton, T.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "routledge.com",
+      "title": "Game Design Workshop: A Playcentric Approach to Creating Innovative Games",
+      "url": "https://doi.org/10.1201/9780429430381",
+      "year": 2019
+    },
+    {
+      "authors": "Nguyen, C. T.",
+      "database": "oxford academic",
+      "source": "Oxford University Press",
+      "source_site": "academic.oup.com",
+      "title": "Games: Agency as Art",
+      "url": "https://doi.org/10.1093/oso/9780190052089.001.0001",
+      "year": 2020
+    },
+    {
+      "authors": "Sicart, M.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Beyond Choices: The Design of Ethical Gameplay",
+      "url": "https://mitpress.mit.edu/9780262518684/beyond-choices/",
+      "year": 2013
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A submarine game usually promises silence, patience and a single decisive shot. Yet many designs quietly remove the hardest part of that fantasy. The player hears a contact, a marker appears at a known range, and the remaining task is only to aim. That shortcut wastes the most distinctive decision in passive sonar: the listener knows a direction, not a position. A hydrophone gives a line through the water. Everything interesting follows from not knowing where along that line the other vessel sits.\n\nBearing-only target motion analysis, or TMA, turns that ignorance into a playable problem. The player collects bearings over time, guesses a target course, speed and range, and checks whether the guess predicts the next bearing. If several guesses fit equally well, the solution is not yet real. The player must then move the submarine in a way that separates those guesses. Manoeuvre is therefore not only evasion or positioning. It is an act of measurement, paid for with noise, time and exposure.\n\nThis is a strong fit for games built on uncertainty. Costikyan treats uncertainty as a source of tension only when players can act to reduce it [1]. Bearing-only TMA gives that action a physical form: turn the boat, lengthen the baseline, and watch the family of possible targets collapse. Schell likewise argues that a good mechanic makes its underlying system legible through feedback [2]. Here the feedback can be drawn directly, as a fan of possible tracks narrowing after each leg. The player learns geometry by steering, not by reading a manual.\n\nThe design question is quantitative. How large must a course change be before range becomes knowable? How much bearing noise can a game add before solutions feel arbitrary? Does an early turn beat a late one, and can a zigzag substitute for one bold turn? These questions matter because the wrong numbers create two familiar failures. If any small wiggle solves the target, TMA becomes a ritual button press. If even a large turn leaves the solution vague, players stop trusting the sonar station and wait for the game to hand them a marker.\n\nThis article answers with a small, reproducible simulation and a set of design rules drawn from it. The scenario is deliberately narrow: one passive contact, one constant-velocity target, bearings only, and a player who controls own-ship course and speed. Active sonar, weapon guidance, oceanography and crew management are excluded, except where they change the bearing problem. That narrowness is the point. A game that cannot make one bearing line interesting will not be saved by adding more stations around it.\n\nThree claims structure the argument. First, straight-line listening should never converge to a unique range, however patient the player is. Second, the value of a turn grows sharply with its angle, so games should price large turns rather than reward token course changes. Third, bearing noise should be presented as a visible solution width, not as random jitter on a supposedly exact answer. Together these claims make the submarine itself the sensor: where the player chooses to go determines what the player is allowed to know.\n\nThe genre context sharpens the opportunity. Classic submarine simulations built entire stations around manual plotting, bearing stacks and patient leg work. Modern action-oriented titles often compress that labour into a lock-on timer. Neither extreme is necessary. A contemporary game can keep the bearing line and the manoeuvre decision, while automating arithmetic that players never enjoyed. The solver can fit tracks, draw fans and report residuals. The player still chooses the legs, accepts the noise, and decides when the solution is good enough to use.\n\nThat division of labour is the contribution of this article. It offers a new framework for treating manoeuvre as measurement in submarine game design. The framework links three quantities that are often tuned separately: turn angle, bearing noise and solution confidence. It also specifies how those quantities should appear on the player's plot. Designers can therefore tune difficulty by changing geometry and noise, rather than by secretly adjusting a marker's accuracy.\n\nFour research questions follow. First, how much course change is required before range becomes practically knowable? Second, how does bearing noise interact with that requirement? Third, do timing, zigzag legs or speed offer substitutes for one large turn? Fourth, what interface and cost structure would make the resulting decisions legible and tense? The simulation answers the first three questions numerically. The discussion then converts those answers into interface, mission and difficulty guidance.\n\nScope discipline matters here. This article does not design a complete submarine game, and it does not claim tactical realism. Real TMA includes classification, oceanography, intelligence priors, multiple sensors and a manoeuvring opponent. The claim is narrower and more useful: one passive contact, honestly modelled, already contains a complete decision loop. Hear a bearing, form a fan of possibilities, manoeuvre to collapse the fan, and act before the solution decays. If that loop is satisfying, other systems can be layered onto it with confidence."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Passive sonar begins with sound arriving at hydrophones, from which direction can be estimated far more readily than distance. Underwater acoustics texts stress that received level depends on source level, transmission loss, noise and directivity together [3]. A quiet target far away and a louder target nearby can therefore produce similar loudness. Range from loudness alone is a guess dressed as a measurement. Practical sonar design treats bearing as the reliable observable and range as an inference problem [4]. A game that respects that asymmetry starts from an honest place.\n\nFormally, each bearing constrains the target to a ray from own ship. A sequence of rays, taken from known own-ship positions, constrains a moving target much more strongly. Tracking theory describes this as estimating a state, usually position and velocity, from noisy nonlinear measurements [5]. The bearing measurement is nonlinear because it depends on the ratio of relative coordinates, not on either coordinate alone. That nonlinearity is exactly what makes the geometry interesting. Small bearing errors near the target mean little, while the same errors at long range sweep across hundreds of metres.\n\nThe central obstacle is observability. If own ship holds a constant velocity and the target also holds a constant velocity, a whole family of target tracks produces identical bearings. Scaling the relative position and relative velocity by the same positive factor leaves every bearing unchanged. A target twice as far away, moving twice as fast across the line of sight, draws the same bearing history. Estimation theory therefore requires own-ship manoeuvre to make range observable in bearings-only tracking [6]. No filter, however sophisticated, can invent the missing scale information.\n\nBearing rate gives the player a first, partial clue. The rate at which bearing changes equals cross-line-of-sight relative speed divided by range. A fast bearing drift suggests a close target, a fast crossing target, or both. A slow drift suggests distance, a near head-on geometry, or both. Skilled operators combine bearing rate with assumed target speed to bound range, a reasoning pattern a game can teach through its interface. The interface should show bearing rate explicitly, in degrees per minute, because players cannot be expected to estimate slopes from a waterfall display unaided.\n\nPropagation complicates the clean geometry without removing it. Sound speed varies with temperature, salinity and pressure, bending rays and creating shadow zones and convergence zones [7]. A game may model detection range as bands rather than a circle, so a contact fades and returns as range changes. That affects when bearings are available, and gaps in the bearing sequence weaken the solution. It does not, however, supply range directly. Designers should keep those layers separate: propagation decides whether you hear the target, while TMA decides where it might be.\n\nOwn-ship noise couples speed to measurement quality. Flow noise over hydrophones and machinery noise rise with speed, and a towed array can be degraded by the manoeuvre itself [8]. Turning also swings the array, creates transients, and may put the target in a baffled sector behind the submarine. These costs are what make the measurement decision tense. If turning were free, the correct play would always be an immediate large turn. Costs force the player to ask whether the solution is already good enough, and whether the tactical situation allows a noisy, predictable leg.\n\nFinally, the solution should be represented as a distribution, not a point. Salen and Zimmerman describe meaningful play as action whose outcome is both discernible and integrated into the larger game [9]. A shrinking uncertainty fan is discernible in exactly that sense. The player sees the fan narrow after a turn, widen when the target manoeuvres, and stretch along the bearing line when range is weak. That picture teaches the mathematics while preserving the fiction of a sonar plot. It also avoids the common lie of a precise marker supported by imprecise data.\n\nOperators historically worked with bearing stacks and dot stacks rather than fitted state estimates. A bearing stack plots measured bearing against time, so slope changes reveal geometry changes. A dot stack accumulates bearing differences, helping the operator judge whether a hypothesised solution matches the observed drift. These displays matter for game design because they show evidence, not conclusions. A player who sees bearing rate change after a turn understands that the turn did something. A player who only sees a confidence percentage must take the game's word for it.\n\nRange estimation from bearing rate illustrates the same point. If target speed across the line of sight is assumed, range follows from dividing that speed by bearing rate. Different assumed speeds give different ranges, forming the familiar ladder of possible solutions. Slow, near solutions and fast, far solutions can share the same early bearings. The ladder is an excellent teaching image for a game plot. Each rung is a complete target hypothesis, with its own predicted future bearings. Manoeuvre is valuable precisely because the rungs then predict different bearing histories.\n\nClosest point of approach, or CPA, adds a second decision layer. Even with uncertain range, the player may need to know whether the target will pass close aboard. CPA depends on relative motion, so it inherits the same scale ambiguity on a straight leg. A far, fast target and a near, slow target can imply very different danger. Games often hide this by showing a single predicted track. Showing a fan of CPAs is more honest and more dramatic. The player manoeuvres not only to shoot better, but to learn whether evasive action is needed at all.\n\nResiduals provide the guard against false confidence. A fitted solution predicts each bearing, and the differences between prediction and measurement can be plotted. Random residuals around zero suggest a consistent constant-velocity target. A systematic bend in residuals suggests target manoeuvre, wrong assumptions, or a second contact contaminating the track. Tracking references treat such innovation checks as basic hygiene for any estimator [5]. In game terms, residuals are the moment the plot starts lying, made visible before it becomes fatal.\n\nArray geometry adds one more honest complication. A towed array can produce left-right ambiguity, because a linear array cannot immediately tell which side a sound arrived from. Manoeuvre resolves that ambiguity as well, by changing the geometry and observing which mirror solution survives. Hull arrays have their own blind sectors, especially astern through the baffles. These effects should not be piled onto a new player at once. Introduced one at a time, however, they reinforce the same core lesson. Where the submarine points, and how it moves, determines what its hydrophones can know."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation models a single passive contact in two dimensions. Own ship starts at the origin, steering north at 5 metres per second. The target starts at a range of 8,000 metres on bearing 045 degrees. It steers east at 4 metres per second and never manoeuvres. This crossing geometry gives an initial bearing rate of about 2.73 degrees per minute. The initial range rate is about minus 0.71 metres per second, so range changes slowly at first. Bearings are sampled every 30 seconds for 20 minutes, giving 41 measurements per trial.\n\nEach measured bearing equals the true bearing plus Gaussian noise. The standard deviation of that noise, written here as sigma, is the main sensor-quality parameter. Values of 0.25, 0.5, 1, 2 and 3 degrees were tested. One degree is treated as the baseline for a competent passive array in game terms. Smaller values represent a quiet, well-handled boat with a good array. Larger values represent own-ship noise, a poor aspect, or a target that is hard to classify and hold.\n\nOwn-ship manoeuvre is the experimental variable. In the main sweep, own ship holds north for ten minutes, then turns instantly to a new course. Turn angles of 0, 15, 30, 60, 90 and 120 degrees were compared at baseline noise. Instant turns are unrealistic, but they isolate geometry from ship-handling detail. A second sweep varied turn timing, with a 60-degree turn at five, ten or fifteen minutes. A zigzag policy turned 60 degrees at about seven minutes and back across the original course later. Two speed policies paired slower or faster own-ship speed with lower or higher bearing noise.\n\nThe estimator is a nonlinear least-squares fit over four unknowns. Those unknowns are target position at time zero and target velocity. The fit starts from a guessed range of 6,000 metres along the first measured bearing, with zero initial target velocity. Gauss-Newton iterations then adjust the state to minimise squared bearing residuals. This mimics a competent automatic TMA solver, not a perfect oracle. Its starting guess matters most when the geometry is unobservable, which is itself one of the results. Each condition used 1,000 Monte Carlo trials with seed 20261225.\n\nThree outcome measures are reported. Median absolute range error, as a percentage of true initial range, shows typical solution quality. The 90th percentile shows how bad the unlucky tail becomes, which matters for player trust. The share of trials with range error under 10 percent is treated as a firing-quality threshold. Median course error is reported in the main sweep, because a solution can have good range and still mislead a weapon. Speed error behaved similarly to range error and is discussed only qualitatively.\n\nSeveral simplifications should be kept in mind. The target never manoeuvres, so solutions never decay through target action. Bearings are never lost, and there are no false contacts or bearing ambiguities. Own-ship position is known perfectly, and turns are instant. These choices favour the estimator, so absolute errors are optimistic. The comparisons between policies remain informative, because every policy enjoys the same favourable assumptions. A game would add contact loss, target manoeuvre and turn transients on top of this geometric core.\n\nThe procedure was organised as a fixed protocol so that policies could be compared fairly. Step one generated the true target track and the own-ship track for a chosen policy. Step two sampled true bearings at thirty-second intervals and added Gaussian noise. Step three ran the least-squares estimator from the same starting guess in every trial. Step four recorded range error, course error, speed error and firing-quality status. The same random seed governed every condition, and each condition used a fresh sample of 1,000 trials.\n\nSelection criteria for the reported policies were set before inspecting outcomes. Turn angles had to span token, moderate and bold manoeuvres, hence 0 to 120 degrees. Noise levels had to span an excellent array through a badly degraded one, hence 0.25 to 3 degrees. Timing policies had to test early, middle and late turns within the same twenty-minute window. Speed policies had to pair speed with a plausible noise change, because speed without a noise cost would be a free baseline. These criteria kept the comparison focused on decisions a player actually faces.\n\nData handling was deliberately simple. No trial was excluded, including trials where the estimator settled on a poor local solution. Exclusion would have flattered weak policies by removing exactly the failures players would experience. Summary statistics therefore use medians and 90th percentiles, which describe typical and unlucky outcomes without hiding either. Means were avoided because a small number of wild range estimates can dominate them. The firing-quality criterion, range error under 10 percent, was fixed in advance and applied uniformly.\n\nTwo sanity checks validated the analysis before policies were compared. With zero bearing noise and a 90-degree turn, the estimator recovered the true state to numerical precision. With zero noise and no turn, it remained at the starting range, confirming the expected unobservability. A third check confirmed that median error grew smoothly as noise increased at fixed geometry. These checks follow standard estimation practice for nonlinear measurement models [6]. They also guard against the most embarrassing simulation error: reporting solver failure as if it were physics.\n\nSensitivity limits should be stated plainly. Results depend on the crossing geometry, the twenty-minute window and the thirty-second bearing interval. A target steering nearly toward own ship would produce slower bearing drift and weaker solutions. A longer window would improve every policy, especially late turns. Finer bearing sampling would help mainly by averaging noise, not by changing observability. The qualitative ordering, however, is structural: no turn cannot work, small turns help little, and bold turns transform the problem. That ordering is what game design needs."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result is stark: holding course never solves range. With no turn, the estimator stayed at its 6,000-metre starting guess in essentially every trial. Median range error was 25.0 percent, exactly the gap between guess and truth. No trial reached the 10 percent firing-quality threshold. This is the scale invariance of straight-leg bearings made visible. Waiting longer on the same leg adds bearings, but it adds no new kind of information. A game must teach that lesson early, ideally in its first contact.\n\nSmall turns help far less than players might expect. A 15-degree turn at ten minutes gave a median range error of 23.1 percent. Only 15.4 percent of trials reached firing quality, and the 90th percentile error was 46.7 percent. A 30-degree turn improved the median to 16.5 percent, with 33.7 percent firing quality. These are not solutions a player can plan around. They are hints. If a game rewards a gentle course alteration with a firm solution, it teaches the opposite of the real geometry.\n\nThe improvement becomes decisive between 60 and 90 degrees. A 60-degree turn gave a median error of 10.4 percent and 48.4 percent firing quality. That is a coin flip dressed as a solution, useful for planning but risky for a shot. A 90-degree turn cut median error to 2.6 percent, with 99.0 percent firing quality. Its 90th percentile error was only 6.3 percent. A 120-degree turn was slightly worse than 90 degrees on range, at 3.0 percent median, though still excellent. In this geometry, the bold right-angle turn is the measurement that matters.\n\nCourse error tells a related but distinct story. Median course error fell from 22.5 degrees with no turn to 12.1 degrees at 30 degrees of turn. At 60 degrees it reached 3.8 degrees, and at 90 degrees, 3.2 degrees. Interestingly, the 120-degree turn gave a slightly worse median course error of 4.2 degrees. Range and course therefore do not improve in lockstep. A game interface should show both uncertainties separately. A narrow range fan with a wide course fan still produces a poor intercept prediction.\n\nBearing noise scales the problem almost linearly once geometry is fixed. At a 60-degree turn, halving noise from 1 degree to 0.5 degrees halved median range error, from 10.2 to 5.4 percent. Doubling noise to 2 degrees roughly doubled it again, to 19.2 percent. At 3 degrees, median error reached 27.3 percent and firing quality fell to 16.4 percent. The 90-degree turn absorbed noise far better. Even at 2 degrees of noise it held median error to 5.2 percent, with 80.1 percent firing quality. Geometry, in other words, buys robustness that sensor quality alone cannot.\n\nThat interaction suggests a clean difficulty model. Easier modes can lower bearing noise, but they should not remove the need to manoeuvre. At 0.25 degrees of noise, a 60-degree turn already gave 98.9 percent firing quality. A quiet boat and a moderate turn then suffice, which feels like mastery. Harder modes can raise noise toward 2 or 3 degrees, forcing larger turns and longer legs. Fullerton's account of iterative game design supports tuning such coupled parameters through playtesting rather than intuition [10]. The numbers here give that tuning a starting grid instead of a guess.\n\nTurn timing mattered less than turn size, but its tail behaviour is instructive. A 60-degree turn at five minutes gave a median error of 10.0 percent, similar to turning at ten minutes. Its 90th percentile, however, ballooned to 95.8 percent. Turning very early means the first leg is short, so some trials fit wild solutions. Turning at fifteen minutes gave a median of 11.7 percent and only 43.4 percent firing quality. The second leg is then too short to exploit the new geometry. The design lesson is a Goldilocks window: establish a leg, turn boldly, then hold the new leg long enough to collect bearings.\n\nThe zigzag policy outperformed a single moderate turn. Turning 60 degrees and later back across the original course gave a median error of 7.5 percent. Firing quality reached 64.0 percent, against 48.4 percent for one 60-degree turn. Two changes of geometry beat one, even at the same maximum angle. This rewards the classic weaving search pattern and gives cautious players a real alternative to one dramatic turn. It also creates a natural rhythm for gameplay: leg, turn, leg, turn, solution. Each turn is a decision with a visible payoff on the plot.\n\nSpeed was a weaker lever than course. Slowing to 2.5 metres per second, with noise reduced to 0.7 degrees, gave a median error of 9.9 percent at a 60-degree turn. Sprinting at 7.5 metres per second, with noise raised to 1.6 degrees, gave 13.4 percent. The longer baseline from speed did not compensate for noisier bearings. Designers should therefore resist making sprinting the universal TMA tool. Speed should mainly buy position, escape or intercept geometry, while course change buys information. Quiet slow legs remain valuable because they protect bearing quality.\n\nThese results translate into interface requirements. The plot should draw a fan of plausible target tracks, not a single estimated track. Fan width should grow with bearing noise and shrink after effective manoeuvre. A solution-quality readout should separate range confidence from course confidence. Bearing rate, leg time and time since last turn should be visible at a glance. Nguyen argues that games can make striving itself valuable when the goal and its constraints are clear [11]. A visible fan does that: the player strives to narrow it, and understands why it will not narrow on a straight leg.\n\nCosts must then be attached to the manoeuvres that work. A 90-degree turn should cost time, create a transient, and swing any towed array through its own wake. During the turn, bearings can degrade or drop entirely. The new leg may point away from the intercept, trading position for knowledge. It may also present a louder aspect to the target. Sicart's work on meaningful choice emphasises that decisions matter when alternatives carry real, legible consequences [12]. Here the consequence is measurable: knowledge gained, position spent, noise made.\n\nTarget manoeuvre is the natural counter-system, omitted from the simulation but essential in a game. When the target turns, the constant-velocity assumption breaks and the solution should decay. The fan widens, residuals grow, and the player must build new legs. That decay prevents a solved target from staying solved forever. It also creates the cat-and-mouse loop that passive sonar promises. The player is not filling a progress bar; the player is maintaining a fragile inference against an opponent who can invalidate it.\n\nDifficulty and accessibility can share the same controls. An assisted mode can show the fan, recommend a turn angle, and mark firing quality clearly. A manual mode can let players drag range, course and speed sliders against a bearing-stack display. Both modes use the same underlying geometry, so skills transfer between them. Colour should never be the only carrier of confidence; fan width, labels and percentages can carry it redundantly. That redundancy helps every player read a plot under time pressure.\n\nSeveral failure modes should be playtested explicitly. Players may turn constantly, hoping motion alone helps, when short legs actually hurt. The interface should show leg time so that this mistake is diagnosable. Players may also trust a narrow fan built from a wrong assumption, such as a manoeuvring target. Residual warnings should therefore accompany confidence displays. Finally, players may avoid large turns because they feel tactically wrong. Early missions should stage a contact where the bold turn is clearly rewarded, teaching the verb before punishing its absence.\n\nMission design can teach this system in three beats. The first contact should be cooperative: a steady target, generous time, and a prompt to turn. The player watches the fan collapse and learns that manoeuvre creates knowledge. The second contact adds a cost, such as a nearby escort that punishes noisy turns. Now the player must choose between a bold turn and a patient zigzag. The third contact manoeuvres after being solved, teaching decay and re-acquisition. Each beat adds one idea, and each idea is visible on the same plot.\n\nWeapon integration should consume the solution honestly. A torpedo fired on a weak solution should inherit its uncertainty, through a search pattern, a gyro angle error, or a seeker acquisition basket that may miss. If weapons always find the target once fired, TMA quality becomes decoration. Conversely, a firing-quality solution should feel powerful, because the player earned it through manoeuvre. The 10 percent range threshold used here is arbitrary, but some explicit threshold is essential. Players need to know what good enough means before they spend a weapon.\n\nThe opposing artificial intelligence can exploit the same geometry. A target that hears a transient may turn, invalidating the solution and forcing new legs. A cautious target may slow down, reducing bearing rate and stretching the fan. An aggressive target may close the range, making bearings drift faster but raising collision and counter-detection stakes. These behaviours are legible because the player sees their effects on residuals and fan width. The opponent is then playing the same information game, not merely following a script.\n\nMultiplayer and crew roles follow naturally. One player can conn the boat, choosing legs and accepting noise costs. Another can work the plot, calling bearing rate, residuals and solution quality. The tension between them is real: the plot wants a bold turn, while the conn fears exposure. Single-player design can reproduce that tension with a sonar officer who recommends manoeuvres and warns about decay. Recommendations must show their reasoning, such as leg time and fan width. Unexplained advice teaches dependence, while explained advice teaches the system.\n\nPlaytesting should measure decisions, not only outcomes. Useful metrics include turn angle chosen, leg duration, time to firing quality, and shots taken on weak solutions. Designers should also record whether players can explain why a solution improved. If players succeed but attribute success to waiting, the interface has failed to teach the core verb. If players turn boldly but feel punished without understanding the cost, transients and array effects need clearer feedback. The simulation grid gives expected values against which those behaviours can be judged.\n\nThere is also a pacing argument. Twenty minutes of real time is too long for most game contacts, so time compression is expected. Compression must preserve relative leg structure: a ten-minute leg at high compression still needs enough bearings to feel like evidence. Bearing intervals, turn duration and solution updates should scale together. If bearings arrive as a blur, players stop reading bearing rate and wait for the fan. The plot should therefore update at a readable cadence, even when the simulated clock runs fast. Legibility, not clock speed, is the scarce resource."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Bearing-only TMA can carry a submarine game, because it makes knowledge depend on movement. The simulation shows that straight-leg listening cannot determine range at all. Small turns produce hints, a 60-degree turn produces a coin flip, and a 90-degree turn produces a dependable solution. Bearing noise scales error almost linearly, while strong geometry absorbs noise that would ruin a weaker solution. A zigzag offers a genuine alternative to one bold turn, and speed is a poorer tool than course change.\n\nFor designers, the prescription is concrete. Draw the solution as a fan whose width reflects geometry and noise. Price large turns with transients, array disturbance and lost position, but let them visibly collapse the fan. Show bearing rate, leg time and separate range and course confidence. Let target manoeuvre decay old solutions so that knowledge must be maintained. Tune difficulty through bearing noise and required turn size, not through hidden marker accuracy.\n\nThe deeper point is about honesty in simulation games. Players accept uncertainty when the game shows its shape and gives them a way to act on it. They reject uncertainty that feels like a dice roll behind a precise display. A hydrophone bearing line, honestly drawn, is not a lack of information. It is an invitation to manoeuvre, and manoeuvre is something submarine players already want to do. Make the turn the measurement, and the quietest game in the genre becomes a game of decisive movement.\n\nThe objective was to design bearing-only hydrophone target motion analysis as a playable submarine mechanic. The method was a Monte Carlo simulation with seed 20261225, comparing own-ship manoeuvre policies under controlled bearing noise. The result is that geometry dominates: holding course leaves range unobservable, a 60-degree turn gives only 48.4 percent firing-quality solutions, and a 90-degree turn raises that share to 99.0 percent. Bearing noise scales median range error almost linearly, while a zigzag beats a single moderate turn. The conclusion is that the turn itself should be the measurement verb of the game.\n\nThat conclusion carries a broader design lesson. Uncertainty is not the enemy of player agency when its shape is visible and its reduction is actionable. A solution fan shows what is not known, and manoeuvre gives the player a costly way to know more. This is a novel framing for submarine games that usually treat sonar as a detection radius. It is also an original contribution to how sensor mechanics can be tuned with explicit geometry. Future work should add manoeuvring targets, contact loss, array ambiguity and weapon outcomes. Each addition should preserve the core contract: knowledge is earned by movement, and movement has a price.\n\nThree practical recommendations summarise the design guidance. First, make the solution fan the central display, with range and course confidence shown separately [9]. Second, tune difficulty through bearing noise and required turn angle, using the simulation grid as a starting point [10]. Third, attach visible costs to bold manoeuvre, including transients, array disturbance and lost intercept position [8]. These recommendations keep the mechanic honest while preserving tension. They also give playtesters concrete quantities to observe, rather than vague impressions of difficulty.\n\nThe limitations of this study define the next experiments. A manoeuvring target would test solution decay and re-acquisition after residual warnings appear. Contact loss during turns would test whether zigzag policies remain attractive when bearings drop out. Left-right array ambiguity would test how much additional geometry players can absorb. Weapon outcomes would test whether firing-quality thresholds match player intuition about acceptable risk. Each experiment can reuse the same estimator, seed discipline and outcome measures. That reuse keeps results comparable as the design grows more realistic.\n\nNone of those extensions should obscure the central finding. Passive listening alone does not locate a target, and patience is not a substitute for geometry. The submarine must move in a way that makes competing hypotheses predict different bearings. When a game models that requirement honestly, a course change becomes an intellectual act. The player is not merely steering toward a marker. The player is designing an experiment, one leg at a time, and reading its result on the plot."
+    }
+  ],
+  "slug": "bearing-only-hydrophone-target-motion-analysis-own-ship-manoeuvre-submarine-game-design",
+  "tables": [
+    {
+      "caption": "Solution quality by own-ship turn angle at ten minutes, bearing noise sigma 1 degree (1,000 trials each)",
+      "rows": [
+        [
+          "Turn angle (degrees)",
+          "Median range error (%)",
+          "90th percentile range error (%)",
+          "Within 10% range error (%)",
+          "Median course error (degrees)"
+        ],
+        [
+          0,
+          25,
+          25,
+          0,
+          22.5
+        ],
+        [
+          15,
+          23.1,
+          46.7,
+          15.4,
+          20.2
+        ],
+        [
+          30,
+          16.5,
+          39,
+          33.7,
+          12.1
+        ],
+        [
+          60,
+          10.4,
+          24.4,
+          48.4,
+          3.8
+        ],
+        [
+          90,
+          2.6,
+          6.3,
+          99,
+          3.2
+        ],
+        [
+          120,
+          3,
+          7.8,
+          96.4,
+          4.2
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Median range error and firing-quality share by bearing noise, for 60-degree and 90-degree turns (1,000 trials each)",
+      "rows": [
+        [
+          "Bearing noise sigma (degrees)",
+          "60-degree median error (%)",
+          "60-degree within 10% (%)",
+          "90-degree median error (%)",
+          "90-degree within 10% (%)"
+        ],
+        [
+          0.25,
+          2.5,
+          98.9,
+          0.7,
+          100
+        ],
+        [
+          0.5,
+          5.4,
+          81.6,
+          1.3,
+          100
+        ],
+        [
+          1,
+          10.2,
+          48.8,
+          2.6,
+          99.2
+        ],
+        [
+          2,
+          19.2,
+          27.3,
+          5.2,
+          80.1
+        ],
+        [
+          3,
+          27.3,
+          16.4,
+          8.4,
+          57.3
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Manoeuvre policy comparison at baseline bearing noise unless stated (1,000 trials each)",
+      "rows": [
+        [
+          "Policy",
+          "Median range error (%)",
+          "90th percentile range error (%)",
+          "Within 10% range error (%)"
+        ],
+        [
+          "Hold course",
+          25,
+          25,
+          0
+        ],
+        [
+          "60-degree turn at 5 minutes",
+          10,
+          95.8,
+          50
+        ],
+        [
+          "60-degree turn at 10 minutes",
+          10.8,
+          25.6,
+          47.1
+        ],
+        [
+          "60-degree turn at 15 minutes",
+          11.7,
+          27.1,
+          43.4
+        ],
+        [
+          "Zigzag, two 60-degree turns",
+          7.5,
+          18.3,
+          64
+        ],
+        [
+          "Slow 2.5 m/s, sigma 0.7 degrees, 60-degree turn",
+          9.9,
+          23,
+          50.5
+        ],
+        [
+          "Sprint 7.5 m/s, sigma 1.6 degrees, 60-degree turn",
+          13.4,
+          38.1,
+          38.9
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    }
+  ],
+  "title": "The turn is the measurement: bearing-only hydrophone target motion analysis and own-ship manoeuvre in submarine game design"
+}

@@ -1,0 +1,395 @@
+{
+  "abstract": "Objective: This article designs environmental anomaly detection for stealth design, covering open doors, disturbed objects, extinguished lights, footprints and puddles, rather than generic visual detection of the player. Method: Each room holds an expected state, each trace carries a salience value, and each guard carries familiarity with the room that decays during absence. Evidence combines salience, familiarity, distance and exposure time, with thresholds for noticing and investigating, accumulation for weak traces, and priced restoration actions. Result: A veteran guard investigates his open door at six metres with evidence near 0.38, while an unfamiliar relief guard only notices it near 0.19; disturbed drawers, dark lamps and wet trails separate similarly, and two weak traces of 0.18 combine to about 0.33, enough to investigate. The model also budgets benign changes, so guards occasionally investigate a cleaner's chair or a leaking pipe, which teaches the system safely before it punishes the player. Conclusion: Pricing traces instead of forbidding them gives players legible choices to restore, accept, or exploit a scene, and gives guards graded, believable reading of rooms.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Environmental anomaly detection and guard scene memory in stealth games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the expected-state anomaly model, defined salience, familiarity, evidence and restoration parameters, worked the numerical scenarios, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Stealth guard behaviour is discussed through published perception research and general game design patterns.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Evidence E = S x (0.35 + 0.65F) x exp(-d/12) x (1 - exp(-t/1.5)), where S is trace salience, F guard familiarity with the room, d distance in metres and t exposure time in seconds; the guard notices at E >= 0.12 and investigates at E >= 0.25.",
+    "Open door, veteran guard: E = 0.90 x (0.35 + 0.65 x 0.90) x exp(-6/12) x (1 - exp(-2/1.5)) = 0.90 x 0.935 x 0.607 x 0.736 = 0.376, so he investigates; the relief guard with F = 0.20 gives E = 0.90 x 0.48 x 0.607 x 0.736 = 0.193, so he only notices.",
+    "Familiarity decay during absence: F(t) = F0 x exp(-t/600); a veteran at F0 = 0.90 falls to 0.90 x exp(-60/600) = 0.81 after one minute and to 0.90 x exp(-300/600) = 0.55 after five minutes away from the room.",
+    "Accumulated evidence from several traces: E_total = 1 - product of (1 - E_i); two traces of 0.18 combine to 1 - 0.82 x 0.82 = 0.328 and three traces of 0.15 combine to 1 - 0.85^3 = 0.386, both above the investigation threshold of 0.25.",
+    "Extinguished lamp and disturbed drawer for the veteran: lamp E = 0.75 x 0.935 x exp(-8/12) x 0.736 = 0.75 x 0.935 x 0.513 x 0.736 = 0.265, and drawer E = 0.55 x 0.935 x exp(-4/12) x 0.736 = 0.55 x 0.935 x 0.717 x 0.736 = 0.271, so both are investigated but only just.",
+    "Expected false investigations per patrol = rooms x benign-change probability x share crossing the threshold = 12 x 0.08 x 0.50 = 0.48, about one benign detour every two patrols; restoration residue salience = original salience / 3, so a hastily shut drawer keeps 0.55 / 3 = 0.18."
+  ],
+  "keywords": [
+    "environmental anomaly detection",
+    "stealth games",
+    "guard artificial intelligence",
+    "change blindness",
+    "scene memory",
+    "open doors and disturbed objects"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:40:00Z",
+  "references": [
+    {
+      "authors": "Rensink, R. A.; O'Regan, J. K.; Clark, J. J.",
+      "database": "sage",
+      "source": "Psychological Science",
+      "source_site": "doi.org",
+      "title": "To See or Not to See: The Need for Attention to Perceive Changes in Scenes",
+      "url": "https://doi.org/10.1111/j.1467-9280.1997.tb00427.x",
+      "year": 1997
+    },
+    {
+      "authors": "Simons, D. J.; Levin, D. T.",
+      "database": "elsevier",
+      "source": "Trends in Cognitive Sciences",
+      "source_site": "doi.org",
+      "title": "Change blindness",
+      "url": "https://doi.org/10.1016/S1364-6613(97)01080-2",
+      "year": 1997
+    },
+    {
+      "authors": "O'Regan, J. K.; Rensink, R. A.; Clark, J. J.",
+      "database": "nature",
+      "source": "Nature",
+      "source_site": "doi.org",
+      "title": "Change-blindness as a result of 'mudsplashes'",
+      "url": "https://doi.org/10.1038/18910",
+      "year": 1999
+    },
+    {
+      "authors": "Simons, D. J.; Chabris, C. F.",
+      "database": "sage",
+      "source": "Perception",
+      "source_site": "doi.org",
+      "title": "Gorillas in our midst: sustained inattentional blindness for dynamic events",
+      "url": "https://doi.org/10.1068/p281059",
+      "year": 1999
+    },
+    {
+      "authors": "Henderson, J. M.; Hollingworth, A.",
+      "database": "annual reviews",
+      "source": "Annual Review of Psychology",
+      "source_site": "doi.org",
+      "title": "High-Level Scene Perception",
+      "url": "https://doi.org/10.1146/annurev.psych.50.1.243",
+      "year": 1999
+    },
+    {
+      "authors": "Wolfe, J. M.",
+      "database": "springer",
+      "source": "Psychonomic Bulletin & Review",
+      "source_site": "doi.org",
+      "title": "Guided Search 6.0: An updated model of visual search",
+      "url": "https://doi.org/10.3758/s13423-020-01859-9",
+      "year": 2021
+    },
+    {
+      "authors": "Endsley, M. R.",
+      "database": "sage",
+      "source": "Human Factors",
+      "source_site": "doi.org",
+      "title": "Toward a Theory of Situation Awareness in Dynamic Systems",
+      "url": "https://doi.org/10.1518/001872095779049543",
+      "year": 1995
+    },
+    {
+      "authors": "Sweetser, P.; Wiles, P.",
+      "database": "acm",
+      "source": "Computers in Entertainment",
+      "source_site": "doi.org",
+      "title": "GameFlow: a model for evaluating player enjoyment in games",
+      "url": "https://doi.org/10.1145/1077246.1077253",
+      "year": 2005
+    },
+    {
+      "authors": "Togelius, J.; Yannakakis, G. N.; Stanley, K. O.; Browne, C.",
+      "database": "ieee",
+      "source": "IEEE Transactions on Computational Intelligence and AI in Games",
+      "source_site": "doi.org",
+      "title": "Search-Based Procedural Content Generation: A Taxonomy and Survey",
+      "url": "https://doi.org/10.1109/TCIAIG.2011.2148115",
+      "year": 2011
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "doi.org",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    },
+    {
+      "authors": "Koivisto, J.; Hamari, J.",
+      "database": "elsevier",
+      "source": "International Journal of Information Management",
+      "source_site": "doi.org",
+      "title": "The rise of motivational information systems: A review of gamification research",
+      "url": "https://doi.org/10.1016/j.ijinfomgt.2018.10.013",
+      "year": 2019
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "routledge",
+      "source": "CRC Press",
+      "source_site": "routledge.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses/Schell/p/book/9781138632059",
+      "year": 2019
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A stealth player leaves evidence even when nobody sees her. She opens a door that was shut. She switches off a lamp that was lit. She searches a drawer and leaves it ajar. She crosses a wet floor and prints a trail behind her. None of these acts is a sighting. Each one is a change to a room that somebody else expects to find unchanged. The guard who later enters that room faces a question that vision cones cannot answer. He must decide whether the room still matches the room he remembers. This article treats that decision as a design system in its own right. It calls the system environmental anomaly detection. The system covers open doors, disturbed objects, extinguished lights, footprints and puddles. It deliberately excludes the generic problem of spotting a moving body. Bodies are detected by eyes. Scenes are detected by memory.\n\nThe distinction matters because the two problems fail in different ways. A vision cone fails at its edge, in darkness, or behind cover. Scene memory fails when the change is small, expected, or old. It also fails when the guard never knew the room well. A veteran on his own post should notice a moved chair. A relief guard crossing a strange office should not. Most stealth games ignore this difference. Their guards react to a corpse, an alarm, or a glimpse of the player. The open door behind the player means nothing to them. The ransacked desk means nothing either. The player therefore learns that only her body is dangerous. Her traces are free. That lesson quietly destroys the fantasy of the careful intruder. The fantasy depends on leaving a place as it was found.\n\nHuman perception research explains why scene change is a rich signal. People are surprisingly poor at noticing large changes in a scene [1]. The failure is called change blindness. It appears when attention is elsewhere or the view is interrupted [2]. A guard who glances into a room may miss an open door. The same guard, pausing at the threshold, may catch it at once. Detection therefore depends on attention, exposure and expectation. It is not a binary property of the changed object. A game that models only the object will feel unfair or blind. A game that models the observer can feel observant and human. This article builds the observer side of the problem. It asks how a guard should weigh a trace against his memory.\n\nThe research question is practical. How should a stealth game decide when an open door, a disturbed object, an extinguished light, or a wet footprint makes a guard investigate? The answer must satisfy three audiences at once. The player must be able to predict the risk before acting. The guard must behave in a way that reads as intelligent. The designer must be able to tune the system without rewriting every room. A hand-authored trigger for each door cannot meet these needs. It cannot express familiarity, distance, or accumulated suspicion. It also cannot reward the player who restores a scene. Restoration is the most interesting verb in this space. Closing the door, relighting the lamp and drying the floor should matter. At present, in most games, they do not.\n\nThe gap is visible in how stealth artificial intelligence is usually described. Design writing concentrates on patrol routes, vision cones and alert states. Academic writing concentrates on search, planning and player modelling. The room itself is treated as static scenery. Yet the room is the one witness that never blinks. Every interaction writes into it. Every guard who enters reads it, whether the game models the reading or not. Players already read rooms this way themselves. They notice a door they did not open. They infer that something passed through. Denying guards the same inference creates an asymmetry that players feel. The guard looks stupid not because he missed the player. He looks stupid because he walked past her handwriting.\n\nThis article proposes a new model with four parts. First, each traceable change receives a salience value. An open door is more salient than a shifted chair. Second, each guard carries familiarity with each room. Familiarity grows with time on post and decays with absence. Third, evidence from a noticed change combines salience, familiarity, distance and exposure time. Weak traces can accumulate into a reason to investigate. Fourth, the player can restore the scene at a cost. Restoration takes time, makes small noises, and sometimes leaves a fainter trace. The model is called expected-state anomaly detection. The name stresses the core idea. The guard compares the room with an expected state, not with perfection.\n\nThe contribution is a tunable middle layer for stealth design. It sits between raw perception and the alert state machine. It produces graded responses: ignore, notice, investigate, and raise suspicion. It also produces legible feedback for the player. A guard who pauses at a door is telling a story. A guard who follows wet footprints is telling a better one. The player can read both stories and adapt. She can wait, restore, misdirect, or accept the risk. Each option costs something different. That spread of costs is where the design value lives. A system that only punishes traces would teach avoidance. A system that prices traces teaches judgement.\n\nThe article proceeds as follows. The theoretical background reviews change blindness, scene perception and situation awareness. It then connects those findings to game artificial intelligence and player experience. The method defines the model, its parameters and its test protocol. The development section works through doors, lights, objects and wet traces. It also covers restoration, false alarms and tuning failure modes. The conclusion states the design rules that survive the analysis. Throughout, numbers are illustrative but internally consistent. They are chosen so that a small team could implement and playtest the model. No claim is made that the parameters match any shipped game.\n\nA concrete scene shows the stakes. The player crosses a records office at night. She leaves the door open, the lamp dark and a drawer ajar. The veteran guard returns two minutes later. In a conventional game he sees an empty room. He resumes his patrol and the infiltration feels weightless. In the proposed system he stops at the threshold. The door alone justifies entering. The dark lamp and the drawer confirm the story. He searches the room and checks the window. The player, hidden in the next corridor, hears all of it. She understands that her housekeeping failed. Next time she will close the door behind her. That small change in player behaviour is the whole point. The game has taught care without a tutorial prompt."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Change blindness is the natural starting point. Rensink, O'Regan and Clark showed that observers miss large scene changes [1]. The changes were missed when they coincided with a brief disruption. Attention had to be directed at the changed region. Without that attention, the scene felt stable and complete. Simons and Levin reviewed the phenomenon and its everyday analogues [2]. People fail to notice swapped conversation partners and replaced objects. The lesson for stealth design is not that guards should be blind. The lesson is that noticing is an event, not a state. Something must draw the guard's attention to the trace. Proximity, pause and expectation are plausible triggers in a game. A guard sprinting past a doorway should miss more than one who stops.\n\nLater work sharpened the mechanism. O'Regan, Rensink and Clark showed that local transients mask change [3]. A mudsplash-like disturbance can hide a substantial alteration. In a game, an alarm, a shout, or a falling object can play that role. The masking idea gives designers a fair distraction tool. The player who creates a commotion buys a moment of scene blindness. Simons and Chabris demonstrated the related effect of inattentional blindness [4]. Observers counting passes missed a person in a gorilla suit. Attention committed to one task is unavailable for another. A guard investigating a noise is therefore worse at reading rooms. That trade-off is legible and exploitable in the best sense. It rewards timing rather than raw speed.\n\nScene perception research adds the role of expectation. Henderson and Hollingworth reviewed how observers represent scenes at a high level [5]. People retain gist, layout and the identity of important objects. They retain far less exact detail. A guard should therefore remember that the office door is usually shut. He need not remember the angle of every book. This asymmetry is a gift to designers. It justifies coarse expected states instead of perfect snapshots. Each room needs only a short list of expected conditions. Door shut, lamp lit, drawer closed, floor dry. The list is cheap to author and cheap to store. It also matches how players themselves remember rooms. Nobody memorises a stealth level pixel by pixel. Everybody remembers that the vault door was closed.\n\nVisual search theory explains why some traces are found faster. Wolfe's Guided Search model describes attention guided by features and knowledge [6]. A bright doorway in a dark corridor guides attention strongly. A slightly rotated chair guides it weakly. Salience in the present model plays the guiding role. It is a property of the change in context, not of the object alone. An extinguished lamp in a lit office is highly salient. The same lamp in a storeroom that is often dark is not. Designers should therefore assign salience per room and object pair. A global table is a starting point, not the final tuning. Context is what the guard's memory actually contains.\n\nSituation awareness supplies the decision layer. Endsley defined awareness as perception, comprehension and projection [7]. The guard perceives the open door. He comprehends that somebody may have passed. He projects that the intruder may still be near. Each level supports a different response. Perception alone justifies a pause and a look. Comprehension justifies entering and checking the room. Projection justifies calling for help or raising the alert. Many stealth games collapse all three levels into one alert. The collapse is why their guards feel both psychic and dumb. They jump from nothing to certainty with no visible reasoning. A graded anomaly system restores the middle steps. The player watches comprehension form and can interrupt it.\n\nPlayer experience research sets the fairness constraint. Sweetser and Wiles modelled enjoyment through concentration, challenge and control [8]. A trace system threatens all three if it is opaque. The player must know which traces exist and roughly how risky they are. Feedback must arrive before punishment, not after it. A guard's pause, mutter, or turned head is that feedback. Control also requires a remedy. Restoration gives the player agency after a mistake. Without restoration, every opened door is a permanent debt. Permanent debt teaches save-scumming, not stealth. With restoration, the player weighs time against safety. That weighing is a genuine stealth decision. It happens in the room, under pressure, with visible stakes.\n\nGame artificial intelligence research offers implementation patterns. Togelius and colleagues surveyed search-based procedural content generation [9]. Their framing treats design spaces as searchable by fitness functions. Anomaly parameters form exactly such a space. Salience, familiarity growth and thresholds can be searched against playtest outcomes. Yannakakis and Togelius surveyed artificial intelligence in games more broadly [10]. They stress that believable behaviour often beats optimal behaviour. A guard who occasionally misses a trace is more believable. A guard who never misses one is a sensor, not a person. The model therefore includes graded evidence rather than certainty. Missing a weak trace is a feature when it is predictable. It becomes a bug only when the player cannot explain it.\n\nMotivation research warns against turning traces into chores. Koivisto and Hamari reviewed gamification and motivational information systems [11]. Feedback systems can motivate, but they can also feel like surveillance. A trace counter that nags the player would damage the fantasy. The feedback should live in the world, in guard behaviour. Schell's design lenses similarly ask what the player is really doing [12]. Here the honest answer is housekeeping under threat. That activity is only interesting when it is risky and optional. Closing every door must sometimes be wrong. Leaving one open as bait must sometimes be right. The theory therefore converges on a single principle. Traces should be priced, legible and forgivable. The method section turns that principle into arithmetic.\n\nOne more distinction matters: noticing a change is not explaining it. A guard may notice the open door and blame a colleague. He may notice the puddle and blame the roof. Explanation is where fiction and level design meet. Rooms with known leaks forgive wet floors. Rooms with lazy staff forgive open doors. Rooms under strict orders forgive nothing. The expected state should therefore carry an explanation budget. Each trace type gets a plausibility of innocent cause. High plausibility raises the effective investigation threshold. Low plausibility lowers it. This keeps guards from treating every untidiness as an intruder. It also lets designers characterise places, not just people. A disciplined barracks and a chaotic newsroom read differently. The player learns both cultures by watching their guards."
+    },
+    {
+      "title": "Method",
+      "text": "The method is a design model with worked scenarios. It follows five steps. First, define the expected state of each room. Second, assign salience to each traceable change. Third, define guard familiarity and its decay. Fourth, compute evidence and compare it with thresholds. Fifth, price restoration and test the whole loop in scenarios. The criteria for success are stated before the numbers. A familiar guard must investigate an open door at moderate range. An unfamiliar guard must merely notice the same door. Weak traces must require accumulation or close inspection. Restoration must be worthwhile but never free. False investigations must stay rare enough to remain readable. These criteria are the model's contract with the player.\n\nThe expected state is a short list per room. Each entry names an object, its expected condition and its salience. A typical office might list a shut door, a lit lamp and a closed drawer. A washroom might list a dry floor and a closed cabinet. Changes are recorded when the player alters a listed condition. Unlisted objects never generate traces. This restriction is deliberate. It keeps authoring effort bounded and behaviour predictable. It also prevents absurd detections, such as a moved pencil. The designer chooses which details the fiction says guards would know. A vault antechamber can have a strict expected state. A cluttered workshop can have almost none. Strictness itself becomes a level-design dial.\n\nSalience values run from zero to one. An open door that should be shut scores 0.90. An extinguished lamp scores 0.75. A searched drawer left ajar scores 0.55. Wet footprints score 0.45 and a standing puddle scores 0.40. A moved chair scores 0.35. These values encode the search guidance discussed earlier [6]. They also encode narrative importance. Doors imply passage, so they rank highest. Chairs imply presence, so they rank lower. The values are starting points for playtesting, not measurements. A team should expect to move each value by a tenth or two. What matters is the ordering and the spacing. Ordering carries the fiction. Spacing controls how often accumulation is needed.\n\nFamiliarity is a per-guard, per-room value between zero and one. A guard on his own post starts at 0.90. A guard who patrols through hourly starts near 0.50. A relief guard new to the floor starts near 0.20. Familiarity decays while the guard is absent. The decay uses a time constant of 600 seconds. After one minute away, 0.90 falls to about 0.81. After five minutes it falls to about 0.55. Returning to the room refreshes familiarity toward its post value. This captures a simple truth about scene memory [5]. Expectation is strongest where the guard belongs. It fades as the room changes without him. The decay also creates a timing window for the player. Traces left just after a patrol are read by fresher memory. Traces left long after are read against a staler expectation.\n\nEvidence combines four factors in one expression. Evidence equals salience multiplied by a familiarity term. The familiarity term is 0.35 plus 0.65 times familiarity. Even a stranger retains some generic expectation about doors. Distance attenuates evidence exponentially with a scale of 12 metres. Exposure time saturates with a time constant of 1.5 seconds. A glance yields little; a two-second pause yields most of the value. Two thresholds convert evidence into behaviour. Evidence of 0.12 or more means the guard notices the trace. Evidence of 0.25 or more means he investigates it. Below 0.12 the trace is effectively invisible to that guard. The thresholds are the main tuning knobs for difficulty. Raising them makes guards forgiving. Lowering them makes every room an examination.\n\nAccumulation handles trails and clusters. Combined evidence is one minus the product of one minus each item. Two traces of 0.18 each combine to about 0.33. Three traces of 0.15 combine to about 0.39. The formula has diminishing returns built in. The tenth footprint adds almost nothing. That property matches intuition about inference. The first two clues change the story; the rest confirm it. Accumulation applies within a room and along a footprint trail. It resets when the guard explains the traces or leaves the area. Explanation matters for false alarms. A cleaner, a colleague, or a known leak can reset suspicion. Without explanations, benign changes would slowly convict the player.\n\nRestoration is modelled as an action with three costs. The first cost is time spent exposed in the room. Closing a door takes about 1.2 seconds. Relighting a lamp takes about 0.8 seconds. Drying footprints takes about 4 seconds. The second cost is noise, expressed as a small detection radius. The third cost is residue: restoration may leave a fainter trace. A dried floor is clean, but a hastily shut drawer may sit crooked. Residue salience is set at one third of the original. The player therefore cannot always return a room to perfection. She can only make it much less eloquent. This keeps restoration a judgement rather than a ritual. Perfect restoration would make the optimal strategy obvious and tedious.\n\nThe test protocol is scenario based. Each scenario fixes a room, a guard and a trace. The model predicts ignore, notice, or investigate. Predictions are checked against the five criteria stated earlier. Sensitivity checks vary one parameter at a time. Distance, exposure and familiarity are swept across plausible ranges. The aim is to find cliffs where behaviour flips implausibly. A good tuning has wide plateaus and narrow cliffs. Playtesting would then validate legibility with human players. Players would predict guard reactions before entering rooms. Prediction accuracy is the key fairness metric. A system players can predict is a system they will forgive. This protocol follows the believability emphasis in game AI surveys [10]. It also respects the control requirement from player experience research [8].\n\nScenario selection deserves one further note. Scenarios were chosen to span the response boundaries. Each trace appears in a veteran and a relief variant. Each appears near and far, glanced at and studied. Boundary cases matter more than obvious ones. Nobody doubts that a veteran investigates a ransacked vault. The design question is where noticing becomes investigating. That boundary is where player prediction succeeds or fails. Sensitivity sweeps therefore concentrate near the thresholds. A parameter change that flips many boundary cases is dangerous. It will feel like a personality change in every guard. A change that flips few cases is safe tuning. The protocol records flip counts, not just final responses. Flip counts are the practical measure of tuning risk."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "Consider first the open door, the strongest trace. A guard on his own post sees it from six metres. He pauses for two seconds at the threshold. Salience is 0.90 and familiarity is 0.90. The familiarity term is therefore about 0.94. Distance attenuation at six metres is about 0.61. Exposure saturation at two seconds is about 0.74. Evidence is roughly 0.38, well above the investigation threshold. The guard enters, checks the corners, and may call out. Now replace him with a relief guard. Familiarity drops to 0.20 and the term falls to 0.48. Evidence falls to about 0.19. He notices the door but does not investigate. He may close it himself and move on. The same physical scene produces two different stories. Both stories are explainable to the player. The veteran knows his door. The stranger does not.\n\nDistance and exposure create the timing game. The veteran sees the open door from fifteen metres. He glances for one second while passing. Evidence is only about 0.12, at the noticing threshold. He slows, but the patrol pulls him onward. If he instead stops and stares for four seconds, evidence rises. It reaches about 0.22, still short of investigation. He approaches, which shortens the distance. At six metres the same door crosses into investigation. The behaviour chain reads as suspicion forming in stages [7]. Perception becomes comprehension through approach. The player watching this chain understands exactly what is happening. She can slip away, restore the door, or prepare an ambush. Each response is meaningful because the chain takes time. Instant alerts would delete that decision window.\n\nExtinguished lights are the second major trace. Players darken rooms to hide, and rightly so. The model asks what the darkness itself communicates. A lamp that should be lit scores 0.75. The veteran at eight metres with a two-second pause reaches evidence near 0.27. He investigates, but only just. The margin matters for tuning. If playtesters find light investigation oppressive, salience can fall to 0.65. Evidence then drops below the threshold at that range. The guard notices the dark room and peers in. He does not commit to entering. That softer behaviour may suit early levels. Later levels can restore the higher salience. Difficulty then grows through guard attentiveness, not just numbers. The fiction supports it: elite guards know their lighting.\n\nDisturbed objects reward the careful searcher. A drawer left ajar scores 0.55. The veteran at four metres reaches evidence near 0.27. He investigates the desk, which is exactly right. The relief guard at the same range reaches only about 0.14. He notices untidiness and shrugs. This difference creates route planning. Searching the veteran's office is risky. Searching the relief guard's corridor desk is safer. The player can learn patrol identities and exploit them. That learning is a form of mastery stealth games rarely offer. It also gives characterisation to guards for free. The meticulous veteran and the careless relief become personalities. No dialogue is required to establish them. Their reading of rooms does the work.\n\nWet traces are weaker individually and stronger as trails. A single set of footprints scores 0.45. The veteran at five metres, pausing three seconds, reaches about 0.24. He notices and looks along the trail. The next footprint cluster adds its evidence. Combined evidence passes the investigation threshold quickly. The guard follows the trail, which is the desired fantasy. A standing puddle scores 0.40 and behaves similarly. It suggests a leak or a recent crossing. Guards should check the nearest door or window first. Direction matters: footprints point somewhere. The model therefore stores trace direction where relevant. Investigation targets the end of the trail, not its start. That single choice makes guards look competent. It also lets players lay false trails deliberately. A wet trail to a closet is a classic misdirection. The system should honour it rather than see through it.\n\nRestoration closes the loop. Closing the door removes the strongest trace in 1.2 seconds. The cost is standing in the doorway, exposed. Relighting the lamp is quick but briefly silhouettes the player. Drying footprints takes four seconds of crouched work. Few players will dry an entire trail under time pressure. They will dry the first cluster near the door instead. That partial restoration breaks the accumulation chain. The remaining footprints stay below the investigation threshold. This is a satisfying expert move. It uses understanding of the system, not just reflexes. Residue keeps the move honest. A hastily closed drawer retains a third of its salience. The veteran may still notice it at close range. Perfection is unavailable; risk reduction is the real verb.\n\nFalse alarms need explicit handling. Rooms change without the player. Cleaners move chairs, colleagues open doors, pipes leak. If every benign change investigated, guards would thrash. The model therefore budgets benign changes. Suppose a patrol covers twelve rooms. Suppose each room has an eight percent chance of a benign change. Suppose half of those changes would cross the investigation threshold. Expected false investigations are about 0.48 per patrol. That is roughly one detour every two patrols. The detour is flavour, not noise, at that rate. It also teaches the player that guards read rooms. Watching a guard investigate a cleaner's chair is a tutorial. It shows the system without punishing the observer. Designers should stage one such moment early. Legibility learned safely is legibility retained under pressure.\n\nAccumulation across rooms is the dangerous edge case. A player who leaves weak traces everywhere should eventually matter. But suspicion must not become a global meter in disguise. The model keeps accumulation local to a room or trail. A separate, slow suspicion value can summarise repeated investigations. Each investigation that finds nothing adds a little. Each explained trace subtracts a little. Only sustained, unexplained disturbance raises patrol alertness. This mirrors the projection level of situation awareness [7]. The guard moves from this room is wrong to someone is here. The transition should require several data points. One open door must never trigger a building-wide alert. Players forgive investigation; they resent telepathy. Keeping the levels separate protects that trust.\n\nTuning failure modes are predictable. Salience too high makes guards into forensic scientists. Every chair becomes a crime scene. Salience too low makes the system invisible. Players never learn it exists and feel cheated when it fires. Familiarity that never decays removes the timing window. Familiarity that decays too fast removes the veteran's identity. Thresholds set too close together collapse notice into investigate. The graded response then disappears. Restoration that is too fast becomes mandatory housekeeping. Restoration that is too slow is never used. Each failure mode has a visible symptom in playtests. Players either restore everything, restore nothing, or cannot predict guards. Those three symptoms map to the three audiences from the introduction. The model is healthy when all three behaviours coexist. Some traces restored, some accepted, some used as bait.\n\nAccessibility and difficulty options follow naturally. A relaxed mode can raise both thresholds by a third. A strict mode can lower them and speed familiarity refresh. Visual indicators can show traces the player has left. An optional icon over an open door the player opened aids memory. It should not reveal guard knowledge, only player action. That distinction preserves inference while reducing frustration. Colour-blind safe cues matter for wet floors and dark lamps. Shape and animation can carry what colour cannot. These options respect the control component of enjoyment [8]. They also widen the audience for a demanding system. Stealth already filters players by patience. It need not also filter by memory alone.\n\nThe model also supports deliberate deception. Leaving a door open can draw a guard from his post. Extinguishing a lamp can pull him into a dark room. A wet trail can send him the wrong way. These are classic stealth pleasures. They only work if guards read traces reliably. Unreliable reading makes bait a gamble rather than a plan. The thresholds therefore need plateaus of predictable behaviour. The veteran must almost always investigate his open door. The player builds plans on that almost. Occasional misses, explained by distance or distraction, add texture. Unexplained misses destroy planning. Change blindness research suggests when misses are fair [1][3]. A masked transient or a committed attention task explains the miss. The game should show that explanation in the scene. A shouting colleague is a visible reason. A hidden dice roll is not.\n\nImplementation cost is modest. Each room stores a short expected-state list. Each guard stores familiarity per room he patrols. Traces are records with type, salience, position and direction. Evidence computation is a few arithmetic operations per trace. The expensive part is animation and voice, not mathematics. Guards need pause, peer, enter and search behaviours. They need barks that name the trace they noticed. A bark about the door teaches more than a generic alert sound. Search-based tuning can refine parameters after playtests [9]. Player prediction accuracy and restoration rates form the fitness signal. Gamification-style feedback should stay in the world [11]. No trace counter, no cleanliness score, no nagging overlay. The room and the guard are the interface. Schell's lens question answers itself here [12]. The player is tidying a crime scene while the owner walks the hall. That is a strong, specific fantasy. The model exists to make it playable.\n\nLimitations should be stated plainly. The model ignores smell, sound traces and broken objects. A smashed vase is both a noise and a trace. It deserves a higher salience than any value used here. The model also treats guards as independent readers. Real teams share information verbally. A guard who mentions the open door should raise others' familiarity. That sharing is easy to add but hard to tune. The parameters are illustrative, not measured from players. Human change blindness rates do not transfer directly to games. Players expect guards to be more observant than real people. Fiction, not psychology, sets the final numbers. Psychology supplies the shape of the system. Playtesting supplies its values. Keeping those roles separate prevents false precision.\n\nLevel design can teach the system in three beats. First, the player watches a guard notice a benign trace. A cleaner leaves a door open; the guard closes it. Second, the player leaves a trace and sees a notice response. The guard pauses, looks, and moves on. Third, a veteran investigates a strong trace the player left. The escalation is gradual and each step is survivable. By the third beat the player owns the mental model. She knows doors speak loudest and chairs whisper. She knows veterans listen harder than relief guards. She knows restoration buys silence at the price of time. No interface element had to explain any of it. The guards themselves were the tutorial. That is the strongest argument for building the system. It converts artificial intelligence from obstacle into instructor."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Environmental anomaly detection gives stealth games a missing sense. Guards already see bodies and hear noises. They should also read rooms. An open door, an extinguished lamp, a disturbed drawer and a wet trail are messages. The player writes them whether she intends to or not. A guard with memory can read them at graded strength. Notice, investigate and suspect are different answers. Collapsing them into one alert wastes the signal. Keeping them separate creates time, and time creates decisions. The player can restore, flee, hide, or lay bait. Each option has a price. Pricing traces, rather than forbidding them, is the core design rule.\n\nThe expected-state model makes that rule implementable. Salience ranks traces by narrative weight. Familiarity ties detection to the guard's relationship with the room. Distance and exposure tie it to the moment of reading. Accumulation lets weak clues combine into a story. Restoration lets the player edit the story at a cost. None of these parts is complicated alone. Together they produce behaviour that reads as intelligence. The veteran who investigates his door and the relief who shrugs are both believable. Their difference is arithmetic, but the player experiences character. That gap between mechanism and experience is good design.\n\nThree practical recommendations follow. First, author expected states only where the fiction supports them. Strict rooms should feel strict because somebody owns them. Second, stage the system before punishing with it. Let the player watch a guard investigate a benign change. Legibility learned safely survives pressure. Third, tune for prediction accuracy, not for detection rates. A system players can forecast feels fair even when it catches them. A system they cannot forecast feels rigged even when it spares them. Fairness in stealth is mostly predictability wearing a uniform.\n\nFuture work can extend the model in several directions. Shared information between guards would create team memory. Smell and broken objects would add trace types with decay profiles. Player-laid false trails deserve dedicated study as deception. Empirical playtests should measure prediction accuracy and restoration choices. Those measurements would replace illustrative parameters with observed ones. Until then, the model's value is structural. It names the parts, states their relations, and exposes the tuning knobs. A small team can build it, test it, and argue about its numbers. That argument is exactly where stealth design improves. The room has been talking all along. It is time the guards listened.\n\nThe broader lesson extends beyond stealth. Games routinely model what characters see and hear. They rarely model what characters expect. Expectation is the quiet half of perception. It is why a moved chair can alarm a homeowner. It is why an open door can empty a corridor of safety. Modelling expectation makes simulated people feel situated. They belong to their rooms and notice when rooms change. That belonging is cheap to compute and rich to observe. It also respects the player's intelligence. She is no longer invisible merely because she is unseen. Her actions persist in the world and testify about her. Persistence of consequence is a mark of mature simulation.\n\nFor the working designer, the starting recipe is short. List each room's expected state. Rank traces by narrative weight. Give each guard familiarity with his own ground. Combine salience, familiarity, distance and exposure into evidence. Set two thresholds, for noticing and investigating. Let weak traces accumulate and strong ones speak alone. Price restoration in time, noise and residue. Budget benign changes so guards occasionally investigate nothing. Then playtest for prediction, not for punishment. If players can forecast the guard, the system is fair. If they also start closing doors unprompted, it is working. The careful intruder fantasy will have become real mechanics."
+    }
+  ],
+  "slug": "environmental-anomaly-detection-open-doors-disturbed-objects-stealth-design",
+  "tables": [
+    {
+      "caption": "Trace salience, restoration cost and residue for environmental anomalies in stealth rooms",
+      "rows": [
+        [
+          "Trace",
+          "Expected state",
+          "Salience",
+          "Restoration time (s)",
+          "Residue salience",
+          "Typical guard reading"
+        ],
+        [
+          "Open door",
+          "Door shut",
+          0.9,
+          1.2,
+          0.3,
+          "Passage: someone entered"
+        ],
+        [
+          "Extinguished lamp",
+          "Lamp lit",
+          0.75,
+          0.8,
+          0.25,
+          "Darkening: someone hid here"
+        ],
+        [
+          "Drawer left ajar",
+          "Drawer closed",
+          0.55,
+          1.5,
+          0.18,
+          "Search: someone looked for something"
+        ],
+        [
+          "Wet footprints",
+          "Floor dry",
+          0.45,
+          4,
+          0.15,
+          "Trail: someone crossed wet ground"
+        ],
+        [
+          "Standing puddle",
+          "Floor dry",
+          0.4,
+          5,
+          0.13,
+          "Leak or crossing near a door"
+        ],
+        [
+          "Moved chair",
+          "Chair in place",
+          0.35,
+          1,
+          0.12,
+          "Presence: someone sat or waited"
+        ]
+      ],
+      "source": "Author's illustrative expected-state anomaly model; parameters stated in the Method section."
+    },
+    {
+      "caption": "Evidence and guard response by trace, familiarity, distance and exposure time",
+      "rows": [
+        [
+          "Scenario",
+          "Salience",
+          "Familiarity",
+          "Distance (m)",
+          "Exposure (s)",
+          "Evidence",
+          "Response"
+        ],
+        [
+          "Open door, veteran",
+          0.9,
+          0.9,
+          6,
+          2,
+          0.376,
+          "Investigate"
+        ],
+        [
+          "Open door, relief guard",
+          0.9,
+          0.2,
+          6,
+          2,
+          0.193,
+          "Notice"
+        ],
+        [
+          "Open door, veteran, far glance",
+          0.9,
+          0.9,
+          15,
+          1,
+          0.117,
+          "Ignore or slow"
+        ],
+        [
+          "Open door, veteran, far stare",
+          0.9,
+          0.9,
+          15,
+          4,
+          0.224,
+          "Notice and approach"
+        ],
+        [
+          "Extinguished lamp, veteran",
+          0.75,
+          0.9,
+          8,
+          2,
+          0.265,
+          "Investigate"
+        ],
+        [
+          "Drawer ajar, veteran",
+          0.55,
+          0.9,
+          4,
+          2,
+          0.271,
+          "Investigate"
+        ],
+        [
+          "Drawer ajar, relief guard",
+          0.55,
+          0.2,
+          4,
+          2,
+          0.139,
+          "Notice"
+        ],
+        [
+          "Wet footprints, veteran",
+          0.45,
+          0.9,
+          5,
+          3,
+          0.24,
+          "Notice, then follow trail"
+        ],
+        [
+          "Moved chair, veteran",
+          0.35,
+          0.9,
+          3,
+          2,
+          0.188,
+          "Notice"
+        ],
+        [
+          "Moved chair, relief guard",
+          0.35,
+          0.2,
+          3,
+          2,
+          0.096,
+          "Ignore"
+        ]
+      ],
+      "source": "Author's illustrative expected-state anomaly model; parameters stated in the Method section."
+    },
+    {
+      "caption": "Familiarity decay, thresholds and tuning effects for expected-state anomaly detection",
+      "rows": [
+        [
+          "Parameter",
+          "Value",
+          "Effect when raised",
+          "Effect when lowered"
+        ],
+        [
+          "Notice threshold",
+          0.12,
+          "Guards overlook weak traces",
+          "Guards react to trivia"
+        ],
+        [
+          "Investigate threshold",
+          0.25,
+          "Fewer room entries, calmer patrols",
+          "Frequent entries, forensic guards"
+        ],
+        [
+          "Familiarity time constant (s)",
+          600,
+          "Veteran memory lasts longer",
+          "Timing window after patrol widens"
+        ],
+        [
+          "Distance scale (m)",
+          12,
+          "Traces read from farther away",
+          "Only close traces matter"
+        ],
+        [
+          "Exposure time constant (s)",
+          1.5,
+          "Longer pauses needed to notice",
+          "Glances detect almost everything"
+        ],
+        [
+          "Benign change probability",
+          0.08,
+          "More false investigations",
+          "Rooms feel unnaturally static"
+        ],
+        [
+          "Residue fraction",
+          0.33,
+          "Restoration less perfect",
+          "Restoration nearly erases traces"
+        ]
+      ],
+      "source": "Author's illustrative expected-state anomaly model; parameters stated in the Method section."
+    }
+  ],
+  "title": "Environmental anomaly detection in stealth design: open doors, disturbed objects, extinguished lights and the guard who remembers the room"
+}

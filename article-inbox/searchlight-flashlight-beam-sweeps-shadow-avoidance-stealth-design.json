@@ -1,0 +1,328 @@
+{
+  "abstract": "Objective: This article designs searchlight and flashlight beam sweeps for stealth play. It treats shadow avoidance as a timing problem, not as static darkness. Method: A quantitative model links angular sweep speed, beam width, sweep period and the dark window at a crossing point. It then compares that window with crouching, walking and sprinting crossings. Penumbra exposure, glare recovery and edge feedback are modelled as separate, tunable layers. Result: A slow beam leaves a 9.64 second dark window and forgives every gait. A standard beam leaves 4.76 seconds, so walking barely fits and crouching fails. A fast, wide beam leaves only 2.37 seconds, so even sprinting needs midway cover. Warning bands must scale with beam speed, or the fastest beam warns too late. A short checklist turns the calculations into a repeatable level-design routine for searchlight, flashlight, beam, sweeps, shadow, avoidance and stealth design. Conclusion: Designers should tune sweep geometry before adding guards or alarms. The model gives fair, readable crossings while preserving tension, uncertainty and player choice in stealth design.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Searchlight and flashlight beam sweeps and shadow avoidance in stealth design"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the quantitative model of beam sweep speed, beam width, dark windows, penumbra exposure, glare recovery and warning bands, analysed the three patrol scenarios, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Stealth beam design is discussed through general design patterns and published research on visual attention and game design.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Beam speed at the crossing plane: v = omega x R, with omega in radians per second. Slow: 0.1745 x 12 = 2.09 m/s. Standard: 0.2618 x 15 = 3.93 m/s. Fast: 0.3840 x 18 = 6.91 m/s.",
+    "Beam width at the crossing plane: W = 2 x R x tan(cone angle / 2). Slow: 2 x 12 x tan(9 degrees) = 3.80 m. Standard: 2 x 15 x tan(10 degrees) = 5.29 m. Fast: 2 x 18 x tan(12 degrees) = 7.65 m.",
+    "Sweep period, illuminated time and centre dark window: T = 2L / v with L = 24 m; t_illuminated = W / v; t_dark = T / 2 - t_illuminated. Slow: T = 22.92 s, t_illuminated = 1.81 s, t_dark = 9.64 s. Standard: T = 12.22 s, t_illuminated = 1.35 s, t_dark = 4.76 s. Fast: T = 6.94 s, t_illuminated = 1.11 s, t_dark = 2.37 s.",
+    "Required crossing time: t_required = D / u + 2 x 0.35, with D = 6 m. Crouching at 1.1 m/s needs 5.45 + 0.70 = 6.15 s. Walking at 1.6 m/s needs 3.75 + 0.70 = 4.45 s. Sprinting at 3.2 m/s needs 1.88 + 0.70 = 2.58 s. With midway cover, D = 3 m and the requirements fall to 3.43 s, 2.58 s and 1.64 s.",
+    "Penumbra exposure: E = integral of fill rate over time, with core rate 2.5 per second falling linearly to zero at the penumbra edge. A 0.30 s outer clip at mean rate 0.625 gives E = 0.19; a 0.30 s deep clip at mean rate 1.875 gives E = 0.56; 0.30 s in the core gives E = 0.75. Detection occurs at E = 1 and exposure decays in darkness at 0.35 per second, so E = 0.56 clears in about 1.6 s.",
+    "Glare recovery and warning distance: visibility V(t) = 1 - 0.75 x exp(-t / 1.2), giving V = 0.25 at t = 0, 0.55 at 0.6 s, 0.72 at 1.2 s and 0.90 at 2.4 s. Warning distance for 0.45 s of warning is d = v x 0.45: slow 2.09 x 0.45 = 0.94 m, standard 3.93 x 0.45 = 1.77 m, fast 6.91 x 0.45 = 3.11 m."
+  ],
+  "keywords": [
+    "searchlight beam sweeps",
+    "flashlight stealth",
+    "shadow avoidance",
+    "penumbra timing",
+    "guard patrol design",
+    "visual attention in games"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:40:00Z",
+  "references": [
+    {
+      "authors": "Posner, M. I.",
+      "database": "taylor francis",
+      "source": "Quarterly Journal of Experimental Psychology",
+      "source_site": "doi.org",
+      "title": "Orienting of attention",
+      "url": "https://doi.org/10.1080/00335558008248231",
+      "year": 1980
+    },
+    {
+      "authors": "Treisman, A. M.; Gelade, G.",
+      "database": "elsevier",
+      "source": "Cognitive Psychology",
+      "source_site": "doi.org",
+      "title": "A feature-integration theory of attention",
+      "url": "https://doi.org/10.1016/0010-0285(80)90005-5",
+      "year": 1980
+    },
+    {
+      "authors": "Itti, L.; Koch, C.; Niebur, E.",
+      "database": "ieee",
+      "source": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+      "source_site": "doi.org",
+      "title": "A model of saliency-based visual attention for rapid scene analysis",
+      "url": "https://doi.org/10.1109/34.730558",
+      "year": 1998
+    },
+    {
+      "authors": "Wolfe, J. M.; Cave, K. R.; Franzel, S. L.",
+      "database": "apa",
+      "source": "Journal of Experimental Psychology: Human Perception and Performance",
+      "source_site": "doi.org",
+      "title": "Guided search: An alternative to the feature integration model for visual search",
+      "url": "https://doi.org/10.1037/0096-1523.15.3.419",
+      "year": 1989
+    },
+    {
+      "authors": "Desimone, R.; Duncan, J.",
+      "database": "annual reviews",
+      "source": "Annual Review of Neuroscience",
+      "source_site": "doi.org",
+      "title": "Neural mechanisms of selective visual attention",
+      "url": "https://doi.org/10.1146/annurev.ne.18.030195.001213",
+      "year": 1995
+    },
+    {
+      "authors": "Green, C. S.; Bavelier, D.",
+      "database": "nature",
+      "source": "Nature",
+      "source_site": "doi.org",
+      "title": "Action video game modifies visual selective attention",
+      "url": "https://doi.org/10.1038/nature01647",
+      "year": 2003
+    },
+    {
+      "authors": "Dye, M. W. G.; Green, C. S.; Bavelier, D.",
+      "database": "sage",
+      "source": "Current Directions in Psychological Science",
+      "source_site": "doi.org",
+      "title": "Increasing speed of processing with action video games",
+      "url": "https://doi.org/10.1177/0963721408330505",
+      "year": 2009
+    },
+    {
+      "authors": "Wolfe, J. M.",
+      "database": "springer",
+      "source": "Psychonomic Bulletin & Review",
+      "source_site": "doi.org",
+      "title": "Guided Search 6.0: An updated model of visual search",
+      "url": "https://doi.org/10.3758/s13423-020-01859-9",
+      "year": 2021
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "doi.org",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    },
+    {
+      "authors": "Togelius, J.; Yannakakis, G. N.; Stanley, K. O.; Browne, C.",
+      "database": "ieee",
+      "source": "IEEE Transactions on Computational Intelligence and AI in Games",
+      "source_site": "doi.org",
+      "title": "Search-based procedural content generation: A taxonomy and survey",
+      "url": "https://doi.org/10.1109/TCIAIG.2011.2148115",
+      "year": 2011
+    },
+    {
+      "authors": "Sweetser, P.; Wiles, J.",
+      "database": "acm",
+      "source": "Computers in Entertainment",
+      "source_site": "doi.org",
+      "title": "GameFlow: A model for evaluating player enjoyment in games",
+      "url": "https://doi.org/10.1145/1077246.1077253",
+      "year": 2005
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "routledge",
+      "source": "Routledge",
+      "source_site": "routledge.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses/Schell/p/book/9781138632059",
+      "year": 2019
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A guard turns at the end of a yard. Her flashlight cone swings across wet stone, crates and a low doorway. For one second the doorway is bright and exposed. Then the cone moves on, and the doorway becomes a promise. The player does not ask whether the doorway is dark in general. She asks a sharper question. Will it stay dark long enough for her to cross? That question is the heart of this article. A moving beam turns stealth into a clock that the player can see.\n\nStatic shadow design asks where the player may stand. Sweeping beam design asks when the player may move. The difference sounds small, yet it changes every decision. A dark corner can be safe forever, so it invites waiting without risk. A swept corridor is safe only in intervals. The player must read rhythm, judge distance and commit. If she hesitates, the window closes. If she moves early, the beam catches her in the open. Good tension lives between those two errors.\n\nAttention research explains why the moving cone dominates the scene. Posner showed that attention can be oriented toward a location before action begins [1]. A bright cone performs that orienting work for the player. It marks the region that matters now. It also marks, by contrast, the region that will matter next. The dark gap behind the beam is therefore not empty space. It is information about the recent past. The dark gap ahead of the beam is a forecast. Skilled play means reading both gaps at once.\n\nThe beam also separates features that static lighting often merges. Position, brightness, motion and threat usually arrive together in a cone. Treisman and Gelade argued that features must be bound into objects through attention [2]. A stealth player binds the cone to a guard, a direction and a future path. If the cone is detached from its source, that binding fails. The player sees light, but she cannot infer intent. Fair design keeps the guard, the lamp and the sweep pattern mutually readable. Mystery may remain, but causality should not.\n\nThe practical problem is calibration. Designers often tune beam speed by feel alone. A small change can quietly delete the intended solution. Faster sweeping shortens each dark window. A wider cone also shortens it, even at the same speed. A longer crossing then fails for every quiet gait. The player experiences this failure as unfairness, not difficulty. She did the right thing at the right moment. The geometry simply gave her no moment at all. This article makes that hidden geometry explicit and testable.\n\nThe research question is direct. How should sweep speed, beam width, period, penumbra and edge feedback be combined? The aim is a crossing that is tense, readable and genuinely possible. Existing stealth guidance often treats light as a binary state. The player is seen or unseen, lit or hidden. That view misses the graded edge of a real cone. It also misses glare, adaptation and the warning value of a bright rim. The gap is therefore temporal and perceptual, not merely spatial. A new model is needed for moving light.\n\nThis article proposes that model in plain design terms. It defines beam speed at the crossing plane. It derives illuminated time and the dark window from sweep geometry. It compares the window with crossing time for three gaits. It then adds penumbra exposure, glare recovery and scaled warning bands. Three worked scenarios carry the same numbers through every table. The result is not a universal difficulty setting. It is a method for checking whether a planned crossing can work. Designers can then choose difficulty deliberately, rather than discovering impossibility during playtesting.\n\nSearchlights and flashlights create related but distinct feelings. A searchlight is distant, mechanical and impersonal. Its beam is wide, its source is fixed and its rhythm feels institutional. A flashlight is close, handheld and human. Its cone trembles, pauses and follows the guard's gaze. The player reads intention in that movement. She may even predict a turn from a shoulder shift. Both devices use the same sweep geometry. They differ in warning cues, pause behaviour and emotional meaning. A complete design model should separate geometry from character. Geometry decides possibility. Character decides how the possibility is communicated.\n\nThe stakes also change with the route structure. A single mandatory crossing must be generous enough for its intended gait. An optional shortcut can be tighter, because failure costs time rather than progress. A treasure route can demand sprinting between paired beams. The same dark window can therefore be fair in one context and cruel in another. Context includes the cost of detection. If capture restarts a long sequence, margins should grow. If capture merely raises an alarm, tighter margins may thrill. Fairness is a relation among window, margin and penalty. This article keeps that relation visible throughout [1].\n\nThe article proceeds from perception to arithmetic to practice. Theory explains why edges, rhythm and memory matter. Method turns those ideas into measurable parameters. Development tests three patrols against three gaits. The conclusion gathers the results into a checklist. Readers who design levels can apply the checklist immediately. Readers who study games can inspect every assumption. No hidden dataset supports the claims. The numbers are stated, derived and open to challenge [2]."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A sweeping beam is a moving claim on visual attention. Its bright region is salient because it differs from the dark surround. Itti, Koch and Niebur modelled saliency as a map that guides attention toward conspicuous locations [3]. A searchlight cone creates such a location deliberately. It pulls the eye toward the guard's current focus. It also creates a second, quieter signal at its edge. The edge tells the player where attention will travel next. Design should protect both signals. If the core is bright but the edge is invisible, prediction becomes guesswork.\n\nGuided search offers a useful account of that prediction. Wolfe, Cave and Franzel proposed that top-down guidance shapes visual search [4]. The player is not scanning the yard randomly. She already knows the doorway, the guard and the likely sweep. That knowledge guides her eyes toward the beam boundary. She watches for the moment the boundary clears her path. She also watches for the return boundary behind her. The design task is to make those boundaries legible. Soft falloff can help, but only within limits. Excessive softness hides the exact crossing deadline.\n\nAttention is also competitive. Desimone and Duncan described biased competition among visual stimuli [5]. A bright cone competes with the exit sign, the guard's body and the player's own character. If every surface glows, the cone loses priority. If the scene is too dark, the player cannot judge footing or distance. The beam should win attention without deleting the room. Dim ambient detail therefore has a functional role. It preserves spatial memory while the cone passes. It also lets the player plan the next step during darkness. Darkness should reduce certainty, not erase geography.\n\nPlayers differ in how well they use these cues. Green and Bavelier found that action game play can modify visual selective attention [6]. Experienced players may track the cone and the doorway together. New players may fixate on the brightest point and lose the exit. Difficulty settings should respect that difference. A wider warning band helps a novice without slowing the guard. A longer dark window helps timing without changing the fiction. These are separate assists for separate skills. Treating them as one difficulty slider wastes useful design freedom.\n\nAttention skill also develops with practice. Dye, Green and Bavelier reviewed evidence that action games can speed visual processing [7]. A stealth game can teach sweep reading gradually. Early beams can sweep slowly across short crossings. Later beams can move faster, widen, or overlap in phase. The player then learns one variable at a time. Sudden combinations punish ignorance rather than testing mastery. A fair campaign sequences the variables. It first teaches rhythm, then width, then penumbra judgement. Glare and paired beams belong later still. Each new layer should remain readable on arrival.\n\nModern guided search theory strengthens this sequencing argument. Wolfe updated the model to include richer guidance and scene knowledge [8]. Players bring expectations about guards, doors and patrol routes. A beam that violates those expectations feels arbitrary. A guard who instantly reverses without a pause breaks prediction. A cone that jumps across a wall breaks spatial trust. Small pauses at turning points are therefore valuable. They announce reversal and reward observation. They also create longer windows near sweep extremes. Designers should place some crossings there intentionally. The extremes become advanced routes, not accidental loopholes.\n\nGame design theory adds a second lens. A sweep is a rule system that generates many local situations. The same guard can threaten a doorway, a ladder and a courtyard. Each location receives a different dark window. Position along the sweep matters as much as beam speed. Near the centre, passes are evenly spaced. Near a turning point, the beam lingers and then leaves for longer. This positional variety is a resource. It lets one patrol create easy, tense and expert crossings. The designer must map that variety, however. Unmapped variety becomes accidental unfairness.\n\nThe penumbra deserves special theoretical care. It is neither full exposure nor safety. It is a graded zone where detection can accumulate. That grading supports near misses and recovery. A player who clips the edge should feel warned, not instantly condemned. A player who stands in the core should be caught quickly. The gradient also communicates distance from danger. Rim light on the character, dust in the cone and a rising audio cue can all encode it. Feedback should rise before punishment peaks. Otherwise the penumbra is only a prettier binary edge.\n\nGlare is the final perceptual layer. A beam aimed toward the camera can wash out nearby detail. After it passes, vision needs time to recover. Games usually compress that recovery into a second or two. The compression is wise, but the effect still needs budgeting. Glare that blinds the player during her only crossing window is hostile. Glare that briefly hides a guard's turn can be dramatic. The difference is whether the player retains agency. She should still hear cues and see the beam edge. Spectacle must not confiscate the information needed to act.\n\nRhythm learning is another reason sweeps feel satisfying. A regular period lets the player internalise timing. She stops counting seconds and starts feeling the turn. That shift from calculation to intuition is a design goal. It requires consistency across several passes. Random speed changes destroy the learned rhythm. Small variations can still work after mastery. They should arrive as a new, signalled behaviour. A guard who hears a noise may sweep faster. The fiction explains the change, and the player can adapt. Unexplained randomness only teaches distrust [4].\n\nMemory completes the perceptual picture. During darkness, the player relies on a remembered map. Crates, doorways and floor markings anchor that map. If the room is featureless, memory decays quickly. The player then waits for the beam instead of planning. Landmarks near the crossing therefore support stealth. A pale stripe on the floor can mark the danger line. A hanging sign can mark the midway cover. These details are not decoration alone. They are external memory for a timed decision [8].\n\nTrust is the quiet outcome of all these mechanisms. Players trust a beam whose edge matches its danger. They trust a guard whose body explains her cone. They trust a rhythm that repeats until they learn it. Broken trust changes behaviour in damaging ways. Players save before every crossing. They avoid optional routes. They treat detection as random punishment. Good sweep design prevents that retreat. It makes risk legible enough to invite courage [5]."
+    },
+    {
+      "title": "Method",
+      "text": "The method is a scenario model, not a claim about real guards. It uses one crossing line and one sweeping beam first. Paired beams and midway cover enter only after the base case is clear. This order matters for diagnosis. If a crossing fails, the designer can see which variable caused it. The model follows the spirit of artificial intelligence and games research. Yannakakis and Togelius treat design problems as systems that can be modelled and tested [9]. Here the system is small enough to check by hand. That smallness is a virtue during level design.\n\nStep one defines the sweep geometry. The guard stands at distance R from the crossing plane. The beam rotates with angular speed omega, measured in degrees per second. Linear beam speed at the plane is v equals omega in radians times R. Beam width W follows from the full cone angle. The sweep travels a one-way path length L of 24 metres. It then reverses, giving a full period T. Three scenarios span slow, standard and fast patrols. Their inputs appear in the first table.\n\nStep two derives time at the centre of the sweep. The beam centre passes that point twice per period. Illuminated time is beam width divided by beam speed. The dark window is half the period minus illuminated time. This centre case is the reference case. It is neither the easiest nor the hardest position. Turning points receive separate discussion later. Using the centre prevents flattering estimates. A crossing that only works at an extreme should be labelled as such. Honest labelling helps difficulty design.\n\nStep three defines the crossing itself. The exposed depth D is six metres. Crouching speed is 1.1 metres per second. Walking speed is 1.6 metres per second. Sprinting speed is 3.2 metres per second, but it is noisy. Required time equals crossing time plus two timing margins. Each margin is 0.35 seconds. One margin covers entry reaction. The other covers exit clearance and animation settle. The total added margin is therefore 0.70 seconds. A crossing fits only when required time is below the dark window.\n\nStep four adds the penumbra and exposure. The core occupies the central 60 percent of beam width. Each penumbra occupies 20 percent on its side. Detection fill rate in the core is 2.5 per second. It falls linearly to zero at the outer penumbra edge. Exposure is the integral of fill rate over time. Detection occurs when accumulated exposure reaches one. In darkness, exposure decays at 0.35 per second. These values are design parameters, not physiological constants. They are chosen so that edge clips warn and core contact punishes.\n\nStep five models glare recovery and warning distance. Visibility after glare follows a simple exponential recovery curve. It starts at 0.25 and approaches full visibility. The time constant is 1.2 seconds. Warning feedback begins in a band outside the penumbra. The target warning time is 0.45 seconds before penumbra contact. Warning distance therefore equals beam speed times 0.45. This scaling rule is tested against a fixed 0.8 metre band. The comparison shows why fixed bands fail for fast beams.\n\nThe analysis criteria are explicit. First, at least one intended gait must fit the dark window. Second, the margin should be visible, not a rounding error. Third, an edge clip should not cause instant detection. Fourth, warning time should stay near the target across speeds. Fifth, glare recovery should not consume the whole window. Procedural generation research uses similar explicit criteria for generated content [10]. Togelius and colleagues emphasise evaluation functions that match design intent [10]. Here the evaluation is arithmetic, but the principle is the same. A generated patrol should pass the same checks as a hand-placed one.\n\nData are the stated parameters and the derived values. No player telemetry is used in this article. That limit is deliberate and should be remembered. The model checks possibility and readability, not enjoyment. Playtesting must still measure deaths, hesitation and perceived fairness. The protocol is simple to repeat in a spreadsheet. Change one input, recompute the window, and recheck every gait. If two beams overlap, recompute the combined dark gaps. If cover splits the crossing, recompute each segment separately. The equations below give the full calculation chain.\n\nSensitivity checks follow the main calculation. Each input is varied one at a time. Angular speed rises and falls by ten percent. Cone angle changes by two degrees in each direction. Crossing depth changes by one metre. The designer records which change breaks the intended gait. Fragile crossings need larger margins or clearer warnings. Robust crossings can absorb animation and latency variation. This check is especially important for paired beams. Small phase errors can remove the only usable gap. A patrol that works only at exact phase values is not ready.\n\nTurning points receive a separate estimate. The centre formula does not describe them well. Near an extreme, the beam pauses before reversing. The pause length is a design parameter. A pause of 0.8 seconds adds safety after departure. It also delays the return pass. Designers should measure the actual dark interval in the engine. They should then compare it with the centre value. If the extreme route is intended, its margin should be documented. If it is unintended, the sweep path should move. Measurement prevents accidental expert routes from becoming mandatory knowledge [9].\n\nA final protocol step concerns engine verification. The spreadsheet result must be checked in the playable scene. Animation blending can delay the visible cone. Collision shapes can widen the effective danger zone. Frame rate variation can shift timing margins. The designer should record actual pass times at the crossing. Those times should match the model within a small tolerance. Larger gaps reveal implementation problems. Fixing them protects both fairness and the intended fiction [10]."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The slow scenario shows a forgiving patrol. The guard stands 12 metres from the crossing plane. Angular speed is 10 degrees per second. Beam speed is therefore 2.09 metres per second. An 18 degree cone gives a width of 3.80 metres. The period over a 24 metre sweep is 22.92 seconds. Illuminated time at the centre is 1.81 seconds. The dark window is 9.64 seconds. Even crouching needs only 6.15 seconds. Its margin is a generous 3.49 seconds. This patrol teaches rhythm without demanding precision.\n\nThe standard scenario is the interesting design point. Distance rises to 15 metres and angular speed to 15 degrees. Beam speed becomes 3.93 metres per second. A 20 degree cone is 5.29 metres wide. The period falls to 12.22 seconds. Illuminated time is 1.35 seconds. The dark window is 4.76 seconds. Walking needs 4.45 seconds, leaving 0.31 seconds. Crouching needs 6.15 seconds and fails by 1.39 seconds. Sprinting fits easily, but noise may alert the guard. The crossing therefore forces a real choice. Walk and risk timing, sprint and risk sound, or find another route.\n\nThe fast scenario crosses into impossibility without help. Distance is 18 metres and angular speed is 22 degrees. Beam speed reaches 6.91 metres per second. A 24 degree cone is 7.65 metres wide. The period is only 6.94 seconds. Illuminated time is 1.11 seconds. The dark window shrinks to 2.37 seconds. Sprinting needs 2.58 seconds and still fails. The shortfall is small, at 0.21 seconds. Small shortfalls are dangerous because they look almost fair. Players will retry a crossing that geometry forbids. Designers should either widen the window or add cover.\n\nMidway cover changes the fast scenario completely. A crate or pillar splits six metres into two segments. Each segment is three metres deep. Sprinting then needs 1.64 seconds per segment. That fits the 2.37 second window with 0.73 seconds spare. Walking needs 2.58 seconds and still fails narrowly. Crouching needs 3.43 seconds and fails clearly. The cover therefore creates a sprint-and-hide rhythm. That rhythm can be exciting if noise is managed. It is frustrating if sprinting always triggers the alarm. Cover placement and noise rules must be designed together.\n\nPosition along the sweep adds further variety. At the centre, dark windows are regular and predictable. Near a turning point, the beam slows in effect and pauses. The dark interval after departure can be much longer. A crossing near the extreme may allow crouching. The same patrol can thus support two routes. The centre route is fast and exposed. The extreme route is slower to reach but calmer to cross. This is elegant level design when it is intentional. It is confusing when the map hides the difference. Landmarks should hint at sweep extremes. A worn floor arc or a lamp reflection can do that work.\n\nPenumbra exposure softens the boundary without removing danger. In the standard scenario, the core is 3.17 metres wide. Each penumbra is 1.06 metres wide. A player who clips the outer penumbra for 0.30 seconds gains little exposure. At a mean fill rate of 0.625 per second, exposure reaches 0.19. That is a warning, not a capture. A deeper clip at mean rate 1.875 reaches 0.56. The player must break contact and let exposure decay. At 0.35 per second, that decay takes about 1.6 seconds. Core contact for 0.30 seconds reaches 0.75. One more short contact can then complete detection. The gradient teaches distance from the edge.\n\nEdge feedback must arrive before exposure becomes serious. A fixed warning band of 0.8 metres sounds reasonable. It gives 0.38 seconds of warning against the slow beam. It gives only 0.20 seconds against the standard beam. Against the fast beam it gives 0.12 seconds. That is below a useful reaction allowance. Scaling the band solves the problem. For 0.45 seconds of warning, the band should be 0.94 metres for the slow beam. It should be 1.77 metres for the standard beam. It should be 3.11 metres for the fast beam. Dust, rim light and audio can occupy that larger band. The fiction can justify it through scattered light and guard footsteps.\n\nGlare needs the same budgeting discipline. Visibility starts at 0.25 immediately after a direct beam pass. After 0.6 seconds it recovers to 0.55. After 1.2 seconds it reaches 0.72. After 2.4 seconds it reaches 0.90. In the standard scenario, the dark window is 4.76 seconds. Spending the first 1.2 seconds half-blinded is costly. It consumes a quarter of the window. The player may still cross, but her margin vanishes. Glare should therefore be weaker when the beam sweeps away. It should be strongest only when the guard faces the player. Directional glare preserves drama and fairness together.\n\nPaired beams multiply the difficulty in a non-obvious way. Two standard beams can share the same period. If they sweep in phase, their dark windows align. Coverage widens, but the timing rhythm survives. If the second beam is offset by a quarter period, the rhythm breaks. Illuminated intervals then interleave at the crossing point. The dark gap falls from 4.76 seconds to about 1.71 seconds. No gait fits that gap across six metres. Even a three metre sprint segment needs 1.64 seconds. It fits with almost no margin. Phase offset is thus a powerful difficulty lever. It should be used sparingly and signalled clearly.\n\nPlayer enjoyment depends on more than arithmetic possibility. Sweetser and Wiles built GameFlow around concentration, challenge and player skill [11]. A sweep crossing supports concentration when cues are clear. It supports challenge when the margin is honest. It supports skill growth when variables are introduced gradually. The model in this article protects those conditions. It does not guarantee fun, and it should not pretend to. A crossing can be possible and still feel dull. Repetition, stakes and route choice supply the remaining meaning. Arithmetic removes unfairness so that design can add character.\n\nSchell's lenses remind designers to view the same system from many angles [12]. Through the lens of challenge, the margin is the key number. Through the lens of feedback, the warning band matters most. Through the lens of story, the guard's routine explains the rhythm. A searchlight on a prison wall tells a different story from a flashlight in a house. The equations stay similar, but the fiction changes acceptable speed. A prison searchlight can be fast and impersonal. A household flashlight should feel human and hesitant. Pauses, tremor and irregular turns suit the second case. The model allows those variations as parameter changes.\n\nSeveral failure modes deserve explicit checks. A beam that passes through thin walls destroys trust. A cone that clips through crates hides its true edge. A guard whose body turns slower than her flashlight breaks binding. Detection that fills during a cutscene feels stolen. Audio cues that ignore distance mislead the player. Each failure attacks prediction, which is the core skill. Playtesting should therefore record more than success rates. It should ask players when they thought the window would close. Their answers reveal whether the intended rhythm was readable. A mismatch is a feedback problem before it is a difficulty problem.\n\nThe model also suggests accessibility options with dignity. One option lengthens the dark window by slowing the sweep. Another widens the warning band without changing speed. A third slows exposure fill in the penumbra. A fourth reduces glare strength and recovery time. These options assist different players in different ways. They also preserve the fiction better than removing guards. Designers should label them by effect, not by shame. Clear labels help players choose the help they actually need. The arithmetic makes each option predictable before release.\n\nThere are limits to this analysis. Real levels have stairs, slopes and partial cover. Guards move while sweeping, so distance changes during the pass. Players can throw objects, disable lamps or create distractions. Those verbs can rescue an impossible crossing. They should be counted as part of the solution space. The model checks the unaided crossing first. If a distraction is required, the level should teach and supply it. Hidden requirements are another form of unfairness. Future work should add telemetry from real play sessions. Hesitation time and edge-clip frequency would refine the margins. The present model gives that future work a clean baseline.\n\nDifficulty tiers can be built from the same three scenarios. An easy tier uses the slow patrol and a wide warning band. A normal tier uses the standard patrol and scaled warnings. A hard tier uses the fast beam with midway cover. The level geometry can remain unchanged across tiers. Only sweep parameters and feedback strength change. That economy helps small teams. It also helps players compare their own progress. They meet the same yard under stricter timing. Mastery becomes visible because the place is familiar. The challenge grows through rhythm, not through new confusion [11].\n\nLamp interaction adds another layer of agency. A player might shoot, cover or switch off a searchlight. That verb should not erase the whole system at once. A damaged lamp can flicker, narrow or sweep unevenly. A switched-off flashlight can make the guard more alert. She may draw a weapon and patrol faster. Trade-offs keep the beam relevant after interference. They also reward planning over simple removal. If disabling is free and permanent, sweep design becomes optional. Optional systems can still delight, but they should be priced. Time, noise, ammunition or alarm risk can supply that price [12].\n\nSound design carries information that vision cannot. A searchlight motor can whine as it turns. A flashlight guard can hum, breathe or scuff her boots. Those cues help when the beam is off-screen. They also warn players with low vision. Audio volume should follow distance and direction. A rising tone near the penumbra must remain distinct. It should not compete with alarm sounds. Players need to know which signal demands action. Distinct timbres protect that knowledge. Silence after the beam passes can itself become a cue [6].\n\nThree settings show how the numbers travel. In a prison yard, the fast searchlight suits open ground and midway crates. In a warehouse, the standard flashlight suits aisles and shelving cover. In a house, the slow beam suits short crossings and nervous pauses. The fiction changes, but the checks remain identical. Distance, speed, width, window and gait still decide possibility. That portability is the model's main value. It lets a team discuss stealth timing in shared language. Arguments about feel can then start from agreed facts [7].\n\nTeam workflow benefits from the shared numbers. Level designers can request a window rather than a feeling. Programmers can expose sweep speed, cone angle and pause length. Artists can tune dust and rim light against warning distance. Audio designers can place cues inside the same band. Testers can report the exact margin that failed. Each discipline then adjusts its own layer. Nobody needs to guess which change broke the crossing. That coordination is a practical form of design quality [9].\n\nThe model also clarifies when not to add a beam. If a room already demands silence, speed and route memory, another sweep may overload it. Complexity should rise by layers, not by accumulation. Removing a beam can sometimes improve stealth. A single well-timed cone can dominate a courtyard. Two poorly phased cones can merely confuse it. Restraint is therefore part of the method. Every beam must earn its place through a readable window [3]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "A sweeping beam is a clock made of light. Its fairness depends on numbers that players feel but rarely see. Beam speed, cone width and sweep period set the dark window. Crossing depth and gait set the required time. The comparison between those values decides possibility. Designers should make that comparison before polishing the scene. A beautiful corridor with no valid window is still broken. The repair is usually small once the cause is known.\n\nThe three scenarios show the range clearly. The slow beam forgives every gait and teaches rhythm. The standard beam forces a choice among walking, sprinting and rerouting. The fast beam forbids the unaided crossing entirely. Midway cover rescues it by splitting the exposure. Phase offset between paired beams can quietly destroy a route. Each effect follows from simple geometry. None requires guesswork once the parameters are stated.\n\nPenumbra, glare and edge feedback form the perceptual layer. Graded exposure turns edge clips into warnings. Scaled warning bands keep reaction time constant across speeds. Directional glare preserves drama without stealing the window. Together these layers make danger readable before it becomes punishment. Readability is not the opposite of tension. It is what allows tension to feel earned. Players accept capture when they understand the mistake. They reject capture when the rules were invisible.\n\nThe practical recommendation is a short design checklist. State distance, angular speed, cone angle and sweep length. Compute beam speed, width, period and dark window. Compare the window with each intended gait. Check penumbra exposure for a brief edge clip. Scale the warning band to beam speed. Budget glare recovery inside the same window. If a second beam exists, recompute the combined gaps. Only then tune alarms, guard count and rewards.\n\nStealth design will always need playtesting and taste. This model does not replace either one. It gives taste a reliable floor to stand on. When the window is honest, players can learn the rhythm. When feedback is early, they can judge the edge. When choices remain open, a patrol becomes a puzzle rather than a wall. That is the proper promise of the moving beam. Darkness is not merely where the light is absent. It is the brief, readable interval in which courage can move.\n\nThe wider lesson extends beyond stealth games. Any moving hazard with a readable rhythm can use the same checks. Rotating traps, scanning drones and patrol cameras all create windows. Each has a detection zone, an edge and a warning problem. Each can punish players through invisible arithmetic. The remedy is to state the window and compare it with action time. That habit improves fairness across genres. It also improves accessibility, because assists can target exact variables.\n\nFuture playtesting should measure perceived fairness directly. Players can rate each capture as fair, unclear or unfair. Those ratings can sit beside margin and warning data. A capture with a healthy margin may still feel unclear. That result points to feedback, not geometry. A capture with a negative margin is a design error. It should be fixed before release, not explained afterward. With that discipline, the sweeping beam remains what it should be. It is a readable threat, a learnable rhythm and an invitation to move at exactly the right moment.\n\nDesigners should remember the player standing in darkness. She is not waiting for permission to play. She is reading, predicting and gathering courage. The beam gives her the information for that decision. Fair geometry gives her a real chance to act. Clear feedback tells her whether she judged well. When those pieces align, crossing a swept yard feels like mastery. That feeling is the goal worth protecting in every stealth design.\n\nThat final image should guide every tuning decision. If the player can read the sweep, she can choose her moment. If she can choose, failure can teach her something. Teaching failure is the difference between difficulty and obstruction."
+    }
+  ],
+  "slug": "searchlight-flashlight-beam-sweeps-shadow-avoidance-stealth-design",
+  "tables": [
+    {
+      "caption": "Searchlight and flashlight sweep scenarios: geometry, period and dark window at the sweep centre",
+      "rows": [
+        [
+          "Scenario",
+          "Distance R (m)",
+          "Angular speed (deg/s)",
+          "Beam speed v (m/s)",
+          "Cone angle (deg)",
+          "Beam width W (m)",
+          "Period T (s)",
+          "Illuminated time (s)",
+          "Dark window (s)"
+        ],
+        [
+          "Slow patrol",
+          12,
+          10,
+          2.09,
+          18,
+          3.8,
+          22.92,
+          1.81,
+          9.64
+        ],
+        [
+          "Standard patrol",
+          15,
+          15,
+          3.93,
+          20,
+          5.29,
+          12.22,
+          1.35,
+          4.76
+        ],
+        [
+          "Fast searchlight",
+          18,
+          22,
+          6.91,
+          24,
+          7.65,
+          6.94,
+          1.11,
+          2.37
+        ]
+      ],
+      "source": "Author's scenario model, parameters stated in the Method section"
+    },
+    {
+      "caption": "Crossing feasibility over six metres: required time by gait and margin against each dark window",
+      "rows": [
+        [
+          "Gait",
+          "Speed (m/s)",
+          "Crossing time (s)",
+          "Required time with margins (s)",
+          "Slow margin (s)",
+          "Standard margin (s)",
+          "Fast margin (s)",
+          "Required with midway cover (s)",
+          "Fast margin with cover (s)"
+        ],
+        [
+          "Crouch",
+          1.1,
+          5.45,
+          6.15,
+          3.49,
+          -1.39,
+          -3.78,
+          3.43,
+          -1.06
+        ],
+        [
+          "Walk",
+          1.6,
+          3.75,
+          4.45,
+          5.19,
+          0.31,
+          -2.08,
+          2.58,
+          -0.21
+        ],
+        [
+          "Sprint",
+          3.2,
+          1.88,
+          2.58,
+          7.07,
+          2.18,
+          -0.21,
+          1.64,
+          0.73
+        ]
+      ],
+      "source": "Author's scenario model, parameters stated in the Method section"
+    },
+    {
+      "caption": "Beam zones in the standard scenario: width, detection fill, exposure and edge feedback",
+      "rows": [
+        [
+          "Zone",
+          "Width (m)",
+          "Fill rate (per s)",
+          "Exposure after 0.30 s",
+          "Time to detection if held",
+          "Feedback cue"
+        ],
+        [
+          "Core",
+          3.17,
+          2.5,
+          0.75,
+          0.4,
+          "Full brightness, sharp rim light, urgent audio"
+        ],
+        [
+          "Deep penumbra",
+          0.53,
+          "1.25 to 2.5, mean 1.875",
+          0.56,
+          0.53,
+          "Strong rim light, rising audio tone"
+        ],
+        [
+          "Outer penumbra",
+          0.53,
+          "0 to 1.25, mean 0.625",
+          0.19,
+          1.6,
+          "Faint rim light, soft audio tick"
+        ],
+        [
+          "Warning band",
+          1.77,
+          0,
+          0,
+          "No detection",
+          "Dust scatter, distant footsteps, faint edge glow"
+        ],
+        [
+          "Darkness",
+          "Beyond warning band",
+          -0.35,
+          "Decays by 0.11",
+          "Exposure clears",
+          "Ambient detail only, exposure meter falls"
+        ]
+      ],
+      "source": "Author's scenario model, parameters stated in the Method section"
+    }
+  ],
+  "title": "Searchlight and flashlight beam sweeps in stealth design: shadow avoidance, penumbra timing and edge feedback"
+}

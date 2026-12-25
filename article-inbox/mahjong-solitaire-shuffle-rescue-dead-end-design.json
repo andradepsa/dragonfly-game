@@ -1,0 +1,299 @@
+{
+  "abstract": "Objective: This article examines dead-end recovery in Mahjong solitaire tile-pair removal: exact no-moves detection, when to offer a shuffle, preserving solvability after shuffling, shuffle limits and costs, undo versus shuffle, player frustration and fairness, and guaranteed-pair insertion. Method: A transparent illustrative state model follows a 144-tile board through states defined by tiles remaining k and free tiles f, estimating the probability that a random rearrangement offers no free matching pair, the probability that a shuffled remainder is secretly unsolvable, and the sunk effort at each dead end, anchored by published solver measurements of unsolvable deals. Result: A naive shuffle immediately re-creates a no-moves position in roughly 7 to 14 percent of mid- and late-game states and leaves an unsolvable remainder in about 4.0 percent of cases at 48 tiles remaining, rising to 11.5 percent at 12 tiles, whereas guaranteed-pair insertion removes the first failure at negligible cost and a solvable shuffle, built backwards from a clearing order or verified by a solver, removes both. Blind undo decays from 67 percent success one move back to under 2 percent at ten moves, so undo suits recent identifiable mistakes and shuffle suits older or deal-caused failures. Conclusion: Detect the dead end immediately and explain it, guarantee that every shuffle is solvable with at least one free pair, make the first casual shuffle free with escalating score costs thereafter, and present undo and shuffle as distinct tools with an explicit recommendation.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Shuffle rescue and dead-end recovery in Mahjong solitaire"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative state model of Mahjong solitaire dead ends and shuffle rescue policies, analysed no-move probability, secret unsolvability, undo decay and rescue pricing, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Mahjong solitaire design is discussed through general design patterns and published research.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Expected matching free pairs lambda = 1.6 * f(f-1) / (2(k-1)), where k is tiles remaining, f is free tiles, and 1.6 = c-1 for effective copies per face c = 2.6. At k = 48, f = 12: lambda = 1.6*132/(2*47) = 211.2/94 = 2.25.",
+    "No-pair probability after a naive shuffle P0 = exp(-lambda). k = 48: exp(-2.25) = 0.106, so 10.6 percent of naive shuffles immediately offer no move; k = 24, f = 8: lambda = 1.95, P0 = 0.143; k = 96, f = 20: lambda = 3.20, P0 = 0.041.",
+    "Expected naive shuffles to obtain one legal move E = 1/(1-P0). k = 48: 1/0.894 = 1.12; k = 24: 1/0.857 = 1.17; k = 12, f = 6: lambda = 2.18, P0 = 0.113, E = 1/0.887 = 1.13.",
+    "Secretly unsolvable remainder after naive or guaranteed-pair shuffle q(k) = 0.015 + 1.2/k (illustrative, anchored by the measured 2.95 percent unsolvable full turtle deals). q(96) = 0.0275, q(48) = 0.040, q(24) = 0.065, q(12) = 0.115. Three naive shuffles at k = 48 all leave solvable remainders with probability (1-0.04)^3 = 0.885.",
+    "Sunk effort at a dead end S(k) = ((144-k)/2) * 8 seconds. k = 96: 24 moves, 3.2 minutes; k = 48: 48 moves, 6.4 minutes; k = 12: 66 moves, 8.8 minutes.",
+    "Blind undo success after rewinding d moves with three alternatives per move: (2/3)^d. d = 1: 66.7 percent; d = 3: 29.6 percent; d = 5: 13.2 percent; d = 10: 1.7 percent.",
+    "Escalating shuffle cost against a 10,000-point reference clear: 0 + 250 + 500 + 1,000 = 1,750 points = 17.5 percent of a perfect score for four rescues; a single 250-point shuffle is 2.5 percent and a single 500-point shuffle is 5.0 percent."
+  ],
+  "keywords": [
+    "Mahjong solitaire",
+    "shuffle rescue",
+    "dead-end recovery",
+    "solvability",
+    "tile matching",
+    "game design"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:25:00Z",
+  "references": [
+    {
+      "authors": "de Bondt, M.",
+      "database": "arxiv",
+      "source": "arXiv",
+      "source_site": "arxiv.org",
+      "title": "Solving Mahjong Solitaire boards with peeking",
+      "url": "https://arxiv.org/pdf/1203.6559v1",
+      "year": 2012
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A formal approach to game design and game research",
+      "url": "https://aaai.org/papers/ws04-04-001-mda-a-formal-approach-to-game-design-and-game-research/",
+      "year": 2004
+    },
+    {
+      "authors": "Ryan, R. M.; Rigby, C. S.; Przybylski, A.",
+      "database": "springer",
+      "source": "Motivation and Emotion",
+      "source_site": "link.springer.com",
+      "title": "The motivational pull of video games: a self-determination theory approach",
+      "url": "https://doi.org/10.1007/s11031-006-9051-8",
+      "year": 2006
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Costikyan, G.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Uncertainty in Games",
+      "url": "https://mitpress.mit.edu/9780262018289/uncertainty-in-games/",
+      "year": 2013
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "url": "https://mitpress.mit.edu/9780262516518/half-real/",
+      "year": 2005
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Fullerton, T.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "Game Design Workshop: A Playcentric Approach to Creating Innovative Games",
+      "url": "https://www.crcpress.com/Game-Design-Workshop-A-Playcentric-Approach-to-Creating-Innovative-Games/Fullerton/p/book/9781138098770",
+      "year": 2019
+    },
+    {
+      "authors": "Adams, E.",
+      "database": "new riders",
+      "source": "New Riders",
+      "source_site": "pearson.com",
+      "title": "Fundamentals of Game Design",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/fundamentals-of-game-design/P200000003172",
+      "year": 2014
+    },
+    {
+      "authors": "Norman, D. A.",
+      "database": "basic books",
+      "source": "Basic Books",
+      "source_site": "basicbooks.com",
+      "title": "The Design of Everyday Things: Revised and Expanded Edition",
+      "url": "https://www.basicbooks.com/titles/don-norman/the-design-of-everyday-things/9780465050659/",
+      "year": 2013
+    },
+    {
+      "authors": "Cairns, P.; Power, C.; Barlet, M.; Haynes, G.",
+      "database": "sage journals",
+      "source": "Games and Culture",
+      "source_site": "journals.sagepub.com",
+      "title": "Enabled players: the value of accessible digital games",
+      "url": "https://doi.org/10.1177/1555412019893877",
+      "year": 2021
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Mahjong solitaire looks disarmingly simple. A layout of 144 tiles, traditionally the turtle, sits in stacked rows. A tile is free when nothing rests on top of it and at least one of its long sides, left or right, is unobstructed. The player removes two free tiles with matching faces, and repeats until the board is empty or no matching free pair exists. That final condition, the dead end, is the subject of this article. It can arrive with ninety tiles still standing, when an early careless removal has buried both copies of some face under tiles that can never be lifted. It can arrive with six tiles left, close enough to victory that the player can see the two matching pairs trapped beneath each other like a knot. In both cases the interface must decide what happens next, and that decision, usually implemented as a shuffle button, quietly determines whether the game feels fair, relaxing, challenging or rigged.\n\nThe dead end is not a rare pathology. Michiel de Bondt's solver study of Mahjong solitaire with peeking, meaning a solver allowed to see every tile including covered ones, found that 2.95 percent of ten million randomly dealt turtle boards cannot be cleared at all, even by perfect play [1]. Layout shape matters enormously in that study: some layouts were unsolvable in under one percent of random deals, others in a fifth or a third of them [1]. A solvable deal, moreover, is not a won game. Because each face appears four times, removing one pair rather than another pair of the same face can strand the remaining copies; the player makes dozens of such choices under partial information, since covered tiles are hidden. A board built to be solvable therefore still produces dead ends through ordinary, reasonable play, and a board dealt at random produces some dead ends that no play could have avoided. The shuffle rescue exists precisely at the intersection of these two failures: the deal's failure and the player's.\n\nYet the shuffle is usually designed as an afterthought, a button that permutes the remaining faces and hopes. Hope is not a policy. A naive shuffle of the remaining tiles can immediately produce another position with no free matching pair, forcing the player to shuffle again and wonder whether the game is broken. It can produce a position that has a move now but is provably unsolvable from that point onward, converting a visible dead end into an invisible one that will waste several more minutes before revealing itself. It can also be so generous, so unlimited and costless, that it dissolves the game: if every mistake can be shuffled away for free, tile choice stops mattering and the careful reading of stacks, which is the game's central pleasure, becomes decoration. Between those extremes lies a design space involving detection, timing, solvability preservation, limits, costs, the relationship between shuffle and undo, and the deliberate insertion of a guaranteed pair. This article maps that space.\n\nThree questions organise the analysis. First, detection: how should the game know, and when should it say, that no moves remain, given that a player may simply have overlooked a pair? Second, rescue quality: what should a shuffle guarantee, merely a legal move, a solvable remainder, or something in between, and what does each guarantee cost in computation and in player trust? Third, rescue economics: how many shuffles, at what price in score, stars, time or currency, and how does that price interact with undo, hints and restart, so that rescue supports the intended experience instead of replacing it? The answers depend on what the game is for. A meditative daily puzzle, a competitive score chase and a children's tile matcher can share identical tile rules while needing opposite rescue policies, a point consistent with the mechanics-dynamics-aesthetics view that identical mechanics produce different dynamics and different emotional responses depending on tuning [2].\n\nThe argument developed here is that shuffle rescue should be treated as a designed recovery system with four explicit commitments. The game should detect the no-moves state exactly and immediately, because the state is computable and hiding it only taxes the player's search. The rescue should preserve solvability whenever the remaining position permits it, ideally by constructing the shuffled remainder backwards from a known clearing order rather than by permuting and testing. The rescue should be priced, but priced in the currency the player already cares about in that mode, with the first rescue in a casual mode often free and later rescues escalating. Finally, undo and shuffle should be presented as different tools for different failures: undo repairs a recent, identifiable mistake, while shuffle abandons the current arrangement and should therefore be offered when undo would have to travel so far back that replaying is worse than rearranging. A guaranteed-pair insertion, in which the shuffle deliberately places one matching pair on two free positions, is the minimum viable rescue and should be the floor below which no shuffle is allowed to fall.\n\nThe contribution of this article is a new model of rescue quality. It offers a new approach that prices each guarantee separately. This is a design article, not a solver paper, and its numbers come from a transparent illustrative model stated in full in the Method section. The model follows a board through states defined by the number of tiles remaining and the number of free tiles, estimates the probability that a random arrangement of the remaining faces offers no free pair, and prices rescue policies against completion and frustration. The model is deliberately simple; its role is to make trade-offs comparable and to show which quantities a studio should measure in its own telemetry, not to claim universal constants for every layout. Where published results exist, notably de Bondt's unsolvability rates [1], they anchor the model; where they do not, parameters are labelled as assumptions and varied across scenarios.\n\nThe stakes are larger than one button. Casual puzzle games live or die on the feeling that failure was understandable and recoverable. Research on motivation in games, framed through self-determination theory, links sustained engagement to feelings of competence and autonomy [3]; a dead end that the player cannot diagnose attacks competence, and a rescue that feels arbitrary or extortionate attacks autonomy. Conversely, a rescue that arrives promptly, explains itself and visibly restores a playable board can convert the worst moment of a session into evidence that the game is on the player's side. Salen and Zimmerman's account of meaningful play, in which player action and system outcome are discernibly connected [4], gives the same warning from the design side: if shuffling sometimes rescues, sometimes re-kills and sometimes silently dooms, the connection between pressing the button and the outcome is not discernible. The button teaches distrust.\n\nThe article proceeds as follows. The Theoretical Background reviews the structure of the game, blocked cycles, solvability, uncertainty and frustration. The Method defines the state model, the rescue policies compared and the cost accounting. Development and Discussion works through detection, shuffle construction, guaranteed pairs, limits and pricing, undo versus shuffle, communication and fairness, and edge cases such as flowers and seasons, very small remainders and accessibility. The Conclusion states a concrete recommended policy for a casual mode and a stricter variant for scored play, together with the telemetry needed to tune both."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Mahjong solitaire, also sold as Shanghai or Taipei, is a single-player tile-removal game played with the 144 tiles of a mahjong set: three suits of nine ranks with four copies each, four winds, three dragons. The special flower and season tiles, which in most implementations match any tile of their own group rather than only an identical face. The layout is a fixed arrangement of positions in layers. A tile is free, or open, when no tile overlaps it from above and it can slide out to the left or the right without obstruction. A move removes two free tiles of the same face, or of the same special group. The player wins by removing all 72 pairs and loses, in the strict rules, when tiles remain but no two free tiles match. Everything interesting about rescue design follows from three structural facts: removal only ever frees tiles, choices among identical faces matter, and much of the board is hidden.\n\nThat removal is monotone deserves emphasis because it distinguishes Mahjong solitaire from games where a move can make things worse in an obvious way. Taking a pair off the board can never cover a tile that was free, never block a side that was open, and never reduce the set of free positions except by removing the two tiles taken. The danger is subtler: the two tiles removed might be the only accessible copies of a face whose other copies are needed to release tiles beneath them. The pair taken might be the wrong two of four copies, leaving the remaining two in a configuration where each sits on top of, or beside, a tile it needs. De Bondt formalises the extreme case as a blocked cycle, a set of tiles each of which blocks another member of the set, so that no member can be removed first [1]. The smallest blocked cycle is easy to picture: two stacks, the top of the first showing a bamboo that matches the buried tile of the second, the top of the second showing a circle matching the buried tile of the first. The two free tiles do not match, and each guards the other's partner. Real dead ends are usually larger, less legible versions of the same knot, distributed across the layout, which is why players experience them as sudden and unfair even when their own earlier choices created them.\n\nSolvability theory sharpens the fairness question. With peeking, deciding whether a Mahjong solitaire board can be cleared is NP-complete in general, and remains so even for highly restricted layouts of isolated three-tile stacks [1]. That result sounds alarming for a casual game, but its practical meaning is narrower: no algorithm guarantees a fast exact answer for every conceivable board, yet practical solvers with pruning handle ordinary 144-tile layouts quickly, as de Bondt's own scanning of ten million boards demonstrates [1]. For rescue design the important consequence is that checking whether a shuffled remainder is solvable is feasible but not free, and its cost grows with the number of tiles remaining and the complexity of the layout. A studio that promises a solvability-preserving shuffle must budget solver time, cache results, and decide what to do when the solver cannot settle a position within the time a player will tolerate staring at a spinner. The alternative, constructing the remainder so that a solution exists by construction, avoids the check entirely and is examined in the Discussion.\n\nUncertainty is the game's texture. Greg Costikyan's treatment of uncertainty in games distinguishes, among other forms, the uncertainty of hidden information and the uncertainty of outcomes the player cannot fully compute [5]. Mahjong solitaire contains both: covered tiles are literally unseen, and even the visible position resists complete calculation because the branching factor of pair choices is large. This uncertainty is pleasurable when it reads as mystery and corrosive when it reads as arbitrariness. Jesper Juul's account of games as rule-bound systems whose outcomes are valorised, with the player attached to some outcomes over others [6], helps locate the dead end emotionally: the player has invested effort toward the valued outcome of a cleared board. The dead end announces that the investment is void. The later the dead end, the larger the voided investment, which is why a no-moves message at twelve tiles remaining stings more than the same message at ninety-six, even though the early dead end is objectively the worse position.\n\nFrustration, then, is not proportional to difficulty but to sunk effort multiplied by perceived injustice. A dead end the player can narrate, for example remembering the moment they took the wrong pair of dragons, is tolerable and even instructive. A dead end with no visible cause, on a board that may never have been solvable, feels like the game cheating. Jesse Schell's lenses on fairness and on the player's sense that the game could have been won [7] point at the same requirement: the player must believe a winning line existed and that their decisions mattered. Rescue design is where that belief is either repaired or destroyed. A shuffle that visibly produces a fresh, playable arrangement repairs it; a shuffle that produces another dead board, or that is rationed so tightly the player must abandon a nearly finished layout, confirms the suspicion that the system is indifferent.\n\nThe mechanics-dynamics-aesthetics framework [2] gives a vocabulary for the tuning problem. The mechanics are the free-tile rule, pair removal, detection, shuffle construction and pricing. The dynamics that emerge include cautious stack-reading, hoarding of shuffles, speculative pair removal when a shuffle is known to be available, and abandonment at the dead-end screen. The aesthetics at stake are typically challenge and submission in the framework's terms, the pleasure of overcoming and the pleasure of a pastime that absorbs without demanding [2]. Most commercial Mahjong solitaire is sold on submission: a calm, completable ritual. For that aesthetic, a dead end is not a lesson but an interruption, and rescue should be swift and generous. For a challenge-oriented mode, the dead end is information and rescue is a scored resource. Neither is correct in the abstract; the error is shipping one policy while marketing the other experience, a mismatch Tracy Fullerton's playcentric design process would expect playtesting to expose [8].\n\nErnest Adams's fundamentals of game design emphasise that difficulty should be tuned to the intended audience and that failure should teach [9]. Applied here, the question is what a dead end teaches. If the layout was unsolvable from the deal, it teaches nothing except distrust, so deals should be solvable by construction in any mode that presents itself as fair. If the dead end came from a wrong choice among four copies, it can teach the value of checking where the other copies sit. Only if the interface helps the player see that, through undo, through a replay of recent moves, or through a hint that highlights the trapped pair. A bare shuffle teaches nothing; it merely continues. That may be exactly right for a relaxation product, but designers should choose it knowingly rather than by default.\n\nFinally, the interface literature matters because rescue is communicated through controls and messages. Donald Norman's principles of feedback, conceptual models and error recovery [10] translate directly: the player needs immediate feedback that no moves remain, a clear model of what shuffle will and will not preserve, and a recovery path whose cost is known before commitment. Accessibility research on digital games similarly warns that recovery mechanics are part of access, not an optional kindness [11]. A player with limited motor control who misclicks a pair, or a player with low vision who cannot scan 144 tiles for the last free pair, experiences detection and undo as the difference between playing and not playing. Rescue design is therefore simultaneously a probability problem, a solver problem, an economy problem and an interface problem, and the Method section builds a small model that keeps those four faces visible at once."
+    },
+    {
+      "title": "Method",
+      "text": "The model follows a single game on a 144-tile layout through a sequence of states. Each state is summarised by two numbers: k, the tiles remaining, which is always even and falls by two per move, and f, the number of free tiles in the current arrangement. The pair (k, f) is a deliberate compression. It discards which faces sit where, the layer structure and the history of choices, in exchange for quantities a designer can reason about and a studio can measure. Typical free-tile counts are assumed to decline as the board empties: f equals 26 at k equals 144, 24 at 120, 20 at 96, 16 at 72, 12 at 48, 10 at 36, 8 at 24 and 6 at 12. These are illustrative values for a turtle-like layout, stated so that every number below can be recomputed. A flatter layout would have larger f and a taller, narrower layout smaller f, and the sensitivity of the conclusions to f is part of the analysis.\n\nThe first quantity estimated is the probability that a random arrangement of the remaining faces offers no free matching pair. Suppose the free tiles' faces are treated as drawn from the remaining multiset. Two distinct free tiles match with probability approximately (c minus 1) divided by (k minus 1), where c is the effective number of copies per face among the remaining tiles. At the start c equals 4, but as pairs are removed many faces are reduced to two copies or eliminated, so the model uses c equals 2.6 as a mid-game average, giving a match probability of 1.6 divided by (k minus 1) for a given pair of free tiles. The number of free pairs is f times (f minus 1) divided by 2, so the expected number of matching free pairs, lambda, is that count multiplied by the match probability. Treating the count of matching pairs as approximately Poisson with mean lambda, the probability of no matching pair is exp of minus lambda. This is the classic birthday-problem style approximation [12] and it is used here as an approximation, not an identity: free tiles are not independent draws, special flower and season groups match more liberally. A position reached by play is not a random arrangement, because the player has been removing matching pairs and thereby selecting against some configurations. The approximation is best read as the risk a naive shuffle faces, since a shuffle really does produce something close to a random arrangement of the remaining faces over the remaining positions.\n\nThe second quantity is the solvability risk of a shuffled remainder. De Bondt's measured rate for a full random turtle deal is 2.95 percent unsolvable [1]. For a remainder of k tiles the model assumes an illustrative unsolvable probability q(k) equals 0.015 plus 1.2 divided by k, which gives 2.75 percent at k equals 96, 4.0 percent at 48, 6.5 percent at 24 and 11.5 percent at 12. The rising risk at small k reflects the blocked-cycle geometry: with few tiles left, a single cycle involving most of them is comparatively likely, and there is less slack elsewhere on the board to break it. These values are assumptions anchored at the full-board end by published measurement, and the Discussion tests how much they matter. A shuffle policy that permutes naively inherits q(k); a policy that constructs the remainder backwards from a clearing order has q equal to zero by construction; a policy that permutes and then solver-checks, retrying on failure, also approaches zero at the price of computation and latency.\n\nFour rescue policies are compared. Policy N, naive shuffle, permutes the remaining faces uniformly over the remaining positions, with no guarantee of a move or of solvability. Policy G, guaranteed pair, permutes but then swaps faces so that at least one matching pair occupies two free positions, guaranteeing an immediate move but not a solvable remainder. Policy S, solvable shuffle, constructs or verifies a remainder that is fully clearable from the shuffled state, which automatically guarantees a move unless the remainder is empty. Policy U, undo-first, offers no shuffle at all and instead rewinds moves, on the theory that the dead end was caused by a recent identifiable error. Each policy is evaluated on three outcomes: the probability that the player is immediately stuck again, the probability that the remainder is secretly unsolvable, and the expected number of rescue actions needed to reach a genuinely playable position. Costs are then layered on top: shuffle allowances of one, three or unlimited per game. Flat score costs; escalating score costs; and time penalties, against a reference score of 10,000 points for a cleared board and a reference move time of eight seconds.\n\nFrustration is modelled crudely but explicitly. Sunk effort at a dead end with k tiles remaining is the number of moves already made, (144 minus k) divided by 2, multiplied by eight seconds per move: about 3.2 minutes at k equals 96, 4.8 minutes at 72, 6.4 minutes at 48, 8.0 minutes at 24 and 8.8 minutes at 12. The model treats abandonment risk as rising with sunk effort and with the number of consecutive failed rescues, on the reasoning from the Theoretical Background that late, unexplained, unrepaired failure is the corrosive kind [7][3]. No precise abandonment coefficient is claimed; instead the analysis identifies policies whose failure modes concentrate exactly where sunk effort is highest, which is a qualitative conclusion robust to the coefficient chosen.\n\nUndo is modelled through branching. When several pairs are available, and especially when three or four copies of a face are free, the player chooses among alternatives of which perhaps one keeps the board clearable. If a dead end was caused d moves ago and each rewound move had roughly three plausible alternatives with one correct, then blindly undoing d moves and replaying differently succeeds with probability on the order of (2/3) to the power d if the player merely avoids repeating the same choice. This is 67 percent at d equals 1, 30 percent at d equals 3, 13 percent at d equals 5 and under 2 percent at d equals 10. Informed undo, where the interface shows what was trapped, does far better than blind undo, and that gap is itself a design lever. The comparison that matters is therefore not shuffle versus undo in the abstract, but shuffle versus the undo experience actually shipped.\n\nThe procedure has four steps. First, the analysis defines each state and its selection criteria. Second, the method compares the four rescue policies on identical states. Third, the review of published solver data supplies the source values. Fourth, the protocol records every assumption for later replacement by telemetry. Three limitations should be kept in view. First, the Poisson approximation and the q(k) curve are illustrative; a studio should replace them with solver-based measurement on its own layouts, which is straightforward offline computation. Second, the model treats the player as reaching dead ends at various k without modelling skill; skilled players reach later dead ends less often, and their frustration profile differs. Third, commercial considerations such as rewarded advertisements for extra shuffles are discussed as design choices with trust consequences, not modelled as revenue. Within those limits, the model is sufficient to rank policies and to expose which guarantees are cheap and which are expensive, which is the decision a design team actually faces."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "Detection comes first, because every rescue policy depends on knowing that rescue is needed. The no-moves state is exactly computable: enumerate the free tiles, group them by face or special group, and check whether any group has two or more members. That check is trivial beside the cost of rendering the board, so there is no engineering excuse for delay, and the design question is purely how and when to announce it. Three announcement styles appear in shipped games. The silent style says nothing and lets the player scan; it preserves the fiction that the player might still find a move. Since the game knows there is none, silence is a small deception that converts a system state into apparent player incompetence, as the player searches harder for a pair that does not exist. The delayed style waits some seconds, or waits for a hint request, before conceding; it softens the blow but still taxes search. The immediate style announces at once, typically with a banner and the rescue options. The model favours immediacy for a simple reason: search time spent on a provably dead board is pure frustration with no informational return, and it lands at the moment of maximum sunk effort. A player who has spent eight minutes reaching a twelve-tile dead end should not spend a ninth minute proving to themselves that the game already knows.\n\nImmediacy has one genuine cost, which is that it removes the player's chance to discover the dead end themselves and feel clever about diagnosing it. That cost is small and can be refunded by presentation: announce the state, but show why, for example by briefly highlighting the free tiles and the trapped partners beneath them, so the player sees the blocked cycle rather than merely being told about it. Norman's feedback principle [10] supports exactly this pairing of announcement with explanation. A related detection duty is the near-dead warning: when exactly one matching free pair exists, some games highlight it or count remaining moves in the interface. A moves-remaining counter, updated after every removal, is the most honest version. It teaches the player to notice scarcity before it becomes absence, and it makes the eventual zero feel like the end of a visible decline rather than a trapdoor. Designers who fear the counter makes the game feel mechanical can show it only when the count falls to two or fewer, preserving calm early and clarity late.\n\nThe naive shuffle, policy N, performs worse than intuition suggests. Under the model, a random rearrangement of the remaining faces has no free matching pair with probability about 4.1 percent at k equals 96, 6.7 percent at 72, 10.6 percent at 48, 14.3 percent at 24 and 11.3 percent at 12. In other words, roughly one naive shuffle in ten, in the region where dead ends actually happen, immediately re-creates the problem it was pressed to solve. The expected number of naive shuffles to obtain a single legal move is the reciprocal of the success probability, about 1.12 at k equals 48 and 1.17 at k equals 24, which sounds tolerable until it is read as a distribution: a noticeable minority of players will shuffle twice, a few three times. Each repetition reads as the game failing rather than the player. Worse, the naive shuffle also carries the secret-unsolvability risk q(k), 4.0 percent at k equals 48 rising to 11.5 percent at k equals 12, so a player can receive a shuffle that offers moves, play hopefully for minutes. Arrive at a second dead end that was guaranteed from the moment of rescue. Two dead ends in one game, the second manufactured by the rescue itself, is the single most trust-destroying sequence available to this genre, and policy N produces it at a rate no casual product should accept.\n\nPolicy G, the guaranteed pair, fixes the visible failure at almost no cost. After permuting, the game selects two free positions and ensures, by swapping faces with wherever the needed copies currently sit, that they hold a matching pair; if the permutation already offers a pair, nothing changes. The swap must respect the remaining multiset, which it does automatically since faces are only exchanged, and it must handle special groups, where any flower matches any flower, which makes the guarantee easier, not harder. The result is that the player always has at least one move after shuffling, and the interface can even pulse the guaranteed pair once, teaching the player that rescue worked. What policy G does not fix is secret unsolvability: q(k) is unchanged, because one guaranteed pair says nothing about the remaining k minus 2 tiles. At k equals 12, an 11.5 percent chance that the rescued remainder cannot be cleared is a heavy tax on the most emotionally loaded rescue of all, the near-victory rescue. Guaranteed pair insertion is therefore best understood as the floor: necessary, cheap, and insufficient on its own for small remainders.\n\nPolicy S, the solvable shuffle, removes both failures. There are two constructions. The verify-and-retry construction permutes, runs a solver on the remainder, and repeats until the solver confirms a clearing order. With q(k) at most about 11.5 percent in the model, the expected number of attempts is at most about 1.13, so retries are rare, but each attempt may require a solver run whose worst-case cost is the NP-completeness worry from the Theoretical Background [1]. In practice, practical solvers with pruning settle ordinary remainders quickly, and the remainder after a dead end is smaller than a full board, which helps. Still, a hard latency budget is needed, with a fallback to policy G if the budget expires, so the player never waits on a spinner for a rescue. The construct-backwards method avoids solving altogether: take the remaining positions, repeatedly pick two positions that are free in the current sub-layout, assign them a matching pair of faces drawn from the remaining multiset, and remove those positions, continuing until none remain. Reading the assignment forwards gives a legal clearing order, so the shuffled remainder is solvable by construction, the same reverse-dealing trick used to generate fair initial boards. The one failure mode is the reverse process itself getting stuck, when the last two positions are stacked so only one is free. That attempt is discarded and restarted, and because each attempt is just a sequence of random free-position choices, restarts are cheap. Reverse construction also lets the designer control difficulty after rescue, for example by biasing which faces are assigned early in the clearing order, although such control should be used sparingly and disclosed in spirit if not in detail.\n\nA subtlety of policy S deserves attention because players can feel it even if they cannot name it. A solvable shuffle does not guarantee that the player will find the solution; it guarantees that one exists. The player may still dead-end again through their own choices, and the game must then rescue again or end. That is fair, and it preserves the game's integrity: rescue restores possibility, not victory. But the interface should not oversell. A message such as 'shuffled: this board can be cleared' makes a promise the design can keep and, repeated over sessions, teaches the player that dead ends after a shuffle are theirs to learn from, which is precisely the competence signal that motivation research values [3]. Conversely, if the game silently uses policy N while its store page implies fairness, the first secretly doomed rescue breaks a promise the player inferred. Schell's fairness lens [7] is unforgiving here: perceived fairness is the fairness that counts.\n\nPricing and limits decide how rescue feels economically. Consider a reference cleared-board score of 10,000. A flat shuffle cost of 250 points is 2.5 percent of a perfect score, noticeable but not ruinous. 500 points is 5 percent; an escalating schedule of 0, 250, 500 and 1,000 for successive shuffles in one game totals 1,750 points, 17.5 percent, for a player who needed four rescues. This separates a rescued clear from a clean clear on any leaderboard while still letting the casual player finish. Time penalties behave differently: adding sixty seconds to a timed run punishes exactly the players who were already struggling, and interacts badly with the sunk-effort profile, whereas score costs are paid from a number the struggling player may not care about. Star systems translate the same idea coarsely: a clear with no shuffle earns three stars, with one shuffle two stars, with more than one a single star, which communicates the price before the player commits and keeps the currency inside the game's own fiction. Hard limits, such as one shuffle per game, create the hoarding dynamic familiar from consumables in other genres: players refuse to spend the shuffle on a mid-game dead end for fear of a later one. Instead abandon or restart, so the limit destroys the very completions it was meant to make meaningful. If a limit exists, three is a kinder floor than one, and the interface must show the remaining count at all times, since a limit discovered at the moment of need feels like an ambush rather than a rule [9][10].\n\nWhether the first shuffle should be free depends on the mode's promise. In a relaxation mode, yes: the first dead end is statistically likely to contain some component of deal unfairness or hidden-information bad luck, and charging for it taxes the player for the game's own uncertainty [5]. In a scored or daily-challenge mode where all players face the same board, a free shuffle destroys comparability unless every competitor receives the same allowance and the score records its use. There, pricing every shuffle, including the first, is the fair option, and the leaderboard should ideally separate clean clears from rescued ones. Monetised shuffles, bought with currency or earned by watching an advertisement, sit on the same spectrum but carry an extra trust burden: the player must not suspect that dead ends are manufactured to sell rescues. That suspicion is rational if deals are randomly dealt with a known unsolvable fraction [1] and rescues are sold. The antidote is solvable-by-construction deals, a free first rescue, and a shuffle that is guaranteed solvable, so that what is sold is convenience rather than escape from a rigged position. A studio unwilling to provide those assurances should not sell the rescue.\n\nUndo and shuffle solve different failures and should be offered as a pair, with the interface recommending between them. Undo is superior when the fatal choice was recent and identifiable: the player took the wrong two of four dragons three moves ago, remembers doing it, and can repair the position while keeping everything learned about the board. The branching model shows blind undo decaying fast, from 67 percent success at one move back to 13 percent at five and under 2 percent at ten. Informed undo is a different tool: if the dead-end screen shows the trapped pair and offers 'undo to before this pair was split', the player is not searching blindly but executing a diagnosed repair. Shuffle is superior when the cause is old, diffuse or in the deal itself, when the player is tired, or when the remainder is small and replaying twenty moves to fix a knot is worse than rearranging twelve tiles. A practical rule is to recommend undo when the solver, or a simple history analysis, can identify a recent move whose reversal restores a solvable position, and to recommend shuffle otherwise. Where no solver is available, recommend undo for dead ends above half the board, where replay is cheap relative to progress, and shuffle below a quarter of the board, where sunk effort dominates. Both options should remain visible regardless of the recommendation, because autonomy matters [3] and because the player may know something the heuristic does not, such as that they are playing for relaxation and never want to replay anything.\n\nRestart is the third option and should be framed honestly. Restarting the same layout with the same deal is a learning tool; restarting with a fresh deal is abandonment with a friendly name. At a late dead end, offering 'new game' as the largest, brightest button while shuffle and undo sit small beneath it steers the player toward discarding eight minutes of progress, which serves session metrics perhaps but not the player. The ethical ordering is rescue first, restart last, with the costs of each stated in the same visual weight. This is a small instance of a general principle in Adams and Fullerton: the interface's emphasis is part of the design, not decoration after it [8][9].\n\nEdge cases test whether the policy is real. Flowers and seasons, matching within their group, make free pairs more likely and guaranteed-pair insertion easier, but they also create a trap: a shuffle that guarantees a flower pair may consume the two flowers that were the only release for tiles beneath them. Construction should treat special groups with the same solvability care as ordinary faces. Very small remainders, k equals 8 or below, are where q(k) is highest and where a naive shuffle is most likely to produce an immediate re-dead-end, about 42 percent in the two-copies-only version of the model at k equals 8 with four free tiles. For these, policy S is not a luxury but the only defensible rescue, and some games reasonably offer a direct 'finish the board' courtesy when four tiles remain in a blocked cycle, since no skill remains to test. Accessibility cuts across all of it: detection announcements must be available to screen readers, the guaranteed pair must not be signalled by colour alone, shuffle and undo targets must be large, and misclick undo must be free and unlimited because it repairs input error rather than game state [11]. A rescue system that charges a player with tremor for undoing a misclick has confused its economies.\n\nTelemetry closes the loop. The quantities to log are the distribution of k at dead end, the fraction of games reaching a dead end, rescue choice and count, post-rescue completion rate, time from dead-end announcement to next move, and abandonment at the dead-end screen by k. Post-rescue completion is the headline metric: under policy S it should approach the completion rate of fresh boards at the same k, while under policy N it will sit visibly below, by roughly q(k) plus the re-dead-end rate. If abandonment concentrates at small k despite solvable rescue, the problem is presentation or pricing, not probability, and the fix is a free late rescue or a warmer message, not a better shuffle. Yannakakis and Togelius's survey of artificial intelligence in games supports this measurement-first stance: player modelling and procedural generation earn their keep when they are evaluated against experienced outcomes rather than assumed ones [12]. The model's role is to tell the team which of these numbers should move when a policy changes, so that a change that fails to move them is recognised as cosmetic."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The dead end in Mahjong solitaire is not an accident to be apologised for but a designed moment to be engineered. It arises from blocked cycles that ordinary play can create, from hidden information that makes some choices guesses, and, in randomly dealt games, from boards that were never clearable at all, about 2.95 percent of turtle deals in de Bondt's ten-million-board measurement [1]. Because the causes differ, the rescue must differ: undo for the recent identifiable mistake, shuffle for the old, diffuse or dealt-in failure, restart only as an honestly labelled last resort. A game that offers only one of these, or offers them without guidance, forces every failure into the same shape.\n\nThe quantitative core of the article is that naive shuffling is not good enough. Under the stated illustrative model, a naive shuffle of the remaining faces immediately offers no free pair in roughly 7 to 14 percent of cases across the states where dead ends occur. Secretly leaves an unsolvable remainder in about 4 percent of cases at 48 tiles remaining, rising to about 11.5 percent at 12 tiles. Guaranteed-pair insertion eliminates the first failure for the price of a face swap and should be universal. Solvable shuffling, whether by solver verification with a latency budget or by reverse construction from a clearing order, eliminates the second failure as well, and is the only policy whose rescue never manufactures the next dead end. Its cost is engineering effort, not player experience, and that trade is the right way round for a genre sold on calm completion.\n\nThe recommended casual policy is therefore concrete. Deal boards that are solvable by construction. Detect the no-moves state exactly and announce it immediately, showing the trapped tiles and a moves-remaining counter that appears when two or fewer moves remain. Offer undo and shuffle side by side, recommending undo when a recent reversal restores solvability and shuffle otherwise, with misclick undo always free. Make the first shuffle free, subsequent shuffles escalate in score cost, for example 250, 500 and 1,000 points against a 10,000-point reference clear, with no hard limit below three and the remaining allowance always visible. Guarantee that every shuffle is solvable and contains at least one free pair, and say so in the interface. For scored and daily modes, keep the same guarantees but price every shuffle from the first, record rescues in the score, and separate clean from rescued clears where rankings are shown. If shuffles are sold, the solvable deal, the free first rescue and the solvable shuffle are the minimum assurances that keep the sale honest.\n\nSeveral extensions follow naturally. Solver-based measurement on a studio's own layouts can replace the illustrative lambda and q(k) curves with exact rates per layout, and layouts whose dead-end profile is hostile can be retired or given more generous rescue. Difficulty-aware rescue, in which the shuffled remainder's clearing order is biased to be easier or harder, should be explored cautiously and disclosed, since invisible difficulty manipulation corrodes the same trust this article has been concerned with. Player modelling could adapt the recommendation between undo and shuffle to observed behaviour, offering replay to learners and rearrangement to relaxers [12]. Cross-game comparison would also be valuable: tile-matching games, solitaire card games and match-three games all face dead ends, and the principles here, exact detection, guaranteed recovery, solvability preservation and honest pricing, plausibly transfer, but the probabilities and the emotional weights differ enough that transfer should be tested rather than assumed.\n\nWhat should not survive contact with this analysis is the shuffle button as an unexamined afterthought. It is the moment where the game's promises about fairness, competence and calm are either kept or broken, in front of a player who has just invested minutes and received a refusal. Salen and Zimmerman's meaningful play [4], Schell's fairness [7], Costikyan's uncertainty [5] and the motivation literature [3] all converge on the same instruction: make the connection between the player's action and the system's response discernible, and make recovery a designed path rather than a coin toss. A Mahjong solitaire game that detects honestly, rescues solvably and prices transparently does not merely reduce frustration. It teaches the player that the board, however knotted, is a puzzle that respects them, and that lesson is what brings them back for the next layout.\n\nA final practical note concerns implementation order. Detection is the cheapest commitment. It needs only the free-tile enumeration the game already performs. The moves-remaining counter reuses that same enumeration. Guaranteed-pair insertion comes next. It is a small swap after any permutation. Solvable construction follows. Reverse dealing can serve both the initial board and every rescue. Pricing and presentation come last. They should be tuned with telemetry, not guessed. Each step is independently shippable. Each step also removes a named failure mode. That sequence matters for small teams. It turns an abstract fairness promise into a backlog. It also gives players visible improvement at every release. The contribution claimed here is therefore practical as well as analytical. The new framework separates detection, guarantee and price. Studios can adopt it in parts. They can also measure which part changed player behaviour."
+    }
+  ],
+  "slug": "mahjong-solitaire-shuffle-rescue-dead-end-design",
+  "tables": [
+    {
+      "caption": "Naive-shuffle failure risk and sunk effort by tiles remaining k and free tiles f, illustrative model",
+      "rows": [
+        [
+          "Tiles remaining k",
+          "Free tiles f",
+          "Expected free pairs lambda",
+          "No-move after shuffle %",
+          "Secretly unsolvable %",
+          "Sunk effort (min)"
+        ],
+        [
+          144,
+          26,
+          3.64,
+          2.6,
+          2.95,
+          0
+        ],
+        [
+          120,
+          24,
+          3.71,
+          2.4,
+          2.5,
+          1.6
+        ],
+        [
+          96,
+          20,
+          3.2,
+          4.1,
+          2.75,
+          3.2
+        ],
+        [
+          72,
+          16,
+          2.7,
+          6.7,
+          3.17,
+          4.8
+        ],
+        [
+          48,
+          12,
+          2.25,
+          10.6,
+          4,
+          6.4
+        ],
+        [
+          36,
+          10,
+          2.06,
+          12.8,
+          4.83,
+          7.2
+        ],
+        [
+          24,
+          8,
+          1.95,
+          14.3,
+          6.5,
+          8
+        ],
+        [
+          12,
+          6,
+          2.18,
+          11.3,
+          11.5,
+          8.8
+        ]
+      ],
+      "source": "Author's illustrative scenario model; parameters stated in the Method section, full-board unsolvability anchored by de Bondt [1]."
+    },
+    {
+      "caption": "Rescue policies compared at 48 and 12 tiles remaining",
+      "rows": [
+        [
+          "Policy",
+          "Immediate move guaranteed",
+          "Solvable remainder guaranteed",
+          "Failure at k=48 %",
+          "Failure at k=12 %",
+          "Main cost"
+        ],
+        [
+          "N: naive shuffle",
+          "No",
+          "No",
+          14.2,
+          21.5,
+          "Repeated and secret dead ends"
+        ],
+        [
+          "G: guaranteed pair",
+          "Yes",
+          "No",
+          4,
+          11.5,
+          "Secret unsolvable remainder"
+        ],
+        [
+          "S: solvable shuffle",
+          "Yes",
+          "Yes",
+          0,
+          0,
+          "Solver or reverse construction"
+        ],
+        [
+          "U: undo only",
+          "No",
+          "No",
+          87,
+          98,
+          "Blind search beyond a few moves"
+        ]
+      ],
+      "source": "Author's illustrative scenario model; failure combines no-move and secretly unsolvable outcomes, undo failure assumes rewinding five moves at k=48 and ten at k=12."
+    }
+  ],
+  "title": "Shuffle rescue and dead-end recovery in Mahjong solitaire: guaranteeing a way out"
+}

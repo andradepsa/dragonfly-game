@@ -1,0 +1,252 @@
+{
+  "abstract": "Objective: This article examines hint systems for Mahjong solitaire tile-pair removal, asking what a hint should reveal, which pair it should recommend, what it should cost, and how it can teach rather than create dependency. Method: A transparent scenario model follows a standard 144-tile board through opening, middle and endgame phases, counting free tiles and available matching pairs, modelling visual search time, ranking candidate removals as safe, neutral or risky by their immediate consequences, and comparing free, penalised and cooldown-limited hint pricing, with accessibility and adaptive-hint policies treated as design requirements. Result: Search constitutes most of play, so unlimited full-pair highlighting removes most of the game, while graduated hints, from free-tile shading and an available-pairs counter through single-tile to full-pair revelation, preserve thinking at each level of failure. Ranked recommendations with a stated reason avoid misleading the player toward risky removals, a penalty near 15 seconds per full hint makes hinting every pair unprofitable while keeping genuine rescue cheap, and explanatory hints are hypothesised to reduce later hint need whereas pointing-only hints risk dependency. Conclusion: The contribution of this article is a new framework for graduated, ranked hints; hint quality, legible pricing, honest dead-end announcement and accessibility without stigma matter more than hint quantity; a small team can implement the proposed specification and test it through rung use, completion and dependency measures.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Mahjong solitaire hint systems and free-tile design"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative scenario model of free tiles, available pairs, visual search time, hint ranking and hint pricing in Mahjong solitaire, analysed learning, dependency and accessibility implications, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Mahjong solitaire hint design is discussed through general design patterns and published research.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Visual search time T = 0.6 + 0.22 x F / D seconds, where F is free tiles and D is face distinctiveness. Opening F = 30, D = 1.0: T = 0.6 + 6.6 = 7.2 s. Late middle F = 16, D = 1.0: T = 0.6 + 3.52 = 4.12 s. Distinctive honours F = 30, D = 1.4: T = 0.6 + 4.71 = 5.31 s.",
+    "Search share of a full clear: 72 removals at an average 5 s search = 360 s = 6 minutes. In a 10-minute game that is 360 / 600 = 60 percent of play spent searching, so a free highlight that cuts search below 1 s per removal removes roughly 72 x 4 = 288 s of the core activity.",
+    "Hint penalty arithmetic: at 15 s added per full-pair hint, hinting all 72 pairs adds 72 x 15 = 1080 s = 18 minutes, worse than searching. Three rescue hints add 3 x 15 = 45 s. Graduated prices 2, 5, 10 and 15 s for shading, count, one tile and both tiles keep small help cheap.",
+    "Cooldown supply: 3 full hints at start plus 1 regenerated every 90 s over a 600 s game gives 3 + 600 / 90 = 3 + 6.67, about 9 full hints if the player waits for regeneration, enough for stuck points but far below 72 removals, so hint-every-move play is blocked by waiting.",
+    "Ranking score R = 2 x (free tiles after - free tiles before) + 3 x (available pairs after) - 8 if available pairs after = 0, else 0. Circles example: free +1, pairs after 4: R = 2 + 12 = 14. Bamboo example: free -2, pairs after 1: R = -4 + 3 = -1. The safe opening move ranks far above the risky move.",
+    "Learning decay: hint requests per board H(n) = H0 x exp(-k x n) over n sessions. Pointing-only hints, H0 = 6, k = 0.03: after 20 sessions H = 6 x exp(-0.6) = 3.29. Explanatory hints, k = 0.10: H = 6 x exp(-2) = 0.81. The hypothesis to test is that explanation produces faster independence.",
+    "Dependency indicator: removals within 2 s of a hint divided by total removals. A player hinting 10 of 72 removals and acting immediately each time scores 10 / 72 = 13.9 percent. Rising values across sessions signal dependency; falling values with stable completion signal learning."
+  ],
+  "keywords": [
+    "Mahjong solitaire",
+    "hint systems",
+    "free tiles",
+    "visual search",
+    "game accessibility",
+    "adaptive hints"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:25:00Z",
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Fullerton, T.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "Game Design Workshop: A Playcentric Approach to Creating Innovative Games",
+      "url": "https://www.crcpress.com/Game-Design-Workshop-A-Playcentric-Approach-to-Creating-Innovative-Games/Fullerton/p/book/9781138098770",
+      "year": 2019
+    },
+    {
+      "authors": "Cairns, P.; Power, C.; Barlet, M.; Haynes, G.",
+      "database": "sage journals",
+      "source": "Games and Culture",
+      "source_site": "journals.sagepub.com",
+      "title": "Enabled players: the value of accessible digital games",
+      "url": "https://doi.org/10.1177/1555412019893877",
+      "year": 2021
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "url": "https://mitpress.mit.edu/9780262516518/half-real/",
+      "year": 2005
+    },
+    {
+      "authors": "Costikyan, G.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Uncertainty in Games",
+      "url": "https://mitpress.mit.edu/9780262018962/uncertainty-in-games/",
+      "year": 2013
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A formal approach to game design and game research",
+      "url": "https://www.aaai.org/Library/Workshops/2004/ws04-04-001.php",
+      "year": 2004
+    },
+    {
+      "authors": "Treisman, A. M.; Gelade, G.",
+      "database": "apa",
+      "source": "Cognitive Psychology",
+      "source_site": "doi.org",
+      "title": "A feature-integration theory of attention",
+      "url": "https://doi.org/10.1016/0010-0285(80)90005-5",
+      "year": 1980
+    },
+    {
+      "authors": "Sweller, J.",
+      "database": "springer",
+      "source": "Educational Psychology Review",
+      "source_site": "link.springer.com",
+      "title": "Cognitive load during problem solving: effects on learning",
+      "url": "https://doi.org/10.1007/BF00019565",
+      "year": 1988
+    },
+    {
+      "authors": "Csikszentmihalyi, M.",
+      "database": "harper",
+      "source": "Harper and Row",
+      "source_site": "harpercollins.com",
+      "title": "Flow: The Psychology of Optimal Experience",
+      "url": "https://www.harpercollins.com/products/flow-mihaly-csikszentmihalyi",
+      "year": 1990
+    },
+    {
+      "authors": "Ryan, R. M.; Rigby, C. S.; Przybylski, A.",
+      "database": "springer",
+      "source": "Motivation and Emotion",
+      "source_site": "link.springer.com",
+      "title": "The motivational pull of video games: a self-determination theory approach",
+      "url": "https://doi.org/10.1007/s11031-006-9051-8",
+      "year": 2006
+    },
+    {
+      "authors": "FIDE",
+      "database": "fide",
+      "source": "FIDE Handbook",
+      "source_site": "handbook.fide.com",
+      "title": "FIDE Laws of Chess",
+      "url": "https://handbook.fide.com/chapter/E012023",
+      "year": 2023
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Mahjong solitaire, also sold as Shanghai or Taipei in older computer implementations, is a tile-pair removal game played on a stacked layout, most often the familiar turtle of 144 tiles. Two tiles may be removed only when they match in face, or belong to a matching flower or season group, and when each tile is free: not covered by another tile and not blocked on both its left and right sides. The rule is short enough to explain in one sentence, yet the play it produces is a sustained exercise in visual search, memory, planning and risk judgement. A board that looks generous at the start, with many exposed edges, can narrow to a single legal pair, and a careless removal early can bury the only copy of a face needed later. The hint system sits exactly on that tension. It can rescue a stuck player, teach a beginner what free means, and make the game usable for someone whose vision or attention makes scanning 144 patterned tiles punishing. It can also quietly play the game for the player, converting a puzzle of noticing into a sequence of highlighted clicks.\n\nThis article examines hint design for Mahjong solitaire as a design problem in its own right, rather than as a generic help button copied from other casual games. The central questions are concrete. What should a hint highlight: one pair, every free matching pair, only the free tiles, or a ranked suggestion with a reason? How should the system distinguish a safe removal, which opens new tiles and preserves alternatives, from a risky removal that consumes a scarce face or closes a corridor? Should hints be free, limited in number, charged against score or time, or placed on a cooldown? How do those choices affect learning, so that a player who uses hints in week one needs them less in week four, instead of becoming dependent on the highlight? And how should hints adapt to skill and to accessibility needs without turning adaptation into surveillance or into a patronising difficulty label?\n\nThe stakes are larger than one tile game because Mahjong solitaire is a durable format across desktop, web and mobile, often played daily by older players and by people who do not identify as gamers. For that audience, a hint is frequently the difference between finishing a relaxing board and abandoning it in frustration, while an over-eager hint that flashes the answer before the player has looked removes the small pleasure of spotting the pair oneself. Game design theory treats such tensions between rule, challenge and experience as the core material of design [1][2]. A hint changes the rules in effect, because it changes the information available, and it changes the challenge, because search is most of the challenge. Designing it well therefore requires the same care as designing the layout itself, including playtesting with the players who will actually use it [3].\n\nA useful starting distinction is between three kinds of not-knowing. First, a player may not know the rule: a tile looks exposed but is blocked on both sides, or a flower matches another flower with a different picture. Second, a player may know the rule but fail to find a pair that exists, because the two tiles are far apart, partially occluded in the drawing, or similar to neighbouring faces. Third, a player may find several pairs but not know which removal is wise, because one choice strands a tile whose mate is buried. These are different failures and they deserve different hints. A rule hint can shade every free tile. A search hint can pulse one matching pair. A strategy hint must evaluate consequences, for example by warning that removing a particular pair leaves no free copy of a face whose remaining copies are covered. Collapsing all three into a single button that always highlights one arbitrary pair is simple to build and often poor to play.\n\nThe article develops that argument through a transparent illustrative model. The model follows a standard 144-tile board through its life: how many tiles are free, how many free matching pairs are typically available, how long visual search plausibly takes as the free set grows, and how the value of a hint changes when the number of available pairs is large, small or zero. It then ranks candidate removals by their immediate effect on the board, pricing hint use through score penalties, limited counts and cooldowns, and modelling learning as a declining need for search hints when hints explain rather than merely point. The numbers are scenario calculations with stated inputs, not measurements from a commercial product, and they are intended to make trade-offs visible enough for a designer to argue with.\n\nThree claims organise the discussion. First, hint quality matters more than hint quantity: highlighting a safe pair, or explaining why a pair is risky, teaches and preserves the puzzle, whereas highlighting the first pair found by a solver can actively mislead. Second, the price of a hint should be legible and proportionate, paid in a currency the player understands, such as seconds added, points deducted or a short wait, and it should never be paid in confusion about whether the board is still solvable. Third, accessibility is not a separate mode bolted onto the hint button; free-tile shading, high-contrast outlines, non-colour cues, scalable tiles and hints that can be requested without time pressure are part of the same system, consistent with the wider case that accessible design expands who can play at all [4].\n\nThe structure follows the argument. The theoretical background connects tile removal to visual search, working memory, cognitive load, flow and self-determination, and to the formal analysis of games as systems of rules and uncertainty [1][5][6]. The method section defines the board model, the free-pair counts, the search-time equation, the safety ranking and the hint-pricing scenarios. The development and discussion section works through hint types, ranking, costs and cooldowns, learning versus dependency, accessibility and adaptive hints, with tables and worked examples. The conclusion returns to practical recommendations that a small team could implement and test without a large analytics operation.\n\nOne boundary should be stated at the outset. This article is about hints inside a single-player puzzle, not about monetised hint economies in which a player pays money or watches advertising to reveal a pair. Those economies exist and they raise separate questions about pressure and fairness. Here the design goal is assumed to be a satisfying, finishable, learnable game, in which any hint cost exists to protect the puzzle and the player's sense of achievement, not to manufacture frustration that can be sold back. That assumption matters because many apparently technical choices, such as whether a hint button pulses when the player pauses, look different depending on whether the designer wants the player to think a little longer or wants the player to feel stuck enough to pay."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Mahjong solitaire is a useful case for the MDA distinction between mechanics, dynamics and aesthetics [7]. The mechanics are tile matching and the free-tile rule. The dynamics that emerge are scanning, shortlisting, sequencing and occasionally discovering that the board has quietly become unwinnable. The aesthetics are calm concentration, the tactile pleasure of clearing a stack layer by layer, and the small triumph of opening a buried centre. A hint system operates on all three levels. Mechanically it reveals information. Dynamically it changes how long a player searches before acting and which pair is chosen among several. Aesthetically it can feel like a kind teacher, a nagging assistant, or a cheat that empties the triumph. Designers who treat the hint as a user-interface detail miss that it is a mechanic with aesthetic consequences, a point consistent with formal approaches to game design [1][7].\n\nVisual search research explains why finding a pair is effortful even when the player knows exactly what to look for. In a layout of 144 tiles, only a subset is free, but the eye must still reject covered tiles, blocked tiles and free tiles whose mate is not free. Faces differ in how distinctive they are: a red dragon or a flower stands out, while bamboo and character suits contain many similar configurations of strokes and dots that require foveal inspection. Classic feature-integration theory holds that some features pop out pre-attentively while conjunctions of features require serial attention [8]. A Mahjong face is a conjunction of suit, rank and drawing style, so search is partly serial, and the time to find a pair grows with the number of candidates that must be checked. Highlighting works precisely because it converts a serial search into pop-out, which is why it feels so relieving and why it removes so much of the game.\n\nWorking memory imposes a second limit. A competent player does not merely find one pair; she holds a shortlist. There are two free 7-bamboo, one free east wind whose mate is under the central stack, and a pair of circles that would open the left flank. Holding that shortlist while scanning for further options loads working memory, and cognitive load theory predicts that extraneous load, such as deciphering a cluttered tile drawing or remembering which tiles were already checked, competes with the intrinsic load of planning removals [9]. A hint that lists all free matching pairs externalises the shortlist and can free capacity for planning, which is pedagogically attractive. A hint that highlights only one pair externalises search but not planning. A hint that also ranks pairs by consequence externalises planning as well, at which point the player is approving the system's plan rather than forming her own.\n\nFlow theory frames the timing question. A player in flow is matched between challenge and skill, neither bored nor anxious [10]. In Mahjong solitaire the challenge oscillates within a single board: early removals are abundant and easy, the middle requires sequencing, and the endgame may hinge on one buried tile. A hint offered too early, for example automatically after five seconds without a move, interrupts flow for a player who was thinking productively. A hint withheld too long leaves a player in anxious scanning that no longer teaches anything, because she has already checked the free tiles twice. The design problem is therefore not whether hints are good or bad, but where the threshold lies for a given player, and whether the player controls crossing it. Player-initiated hints preserve autonomy in a way automatic hints do not, which matters for motivation as well as for flow [11].\n\nSelf-determination theory adds that competence, autonomy and relatedness support intrinsic motivation, and that feedback which makes a player feel capable sustains play [11]. A well-judged hint supports competence by showing a move the player can then understand, and it can support autonomy if the player chooses when to ask and how much to be told. A hint that is forced, or that visibly docks score in a shaming way, undermines both. This is one reason graduated hints are attractive: first shade the free tiles, then indicate the suit of an available pair, then highlight one tile, then both. Each step gives the player a chance to complete the search herself, so the final reveal, when it comes, confirms effort rather than replacing it. The same graduation is familiar from puzzle design generally, where the best hint is the smallest one that unblocks [2][3].\n\nUncertainty in Mahjong solitaire is of a particular kind. There is no dice roll and no hidden opponent; the layout is fully visible in principle, but its consequences are hard to compute, and some layouts are not solvable from the start or become unsolvable after a wrong removal. Costikyan's account of uncertainty as a source of engagement helps separate productive uncertainty, such as not yet knowing which pair to take, from unproductive uncertainty, such as not knowing whether any pair exists at all [6]. A hint that answers the second question, by stating that three pairs are available or that no pair remains, removes unproductive uncertainty while preserving the productive kind. Indeed, a simple counter of available pairs, without locations, is one of the most elegant hints in the genre: it tells the player that searching is worthwhile, or that shuffling or undoing is the honest next step, without pointing at the answer.\n\nThe solvability question deserves emphasis because it distinguishes Mahjong solitaire from many matching games. A board can reach a dead end with tiles remaining and no free matching pair, through no obvious mistake by the player. If the game stays silent, the player may scan for minutes for a pair that does not exist, and blame her own eyes. Detecting the dead end and saying so is not a hint so much as basic honesty, comparable to a chess program announcing checkmate rather than waiting for the player to notice [12]. Similarly, if a layout is generated rather than hand-designed, the generator should guarantee a solution or disclose that it does not, because a hint system cannot rescue a board that was never winnable. Juul's discussion of rules and fictional worlds is relevant here in a modest way: players accept the fiction of the tiles, but they expect the underlying rule system to be fair and legible [5].\n\nAccessibility research and standards widen the frame further. The Web Content Accessibility Guidelines require, among other things, sufficient contrast, information not conveyed by colour alone, and targets large enough to operate [4]. Translated to a tile board, that means a highlighted pair should differ by outline, motion or icon as well as hue; free tiles should be distinguishable without relying on a subtle shadow; and tiles on a phone screen must remain tappable when the layout is at its widest. Cairns and colleagues argue that accessible games are not a charitable extra but a recognition of who players already are [4]. In Mahjong solitaire, whose audience skews older, large tiles, zoom, a pause-friendly design with no timer pressure, and hints that can be used without penalty stigma are core quality, not a special mode.\n\nFinally, the literature on game artificial intelligence and procedural generation supplies the solver perspective [7]. A solver can enumerate free pairs, test whether a removal keeps the board solvable, and search ahead for sequences. That capability is exactly what a good hint needs, and exactly what can ruin the game if exposed raw. The design task is to distil solver knowledge into human-sized guidance: not the full solution path, but a judgement such as this pair is safe, that pair is the only move, or taking these circles now will strand the last free dragon. Yannakakis and Togelius describe AI in games as serving experience as well as opposition [7]; a hint engine is AI in the service of the player's experience, and it should be judged by whether the player becomes more capable, not by whether the solver is optimal."
+    },
+    {
+      "title": "Method",
+      "text": "The method is an illustrative scenario model with stated parameters, built to compare hint designs on a common board rather than to report measurements from a named product. The reference board is the standard 144-tile turtle layout with four copies of each suited and honour face and matching groups for flowers and seasons, giving 72 pair removals in a complete clear. A tile is free when no tile covers it and at least one of its left or right sides is unblocked. At any moment the board state is summarised by three counts: tiles remaining, free tiles, and available pairs, meaning distinct faces or groups with at least two free copies, counting multiplicity where three or four copies are free. These counts are the minimum a hint system itself must compute, so modelling them mirrors the implementation.\n\nBoard life is divided into four phases for scenario purposes. In the opening, roughly 144 to 110 tiles remain, free tiles number about 28 to 34, and available pairs are plentiful, typically 6 to 10. In the early middle, 110 to 70 tiles remain, free tiles about 24 to 30, and available pairs about 4 to 7. In the late middle, 70 to 30 tiles remain, free tiles about 16 to 24, and available pairs about 2 to 5, with sequencing beginning to matter because some faces have only two copies left and one may be buried. In the endgame, fewer than 30 tiles remain, free tiles about 8 to 16, and available pairs 0 to 3, where a single wrong removal can strand the board. These ranges are plausible design assumptions for a turtle layout, stated so that a reader with telemetry from a real product can substitute measured values and rerun the arithmetic.\n\nVisual search time is modelled as a base orientation cost plus a per-candidate inspection cost applied to the free tiles, reduced when a pair is distinctive. The equation used is T = 0.6 + 0.22 x F / D, where T is seconds to find one available pair, F is the number of free tiles, and D is a distinctiveness factor between 0.7 for similar suited faces and 1.4 for honours and flowers. With F = 30 and D = 1.0, T = 0.6 + 6.6 = 7.2 seconds. With F = 16, T = 0.6 + 3.52 = 4.12 seconds. A full clear of 72 removals at an average of 5 seconds of search each is 360 seconds of search inside a game that may last eight to fifteen minutes, which matches the felt experience that looking is most of the play. A highlight hint collapses T to roughly the time to move a finger or cursor, under a second, which quantifies how much game a free unlimited hint removes.\n\nHint quality is modelled by classifying each available pair by its immediate consequence. A removal is opening if it increases the number of free tiles or exposes a previously covered tile. It is neutral if the free count and available pairs stay broadly unchanged. It is risky if it reduces available pairs to zero or one, consumes the last two free copies of a face while other copies remain covered in a way that blocks a corridor, or removes a tile that was the sole blocker whose removal in a different order would have freed two tiles. A solver-backed hint can compute the change in free tiles, the change in available pairs, and a one-step lookahead of whether any pair remains after the move. The ranking score used here combines those terms so that safe opening moves rank above neutral moves and risky moves rank last, with the only-move case flagged explicitly rather than ranked.\n\nThree pricing schemes are compared. The first is free unlimited hints, common in casual implementations. The second is a score or time penalty, illustrated as 15 seconds added to the clock or 50 points deducted per full pair highlight, with smaller penalties for graduated hints. The third is a limited count with cooldown, illustrated as three full hints per board plus one regenerated every 90 seconds, so that hints are a resource to spend at genuine stuck points. Each scheme is evaluated on three outcomes: expected completion, expected search time retained by the player, and a simple dependency indicator, defined as the share of removals made within two seconds of a hint. The dependency indicator is deliberately crude; its purpose is to force the designer to name a measurable sign that hints are replacing play rather than supporting it.\n\nLearning is modelled as a declining probability of needing a search hint on boards of similar difficulty, conditional on hint type. A pointing hint that only highlights a pair is assumed to teach weakly, reducing next-board hint need by a small factor, because the player may not understand why those tiles were free. An explanatory hint that shades free tiles, names the rule, or warns about a risky removal is assumed to teach more strongly. The arithmetic is exponential decay of hint requests per board across sessions, with different decay rates, and it is presented as a hypothesis to test rather than a finding. That distinction matters: the article argues that explanatory hints should produce faster independence, and shows what the curves would look like, while acknowledging that only playtesting with real players can settle the rates [3].\n\nAccessibility scenarios are treated as design requirements with numbers attached, not as afterthoughts. Tile target size is checked against a minimum comfortable tap target, contrast of the highlight outline against tile faces and background is checked against guideline ratios, and every colour cue is paired with a non-colour cue such as a thick outline, a corner marker or a gentle pulse that can be disabled for motion sensitivity [4]. Search-time modelling is also rerun with a higher per-candidate inspection cost to represent low vision or slower scanning, showing why free-tile shading, which reduces the candidate set visually, can matter more than a pair highlight for some players. The point is not to simulate disability, which a simple parameter cannot do, but to show that hint design choices have quantitatively different effects when scanning is expensive.\n\nAdaptive hints are modelled as a simple, explainable policy rather than a black box. The system observes time since last removal, number of available pairs, and recent hint use. If no removal has occurred for a threshold interval and pairs exist, it may offer, not impose, a graduated hint, starting with free-tile shading. If the player repeatedly finds pairs quickly, the offer threshold lengthens. If the player uses full highlights repeatedly, the system suggests the explanatory variant and lengthens cooldown slightly, while always allowing the player to override and ask directly. Adaptation is constrained by two rules: it must be visible and controllable in settings, and it must never withhold a dead-end announcement or an accessibility feature as a supposed difficulty feature. Those constraints follow from the autonomy argument in the theoretical background [11].\n\nLimitations are plain. The model uses assumed phase ranges and search parameters, not telemetry; real layouts vary, generated boards differ from the turtle, and players differ far more than three skill bands suggest. The safety ranking uses one-step lookahead, whereas a full solver can detect deeper traps, and some risky moves are only risky in combination. The learning curves are hypotheses. None of that prevents the model from doing its job, which is to make comparisons explicit: if a designer believes search is faster, or hints teach better, or a penalty should be larger, the equations show what changes. A model that can be argued with is more useful at design stage than an intuition that cannot."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "Start with the simplest hint, highlighting one free matching pair, and ask which pair. Many implementations return the first pair found by scanning tiles in storage order, which is arbitrary with respect to strategy. On an opening board with eight available pairs, an arbitrary highlight is mostly harmless, because almost any removal keeps the game alive. In the late middle, with three pairs available, an arbitrary highlight can be the risky one: removing the only two free copies of a face whose remaining copies sit under a stack that needs a neighbouring tile removed first, or closing the last gap in a row so that tiles behind it become blocked on both sides. A hint that can mislead is worse than no hint, because the player reasonably trusts it. The first design rule is therefore that a highlighted pair should be a recommended pair, ranked by consequence, and if every available pair is risky the hint should say so rather than present danger as help.\n\nRanking by consequence is computationally modest. For each available pair, simulate the removal, count free tiles and available pairs before and after, note newly exposed tiles, and check whether at least one pair remains. Prefer moves that expose covered tiles, keep available pairs at three or more, and avoid consuming a face down to a single remaining copy that is covered. Penalise moves that drop available pairs to zero, which is a dead end unless it clears the board, and flag moves that are the only available pair, because then the player's real choice is to take it, undo, or shuffle. Presenting one ranked recommendation with a short reason, such as opens the centre, or only move available, converts solver output into guidance a player can learn from, in line with the view that AI in games should serve the player's experience [7].\n\nA worked miniature shows the ranking at work. Suppose 46 tiles remain, 20 are free, and four pairs are available: two 3-circles on the left flank, two east winds near the top, two 7-bamboo in the centre row, and two red dragons at the right edge. Removing the circles exposes a covered tile and leaves four pairs available, a safe opening move. Removing the east winds is neutral, leaving three pairs. Removing the 7-bamboo closes a gap and drops available pairs to one, because the bamboo tiles were keeping two neighbours free. Removing the dragons is safe but exposes nothing. A first-found hint might highlight the bamboo and quietly damage the board. A ranked hint highlights the circles and can say why. The player who follows ranked hints over many boards absorbs a heuristic, prefer removals that open the stack and keep options alive, which is exactly the strategic core of the game. That is teaching through the hint, not despite it.\n\nGraduated hints address the search problem without immediately surrendering it. The ladder proposed here has four rungs. Rung one shades all free tiles and dims blocked ones, teaching the free rule and shrinking the visual candidate set. Rung two reports how many pairs are available and, optionally, their suits, so the player knows searching will be rewarded. Rung three highlights one tile of a recommended pair, leaving the mate to find. Rung four highlights both tiles. Each rung can carry its own small price, and the player chooses how far to climb. This respects autonomy and competence [11], gives the stuck player a dignified path, and gives the learning player information at the level of her actual failure, rule, search or strategy, as distinguished in the introduction. It also gives the designer telemetry with meaning: frequent rung-one use suggests the free rule or tile drawing is unclear, while frequent rung-four use suggests search itself is too hard or the player is tired.\n\nThe available-pairs counter deserves separate praise because it is cheap, honest and often sufficient. A small display reading pairs available: 3 changes the emotional texture of a hard board. The player knows the board is alive and that continued scanning is rational. When the counter reaches zero with tiles remaining, the game should announce the dead end and offer undo, shuffle of remaining tiles, or restart, rather than letting the player hunt for a pair that does not exist. When the counter is one, the player knows the next move is forced and can think about whether to take it or undo an earlier removal. None of this reveals locations. Designers worried that hints make the game too easy should consider that the counter removes only unproductive uncertainty [6], while preserving the search and sequencing that constitute play.\n\nPricing hints is where many implementations become incoherent, charging in a currency that does not matter or punishing in a way that feels like scolding. Free unlimited full highlights, combined with a timer, invite the degenerate strategy of pressing hint for every removal and finishing in the time it takes to click 72 highlighted pairs. If the game's score is time, that strategy wins and the puzzle is gone. A penalty of 15 seconds per full highlight changes the arithmetic: hinting every pair adds 72 x 15 = 1080 seconds, far worse than searching, while three genuine rescues add 45 seconds, a fair price for finishing. A points penalty works similarly if points are meaningful. The penalty should scale with the rung, perhaps 2 seconds for free-tile shading, 5 for the pair count and suit, 10 for one tile and 15 for both, so that asking for a little help is cheap and asking for the answer is not. Legibility matters as much as size: show the price on the button before the player presses it.\n\nLimited counts and cooldowns price hints in scarcity and waiting instead of score. Three full hints per board, regenerating one every 90 seconds, means a player stuck in the endgame can usually be rescued, while a player who wants to hint every move must wait, and waiting is boring enough to make searching attractive again. Cooldowns have a subtle benefit: the enforced pause often lets the player spot a pair unaided, which is a small competence victory [11]. They also have a risk. For a player who needs hints as an accessibility support, a cooldown is a barrier dressed as balance. The resolution is to separate accessibility settings from difficulty pricing: a player who enables assistive hints in settings gets them without cooldown or penalty, and the score display simply notes the mode, without stigma. Balance for the puzzle and access for the player are different goals and should not be forced through the same gate [4][4].\n\nLearning versus dependency is the long-run version of the pricing question. A hint system that always points and never explains trains the player to wait for the highlight, a dependency visible in the indicator defined earlier: removals made within two seconds of a hint, rising as a share of all removals across sessions. An explanatory system, shading free tiles, naming the reason for a recommendation, warning about a risky pair, should show the opposite pattern, with rung-four use falling across sessions while completion holds or rises. The design features that plausibly drive independence are specific. Show why a tile is free by indicating its open side. After a hinted removal, briefly mark the newly exposed tile so the player connects cause and effect. When a player selects a risky pair unaided, offer a gentle warning that can be dismissed and disabled, rather than silently allowing a likely dead end. Each feature turns a rescue into a lesson, consistent with playcentric design that iterates on observed player behaviour [3].\n\nAccessibility and visual search interact with every choice above. Tile faces must be distinguishable at the size actually rendered on a phone, which argues for strong suit colour coding that is redundant with shape, generous tile size with pinch zoom or a layout that fits without shrinking below a tappable target, and a background that does not compete with tile edges. Highlighting must not rely on colour alone: a thick outline, a raised shadow, a corner dot or a slow pulse, with motion reducible in settings, satisfies the principle that information is not conveyed by colour only [4]. Free-tile shading is itself an accessibility feature, because it reduces the candidate set from 144 patterned rectangles to the roughly 20 that matter, cutting search cost in the model from a per-candidate scan of the whole board to a scan of the free subset. For a player with low vision, that reduction may matter more than any pair highlight, and it preserves more of the game.\n\nAdaptive hints promise to fit help to the player, and the promise should be kept modest and transparent. A defensible policy watches time since last removal relative to that player's own median, the number of available pairs, and recent hint rungs used. After an unusually long pause with pairs available, it offers rung one, shading free tiles, with a clear dismiss control. It does not auto-highlight a pair, because an unrequested answer steals a search the player might have completed. As the player improves, measured by faster unaided removals and fewer full hints, the offer threshold lengthens and the default rung stays low. As the player struggles, offers come sooner and the ladder can start one rung higher. Settings expose the policy in plain language, hints offered sooner, later, or never, and a reset. Adaptation that the player cannot see or control feels like the game judging her, and in a relaxing genre that feeling is fatal [2][11].\n\nThere are failure modes to design against explicitly. A hint engine with a bug in the free-tile rule, for example treating a tile blocked on both sides as free, teaches the wrong rule and destroys trust; the hint solver and the move validator must share one implementation of the rules, tested against known layouts [1]. A shuffle offered at a dead end must guarantee at least one available pair and preferably a solvable remainder, or it merely rearranges frustration. An undo system interacts with hints: unlimited undo plus ranked hints lets a player brute-force sequencing, which may be fine in a relaxing mode and should be priced or limited in a scored mode. Daily boards and leaderboards need a stated hint policy, because a time achieved with free highlights is not comparable to an unaided time, and pretending otherwise corrodes the leaderboard's meaning.\n\nPutting the pieces together gives a concrete specification a small team could build. Compute free tiles, available pairs and one-step consequences with the shared rules engine. Always show the pairs-available counter and announce dead ends with undo, shuffle and restart options. Offer a four-rung graduated hint, priced in seconds or points by rung, with the price shown on the button, and a cooldown only on the full-highlight rung in scored mode. Rank recommended pairs by opening effect and preservation of options, attach a one-line reason, and warn, dismissibly, when a chosen pair is risky. Provide accessibility settings that remove pricing and cooldown, enlarge tiles, strengthen outlines and reduce motion. Adapt only the timing and starting rung of offers, visibly and controllably. Then playtest, watching rung use, dependency share, completion and whether players report feeling helped rather than replaced [3][7]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The hint system in Mahjong solitaire is not a concession to weak players; it is a core mechanic that determines what kind of thinking the game asks for. Highlighting free matching pairs can rescue, teach or replace the player, depending on which pair is highlighted, how much is revealed, what it costs and whether it explains itself. The analysis here supports a clear position: rank hints by consequence so that help is never a trap, graduate revelation from free-tile shading through pair count and single tile to full pair, price each rung legibly in time or points, use cooldowns sparingly and never as an accessibility barrier, and adapt only transparently. A counter of available pairs and an honest dead-end announcement should be treated as basic fairness, not as generosity.\n\nThe illustrative model makes the trade-offs arguable in numbers. Search is most of the play, so a free unlimited highlight removes most of the game; a 15-second penalty makes hinting every pair absurd while keeping genuine rescue cheap; free-tile shading cuts the candidate set dramatically while preserving search among the free tiles; and a dependency indicator gives designers a measurable warning that hints are replacing learning. Those numbers will differ in a real product, and the equations are stated so that measured values can replace assumed ones. What should not differ is the discipline of asking, for each hint feature, what failure it addresses, what thinking it preserves, and what evidence would show it is teaching rather than training dependence.\n\nFor players, the test is experiential. A good hint leaves the player feeling that she finished the board, with a little help at the hard moment, and that she understands the game slightly better than before. A poor hint leaves her feeling that the program finished the board while she clicked, or that she scanned for a pair that never existed, or that asking for help was punished. Mahjong solitaire has survived for decades on calm concentration and the pleasure of a stack clearing layer by layer. Hint design that protects that pleasure, opens the game to players whose eyes or attention need support, and teaches the sequencing judgement at the heart of the puzzle is not an extra feature. It is the difference between a tile game that respects its players and one that merely occupies them."
+    }
+  ],
+  "slug": "mahjong-solitaire-hint-systems-free-tile-design",
+  "tables": [
+    {
+      "caption": "Illustrative board phases for a 144-tile Mahjong solitaire layout: free tiles, available pairs and modelled search time per pair",
+      "rows": [
+        [
+          "Phase",
+          "Tiles remaining",
+          "Free tiles",
+          "Available pairs",
+          "Search time per pair (s)"
+        ],
+        [
+          "Opening",
+          "144-110",
+          30,
+          8,
+          7.2
+        ],
+        [
+          "Early middle",
+          "110-70",
+          27,
+          5,
+          6.54
+        ],
+        [
+          "Late middle",
+          "70-30",
+          20,
+          3,
+          5
+        ],
+        [
+          "Endgame",
+          "30-0",
+          12,
+          1,
+          3.24
+        ]
+      ],
+      "source": "Author scenario model; search time from T = 0.6 + 0.22 x F with D = 1.0, parameters stated in Method"
+    },
+    {
+      "caption": "Hint rungs, what each reveals, illustrative price and the player failure each rung addresses",
+      "rows": [
+        [
+          "Rung",
+          "Reveal",
+          "Price (s added)",
+          "Failure addressed"
+        ],
+        [
+          "1",
+          "Shade free tiles, dim blocked",
+          2,
+          "Rule: which tiles are free"
+        ],
+        [
+          "2",
+          "Pairs-available count and suits",
+          5,
+          "Uncertainty: whether a pair exists"
+        ],
+        [
+          "3",
+          "Highlight one tile of recommended pair",
+          10,
+          "Search: finding the mate"
+        ],
+        [
+          "4",
+          "Highlight both tiles with reason",
+          15,
+          "Strategy: which pair is safe"
+        ]
+      ],
+      "source": "Author design proposal; prices are illustrative scenario values discussed in Development and Discussion"
+    }
+  ],
+  "title": "Hint systems in Mahjong solitaire: highlighting free pairs without playing the game for the player"
+}

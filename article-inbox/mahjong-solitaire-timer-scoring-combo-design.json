@@ -1,0 +1,257 @@
+{
+  "abstract": "Objective: This article examines how timers, speed bonuses, combo and streak multipliers, suit, season and flower bonuses, star ratings and leaderboards shape play in mahjong solitaire, a 144-tile, 72-pair matching game whose appeal is traditionally relaxation. Method: A transparent scenario model compares three scoring families, flat pair value plus a linear time bonus, combo multipliers at three ramp rates, and fixed category pricing, across relaxed, typical, fast and expert profiles clearing the same layout in 720, 432, 252 and 180 seconds, with stated chain structures, assistance penalties and anti-farming rules. Results: A five-point-per-second time bonus under a 600-second reference pays the expert 2,100 points and the relaxed player nothing, while an aggressive combo ramp lets one unbroken chain turn 7,200 base points into 20,700. Category pricing sums to a fixed 9,000 for every clear, and a budgeted hybrid of gentle combos, the 1,800-point category premium and a capped time bonus yields 9,000, 10,254, 12,564 and 16,910 across the four profiles. Conclusion: Completion should dominate the score, speed and rhythm should be capped premiums rather than taxes on slowness, and star thresholds, assistance prices and leaderboard rules should be derived from the same arithmetic.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Timer, combo and category scoring in mahjong solitaire"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative scenario model of mahjong solitaire timer, combo and category scoring, analysed profile scores, assistance penalties and leaderboard effects, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Mahjong solitaire design is discussed through general design patterns and published research.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Flat value plus time bonus: Score = 72 x 100 + 5 x max(0, 600 - T), where T is clear time in seconds. Relaxed T = 720 gives 7,200 + 0 = 7,200; typical T = 432 gives 7,200 + 840 = 8,040; fast T = 252 gives 7,200 + 1,740 = 8,940; expert T = 180 gives 7,200 + 2,100 = 9,300.",
+    "Combo value with ramp r and cap c: each pair in a chain at step k pays 100 x min(c, 1 + r(k - 1)). Aggressive ramp r = 0.25, c = 3.0: relaxed 72 chains of 1 pay 7,200; typical twelve chains of 3 and nine of 4 pay 9,450; fast nine chains of 8 pay 13,500; expert one chain of 72 pays 20,700.",
+    "Gentle combo ramp r = 0.10, c = 2.0 on the same chain structures pays 7,200 relaxed, 8,100 typical, 9,720 fast and 13,850 expert; the softest ramp r = 0.05, c = 1.5 pays 7,200, 7,650, 8,460 and 10,525 respectively, showing how saturation, not the window, bounds the ceiling.",
+    "Category pricing is order-independent: 54 suited pairs x 100 + 8 wind pairs x 150 + 6 dragon pairs x 200 + 2 season pairs x 300 + 2 flower pairs x 300 = 5,400 + 1,200 + 1,200 + 600 + 600 = 9,000 for every complete clear, a fixed premium of 1,800 over the 7,200 flat total.",
+    "Recommended hybrid: Score = gentle combo value + 1,800 category premium + min(1,260, 3 x max(0, 600 - T)) - penalties. Relaxed: 7,200 + 1,800 + 0 = 9,000. Typical with one 150-point hint: 8,100 + 1,800 + 504 - 150 = 10,254. Fast: 9,720 + 1,800 + 1,044 = 12,564. Expert: 13,850 + 1,800 + 1,260 = 16,910.",
+    "Combo-window check: with exponential intervals of mean mu seconds, P(interval <= 4) = 1 - exp(-4/mu). Relaxed mu = 10 gives 0.33 and expected chain 1.49; typical mu = 6 gives 0.49 and 1.95; fast mu = 3.5 gives 0.68 and 3.14; expert mu = 2.5 gives 0.80 and 4.95.",
+    "Anti-farming repeat bonus halving each replay: 300 + 150 + 75 + 37.5 + 18.75 + ... converges to 600, so unlimited replay of the easiest layout adds at most 600 bonus points in total; likewise a best-of-20 leaderboard with score standard deviation 800 inflates the expected table score by about 1.87 x 800 = 1,496 points over the player's mean."
+  ],
+  "keywords": [
+    "mahjong solitaire",
+    "scoring design",
+    "combo multiplier",
+    "speed bonus",
+    "star ratings",
+    "leaderboard fairness"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:25:00Z",
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Csikszentmihalyi, M.",
+      "database": "harper & row",
+      "source": "Harper & Row",
+      "source_site": "harpercollins.com",
+      "title": "Flow: The Psychology of Optimal Experience",
+      "url": "https://www.harpercollins.com/products/flow-mihaly-csikszentmihalyi",
+      "year": 1990
+    },
+    {
+      "authors": "Ryan, R. M.; Rigby, C. S.; Przybylski, A.",
+      "database": "springer",
+      "source": "Motivation and Emotion",
+      "source_site": "link.springer.com",
+      "title": "The motivational pull of video games: A self-determination theory approach",
+      "url": "https://doi.org/10.1007/s11031-006-9051-8",
+      "year": 2006
+    },
+    {
+      "authors": "Deterding, S.; Dixon, D.; Khaled, R.; Nacke, L.",
+      "database": "acm",
+      "source": "Proceedings of MindTrek 2011",
+      "source_site": "dl.acm.org",
+      "title": "From game design elements to gamefulness: defining gamification",
+      "url": "https://doi.org/10.1145/2181037.2181040",
+      "year": 2011
+    },
+    {
+      "authors": "Hamari, J.; Koivisto, J.; Sarsa, H.",
+      "database": "ieee",
+      "source": "Proceedings of HICSS 2014",
+      "source_site": "ieeexplore.ieee.org",
+      "title": "Does gamification work? A literature review of empirical studies on gamification",
+      "url": "https://doi.org/10.1109/HICSS.2014.377",
+      "year": 2014
+    },
+    {
+      "authors": "Przybylski, A. K.; Rigby, C. S.; Ryan, R. M.",
+      "database": "apa",
+      "source": "Review of General Psychology",
+      "source_site": "psycnet.apa.org",
+      "title": "A motivational model of video game engagement",
+      "url": "https://doi.org/10.1037/a0020106",
+      "year": 2010
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "The Art of Failure: An Essay on the Pain of Playing Video Games",
+      "url": "https://mitpress.mit.edu/9780262019057/the-art-of-failure/",
+      "year": 2013
+    },
+    {
+      "authors": "Koster, R.",
+      "database": "o'reilly media",
+      "source": "O'Reilly Media",
+      "source_site": "oreilly.com",
+      "title": "Theory of Fun for Game Design",
+      "url": "https://www.oreilly.com/library/view/theory-of-fun/9781449368428/",
+      "year": 2013
+    },
+    {
+      "authors": "Fullerton, T.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "Game Design Workshop: A Playcentric Approach to Creating Innovative Games",
+      "url": "https://www.crcpress.com/Game-Design-Workshop-A-Playcentric-Approach-to-Creating-Innovative-Games/Fullerton/p/book/9781138098770",
+      "year": 2018
+    },
+    {
+      "authors": "Adams, E.",
+      "database": "new riders",
+      "source": "New Riders",
+      "source_site": "pearson.com",
+      "title": "Fundamentals of Game Design",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/fundamentals-of-game-design/P200000003384",
+      "year": 2014
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A Formal Approach to Game Design and Game Research",
+      "url": "https://www.aaai.org/Library/Workshops/2004/ws04-04-001.php",
+      "year": 2004
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Mahjong solitaire looks, at first glance, like a game that needs no clock at all. A layout of 144 tiles is dealt face up in stacked layers; the player removes pairs of identical free tiles, meaning tiles that are not covered and have at least one long side open; the board is cleared when all 72 pairs are gone, or the attempt ends when no legal pair remains. There is no opponent, no hidden hand, and no compulsory move order. That structural calm is precisely why the game became a staple of desktop and mobile collections, and it is also why adding a timer is a design decision rather than a necessity. The moment a clock, a combo meter, or a leaderboard is attached, the same quiet matching exercise becomes a test of scanning speed, risk appetite, and route planning under pressure. The scoring system, not the tile set, decides which of those games the player is actually playing.\n\nThis tension is familiar in game design theory. Rules define a possibility space, but the values attached to outcomes steer behaviour inside that space [1]. A flat score for clearing the board rewards completion and patience; a steep time bonus rewards memorised layouts and rapid visual search; a combo multiplier rewards keeping a rhythm even when a slower, safer pair is available. None of these incentives is neutral. Each one silently instructs the player about what counts as good play, and players, quite reasonably, optimise for the number they are shown. When designers complain that players farm easy layouts, restart after one mistake, or ignore elegant solutions, the cause is usually not player perversity but a scoring formula that pays for exactly that behaviour [2].\n\nThe tile composition gives the designer unusually clean material to work with. A standard set contains three suits, characters, bamboo, and dots, each ranked one to nine with four copies of every rank, for 108 suited tiles. Four winds and three dragons, the honour tiles, contribute 28 more. Four seasons and four flowers complete the 144. In pair terms that is 54 suited pairs, 8 wind pairs, 6 dragon pairs, 2 season pairs, and 2 flower pairs, with the special rule that any season matches any other season and any flower matches any other flower. Because the inventory is fixed and known, every bonus category can be priced exactly: a designer can state, before a single playtest, how many points a perfect clear can earn from suits, honours, seasons, and flowers, and how large a speed or combo component must be to matter beside that fixed sum.\n\nThe questions addressed here are therefore concrete. How large should a time bonus be relative to the value of simply finishing? What happens when a combo multiplier is allowed to grow across an entire 72-pair clear, and where should it be capped? Should rare or visually distinctive tiles, such as seasons and flowers, pay more than ordinary suited pairs, and does that premium distort the order in which pairs are taken? How do star ratings translate a continuous score into a goal a casual player understands? And how can leaderboards compare players fairly when layouts differ in difficulty, assistance tools such as hints and shuffles are available, and determined players can farm the easiest board repeatedly?\n\nThe argument developed below is that mahjong solitaire scoring works best as a layered system with explicit budgets. A completion layer, built from pair values and modest category bonuses, should dominate the total so that finishing a hard layout always beats sprinting an easy one. A speed layer should be capped and gently sloped, rewarding brisk play without turning relaxation into failure. A combo layer should reward rhythm but saturate quickly, because an uncapped streak multiplier grows faster than any plausible difference in skill. Around those layers, star thresholds, assistance penalties, and leaderboard rules must be set from the same arithmetic, not bolted on afterwards. A transparent numerical model with four player profiles is used throughout to show the size of each effect and where familiar formulas break.\n\nTwo audiences are kept in view at once. The first is the player who opens mahjong solitaire to unwind for ten minutes and for whom a ticking countdown is a reason to close the game. The second is the player who replays a layout to shave seconds and climb a table. Serving both with one formula is possible only if time pressure is priced as an optional premium rather than a tax on slowness: the relaxed player should still earn a complete, respectable score, while the fast player earns visibly more without earning several times more. That principle, premium rather than tax, recurs in every recommendation that follows.\n\nA note on terminology will keep the discussion precise. Speed bonus here means any points awarded for finishing sooner, whether as a countdown remainder, a per-second premium, or a par-time comparison. Combo means a multiplier that grows when pairs are removed in quick succession and resets after a pause. Category bonus means extra value attached to particular tile kinds. Star rating means a coarse grade, usually one to three stars, derived from score thresholds. Leaderboard means any persistent comparison between players or between attempts. These mechanisms are often presented as separate features owned by separate screens, but from the player's seat they form one economy: a hint bought to protect a combo also spends points that decide a star, and a restart taken to protect a leaderboard attempt also discards a nearly complete board. Treating them as one economy, with one set of prices, is the methodological commitment of this article."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Scoring systems are a compact language for communicating goals. Salen and Zimmerman treat the formal system of a game, its rules, objects, and outcome values, as inseparable from the experience it produces; change the payoff table and the same rules generate a different game [1]. Schell makes the complementary point through the lens of the score: what is measured is what players pursue, so a designer who measures only time should not be surprised to get hurried, error-prone play [2]. In mahjong solitaire the formal objects are unusually legible. Every pair is visible, every removal changes which tiles become free, and the end state is unambiguous. That legibility means score components can be read by the player as advice: a flower bonus says take the flowers early, a combo window says do not pause to think, a shuffle penalty says treat a dead board as a failure rather than a puzzle state.\n\nFlow theory supplies the classic account of why pressure must be matched to skill. Enjoyment is associated with a balance between challenge and capability, with clear goals and immediate feedback [3]. A timer shifts that balance by raising challenge without changing the layout. For an expert who clears a board in three minutes, a ten-minute reference time adds no challenge at all; for a beginner who needs twelve minutes, the same reference converts every move into evidence of falling behind. The design problem is that a single clock cannot be balanced for both. This is one reason self-determination theory is relevant: Ryan, Rigby, and Przybylski show that autonomy, competence, and relatedness predict enjoyment and persistence in games [4]. A scoring scheme that lets the player choose a relaxed mode without forfeiting all recognition protects autonomy, while graded stars protect the feeling of competence better than a binary pass or fail against an expert clock.\n\nThe literature on gamification warns against assuming that points automatically help. Deterding and colleagues define gamification as the use of game design elements in non-game contexts and caution that points and badges are surface features, not guarantees of engagement [5]. Hamari, Koivisto, and Sarsa, reviewing empirical studies, found positive effects that were strongly dependent on context and on the users involved [6]. Inside a game that already has intrinsic appeal, an ill-fitted points layer can crowd out the original pleasure: the player who once enjoyed spotting a buried pair now watches a combo meter decay. Przybylski, Rigby, and Ryan similarly distinguish harmonious engagement from obsessive engagement driven by pressure and contingent self-worth [7]. A combo streak that collapses after a four-second pause is a small machine for producing the second kind, unless its stakes are kept modest.\n\nJuul's account of failure is useful for the dead-board problem. Failure in games is normally something players seek to avoid yet willingly accept, and its sting depends on how much progress it erases [8]. In mahjong solitaire, a board can become unsolvable through no obvious mistake, because the four copies of a rank may be stacked so that the last two block each other, and some layouts are not guaranteed solvable at all unless the deal is constructed by reverse removal. If a shuffle or restart erases a large time bonus and a long combo, the punishment is out of proportion to the player's actual error, which may have been a single ambiguous choice twenty pairs earlier. Koster's argument that fun comes from learning patterns points in the same direction: the interesting skill is reading the stack, anticipating which removals liberate which tiles, and that learning is better rewarded by completion and by category bonuses that require planning than by raw click speed [9].\n\nDesign practice texts add two practical cautions. Fullerton emphasises playtesting the experience a system actually produces, including the strategies players invent to exploit it [10]. Adams stresses that reward schedules shape session length and return behaviour, and that a reward obtainable by repetition will be obtained by repetition [11]. Both warnings apply directly to leaderboards. If the same easy layout can be replayed for a daily best score, the table measures persistence and luck of the deal as much as skill. If hints are free, the optimal strategy is to hint constantly and convert the game into a clicking exercise; if hints are ruinously expensive, struggling players simply quit. The theoretical conclusion is not that timers and combos should be avoided, but that each must be budgeted: a stated share of the maximum score, a stated behaviour it is meant to encourage, and a stated exploit it must not reward. The model in the next section makes those budgets explicit.\n\nFinally, the matching structure itself deserves a theoretical note. Because any season matches any season and any flower matches any flower, those eight tiles form pairs with more partners than any suited rank, whose four copies must meet exactly. Seasons and flowers are therefore easier to pair but rarer on the board and visually distinctive. Paying a premium for them rewards attention to special tiles, a genuine mahjong flavour inherited from the four-player game, but the premium cannot be justified by difficulty, since they are the most flexible pairs present. Honour tiles sit between the two: winds and dragons match only themselves, like suits, but appear in fewer distinct kinds, so a free dragon is easier to scan for than a free seven of bamboo. A scoring system that prices rarity, flexibility, and scanning difficulty honestly will keep these premiums small and symbolic rather than large and strategic [12].\n\nOne further strand of theory concerns feedback timing. Immediate, legible feedback supports the feeling of competence, while delayed or opaque judgement undermines it [4][7]. Mahjong solitaire is generous with immediate feedback: tiles vanish, new tiles become free, and the stack visibly thins. Scoring feedback should match that generosity. A floating points label on each removal, showing base value, category premium, and combo multiplier as separate components, teaches the economy while the player plays. A single unexplained total revealed only at the end teaches nothing and invites suspicion that the game is arbitrary. The same applies to the combo meter: if a multiplier exists, its window and decay should be visible, because a hidden timer that silently resets a streak is experienced as a bug, not a challenge. Transparency is therefore not a courtesy layer added after balancing; it is part of what makes a given set of prices playable at all [2][10]."
+    },
+    {
+      "title": "Method",
+      "text": "The analysis uses a transparent scenario model rather than telemetry, so that every number can be checked from the parameters stated here. The board is a standard 144-tile layout with 72 pairs: 54 suited pairs, 8 wind pairs, 6 dragon pairs, 2 season pairs, and 2 flower pairs. Four player profiles clear the same layout in different times. A relaxed player takes 720 seconds, an average of ten seconds per pair, pausing to study the stack. A typical player takes 432 seconds, six seconds per pair. A fast player takes 252 seconds, three and a half seconds per pair. An expert takes 180 seconds, two and a half seconds per pair, which already assumes fluent scanning and no dead ends. These are illustrative profiles, not measured percentiles, and the conclusions are drawn from the ratios between them rather than from any claim about a real population.\n\nThree scoring families are compared on identical clears. The first is flat pair value plus a linear time bonus: 100 points per pair, giving 7,200 for any clear, plus five points per second saved under a 600-second reference, with no bonus at or above the reference. The second is a combo system: each pair is worth 100 points multiplied by a streak multiplier that rises while pairs are removed within a four-second window of the previous removal. Two parameterisations are tested, an aggressive ramp of 0.25 per chain step capped at 3.0, and a gentle ramp of 0.10 capped at 2.0, with an even softer 0.05 capped at 1.5 as a sensitivity check. The third family is category pricing: suited pairs at 100, wind pairs at 150, dragon pairs at 200, and season and flower pairs at 300, which sums to a fixed 9,000 for a complete clear regardless of order or speed.\n\nCombo behaviour is modelled through chain lengths, the number of consecutive pairs removed inside the window before a pause resets the streak. The relaxed profile is assigned 72 chains of length one, meaning no pair follows another within four seconds, consistent with a ten-second average interval. The typical profile is assigned twelve chains of three and nine chains of four, again totalling 72 pairs, reflecting bursts of obvious matches separated by study pauses. The fast profile is assigned nine chains of eight. The expert is assigned a single unbroken chain of 72, an extreme case included deliberately to expose what an uncapped or loosely capped multiplier does at the limit. A probabilistic cross-check treats intervals between removals as exponential with the profile mean, giving the probability that any given interval falls inside a four-second window and the expected chain length that follows.\n\nThe recommended hybrid is then assembled from budgeted layers: combo-priced pair value using the gentle ramp, plus the category premium of 1,800 points that separates the 9,000 category total from the 7,200 flat total, plus a capped time bonus of three points per second under 600 seconds to a maximum of 1,260, minus assistance penalties. Assistance is priced at 150 points per hint, 100 per undo, and 500 per shuffle, and the typical profile is charged one hint so that the penalty layer is visible in the totals. Star thresholds and leaderboard rules are derived from the resulting profile scores rather than chosen independently, which is the methodological point: a threshold is defensible only if the designer can say which profile, playing how, just reaches it.\n\nSeveral simplifications are acknowledged. Real intervals are not exponential, because the board alternates between obvious pairs and genuine searches, and because the endgame, with few tiles left, is usually faster than the crowded opening. Layout difficulty is held constant, although in practice a flat, wide layout and a tall, narrow one produce very different times for the same player, a point taken up in the leaderboard discussion. Score is treated as the only reward, ignoring cosmetics, daily streaks, and social features. No human participants were involved and no external dataset was used; the model is a design instrument for sizing components before playtesting, in the spirit of the iterative practice described by Fullerton [10], not a substitute for observing real players. Where the model produces an extreme, such as the expert single chain, it is reported rather than trimmed, because extremes are exactly what determined leaderboard players will find.\n\nTwo worked checks illustrate how the profiles were kept internally consistent. First, pair counts: the typical profile's twelve chains of three and nine chains of four sum to 36 plus 36, exactly 72 pairs, and the fast profile's nine chains of eight also sum to 72, so no profile gains points from a different number of removals. Second, time consistency: the typical profile averages six seconds per pair yet chains pairs within a four-second window, which is coherent only because chains are bursts separated by longer study pauses; twelve plus nine chains means twenty-one pauses absorb the remaining time. The relaxed profile, averaging ten seconds per pair with no chains, represents steady study rather than bursts. These consistency checks matter because combo models often smuggle in free points by assuming both a fast average interval and long chains without accounting for the pauses between them. Here every point of combo premium is paid for by a stated chain structure that sums to the same board."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The results show a clear ordering of risks, and they indicate where each layer breaks. Start with the simplest system, flat value plus time bonus, because its failures are instructive. Every clear earns 7,200 base points. Under a 600-second reference at five points per second, the relaxed player at 720 seconds earns no time bonus and finishes on 7,200; the typical player at 432 seconds earns 840 and finishes on 8,040; the fast player at 252 seconds earns 1,740 for 8,940; the expert at 180 seconds earns 2,100 for 9,300. The spread between relaxed and expert is about 29 percent, which sounds moderate, yet the incentive structure is skewed in a way the totals hide. Each second saved is worth the same five points whether it comes from fluent scanning or from skipping the check that prevents a dead board. A single shuffle, if priced at 500, wipes out one hundred seconds of saved time, so the rational speed player restarts rather than shuffles, and restarts early, the moment a layout looks slow. The linear bonus also pays most where it is needed least: the expert, already fastest, collects the largest premium, while the relaxed player receives nothing and is shown a score that reads as unfinished even after a complete clear. That is the tax framing in numerical form.\n\nThe reference time matters as much as the slope. Moving the reference from 600 to 480 seconds, at the same five points per second, cuts the typical player's bonus from 840 to 240 and the fast player's from 1,740 to 1,140, while the relaxed player still earns zero. Nothing about the play changed; only the designer's opinion of a respectable time changed, yet scores fall by hundreds of points. Players experience such tuning, often delivered silently in an update, as the game moving the goalposts. A capped bonus is more forgiving: at three points per second under 600, capped at 1,260, the typical player earns 504, the fast player 1,044, and the expert hits the cap at 1,260 rather than 1,260-plus, so the last seventy-two seconds of expert speed buy nothing. Capping converts the time layer from an open-ended race into a bounded premium for briskness, which is the correct job for it in a relaxation-leaning game [3][4].\n\nCombo multipliers are more dangerous because they compound. With the aggressive ramp of 0.25 per step capped at 3.0, the relaxed profile earns the flat 7,200, the typical profile with its chains of three and four earns 9,450, the fast profile with chains of eight earns 13,500, and the expert single chain earns 20,700, nearly triple the relaxed total for the same 72 pairs. The multiplier, supposedly a garnish, has become the meal. Worse, it rewards a specific pathology: taking an easy pair now to keep the chain alive instead of the strategically correct pair that requires a glance at the stack. Because the window is four seconds, the system taxes exactly the thinking that distinguishes good mahjong solitaire play, reading which removal frees a buried tile, and pays for reflexive clicking on whatever matches. The gentle ramp of 0.10 capped at 2.0 compresses the same profiles to 7,200, 8,100, 9,720, and 13,850. The expert still earns 92 percent more than the relaxed player from combos alone, but the typical player gains a modest 900, a visible reward for rhythm that does not dominate. The softest tested ramp, 0.05 capped at 1.5, gives 7,200, 7,650, 8,460, and 10,525, which may be the right scale for a game marketed on calm. The choice among these is a statement about identity, not a tuning detail, and it should be made by deciding what share of the maximum score rhythm is allowed to own [1][2].\n\nThe probabilistic check shows why chain assumptions must be honest. If intervals between removals were exponential with each profile's mean, the probability of beating a four-second window would be about 0.33 for the relaxed player, 0.49 for the typical, 0.68 for the fast, and 0.80 for the expert, giving expected chain lengths of roughly 1.5, 2.0, 3.1, and 5.0. Real play is burstier than the exponential model, because obvious pairs cluster, so observed chains will be longer than these expectations during easy stretches and shorter during searches. A designer who calibrates a combo window from average interval alone will therefore overestimate how often casual players chain and underestimate the expert's ceiling. The safer calibration is empirical and percentile-based: set the window so that the median player chains perhaps a third of pairs, and cap the multiplier so that the ninety-ninth percentile cannot run away. Saturation, not the window, is the real safety device.\n\nCategory bonuses behave better because their total is fixed. Pricing suited pairs at 100, winds at 150, dragons at 200, and seasons and flowers at 300 yields 5,400 plus 1,200 plus 1,200 plus 600 plus 600, exactly 9,000 for every complete clear. The 1,800 premium over flat value is 25 percent of base, large enough to notice, and because it does not depend on order, it cannot be farmed within a board; the player cannot take the flower pair twice. What it can do is distort order at the margin: a player may dig toward a buried flower to bank 300 points early, even when a suited pair would free more tiles. That distortion is mild and arguably flavourful, since seasons and flowers carry traditional prestige in mahjong, but it argues for keeping the premium symbolic. Doubling the flower and season price to 600 would raise the fixed total to 10,200 and make four pairs worth as much as twenty-four suited pairs, an invitation to play the bonus rather than the board. The honest pricing noted earlier also applies: seasons and flowers match flexibly, so their premium rewards attention, not difficulty, and should stay in the range modelled here [12].\n\nAssistance penalties need the same budget discipline, because they interact with the time bonus. A hint priced at 150 points costs the typical player more than the 504-point time bonus can easily spare, yet a hint that saves forty seconds of searching returns 120 points of time bonus at three points per second, nearly paying for itself, while a hint that saves twenty seconds returns only 60 and nets minus 90. That gradient is healthy: hints are worth buying when genuinely stuck and wasteful as a routine. If hints were free, the optimal strategy would be to hint before every pair and convert the game into following instructions at maximum chain speed, destroying both the puzzle and the combo calibration. If a hint cost 500, struggling players would rather abandon the board, and abandonment is the worst outcome for a casual game [8]. The shuffle penalty of 500 deserves special care because a dead board is partly the deal's fault. Charging full price for shuffling a layout that was never solvable punishes the player for a construction defect. Two remedies combine well: deal only layouts verified solvable by reverse construction, and make the first shuffle cheaper, or free with the combo reset as its real cost. The undo penalty of 100, one pair's value, is about right: it makes misclicks recoverable without making trial-and-error free.\n\nStar ratings translate these totals into goals, and they fail when thresholds are copied from another game or set by feel. In the recommended hybrid, gentle combos plus the 1,800 category premium plus the capped time bonus minus penalties, the profiles score 9,000 relaxed, 10,254 typical with one hint, 12,564 fast, and 16,910 expert. A sensible three-star scheme sets one star at completion itself, about 9,000, so that any clear is recognised. Two stars sit near 11,000, just above the typical profile, requiring either fewer hints or brisker chains. Three stars sit near 13,500, above the fast profile but well below the expert extreme, so a strong ordinary performance earns full marks. Setting three stars at 16,000 would reserve them for near-expert play and teach typical players that stars are not for them, which the gamification literature predicts will disengage rather than motivate [5][6]. Thresholds should also scale by layout: a tall layout with a longer expected clear time needs either a longer reference time or lower thresholds, otherwise the star table quietly ranks layouts instead of players.\n\nLeaderboards amplify every flaw above. Comparing raw scores across different layouts compares deals, not players, so competitive tables should use a fixed daily layout, identical for everyone, or normalise by layout par. Comparing a best-of-many score against a single attempt is equally skewed: if a player's scores vary with a standard deviation of 800 points, the expected best of twenty attempts sits roughly 1,500 points above their mean, so an unlimited-retry table crowns persistence and a lucky deal. Limiting scored attempts, or ranking by the median of a fixed number of attempts, keeps the table about skill. Anti-farming rules follow from the same arithmetic. Replaying the easiest layout should yield diminishing returns, for example a repeat bonus that halves each time, 300, 150, 75, 37.5, converging to 600 in total, so that farming asymptotes instead of accumulating without bound [11]. Assistance should be visible on the table or split into assisted and unassisted divisions, because a hint-assisted 12,000 and an unassisted 12,000 are different achievements. None of this requires heavy-handed policing; it requires deciding, in advance, what the table claims to measure and pricing attempts accordingly.\n\nThe relaxation question can now be answered directly. Time pressure and relaxation coexist if pressure is opt-in and bounded: a relaxed mode with no countdown display, flat-plus-category scoring, and stars based on completion and assistance used; a timed mode with the capped bonus and gentle combo for players who want them; and a shared completion record so that relaxed clears still count toward collection goals. Displaying a ticking clock in relaxed mode while claiming it does not matter is the worst of both, since the display itself creates pressure [7]. Hiding the clock but secretly scoring time is worse still, because players discover it and trust evaporates. The premium-not-tax principle resolves the apparent conflict: the relaxed clear at 9,000 is a complete score, the fast clear at 12,564 is a premium of about 40 percent for speed and rhythm, and the expert 16,910 is a ceiling that exists without being the expectation. A game that can state those three numbers and defend them has a scoring system; a game that cannot is hoping its formula happens to be kind.\n\nPlaytesting should verify the model's load-bearing assumptions in order. First, measure interval distributions by player segment to set the combo window from percentiles rather than means. Second, measure hint and shuffle usage at the proposed prices, watching for both hint-spam and abandonment. Third, check whether category premiums change removal order in ways players enjoy or merely exploit. Fourth, confirm that star thresholds distribute as intended across layouts, with three stars attainable but not routine. Each test corresponds to a budget stated in this article, which is the practical value of modelling before building: when a number in the live game surprises, the designer knows which layer produced it and what changing it will cost the other layers [10].\n\nA final design surface deserves attention: the endgame. When only a dozen tiles remain, pairs are usually obvious, intervals collapse, and chains lengthen naturally, so a combo system pays its largest multipliers for the easiest removals of the whole board. Designers sometimes welcome this as a finishing flourish, and a modest version is harmless. But if the multiplier is still climbing at the end, the score is decided by the least interesting phase, and a player who played the crowded opening brilliantly but paused once near the end loses more than a player who blundered early and clicked fast late. A multiplier cap reached well before the endgame, as in the gentle ramp capped at 2.0 after eleven chained pairs, flattens this distortion. An alternative is to price pairs by the number of tiles they liberate, rewarding removals that open the stack, which targets the real skill directly; that scheme is promising but harder to explain, and it should be prototyped beside the combo rather than assumed superior. What should not survive prototyping is a system whose biggest rewards attach to its easiest moments by accident."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Mahjong solitaire does not need a timer, a combo meter, or a leaderboard, which is exactly why each must justify itself in points. The model developed here shows that familiar formulas carry hidden budgets. A linear time bonus of five points per second under a 600-second reference pays the expert 2,100 points and the relaxed player nothing, framing slowness as failure. An aggressive combo ramp lets a single unbroken chain turn 7,200 base points into 20,700, so that rhythm, not tile play, dominates the score and thinking itself is taxed. Category bonuses, by contrast, sum to a fixed 9,000 for every clear when suited pairs pay 100, winds 150, dragons 200, and seasons and flowers 300, rewarding attention to special tiles without creating a farmable resource. The difference between these behaviours is not taste; it is arithmetic that can be checked before a line of code is written.\n\nThe recommended hybrid budgets each layer explicitly. Gentle combos at a 0.10 ramp capped at 2.0 reward rhythm within limits. The 1,800-point category premium keeps completion and tile attention at the centre. A time bonus of three points per second, capped at 1,260, pays for briskness without opening an endless race. Assistance is priced so that a hint is worth buying when stuck and wasteful as a habit, a shuffle is cushioned because dead boards are partly the deal's fault, and an undo costs one pair's value. On identical clears the resulting scores, 9,000 relaxed, 10,254 typical, 12,564 fast, and 16,910 expert, support star thresholds that recognise completion, stretch the typical player, and reserve full marks for strong but attainable play.\n\nAround that core, fairness rules protect the meaning of the numbers. Leaderboards should compare identical daily layouts or layout-normalised pars, limit or median scored attempts so that best-of-twenty luck does not masquerade as skill, apply diminishing returns to repeated easy boards, and separate assisted from unassisted achievements. Relaxed and timed modes should share completion credit while differing honestly in what they display and reward, so that pressure remains an chosen premium rather than a tax on the player who came to unwind. These are not cosmetic features; they are part of the scoring system, because they decide what a score claims to measure.\n\nThe broader lesson extends beyond one tile game. Any scoring formula is a set of prices, and players will buy whatever is cheapest. Designers who state their budgets, cap their multipliers, price their assistance, and derive their thresholds from named player profiles can predict the behaviour they are purchasing and defend the result to both the relaxed and the competitive player. Designers who skip that arithmetic will still get a behaviour, chosen for them by the formula's extremes. In mahjong solitaire, where the board is calm and every pair is visible, there is no excuse for the second outcome: the numbers are small, the inventory is fixed, and the right answer fits on one page of workings.\n\nFor the practitioner, the sequence of decisions matters as much as the values. Decide first what share of the maximum score completion owns, then what share rhythm may own, then what share speed may own, and only then choose slopes, windows, and caps that respect those shares. Set assistance prices against the speed layer, star thresholds against named profiles, and leaderboard rules against the attempt structure players will actually use. Playtest each budget against the behaviour it was meant to buy, and adjust the layer that misbehaves rather than the total. A mahjong solitaire game built in that order can welcome the player who wants ten quiet minutes and the player who wants a daily contest, on the same board, with the same tiles, differing only in which premiums they choose to chase. That is the standard a scoring system for this game should meet, and the arithmetic in this article shows it is an attainable one.\n\nNone of these recommendations requires new technology, live events, or a larger tile set. They require only that the designer write down the intended price of speed, rhythm, rarity, and help before players discover those prices by exploitation. Mahjong solitaire has survived for decades on the pleasure of reading a stack and clearing it at one's own pace. A scoring system that protects that pleasure while offering bounded premiums to players who want pressure is not a compromise between two games. It is the same game, priced honestly for both of its audiences."
+    }
+  ],
+  "slug": "mahjong-solitaire-timer-scoring-combo-design",
+  "tables": [
+    {
+      "caption": "Score by player profile under three scoring families on the same 72-pair clear",
+      "rows": [
+        [
+          "Profile (clear time)",
+          "Flat + 5/s time bonus",
+          "Aggressive combo (0.25, cap 3.0)",
+          "Gentle combo (0.10, cap 2.0)",
+          "Category pricing (fixed)",
+          "Recommended hybrid"
+        ],
+        [
+          "Relaxed (720 s)",
+          7200,
+          7200,
+          7200,
+          9000,
+          9000
+        ],
+        [
+          "Typical (432 s, one hint in hybrid)",
+          8040,
+          9450,
+          8100,
+          9000,
+          10254
+        ],
+        [
+          "Fast (252 s)",
+          8940,
+          13500,
+          9720,
+          9000,
+          12564
+        ],
+        [
+          "Expert (180 s, single chain)",
+          9300,
+          20700,
+          13850,
+          9000,
+          16910
+        ]
+      ],
+      "source": "Author's illustrative scenario model; parameters and chain structures stated in the Method section."
+    },
+    {
+      "caption": "Assistance prices and their interaction with the capped time bonus (3 points per second)",
+      "rows": [
+        [
+          "Tool",
+          "Penalty (points)",
+          "Break-even condition",
+          "Design intent"
+        ],
+        [
+          "Hint",
+          150,
+          "Pays for itself only if it saves at least 50 s of search",
+          "Worth buying when stuck, wasteful as routine"
+        ],
+        [
+          "Undo",
+          100,
+          "Equals one suited pair's value",
+          "Recover misclicks without free trial-and-error"
+        ],
+        [
+          "Shuffle",
+          500,
+          "Equals about 167 s of time bonus; first shuffle cheaper or free",
+          "Cushion dead boards partly caused by the deal"
+        ],
+        [
+          "Restart (leaderboard attempt)",
+          "Attempt consumed",
+          "Best of 20 inflates expected score by about 1,496 at SD 800",
+          "Limit or median scored attempts against farming"
+        ]
+      ],
+      "source": "Author's illustrative scenario model; penalties stated in the Method section."
+    }
+  ],
+  "title": "Pricing the calm: timer, combo and category scoring in mahjong solitaire tile-pair removal"
+}

@@ -1,0 +1,326 @@
+{
+  "abstract": "Objective: This article examines the scout revisit interval and the stale map problem in real-time strategy design, asking how often a scout must return to a watch point before remembered information under fog of war stops supporting sound decisions. Method: A transparent scenario model tracks eight watch points, revisit intervals from 30 to 240 seconds, mean information age, change rates for quiet and active locations, fresh coverage within 45 seconds, scout opportunity cost, and the expected cost of acting on stale information. Result: Mean information age equals half the revisit interval, so a 120-second interval leaves information 60 seconds old on average and stale at 41.8 percent of decisions at active points. Two cheap scouts on an 80-second interval minimise total cost in the baseline, while worker scouts push the optimum toward one scout and longer intervals. Unequal allocation, revisiting hot points every 40 seconds and cold points every 120 seconds, cuts decision-weighted staleness from 31.2 to 24.9 percent at no extra scout cost. Conclusion: Scout revisit interval, information age, opportunity cost and stale-map risk should be tuned together, because fog of war design is really the design of how quickly knowledge decays.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Scout revisit interval stale map real-time strategy design"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative scenario model of scout revisit intervals and information age, analysed the resulting tables, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be recomputed from the equations and tables in this article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Real-time strategy scouting design is discussed through a stated scenario model and published design literature.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Mean information age E[A] = T / 2 and maximum age A_max = T, where T is the scout revisit interval in seconds and decision time is uniform between visits. At T = 120, E[A] = 120 / 2 = 60 seconds and A_max = 120 seconds. At T = 40, E[A] = 20 seconds.",
+    "Probability that a point changed during information age a is P = 1 - exp(-lambda x a), where lambda is the change rate per second. At a = 60 and active lambda = 0.01, P = 1 - exp(-0.60) = 45.1 percent. At quiet lambda = 0.002, P = 1 - exp(-0.12) = 11.3 percent.",
+    "Average stale probability over uniform age is P_stale = 1 - (1 - exp(-lambda x T)) / (lambda x T). At T = 120 and lambda = 0.01, P_stale = 1 - (1 - exp(-1.2)) / 1.2 = 1 - 0.6988 / 1.2 = 41.8 percent. At T = 40, P_stale = 17.6 percent.",
+    "Fresh fraction within threshold A* = 45 seconds is F = min(1, A* / T), and fresh points equal 8 x F for eight watch points. At T = 120, F = 45 / 120 = 0.375 and fresh points equal 3.0. At T = 60, F = 0.75 and fresh points equal 6.0.",
+    "With loop time L = 160 seconds and s scouts, revisit interval T = L / s. Total cost per minute C = s x c + d x E x P_stale, where c = 13.5, d = 0.5 decisions per minute and E = 300. At s = 2, T = 80, P_stale = 31.2 percent and C = 27.0 + 0.5 x 300 x 0.312 = 73.7 resource-equivalents per minute.",
+    "Weighted staleness under unequal allocation is P_w = w_hot x P_stale(T_hot) + w_cold x P_stale(T_cold). With w_hot = 0.70, T_hot = 40, w_cold = 0.30 and T_cold = 120 at lambda = 0.01, P_w = 0.70 x 17.6 + 0.30 x 41.8 = 24.9 percent. Uniform 80-second patrols give 31.2 percent at the same scout count."
+  ],
+  "keywords": [
+    "real-time strategy",
+    "scout revisit interval",
+    "stale map",
+    "fog of war",
+    "information age",
+    "game design"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T13:40:00Z",
+  "references": [
+    {
+      "authors": "Costikyan, G.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Uncertainty in Games",
+      "url": "https://mitpress.mit.edu/9780262019726/uncertainty-in-games/",
+      "year": 2013
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Half-Real: Video Games Between Real Rules and Fictional Worlds",
+      "url": "https://mitpress.mit.edu/9780262101103/half-real/",
+      "year": 2005
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "taylorfrancis",
+      "source": "CRC Press",
+      "source_site": "tandfonline.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://doi.org/10.1201/b25112",
+      "year": 2019
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A Formal Approach to Game Design and Game Research",
+      "url": "https://aaai.org/papers/04-04-001-mda-a-formal-approach-to-game-design-and-game-research/",
+      "year": 2004
+    },
+    {
+      "authors": "Björk, S.; Holopainen, J.",
+      "database": "google books",
+      "source": "Charles River Media",
+      "source_site": "books.google.com",
+      "title": "Patterns in Game Design",
+      "url": "https://books.google.com/books?isbn=1584503548",
+      "year": 2005
+    },
+    {
+      "authors": "Adams, E.",
+      "database": "google books",
+      "source": "New Riders",
+      "source_site": "books.google.com",
+      "title": "Fundamentals of Game Design",
+      "url": "https://books.google.com/books?isbn=0321929675",
+      "year": 2014
+    },
+    {
+      "authors": "Elias, G. S.; Garfield, R.; Gutschera, K. R.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Characteristics of Games",
+      "url": "https://mitpress.mit.edu/9780262017135/characteristics-of-games/",
+      "year": 2012
+    },
+    {
+      "authors": "Fullerton, T.",
+      "database": "taylorfrancis",
+      "source": "CRC Press",
+      "source_site": "tandfonline.com",
+      "title": "Game Design Workshop: A Playcentric Approach to Creating Innovative Games",
+      "url": "https://www.routledge.com/Game-Design-Workshop-A-Playcentric-Approach-to-Creating-Innovative-Games/Fullerton/p/book/9781138098770",
+      "year": 2019
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    },
+    {
+      "authors": "Calleja, G.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "In-Game: From Immersion to Incorporation",
+      "url": "https://mitpress.mit.edu/9780262015186/in-game/",
+      "year": 2011
+    },
+    {
+      "authors": "Rogers, S.",
+      "database": "google books",
+      "source": "Wiley",
+      "source_site": "books.google.com",
+      "title": "Level Up! The Guide to Great Video Game Design",
+      "url": "https://books.google.com/books?isbn=1118877160",
+      "year": 2014
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Fog of war is often described as a curtain. That image hides the more interesting design problem. A real-time strategy player rarely faces a map that is simply known or unknown. Instead, the player holds a memory of places last seen seconds or minutes ago. An expansion site was empty when the scout passed. A tech building stood unfinished behind a wall. An army gathered near a ramp, then vanished into the dark. Each memory carries an age, and the age quietly determines how much trust the memory deserves.\n\nThis article studies the scout revisit interval. That term means the time between successive visits to the same watch point. A watch point may be an expansion location, a production cluster, a choke point, a drop route or a likely staging area. Between visits, the opponent may build, move, expand or prepare an attack. The displayed map still shows the old state in many games. The player must therefore decide whether the remembered picture remains useful or has become a stale map.\n\nThe distinction matters because scouting is not the same as permanent vision control. Vision control asks which areas a player can see continuously through towers, observers, creep, wards or sensor structures. Revisit design asks a different question. It asks how information decays after a mobile scout leaves, and how much labour a player must spend refreshing it. A game can offer generous static vision yet still produce stale decisions at distant expansions. Conversely, fast cheap scouts can keep a map fresh without any permanent sensor network.\n\nUncertainty is the raw material here. Costikyan treats uncertainty as a source of tension, anticipation and meaningful risk rather than mere missing data [1]. A scout visit converts uncertainty into temporary knowledge. Time then converts that knowledge back into uncertainty. The revisit interval controls the speed of that second conversion. Short intervals keep knowledge firm but consume units, attention and route safety. Long intervals free resources for economy and army, while decisions rest on older and weaker evidence.\n\nRules define what a player may know, when knowledge expires and what refreshing it costs. Salen and Zimmerman place such constraints inside the formal system that produces play [2]. Fog rules therefore shape strategy even when no combat occurs. If scouts are slow and fragile, players accept stale maps and hedge with defensive units. If scouts are cheap and fast, players refresh constantly and react with precision. The same map can support cautious or aggressive play depending only on revisit economics.\n\nThree questions organise the analysis. First, how old is scouted information when a decision actually occurs, rather than when the scout leaves? Second, how likely is the remembered state to have changed, given quiet or active locations? Third, when does another scout stop paying for itself through fresher decisions? These questions connect a simple timing variable to economy, army positioning, map design and player attention.\n\nThe argument is that revisit interval deserves treatment as a primary tuning lever. Designers already tune unit speed, sight radius, map distance and scout cost. Those variables combine into an effective revisit interval, whether or not anyone names it. Naming it makes trade-offs visible. It also reveals that uniform patrols are rarely optimal. Hot points where change is likely and costly deserve frequent visits. Cold points can wait. A stale map is therefore not a failure state. It is a priced condition that players choose, point by point, under pressure.\n\nA scenario model makes the trade-offs concrete without pretending to measure real matches. Eight watch points, stated change rates and stated scout costs generate comparable intervals. The numbers are illustrative, but the relationships are structural. Mean information age grows linearly with interval. Staleness grows with both interval and change rate. Scout cost grows with the number of dedicated units. Somewhere between blindness and omniscience lies an economical rhythm of return.\n\nThe contribution of this article is a new model that joins three quantities usually tuned apart. Those quantities are revisit interval, information age and scout opportunity cost. The model extends standard fog-of-war discussion beyond visible area. It treats remembered area as an asset that depreciates. Depreciation has a rate, and refreshing the asset has a price. Once those two numbers exist, scouting becomes an investment problem. Players invest attention and units to slow the decay of belief.\n\nConsider a concrete early-game moment. A scout sees the opponent take a second expansion at minute four. The player returns home and builds workers. Ninety seconds later, a decision arrives. Should the player expand again, add production or prepare defence? The remembered expansion may now be saturated with workers. A third base may already exist beyond it. An army may be crossing the map. The scout's old observation still matters. It simply matters less with every passing second, and the player feels that weakening.\n\nSpectators experience the same decay differently. Broadcasts often show both players, removing fog for the audience. Viewers then judge decisions with knowledge the player lacked. A move that looks foolish on screen may be rational given a stale map. Commentators who track last-seen times explain the game more fairly. Designers of replay tools can show each player's information age. Such tools teach audiences why uncertainty, not incompetence, drives many dramatic errors.\n\nThe stakes extend beyond competitive matches. Campaign missions teach scouting through scripted ambushes. Cooperative modes divide watch points among teammates. Auto-battler and tower-defence hybrids borrow fog mechanics for wave prediction. Each genre variant reprices revisit labour. The underlying question stays constant. How old may knowledge become before acting on it turns from strategy into superstition?\n\nA final framing point concerns honesty. Games constantly ask players to trust representations. Health bars, minimaps and remembered buildings all claim to describe the world. Fog of war is unusual because the representation admits its own decay. Designing that decay well respects the player. It says that knowledge has a price, that attention is finite and that returning to look again is itself a strategic act worth rewarding."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Game studies offer several lenses for information decay. Juul describes games as rule systems joined to fictional worlds, where the player acts through rules while imagining a represented place [3]. A stale map sits exactly on that seam. The fiction says a base occupies the remembered location. The rules quietly permit that base to have changed. Skilled play means holding both pictures at once. The player imagines the opponent's present while remembering the opponent's past.\n\nSchell's lens-based approach encourages designers to inspect a game from many angles, including challenge, skill, chance and the player's mental model [4]. Through the mental-model lens, a scout visit is a correction event. It replaces a guess with an observation. Between corrections, the model drifts. Designers can tune drift by changing how fast the world can change. Build times, army speed and expansion speed all set the rate at which memory becomes wrong. Revisit interval must be judged against those clocks, not in isolation.\n\nThe MDA framework separates mechanics, dynamics and aesthetics [5]. Fog mechanics and scout movement create dynamics of patrolling, intercepting and guessing. Those dynamics produce aesthetics of tension, discovery and dread. A long revisit interval strengthens dread because every dark corner may hide a finished attack. A short interval strengthens mastery because diligent players feel rewarded with current knowledge. Neither feeling is universally better. The desired emotional register should guide the economical interval.\n\nDesign patterns help name recurring solutions. Björk and Holopainen catalogue patterns that recur across games and interact with one another [6]. Scouting interacts with patterns such as fog of war, asymmetric information, resource gathering and unit interception. Pulling one pattern changes the others. Cheaper scouts increase interception attempts. Interception raises the risk of each revisit. Risk lengthens effective intervals when scouts die or detour. A pattern view warns against tuning scout cost alone.\n\nAdams presents game design as the construction of challenges, choices and balanced systems for a defined audience [7]. Revisit scheduling is a choice architecture problem. The player repeatedly chooses where attention goes next. Too many watch points create an impossible checklist and invite frustration. Too few remove the strategic texture of prioritisation. The number of meaningful points, their distance apart and their change rates together set the cognitive load. Good design keeps the choice hard but legible.\n\nElias, Garfield and Gutschera analyse games through characteristics such as competition, decision complexity and the role of hidden information [8]. Hidden information differs from stale information in an important way. Hidden information was never revealed. Stale information was revealed and then aged. Players often over-trust stale information because it feels like knowledge. That over-trust is a designable psychological effect. Interfaces that show last-seen time can correct it. Interfaces that render memory as solid fact can deepen it.\n\nPlaycentric design insists that these effects be tested with players rather than assumed [9]. Fullerton's iterative approach fits revisit tuning well. A designer can vary scout speed or cost, then watch whether players patrol, gamble or turtle. The important observations are behavioural. Do players check expansions before committing? Do they complain that losses felt unfair? Do they describe the opponent as invisible or merely unread? Such answers locate the interval problem in experience, not only in arithmetic.\n\nArtificial intelligence research adds a further angle. Yannakakis and Togelius discuss how game AI perceives state, plans under constraints and models opponents [10]. A computer opponent with perfect memory and instant reaction breaks the human revisit economy. Fair-feeling AI should suffer information age too. It can store last-seen states, revisit on a schedule and occasionally act on stale beliefs. That makes its mistakes readable. It also lets difficulty scale through revisit discipline rather than hidden omniscience.\n\nCalleja's account of incorporation describes how players internalise a game's environment and act through it fluently [11]. Experienced strategy players incorporate the map clock. They feel that an expansion check is overdue before they calculate anything. Novices lack that rhythm and either scout constantly or forget entirely. Interface support can teach the rhythm. Subtle last-seen shading, scout route tools and alerts convert tacit timing into learnable structure. The goal is not to remove skill. The goal is to make the skill visible enough to practise.\n\nLevel design completes the picture. Rogers emphasises that spaces teach behaviour through layout, sightlines and pacing [12]. Watch point spacing is therefore a scouting decision disguised as geography. Points clustered along one route invite efficient patrols. Points scattered across corners force choices and long intervals. Ramps, watchtowers and open ground change scout survival. A map designer who places expansions is also setting the price of fresh information about those expansions.\n\nTogether, these perspectives frame revisit interval as rules, psychology, space and economy at once. The model below isolates timing and cost so the trade-off can be computed. The wider theory explains why the computed optimum is a starting point rather than a verdict. Feel, fairness, learning and opponent behaviour all move the desirable interval. Arithmetic narrows the search. Playtesting settles it.\n\nInformation theory in strategy games also involves signalling. A scout that is seen sends a message. The opponent learns which point the player cares about. The opponent may then move the army, cancel the expansion or set a trap. Observation changes the observed system. Revisit schedules therefore leak intent. Predictable patrols are easy to deceive. Varied timing and decoy scouts protect the schedule itself. Designers can reward that meta-play with tools for randomising patrol routes.\n\nMemory limits shape the human side of the system. Players cannot hold eight ages, four build timings and an army position in perfect register. They compress the map into stories. The opponent is expanding greedily. The opponent is preparing air units. Stories persist after evidence ages. A fresh scout visit can break a story, which is why surprises feel emotional. The revisit interval sets how long a false story can govern decisions. Shorter intervals produce more story corrections and less dramatic betrayal.\n\nRisk preference interacts with staleness in predictable ways. Cautious players treat old information as nearly worthless. They defend everywhere and expand slowly. Bold players treat old information as mostly true. They commit early and punish hesitation. Neither temperament is correct in general. The change rate decides. Against a fast-changing opponent, caution is accuracy. Against a slow opponent, boldness is efficiency. Good matchmaking and varied opponent styles teach players to calibrate trust rather than adopt a fixed habit.\n\nThe aesthetics of fog also depend on sound and interface texture. A dark map with ambient audio feels alive even when unseen. Silence in a remembered base feels ominous. Designers can use audio cues to refresh partial information without a scout visit. Distant construction sounds or movement rustles reduce effective staleness. Such cues create a middle layer between sight and memory. They complicate the model in a productive way. Partial refresh lowers change uncertainty without resetting information age to zero."
+    },
+    {
+      "title": "Method",
+      "text": "The study uses a transparent scenario model with stated parameters. No match data were collected and no empirical claim is made. A player must watch eight points on a real-time strategy map. The points represent expansions, tech locations and army staging areas. A scout route visits points in sequence. Travel between neighbouring points takes 15 seconds. Dwell time at each point takes 5 seconds. One full loop therefore takes 160 seconds with a single scout.\n\nAdditional scouts split the route into equal sectors. With s scouts, the revisit interval is 160 divided by s seconds. One scout revisits every 160 seconds. Two scouts revisit every 80 seconds. Four scouts revisit every 40 seconds. Eight scouts revisit every 20 seconds. The model first varies interval directly from 30 to 240 seconds. It then maps scout counts to intervals and costs. This separation shows the timing effect before the economic effect.\n\nDecisions are assumed to occur uniformly between visits. A player might commit to an attack, expand or reposition at any moment. Information age at decision time is therefore uniform between zero and the revisit interval. Mean age equals half the interval. Maximum age equals the full interval. This simple assumption captures a common design intuition. Halving the interval halves average ignorance, even though the freshest possible information is unchanged.\n\nChange at a watch point follows a Poisson process. Quiet points change at a rate of 0.002 events per second. That rate means one relevant change every 500 seconds on average. Active points change at 0.01 events per second. That rate means one relevant change every 100 seconds on average. A change might be a new expansion, a finished tech building or a departed army. The probability that information is stale averages the change probability over all possible information ages.\n\nFresh coverage uses a 45-second threshold. Information younger than 45 seconds counts as fresh for reaction purposes. The fresh fraction is the share of the interval inside that threshold. Multiplying by eight gives the expected number of fresh points at a random decision moment. The threshold is a design parameter, not a natural constant. A faster game might demand 25 seconds. A slower game might accept 90 seconds. Sensitivity to the threshold is discussed qualitatively.\n\nScout cost has two parts. A cheap dedicated scout forgoes army or utility value worth 12 resource-equivalents per minute. Expected replacement adds 1.5 per minute, from a 2 percent loss chance per minute and a 75-unit replacement cost. Total carrying cost is 13.5 resource-equivalents per scout per minute. A worker scout is far more expensive. Forgone mining of 55 per minute raises its carrying cost to 56.5 per minute. Comparing the two unit types shows how opportunity cost moves the optimum.\n\nStale decisions also carry a price. The baseline assumes 0.5 relevant decisions per minute across all points. Acting on a changed state costs 300 resource-equivalents in wasted movement, late defence or missed timing. Expected stale-decision cost per minute equals decision rate times error cost times stale probability at active points. Total cost adds scout carrying cost and stale-decision cost. The cheapest scout count under stated parameters is the baseline optimum. Changing any parameter can move it, which is precisely the design lesson.\n\nTwo tables report the calculations. The first varies revisit interval and reports mean age, stale probability for quiet and active points, fresh fraction and fresh points. The second varies scout count and reports interval, staleness, fresh points, carrying cost, twelve-minute cost, stale-decision cost and total cost. Six equations state every formula with worked numbers. Readers can substitute their own map distances, change rates and unit costs. The model's value lies in that substitution.\n\nThe procedure follows five explicit steps. Step one defines the sample of eight watch points and their route geometry. Step two sets the criteria for quiet and active change rates. Step three computes information age and stale probability for each interval. Step four applies scout carrying cost and stale-decision cost. Step five compares scout counts and allocation rules under identical parameters. This protocol keeps every comparison traceable to stated inputs [5].\n\nSelection of parameters favours round, inspectable numbers over false precision. A 160-second loop divides cleanly by common scout counts. Change rates of 0.002 and 0.01 differ by a factor of five. That contrast separates sleepy corners from contested expansions. The 45-second freshness threshold sits near typical reaction and repositioning times. Each choice is a modelling decision, not a measurement. The analysis therefore reports relationships and optima under assumptions. It does not claim that real matches share these exact values.\n\nData sources are the equations themselves. No replay files, telemetry or player interviews enter the calculation. That exclusion is deliberate. A scenario model should first show what timing alone implies. Empirical work can later estimate real change rates from replays. Review of published design literature supplies the interpretive frame. The method thus combines formal analysis with qualitative design review [9].\n\nSensitivity checks vary one parameter at a time. Worker scouts raise carrying cost from 13.5 to 56.5 per minute. High-stakes decisions raise decision rate and error cost together. Unequal allocation changes interval distribution without changing scout count. These comparisons identify which parameters control the optimum. A parameter that never moves the optimum is decoration. A parameter that flips the optimum is a design lever.\n\nReproducibility requires only arithmetic. Every table entry follows from the six equations and the parameters above. A reader with a spreadsheet can rebuild both tables in minutes. Substituting a 200-second loop models a larger map. Substituting lambda values of 0.005 and 0.02 models a faster game. Substituting a carrying cost of 25 models a mid-priced scout. The protocol invites those substitutions. Design insight comes from watching the optimum move."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first table shows how quickly memory ages. A 30-second revisit interval keeps mean information age at 15 seconds. Active points are stale at only 13.6 percent of decisions. All eight points count as fresh under the 45-second threshold. That regime feels like near-continuous surveillance. It suits small maps, cheap flying scouts or late-game sensor saturation. It also removes much of the guessing that makes fog of war dramatic [1].\n\nDoubling the interval to 60 seconds doubles mean age to 30 seconds. Active staleness rises to 24.8 percent. Six of eight points remain fresh on average. The player still reacts from mostly current knowledge. Yet one decision in four rests on a changed active point. That mixture supports confident plans with occasional surprises. Many competitive designs plausibly live near this band, although the model cannot prove where real games sit.\n\nAt 120 seconds, mean age reaches 60 seconds. Active staleness climbs to 41.8 percent. Only three points are fresh on average. The map picture is now a historical document with recent footnotes. Players must hedge, split defences or accept gambles. Quiet points remain comparatively safe, with staleness at 11.1 percent. The contrast is the key insight. A single interval cannot be right for both point types. Uniform patrols over-serve quiet points and under-serve active ones.\n\nAt 240 seconds, mean age is 120 seconds and active staleness reaches 62.1 percent. Fewer than two points are fresh. Decisions about active locations are more likely wrong than right in their remembered detail. Such intervals suit horror-like dread, very large maps or deliberate information scarcity. They frustrate players when losses feel arbitrary. The fairness boundary depends on whether the player chose the risk or the interface hid it [4].\n\nThe second table converts timing into economics. One cheap scout gives a 160-second interval and 50.1 percent active staleness. Carrying cost is only 13.5 per minute. Expected stale-decision cost is 75.2 per minute. Total cost reaches 88.7 per minute. Saving on scouts proves expensive because errors dominate the ledger. A player who refuses to scout is not saving resources. The player is spending them later, in worse positions.\n\nTwo cheap scouts halve the interval to 80 seconds. Active staleness falls to 31.2 percent. Carrying cost doubles to 27.0 per minute, while stale-decision cost drops to 46.7. Total cost falls to 73.7 per minute, the baseline minimum. Three scouts reach a 53.3-second interval and 22.5 percent staleness. Their total cost is 74.2 per minute, almost identical. The optimum is a plateau rather than a spike. Designers should welcome that flatness because players with different styles can both be nearly right.\n\nFour scouts push the interval to 40 seconds and staleness to 17.6 percent. Total cost rises to 80.4 per minute. Eight scouts reach 20 seconds and 9.4 percent staleness, but total cost climbs to 122.1. Freshness beyond the plateau buys certainty at increasing prices. That certainty may still be worth buying before a decisive attack. The model prices average minutes, while matches contain exceptional minutes. A temporary surge of scouting before commitment can beat the steady optimum.\n\nUnit type changes everything. If scouts are workers, carrying cost jumps to 56.5 per minute each. One worker scout then costs 131.7 per minute in total. Two cost 159.7. The optimum collapses toward minimal scouting, even though information is poor. Early-game worker scouting therefore needs special justification. It pays when the first information prevents a catastrophic build-order loss. It rarely pays as a permanent patrol. Games that force worker scouts create a sharp early decision. Games with cheap dedicated scouts create a continuous rhythm instead.\n\nDecision stakes move the optimum in the opposite direction. Suppose decisions occur once per minute and each stale error costs 600. Stale-decision cost becomes 600 times stale probability. Two scouts then total about 214 per minute. Four scouts total about 160. Six scouts total about 154, near the new optimum. High-stakes phases justify dense revisits. Late-game army movements, doom drops and base trades raise both decision rate and error cost. Scouting intensity should rise with stakes, not merely with income.\n\nUnequal allocation offers the largest free improvement. Two scouts provide six visits per minute across eight points. Uniform patrols revisit every point every 80 seconds, with 31.2 percent active staleness. Instead, designate two hot points and six cold points. Visit hot points every 40 seconds, using three visits per minute. Visit cold points every 120 seconds, using the other three visits. If 70 percent of decisions concern hot points, weighted staleness falls to 24.9 percent. No extra scout is purchased. Prioritisation itself creates freshness where it matters.\n\nThat result speaks directly to skill expression. Weak players patrol uniformly or chase the last alarm. Strong players rank points by change rate and consequence. They revisit the expansion that would break the economy, not the corner that merely might contain a tower. Design can support that skill with route planning tools and per-point last-seen indicators. Design can also flatten it by automating patrols completely. Automation shifts skill from scheduling to interpretation. Whether that shift helps depends on the intended audience [7].\n\nRoute geography modifies the arithmetic. The model assumes equal 20-second segments. Real maps contain detours, cliffs, airspace restrictions and defended approaches. A point behind enemy lines may cost 45 seconds to reach and risk the scout. Its effective interval grows even if nominal patrols look frequent. Map designers can create scouting lanes, sensor perches and risky shortcuts [12]. Each feature reprices information about specific points. Balanced maps need not equalise those prices. They should make the price differences readable and contestable.\n\nCounterplay deserves equal attention. Opponents kill scouts, hide tech in odd corners and fake expansions. Killing a scout lengthens the victim's interval and may blind a whole sector. That makes scout interception a strategic act, not housekeeping. Designers should decide how punishing interception feels. If one dead scout creates minutes of blindness, players may stop scouting after early losses. Cheap replacements, multiple scout types and partial sensor coverage soften the cliff. The goal is a gradient of ignorance, not a switch between sight and darkness.\n\nInterface design determines whether players understand their own staleness. A last-seen timer on remembered buildings turns hidden arithmetic into visible judgement. Fading remembered structures as they age communicates decay without numbers. Alerts when a point passes a chosen age threshold teach revisit rhythm. These aids follow the incorporation argument. They help novices internalise timing that experts already feel [11]. They also reduce the unfairness of stale losses, because the game admitted the memory was old.\n\nArtificial opponents should obey similar decay. An AI that reacts instantly to unseen expansions destroys trust in fog rules. An AI with stated revisit sectors, memory age and occasional stale commitments feels like a participant. Difficulty can scale by shortening its interval, improving its prioritisation or lowering its error rate. Those knobs are more honest than resource cheats. They also mirror the human skill being taught [10].\n\nPlaytesting should measure behaviour around the computed plateau. Useful metrics include visits per point per minute, information age at major commitments and losses preceded by long-unseen points. Designers can compare cheap-scout and worker-scout variants on the same map. They can ask players after losses whether the missing information felt available, expensive or impossible. Playcentric iteration turns the model's parameters into observed experience [9]. The numbers propose. Players dispose.\n\nSeveral limitations bound the conclusions. Poisson change ignores deliberate timing, because opponents hide changes precisely when scouts leave. Uniform decision timing ignores planned attacks that follow fresh scouts. Equal sectors ignore terrain and interception. Resource-equivalents compress attention, supply and army value into one currency. Each simplification is stated so designers can replace it. The structural findings survive replacement. Age scales with interval, staleness scales with change rate, and prioritisation beats uniform patrol at equal cost.\n\nDesign recommendations follow. Price scouts so the economical interval matches the intended emotional register. Provide at least one low-opportunity-cost scout for sustained revisits. Space watch points so routes create choices rather than chores. Show information age in the interface. Let hot points be marked and revisited more often. Scale AI difficulty through revisit discipline. Above all, tune interval, change rate and scout cost together, because players experience their product as the freshness of the map.\n\nTeam games redistribute the revisit burden. Two teammates can split eight points into two sectors of four. Each player then maintains a shorter effective interval with one scout. Communication becomes the new bottleneck. A point seen by a teammate is fresh only if the observation is shared and trusted. Pings, shared vision and voice reports act as refresh mechanisms. Designers of cooperative modes should price communication tools as scouting infrastructure. A clear ping system can be worth another scout.\n\nAsymmetric factions complicate fairness. A faction with flying scouts crosses cliffs and ignores ground blockers. Its loop time shrinks on the same map. A faction with burrowed or cloaked scouts risks less interception. Its carrying cost falls. Balance teams often compensate with weaker armies or slower economy. The model suggests a cleaner comparison. Equalise the cost of achieving a target interval, then let faction flavour decide how that interval is achieved. Freshness parity is a balance dimension in its own right.\n\nDynamic events can reset staleness without player labour. Neutral observers, periodic scans and map-wide announcements refresh selected points. Designers should treat such events as scheduled scout visits granted by the system. They compress intervals at dramatic moments. A scan before a final battle raises decision quality and reduces anticlimactic ambushes. Too many free refreshes, however, erase the scouting skill. The rationing of free information is therefore part of revisit design.\n\nAccessibility considerations argue for visible age and forgiving defaults. Players with slower input speed cannot maintain dense patrols. Players with attention difficulties lose track of point ages sooner. Optional patrol automation, age indicators and scout reminders lower the execution floor. They preserve strategic choice about where to look. They reduce punishment for forgetting to look at all. Competitive ladders may restrict automation. Casual and cooperative modes can embrace it. The interval optimum differs by audience, as Adams would predict [7].\n\nFinally, the model warns against a common tuning error. Designers sometimes buff scout speed to help struggling players. Faster scouts shorten travel time and intervals. They also reach danger sooner and may die more often. They may reveal intent earlier. The net effect on freshness is empirical, not automatic. Measuring information age at decision moments catches the true effect. Measuring scout speed alone does not. Telemetry should record the age of knowledge behind major commitments."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The scout revisit interval governs how quickly knowledge decays under fog of war. In the scenario model, mean information age equals half the revisit interval. A 120-second interval therefore leaves information 60 seconds old on average. At active watch points, that stale map misleads 41.8 percent of decisions. Quiet points tolerate the same interval far better. Information age, change rate and decision stakes must be read together.\n\nEconomics set the practical rhythm. Two cheap scouts on an 80-second interval minimise total cost in the baseline, balancing opportunity cost against the expected cost of acting on stale information. Worker scouts push the optimum toward one scout and longer intervals, because forgone mining raises opportunity cost sharply. Higher decision stakes pull the optimum back toward frequent revisits. Scout type and match phase therefore change the right interval as surely as map distance does.\n\nPrioritisation is the cheapest improvement available. Revisiting hot points every 40 seconds and cold points every 120 seconds cuts decision-weighted staleness from 31.2 to 24.9 percent at no extra scout cost. Uniform patrols waste freshness on quiet locations. Ranked revisit schedules convert the same scouts into fresher decisions where change is likely and costly. Interface tools that show information age help players learn that ranking.\n\nReal-time strategy design should treat scout revisit interval, information age, opportunity cost and stale-map risk as one tuning system. Fog of war is not only the design of darkness. It is the design of how quickly knowledge decays, what refreshing knowledge costs and how honestly the game displays the age of what the player remembers.\n\nThis contribution extends fog-of-war design from visible area to depreciating memory. The new model gives designers a shared vocabulary for that depreciation. Revisit interval names the refresh rhythm. Information age names the condition of belief at decision time. Opportunity cost names the price of refreshing belief. Stale-map risk names the expected penalty for trusting old belief. With those four terms, balance discussions become precise. A proposed change can state which term it moves and by how much.\n\nThe practical sequence is simple. Choose the emotional register first, from mastery to dread. Set scout cost and map spacing so the economical interval matches that register. Rank watch points by change rate and consequence. Show information age honestly in the interface. Test whether players patrol, prioritise or gamble. Adjust change rates, scout price and route geometry together. The stale map then becomes a designed condition that players manage, rather than an accident that manages them.\n\nThe baseline numbers deserve one restatement. Eight watch points and a 160-second loop define the scenario. One cheap scout leaves active points stale at half of all decisions. Two cheap scouts cut that share to 31.2 percent and minimise total cost. Three scouts match that cost while buying extra freshness. Four or more scouts purchase certainty beyond the economical plateau. Worker scouts reverse the lesson, because forgone mining makes permanent patrols wasteful. High-stakes decisions reverse it again, because expensive errors justify dense revisits. Context, not habit, should set the rhythm of return.\n\nUnequal allocation remains the most transferable finding. Hot points revisited every 40 seconds and cold points every 120 seconds beat uniform patrols at equal cost. Decision-weighted staleness falls from 31.2 to 24.9 percent. That gain requires judgement rather than resources. It rewards players who rank locations by change rate and consequence. It also gives designers a skill to teach through interface age indicators, route tools and campaign missions. Scouting mastery is scheduling mastery.\n\nFuture work can replace scenario parameters with measured ones. Replay analysis could estimate change rates by map location and match phase. Telemetry could record information age behind expansions, attacks and retreats. Interviews could reveal how old players believe their information is. Comparing believed age with actual age would expose over-trust directly. Such evidence would refine the model without changing its structure. Interval, age, cost and risk would remain the organising quantities.\n\nUntil then, the design rule stands. Treat the scout revisit interval as a primary lever. Price information age through scout opportunity cost. Display stale-map risk honestly. Reward prioritised return over uniform patrol. A map that ages at a designed rate produces decisions that feel earned, surprises that feel fair and fog that feels like strategy rather than darkness."
+    }
+  ],
+  "slug": "scout-revisit-interval-stale-map-real-time-strategy-design",
+  "tables": [
+    {
+      "caption": "Revisit interval at eight watch points: mean information age, stale probability at quiet and active points, and fresh coverage within 45 seconds",
+      "rows": [
+        [
+          "Revisit interval (seconds)",
+          "Mean information age (seconds)",
+          "Maximum age (seconds)",
+          "Stale at quiet points (percent)",
+          "Stale at active points (percent)",
+          "Fresh fraction",
+          "Fresh points of eight"
+        ],
+        [
+          30,
+          15,
+          30,
+          2.9,
+          13.6,
+          1,
+          8
+        ],
+        [
+          60,
+          30,
+          60,
+          5.8,
+          24.8,
+          0.75,
+          6
+        ],
+        [
+          90,
+          45,
+          90,
+          8.5,
+          34.1,
+          0.5,
+          4
+        ],
+        [
+          120,
+          60,
+          120,
+          11.1,
+          41.8,
+          0.375,
+          3
+        ],
+        [
+          180,
+          90,
+          180,
+          16,
+          53.6,
+          0.25,
+          2
+        ],
+        [
+          240,
+          120,
+          240,
+          20.6,
+          62.1,
+          0.188,
+          1.5
+        ]
+      ],
+      "source": "Author's illustrative scenario model; parameters stated in the Method section."
+    },
+    {
+      "caption": "Scout count on a 160-second loop: revisit interval, active-point staleness, fresh points, carrying cost and total cost per minute",
+      "rows": [
+        [
+          "Scouts",
+          "Revisit interval (seconds)",
+          "Mean age (seconds)",
+          "Stale at active points (percent)",
+          "Fresh points of eight",
+          "Carrying cost per minute",
+          "Cost over 12 minutes",
+          "Stale-decision cost per minute",
+          "Total cost per minute"
+        ],
+        [
+          1,
+          160,
+          80,
+          50.1,
+          2.25,
+          13.5,
+          162,
+          75.2,
+          88.7
+        ],
+        [
+          2,
+          80,
+          40,
+          31.2,
+          4.5,
+          27,
+          324,
+          46.7,
+          73.7
+        ],
+        [
+          3,
+          53.3,
+          26.7,
+          22.5,
+          6.75,
+          40.5,
+          486,
+          33.7,
+          74.2
+        ],
+        [
+          4,
+          40,
+          20,
+          17.6,
+          8,
+          54,
+          648,
+          26.4,
+          80.4
+        ],
+        [
+          6,
+          26.7,
+          13.3,
+          12.2,
+          8,
+          81,
+          972,
+          18.3,
+          99.3
+        ],
+        [
+          8,
+          20,
+          10,
+          9.4,
+          8,
+          108,
+          1296,
+          14,
+          122.1
+        ]
+      ],
+      "source": "Author's illustrative scenario model; parameters stated in the Method section."
+    }
+  ],
+  "title": "Scout revisit interval and the stale map in real-time strategy design: information age, fog of war and the cost of returning"
+}

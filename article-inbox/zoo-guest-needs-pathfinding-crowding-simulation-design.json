@@ -1,0 +1,301 @@
+{
+  "abstract": "Objective: This article examines zoo and park guest artificial intelligence, linking guest needs, utility-based destination choice, pathfinding congestion, exhibit crowding, queue spillback, happiness, and spending. Methods: A transparent scenario model combines need clocks for hunger, thirst, toilet urgency, and fatigue with utility scores, a fourth-power path congestion curve, exhibit frontage capacity, queueing formulas, and logistic souvenir purchase probability. Four simultaneous occupancy loads and four interventions are compared. Results: Thirst triggers near one hundred minutes and hunger near one hundred forty-three minutes. Happiness falls from seventy-eight point two at sixteen hundred occupants to sixty-two point six at twenty-four hundred and thirty-three point zero at thirty-two hundred. Souvenir revenue peaks near twenty-four hundred occupants, then declines despite higher attendance. Path widening gives the largest single happiness gain, ahead of exhibit frontage and an extra food till. Conclusion: Guest simulation should expose bottlenecks through visible queues, crowded rails, and slow paths. Sizing paths and frontage for peak load, containing queue spillback, and sharing waiting information keep happiness and spending aligned.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Zoo guest needs pathfinding crowding simulation design"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative scenario model of zoo guest needs, congestion, queues, happiness and spending, analysed the resulting tables, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be recomputed from the equations and tables in this article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Zoo guest simulation is discussed through a stated scenario model and published design literature.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Need trigger time T = (threshold - start) / rate. Hunger gives (70 - 20) / 0.35 = 142.9 minutes. Thirst gives (65 - 15) / 0.50 = 100.0 minutes. Toilet urgency gives (60 - 10) / 0.28 = 178.6 minutes, and fatigue gives (55 - 5) / 0.22 = 227.3 minutes.",
+    "Destination utility U = appeal - 0.6 x (distance / 100) - 0.15 x wait - 2.0 x crowding ratio, plus 6 for a matching urgent need. Elephants score 9 - 1.8 - 1.2 - 1.7 = 4.3. Otters score 7 - 0.6 - 0.3 - 0.8 = 5.3, so otters are chosen.",
+    "Path travel time t = t0 x (1 + 0.8 x r^4), where t0 = 2.78 minutes for 200 metres at 1.2 metres per second and r is volume divided by capacity. At r = 1.2, t = 2.78 x 2.659 = 7.39 minutes. At r = 1.6, t = 2.78 x 6.243 = 17.34 minutes.",
+    "Exhibit crowding ratio R = arrival demand / comfortable throughput. Frontage of 30 metres at 0.75 metres per viewer holds 40 viewers, and 4-minute dwell gives throughput of 10 viewers per minute. At 2,400 occupants demand is 12 per minute, so R = 1.2 and satisfaction multiplier exp(-0.9 x 0.2) = 0.835.",
+    "Food queue waiting Wq = lambda / (mu x (mu - lambda)), with service rate mu = 4 guests per minute. At lambda = 3.6, Wq = 3.6 / (4 x 0.4) = 2.25 minutes. Mean queue Lq = lambda x Wq = 8.1 guests, giving a tail of 8.1 x 0.6 = 4.86 metres.",
+    "Happiness H = 82 - 12 x ln(congestion multiplier) - 25 x max(0, R - 1) - 1.2 x min(Wq, 10). At 2,400 occupants, H = 82 - 11.73 - 5.00 - 2.70 = 62.57. Souvenir probability uses logit = -1.2 + 0.03 x (H - 50) - 0.04 x 15 = -1.423, giving probability 0.194."
+  ],
+  "keywords": [
+    "zoo simulation",
+    "guest artificial intelligence",
+    "crowd simulation",
+    "utility-based choice",
+    "queue spillback",
+    "park management game"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T13:40:00Z",
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "taylorfrancis",
+      "source": "CRC Press",
+      "source_site": "tandfonline.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://doi.org/10.1201/b25112",
+      "year": 2019
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    },
+    {
+      "authors": "Millington, I.",
+      "database": "taylorfrancis",
+      "source": "CRC Press",
+      "source_site": "tandfonline.com",
+      "title": "Artificial Intelligence for Games",
+      "url": "https://www.routledge.com/Artificial-Intelligence-for-Games/Millington/p/book/9781138483972",
+      "year": 2019
+    },
+    {
+      "authors": "Mark, D.",
+      "database": "google books",
+      "source": "Charles River Media",
+      "source_site": "books.google.com",
+      "title": "Behavioral Mathematics for Game AI",
+      "url": "https://books.google.com/books?isbn=1584506849",
+      "year": 2009
+    },
+    {
+      "authors": "Reynolds, C. W.",
+      "database": "acm",
+      "source": "ACM SIGGRAPH Computer Graphics",
+      "source_site": "dl.acm.org",
+      "title": "Flocks, Herds and Schools: A Distributed Behavioral Model",
+      "url": "https://doi.org/10.1145/37401.37406",
+      "year": 1987
+    },
+    {
+      "authors": "Helbing, D.; Molnár, P.",
+      "database": "aps",
+      "source": "Physical Review E",
+      "source_site": "journals.aps.org",
+      "title": "Social Force Model for Pedestrian Dynamics",
+      "url": "https://doi.org/10.1103/PhysRevE.51.4282",
+      "year": 1995
+    },
+    {
+      "authors": "van den Berg, J.; Lin, M.; Manocha, D.",
+      "database": "ieee",
+      "source": "IEEE International Conference on Robotics and Automation",
+      "source_site": "ieeexplore.ieee.org",
+      "title": "Reciprocal Velocity Obstacles for Real-Time Multi-Agent Navigation",
+      "url": "https://doi.org/10.1109/ROBOT.2008.4543489",
+      "year": 2008
+    },
+    {
+      "authors": "Moussaïd, M.; Helbing, D.; Theraulaz, G.",
+      "database": "pnas",
+      "source": "Proceedings of the National Academy of Sciences",
+      "source_site": "pnas.org",
+      "title": "How Simple Rules Determine Pedestrian Behavior and Crowd Disasters",
+      "url": "https://doi.org/10.1073/pnas.1016507108",
+      "year": 2011
+    },
+    {
+      "authors": "U.S. Bureau of Public Roads",
+      "database": "google books",
+      "source": "U.S. Department of Commerce",
+      "source_site": "books.google.com",
+      "title": "Traffic Assignment Manual",
+      "url": "https://archive.org/details/trafficassignmen00unit",
+      "year": 1964
+    },
+    {
+      "authors": "Little, J. D. C.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "A Proof for the Queuing Formula: L = lambda W",
+      "url": "https://doi.org/10.1287/opre.9.3.383",
+      "year": 1961
+    },
+    {
+      "authors": "Gross, D.; Shortle, J. F.; Thompson, J. M.; Harris, C. M.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "wiley.com",
+      "title": "Fundamentals of Queueing Theory",
+      "url": "https://www.wiley.com/en-us/Fundamentals+of+Queueing+Theory%2C+4th+Edition-p-9780471791270",
+      "year": 2008
+    },
+    {
+      "authors": "Helbing, D.; Farkas, I.; Vicsek, T.",
+      "database": "nature",
+      "source": "Nature",
+      "source_site": "nature.com",
+      "title": "Simulating Dynamical Features of Escape Panic",
+      "url": "https://doi.org/10.1038/35035023",
+      "year": 2000
+    },
+    {
+      "authors": "Fullerton, T.",
+      "database": "taylorfrancis",
+      "source": "CRC Press",
+      "source_site": "tandfonline.com",
+      "title": "Game Design Workshop: A Playcentric Approach to Creating Innovative Games",
+      "url": "https://www.routledge.com/Game-Design-Workshop-A-Playcentric-Approach-to-Creating-Innovative-Games/Fullerton/p/book/9781138098770",
+      "year": 2019
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A zoo management game sells two fantasies at once. The player builds habitats, hires keepers, and chooses which animals arrive. The player also runs a small city of visitors. Those visitors arrive hungry, thirsty, tired, and curious. They follow paths, gather at fences, queue for food, and spend money. If their simulation is weak, the park feels empty even when animal exhibits are rich. If their simulation is strong, every path junction becomes a management decision. Guest behaviour is therefore not decoration around the animal systems. It is the system that turns layout into income, reputation, and visible life.\n\nThis dual role creates a particular design problem. Animal exhibits have fixed locations and predictable viewing areas. Guests move, change their minds, and interfere with one another. A popular elephant yard attracts a crowd because it is popular. That crowd then slows the path beside it. Slower movement delays lunch, toilet visits, and the next exhibit. Delay lowers happiness, and lower happiness reduces souvenir spending. The same success that fills the park can quietly damage the experience inside it. Rules and feedback loops of this kind define the playable structure of a management game [1]. A designer needs lenses for seeing those loops before balancing numbers blindly [2].\n\nGuest artificial intelligence usually combines several simple layers. Each guest carries needs such as hunger, thirst, toilet urgency, and fatigue. Each guest also holds preferences for species, rides, food, and souvenirs. A decision layer compares possible destinations and chooses one. A pathfinding layer then routes the guest through the path network. A local steering layer avoids bodies, fences, benches, and queue tails. Finally, an evaluation layer records waiting, crowding, prices, and satisfaction. Artificial intelligence in games often succeeds through such readable combinations rather than opaque realism [3]. The guest must look purposeful to the player watching from above.\n\nThe layers cannot be tuned independently. Faster need growth sends more guests to food stalls. More food trips create longer queues at midday. Longer queues spill onto paths and narrow the walking space. Narrower paths slow guests who never intended to eat. Those delayed guests reach exhibits later and in worse moods. Their lower happiness then reduces discretionary spending near the exit. One hunger parameter has travelled through movement, crowding, emotion, and revenue. A useful design model must follow that whole chain. It must also stay transparent enough for a designer to adjust.\n\nThis article studies that chain in a stylised zoo or theme park. The objective is to connect guest needs, utility-based destination choice, pathfinding congestion, exhibit crowding, queue spillback, happiness, and spending in one quantitative framework. The contribution is a new model that keeps every parameter visible and every calculation reproducible. It is not a claim about one commercial title or one real zoo. It is a design instrument for comparing layouts and service levels. The model asks where the first failure appears as attendance rises. It also asks which intervention repairs that failure most efficiently.\n\nThree questions organise the analysis. First, how quickly do ordinary needs convert a sightseeing crowd into service demand? Second, at what load do paths, viewing rails, and food queues stop absorbing extra guests gracefully? Third, how does the resulting unhappiness change spending, and can more guests ever produce less souvenir revenue? These questions matter because attendance is usually treated as pure success. Ticket income may indeed rise with every additional visitor. Inside the park, however, congestion costs are nonlinear. The thousandth extra guest can cost far more comfort than the hundredth.\n\nThe article proceeds from theory to a worked scenario. The Theoretical Background reviews needs, utility choice, crowd movement, congestion functions, and queueing. The Method section defines a reference park, four need clocks, and explicit equations. The Development and Discussion section compares four attendance loads and four interventions. The Conclusion returns to practical rules for path width, exhibit frontage, staffing, and placement. Throughout, numbers are illustrative rather than measured from players. Their value lies in exposing thresholds, trade-offs, and feedback direction. A production team would replace the parameters with playtest telemetry. The structure of the argument would remain usable after that replacement.\n\nA final distinction guides the whole discussion. Simulation depth is not the same as simulation legibility. Guests who form a visible queue communicate a staffing problem instantly. Guests who slow beside a crowded rail communicate a frontage problem. Guests who abandon a distant exhibit communicate a placement or information problem. Good guest artificial intelligence therefore acts as a diagnostic display for the player [2]. The model below preserves those signals instead of hiding them inside one satisfaction score. Happiness is calculated last, after the physical causes have been counted. That ordering is the central design choice of this article."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Needs give simulated guests a reason to interrupt sightseeing. A hunger value rises with time, walking effort, and perhaps weather. Thirst usually rises faster, especially during hot simulated afternoons. Toilet urgency follows drinking and eating with a delay. Fatigue accumulates through distance walked and time spent standing. Each need can be represented on a simple zero-to-one-hundred scale. Thresholds convert a rising value into a destination request. Below the threshold, the need merely colours utility scores. Above it, the need can override species preferences entirely. Game artificial intelligence commonly uses such state variables to trigger believable behaviour changes [4].\n\nThe exact clock rates shape the rhythm of a park day. If hunger rises too slowly, food stalls become optional scenery. If it rises too quickly, guests spend the visit cycling between stalls. Thirst creates shorter and more frequent interruptions than hunger. Toilet demand is less flexible because delay becomes distress rather than appetite. Fatigue works differently again, because benches and shade can relieve it cheaply. A designer should therefore avoid one generic discomfort meter. Separate clocks create separate placement problems around the map. They also create peaks at different times, which smooths total service demand.\n\nNeed relief must also be modelled, not only need growth. Eating reduces hunger strongly but may increase thirst or toilet urgency later. Drinking relieves thirst quickly and can be served from small kiosks. Sitting restores energy slowly while occupying scarce bench capacity. A toilet visit is short when facilities are empty and miserable when they are not. These asymmetries explain why service buildings cannot share one template. Each facility has its own arrival pattern, service time, queue tolerance, and spatial footprint. Behavioural mathematics helps express those differences as comparable scores [5].\n\nUtility-based destination choice connects needs to the map. A guest scores each candidate exhibit, stall, bench, toilet, or shop. Appeal raises the score, while distance, expected waiting, and crowding lower it. An urgent need adds a large bonus to matching facilities. Personality weights make families, enthusiasts, and bargain hunters choose differently. Random variation prevents every guest from selecting the same optimum. Utility systems are valued in game artificial intelligence because designers can inspect each term [4]. When a guest behaves oddly, the score breakdown shows why. That inspectability matters during balancing and bug fixing alike.\n\nUtility choice also creates herding unless congestion enters the score. Every guest may independently identify the elephant yard as best. Their combined arrival then destroys the conditions that made it attractive. Including current crowding and expected queue time creates negative feedback. Some guests divert to otters, penguins, or a nearby garden instead. Signs, maps, and staff recommendations can strengthen that diversion. In design terms, information becomes a congestion-management tool. A sign that reveals waiting time changes behaviour without moving any fence. The model therefore treats perceived crowding as part of destination utility [5].\n\nPathfinding operates below destination choice. A graph search finds a route through path junctions and gates. Edge costs can include distance, slope, surface quality, and current congestion. If congestion updates edge costs, later guests may choose alternate loops. That rerouting spreads load, but excessive sensitivity causes oscillation. Guests may flood a quiet path until it becomes the crowded one. Damped updates and personal cost variation reduce that flip-flopping. Pathfinding and movement are separate problems in game artificial intelligence [4]. A perfect route still fails if bodies cannot pass through it.\n\nLocal steering handles the final metres around other guests. Classic flocking work showed that simple local rules generate complex group motion [6]. Social-force models represent pedestrians as agents with desired velocity and repulsion terms [7]. Reciprocal velocity obstacles choose collision-free velocities among moving agents [8]. Empirical crowd research shows that people also follow, hesitate, and form lanes [9]. A zoo guest, however, is not only avoiding collisions. The guest stops, turns toward animals, gathers children, and blocks the rail. Stopping behaviour distinguishes exhibit crowds from commuter crowds. The simulation must represent viewers as obstacles with dwell time.\n\nCongestion on a path segment is nonlinear. At low density, extra walkers barely affect speed. Near capacity, small additions force frequent stopping and sideways negotiation. Transport modelling captures this pattern with volume-delay functions. The Bureau of Public Roads function raises travel time by a power of the volume-to-capacity ratio [10]. Adapted to pedestrians, it gives designers a compact congestion curve. The curve need not imitate physics exactly to be useful. It must punish overload sharply and reward spare capacity visibly. It must also feed back into route choice and happiness.\n\nExhibit crowding differs from path congestion. A viewing rail has frontage, depth, and sightline quality. The first row sees the animal clearly and controls the best positions. Later arrivals stand behind taller strangers and see fragments. Children may see nothing unless platforms or glass improve the geometry. Satisfaction therefore depends on occupancy relative to comfortable capacity. Dwell time also changes under crowding, because frustrated guests leave sooner. That early departure partly relieves the rail, creating another feedback loop. Animal visibility itself varies, so a hidden animal should empty the rail faster.\n\nQueues introduce a second nonlinear system. Little's law relates average number in a system, arrival rate, and time spent [11]. Queueing theory shows why waiting explodes as utilisation approaches one [12]. A food stall serving four guests per minute copes easily at three arrivals. At three point nine arrivals, the same stall produces very long waits. Nothing about the building changed, yet the experience collapsed. This threshold behaviour is exactly what management games should dramatise. Staffing decisions become meaningful when the queue curve bends sharply.\n\nQueue spillback couples service back into movement. A queue occupies physical space beyond the stall counter. If the forecourt is shallow, the tail crosses the walking path. Passing guests slow down, detour, or push through gaps. Their delay raises fatigue and may make them miss a keeper talk. The queue also advertises popularity, which can attract or repel newcomers. Some guests join because the stall must be good. Others leave because lunch would consume their afternoon. Balking and reneging therefore belong in a mature guest model [12].\n\nHappiness aggregates these experiences, but aggregation must remain interpretable. Exhibit satisfaction, need relief, waiting, crowding, price fairness, and cleanliness all contribute. A single score can drive leaving time, recommendation, and spending. The designer still needs component breakdowns for diagnosis. Escape-panic research warns that crowd emotion can amplify physical congestion [13]. A zoo game uses a gentler version of the same coupling. Unhappy guests hurry, cluster at exits, and abandon optional purchases. Happy guests linger, browse, and tolerate a premium souvenir price.\n\nSpending is consequently a feedback variable, not a fixed tax per guest. Food and drink purchases are partly compulsory once needs become urgent. Souvenirs, photographs, and premium experiences are discretionary. Discretionary conversion should rise with happiness and fall with price. It should also depend on exposure, because guests cannot buy from unseen shops. Placement near exits captures departing guests with remaining time and goodwill. Placement beside a congested rail captures attention but may worsen blockage. Practical game artificial intelligence texts emphasise such readable cause and effect [14]. The player should see why a shop thrives or fails.\n\nPlaycentric design adds a final requirement. The player must be able to experiment, observe, and revise the park [14]. Widening a path, adding a till, or extending a rail should produce visible change. If every intervention helps equally, the simulation teaches nothing. If one hidden parameter dominates, experimentation feels arbitrary. A transparent scenario model can test interventions before implementation. It identifies which bottleneck binds first at each attendance level. That identification is the bridge from theory to the worked model below."
+    },
+    {
+      "title": "Method",
+      "text": "The reference park is a compact zoo with one main loop. Four food stalls serve the site, alongside drink kiosks and toilet blocks. One especially popular exhibit anchors the far side of the loop. A representative path segment is two hundred metres long. Guests walk that segment at one point two metres per second when unimpeded. Free-flow travel time is therefore two point seven eight minutes. Segment capacity is defined as two thousand guests present in the park. That definition converts attendance into a volume-to-capacity ratio directly. It is a scenario convention, not a universal pedestrian standard.\n\nFour attendance loads are compared: eight hundred, sixteen hundred, twenty-four hundred, and thirty-two hundred guests present. These are simultaneous occupants, not daily admissions. The corresponding path ratios are zero point four, zero point eight, one point two, and one point six. The first load represents a comfortable weekday. The second represents a busy but manageable weekend. The third represents overload that management might still attempt. The fourth represents a failure state used to expose thresholds. Comparing simultaneous occupancy avoids hiding congestion inside daily averages. Peaks, not averages, are what guests remember.\n\nNeed clocks use a zero-to-one-hundred scale. Hunger starts at twenty and rises zero point three five points per minute. Its action threshold is seventy, reached after about one hundred forty-three minutes. Thirst starts at fifteen and rises zero point five points per minute. Its threshold is sixty-five, reached after one hundred minutes. Toilet urgency starts at ten, rises zero point two eight points per minute, and triggers at sixty after about one hundred seventy-nine minutes. Fatigue starts at five, rises zero point two two points per minute, and triggers rest at fifty-five after about two hundred twenty-seven minutes.\n\nThese clocks imply a service rhythm during a four-hour visit. Most guests drink at least twice and eat once. Many need a toilet once, and some seek a bench late in the visit. Walking in heat could multiply thirst and fatigue rates. Children might carry faster hunger and toilet clocks than adults. Enthusiasts might tolerate discomfort longer near rare species. The baseline keeps one guest type so that load effects remain visible. Heterogeneity is discussed later as an extension, not hidden inside the arithmetic. Every rate can be replaced by telemetry from a prototype.\n\nRelief values complete the need system. A meal reduces hunger by eighty-five points over twelve minutes. A drink reduces thirst by seventy points over three minutes. A toilet visit resets urgency to five after four minutes. Ten seated minutes reduce fatigue by thirty-five points. These values prevent immediate retriggering after service. They also create dwell, which occupies tables, benches, and viewing space. A guest who eats quickly returns to paths sooner. A family that rests together blocks a bench as one social unit. Group behaviour is simplified here into individual guests.\n\nDestination utility combines appeal, distance, waiting, and crowding. Appeal is scored from zero to ten for each attraction. Distance costs zero point six utility points per hundred metres. Expected waiting costs zero point one five points per minute. Crowding ratio costs two points at full comfortable capacity. A matching urgent need adds six points to suitable facilities. Guests choose the highest score, with small random variation in a full simulation. The worked example uses deterministic scores to expose the mechanism. Randomness would spread choices around the same ranking.\n\nThe utility example compares elephants with otters. Elephants have appeal nine, lie three hundred metres away, and show an eight-minute wait. Their crowding ratio is zero point eight five. Their utility is nine minus one point eight, minus one point two, minus one point seven. That equals four point three. Otters have appeal seven, lie one hundred metres away, and show a two-minute wait. Their crowding ratio is zero point four, giving utility five point three. The less famous exhibit wins because access conditions are better. This diversion is the desired self-balancing behaviour.\n\nPath congestion uses a Bureau of Public Roads style function [10]. Travel time equals free-flow time multiplied by one plus zero point eight times the ratio to the fourth power. The fourth power keeps mild load gentle and punishes overload severely. At ratio zero point five, the multiplier is one point zero five. At ratio zero point eight, it is one point three two eight. At ratio one, it is one point eight. At ratio one point two, it is two point six five nine. At ratio one point six, it reaches six point two four three.\n\nExhibit capacity is based on viewing frontage. The popular exhibit offers thirty metres of comfortable rail. Each viewer needs zero point seven five metres of frontage. Comfortable simultaneous capacity is therefore forty viewers. Average dwell is four minutes when animals are visible. Throughput at comfortable capacity is ten viewers per minute. Arrival demand at the exhibit equals zero point zero zero five guests per minute per occupant. Eight hundred occupants generate four arrivals per minute. Thirty-two hundred occupants generate sixteen arrivals per minute. Crowding ratio is arrival demand divided by comfortable throughput.\n\nExhibit satisfaction decays exponentially beyond comfortable capacity. The multiplier equals the exponential of minus zero point nine times excess ratio. At ratio one point two, satisfaction retains about eighty-three point five percent. At ratio one point five, it retains about sixty-three point eight percent. At ratio two, it retains about forty point seven percent. Below capacity, no crowding penalty applies in this simple model. Sightline design could soften the decay coefficient. Raised platforms, angled glass, and multiple viewing pockets would all help. The coefficient is therefore a layout quality parameter, not a constant of nature.\n\nFood queues use an aggregate single-server approximation. Each stall has three tills, and each till serves one guest in forty-five seconds. Combined service rate is four guests per minute. Arrival rate per stall equals zero point zero zero one five per occupant per minute. Eight hundred occupants produce one point two arrivals per minute at each stall. Sixteen hundred produce two point four, and twenty-four hundred produce three point six. Thirty-two hundred produce four point eight, exceeding service capacity. Mean queue waiting follows the standard utilisation formula from queueing theory [11][12].\n\nQueue length follows from Little's law [11]. Mean guests waiting equals arrival rate multiplied by mean waiting time. Each waiting guest occupies zero point six metres in a single-file tail. A forecourt six metres deep holds about ten waiting guests. Beyond that depth, the tail spills onto the walking path. Spillback is reported as queue length and tail length. The happiness equation caps waiting penalty at ten minutes. That cap prevents one unstable queue from producing absurd negative scores. It also reflects balking, because real guests eventually abandon the line.\n\nHappiness starts from a baseline of eighty-two points. Travel penalty equals twelve times the natural logarithm of the congestion multiplier. Exhibit penalty equals twenty-five times excess crowding ratio. Queue penalty equals one point two points per waiting minute, capped at ten minutes. The logarithmic travel term grows quickly at first, then moderates. That shape reflects adaptation, while still punishing extreme delay. Baseline eighty-two assumes good animals, clean paths, and fair prices. Weather, litter, animal absence, and staff rudeness would lower it. The model isolates congestion effects by holding those factors constant.\n\nSouvenir spending uses a logistic purchase probability. The logit equals minus one point two, plus zero point zero three times happiness minus fifty, minus zero point zero four times price. Price is fixed at fifteen currency units. At happiness eighty, purchase probability is about twenty-eight point nine percent. At happiness fifty, it falls to about fourteen point two percent. At happiness thirty, it falls to about eight point three percent. Each occupant passes a souvenir opportunity once per four hours on average. Hourly souvenir revenue therefore equals occupants divided by four, multiplied by probability and price.\n\nFour interventions are tested at twenty-four hundred occupants. The first widens the representative path, raising capacity by fifty percent. The second adds a fourth till to each food stall. The third doubles popular-exhibit frontage from thirty to sixty metres. The fourth combines all three changes. Each intervention changes one term of the happiness equation. That separation reveals which bottleneck binds most strongly. Costs are not modelled, because construction prices belong to the wider economy. The comparison ranks experiential effect before financial appraisal. A designer can then attach costs to the ranked options."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result is that need clocks create predictable service waves. Thirst triggers after roughly one hundred minutes for the baseline guest. Hunger follows near one hundred forty-three minutes. Toilet urgency peaks later, around one hundred seventy-nine minutes. Fatigue becomes important near the end of a four-hour visit. If many guests enter at opening, these waves arrive together. Drink kiosks face the first surge, then food stalls, then toilets. Staggered entry times smooth the waves considerably. Timed tickets therefore act as a congestion tool, not merely a revenue tool. The finding shows why arrival scheduling belongs inside guest simulation design [3].\n\nNeed placement should follow those wave timings. Drink kiosks belong along early walking routes and near sunny exhibits. Food stalls belong where guests naturally are after two hours. Toilets should sit near food areas but not share the same queue space. Benches matter most on return routes and beside slow exhibits. Placing every service at the entrance wastes the timing structure. Guests pass the entrance when needs are still low. They suffer later, far from help, and blame the park. Spatial design must match temporal demand, a point consistent with playcentric layout iteration [14].\n\nUtility choice provides the first defence against herding. In the worked example, otters beat elephants by one full utility point. That margin comes entirely from distance, waiting, and crowding. If elephant waiting fell to two minutes, elephant utility would rise to five point two. The exhibits would then compete closely, and personality weights would decide. If elephant crowding also fell, the famous exhibit would dominate again. The result indicates that information about waiting can redistribute demand. A visible wait board is therefore a balancing instrument. It changes scores before guests commit to a long walk [5].\n\nThe defence has limits when every alternative is also crowded. At high attendance, utility differences shrink because all scores fall together. Guests then choose by species preference despite miserable conditions. Need urgency further overrides exhibit choice. Hungry guests stop sightseeing and join food queues regardless of length. That behaviour is realistic, but it concentrates demand at stalls. More food outlets spread arrivals and reduce each queue. Menu simplification can also raise service rate without new buildings. Both options attack the same utilisation term from opposite sides.\n\nPath congestion remains mild until the ratio approaches one. At eight hundred occupants, the two-hundred-metre segment takes two point eight three minutes. Speed stays near one point one eight metres per second. At sixteen hundred occupants, travel time rises to three point six nine minutes. Speed falls to about zero point nine metres per second. Guests notice density, yet movement still feels purposeful. At twenty-four hundred occupants, travel time jumps to seven point three nine minutes. Speed collapses to about zero point four five metres per second. The segment now feels like a queue rather than a path.\n\nAt thirty-two hundred occupants, the segment takes seventeen point three four minutes. Average speed is about zero point one nine metres per second. That is slower than a toddler wandering between puddles. Guests would abandon the route, climb barriers, or demand refunds. The model is intentionally exposing an impossible operating point. A real park would cap admissions before reaching it. A management game should let players discover that cap through visible misery. The congestion curve gives that discovery a sharp edge [10]. Soft linear slowdowns would hide the threshold until too late.\n\nExhibit crowding crosses its threshold between sixteen hundred and twenty-four hundred occupants. At eight hundred occupants, arrival demand is four viewers per minute. Crowding ratio is zero point four, leaving rail space for children and photographers. At sixteen hundred, demand is eight per minute and ratio is zero point eight. The rail is lively but still comfortable. At twenty-four hundred, demand is twelve per minute and ratio is one point two. Satisfaction retains only about eighty-three point five percent of its uncrowded value. At thirty-two hundred, ratio one point six leaves satisfaction near fifty-eight percent.\n\nThe exhibit result has a spatial implication. Frontage is capacity, just as path width is capacity. A famous species placed behind a short rail creates its own bottleneck. Longer rails, secondary viewing pockets, and elevated platforms raise comfortable throughput. Keeper talks temporarily raise appeal and arrival demand together. Scheduling talks at several exhibits spreads that pulse. A single daily talk at the star exhibit manufactures a crowd spike. The simulation should reward players who programme events across the map. Event scheduling becomes crowd management, not only entertainment.\n\nFood queues show the sharpest threshold of all. At eight hundred occupants, each stall receives one point two arrivals per minute. Utilisation is thirty percent, and mean queue waiting is zero point one one minutes. At sixteen hundred, arrivals reach two point four per minute. Utilisation is sixty percent, and waiting rises to zero point three eight minutes. At twenty-four hundred, arrivals reach three point six per minute. Utilisation is ninety percent, and waiting jumps to two point two five minutes. The stall still functions, but the queue becomes a visible feature.\n\nMean queue length at twenty-four hundred occupants is eight point one guests. At zero point six metres per guest, the tail extends about four point nine metres. A six-metre forecourt barely contains it. Small arrival bursts will push the tail onto the path. That spillback narrows walking space exactly where hungry guests cluster. Passing guests slow, which raises path congestion beyond the baseline calculation. The coupled effect is worse than either subsystem alone. Forecourt depth is therefore a hidden capacity parameter. Players should be able to see and upgrade it.\n\nAt thirty-two hundred occupants, food demand exceeds service capacity. Arrivals of four point eight per minute face service of four per minute. The queue grows by zero point eight guests per minute at each stall. After one hour, about forty-eight extra guests are waiting or balking. No happiness formula can rescue that operating point. The only remedies are more service rate, more stalls, lower attendance, or demand diversion. Pre-ordering, vending machines, and picnic areas all divert demand. Each remedy has a different cost and guest-experience profile. The model makes those options comparable through one utilisation term [12].\n\nHappiness integrates the three congestion channels. At eight hundred occupants, happiness is eighty-one point six. Travel, exhibit, and queue penalties are all small. At sixteen hundred, happiness is seventy-eight point two. The park feels busy, yet the experience remains strong. At twenty-four hundred, happiness falls to sixty-two point six. Travel delay contributes the largest penalty, followed by exhibit crowding and queue waiting. At thirty-two hundred, happiness collapses to thirty-three point zero. That score signals reputational damage, early leaving, and poor recommendations.\n\nSpending converts happiness into a surprising revenue pattern. Souvenir purchase probability is twenty-nine point nine percent at eight hundred occupants. Expected spend per shop pass is about four point four nine currency units. Hourly souvenir revenue is about eight hundred ninety-eight units. At sixteen hundred occupants, probability slips to twenty-seven point eight percent. Hourly revenue still rises to about one thousand six hundred sixty-seven units. More guests outweigh slightly lower conversion. At twenty-four hundred, probability falls to nineteen point four percent. Hourly revenue reaches about one thousand seven hundred forty-eight units, barely higher.\n\nAt thirty-two hundred occupants, the pattern reverses. Purchase probability falls to nine point zero percent. Hourly souvenir revenue drops to about one thousand eighty-four units. The park hosts twice as many guests as the sixteen-hundred case. Yet it earns less souvenir revenue than that comfortable case. Ticket income may still favour overcrowding in a naive economy. Reputation, repeat visits, and refunds must counterweight that temptation. Otherwise the optimal strategy is to pack the park and ignore misery. Good management-game economies punish congestion through several channels at once [1][2].\n\nThe intervention comparison identifies the binding bottleneck at twenty-four hundred occupants. Widening the path raises happiness from sixty-two point six to seventy point nine. That gain of eight point three points is the largest single effect. Doubling exhibit frontage raises happiness to sixty-seven point six. Adding a fourth till raises happiness to sixty-four point eight. The till helps least because queue waiting was not the dominant penalty. This ordering would reverse in a park with wider paths and fewer stalls. Bottleneck ranking is local to the layout, not universal. The model evidence supports diagnosing before spending [14].\n\nCombined intervention restores happiness to seventy-eight point one. That nearly matches the sixteen-hundred-occupant experience. Souvenir probability returns to twenty-seven point eight percent. Hourly souvenir revenue rises to about two thousand four hundred ninety-nine units. The park now serves twenty-four hundred occupants comfortably. Capacity investment has effectively bought five hundred extra comfortable guests. Whether that purchase is profitable depends on construction and staffing costs. The experiential return, however, is clear and measurable. Players can compare that return against ticket prices and wages.\n\nSeveral design rules follow from these results. First, size paths for peak simultaneous occupancy, not daily admissions. Second, give star exhibits frontage proportional to their appeal. Third, keep food-stall utilisation below roughly eighty percent at peak. Fourth, provide queue forecourts deep enough to prevent spillback. Fifth, publish waiting information so utility choice can divert demand. Sixth, stagger entries and events to flatten need waves. Seventh, tie discretionary spending and reputation to happiness. Together, these rules turn guest artificial intelligence into a management language [3][4].\n\nThe model has clear limitations. Guests are individuals, yet real visits happen in families and groups. Groups move at the slowest member's speed and decide collectively. Children change sightlines, need rates, and queue patience. Weather alters thirst, fatigue, shelter demand, and attendance itself. Animal activity varies by hour, so appeal is not constant. Prices affect food demand as well as souvenir conversion. Staff friendliness and cleanliness enter happiness independently. A production simulation would layer these factors onto the same structure.\n\nComputation cost also deserves attention. Thousands of guests cannot run expensive searches every frame. Destination utility can update every few seconds or on need events. Pathfinding can use cached routes and congestion-aware edge costs. Local steering can run at lower frequency for distant guests. Crowd research offers many approximations for large agent counts [7][8][9]. The design goal is readable behaviour at management-game camera distance. Perfect pedestrian physics is neither affordable nor necessary. Visible queues, rails, and slow paths communicate more than subtle shoulder avoidance.\n\nValidation should combine telemetry with observation. Designers can log need triggers, destination scores, route times, queue lengths, and purchases. Heat maps reveal where guests slow or cluster. Session replays show whether queues read as staffing problems. Playtesters can report whether unhappiness feels fair and fixable. Parameter fitting then replaces the illustrative rates used here. The equations remain useful because each term maps to a design lever. That mapping is the practical contribution of the framework. It turns balancing arguments into measurable comparisons instead of taste disputes."
+    },
+    {
+      "title": "Conclusion",
+      "text": "This article set out to connect guest needs, destination choice, pathfinding congestion, exhibit crowding, queue spillback, happiness, and spending in one transparent model. The objective was practical rather than purely descriptive. A zoo or park management game needs guest artificial intelligence that players can read and repair. Needs explain why guests interrupt sightseeing for food, drink, toilets, and rest. Utility scores explain where they go next. Congestion functions explain why movement collapses near capacity. Queueing explains why service fails suddenly rather than gradually. Happiness and spending then convert those physical conditions into economic feedback.\n\nThe method used a reference park with explicit parameters. Need clocks triggered thirst near one hundred minutes and hunger near one hundred forty-three minutes. Utility choice diverted guests from a crowded elephant exhibit toward accessible otters. A fourth-power congestion curve governed the representative path segment. Exhibit frontage defined comfortable viewing capacity and satisfaction decay. An aggregate queue model produced waiting time, queue length, and spillback depth. A logistic function converted happiness and price into souvenir purchase probability. Four attendance loads and four interventions exposed the thresholds.\n\nThe main result is that congestion costs are sharply nonlinear. Sixteen hundred occupants produced happiness of seventy-eight point two and strong souvenir revenue. Twenty-four hundred occupants reduced happiness to sixty-two point six. Souvenir revenue barely grew despite fifty percent more guests. Thirty-two hundred occupants collapsed happiness to thirty-three point zero. Souvenir revenue then fell below the comfortable sixteen-hundred case. More guests can therefore produce less discretionary income. Attendance alone is a dangerous success metric for park design.\n\nInterventions differed because bottlenecks differed. Widening the path gave the largest single happiness gain at high load. Doubling exhibit frontage ranked second, and adding a food till ranked third. Combining all three restored happiness to seventy-eight point one. The combined park served twenty-four hundred guests at near-comfortable quality. That result supports diagnosis before construction spending. The correct upgrade depends on which subsystem binds first. A transparent model lets players and designers identify that subsystem.\n\nThe conclusion for design practice is direct. Size paths for peak occupancy, and give popular exhibits generous frontage. Keep food utilisation safely below the queueing cliff. Provide forecourts that contain queue tails away from walking space. Share waiting information so utility choice can spread demand. Stagger admissions and events to flatten need-driven service waves. Tie spending, leaving time, and reputation to experienced happiness. Guest simulation then becomes a readable management instrument rather than ambient decoration. Future work should add groups, weather, animal activity, prices, and playtest telemetry while preserving the same inspectable structure."
+    }
+  ],
+  "slug": "zoo-guest-needs-pathfinding-crowding-simulation-design",
+  "tables": [
+    {
+      "caption": "Simultaneous occupancy load: path congestion, exhibit crowding, food queue, happiness and souvenir revenue",
+      "rows": [
+        [
+          "Guests present",
+          "Path ratio",
+          "200 m travel (minutes)",
+          "Exhibit crowding ratio",
+          "Food arrivals per stall per minute",
+          "Mean queue wait (minutes)",
+          "Happiness",
+          "Souvenir probability",
+          "Souvenir revenue per hour"
+        ],
+        [
+          800,
+          0.4,
+          2.83,
+          0.4,
+          1.2,
+          0.11,
+          81.6,
+          0.299,
+          898
+        ],
+        [
+          1600,
+          0.8,
+          3.69,
+          0.8,
+          2.4,
+          0.38,
+          78.2,
+          0.278,
+          1667
+        ],
+        [
+          2400,
+          1.2,
+          7.39,
+          1.2,
+          3.6,
+          2.25,
+          62.6,
+          0.194,
+          1748
+        ],
+        [
+          3200,
+          1.6,
+          17.34,
+          1.6,
+          4.8,
+          "unstable",
+          33,
+          0.09,
+          1084
+        ]
+      ],
+      "source": "Author's illustrative scenario model; parameters stated in the Method section."
+    },
+    {
+      "caption": "Interventions at 2,400 guests present: happiness, souvenir probability and hourly souvenir revenue",
+      "rows": [
+        [
+          "Intervention",
+          "Happiness",
+          "Happiness gain",
+          "Souvenir probability",
+          "Souvenir revenue per hour"
+        ],
+        [
+          "Baseline",
+          62.6,
+          0,
+          0.194,
+          1748
+        ],
+        [
+          "Widen path capacity by 50 percent",
+          70.9,
+          8.3,
+          0.236,
+          2127
+        ],
+        [
+          "Add fourth food till per stall",
+          64.8,
+          2.2,
+          0.205,
+          1844
+        ],
+        [
+          "Double exhibit frontage to 60 metres",
+          67.6,
+          5,
+          0.219,
+          1969
+        ],
+        [
+          "All three combined",
+          78.1,
+          15.6,
+          0.278,
+          2499
+        ]
+      ],
+      "source": "Author's illustrative scenario model; parameters stated in the Method section."
+    }
+  ],
+  "title": "Zoo guest needs, pathfinding and crowding simulation: utility choice, queue spillback, happiness and spending"
+}

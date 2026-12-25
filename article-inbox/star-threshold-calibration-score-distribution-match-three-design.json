@@ -1,0 +1,275 @@
+{
+  "abstract": "Objective: This article examines how the one-, two- and three-star thresholds of a match-3 level should be calibrated from the distribution of scores that completing players actually achieve, rather than from a designer's guess at a round number. Method: A transparent illustrative model treats the score of a completed attempt as lognormal, with a stated median and logarithmic spread, and derives thresholds from chosen percentiles of completers. The model computes the resulting one-, two- and three-star rates, the separation between thresholds, the effect of cascade variance and of a score booster on the upper tail, target three-star rates by level band, and a damped recalibration rule driven by telemetry. Result: For a mid-game level with a completer median of 20,000 points and logarithmic spread 0.45, thresholds of 18,000 and 27,000 points award two or more stars to 59.3 percent of completers and three stars to 25.2 percent, leaving 40.7 percent with one star. A booster that lifts scores by 15 percent raises the three-star rate to 36.1 percent without any change in play quality, while wider cascade variance polarises outcomes towards one and three stars at the expense of two. Conclusion: Star thresholds are percentile decisions disguised as point values. Setting them from completer percentiles, separating them by a deliberate ratio, budgeting booster and cascade effects in the tail, and recalibrating slowly from telemetry keeps stars informative, fair-feeling and worth replaying for.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Star threshold calibration and score distributions in match-3 games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative lognormal model of completer score distributions and star thresholds, analysed percentile targets, threshold separation, cascade variance, booster lift and damped recalibration, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Match-3 star threshold design is discussed through general design patterns and published research.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Completer score S is lognormal with median m and logarithmic spread sigma. The p-th percentile is P_p = m * exp(sigma * z_p), where z_p is the standard normal quantile. Central case m = 20,000, sigma = 0.45: P_40 = 17,845, P_50 = 20,000, P_75 = 27,092, P_90 = 35,603, P_95 = 41,926.",
+    "Threshold rates: P(S >= T) = 1 - Phi(ln(T/m)/sigma). Rounded thresholds T2 = 18,000 and T3 = 27,000 give P(S >= T2) = 59.3% and P(S >= T3) = 25.2% of completers, hence 40.7% one star, 34.1% two stars, 25.2% three stars.",
+    "Threshold separation ratio R = T3/T2 = 27,000/18,000 = 1.50, i.e. ln(R) = 0.405 = 0.9 sigma. Compressing R to 1.15 (T3 = 20,700) raises the three-star rate to 47.0% and shrinks the two-star band to 59.3 - 47.0 = 12.3% of completers.",
+    "Cascade variance at fixed median and thresholds: sigma = 0.60 gives P(S >= T2) = 57.0% and P(S >= T3) = 30.8% (mix 43.0/26.1/30.8); sigma = 0.30 gives 63.7% and 15.9% (mix 36.3/47.9/15.9). Wider spread polarises grades.",
+    "Booster lift: multiplying scores by 1.15 moves the median to 23,000, so P(S >= T3) rises from 25.2% to 36.1% and P(S >= T2) from 59.3% to 70.7%; a 1.10 lift gives 32.5% three stars. A score multiplier k is identical to dividing both thresholds by k.",
+    "Damped recalibration: T_new = T_old * (m_observed/m_design)^0.5. Observed median 23,000 vs design 20,000 gives factor sqrt(1.15) = 1.072, so T2 moves 18,000 to 19,303 and T3 moves 27,000 to 28,954. Rate standard error sqrt(p(1-p)/n): p = 0.25 gives 2.2 points at n = 400 completers and 1.0 point at n = 2,000."
+  ],
+  "keywords": [
+    "match-3",
+    "star thresholds",
+    "score distribution",
+    "percentile calibration",
+    "cascade variance",
+    "game design"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:25:00Z",
+  "references": [
+    {
+      "authors": "Fullerton, T.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "Game Design Workshop: A Playcentric Approach to Creating Innovative Games, Fourth Edition",
+      "url": "https://www.crcpress.com/Game-Design-Workshop-A-Playcentric-Approach-to-Creating-Innovative-Games/Fullerton/p/book/9781138098770",
+      "year": 2019
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Ryan, R. M.; Rigby, C. S.; Przybylski, A.",
+      "database": "springer",
+      "source": "Motivation and Emotion",
+      "source_site": "link.springer.com",
+      "title": "The motivational pull of video games: a self-determination theory approach",
+      "url": "https://doi.org/10.1007/s11031-006-9051-8",
+      "year": 2006
+    },
+    {
+      "authors": "Przybylski, A. K.; Rigby, C. S.; Ryan, R. M.",
+      "database": "sage",
+      "source": "Review of General Psychology",
+      "source_site": "journals.sagepub.com",
+      "title": "A motivational model of video game engagement",
+      "url": "https://doi.org/10.1177/1089268010369536",
+      "year": 2010
+    },
+    {
+      "authors": "Deterding, S.; Dixon, D.; Khaled, R.; Nacke, L.",
+      "database": "acm",
+      "source": "Proceedings of MindTrek 2011",
+      "source_site": "dl.acm.org",
+      "title": "From game design elements to gamefulness: defining gamification",
+      "url": "https://doi.org/10.1145/2181037.2181040",
+      "year": 2011
+    },
+    {
+      "authors": "Hamari, J.; Koivisto, J.; Sarsa, H.",
+      "database": "ieee",
+      "source": "Proceedings of the 47th Hawaii International Conference on System Sciences",
+      "source_site": "ieeexplore.ieee.org",
+      "title": "Does gamification work? A literature review of empirical studies on gamification",
+      "url": "https://doi.org/10.1109/HICSS.2014.377",
+      "year": 2014
+    },
+    {
+      "authors": "Seaborn, K.; Fels, D. I.",
+      "database": "elsevier",
+      "source": "International Journal of Human-Computer Studies",
+      "source_site": "sciencedirect.com",
+      "title": "Gamification in theory and action: a survey",
+      "url": "https://doi.org/10.1016/j.ijhcs.2014.09.006",
+      "year": 2015
+    },
+    {
+      "authors": "Costikyan, G.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Uncertainty in Games",
+      "url": "https://mitpress.mit.edu/9780262018962/uncertainty-in-games/",
+      "year": 2013
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses, Third Edition",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    },
+    {
+      "authors": "El-Nasr, M. S.; Drachen, A.; Canossa, A. (eds.)",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Game Analytics: Maximizing the Value of Player Data",
+      "url": "https://doi.org/10.1007/978-1-4471-4769-5",
+      "year": 2013
+    },
+    {
+      "authors": "Engelstein, G.; Shalev, I.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "Building Blocks of Tabletop Game Design: An Encyclopedia of Mechanisms",
+      "url": "https://www.crcpress.com/Building-Blocks-of-Tabletop-Game-Design-An-Encyclopedia-of-Mechanisms/Engelstein-Shalev/p/book/9780367600132",
+      "year": 2022
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A match-3 level usually ends with a small ceremony: one, two or three stars fill in above the score, and the player decides in a second whether the level is finished or merely passed. That ceremony carries more design weight than its size suggests. The stars are the game's public verdict on how well the level was played, they feed collection totals, chest unlocks and map decoration, and they are the main reason a player who has already completed a level ever returns to it. Yet the numbers behind the ceremony, the score thresholds at which the second and third stars light up, are often set by feel: a designer plays the level a few times, multiplies a typical score by a factor that looks generous, rounds to a friendly number and moves on. This article argues that the thresholds should instead be read off the distribution of scores that completing players produce, and it shows, with a small transparent model, what changes when they are.\n\nThe distinction matters because a score in match-3 is not a measurement of a single skill. It is the residue of everything that happened on the board: the matches the player planned, the cascades the board dealt for free, the special pieces that happened to align, the boosters the player chose to spend and the moves left unused when the objective fell. Two players of equal skill can finish the same level thousands of points apart, and the same player replaying the level can swing just as widely. A threshold placed inside that noise does not separate good play from ordinary play; it separates lucky boards from unlucky ones, and players feel the difference even when they cannot articulate it. A third star that arrives because a cascade chain ran long feels like a gift, and a third star missed by two hundred points after clean, deliberate play feels like an insult. Calibration is the discipline of placing thresholds so that these feelings mostly track performance rather than luck.\n\nThis article is deliberately narrow. It does not revisit how move limits, board layouts or cascade variance set the difficulty of completing a level at all; that question, of whether the player finishes, is separate from the question studied here, of how a finished attempt is graded. The subject is the grading rule itself. Where should the one-, two- and three-star cut points sit inside the score distribution of completers? How far apart should they be, and what share of completers should earn three stars at each point in the level map? How do boosters and cascades distort the upper tail where the third star lives? And how should thresholds move once live telemetry replaces the designer's estimate? Perceived fairness and the incentive to replay are treated as consequences of those placements, not as separate mysteries.\n\nThe approach follows the playcentric tradition of iterating on measured player behaviour rather than on intention [1], and the formalist habit of describing a game as rules that produce dynamics players experience [2]. Stars are a feedback rule, and like other feedback they shape motivation: visible competence signals support engagement when players read them as information about their own improvement, and undermine it when they read them as arbitrary or controlling [3][4]. The argument is therefore quantitative in method but psychological in purpose. Every threshold proposed below is derived from a stated percentile of a stated distribution, so that a team can disagree with the percentile, which is a design judgement, without arguing about arithmetic, which is not.\n\nThree claims organise the article. First, thresholds should be specified as percentiles of completers and only then converted into points, because the percentile is what the player experiences as generosity or stinginess. Second, the separation between the second and third thresholds, expressed as a ratio, controls whether two stars feels like a distinct achievement or a consolation, and it interacts with cascade variance in ways a fixed point gap hides. Third, boosters and other score multipliers must be budgeted as threshold movements, since a percentage lift in score is mathematically identical to lowering every threshold, and a team that sells or grants boosters without that accounting will watch its three-star rate inflate and its replay incentive deflate. A worked model, target rates by level band and a damped recalibration rule make each claim concrete.\n\nThe contribution of this article is a new framework that treats every star threshold as a percentile decision first and a point value second. Existing design guidance discusses rewards, feedback and difficulty extensively, but it rarely states the award rate a threshold implies or how that rate moves when cascades widen or a booster lifts every score. By deriving thresholds from completer percentiles, expressing separation in spread units, and budgeting score multipliers as movements of the effective bar, the framework gives a team one shared language for generosity across levels of very different score scales. A designer, a data analyst and a producer can then debate the same number, the target three-star rate, instead of arguing past each other about point values whose meaning changes from level to level."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Stars belong to the family of game elements that gamification research has studied as points, badges and leaderboards, and the consistent finding of that literature is that such elements work through the meaning players assign to them, not through their mere presence [5][6][7]. A badge that everyone earns certifies attendance; a badge that almost nobody earns certifies exceptionality but motivates few. Between those poles, the same graphic can be a progress marker, a competence signal or a taunt, depending entirely on the rate at which it is awarded. Threshold calibration is therefore the act of choosing that rate. When a designer sets a three-star threshold, whether they know it or not, they are choosing what fraction of completing players will be told they played excellently. Making that fraction the explicit decision, and the point value a derived consequence, is the central move of this article.\n\nSelf-determination accounts of play explain why the fraction matters beyond vanity [3][4]. Feedback supports the need for competence when it is informational: specific, contingent on the player's actions and attainable through improvement. A third star earned by roughly a quarter of completers on a mid-game level reads as attainable excellence; the same star earned by two percent reads as a lottery, and earned by ninety percent reads as a rubber stamp. None of these readings is universally wrong. Early levels should stamp generously, because the player is learning that stars exist and that the game approves of them. Late and event levels may legitimately reserve three stars for the few. But the reading should be chosen, level band by level band, rather than inherited from wherever a guessed point value happened to land inside an unmeasured distribution.\n\nUncertainty is the second theoretical ingredient. Costikyan's analysis of uncertainty in games distinguishes sources such as performance uncertainty, where the player's own execution varies, from randomness the system injects [8]. Match-3 score mixes both: planned matches and special-piece creation are performance, while cascade chains after the player's move ends are largely dealt by the board. A grading threshold cannot remove that mixture, but its placement decides how much of the grade is luck. Deep in the upper tail of the score distribution, outcomes are increasingly dominated by long cascade chains, because reaching extreme scores requires the board's cooperation. A three-star threshold placed at the 98th percentile therefore grades cascade luck more than play, while one placed near the 75th percentile still rewards the decisions that make good cascades likely: setting up specials, clearing blockers early, preserving moves. Schell's lenses make the same point from the designer's chair: a reward should be examined for what behaviour it actually reinforces, not what it nominally celebrates [9].\n\nThe third ingredient is measurement. Game analytics practice treats the distribution of player outcomes, not the average outcome, as the object of design attention, because averages conceal the tails where rewards and frustration live [10][11]. A level whose mean completer score is 22,000 points may have a median of 20,000 and a long right tail, so a threshold set at the mean is not the fifty-fifty line a designer might imagine. Percentiles of completers are the natural language for thresholds precisely because they are statements about shares of players. They also travel well across levels: a three-star threshold at the 75th percentile means the same thing on a level scored in thousands and on one scored in hundreds of thousands, while the point values differ wildly. Mechanism catalogues make a related point about scoring systems generally: the structure of a score, what it counts and how it scales, determines what players optimise [12].\n\nFinally, score and objective must be distinguished. Most match-3 levels are completed by an objective, collecting ingredients, clearing jelly, breaking crates, while the score accumulates as a by-product of the matches made along the way. The two can diverge: a player may complete the objective efficiently with few, precise matches and score modestly, while another scores heavily through cascades that barely advance the objective. Grading purely on score then punishes efficiency and rewards noise. Designers have several responses, from adding a moves-remaining bonus that converts efficiency into score, to grading stars on objective surplus or moves left rather than raw points. This article keeps score-based stars, since they are the common case, but treats the divergence as a calibration constraint: the wider the gap between score and objective progress, the wider the score distribution, and the more carefully thresholds must be placed to avoid grading the wrong thing.\n\nA last theoretical point concerns time. A player's relationship with stars changes across the map and across weeks of play. Early on, stars teach and encourage; later, they sort and challenge; in events, they rank. A calibration policy that fixes one target rate for the whole game ignores that arc, while one that varies rates by level band, as proposed below, matches the ceremony to the player's stage. The same logic applies within a level's life: the first cohort to reach a new level is usually the most skilled, so early telemetry overstates the eventual completer median, and thresholds set from it will feel harsher to the broader audience that follows. Theory and measurement therefore agree that thresholds are moving targets, to be steered deliberately rather than set once and defended forever."
+    },
+    {
+      "title": "Method",
+      "text": "The model is an illustrative scenario, built to make threshold arithmetic transparent rather than to describe any particular commercial title. Its single distributional assumption is that the score S of a completed attempt follows a lognormal distribution. The choice is deliberate. Scores are bounded below by zero, built from multiplicative contributions such as cascade multipliers and chain bonuses, and observed in practice to have a long right tail: a minority of attempts score far above the typical attempt, while none score far below zero. A lognormal captures that asymmetry with two parameters, the median m and the logarithmic spread sigma, where sigma measures how widely scores scatter in proportional terms. A sigma of 0.45, used as the central case, means that a one-standard-deviation move in log space multiplies or divides the score by about 1.57, which matches the familiar experience that a good board scores half again as much as an ordinary one.\n\nOnly completers enter the distribution. Players who fail the objective earn no stars, and including their partial scores would drag the percentiles down and make thresholds generous for the wrong reason. The first star is treated as the completion award itself: finishing the objective earns one star regardless of score, which is how most match-3 games present it and how players read it. Calibration therefore concerns two cut points, T2 for the second star and T3 for the third. Each is specified by a target percentile of completers. In the central case, a mid-game level with completer median m equal to 20,000 points and sigma equal to 0.45, the design targets are that 60 percent of completers earn at least two stars and 25 percent earn three. Those targets place T2 at the 40th percentile and T3 at the 75th percentile of the completer distribution.\n\nPercentiles of a lognormal have a closed form: the p-th percentile equals m multiplied by the exponential of sigma times the corresponding standard normal quantile. Applying it gives a 40th percentile of 17,845 points and a 75th percentile of 27,092 points, with a 50th percentile at the median of 20,000, a 90th at 35,603 and a 95th at 41,926. Thresholds are then rounded to friendly numbers a player can hold in mind, T2 equal to 18,000 and T3 equal to 27,000, and the rounding is checked rather than assumed harmless: the exact rates at the rounded thresholds are recomputed from the distribution, giving 59.3 percent of completers at two stars or better and 25.2 percent at three stars. The implied grade mix among completers is 40.7 percent one star, 34.1 percent two stars and 25.2 percent three stars. This recompute-after-rounding step is small but essential, because rounding both thresholds in the same direction quietly moves the generosity of the level.\n\nThree perturbations are then applied to the central case, each corresponding to a real design lever. First, cascade variance: sigma is widened to 0.60 and narrowed to 0.30 with median and thresholds fixed, representing boards that deal longer or shorter free cascade chains. Second, a score booster: every score is multiplied by 1.15, and separately by 1.10, representing a purchased or granted booster that lifts points, or equivalently the extra scoring from bought moves, with thresholds unchanged. Third, threshold separation: T3 is moved closer to T2, to a ratio of 1.15 instead of the central 1.50, to show what happens to the meaning of the second star. In each case the resulting one-, two- and three-star rates among completers are computed exactly from the lognormal tail probabilities.\n\nLevel bands extend the central case across the map. Early levels (1 to 50), mid levels (51 to 300), late levels (301 onward) and hard or event levels are assigned completer medians of 15,000, 20,000, 26,000 and 26,000 points respectively, reflecting larger boards and longer objectives, and target three-star rates of 45, 30, 20 and 12 percent, reflecting decreasing generosity as the player matures. The two-star target is held at 60 percent of completers in every band so that the second star keeps a stable meaning while the third star tightens. Thresholds for each band are derived by the same percentile formula, so the table that results is a direct translation of rate targets into points.\n\nRecalibration is modelled as a damped update. When telemetry shows that the observed completer median differs from the design median, thresholds are scaled by the ratio of observed to design median raised to a damping exponent of one half, rather than by the full ratio. The worked example uses an observed median of 23,000 against a design median of 20,000. Sampling uncertainty is quantified with the standard error of a proportion, so the article can state how many completers must be observed before a three-star rate estimate is tight enough to act on. All inputs are stated here and every number in the discussion can be reproduced from them with a normal distribution table; no external dataset is used, and the claims are about the structure of the calibration problem, not about any studio's live figures.\n\nThe procedure can be stated as a short protocol that a team could run on real data. The first step is selection of the sample: completed attempts only, segmented by booster use, level version and cohort age, following standard game analytics practice for outcome data [11]. The second step is estimation: compute the completer median and logarithmic spread, and compare the fitted percentiles with the empirical percentiles as a goodness check. The third step applies the criteria: target award rates by level band, a separation ratio between thresholds, and a booster budget, from which point thresholds are derived and rounded with rates recomputed. The fourth step is analysis of sensitivity, repeating the calculation under wider and narrower spread and under score multipliers, so the team sees how fragile each threshold is before shipping it. The final step is review against telemetry after launch, using the damped update rule and minimum completer counts described above. Inclusion and exclusion rules matter throughout: failed attempts are excluded from the grading distribution, boosted attempts are analysed separately rather than pooled, and attempts from superseded level versions are dropped. Stated this way, the method is a repeatable review cycle rather than a one-off calculation, and each cycle either confirms the thresholds or moves them by a small, explainable amount."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "Start with the central case, because its numbers already contain the article's main lesson. The results show that the grade mix is fully determined once the median, the spread and the two thresholds are fixed, and the evidence indicates that small movements in any of the three produce large movements in award rates, a sensitivity that analytics practice warns about whenever tail outcomes are graded [11]. A mid-game level with completer median 20,000 points, sigma 0.45, T2 at 18,000 and T3 at 27,000 awards one star to 40.7 percent of completers, two stars to 34.1 percent and three stars to 25.2 percent. Notice what the percentile specification bought. The designer who says three stars should feel like a strong performance that a committed player reaches within a few attempts has, perhaps without knowing it, specified a rate near 25 percent, because the expected number of completions to earn three stars at that rate, treating attempts as roughly independent, is about four. At a 45 percent rate the expectation falls to about 2.2 completions, appropriate for early levels where the star ceremony is still being taught. At a 10 percent rate it rises to ten completions, which is no longer a replay incentive for most players but a grind or a booster prompt. The percentile, the rate and the expected replay count are three views of one decision, and calibration consists of choosing them together instead of discovering them in live data.\n\nThe separation between thresholds deserves the same explicit treatment. In the central case T3 divided by T2 equals 1.50, so the third star asks for half again as many points as the second, a gap of 0.405 in log space or 0.9 sigma. That gap is what makes two stars a distinct grade rather than a near miss: a player at the second threshold must improve their score by a proportion that better play can plausibly deliver, and a player who earns two stars has visibly outscored the one-star group. Compress the separation and the grades collapse into each other. If T3 were set at 20,700 points, a ratio of only 1.15 above T2, the three-star rate among completers would jump to 47.0 percent and the two-star band would shrink to 12.3 percent of completers, the thin slice between 59.3 and 47.0 percent. Two stars would then be a rare transitional grade that most players skip on their way from one to three, and the map would fill with three-star levels whose verdict means little. Widen the separation too far and the opposite pathology appears: two stars becomes the effective ceiling, three stars a rumour, and the replay incentive dies. A ratio near 1.4 to 1.6 at sigma near 0.45 keeps all three grades populated, and the general rule is to set the ratio in sigma units, roughly 0.8 to 1.0 sigma between thresholds, rather than as a fixed point gap that means different things on differently scaled levels.\n\nCascade variance then shows why thresholds cannot be calibrated once and forgotten when board design changes. Hold the median at 20,000 and the thresholds at 18,000 and 27,000, but widen sigma from 0.45 to 0.60, as happens when a level's geometry or piece mix deals longer free cascades. The three-star rate rises from 25.2 to 30.8 percent, because a fatter right tail pushes more attempts over T3, while the two-or-better rate falls from 59.3 to 57.0 percent, because the same widening pushes more attempts below T2. The grade mix polarises to 43.0 percent one star, 26.1 percent two stars and 30.8 percent three stars. Nothing about player skill changed; the board simply dealt more extreme outcomes, and the grading rule converted that luck into both more excellence and more mediocrity, hollowing out the middle grade. Narrow sigma to 0.30, as on a controlled board with few cascade opportunities, and the mix tightens to 36.3 percent one star, 47.9 percent two stars and only 15.9 percent three stars: now the third threshold sits deep in a thin tail and grades the rare board rather than the good player. The practical consequence is that sigma is a calibration input, not a nuisance. Two levels with identical medians and identical thresholds can award three stars at rates of 15.9 and 30.8 percent purely through cascade variance, so a team that copies thresholds across level types without estimating spread will ship inconsistent generosity and misread it as inconsistent difficulty. This is the scoring-structure problem in concrete form: what the score counts, and how variably it counts it, decides what the grade means [12].\n\nBoosters are the sharpest version of the same accounting. A booster that multiplies score by 1.15, or extra moves whose scoring is worth about that much, shifts the whole completer distribution up by 15 percent: the median moves from 20,000 to 23,000 while thresholds stay at 18,000 and 27,000. The two-or-better rate rises from 59.3 to 70.7 percent and the three-star rate from 25.2 to 36.1 percent, a gain of almost eleven percentage points of completers promoted to the top grade without any improvement in play. Even a modest 10 percent lift raises the three-star rate to 32.5 percent. Mathematically, multiplying scores by 1.15 is identical to dividing both thresholds by 1.15, so granting a booster is a threshold decision whether the team treats it as one or not. This identity has three consequences. First, if boosters are sold partly on the promise of stars, the promise is honest only if the threshold accounting is understood: the player is buying a lower bar, and the size of the bar movement per booster should be a chosen number, not an emergent one. Second, if many players use boosters, the observed three-star rate inflates, and recalibrating thresholds from telemetry that mixes boosted and unboosted attempts will punish unboosted players by raising the bar they face; telemetry for calibration should therefore be segmented by booster use, or thresholds should be set from unboosted completers and booster lift budgeted on top. Third, score multipliers that stack, a booster plus a moves-remaining bonus plus an event multiplier, compound in the tail exactly where T3 sits, so their combined percentage, not each in isolation, is the number to budget.\n\nPerceived fairness follows from these mechanics. Players cannot see percentiles, but they experience their consequences as contingency: does playing better reliably move the grade? A threshold near the 75th percentile of completers sits where better decisions, creating specials, sequencing objectives, preserving moves, still shift the odds substantially, so improvement is felt. A threshold beyond the 95th percentile, at 41,926 points in the central distribution, sits where only cascade luck reaches, and players correctly perceive that replaying is a lottery; some will enjoy the lottery, but it no longer functions as a competence signal [3][4]. Fairness also has a near-miss dimension. Because scores are continuous and thresholds discrete, some completers will always land just below T3. The density of completers near the threshold decides how many suffer the two-hundred-points-short insult. Placing T3 where the distribution is thinning, as the 75th percentile does relative to the median region, reduces the crowd of near misses compared with placing it near the median, where density is highest and small luck decides many grades. The compressed-separation example makes this concrete: T3 at 20,700 sits close to the median of 20,000, in the densest part of the distribution, so a large share of completers land within a few percent of the line and experience their grade as coin-flip luck. Separation in sigma units is thus also a fairness parameter.\n\nThe score-versus-objective divergence sets a boundary on the whole approach. When score is a by-product loosely coupled to the objective, sigma grows, because cascade scoring unrelated to progress adds variance, and the polarisation effect above intensifies. The standard repair is to convert efficiency into score through a moves-remaining bonus, so that finishing the objective early and cleanly is exactly what the score rewards, tightening the coupling. Where that is not possible, grading stars on a quantity closer to the objective, moves left, objective surplus, blockers cleared beyond the requirement, may produce a narrower, more skill-loaded distribution than raw score. The calibration method of this article survives that substitution unchanged: whatever quantity is graded, its completer distribution has percentiles, and thresholds should be chosen as percentiles with a deliberate separation. What does not survive is copying point thresholds between a score-graded level and an objective-graded one, or assuming that a threshold tuned before a scoring change still means the same rate after it.\n\nTarget rates by level band translate the psychology into a map-wide policy. Early levels award three stars to 45 percent of completers, because the player is learning the ceremony and early generosity teaches that stars are attainable and worth wanting. Mid levels settle near 30 percent, close to the central case, where three stars marks a strong performance reachable in a few attempts. Late levels tighten to 20 percent and hard or event levels to 12 percent, where scarcity is part of the prestige and the audience is committed enough to replay. Holding the two-star target at 60 percent of completers across bands keeps the middle grade's meaning stable while the top grade tightens, so progression is felt as excellence becoming rarer rather than as the whole scale sliding. The thresholds that implement this policy, derived in the Method, run from T3 at 15,873 points on an early level with median 15,000 to T3 at 44,117 on a hard level with median 26,000. Note that the hard level's T3 is 1.70 times its median while the early level's is only 1.06 times its median: the same ceremony is being run at very different stringencies, and only the percentile language makes that visible. A team reviewing a spreadsheet of point thresholds alone could not tell which levels are generous; a spreadsheet of target rates shows it at a glance.\n\nRecalibration closes the loop between design intent and live behaviour, and it must be damped and patient. Suppose telemetry on the central level shows an observed completer median of 23,000 rather than the design 20,000, because players are better, or the board cascades more, than the design estimate assumed. Scaling thresholds by the full ratio of 1.15 would move T3 from 27,000 to 31,050 and restore the 25 percent rate immediately, but it would also chase noise and punish the player base for a possibly temporary shift, for instance a cohort of experienced players in the first week. The damped rule scales by the square root of the ratio, a factor of 1.072, moving T2 to 19,303 and T3 to 28,954, then re-measures. Half-corrections repeated converge to the target rate while filtering transients, and they respect the fact that players notice thresholds moving against them and read it as the game taking something away. Patience is also statistical. Estimating a 25 percent three-star rate from 400 completers carries a standard error of about 2.2 percentage points, so an observed rate of 29 percent is barely distinguishable from target; from 2,000 completers the standard error falls to about 1.0 percentage point and action is justified. Recalibrating small-sample levels on noisy rates manufactures the very inconsistency calibration exists to remove. Segmenting by booster use, by cohort age and by level version, waiting for adequate completer counts, and moving thresholds by damped steps are unglamorous rules, of the kind that player-data practice recommends for any live tuning loop [10], but they are what keep the star ceremony meaning the same thing in month six as it did at launch.\n\nTwo limitations bound the model. The lognormal is an approximation: real completer distributions can be bimodal when two strategies, or boosted and unboosted play, mix, and percentile targets should then be checked against the empirical distribution rather than the fitted curve. And attempts are not independent, because players learn a level across replays, so the expected-attempts arithmetic is a planning heuristic, not a prediction. Neither limitation weakens the central recommendation. Specify thresholds as percentiles of completers, separate them by a chosen ratio in spread units, budget boosters and cascade variance as movements of the effective bar, set target three-star rates by level band, and recalibrate slowly from segmented telemetry. The points on the ceremony screen will then be what they should have been all along: the visible residue of a deliberate decision about how often excellence should be declared."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Star thresholds look like point values and behave like percentile decisions. That single reframing organises everything this article has shown. A three-star threshold is a choice about what share of completing players will be told they played excellently, how many replays a committed player should expect to need, and how much of the grade will be decided by cascade luck rather than by decisions. Setting the threshold from the completer distribution, at a stated percentile with a stated separation from the second threshold, makes those choices explicit and reviewable. Setting it by feel hides them inside a round number and leaves the team to discover its own generosity, or stinginess, in live data.\n\nThe worked model gives the reframing concrete numbers. On a mid-game level with completer median 20,000 points and logarithmic spread 0.45, thresholds of 18,000 and 27,000 points produce a grade mix of 40.7 percent one star, 34.1 percent two stars and 25.2 percent three stars among completers, with the third star about four completions away for a typical player. Widening cascade variance to sigma 0.60 polarises that mix towards one and three stars without any change in skill, while a 15 percent score booster lifts the three-star rate to 36.1 percent, exactly as if both thresholds had been divided by 1.15. Compressing the threshold ratio from 1.50 to 1.15 collapses the two-star grade to a thin transitional slice and parks the third threshold in the densest, most luck-sensitive part of the distribution. Each of these is a lever a team already pulls, through board design, booster policy and threshold placement; calibration is simply pulling them with the rate consequences computed in advance.\n\nThe practical programme is short. Estimate the completer score distribution per level, or per level type where data is thin, with attention to spread as well as median. Choose target rates by level band, generous early, near a quarter to a third of completers in mid-game, scarcer late and in events, and derive thresholds from percentiles, rounding only with a recompute of the resulting rates. Keep the second and third thresholds separated by roughly 0.8 to 1.0 sigma so all three grades stay populated and near misses stay comparatively rare. Budget every score multiplier, booster, moves bonus, event multiplier, as a movement of the effective bar, and segment calibration telemetry by booster use so unboosted players are not graded against a boosted distribution. Where score and objective diverge, repair the coupling with a moves-remaining bonus or grade a quantity closer to the objective, then calibrate that quantity by the same percentile method. Finally, recalibrate from live data with damped steps and adequate completer counts, so thresholds converge to their target rates without chasing noise or visibly taking stars away.\n\nNone of this requires exotic mathematics: a median, a spread, a normal table and the discipline to state targets as rates. What it requires is treating the star ceremony as a designed signal rather than a decorative afterthought. Players read stars as the game's judgement of their competence, and they replay, spend and stay partly on the strength of that judgement feeling earned, attainable and fair. Thresholds calibrated from the distribution of what completing players actually score are how a team keeps that judgement honest across hundreds of levels, changing boards and booster economies. The points will take care of themselves once the percentiles are chosen on purpose.\n\nIt is worth stating plainly what changes for each role on a team that adopts this approach. The level designer stops guessing point values and instead proposes a target rate and a separation, which a reviewer can accept or challenge on design grounds. The analyst stops reporting that a level awards too many or too few three stars as a curiosity, and instead reports the distance between the observed rate and the target rate, with the completer count that makes the comparison meaningful. The producer gains a budget language for boosters and events, because every score multiplier can be priced in percentage points of three-star rate before it ships. Live operations gains a steering rule that is slow enough to trust and fast enough to matter. None of these conversations requires new tooling beyond a percentile table and segmented telemetry, yet together they replace a recurring source of quiet inconsistency with an explicit policy.\n\nThe broader lesson extends beyond match-3. Any game that grades performance with discrete awards, medals, ranks, letter grades, mastery tiers, faces the same hidden decision: what share of players should receive each grade, and how much of that grade should be luck? Wherever the underlying performance measure is noisy and right-skewed, and wherever purchasable or grantable multipliers can lift it, percentile calibration with deliberate separation and damped recalibration applies unchanged. Stars are simply the clearest case, because the ceremony is small, the verdict is public and the replay decision follows immediately. Calibrate the ceremony from the distribution, and the game will keep telling players the truth about how well they played."
+    }
+  ],
+  "slug": "star-threshold-calibration-score-distribution-match-three-design",
+  "tables": [
+    {
+      "caption": "Grade mix among completers for the central match-3 level (median 20,000, T2 = 18,000, T3 = 27,000) under cascade-variance and booster perturbations",
+      "rows": [
+        [
+          "Scenario",
+          "One star %",
+          "Two stars %",
+          "Three stars %",
+          "Two or better %"
+        ],
+        [
+          "Central (sigma 0.45, no booster)",
+          40.7,
+          34.1,
+          25.2,
+          59.3
+        ],
+        [
+          "Wide cascades (sigma 0.60)",
+          43,
+          26.1,
+          30.8,
+          57
+        ],
+        [
+          "Narrow cascades (sigma 0.30)",
+          36.3,
+          47.9,
+          15.9,
+          63.7
+        ],
+        [
+          "Score booster +10%",
+          32.8,
+          34.7,
+          32.5,
+          67.2
+        ],
+        [
+          "Score booster +15%",
+          29.3,
+          34.6,
+          36.1,
+          70.7
+        ],
+        [
+          "Compressed separation T3 = 20,700 (ratio 1.15)",
+          40.7,
+          12.3,
+          47,
+          59.3
+        ]
+      ],
+      "source": "Author's illustrative scenario model; parameters stated in the Method section."
+    },
+    {
+      "caption": "Target three-star rates and derived thresholds by level band (sigma 0.45, two-star target 60% of completers in every band)",
+      "rows": [
+        [
+          "Level band",
+          "Completer median",
+          "T2 (points)",
+          "T3 (points)",
+          "Target three-star %",
+          "T3 / median"
+        ],
+        [
+          "Early (levels 1-50)",
+          15000,
+          13384,
+          15873,
+          45,
+          1.06
+        ],
+        [
+          "Mid (levels 51-300)",
+          20000,
+          17845,
+          25323,
+          30,
+          1.27
+        ],
+        [
+          "Late (levels 301+)",
+          26000,
+          23199,
+          37971,
+          20,
+          1.46
+        ],
+        [
+          "Hard / event",
+          26000,
+          23199,
+          44117,
+          12,
+          1.7
+        ]
+      ],
+      "source": "Author's illustrative scenario model; parameters stated in the Method section."
+    }
+  ],
+  "title": "Calibrating match-3 star thresholds from the completer score distribution: percentiles, separation and booster lift"
+}

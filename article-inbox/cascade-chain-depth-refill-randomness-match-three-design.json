@@ -1,0 +1,286 @@
+{
+  "abstract": "Objective: This article examines cascade chain depth and refill randomness in match-3 games, asking how gravity, uniform versus weighted refill, chain multipliers and chain caps jointly determine score variance, resolution time and perceived agency. Method: A transparent scenario model is built for an 8 by 8 board with 5, 6 or 7 colours. The probability that a clearing step produces a further match is derived from the three-tile windows disturbed by falling and refilled tiles, chain depth is treated as geometric, and expected score, variance, special-tile creation and animation time are computed under four multiplier shapes and five refill policies. Result: At 6 colours the continuation probability is 0.287, expected chain depth is 1.40 steps, and a linear multiplier raises expected score per move from 269 to 378 points while making 49 percent of points arrive after the player's own match. At 5 colours the continuation probability reaches 0.387 and cascade points reach 62 percent of the score. Strongly weighted refill at 6 colours reproduces 5-colour generosity, while anti-match refill cuts expected depth to 1.14. Conclusion: Cascade generosity is one dial with three readouts - score, time and attribution. Designers should tune colour count, refill weights and multiplier shape together, cap the multiplier rather than the chain, compress late-chain animation, and report cascade score share in telemetry.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Cascade chain depth and refill randomness in match-3 games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative scenario model of cascade continuation probability, chain depth, multiplier shapes and refill policies, analysed special-tile creation, animation time and perceived agency, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Match-3 game design is discussed through general design patterns, probability modelling and published research.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Window match probability for k colours: a three-tile window of independent uniform draws agrees with probability k x (1/k)^3 = 1/k^2. For k = 5, 6, 7 this is 0.0400, 0.0278 and 0.0204. With w = 12 effective windows disturbed per clearing step, the continuation probability is p = 1 - (1 - 1/k^2)^12, giving p = 1 - 0.96^12 = 0.387 at 5 colours, p = 1 - (35/36)^12 = 0.287 at 6 colours and p = 1 - (48/49)^12 = 0.219 at 7 colours.",
+    "Chain depth C is geometric: P(C >= n) = p^(n-1), expected depth E[C] = 1/(1-p) and Var(C) = p/(1-p)^2. At 6 colours, E[C] = 1/0.713 = 1.402 steps, Var(C) = 0.287/0.508 = 0.564, P(C >= 3) = 0.287^2 = 0.082 and P(C >= 5) = 0.287^4 = 0.0068, so a 25-move level expects 25 x 0.0068 = 0.17 chains of five or more; at 5 colours the same figures are E[C] = 1.632 and 25 x 0.387^4 = 0.56 such chains per level.",
+    "Expected score per move with base step value B = 192 points: no multiplier pays B/(1-p); a linear multiplier pays B x sum n p^(n-1) = B/(1-p)^2; a multiplier capped at three pays B x (1 + 2p + 3p^2/(1-p)); a doubling multiplier pays B/(1-2p), which diverges at p = 0.5. At 6 colours these are 192/0.713 = 269, 192/0.508 = 378, 192 x 1.921 = 369 and 192/0.426 = 450 points; at 5 colours the doubling shape already reaches 192/0.226 = 852 points.",
+    "Cascade score share is the fraction of expected points paid after step one. With no multiplier it equals p (0.387, 0.287, 0.219 for 5, 6, 7 colours). With a linear multiplier it is 1 - (1-p)^2: at 6 colours 1 - 0.508 = 0.492, and at 5 colours 1 - 0.376 = 0.625. The coefficient of variation of per-move score under the linear multiplier is 1.30, 1.11 and 0.96 for 5, 6 and 7 colours, falling to about 1.11/sqrt(25) = 0.22 for a 25-move level total at 6 colours.",
+    "Weighted refill with draw probabilities q gives a fresh window match probability of sum q_i^3. Mild weighting at 6 colours, q = (0.22, 0.156 x 5), gives 0.0106 + 5 x 0.0038 = 0.0296 and p = 1 - (1-0.0296)^12 = 0.303. Strong weighting, q = (0.30, 0.14 x 5), gives 0.0270 + 5 x 0.0027 = 0.0407 and p = 1 - (1-0.0407)^12 = 0.393, matching uniform 5-colour play (p = 0.387) inside a 6-colour level, with expected linear-multiplier score 192/(1-0.393)^2 = 521 points.",
+    "Special tiles and time: at a 12 percent special-creation rate per clearing step, expected specials per move are 0.12 x E[C], that is 0.168 at 6 colours or 4.2 per 25-move level, of which 25 x 0.12 x (1.402-1) = 1.2 are born inside cascades. At 0.55 seconds of animation per step, expected resolution time is 0.55 x E[C] = 0.77 seconds per move at 6 colours and 0.90 seconds at 5 colours, while a five-chain takes 5 x 0.55 = 2.75 seconds, or 2 x 0.55 + 3 x 0.35 = 2.15 seconds with late-chain compression. A chain cap at eight steps truncates P(C > 8) = 0.387^8 = 0.0005 of moves even at 5 colours."
+  ],
+  "keywords": [
+    "match-3 design",
+    "cascade chains",
+    "refill randomness",
+    "chain multiplier",
+    "score variance",
+    "perceived agency"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:25:00Z",
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Costikyan, G.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Uncertainty in Games",
+      "url": "https://mitpress.mit.edu/9780262018968/uncertainty-in-games/",
+      "year": 2013
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "taylor francis",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Fullerton, T.",
+      "database": "taylor francis",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "Game Design Workshop: A Playcentric Approach to Creating Innovative Games",
+      "url": "https://www.crcpress.com/Game-Design-Workshop-A-Playcentric-Approach-to-Creating-Innovative-Games/Fullerton/p/book/9781138098770",
+      "year": 2019
+    },
+    {
+      "authors": "Langer, E. J.",
+      "database": "apa psycnet",
+      "source": "Journal of Personality and Social Psychology",
+      "source_site": "psycnet.apa.org",
+      "title": "The illusion of control",
+      "url": "https://doi.org/10.1037/0022-3514.32.2.311",
+      "year": 1975
+    },
+    {
+      "authors": "Ryan, R. M.; Rigby, C. S.; Przybylski, A.",
+      "database": "springer",
+      "source": "Motivation and Emotion",
+      "source_site": "link.springer.com",
+      "title": "The motivational pull of video games: A self-determination theory approach",
+      "url": "https://doi.org/10.1007/s11031-006-9051-8",
+      "year": 2006
+    },
+    {
+      "authors": "Nguyen, C. T.",
+      "database": "oxford university press",
+      "source": "Oxford University Press",
+      "source_site": "global.oup.com",
+      "title": "Games: Agency as Art",
+      "url": "https://global.oup.com/academic/product/games-agency-as-art-9780190052089",
+      "year": 2020
+    },
+    {
+      "authors": "Swink, S.",
+      "database": "elsevier",
+      "source": "Morgan Kaufmann",
+      "source_site": "elsevier.com",
+      "title": "Game Feel: A Game Designer's Guide to Virtual Sensation",
+      "url": "https://www.elsevier.com/books/game-feel/swink/978-0-12-374328-2",
+      "year": 2008
+    },
+    {
+      "authors": "Hicks, K.; Gerling, K.; Dickinson, P.; Vanden Abeele, V.",
+      "database": "acm digital library",
+      "source": "Proceedings of the Annual Symposium on Computer-Human Interaction in Play",
+      "source_site": "dl.acm.org",
+      "title": "Juicy Game Design: Understanding the Impact of Visual Embellishments on Player Experience",
+      "url": "https://doi.org/10.1145/3311350.3347171",
+      "year": 2019
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://link.springer.com/book/10.1007/978-3-319-63519-4",
+      "year": 2018
+    },
+    {
+      "authors": "Shaker, N.; Togelius, J.; Nelson, M. J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Procedural Content Generation in Games",
+      "url": "https://link.springer.com/book/10.1007/978-3-319-42716-4",
+      "year": 2016
+    },
+    {
+      "authors": "Summerville, A.; Snodgrass, S.; Guzdial, M.; Holmgard, C.; Hoover, A. K.; Isaksen, A.; Nealen, A.; Togelius, J.",
+      "database": "ieee xplore",
+      "source": "IEEE Transactions on Games",
+      "source_site": "ieeexplore.ieee.org",
+      "title": "Procedural Content Generation via Machine Learning (PCGML)",
+      "url": "https://doi.org/10.1109/TG.2018.2846639",
+      "year": 2018
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A match-3 move ends twice. It ends first when the player swaps two adjacent tiles and three or more of a colour align, and it ends again, some seconds later, when the board finally stops moving. Between those two endings the game plays by itself: matched tiles clear, the tiles above them fall under gravity, new tiles pour in from the top to refill the empty cells, and sometimes the fall or the refill aligns a second match that nobody aimed at. That second match clears, the board falls again, and a third may follow. Designers call this sequence a cascade, and its length the chain depth. The cascade is the genre's signature pleasure and its signature argument. Players remember the five-chain that saved a level with one move to spare; they also remember, and resent, the level that refused to cascade at all while a friend's identical board exploded. Both memories are about the same mechanism: a random process, triggered by a deliberate act, whose rewards are credited to the player but whose dice are rolled by the refill stream. This article treats that mechanism as a design object in its own right. Its quantities that can be computed before a single playtest: the probability that a chain continues, the expected depth of a chain, the share of the score that arrives after the player's own match, the variance that share injects into level outcomes, and the seconds of animation the player must watch while it happens.\n\nThe stakes are larger than they look because the cascade sits at the junction of three systems that are usually tuned separately. The first is the board economy: how many colours are in play, how refill tiles are drawn, and whether the draw is uniform, weighted toward colours already on the board, or filtered to avoid immediate matches. The second is the scoring system: whether each successive cascade step multiplies the points it awards, by how much, and whether that multiplier is capped. The third is presentation: how long each step takes to animate, whether input is buffered during resolution, and how the interface narrates the chain with banners, pitch-rising sounds and screen shake. A change in any one system silently retunes the others. Adding a seventh colour to make a level harder also shortens chains, which reduces cascade score, which may make a score target unreachable even though the intended difficulty lever was move scarcity. Weighting refill toward the colour the player must collect makes the objective kinder and the chains longer at the same time. Doubling the multiplier to make chains feel spectacular also doubles the weight of luck in every leaderboard. Game design writing has long warned that rules interact as a system rather than as a list of features [1]. Uncertainty is a material to be shaped rather than a defect to be removed [2]. The cascade is a compact example of both claims, because one probability - the chance that the board matches again after a clear - propagates into score, time, difficulty and fairness simultaneously.\n\nThis article makes that propagation explicit with a small, fully stated numerical model. The board is 8 by 8, gravity pulls tiles downward within columns, refill enters from the top, and the colour count is varied across the three values most casual match-3 games actually use: 5, 6 and 7. From an estimate of how many three-tile windows a typical clear disturbs, the model derives a continuation probability for each colour count, treats chain depth as a geometric random variable, and computes expected score under four multiplier shapes. It then replaces uniform refill with weighted and filtered alternatives and recomputes the same quantities, so that refill policy can be compared with colour count on equal terms. Special tiles created inside cascades, animation time per step, and hard caps on chain length are folded into the same accounting. The aim is not to simulate any particular commercial game - real boards have blockers, irregular shapes, colour objectives and handcrafted refill scripts. It is to give designers a budgeting tool instead. If roughly half of all points arrive after the player's match, that is a decision about how much of the game is luck, and it should be made on purpose, with the number visible, rather than inherited from defaults. Practical design guidance in the tradition of playcentric iteration [3][4] still decides the final values, but iteration is cheaper when the starting point is computed rather than guessed.\n\nThe argument proceeds in four steps. The theoretical background places cascades among established accounts of uncertainty, agency, competence and game feel, and explains why players credit themselves for outcomes the refill stream produced. The method section states every parameter of the scenario model and its approximations, including where independence assumptions flatter or understate real boards. The development section reads the numbers: colour count as the master dial, multiplier shape as a variance dial, refill weighting as a hidden colour-count change, special tiles as a second cascade economy, animation time as a tax on generosity, and caps as safety valves with different side effects depending on where they are applied. The conclusion condenses the findings into tuning rules and a short telemetry checklist. Throughout, 'generosity' means the joint tendency of a configuration to produce long chains and large cascade scores; the central claim is that generosity cannot be raised for free, because it is paid for in variance, in waiting time, or in the player's belief that the outcome was theirs."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Match-3 design inherits a tension that general game theory names clearly. A game is a system of rules that produces outcomes partly through player action and partly through processes the player does not control, and the interest of play often lives exactly in the seam between the two [1]. Costikyan's account of uncertainty distinguishes, among others, uncertainty of outcome, of perception and of solution, and argues that removing uncertainty wholesale removes the reason to play [2]. A cascade is outcome uncertainty in concentrated form: the player chooses a swap, but the depth of the resulting chain is drawn from a distribution the player can influence only weakly, by choosing where on the board to disturb it and which colours to prime. That weak influence is not nothing. Experienced players set up columns so that a clear drops matching colours together, keep colours they need near the bottom where gravity compresses them, and avoid matches that scatter a nearly complete pattern. The cascade therefore rewards a real skill - board preparation - through a noisy channel, which is precisely the structure that makes attribution ambiguous: when the chain runs long, preparation and luck are both plausible causes, and the player is free to believe the flattering one.\n\nPsychology gives that freedom a name. Langer's classic work on the illusion of control showed that people treat chance outcomes as skill outcomes when the situation contains familiar skill cues: choice, involvement, competition, and the physical act of initiating the random event [5]. A match-3 swap supplies all four cues. The player chooses the move, touches the tiles, watches the board respond to that touch, and hears the multiplier banner announce the chain in the second person of the interface. Under those conditions, cascade points feel earned even when the model below shows that, at generous settings, most points arrive after the chosen match has already cleared. This is not simply a trick to be exposed. Self-determination accounts of game motivation hold that feelings of competence and autonomy sustain engagement, and that games support those feelings when feedback connects action to outcome legibly [6]. A cascade that visibly grows out of the player's match - same columns, same colours, immediate timing - reads as competence feedback. The design problem is dosage: enough cascade reward to make preparation feel powerful, not so much that level outcomes are decided by refill draws and players who lose conclude, correctly, that they never had a chance. Agency, in recent philosophical treatments, is something games lend to players through constrained choices whose consequences matter [7]; a cascade lends the appearance of agency over outcomes the player did not choose, which is pleasurable exactly until the loan is called in by a leaderboard, a competitive mode or a paywall for extra moves.\n\nPresentation mediates the dosage. Work on game feel argues that the moment-to-moment sensation of control - response latency, animation curves, sound, and the exaggeration collectively called juice - is a primary carrier of a game's quality, independent of its rules [8]. Empirical studies of juicy embellishment find that added visual and audio feedback raises reported excitement and perceived competence, at least in short sessions [9]. Cascade presentation is juice with a stopwatch: each step must be readable enough that the player can follow which tiles cleared and why, yet fast enough that a long chain feels like a reward rather than a queue. The multiplier banner, the rising pitch ladder and the accumulating score ticker all narrate the chain as escalation. They also consume the one resource move-limited and time-limited modes price differently: seconds. In a move-limited level, a four-chain is pure gift; in a timed mode, the same chain spends four resolution animations during which the player cannot act, so generosity and punishment are the same event viewed through two clocks. Any serious tuning of chain depth therefore has to state which clock the game is running.\n\nTwo further literatures frame the refill stream itself. Procedural content generation research treats generators as distributions to be characterised - by their expressive range, their controllability and their failure modes - rather than as black boxes that merely produce content [10][11]. A refill stream is a tiny generator running dozens of times per level, and the same discipline applies: its output distribution, not its intention, determines play. Uniform refill, weighted refill and anti-match refill are three different generators wearing the same animation. Machine-learning approaches to generation add a caution that applies with full force here: a generator tuned to imitate generous boards will reproduce their luck along with their look, unless the evaluation metric names the property actually wanted [12]. Finally, design-pattern thinking reminds us that cascades interact with neighbouring patterns - dead boards with no legal move, reshuffles, special tiles, colour-collection objectives, blockers that break columns into segments - and that a pattern's value depends on those interactions [1][3]. The model below isolates the cascade on an empty rectangular board precisely so that its baseline contribution can be measured; the discussion then reintroduces the neighbours one at a time and asks how each one bends the baseline."
+    },
+    {
+      "title": "Method",
+      "text": "The scenario model follows one player move on an 8 by 8 board with no blockers, no irregular edges and no colour objective. Gravity acts downward within each column: when tiles clear, tiles above fall to fill the gaps preserving their order, and new tiles enter from the top. The player's swap is assumed to create a match, as match-3 rules require; a swap that creates no match is rejected and costs nothing, so every counted move begins with a clearing step the player chose. Chain depth C is the total number of clearing steps that follow from that one move, including the player's own match as step one. A cascade, strictly, is steps two and beyond. Three colour counts are compared - 5, 6 and 7 - because they span the range casual match-3 games use between early generosity and late-game scarcity, and because colour count is the lever designers reach for first when a level must become harder or kinder.\n\nThe model's single estimated parameter is the continuation probability p: the chance that, after a clearing step, the settled board contains a new match and the chain proceeds. It is derived rather than asserted. A settled board that contains no match offers 96 three-tile windows - 48 horizontal and 48 vertical - but a clear disturbs only a few of them. A typical match clears about 3.2 tiles spread over roughly three columns; the tiles that fall, plus the refilled tiles that replace them, touch on the order of a dozen windows that could plausibly complete. The model therefore takes w = 12 effective windows per step. For a window of three independently drawn tiles from k equally likely colours, the probability that all three agree is k multiplied by (1/k) cubed, that is, 1/k squared. Treating the w windows as approximately independent, the probability that at least one completes is p = 1 - (1 - 1/k squared) to the power w. This is an approximation with known biases, stated here so the numbers can be argued with: windows overlap, so independence overstates p slightly. Falling tiles are not fresh draws, so windows made only of old tiles are less random than the formula assumes. A board primed by a skilled player is more match-prone than a random one, so p for expert play exceeds the baseline. The approximation is used because it is transparent, monotone in the right variables, and close enough to rank design choices; a studio with telemetry should replace p with its measured continuation rate per colour count and keep every downstream formula unchanged.\n\nGiven p, chain depth is geometric: the chain reaches step n with probability p to the power (n-1), expected depth is 1/(1-p), and the variance of depth is p/(1-p) squared. Scoring assigns each clearing step a base value B = 192 points, representing an average of 3.2 tiles at 60 points per tile, held constant across steps so that multiplier shape is the only scoring variable. Four shapes are compared: no multiplier, where every step pays B; a linear multiplier, where step n pays n times B; a multiplier capped at three, where steps pay B, 2B, then 3B thereafter; and a doubling multiplier, where step n pays 2 to the power (n-1) times B. Expected score per move and its standard deviation follow from the geometric distribution. Two derived quantities carry the argument: cascade score share, the fraction of expected points paid after step one, which budgets how much of the score the refill stream rather than the swap produced; and the coefficient of variation of per-move score, which expresses luck in units comparable across configurations. A 25-move level is used to translate per-move variance into level-level variance, where independent moves average out by the square root of the move count.\n\nRefill policy is then varied at fixed colour count k = 6. Under uniform refill each colour has probability 1/6 and a fresh three-tile window matches with probability 1/36, about 0.0278. Under weighted refill the draw probabilities q are skewed - mildly, with one colour at 0.22 and the rest at 0.156, or strongly, with one colour at 0.30 and the rest at 0.14. The window match then probability becomes the sum of the cubes of q, since all three tiles must land on the same colour. Under anti-match refill, drawn tiles that would complete a match are rejected and redrawn, leaving only alignments formed by falling old tiles; this is represented by an effective window probability of 0.0106, chosen so the continuation probability falls to 0.12. Under helpful refill, the game deliberately boosts colours that complete matches when the player is behind, represented by an effective window probability of 0.0486 and a continuation probability of 0.45. Special tiles are modelled at a flat rate: 12 percent of clearing steps are assumed to create a special tile, through a match of four or five or an L or T intersection, whether the step was chosen by the player or produced by the cascade. Animation time is 0.55 seconds per clearing step - roughly 0.25 seconds of clear highlight and 0.30 seconds of fall and settle - with variants for compressed late-chain animation discussed qualitatively. All inputs are stated here; every number in the development section can be recomputed from them with the equations provided.\n\nThe analysis procedure is deliberately small enough to audit. Its steps are: selection of the board parameters and colour counts; derivation of the continuation probability from window counts; computation of depth, score and time under each multiplier and refill policy; and comparison of the resulting cascade score shares against the design criteria of variance, pacing and attribution. No sample of players and no external data source are involved, and no inclusion or exclusion criteria apply, because every quantity is derived from the stated parameters rather than estimated from observations. This follows the playcentric habit of making a design claim concrete enough to test before building it [4]: a studio can replace the derived continuation probability with telemetry from its own boards and rerun the same protocol unchanged. Where the model and a real game disagree, the disagreement itself is informative. It points at the neighbouring systems - blockers, objectives, priming skill, reshuffles - that the baseline deliberately excludes, and it tells the designer which exclusion to relax first."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "Start with the baseline the colour count buys. At 7 colours the continuation probability is 0.219, expected chain depth is 1.28 steps, and only about one move in twenty-one reaches a third step. At 6 colours the continuation probability is 0.287, expected depth is 1.40, and a third step arrives in about one move in twelve. At 5 colours the continuation probability is 0.387, expected depth is 1.63, and 15 percent of moves reach step three while 2.25 percent - roughly one move in forty-four, or about one chain of five or more in every second 25-move level - reach step five. These are not small differences dressed as decimals. Moving from 7 colours to 5 raises expected depth by 27 percent, multiplies the frequency of five-chains by ten, and, as the scoring numbers show next, raises expected score per move by more than 60 percent under a linear multiplier. Colour count is usually discussed as a difficulty lever because fewer colours make matches easier to find; the model shows it is simultaneously a generosity lever, a variance lever and a pacing lever, and a level designer who changes it to fix one problem retunes three others whether they intended to or not. The first practical rule follows: never change colour count alone. If a level needs a seventh colour for move scarcity but its score target was calibrated at six, the target, the move allowance or the multiplier must move with it, by amounts the table makes computable in advance.\n\nMultiplier shape decides how chain depth converts into score, and the shapes differ less in their averages than in their tails. With no multiplier, expected score per move is 313 points at 5 colours, 269 at 6 and 246 at 7, and cascade score share equals the continuation probability itself: 39, 29 and 22 percent of points arrive after the player's match. A linear multiplier, the genre's most common choice, raises the means to 511, 378 and 315 points and pushes cascade share to 62, 49 and 39 percent. At the standard 6-colour setting, in other words, the linear multiplier quietly makes the refill stream the author of half the score. That may be exactly the fantasy a casual game wants to sell - the board erupting beyond the player's input is the product - but it should be recognised as a statement about attribution, not merely about excitement.\n\nCapping the multiplier at three costs surprisingly little average: 482, 369 and 312 points, reductions of 6, 2 and 1 percent against the uncapped linear shape, because steps beyond the third are rare. What the cap buys is tail control. The doubling multiplier shows why tails matter: at 5 colours its expected score balloons to 852 points per move, and its mathematics contains a cliff, since the expectation 1/(1-2p) diverges entirely once the continuation probability reaches one half. A game that combines doubling multipliers with weighted refill can cross that cliff without any single change looking reckless, at which point a handful of monster chains, not typical play, set every score target and leaderboard. The variance figures tell the same story in one number: the coefficient of variation of per-move score under the linear multiplier is 1.30 at 5 colours, 1.11 at 6 and 0.96 at 7, meaning the standard deviation of a single move's score exceeds its mean at generous settings. Over a 25-move level the averaging of independent moves brings the 6-colour coefficient down to about 0.22, so level totals are far steadier than move totals. Score targets are usually set near the mean of good play, and a 22 percent standard deviation means a substantial band of identical-skill attempts will straddle any fixed threshold purely on cascade luck. Designers who want skill to separate players should lengthen levels, soften multipliers, or both; designers who want near-miss drama should do the opposite, knowingly.\n\nRefill policy is where generosity hides. Holding the board at 6 colours, mild weighting - one colour drawn at 0.22 instead of 0.167, as happens when refill favours the colour of a collection objective or the colour most present on the board. It raises the window match probability from 0.0278 to 0.0296, the continuation probability from 0.287 to 0.303, and expected linear-multiplier score from 378 to 395 points. Strong weighting, one colour at 0.30, raises the window probability to 0.0407 and the continuation probability to 0.393, which is the generosity of a uniform 5-colour board reproduced inside a 6-colour level: expected depth 1.65, expected score 521 points, five-chains in 2.4 percent of moves. A designer who adds objective-colour weighting to be kind has, without touching the colour count, removed a colour. The reverse policy is equally powerful. Anti-match refill, which rejects drawn tiles that would complete a match so that only falling tiles can continue a chain, drops the continuation probability to 0.12, expected depth to 1.14, expected score to 248 points, and five-chains to two moves in ten thousand. Such boards feel controlled and skill-forward, and they are the right choice for competitive or puzzle-purist modes; they also feel, to casual players raised on cascades, strangely dead, because the board never applauds. Helpful refill - boosting match-completing colours when the player trails the target pace - pushes the continuation probability to 0.45, expected depth to 1.82 and expected score to 635 points, with five-chains in 4.1 percent of moves. As a rubber-band it is effective and nearly invisible, since each individual refill looks ordinary; as a fairness matter it is a concealed difficulty adjustment, and in any mode where players compare scores, pay for moves, or compete, concealment is the problem rather than the assistance. The general lesson is that refill weights belong in the same design document, and the same telemetry, as colour count: they are the same dial, one of them labelled in units players cannot see.\n\nSpecial tiles form a second cascade economy on top of the first. If 12 percent of clearing steps create a special tile, then at 6 colours the player receives about 0.17 specials per move, or 4.2 across a 25-move level, and about 1.2 of those - 29 percent - are created inside cascades rather than by the chosen match. At 5 colours the cascade-born share rises to 1.9 of 4.9 specials per level. Three design choices follow. First, whether cascade-born specials are allowed at all: forbidding them returns special creation to deliberate play and makes match-of-four setups the skill they appear to be, at the cost of fewer board-clearing fireworks. Second, whether a special created in a cascade can trigger in the same chain: a line-clear special born at step three and detonated at step four converts cascade luck into board-wide effects, compounding variance in a way the score model understates because the special also destroys blockers and advances objectives. Third, how specials interact with objectives: in a collect-the-red level, a cascade that creates and fires a red-clearing special may complete the objective without a single red match being chosen, which is delightful in a casual campaign and corrosive in a ranked mode. None of these choices is visible in the chain-depth distribution alone, which is why telemetry should count specials by origin - chosen match or cascade step - alongside depth and score share. The same applies to colour objectives generally: cascades clear colours the player did not aim at, so objective progress has a cascade component exactly analogous to cascade score share, and a level that feels mysteriously easy or hard is often one where that component was never budgeted.\n\nDead boards are the cascade's mirror image and belong in the same budget. A board with no legal swap must be reshuffled, and the probability of that event rises with colour count just as cascade probability falls. The 7-colour board that rarely applauds therefore also stalls more often, interrupting flow at the exact moment the player has run out of ideas. Refill policy bends this too: weighting that favours colours already on the board quietly reduces dead boards while lengthening chains, another kindness with two readouts. Designers should log reshuffle frequency beside chain depth, since a configuration can look calm on one metric only because it is failing on the other [1]. The pair of metrics, applause and stall, describes the board's temperament better than either alone.\n\nAnimation time is the tax generosity pays in the currency players feel most directly. At 0.55 seconds per clearing step, expected resolution time per move is 0.90 seconds at 5 colours, 0.77 at 6 and 0.70 at 7, and a 25-move level spends about 22, 19 and 18 seconds respectively watching the board resolve. The averages are benign; the tail is the experience. A five-chain takes 2.75 seconds before input returns, and at 5 colours a player meets one about every second level, with longer chains stretching past four seconds. Whether that time feels like celebration or detention depends on presentation and on the clock. In move-limited play, long chains are unmixed reward and generous presentation - banners, pitch ladders, particle bursts - is appropriate juice [8][9]. In timed play, the same chain confiscates acting time, and the design must compensate: buffering the next swap during resolution so skilled players can queue input, allowing matches to be made in undisturbed regions while a cascade finishes elsewhere, or compressing animation as chains deepen. Compression is the most surgical tool: playing steps one and two at full 0.55-second readability, then steps three and beyond at 0.35 seconds, keeps the common case legible, cuts a five-chain from 2.75 to 2.15 seconds, and preserves the escalation signal through sound and banner rather than duration. Accessibility settings belong in the same discussion, since reduced-motion options, faster resolution and the ability to tap to skip to the settled board are, for some players, the difference between a cascade as pleasure and a cascade as barrier. A chain cap is the bluntest instrument and should be understood as a safety valve rather than a tuning dial. Capping depth at eight steps truncates only 0.05 percent of moves even at 5 colours. It changes almost nothing in normal play, but it bounds the worst case when weighted refill, specials triggering specials, or a scripting error would otherwise loop the board. Cap the multiplier for balance, cap the chain for safety, and do not confuse the two jobs.\n\nAll of this returns to attribution, the quantity players actually argue about. The model puts numbers on the argument: at common settings between a fifth and three-fifths of the score, roughly a third of special tiles, and a comparable share of objective progress arrive after the player's chosen match. Players nonetheless experience the total as theirs, for the reasons the illusion-of-control literature predicts [5], and that experience is commercially and experientially valuable: it is the feeling of a board that responds generously to touch, of competence amplified rather than merely measured [6][7]. The designer's obligation is not to destroy the feeling but to know its dosage and to keep it honest where honesty is priced. In a single-player campaign with generous move allowances, a cascade share near one half is a legitimate fantasy. In a leaderboard, a tournament, or any mode where extra moves are sold, the same share means outcomes are substantially purchased or raffled, and the ethical and retention calculus changes: players who discover that refill weighting was secretly helping or hindering them do not merely recalibrate difficulty, they revise their trust in every previous result.\n\nPractical safeguards are cheap. Publish the refill policy in plain language for competitive modes. Keep helpful weighting out of paid-move contexts, or disclose it. Use anti-match or uniform refill where scores are compared, and reserve strong weighting for campaign kindness. Above all, measure: log chain depth, cascade score share, specials by origin and resolution time per level, and review them whenever colour count, weights or multipliers change, because the model shows those three dials are one dial. The model's limits should be kept in view while doing so. Real boards have blockers that segment columns and shorten effective windows, irregular shapes that change window counts, priming skill that raises continuation probability for experts, and dead-board reshuffles that reset the distribution; each bends the baseline in a direction the discussion has indicated but only telemetry can size. What the model guarantees is the shape of the trade: generosity bought anywhere is paid in variance, time or attribution, and the exchange rates are computable before the first player ever complains that the board did it, not them."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Cascade chain depth is governed by one probability with three readouts. The continuation probability - 0.219 at 7 colours, 0.287 at 6 and 0.387 at 5 on an 8 by 8 board with a dozen effective windows per step - sets expected depth through the geometric law, sets expected score through the multiplier shape, and sets resolution time through the animation budget. Under the genre's standard linear multiplier, cascade score share reaches 39 percent at 7 colours, 49 percent at 6 and 62 percent at 5, so at ordinary settings about half of what the scoreboard credits to the player was produced by gravity and the refill stream after the chosen match cleared. Refill policy moves the same dial invisibly: strong weighting at 6 colours reproduces 5-colour generosity, anti-match refill nearly abolishes deep chains, and helpful refill is a rubber-band whose concealment, not its assistance, is the fairness problem. Special tiles inherit the same split, with roughly three in ten born inside cascades at 6 colours, and animation converts generosity into waiting time that timed modes must refund through input buffering or late-chain compression.\n\nThe tuning rules are correspondingly joint. Change colour count, refill weights and multiplier shape as one decision, with the expected score and cascade share recomputed each time. Prefer a multiplier capped at three, which surrenders only 1 to 6 percent of average score while removing the tail that doubling multipliers let explode. Keep a high chain cap purely as a loop safety valve. Compress animation from the third step onward and offer reduced-motion and skip options. Decide cascade-born specials and their same-chain triggering explicitly, by mode. Reserve strong or helpful weighting for disclosed, non-competitive contexts, and use uniform or anti-match refill wherever scores are compared or moves are sold. Finally, instrument what the model names - chain depth distribution, cascade score share, specials by origin, resolution time - and treat a drift in any of them after a balance change as a design event, not a mystery. A cascade will always be luck wearing the player's colours; the craft is in choosing, openly and in numbers, how much luck the game is selling.\n\nThe contribution of this article is a new model that prices that luck before playtesting begins. Its limits are the exclusions stated in the method: blockers that segment columns, irregular board shapes, colour objectives, special-tile chain reactions and the priming skill of experienced players all bend the baseline, and each bend has a sign the discussion identifies but only telemetry can size. Future work can extend the framework in three directions. First, simulation on real level geometries can calibrate the effective window count per board shape, replacing the assumed dozen windows with measured values. Second, objective progress can be budgeted with the same cascade-share accounting used here for score, so that collection levels stop being mysteriously easy or hard. Third, controlled experiments can test the attribution claims directly, varying cascade share while holding expected score constant and measuring perceived fairness, competence and willingness to continue.\n\nNone of this requires abandoning the cascade, which remains one of the most efficient pleasures in casual game design: a small chosen act, amplified by gravity into a visible eruption. It requires only that the amplification be treated as a quantity with a budget rather than as weather. Colour count, refill weights and multiplier shape are one dial; score, time and attribution are its three readouts; and the exchange rates between them are computable from a dozen windows and a geometric law. A studio that knows its cascade score share knows how much of its game is luck, can defend that number to players and to itself, and can change it deliberately when the mode - campaign, leaderboard or paid continuation - demands a different answer. That is the difference between a board that happens to erupt and a game that was designed to."
+    }
+  ],
+  "slug": "cascade-chain-depth-refill-randomness-match-three-design",
+  "tables": [
+    {
+      "caption": "Colour count, continuation probability, chain depth and expected score per move on an 8 by 8 board (w = 12 effective windows, base step value 192 points)",
+      "rows": [
+        [
+          "Colours",
+          "Window match prob. 1/k^2",
+          "Continuation p",
+          "Expected depth E[C]",
+          "P(chain >= 3)",
+          "P(chain >= 5)",
+          "Score, no multiplier",
+          "Score, linear multiplier",
+          "Score, multiplier capped at 3",
+          "Cascade score share (linear)",
+          "Resolution time per move (s)"
+        ],
+        [
+          5,
+          0.04,
+          0.387,
+          1.632,
+          0.15,
+          0.0225,
+          313,
+          511,
+          482,
+          0.625,
+          0.9
+        ],
+        [
+          6,
+          0.0278,
+          0.287,
+          1.402,
+          0.082,
+          0.0068,
+          269,
+          378,
+          369,
+          0.492,
+          0.77
+        ],
+        [
+          7,
+          0.0204,
+          0.219,
+          1.281,
+          0.048,
+          0.0023,
+          246,
+          315,
+          312,
+          0.39,
+          0.7
+        ]
+      ],
+      "source": "Author's illustrative scenario model; parameters stated in the Method section."
+    },
+    {
+      "caption": "Refill policies at 6 colours: window match probability, continuation probability, expected depth and expected score under a linear multiplier",
+      "rows": [
+        [
+          "Refill policy",
+          "Window match prob.",
+          "Continuation p",
+          "Expected depth E[C]",
+          "P(chain >= 5)",
+          "Expected score per move (linear multiplier)"
+        ],
+        [
+          "Anti-match rejection refill",
+          0.0106,
+          0.12,
+          1.136,
+          0.0002,
+          248
+        ],
+        [
+          "Uniform refill",
+          0.0278,
+          0.287,
+          1.402,
+          0.0068,
+          378
+        ],
+        [
+          "Mildly weighted refill (0.22 / 0.156)",
+          0.0296,
+          0.303,
+          1.435,
+          0.0084,
+          395
+        ],
+        [
+          "Strongly weighted refill (0.30 / 0.14)",
+          0.0407,
+          0.393,
+          1.647,
+          0.0239,
+          521
+        ],
+        [
+          "Helpful refill when behind",
+          0.0486,
+          0.45,
+          1.818,
+          0.041,
+          635
+        ]
+      ],
+      "source": "Author's illustrative scenario model; parameters stated in the Method section."
+    }
+  ],
+  "title": "Cascade chain depth and refill randomness in match-3 games: gravity, multipliers and the budgeting of luck"
+}

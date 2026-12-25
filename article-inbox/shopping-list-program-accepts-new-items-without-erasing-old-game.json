@@ -1,0 +1,294 @@
+{
+  "slug": "shopping-list-program-accepts-new-items-without-erasing-old-game",
+  "title": "Add, Do Not Erase: A Shopping List Game About Append, Memory, and Items That Stay",
+  "language": "en",
+  "article_type": "theoretical",
+  "discipline": "Game",
+  "author": "Paulo Sérgio de Andrade",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T18:39:12Z",
+  "bncc": "EM13MAT405",
+  "classification": [
+    "Game Studies",
+    "Game Design",
+    "Computer Science Education",
+    "Programming Education",
+    "Computational Thinking"
+  ],
+  "abstract": "The objective of this article is to examine a classroom game built around a shopping list program that accepts new items without erasing the old ones, so that adding coffee never deletes the rice. The approach is a structured theoretical design analysis: the rules, rounds, scoring, and worked examples are built step by step and checked against research on programming education, computational thinking, data structures, and game-based learning. In the game, teams keep one visible list on the table, receive item cards one at a time, predict the exact list after each operation, and defend why append, insert, remove, and clear are four different promises. The results show that a humble shopping list can carry a complete lesson about memory: assignment replaces, append grows, duplicates ask whether quantity is data, removal shifts positions, and a copied list may or may not be a second list. The evidence also shows why overwriting is taxed and prediction is rewarded, so that remembering becomes a design choice rather than an accident of notation. The conclusion is that this shopping list game contributes a reusable model for teaching beginners that a program should add to what it knows without forgetting what it was told before.",
+  "keywords": [
+    "shopping list game",
+    "append operation",
+    "list mutation",
+    "memory and state",
+    "duplicates and quantities",
+    "programming education"
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "The list on the refrigerator door had four items on Monday morning: rice, beans, coffee, and soap. By Wednesday, someone had added eggs in the margin, someone else had crossed out the soap, and a third person, finding no room, had written milk over the word beans. At the market on Saturday, the family bought milk twice, forgot the beans entirely, and argued in the aisle about whether soap had ever been on the list. Nobody in that kitchen lacked intelligence or goodwill. What the household lacked was a memory with rules: a place where new items could arrive without evicting old ones, where buying an item and deleting an item were different acts, and where the whole history of additions stayed readable until the shopping was done.\n\nThat kitchen scene states the problem of this article. Beginners in programming meet the list as a pair of square brackets and a handful of commands, yet the idea underneath is exactly the refrigerator door: a collection that persists through time while operations change it. The research question is therefore practical. Can a game about a shopping list make append, insert, remove, and clear into readable moves, with a clear objective, fair scoring, and predictions that players must defend before the new list is revealed? The challenge is to keep the computing honest while keeping the mood playful, because a list game that rewards fast typing teaches the wrong habit, and a memory game that never risks erasure teaches a promise the program cannot keep.\n\nThe gap is easy to see in ordinary lessons. A student writes a variable for the first item, then, when the second item arrives, writes the same variable again, and the first item vanishes without any error message. The program runs. The output looks plausible. Only later does anyone notice that the rice is gone. Computational thinking is usually described through decomposition, pattern recognition, abstraction, and algorithms [1], and the list sits at the crossing of abstraction and memory: one named collection standing for many items, in an order, over time. Constructionist traditions have long argued that learners build powerful ideas by making things that talk back [2], and a shopping list talks back every time a predicted item is missing. Reviews of programming education likewise show that novices struggle less with grand ideas than with notation, invisible state, and fragile mental models of execution [3]. A list quietly losing its first element is invisible state in its purest form.\n\nThe contribution claimed here is a complete, original game design built around that single collection. Its novel move is to make memory visible and countable: item cards arrive one at a time, the current list stays face up on the table, and the team must predict the whole list, in order, before any operation is revealed. Players do not merely run code. They add items without erasing old ones, decide whether a second coffee is a duplicate or a quantity, insert an urgent item at the front, remove what was bought, and face a rival card that tries to clear the list by accident. Explanation earns more points than speed, and overwriting costs points, so remembering beats replacing.\n\nThe setting is deliberately ordinary. Rice, beans, eggs, soap, batteries, notebooks, bus tickets: these are items a class might plausibly list in its first month of programming. The computing is equally ordinary and therefore transferable. Appending, indexing from zero, searching for an item, counting duplicates, removing by value, and copying a list all appear without heavy notation. The design aligns with the Brazilian curricular expectation that students use initial concepts of a programming language to implement algorithms [4], while remaining playable with printed cards where no computer is available. That ordinariness is a feature, not a compromise, because a list whose first job is Saturday shopping can be judged by everyone in the room, including the student whose family forgot the beans.\n\nThree promises organise the pages that follow. First, the theory section grounds the game in how lists store ordered items, how mutation differs from assignment, and how games support learning. Second, the approach section gives rules precise enough for another teacher to run the game tomorrow, including the scoring that taxes erasure and rewards stated predictions. Third, the development section plays the game on paper, round by round, with exact lists, so that every claim about growth, order, and removal can be checked by hand. The article closes by stating limits plainly: one list cannot teach all of programming, a shopping list cannot model every collection fairly, and the design does not pretend otherwise.\n\nA word about audience is also in order. The game is written for the first month of programming in secondary school, when students can already read a short text aloud, keep a tally, and argue about whether two coffees mean two entries, but cannot yet be assumed to know what append does. It also suits teacher training, where the same card can be played twice: once as students, for the pleasure of the prediction, and once as teachers, watching where the scoring pushes attention. In both settings the entry cost is one printed list, and the exit ticket is one spoken sentence about what the program remembers. That economy matters in schools where computer rooms are shared, booked, and occasionally broken, because a lesson about memory should not collapse when the machines do. If the computers are working, the final reveal can happen live on screen. If they are not, the teacher's answer key performs the same office, and the game loses nothing essential, because the thinking was never in the machine."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A list is a promise made in three parts. Items must arrive, items must stay, and items must be findable later. In the shopping list used throughout this game, each new card adds one item, the earlier items remain in their places, and any player can ask what the third item is or whether soap is still needed. Standard teaching material presents the list as the basic ordered, changeable collection, with operations for adding at the end, inserting at a position, removing by value, and counting occurrences [5]. When any of the three promises is broken, the failure has a characteristic shape, and those shapes are the real curriculum of the game. A list overwritten by assignment, a list with a whole second list nested inside it, and a list emptied by an accidental clear are three different broken promises, and players learn to tell them apart.\n\nThe central distinction is between assignment and append. Assignment gives a name a new value and forgets the old one, which is correct for a score or a temperature and disastrous for a shopping list. Append keeps the same collection and grows it by one item at the end. Design-oriented teaching insists that data definitions come before operations: first say what the collection holds, then design each operation from examples [6]. The game turns that order into a rule. Teams must say, in one sentence, what their list holds and in what order, before they are allowed to add anything, because the definition is the part that survives every new card. A function that adds an item can then be designed as a small contract of its own, with a list and an item coming in and a longer list going back [7].\n\nInside the collection, two quantities do quiet work, and each carries an invariant. The length begins at zero, and after k successful additions with no removals it equals k. The positions begin at zero in most languages, so the first item lives at index zero and the last at index length minus one. When an item is removed, every later item shifts one position earlier, which is why removing while walking through a list is a classic source of skipped elements. The shifting is the point and also the danger. A shopper should not need to watch positions move, but a beginner who has never watched them move cannot predict what the list will answer, and prediction is the skill the game trains before it permits trust.\n\nWhy do novices find this hard? Research on learning programming reports persistent difficulties with notation, with invisible state, and with imagining what the machine actually does between one line and the next [3]. A name quietly rebound to a new list, and an old list abandoned without a message, are prime suspects. Barriers are also social and affective: a program that forgets the rice can feel like a verdict on ability, which is one reason lowering the barriers to programming has been a long-standing design goal [8]. Block-based environments such as Scratch were built partly to make structures like lists visible and graspable, with the current items always on screen [9]. Frameworks for assessing computational thinking treat data and abstraction as core practices alongside sequences, loops, and conditionals [10]. The shopping list is small enough to hold in the hand and general enough to be worth naming, which is exactly the size at which memory stops being a slogan.\n\nComputational thinking supplies the wider frame. Wing's influential formulation presents it as a way of solving problems and designing systems that draws on concepts fundamental to computer science [1]. In school research, Grover and Pea argue for teaching these ideas with attention to what is genuinely computational, rather than relabelling general problem solving [11]. Denning and Tedre similarly treat computational thinking as a disciplined practice with principles, not a slogan [12]. The present game accepts that discipline: its claim is narrow, namely that predicting a list after each operation, distinguishing duplicate from quantity, and explaining removal shifts are teachable, observable sub-skills. Kafai and Burke add that making shareable artefacts, such as a family shopping program the whole class can test, gives those sub-skills an audience and a purpose [13]. A list built by one team and challenged by rivals is a shareable artefact in miniature.\n\nGame theory explains why the list is wrapped in play. Salen and Zimmerman define games through rules, conflict, and quantifiable outcomes, all of which a shopping list supplies naturally: the no-erasure rule is the rule, the duplicate card is the conflict, and the exact final list is the outcome [14]. Gee argues that good games teach through situated problems and feedback that arrives exactly when it is needed [15]. The MDA framework separates mechanics, dynamics, and aesthetics, which helps a designer see that item cards are a mechanic, prediction under uncertainty is the dynamic, and the old items still standing after ten additions is the aesthetic payoff [16]. Schell's lenses likewise invite checking whether the core loop of add, predict, and reveal remains interesting after the novelty fades [17]. Here the novelty is renewed by the cards themselves, because every new item is a small act of authorship by the opposing team.\n\nEvidence on games and learning supports cautious optimism. A systematic review and meta-analysis by Clark, Tanner-Smith, and Killingsworth found that digital games can improve learning relative to non-game conditions, with design features mattering greatly [18]. Wouters and colleagues reached a similar conclusion for serious games, noting stronger effects when play is combined with other instruction [19]. Neither result licenses the claim that any game teaches anything. Both support the narrower design stance taken here: one clear mechanic, immediate feedback, explanation rewarded, and a teacher-led debrief that names the underlying principle. Papert's constructionism adds the older and deeper warrant: the list is a thing the learner builds, names, and then uses as a building block for larger things, which is how powerful ideas are appropriated rather than recited [2]. The older tradition of structure and interpretation makes the same point abstractly: a collection is known by the operations that build and inspect it, not by its brackets [20].\n\nThe theory therefore converges on a design brief. Make the current list visible, make each operation speakable, make predictions cheap to state and expensive to fake, and make the reveal a celebration rather than a lottery. Overwriting must be possible but taxed, because the contrast between a list that forgets and a list that grows is the lesson. Duplicates must appear, because a memory that has never met the same item twice is only a hope. And removal must be questioned once, because a student who can add items but cannot say what buying does to positions has learned the syntax and missed the data. The machine remembers faithfully; the human must decide, once and clearly, what remembering is promised."
+    },
+    {
+      "title": "Approach",
+      "text": "The method of this article is a structured theoretical design analysis. No classroom sample was measured and no learning gain is claimed from data. Instead, the game was designed step by step, each rule was checked against the sources reviewed above, from the list operations documented for beginners [5] to the rules-and-outcomes account of play [14], and every worked example was traced exactly so that another teacher can reproduce the session and compare outcomes. The protocol below states the materials, the turn procedure, the scoring criteria, and the selection of rounds, in enough detail to be replicated with printed cards or with a projector. Where a choice could have gone either way, the reason for the choice is stated, so that a teacher who disagrees can change one rule and know what else will move.\n\nMaterials are deliberately cheap. Each team of three or four players receives a long strip of paper divided into boxes for the list, a deck of item cards, operation cards naming append, insert, remove, search, and clear, and a pencil. One player is the reader, who reads each new card aloud exactly as written. One is the keeper, who writes the list after each operation and guards the old items. One is the sceptic, whose job is to challenge any prediction that has not been justified, and to ask the two questions printed on the sceptic card: what happens to the old items, and what happens if this item is already here? Roles rotate every round, so that reading, keeping, and doubting are practised by everyone. The teacher holds the answer key, which lists the exact list after every card.\n\nThe procedure has five steps, and skipping a step is the only illegal move. Step one: read the new card aloud and state the current list in order, naming its length. Step two: choose the operation and say its promise in one sentence, for example that append adds one item at the end and changes nothing else. Step three: predict the whole new list in writing, box by box, including duplicates and positions. Step four: only then does the teacher reveal the answer, or the program run, and the team compares prediction with result item by item. Step five: the keeper writes the agreed list on the strip, and the sceptic records any item that vanished, moved, or doubled, with the reason. The order matters: state before operation, promise before prediction, prediction before reveal, because each step protects the next from guessing.\n\nScoring follows the criteria that the theory recommends, rewarding explanation over speed in line with the game-learning evidence [18][19]. Stating the current list and its length correctly earns one point, because memory begins with knowing what is already remembered. Choosing the operation whose promise matches the card earns two points. Predicting the exact new list, in order, earns two points, and predicting the boundary behaviour, the duplicate, the shift after removal, or the empty list, earns two more. Explaining in one sentence why no old item was erased earns one point, while each old item silently lost costs two points, so that the overwrite solution is legal but ruinous once the cards accumulate. A perfect round is therefore worth eight points, and a team that predicts a duplicate refusal with a flawless explanation and then finds its own copying slip scores more than a team that types fast and loses the rice. The analysis of scores across rounds is itself a debrief tool: rising prediction points with falling erasure penalties is the visible signature of the intended learning.\n\nRound selection follows an inclusion rule and an exclusion rule. Included cards must use familiar household or school items, must be traceable by hand in under two minutes, and must differ from the previous card in exactly one respect, so that the lesson of each round has a name. Excluded cards are those needing prices, weights, nested lists of departments, or lists so long that copying becomes clerical, because those demands would blur the single idea being trained. Five rounds form the core session. Round one appends four items one at a time, isolating growth without erasure. Round two adds coffee a second time, so that duplicate and quantity must be separated. Round three inserts an urgent item at the front and searches for an item that is not there. Round four removes bought items, so that positions shift in public. Round five hands the unchanged list to rival teams, who invent cards of their own, including one attempted clear, and try to break the memory fairly.\n\nTwo design decisions deserve explicit defence. First, the game is unplugged by default. Screens invite the very trial-and-error the scoring punishes, because pressing run is free and watching a list appear takes a second. Paper makes each prediction a public commitment, and the teacher's reveal becomes a shared event. A digital version is possible later, once the predicting habit exists, and the same cards transfer directly, with the list created once and every card applied to it. Second, duplicates are treated as a design decision, not an error to be hidden. The program may keep two coffees as two entries, or keep one coffee with quantity two, but it may not silently drop the second card, because needing more coffee is a different fact from already having coffee on the list. Boundaries, in lists as in fences, are where the promise is tested.\n\nThe data recorded during play are simple enough for a teacher to collect without instruments. For each round, the keeper's strip shows the predicted list, the revealed list, and the sceptic's note on any difference. Those three artefacts let the teacher compare teams, revisit the exact card where erasure first appeared, and separate three kinds of mistake that look identical in a final answer: choosing the wrong operation, predicting the right operation wrongly, and copying the right list carelessly. That separation is the practical heart of the method, because each mistake needs a different next lesson. A team that overwrites needs the assignment-versus-append contrast. A team that appends correctly but predicts the duplicate away needs the quantity discussion. A team that predicts perfectly and copies badly needs only slower boxes. One score would hide all three; the strip keeps them apart.\nOne further protocol choice protects the game from its own success. When a team finishes early, the teacher does not hand it a longer list, because length is clerical rather than conceptual. Instead, the early team writes the next rival card for another team, with its own answer key on the back, and the teacher checks that key before the card is played. Writing a fair trap is harder than escaping one: the card must be legal under the no-erasure rule, its correct list must be unambiguous, and its duplicate or boundary behaviour must be stated in advance. That authorship step turns speed into design judgement, keeps every team inside the same idea, and quietly prepares the class for round five, where rival cards are the whole point. It also gives the teacher a fresh source of cards written in the vocabulary of the room, which no printed deck can match."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The game was played on paper through its five rounds, and the results are exact traces rather than impressions. Round one begins with an empty list, length zero, which already teaches something: an empty shopping list is a real list, ready to grow, not the absence of a program. The first card adds rice, and the predicted list is rice alone, length one. The second card adds beans, and the list becomes rice, beans, length two, with rice still at index zero. Coffee makes length three, soap makes length four, and the strip shows rice, beans, coffee, soap in that order. The finding of round one is small and decisive. Append changes the end of the list and nothing else, so the oldest item is exactly where it was, and a player who can say that sentence can predict every later round. Teams that instead rewrote the variable each time finished round one holding only soap, which the scoring taxed and the class could see.\n\nRound two adds coffee again, and the room must decide what remembering means. Under the two-entries rule, the list becomes rice, beans, coffee, soap, coffee, length five, and counting coffee gives two. Under the quantity rule, the list keeps four entries and coffee carries quantity two, so the length stays four while the amount to buy grows. Both designs are defensible, and the evidence of the round is that the choice must be made before the card arrives, not improvised after. A program that silently ignores the second coffee has made the choice by accident, and the family discovers it at the market. This is where the design discussion earns its points: duplicates are not dirt in the data, they are information about amount, and a list that cannot represent amount must say so in its contract. The same distinction returns in every later collection, from attendance lists to inventories, which is why one coffee is worth a whole round.\n\nRound three inserts batteries at the front, because the torch at home is dead and batteries are now urgent. Inserting at index zero gives batteries, rice, beans, coffee, soap, coffee, length six, and every old item has moved one position later without changing order. The round then searches for sugar, which is not on the list, and the correct answer is a calm not found, not an error and not a new item. Searching for soap returns index four, and searching for coffee returns index three, the first occurrence, which surprises players who expected the last one. The results show three ideas arriving together: position is not identity, order survives insertion, and absence is an answer a program must be able to give. A list game that only appends would hide all three, which is why insert and search belong in the core session rather than in an extension for fast finishers.\n\nRound four goes shopping. Buying the batteries and the rice and removing both gives beans, coffee, soap, coffee, length four, with beans now at index zero. Buying soap gives beans, coffee, coffee, length three. Buying one coffee removes only the first coffee, leaving beans, coffee, length two, and the remaining coffee is the one that used to be second. That last trace is the most instructive in the game, because it shows removal acting on the first match and positions closing ranks behind it. Players who predicted that both coffees would vanish, or that a gap would remain where rice had been, can see their mental model corrected by the strip itself. The discussion then names the general principle: a list has no holes, removal is not crossing out, and the length after each removal is the old length minus one, never a mystery. Numbers make the point checkable, since lengths six, four, three, and two can be verified by counting boxes.\n\nRound five hands the surviving list, beans and coffee, to rival teams. One rival card appends eggs, giving beans, coffee, eggs. Another appends a whole second list, milk and bread, as a single item, and the class must reject or repair the nested result, because a list inside the shopping list is not two items but one strange item that no shopper can buy. The correct repair is to extend with the two items one by one, giving beans, coffee, eggs, milk, bread, length five. A final rival card proposes clear, wiping the strip to length zero, and the owning team must refuse it under the no-erasure rule or accept it only as the deliberate start of a new week, with the old list archived first. The finding of round five is that memory needs governance: who may add, who may remove, and who may erase everything are social rules before they are commands. That governance is exactly what larger programs formalise as permissions and backups.\n\nThree wider lessons follow from the traces. First, state that stays visible is state that can be argued about. The strip on the table did the work that a debugger does for professionals, showing the collection after every operation, and the argument about coffee happened because everyone could see both coffees [5][9]. Second, prediction converts feedback into learning. A revealed list that merely confirms a guess teaches little, while a revealed list that contradicts a written prediction teaches the precise point of difference, which aligns with the evidence that game feedback works best when it arrives at the moment of need [15][18]. Third, the humble list is a gateway data structure. Queues at the canteen, stacks of plates, sets of club members, and tables of prices all begin as answers to the questions this game asks: may items repeat, does order matter, and what may be erased? A student who has defended those answers for rice and coffee has a vocabulary for every collection that follows [10][20].\n\nLimits must be stated as plainly as findings. This is a theoretical design analysis, not a classroom trial, so no claim is made that scores rise or that misconceptions fall by any measured amount. The traces prove that the game is internally consistent and that its operations behave as promised; they do not prove that children learn faster with it than with a well-taught direct lesson. The shopping setting, for all its warmth, also hides real complications: quantities with units, prices that change, items that spoil, and lists shared by several phones at once. Each complication is a possible later round, but adding them now would blur the single idea of memory without erasure. Finally, the paper version cannot show aliasing honestly, the case where two names point to the same list and adding through one name surprises the other. That surprise deserves a screen, a second strip, and its own lesson, and the present design says so rather than faking it with cards.\n\nWhat remains unknown should be named. This article does not measure how any real class writes its first list program, how duplicate rules vary across households, or how prediction quality changes across ages and languages. Those questions require consented classroom data, local item vocabularies, and evaluation separated by setting and prior experience [11][19]. Until such evidence exists for a given setting, the respectful course is clear. Keep the list visible, add without erasing, predict before revealing, and admit uncertainty. Memory in a program lives in the operations that respect it, so teaching that erases old items to make room for new ones erases exactly what beginners came to learn.\nA short comparison with neighbouring collections sharpens the design. A set of club members would refuse the second coffee automatically, which is correct for membership and wrong for shopping, where amount matters. A queue for the canteen would remove from the front and add at the back, which is correct for fairness and wrong for a list that must be searched by name. A stack of plates would only touch the top, which is correct for washing up and wrong for buying soap from the middle. Each neighbour is the shopping list with one promise changed, and naming the changed promise is a complete lesson in choosing a data structure. The game therefore ends by asking teams which collection their own next program needs, and the answers, defended with rice and coffee, are the first design documents many students will ever write."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this article was to examine a shopping list game in which a program accepts new items without erasing the old ones. The approach was a structured theoretical design analysis, with rules, rounds, scoring, and exact traces checked against research on programming education and game-based learning. The results show that one visible list can teach append, insert, search, removal, duplicates, and the governance of erasure, provided that prediction comes before reveal and overwriting is taxed. The evidence of the five rounds is that memory becomes discussable when the current list stays on the table and every operation must state its promise in one sentence.\n\nThe contribution is a reusable model rather than a single lesson. Any beginner collection can be taught the same way: state what is remembered, choose the operation by its promise, predict the whole collection, and let rivals try to break the memory fairly. A queue, a stack, or a class register each changes the answers, but the questions survive, and the questions are the transferable part. Teachers can run the game with printed cards tomorrow, adapt the items to their own market and school, and keep the scoring that rewards remembering over replacing.\n\nThe conclusion is therefore modest and firm. Adding coffee should never delete the rice, in a kitchen or in a program, and beginners deserve a game where that principle is visible, countable, and worth points. A list that grows without forgetting is a small machine for trust: what was told to it stays told, until someone with the right to remove it says otherwise, out loud, and the strip shows the change. Teaching that trust early gives every later data structure a foundation that syntax alone cannot provide.\nThere is also a quieter reason to begin with shopping. Every student already knows what it feels like when a list forgets, because every household has argued in an aisle about an item that vanished from the door. That shared experience means the teacher never has to manufacture motivation for memory, only to give it a name, an operation, and a score. Append, insert, search, remove, and clear stop being vocabulary to memorise and become answers to a problem the class has lived. When the same students later meet a database that must not lose records, or a form that must not wipe earlier answers, the refrigerator door will still be there in their minds, with the rice exactly where Monday left it."
+    }
+  ],
+  "declarations": {
+    "ethics": "No human participants, animals or personal data were involved in this article.",
+    "funding": "No external funding was received for this article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All sources used are cited in the reference list and are publicly available.",
+    "author_contributions": "The author conceived, wrote and revised the article.",
+    "license": "CC BY 4.0"
+  },
+  "references": [
+    {
+      "authors": "Wing, J. M.",
+      "year": 2006,
+      "title": "Computational Thinking",
+      "source": "Communications of the ACM",
+      "doi": "10.1145/1118178.1118215",
+      "database": "acm",
+      "source_site": "https://dl.acm.org/"
+    },
+    {
+      "authors": "Papert, S.",
+      "year": 1980,
+      "title": "Mindstorms: Children, Computers, and Powerful Ideas",
+      "source": "Basic Books",
+      "url": "https://www.basicbooks.com/",
+      "database": "Basic Books",
+      "source_site": "https://www.basicbooks.com/"
+    },
+    {
+      "authors": "Robins, A.; Rountree, J.; Rountree, N.",
+      "year": 2003,
+      "title": "Learning and Teaching Programming: A Review and Discussion",
+      "source": "Computer Science Education",
+      "doi": "10.1076/csed.13.2.137.14200",
+      "database": "taylor francis",
+      "source_site": "https://www.tandfonline.com/"
+    },
+    {
+      "authors": "Brasil, Ministerio da Educacao",
+      "year": 2018,
+      "title": "Base Nacional Comum Curricular",
+      "source": "Ministerio da Educacao",
+      "url": "http://basenacionalcomum.mec.gov.br/",
+      "database": "MEC",
+      "source_site": "http://basenacionalcomum.mec.gov.br/"
+    },
+    {
+      "authors": "Python Software Foundation",
+      "year": 2024,
+      "title": "Data Structures",
+      "source": "The Python Tutorial",
+      "url": "https://docs.python.org/3/tutorial/datastructures.html",
+      "database": "Python Software Foundation",
+      "source_site": "https://docs.python.org/3/tutorial/datastructures.html"
+    },
+    {
+      "authors": "Felleisen, M.; Findler, R. B.; Flatt, M.; Krishnamurthi, S.",
+      "year": 2018,
+      "title": "How to Design Programs: An Introduction to Programming and Computing",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/",
+      "database": "MIT Press",
+      "source_site": "https://mitpress.mit.edu/"
+    },
+    {
+      "authors": "Python Software Foundation",
+      "year": 2024,
+      "title": "Defining Functions",
+      "source": "The Python Tutorial",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html",
+      "database": "Python Software Foundation",
+      "source_site": "https://docs.python.org/3/tutorial/controlflow.html"
+    },
+    {
+      "authors": "Kelleher, C.; Pausch, R.",
+      "year": 2005,
+      "title": "Lowering the Barriers to Programming: A Taxonomy of Programming Environments and Languages for Novice Programmers",
+      "source": "ACM Computing Surveys",
+      "doi": "10.1145/1089733.1089734",
+      "database": "acm",
+      "source_site": "https://dl.acm.org/"
+    },
+    {
+      "authors": "Maloney, J.; Resnick, M.; Rusk, N.; Silverman, B.; Eastmond, E.",
+      "year": 2010,
+      "title": "The Scratch Programming Language and Environment",
+      "source": "ACM Transactions on Computing Education",
+      "doi": "10.1145/1868358.1868363",
+      "database": "acm",
+      "source_site": "https://dl.acm.org/"
+    },
+    {
+      "authors": "Brennan, K.; Resnick, M.",
+      "year": 2012,
+      "title": "New Frameworks for Studying and Assessing the Development of Computational Thinking",
+      "source": "Proceedings of the 2012 Annual Meeting of the American Educational Research Association",
+      "url": "https://www.aera.net/",
+      "database": "AERA",
+      "source_site": "https://www.aera.net/"
+    },
+    {
+      "authors": "Grover, S.; Pea, R.",
+      "year": 2013,
+      "title": "Computational Thinking in K-12: A Review of the State of the Field",
+      "source": "Educational Researcher",
+      "doi": "10.3102/0013189X12463051",
+      "database": "sage",
+      "source_site": "https://journals.sagepub.com/"
+    },
+    {
+      "authors": "Denning, P. J.; Tedre, M.",
+      "year": 2019,
+      "title": "Computational Thinking",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/",
+      "database": "MIT Press",
+      "source_site": "https://mitpress.mit.edu/"
+    },
+    {
+      "authors": "Kafai, Y. B.; Burke, Q.",
+      "year": 2014,
+      "title": "Connected Code: Why Children Need to Learn Programming",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/",
+      "database": "MIT Press",
+      "source_site": "https://mitpress.mit.edu/"
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "year": 2004,
+      "title": "Rules of Play: Game Design Fundamentals",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "database": "MIT Press",
+      "source_site": "https://mitpress.mit.edu/9780262240451/rules-of-play/"
+    },
+    {
+      "authors": "Gee, J. P.",
+      "year": 2003,
+      "title": "What Video Games Have to Teach Us About Learning and Literacy",
+      "source": "Palgrave Macmillan",
+      "url": "https://link.springer.com/book/9781403961695",
+      "database": "springer",
+      "source_site": "https://link.springer.com/book/9781403961695"
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "year": 2004,
+      "title": "MDA: A Formal Approach to Game Design and Game Research",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "url": "https://aaai.org/",
+      "database": "AAAI",
+      "source_site": "https://aaai.org/"
+    },
+    {
+      "authors": "Schell, J.",
+      "year": 2019,
+      "title": "The Art of Game Design: A Book of Lenses",
+      "source": "CRC Press",
+      "url": "https://www.routledge.com/",
+      "database": "Routledge",
+      "source_site": "https://www.routledge.com/"
+    },
+    {
+      "authors": "Clark, D. B.; Tanner-Smith, E. E.; Killingsworth, S. S.",
+      "year": 2016,
+      "title": "Digital Games, Design, and Learning: A Systematic Review and Meta-Analysis",
+      "source": "Review of Educational Research",
+      "doi": "10.3102/0034654315582065",
+      "database": "sage",
+      "source_site": "https://journals.sagepub.com/"
+    },
+    {
+      "authors": "Wouters, P.; van Nimwegen, C.; van Oostendorp, H.; van der Spek, E. D.",
+      "year": 2013,
+      "title": "A Meta-Analysis of the Cognitive and Motivational Effects of Serious Games",
+      "source": "Journal of Educational Psychology",
+      "doi": "10.1037/a0031311",
+      "database": "American Psychological Association",
+      "source_site": "https://www.apa.org/"
+    },
+    {
+      "authors": "Abelson, H.; Sussman, G. J.",
+      "year": 1996,
+      "title": "Structure and Interpretation of Computer Programs",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/",
+      "database": "MIT Press",
+      "source_site": "https://mitpress.mit.edu/"
+    }
+  ],
+  "tables": [
+    {
+      "caption": "Five rounds of the shopping list game: operation, exact list afterwards, and length.",
+      "source": "Exact hand traces from the item cards designed and analysed in this article.",
+      "rows": [
+        [
+          "Round",
+          "Card",
+          "Operation",
+          "List afterwards",
+          "Length"
+        ],
+        [
+          "1",
+          "Rice, beans, coffee, soap",
+          "Append four times",
+          "rice, beans, coffee, soap",
+          "4"
+        ],
+        [
+          "2",
+          "Coffee again",
+          "Append duplicate or raise quantity",
+          "rice, beans, coffee, soap, coffee (or coffee quantity 2)",
+          "5 (or 4 entries)"
+        ],
+        [
+          "3",
+          "Batteries urgent; search sugar and soap",
+          "Insert at index 0; search",
+          "batteries, rice, beans, coffee, soap, coffee; sugar not found, soap at index 4",
+          "6"
+        ],
+        [
+          "4",
+          "Buy batteries, rice, soap, one coffee",
+          "Remove by value, first match",
+          "beans, coffee",
+          "2"
+        ],
+        [
+          "5",
+          "Eggs; milk and bread; attempted clear",
+          "Append; extend; refuse clear",
+          "beans, coffee, eggs, milk, bread",
+          "5"
+        ]
+      ]
+    }
+  ],
+  "equations": [
+    "Append rule: the new list is the old list with one item added at the end, so length grows by 1 and every old index stays the same",
+    "Round four check: length 6 minus four removals, batteries, rice, soap, and one coffee, equals length 2, namely beans and coffee",
+    "Round score: 1 point for stating the current list, 2 for the matching operation, 2 for the exact predicted list, 2 for the boundary prediction, 1 for explaining no erasure, minus 2 per old item silently lost"
+  ]
+}

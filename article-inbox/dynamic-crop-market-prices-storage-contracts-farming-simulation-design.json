@@ -1,0 +1,324 @@
+{
+  "abstract": "Objective: This article designs dynamic crop market prices for a farming simulation game, so that when to sell becomes a decision as interesting as what to plant. Its contribution is a new model that joins price formation, storage, contracts and forecasts in one comparable per-unit framework. Method: Each crop price is formed from a base price, the ratio of town demand to daily supply raised to an elasticity exponent, and a seasonal factor, bounded by a floor and a ceiling. Selling at harvest is compared with storing under spoilage and storage cost, signing a forward contract at a fixed delivery price, and using price forecasts, using a worked grain example and contrasting perishable and durable crops. Results: With base price 100 coins, demand of 1,000 units per day and elasticity 0.8, price falls to 71.1 coins in a harvest glut and rises to 141.1 coins in a lean shortage. Storing grain for twenty days at 0.4 percent daily spoilage converts an expected future price of 105.5 coins into 94.4 coins per harvested unit, whereas tomatoes at 3 percent daily spoilage lose money in storage. A forward contract at 95 coins per delivered unit yields a certain 84.7 coins per harvested unit, and perfect price information is worth 2.15 coins per unit in the storage decision. Conclusion: Dynamic prices work when volatility is seasonal and legible, storage economics differ by crop, contracts insure rather than enrich, and forecasts reduce uncertainty without removing it.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Dynamic crop markets, storage and forward contracts in farming simulation games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative dynamic crop price model with storage, spoilage, forward contract and forecast calculations, analysed the design trade-offs, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Farming simulation market design is discussed through general design patterns, virtual-economy research and published agricultural economics.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Price formation: P = clamp(40, 220, 100 x (1000 / S)^0.8 x seasonal factor). Harvest glut S = 1250, factor 0.85 gives 100 x 0.837 x 0.85 = 71.1 coins; balanced S = 1000, factor 1.00 gives 100.0 coins; lean shortage S = 800, factor 1.18 gives 100 x 1.195 x 1.18 = 141.1 coins.",
+    "Extreme scenarios from the same rule: severe glut S = 1500, factor 0.85 gives 100 x 0.723 x 0.85 = 61.5 coins; severe shortage S = 600, factor 1.18 gives 100 x 1.505 x 1.18 = 177.6 coins, below the 220 coin ceiling. Player market impact: supply rising from 1000 to 1300 at factor 1.00 lowers price from 100.0 to about 81.1 coins.",
+    "Storage survival and net proceeds: surviving fraction = (1 - spoilage rate)^days; net per harvested unit = expected future price x surviving fraction - storage cost per day x days. Grain: (1 - 0.004)^20 = 0.923, so 105.5 x 0.923 - 0.15 x 20 = 94.4 coins, against 71.1 coins selling at harvest.",
+    "Perishables versus durables: tomatoes (1 - 0.03)^20 = 0.544, so 130 x 0.544 - 0.40 x 20 = 62.7 coins, below the 90 coin fresh price; pumpkins (1 - 0.008)^30 = 0.786, so 234 x 0.786 - 0.25 x 30 = 176.4 coins, above the 126 coin glut price; berries (1 - 0.05)^10 = 0.599, so 260 x 0.599 - 0.60 x 10 = 149.7 coins, below the 200 coin fresh price.",
+    "Future price uncertainty and the forward contract: states 71, 105 and 141 coins with probabilities 0.25, 0.50 and 0.25 give expected price 0.25 x 71 + 0.50 x 105 + 0.25 x 141 = 105.5 coins and standard deviation 24.8 coins. Unhedged storage nets 62.5, 94.4 expected and 127.1 coins per harvested unit; the contract at 95 coins per delivered unit nets a certain 95 x 0.923 - 3.0 = 84.7 coins; selling half and storing half nets an expected (71.1 + 94.4) / 2 = 82.7 coins.",
+    "Value of price information and storage feedback: perfect information avoids storing in the low state, gaining 71.1 - 62.5 = 8.6 coins with probability 0.25, so its value is 2.15 coins per unit (1,075 coins on 500 units); a forecast capturing 60 percent is worth about 1.29 coins per unit. Withholding a fifth of the 1,250 unit glut cuts supply to 1,000 and raises the harvest price from 71.1 to 100 x 1.000 x 0.85 = 85.0 coins, compressing the spread toward the carrying cost of about 11.1 coins."
+  ],
+  "keywords": [
+    "dynamic prices",
+    "farming simulation games",
+    "commodity storage",
+    "forward contracts",
+    "seasonal volatility",
+    "game economy design"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:40:00Z",
+  "references": [
+    {
+      "authors": "Castronova, E.",
+      "database": "ssrn",
+      "source": "CESifo Working Paper No. 752",
+      "source_site": "ssrn.com",
+      "title": "Virtual economies and fantasy role-playing games",
+      "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=294828",
+      "year": 2001
+    },
+    {
+      "authors": "Lehdonvirta, V.; Castronova, E.",
+      "database": "mitpress",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Virtual Economies: Design and Analysis",
+      "url": "https://mitpress.mit.edu/9780262016650/virtual-economies/",
+      "year": 2014
+    },
+    {
+      "authors": "Godfray, H. C. J.; et al.",
+      "database": "science",
+      "source": "Science",
+      "source_site": "doi.org",
+      "title": "Food security: the challenge of feeding 9 billion people",
+      "url": "https://doi.org/10.1126/science.1185385",
+      "year": 2010
+    },
+    {
+      "authors": "Working, H.",
+      "database": "jstor",
+      "source": "American Economic Review",
+      "source_site": "jstor.org",
+      "title": "The theory of price of storage",
+      "url": "https://www.jstor.org/stable/1811322",
+      "year": 1949
+    },
+    {
+      "authors": "Brennan, M. J.",
+      "database": "jstor",
+      "source": "American Economic Review",
+      "source_site": "jstor.org",
+      "title": "The supply of storage",
+      "url": "https://www.jstor.org/stable/1807357",
+      "year": 1958
+    },
+    {
+      "authors": "Deaton, A.; Laroque, G.",
+      "database": "oup",
+      "source": "Review of Economic Studies",
+      "source_site": "doi.org",
+      "title": "On the behaviour of commodity prices",
+      "url": "https://doi.org/10.2307/2297993",
+      "year": 1992
+    },
+    {
+      "authors": "Kahneman, D.; Tversky, A.",
+      "database": "jstor",
+      "source": "Econometrica",
+      "source_site": "doi.org",
+      "title": "Prospect theory: an analysis of decision under risk",
+      "url": "https://doi.org/10.2307/1914185",
+      "year": 1979
+    },
+    {
+      "authors": "Akerlof, G. A.",
+      "database": "jstor",
+      "source": "Quarterly Journal of Economics",
+      "source_site": "doi.org",
+      "title": "The market for 'lemons': quality uncertainty and the market mechanism",
+      "url": "https://doi.org/10.2307/1879431",
+      "year": 1970
+    },
+    {
+      "authors": "Food and Agriculture Organization of the United Nations",
+      "database": "fao",
+      "source": "FAO",
+      "source_site": "fao.org",
+      "title": "The State of Agricultural Commodity Markets 2022",
+      "url": "https://www.fao.org/publications/home/fao-flagship-publications/the-state-of-agricultural-commodity-markets/en",
+      "year": 2022
+    },
+    {
+      "authors": "OECD; Food and Agriculture Organization of the United Nations",
+      "database": "oecd",
+      "source": "OECD Publishing",
+      "source_site": "oecd.org",
+      "title": "OECD-FAO Agricultural Outlook 2024-2033",
+      "url": "https://www.oecd.org/en/publications/oecd-fao-agricultural-outlook-2024-2033_4c5b6a2e-en.html",
+      "year": 2024
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mitpress",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "elsevier",
+      "source": "CRC Press",
+      "source_site": "routledge.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses/Schell/p/book/9781138632059",
+      "year": 2008
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A farming simulation lives or dies on the rhythm of its year. The player prepares soil, chooses seed, waters, waits, and finally harvests; if the harvest then sells for exactly the same price on every day of every year, the last and most consequential step of that rhythm is a formality. The crop is converted into coins at a fixed exchange rate, and the only economic questions are which crop has the highest margin per tile and how many tiles can be worked before the day ends. Many beloved farming games do use fixed or gently varying prices, and they remain relaxing precisely because the market never argues with the player. But a fixed price also wastes the harvest itself as a dramatic moment. In real agriculture the harvest is when prices are worst, because everyone harvests at once, and the skill of farming includes deciding what to sell into the glut, what to hold back, and what to promise in advance. A dynamic market imports that skill into the game, treating the farm as a small virtual economy whose prices coordinate behaviour [1].\n\nThis article designs such a market for a farming simulation in which the player sells crops to a town whose demand is finite. Prices move daily with the balance between supply and demand and with the season, so a glut depresses the price and a shortage raises it. Storage becomes an economic act rather than a pause button: produce in a silo or cold store loses a fraction of its quantity each day to spoilage and costs coins to keep, so holding a crop is a bet that the future price will rise by more than the carrying cost. Forward contracts let the player lock a delivery price weeks ahead, exchanging the chance of a windfall for certainty that a loan payment or a building project can be planned. Price information, from a simple seasonal calendar to a market report with forecasts, becomes a tool the player can earn, because knowing whether prices are likely to rise is worth coins when a storage decision hangs on it, a conversion between goods and knowledge that virtual-economy design must price deliberately [2].\n\nThe design problem is calibration, not merely realism. Volatility that is too small is invisible and changes no decision; volatility that is too large, or driven by opaque randomness, feels like a slot machine attached to the farm gate and punishes players for outcomes they could not foresee or influence. The market must therefore be legible: a player who watches the price board for a season should be able to explain why grain is cheap in the harvest week and dear in the lean weeks, why tomatoes must move quickly while pumpkins can wait, and why the miller offers a contract below the expected spot price. Legibility also protects the relaxing core of the genre. A player who ignores the market entirely should still earn a fair living selling at harvest; the dynamic system should reward attention with a margin, not tax inattention with ruin.\n\nThree tensions structure the design. The first is between responsiveness and stability: prices must react enough to the player's own sales that dumping a huge harvest has a visible cost, yet not so much that a single large farm can crash the town price and make bulk production pointless. The second is between crops: if every crop stores equally well, the optimal strategy collapses into growing the single best crop and warehousing it, so spoilage and storage cost must differ enough by crop to keep perishables, durables and seasonal specialties in distinct economic roles. The third is between risk and insurance: contracts and forecasts must be genuinely useful without becoming dominant, which means a contract should cost expected value in exchange for certainty, and a forecast should narrow uncertainty rather than abolish it.\n\nThe article proceeds as a design study with a worked numerical model. The theoretical background draws on virtual-economy research and on the economics of commodity storage, seasonal prices and risk. The method states a price-formation rule and a small set of crop parameters, then defines the storage, contract and information decisions in comparable per-unit terms. The development section works the numbers, examines feedback effects when many sellers store at once, considers how non-player farmers, processing, loans and town growth interact with the market, and sets out interface and tuning guidance. The conclusion summarises the conditions under which dynamic prices deepen a farming game instead of merely complicating it. Throughout, prices are in coins, the in-game currency, and the reference crop is a grain with a base price of 100 coins per unit, chosen so that percentages and coin amounts are easy to read side by side.\n\nA concrete season shows what is at stake. A player harvests 500 units of grain in the glut week, when the board shows 71.1 coins, and needs 40,000 coins within the month to repair the barn before winter. Selling everything at once yields about 35,550 coins and leaves the repair short. Storing the whole harvest for twenty days yields an expected 47,200 coins, comfortably enough, but the low price state would yield only about 31,250 coins and miss the deadline badly. A forward contract for the stored crop yields a certain 42,350 coins, enough for the barn with a small margin, at the cost of surrendering the windfall if prices spike. None of these choices is foolish, and that is the point: the market has turned a warehouse decision into a judgement about risk, timing and need, using numbers the player can see on one screen. A farming game that can stage that judgement once a season, without demanding it every day, has gained a second game inside the first, played with the calendar rather than the hoe."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Virtual economies are real economies in the respects that matter for design: goods are scarce, players compare opportunities, and prices, whether set by a designer or formed by a market, coordinate behaviour. Castronova's early analysis of virtual worlds showed that in-game production and trade obey recognisable economic logic and that players respond to incentives inside the rule system as they do outside it [1]. Lehdonvirta and Castronova's account of virtual economies stresses that designers govern these systems through sources, sinks and the terms on which goods convert into one another [2]. In a single-player farming simulation there is no crowd of human traders to form a price, so the designer must simulate the other side of the market: a town that wants a certain quantity each day, non-player farmers who also supply it, and a price rule that translates the balance into a number on the board. The price is therefore a designed signal, and its job is to make supply, demand and season visible in one figure.\n\nAgricultural economics supplies the shape of that signal, in a food system where production, storage and distribution must feed a growing population [3]. Farm prices are famously seasonal because production is concentrated in a harvest while consumption is spread across the year. The classical theory of storage, developed by Working [4] and by Brennan [5], explains how carrying stocks from the glut to the lean season links prices across time. In equilibrium the price is expected to rise over the storage period by roughly the cost of carrying the stock, including physical loss, warehousing and interest, less the convenience of having stock on hand. If the expected rise is larger than carrying cost, holders store more, which lifts the harvest price and lowers the later price until the margin is competed away; if it is smaller, stocks are sold now. Deaton and Laroque's work on commodity prices [6] adds that storage also explains price spikes: when stocks are exhausted, price must rise sharply to ration demand, whereas when stocks are plentiful, shocks are absorbed quietly. A game market that respects these two ideas, seasonal spread anchored by carrying cost and spikes when the store is empty, will feel agricultural rather than arbitrary.\n\nRisk is the second inheritance. A farmer who must meet a fixed payment cares not only about the expected price but about its spread, a point formalised by prospect theory's finding that losses weigh more heavily than equivalent gains and that people pay to avoid uncertain outcomes that threaten a reference point [7]. Forward contracts exist in real agriculture precisely because a known price, even a slightly disappointing one, can be worth more than a gamble with a higher average. The same psychology appears in games: players remember the season the price collapsed the day after they refused a contract far more vividly than the seasons the gamble paid. A well-priced contract in a farming game is therefore not a trap for the innumerate; it is insurance, and it should be priced as insurance, below the expected spot price by a margin that reflects the risk transferred to the buyer.\n\nInformation is the third inheritance. Akerlof's analysis of markets with asymmetric information [8] and the broader economics of information both imply that knowledge about future prices has a measurable value equal to the improvement in decisions it enables. In game terms, a forecast is a tool like a better watering can: it does not produce anything itself, but it raises the return on everything the player decides. Designers must be careful, however, that information does not become a solved puzzle. If the forecast is perfect and free, the storage decision is arithmetic; if it is useless noise, players learn to ignore it. The interesting middle is a forecast that is right about direction more often than chance, honest about its own uncertainty, and improved by investment in a radio, a market subscription or a relationship with a merchant. Recent flagship assessments of agricultural commodity markets likewise treat price transparency and market information as central policy tools [9], and medium-term agricultural outlooks publish the supply, demand and price projections on which real planting and storage decisions partly rest [10].\n\nFinally, game design theory warns that an economy is also a pacing device. Salen and Zimmerman describe games as systems [11] in which rules create meaningful choices, and Schell emphasises that every mechanic [12] should serve the experience the game promises. A farming simulation promises a gentle mastery of seasons. Dynamic prices serve that promise when they reward planning across the season, give the storehouse and the contract board a purpose, and create stories, the year the player held pumpkins until the winter fair, the contract that saved the farm when prices collapsed. They betray the promise when they demand daily spreadsheet attention or punish a casual player for selling on the wrong Tuesday. The calibration targets in this article, a seasonal swing large enough to notice, a floor that prevents catastrophe, and tools that convert risk into choice, follow from that design obligation as much as from the economics.\n\nTwo further ideas discipline the calibration. The first is the cobweb response: because planting precedes harvest by weeks, supply reacts to yesterday's price, and a naive market can oscillate, dear one season and worthless the next, as every farmer plants the crop that paid last year. Damping is therefore a design duty, achieved here by the elasticity exponent below one, by non-player farmers who adjust planting only partially each year, and by storage, which carries surplus across the boundary between seasons and absorbs shocks that would otherwise become spikes [6]. The second idea is that fairness in a simulated market is judged against effort, not against other players. In a multiplayer economy a price collapse is someone else's gain; in a single-player farm it is purely a tax on the player's season. The floor price, the contract offer and the forecast are thus not decorations but the instruments that keep volatility feeling like weather, a condition to plan around, rather than like a judge, a verdict on the player's worth. Weather is the right analogy throughout: seasonal, partly forecastable, occasionally severe, and never personal."
+    },
+    {
+      "title": "Method",
+      "text": "The model has one town market, a daily price for each crop, and a player who may sell, store or contract. Town demand for the reference grain is 1,000 units per day. Daily supply is the sum of what the player and non-player farmers bring to market that day. Price formation follows a constant-elasticity rule: the price equals the base price of 100 coins multiplied by the ratio of demand to supply raised to the power 0.8, multiplied by a seasonal factor, and then bounded between a floor of 40 coins and a ceiling of 220 coins, echoing the storage logic that stocks link prices across time [4] and the transparency role of published market information [9]. The exponent 0.8 means that a given percentage imbalance moves price by about four fifths of that percentage, strong enough to notice, damped enough that doubling supply does not halve the price. The seasonal factor captures the calendar independently of today's flow: 0.85 in the harvest glut, 1.00 in a normal period and 1.18 in the lean weeks before the next harvest, when stored stocks run low and buyers compete. The floor represents alternative buyers, processors and exporters who will always take produce at a low price; the ceiling represents substitution, imports and the town simply going without.\n\nFour crops illustrate the parameter space. Grain has base price 100 coins, spoils at 0.4 percent per day in a dry silo and costs 0.15 coins per unit per day to store. Tomatoes have base price 140 coins, spoil at 3.0 percent per day even in a cold store and cost 0.40 coins per unit per day. Pumpkins have base price 180 coins, spoil at 0.8 percent per day and cost 0.25 coins per unit per day, with a strong seasonal pattern because demand peaks at an autumn festival and again in winter. Berries have base price 220 coins, spoil at 5.0 percent per day and cost 0.60 coins per unit per day. Spoilage is applied to quantity: storing a unit for t days delivers the fraction (1 minus the daily spoilage rate) raised to the power t, and storage cost is charged per original unit per day, a simplification the interface can display honestly as a daily upkeep figure for the storehouse.\n\nThe storage decision compares selling a harvested unit now at today's price with the expected net proceeds of storing it: the expected future price multiplied by the surviving fraction, minus total storage cost. The worked example stores grain for twenty days from a harvest price of 71.1 coins. The future spot price is uncertain, with three states used throughout the article: a low state of 71 coins with probability 0.25, a base state of 105 coins with probability 0.50, and a high state of 141 coins with probability 0.25, giving an expected price of 105.5 coins and a standard deviation of 24.8 coins. These states correspond to the price rule's outputs under glut, normal and lean conditions, so the uncertainty the player faces is the same mechanism that formed today's price, not an unrelated dice roll.\n\nThe forward contract is an offer from a miller or merchant to buy a stated quantity for delivery in twenty days at a fixed price of 95 coins per delivered unit. Because spoilage reduces the delivered quantity, the contract's value per harvested unit is 95 multiplied by the surviving fraction minus storage cost, which makes it directly comparable with selling now and with unhedged storage. Partial strategies, such as selling half the harvest and storing half, are evaluated by the same per-unit arithmetic. The value of price information is computed as the improvement in the storage decision from knowing the future state in advance: with perfect information the player stores only when storing beats selling now, and the expected gain over the uninformed decision is the value of perfect information; a realistic forecast is credited with capturing a stated fraction of that value.\n\nThe procedure followed a fixed protocol. The first step was the selection of crop parameters against stated criteria of contrast: one durable staple, one perishable vegetable, one seasonal specialty and one fragile luxury. The second step defined the price states from the price rule itself rather than from an external data sample, so that the source of uncertainty matches the mechanism the player observes. The third step was an analysis that compares every strategy in coins per harvested unit, which is the common unit of the review that follows. Inclusion required that a strategy be available to an ordinary player without rare items; exclusion removed speculative resale and market cornering, which belong to a trading game rather than a farming simulation. The method is deliberately a scenario model rather than a simulation of thousands of days. Every parameter is stated, every calculation can be checked by hand, and the design questions, how wide the seasonal swing should be, which crops should store, what a contract should cost and what a forecast is worth, can be answered from the arithmetic. Where feedback effects matter, such as many sellers storing at once, the article computes the price rule again at the changed supply rather than asserting the effect. Limitations are acknowledged in the discussion: demand is treated as fixed per crop, quality grades and processing are discussed qualitatively, and the probabilities of the price states are design choices to be tuned against playtesting, not estimates from data.\n\nTwo accounting conventions deserve explicit statement because they affect every comparison. First, storage cost is charged on the original quantity for the whole period, although spoilage shrinks the pile; this slightly overstates carrying cost and therefore biases the model against storage, a conservative choice for a designer who fears the warehouse becoming too strong. Second, the player's labour and the opportunity cost of silo capacity are excluded from the per-unit figures and treated instead as fixed investments: the silo is bought once, and its capacity constraint is what forces the interesting choice of which crop deserves the space. A fuller model would charge a shadow rent for capacity when the store is full, and the interface can approximate this by showing what the stored crop is expected to earn per slot per day. Sensitivity checks are simple to state: halving grain spoilage to 0.2 percent per day raises the stored net from 94.4 to about 98.3 coins, while doubling the storage charge to 0.30 coins per unit per day lowers it to 91.4 coins, so the storage verdict for grain survives plausible parameter error, whereas the tomato verdict would require spoilage below about 1.2 percent per day to reverse."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The results show first that the price rule produces a believable year. The findings indicate a seasonal pattern consistent with the storage theory discussed earlier [4][6], and with the market-information emphasis of recent commodity assessments [9][10]. At balanced supply of 1,000 units in a normal period the price is exactly the base price, 100 coins. In the harvest glut, when supply reaches 1,250 units and the seasonal factor is 0.85, the price falls to 71.1 coins. In the lean weeks, when supply thins to 800 units and the factor rises to 1.18, the price reaches 141.1 coins. An extreme glut of 1,500 units pushes the price to 61.5 coins, while a severe shortage of 600 units lifts it to 177.6 coins, still below the 220 coin ceiling, which binds only in a genuine crisis. The normal seasonal swing, from 71.1 to 141.1 coins, is a ratio of almost two to one. That is large enough that a player who notices it feels clever for holding grain back from the glut, and small enough that selling at harvest still pays the bills: the harvest price is a discount, not a disaster. The floor of 40 coins matters mostly as a promise; players who trust that the price cannot collapse to nothing are willing to plant generously, which is the behaviour a farming game wants.\n\nResponsiveness to the player's own sales is the next check. Suppose non-player farmers supply 900 units and the player adds 100, for a balanced 1,000 and a price of 100 coins. If the player instead dumps 400 units on the same day, supply becomes 1,300 and the price falls to about 81.1 coins, so the extra 300 units earn far less per unit and also depress the price on the first 100. The lesson the market teaches, spread sales across days or store the surplus, is exactly the lesson a real glut teaches, and it emerges from the rule rather than from a warning dialog. Conversely, a small player supplying 50 units into a lean market barely moves the price, which is correct: price-taking is the normal condition of a small farm, and market power should arrive only with scale. Designers should tune town demand relative to a mature farm's output so that late-game players feel their footprint without being able to corner the market, and should let town demand grow slowly as the town prospers, so that the player's expanding production chases a growing appetite.\n\nStorage economics separate the crops decisively. Grain stored for twenty days survives at a fraction of 0.923, so at the expected future price of 105.5 coins it nets 94.4 coins per harvested unit after 3.0 coins of storage cost, against 71.1 coins for selling at harvest: a gain of 23.3 coins per unit, or about a third more revenue, for the patience and the silo space. Tomatoes tell the opposite story. Sold at a harvest price of 90 coins they are done; stored for twenty days at 3.0 percent daily spoilage only 0.544 of the quantity survives, and even at a future price of 130 coins the net is 62.7 coins after cold-store costs, a clear loss. Tomatoes should be sold fresh, processed into sauce that stores well, or not planted beyond what the daily market absorbs. Pumpkins reward the long hold: bought by the calendar at a glut price of 126 coins, stored thirty days with survival fraction 0.786 and sold into winter demand at 234 coins, they net 176.4 coins per harvested unit. Berries punish it: ten days at 5.0 percent spoilage leaves 0.599 of the crop, and a future price of 260 coins nets only 149.7 coins against 200 coins for selling fresh. One rule, four personalities; the player's planting plan, not just the selling plan, is reshaped by the storehouse.\n\nThe uncertainty around the grain decision is where contracts enter. Unhedged storage nets 62.5 coins per unit in the low state, below the 71.1 coin harvest price, and 127.1 coins in the high state, with an expected 94.4 coins and a standard deviation of about 22.8 coins. The forward contract at 95 coins per delivered unit nets a certain 84.7 coins per harvested unit. It therefore gives up 9.7 coins of expected value relative to unhedged storage in exchange for removing the downside entirely, while still beating the harvest sale by 13.6 coins. Priced this way, the contract is attractive exactly when it should be: when the player has a loan instalment, a building to fund, or a thin cash reserve, and unattractive when the player is flush and can afford the gamble. A half-and-half strategy, selling half at harvest and storing half unhedged, nets an expected 82.7 coins with half the standard deviation, about 11.4 coins, and a low state of 66.8 coins. Offering the contract, the split and the gamble side by side turns one decision into a genuine risk preference the player can express, and different players will choose differently in different seasons, which is the signature of a working economic mechanic, and of insurance priced against loss aversion rather than against expected value alone [7].\n\nFeedback effects keep the system honest. If storing grain from the glut is worth 23.3 coins per unit, non-player farmers and the player will all store, and the glut supply of 1,250 units falls. If a fifth of the glut is withheld, supply drops to 1,000 units and the harvest price rises from 71.1 to 85.0 coins, while the later release of stocks softens the lean price. The margin compresses toward the carrying cost of storage, which for twenty days of grain is the spoilage loss of about 8.1 coins at the expected price plus 3.0 coins of storage, roughly 11.1 coins, plus a risk premium for bearing price uncertainty. This is the classical storage equilibrium appearing inside the game, and it is a gift to the designer: the market is self-stabilising, because the very act of exploiting a wide seasonal spread narrows it. The practical implication is that the designer does not need to fear that storage breaks the economy. The spread that survives in equilibrium is the fair wage for the silo, the spoilage and the risk, and players who build storage earn that wage rather than an exploit.\n\nPrice information can now be priced rather than merely praised. Without a forecast, the player stores grain because the expected net of 94.4 coins beats the harvest price of 71.1 coins, and accepts the low state when it comes. With perfect information, the player would sell at harvest in the low state, gaining 71.1 instead of 62.5 coins, a difference of 8.6 coins with probability 0.25, for an expected gain of 2.15 coins per unit. On a 500 unit harvest that is 1,075 coins, a substantial sum, and it is the ceiling on what any forecast can be worth for this decision. A realistic market report that captures 60 percent of the perfect-information value is worth about 1.29 coins per unit, or 645 coins on the same harvest, which gives the designer a principled price for a subscription, a radio or a merchant relationship: charge meaningfully less than the value delivered, and let the player feel the tool paying for itself. Forecasts should be presented as ranges with a stated confidence, and their accuracy should be visible in hindsight, because a forecast the player cannot evaluate is a forecast the player will not trust; information asymmetry cuts both ways, and the merchant who knows more than the player must be seen to deal fairly [8].\n\nSeveral supporting systems determine whether the market feels fair. Processing converts perishables into durables, tomatoes into sauce and milk into cheese, at a cost in labour, equipment and time; it is the natural partner of spoilage, giving the player an active response to a glut besides storage. Loans make contracts meaningful, because a fixed repayment date is what transforms price risk from an abstraction into a threat. Quality grades let careful players earn a premium that is partly insulated from the commodity price, softening the feeling that the market grades their whole season. Town growth, festivals and visiting merchants create demand events that are announced in advance, so that price rises feel like opportunities the player prepared for rather than lottery wins; note that a festival demand spike is a complement to this system, not a substitute for it, since the seasonal supply mechanism operates all year. Non-player farmers should visibly respond to prices over years, planting more of what was dear and less of what was cheap, which creates gentle cobweb cycles that a thoughtful player can anticipate.\n\nInterface and tuning decide whether any of this is understood. The price board should show today's price, a small history graph, the seasonal expectation for the coming weeks, and the player's own stored quantity with its daily spoilage and upkeep, so the storage bet is always legible in coins. A contract offer should state the delivery date, quantity and price, and what the same quantity would fetch today, without editorialising. The most important tuning numbers are the elasticity exponent, the seasonal factors and the spoilage rates; the exponent of 0.8 and seasonal range from 0.85 to 1.18 used here produce a swing that is dramatic but survivable. Playtesting should check two failure modes: players ignoring the market because the swing feels like noise, which calls for clearer seasonal signalling rather than bigger swings, and players feeling forced to check prices daily, which calls for wider contract and storage options that let a decision stand for weeks. Accessibility matters too: an optional price-alert for stored crops, and a difficulty setting that narrows volatility for players who came to farm in peace, keep the market an invitation rather than an obligation.\n\nThe limitations of the model should be kept in view. Demand per crop is fixed, whereas real players will substitute between crops and a richer model would let a tomato glut raise demand for peppers. The three price states compress a continuous distribution, and their probabilities are tuning choices. Spoilage is treated as a smooth fraction, while a real storehouse loses whole crates and occasionally a whole silo to a pest event, which a game might use sparingly as drama. None of these simplifications undermines the design logic: form the price from supply, demand and season; let storage cost and spoilage differ by crop; price contracts as insurance; price information by the decisions it improves; and let feedback narrow every margin toward its fair wage.\n\nMulti-year dynamics add a further layer that a single season cannot show. If grain is dear in the lean weeks of the first year, non-player farmers plant more grain in the second, the glut deepens, and the harvest price falls further, while the crop they neglected becomes scarce and dear. The player who reads this rotation can plant against the crowd, growing the neglected crop into its shortage. This contrarian opportunity should be real but modest: non-player planting should respond to a moving average of past prices rather than to last season alone, so cycles are gentle swells rather than violent alternations, and the player's own scale should be too small to manufacture a shortage single-handedly. Seed prices can reinforce the signal, rising for fashionable crops, which taxes herd behaviour and rewards the player who plans a rotation on agronomic grounds, soil rest and pest breaks, that happen also to be economic grounds. Over years, the market then teaches the deepest agricultural lesson of all, that this year's price is partly last year's decision returning, and that the farm is one participant in a system with a memory.\n\nDifficulty and accessibility settings should scale the market, not switch it off. A relaxed setting can narrow the seasonal factors toward 1.00, raise the floor price and make forecasts more accurate, preserving every mechanic while softening its bite. A demanding setting can widen the factors, lower the floor, add occasional export demand or import shocks announced a few days ahead, and make contract prices less generous. What should not change across settings is the sign of the incentives: storage of durables should pay, perishables should hurry, contracts should cost expected value and forecasts should help. If a setting reverses any of those, players learn lessons in one mode that betray them in another. Telemetry from playtesting should track the share of harvest sold at glut prices, contract uptake by cash reserve, forecast purchase and renewal, and the distribution of stored crops, because those four series reveal whether the market is being read, insured against, learned from and used as intended."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Dynamic crop prices earn their place in a farming simulation when they make time itself a resource the player manages. In the model developed here, a single price rule, base price scaled by the demand-to-supply ratio to the power 0.8 and by a seasonal factor between 0.85 and 1.18, produces a harvest price of 71.1 coins and a lean price of 141.1 coins for grain, a swing wide enough to reward attention and bounded by a floor and ceiling that keep it from becoming cruelty. Storage then sorts the crops: grain stored for twenty days nets an expected 94.4 coins per harvested unit against 71.1 coins at harvest, pumpkins reward a thirty-day hold, and tomatoes and berries lose money in the store and belong in the fresh market or the processing shed. The storehouse stops being a pause button and becomes a wage-earning asset whose return is the seasonal spread minus spoilage, upkeep and risk.\n\nForward contracts and forecasts complete the decision set by letting the player trade in risk and knowledge as well as in produce. A contract at 95 coins per delivered unit converts an uncertain storage outcome, expected 94.4 coins with a low state of 62.5 coins, into a certain 84.7 coins per harvested unit, which is the right bargain when a payment is due and the wrong one when the player can afford to gamble. Perfect price information is worth 2.15 coins per unit in the storage decision, so a good forecast is a tool with a measurable wage, to be priced below the value it delivers and presented with honest uncertainty. Because storing narrows the very spread that makes storage profitable, the market is self-stabilising; the designer calibrates the initial swing and lets feedback do the policing.\n\nThe conditions for success are legibility, fairness to the inattentive and respect for the genre's calm. A player who sells everything at harvest should still prosper modestly; a player who reads the season, builds the silo, signs the occasional contract and checks the market report should prosper noticeably more, and should be able to explain why. Implemented with a clear price board, crop-specific spoilage, insurance-priced contracts and earned forecasts, dynamic prices turn the harvest from a conversion into coins into the most interesting decision of the farming year, which is where a simulation of agriculture ought to put its weight.\n\nFor the designer implementing this system, the order of work matters. Build the price board and the seasonal price rule first, and watch whether players can predict next week's direction better than chance; if they cannot, fix the signalling before touching the numbers. Add storage with crop-specific spoilage second, because it converts the price swing into a decision and gives buildings a purpose. Add contracts third, once loans or dated projects exist to make certainty valuable, and forecasts last, priced from the value-of-information calculation rather than from intuition. At each step the test is the same: does a player who engages with the new tool earn a visible, explicable margin over a player who ignores it, without the ignoring player being punished into engagement? A market that passes that test at every layer will feel less like an economy bolted onto a farm and more like the farm's own calendar made visible, which is the contribution this design aims to make: prices that move for reasons the player can learn, risks the player can choose, and knowledge the player can earn, season after season."
+    }
+  ],
+  "slug": "dynamic-crop-market-prices-storage-contracts-farming-simulation-design",
+  "tables": [
+    {
+      "caption": "Crop parameters: base price, daily spoilage, storage cost and the storage verdict from the worked examples",
+      "rows": [
+        [
+          "Crop",
+          "Base price (coins)",
+          "Spoilage per day",
+          "Storage cost (coins/unit/day)",
+          "Example hold",
+          "Surviving fraction",
+          "Net stored (coins/unit)",
+          "Sell now (coins/unit)",
+          "Verdict"
+        ],
+        [
+          "Grain",
+          100,
+          0.004,
+          0.15,
+          "20 days",
+          0.923,
+          94.4,
+          71.1,
+          "Store"
+        ],
+        [
+          "Tomatoes",
+          140,
+          0.03,
+          0.4,
+          "20 days",
+          0.544,
+          62.7,
+          90,
+          "Sell fresh or process"
+        ],
+        [
+          "Pumpkins",
+          180,
+          0.008,
+          0.25,
+          "30 days",
+          0.786,
+          176.4,
+          126,
+          "Store for winter"
+        ],
+        [
+          "Berries",
+          220,
+          0.05,
+          0.6,
+          "10 days",
+          0.599,
+          149.7,
+          200,
+          "Sell fresh"
+        ]
+      ],
+      "source": "Author's illustrative scenario model; parameters stated in the Method section."
+    },
+    {
+      "caption": "Grain price under the supply, demand and seasonal rule: demand 1,000 units per day, base price 100 coins, elasticity 0.8",
+      "rows": [
+        [
+          "Scenario",
+          "Daily supply (units)",
+          "Seasonal factor",
+          "Price (coins)"
+        ],
+        [
+          "Severe shortage",
+          600,
+          1.18,
+          177.6
+        ],
+        [
+          "Lean weeks",
+          800,
+          1.18,
+          141.1
+        ],
+        [
+          "Balanced, normal period",
+          1000,
+          1,
+          100
+        ],
+        [
+          "Harvest glut",
+          1250,
+          0.85,
+          71.1
+        ],
+        [
+          "Severe glut",
+          1500,
+          0.85,
+          61.5
+        ],
+        [
+          "Glut with a fifth withheld in storage",
+          1000,
+          0.85,
+          85
+        ]
+      ],
+      "source": "Author's illustrative scenario model; price rule stated in the Method section."
+    },
+    {
+      "caption": "Strategies for one harvested unit of grain: sell at harvest, store unhedged, store under a forward contract, or split the harvest",
+      "rows": [
+        [
+          "Strategy",
+          "Low state (coins)",
+          "Expected (coins)",
+          "High state (coins)",
+          "Standard deviation (coins)"
+        ],
+        [
+          "Sell at harvest",
+          71.1,
+          71.1,
+          71.1,
+          0
+        ],
+        [
+          "Store 20 days, unhedged",
+          62.5,
+          94.4,
+          127.1,
+          22.8
+        ],
+        [
+          "Store 20 days, forward contract at 95",
+          84.7,
+          84.7,
+          84.7,
+          0
+        ],
+        [
+          "Sell half, store half unhedged",
+          66.8,
+          82.7,
+          99.1,
+          11.4
+        ]
+      ],
+      "source": "Author's illustrative scenario model; price states 71, 105 and 141 coins with probabilities 0.25, 0.50 and 0.25."
+    }
+  ],
+  "title": "Dynamic crop market prices in farming simulation games: supply and demand, seasonal volatility, storage, spoilage and forward contracts"
+}

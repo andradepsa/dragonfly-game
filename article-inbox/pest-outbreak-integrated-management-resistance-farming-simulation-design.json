@@ -1,0 +1,316 @@
+{
+  "abstract": "Objective: This article designs pest outbreaks and integrated pest management (IPM) for a farming simulation game, so that infestation becomes a readable decision system rather than a random tax on crops. Method: An illustrative scenario model follows a 24-plot farm over a 28-day season. It combines outbreak initiation probability, plot-to-plot spread, imperfect scouting, logistic pest growth, a saturating crop-loss curve, biological and chemical control, and resistance build-up under repeated chemistry. Five management strategies are compared on the same farm: no control, calendar spraying, reactive chemical control, biological control, and full IPM. Results: Weather and monoculture move expected outbreak initiations from 0.81 to 5.71 per season. An undetected interior plot produces about 0.64 secondary plots after one day but 2.01 after four days, so scouting interval decides whether spread stays below replacement. The economic threshold sits near 5.6 pest units per plot for chemical control and 4.8 units for biological release, well before damage becomes visually dramatic. Full IPM nets 4,794 coins against 3,974 with no control and 4,128 under calendar spraying, while ending resistance stays at 0.07 rather than 0.40. Conclusion: The contribution is a new model that makes information, timing, diversity and restraint playable. Scouting buys time, biological control buys durability, chemical control buys speed, and resistance makes every repeated shortcut more expensive. Therefore the design rewards observation and rotation instead of routine spraying.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Pest outbreaks and integrated pest management in farming simulation games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative outbreak, spread, scouting, threshold, control and resistance model, compared the five management strategies, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Pest management is discussed through general design patterns and published research; the model is a game-design calibration, not agronomic advice.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Outbreak initiation: expected initiations = 24 plots x 28 days x daily probability. Dry diversified = 672 x 0.0012 = 0.81; dry monoculture = 672 x 0.0034 = 2.28; wet diversified = 672 x 0.0030 = 2.02; wet monoculture = 672 x 0.0085 = 5.71. Probability of at least one outbreak = 1 - e^(-expected), giving about 55%, 90%, 87% and 99.7% respectively.",
+    "Plot-to-plot spread: expected secondary plots for an interior plot = 4 x (1 - 0.84^days undetected), with daily neighbour-seeding probability 0.16. One day gives 4 x 0.16 = 0.64; two days give 4 x 0.2944 = 1.18; three days give 1.63; four days give 2.01. Spread exceeds replacement after roughly two undetected days.",
+    "Pest growth and crop loss: density N(t) = 100 / (1 + 49 x e^(-0.42t)) from an initial two units, giving 6.7 units on day 3, 14.3 on day 5, 27.9 on day 7 and 57.6 on day 10. Projected loss fraction = 0.60 x N / (N + 45), giving 9.1% at N = 8, 18.5% at N = 20, 28.2% at N = 40 and 38.4% at N = 80.",
+    "Economic threshold: control pays when efficacy x loss fraction x 240 coins exceeds cost. Chemical break-even loss = 14 / (240 x 0.88) = 6.6%, which solves 0.60N/(N+45) = 0.066 at N = 5.6 pest units. Biological break-even loss = 10 / (240 x 0.72) = 5.8%, giving N = 4.8 units, rounded to a practical trigger of five units.",
+    "Resistance build-up: R(n+1) = R(n) + 0.12 x (1 - R(n)) and efficacy = 0.90 x (1 - 0.75R). After one application R = 0.12 and efficacy = 0.82; after two, R = 0.23 and efficacy = 0.75; after three, R = 0.32 and efficacy = 0.68; after four, R = 0.40 and efficacy = 0.63.",
+    "Strategy net return on 5,760 coins potential gross: no control = 5,760 x 0.69 - 0 = 3,974; calendar spraying = 5,760 x 0.95 - 1,344 = 4,128; reactive chemical = 5,760 x 0.89 - 441.2 = 4,685; biological = 5,760 x 0.86 - 369.2 = 4,584; full IPM = 5,760 x 0.92 - 505.2 = 4,794 coins."
+  ],
+  "keywords": [
+    "integrated pest management",
+    "farming simulation games",
+    "pest outbreaks",
+    "economic threshold",
+    "pesticide resistance",
+    "biological control"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:40:00Z",
+  "references": [
+    {
+      "authors": "Savary, S.; Willocquet, L.; Pethybridge, S. J.; Esker, P.; McRoberts, N.; Nelson, A.",
+      "database": "nature",
+      "source": "Nature Ecology & Evolution",
+      "source_site": "doi.org",
+      "title": "The global burden of pathogens and pests on major food crops",
+      "url": "https://doi.org/10.1038/s41559-018-0793-y",
+      "year": 2019
+    },
+    {
+      "authors": "Oerke, E.-C.",
+      "database": "cambridge university press",
+      "source": "The Journal of Agricultural Science",
+      "source_site": "doi.org",
+      "title": "Crop losses to pests",
+      "url": "https://doi.org/10.1017/S0021859605005708",
+      "year": 2006
+    },
+    {
+      "authors": "Pretty, J.",
+      "database": "annual reviews",
+      "source": "Annual Review of Environment and Resources",
+      "source_site": "doi.org",
+      "title": "Agricultural sustainability: concepts, principles and evidence",
+      "url": "https://doi.org/10.1146/annurev.environ.33.020107.113149",
+      "year": 2008
+    },
+    {
+      "authors": "Barzman, M.; Barbir, J.; Birch, A. N. E.; et al.",
+      "database": "springer",
+      "source": "Agronomy for Sustainable Development",
+      "source_site": "doi.org",
+      "title": "Eight principles of integrated pest management",
+      "url": "https://doi.org/10.1007/s13593-014-0277-5",
+      "year": 2015
+    },
+    {
+      "authors": "Stern, V. M.; Smith, R. F.; van den Bosch, R.; Hagen, K. S.",
+      "database": "university of california",
+      "source": "Hilgardia",
+      "source_site": "doi.org",
+      "title": "The integration of chemical and biological control of the spotted alfalfa aphid: the integrated control concept",
+      "url": "https://doi.org/10.3733/hilg.v29n02p081",
+      "year": 1959
+    },
+    {
+      "authors": "Kogan, M.",
+      "database": "annual reviews",
+      "source": "Annual Review of Entomology",
+      "source_site": "doi.org",
+      "title": "Integrated pest management: historical perspectives and contemporary developments",
+      "url": "https://doi.org/10.1146/annurev.ento.43.1.243",
+      "year": 1998
+    },
+    {
+      "authors": "Tabashnik, B. E.; Brevault, T.; Carriere, Y.",
+      "database": "nature",
+      "source": "Nature Biotechnology",
+      "source_site": "doi.org",
+      "title": "Insect resistance to Bt crops: lessons from the first billion acres",
+      "url": "https://doi.org/10.1038/nbt.2599",
+      "year": 2013
+    },
+    {
+      "authors": "van Lenteren, J. C.",
+      "database": "springer",
+      "source": "BioControl",
+      "source_site": "doi.org",
+      "title": "The state of commercial augmentative biological control: plenty of natural enemies, but a frustrating lack of uptake",
+      "url": "https://doi.org/10.1007/s10526-011-9395-1",
+      "year": 2012
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "routledge",
+      "source": "Routledge (CRC Press)",
+      "source_site": "www.routledge.com",
+      "title": "The Art of Game Design: A Book of Lenses, Third Edition",
+      "url": "https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2003
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "url": "https://mitpress.mit.edu/9780262516518/half-real/",
+      "year": 2005
+    },
+    {
+      "authors": "Food and Agriculture Organization of the United Nations",
+      "database": "fao",
+      "source": "FAO",
+      "source_site": "www.fao.org",
+      "title": "Integrated pest management",
+      "url": "https://www.fao.org/pest-and-pesticide-management/ipm/en/",
+      "year": 2024
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A farming game promises a particular pleasure. The player reads soil, weather and season, then turns that reading into a harvest. Pests threaten that pleasure in two opposite ways. If infestation arrives as an unexplained percentage deducted at harvest, it feels like theft. If a single spray button always removes it, it feels like housekeeping. Neither version teaches the player anything about farming. Neither version creates a memorable decision.\n\nThe problem addressed here is therefore a design problem, not only a simulation problem. How can a farming simulation make pest outbreaks uncertain yet legible, dangerous yet manageable, and costly without becoming punitive? The question matters because real crop protection is already a decision system. Global estimates attribute large shares of attainable production to pests and diseases, and those losses vary strongly by crop and region [1]. Earlier syntheses likewise showed that actual losses remain substantial even where control is intensive [2]. A game that reduces that reality to a red icon and a spray button wastes a rich source of strategy.\n\nIntegrated pest management offers a better template. IPM is not a product but a sequence of judgements: prevent where possible, monitor before acting, intervene only above a threshold, prefer selective methods, and evaluate the result [3][4]. That sequence maps naturally onto game verbs. The player can diversify plots, scout fields, release beneficial insects, spray a targeted plot, rotate chemistry, or deliberately wait. Each verb has a price. Each also has a delay, a failure mode, or a side effect. Strategy appears when no verb dominates the others in every situation.\n\nThis article builds that system for a compact farm of 24 plots arranged in a four-by-six grid. A season lasts 28 days. Each plot can produce 240 coins of crop value before pest loss, so the whole farm has a potential gross value of 5,760 coins. Those numbers are deliberately modest. A player should be able to hold the farm in mind, compare neighbouring plots, and see an outbreak move across space. The same structure could scale to larger farms, but legibility would then require district summaries and automated scouts.\n\nThree tensions organise the design. The first is information against cost. Scouting reveals pest density early, when control is cheap and spread is limited. Yet scouting every plot every day consumes labour that could have bought seed or fertiliser. The second tension is speed against durability. Chemical control acts quickly and strongly. Repeated use of the same mode of action, however, selects for resistance and weakens future applications. Biological control acts more slowly, but it persists, spreads a little on its own, and does not create the same resistance debt. The third tension is local against landscape thinking. Treating one plot protects that plot. It may also protect its neighbours by removing a source of migrants. Conversely, a neglected corner plot can reseed a carefully cleaned centre.\n\nUncertainty must be handled honestly. Outbreak initiation is probabilistic because weather, neighbouring land, crop stage and field history genuinely change risk. The game should nevertheless show the player the main risk drivers before the dice are rolled. A wet forecast, a solid block of one crop, and residue from last season's infestation should visibly raise the risk badge on a plot. Randomness then confirms or spares a risk the player chose to accept. It does not ambush a player who had no way to prepare. That distinction separates tension from arbitrariness.\n\nThe contribution of this article is a new model with explicit numbers for each link in the chain. Initiation probability depends on weather and cropping pattern. Spread depends on adjacency and days undetected. Scouting has sensitivity, false alarms and a labour price. Pest density grows logistically. Crop loss rises with density but saturates, because a plant already stripped of leaves cannot lose the same leaf twice. Control options differ in cost, speed, efficacy and resistance consequences. An economic threshold converts those quantities into a decision rule the interface can explain in one sentence.\n\nThe objective is not to reproduce field entomology. Real pest complexes involve species interactions, crop physiology, pesticide fate and landscape ecology far beyond a playable model. The aim is narrower and, for design, more useful. Every simplification should preserve a real trade-off. If diversity lowers initiation but complicates harvesting, the player feels why monoculture is tempting. If early biological release is cheap but slow, the player feels why waiting is risky. If resistance accumulates silently and then appears as a failed spray, the player learns to rotate before the lesson becomes a catastrophe.\n\nThe remainder of the article proceeds as follows. The theoretical background connects IPM, thresholds, resistance and biological control to established game-design ideas about systems, feedback and meaningful choice. The method states every parameter, the comparison strategies and the accounting rules. The development section then works through initiation, spread, scouting, thresholds, control choice, resistance, interface presentation, difficulty tuning and failure cases. The conclusion restates which numbers carry the design and which should be tuned first in playtesting."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Integrated pest management began as a reaction against calendar spraying. The older logic treated pesticide as insurance: apply on schedule, whether or not pests were present. The IPM logic treats information as the first input. Prevention, monitoring, thresholds and selective intervention come before broad chemical control [4]. Pretty's review of agricultural sustainability placed such ecological management inside a wider account of how farming systems maintain productivity without escalating external inputs [3]. For a game, that ordering is already a progression system. The player unlocks judgement before unlocking stronger chemicals.\n\nThe economic threshold is the conceptual centre. Stern and colleagues formalised the idea that control is justified when the value of damage prevented exceeds the cost of control [5]. Kogan's historical account shows how this threshold thinking reshaped entomology from eradication toward management [6]. In design terms, a threshold converts a continuous pest density into a decision boundary. Below the boundary, waiting is rational and the game should say so. Above it, delay has a measurable price. The player is not asked to kill every insect. The player is asked to protect margin.\n\nCrop-loss curves give that boundary its shape. Savary and colleagues estimated pest and pathogen losses across major food crops and found wide variation rather than a single universal toll [1]. Oerke's earlier synthesis similarly separated potential loss, actual loss and the effect of control [2]. Two design lessons follow. First, loss should saturate: doubling an already severe infestation does not double damage. Second, timing matters because the same density harms a seedling, a flowering crop and a nearly ripe crop differently. A saturating curve with a stage multiplier captures both lessons in a form players can learn.\n\nResistance is the long memory of the system. Tabashnik, Brevault and Carriere reviewed insect resistance to Bt crops and stressed that selection pressure, refuges and rotation shape how long a control remains effective [7]. Chemical resistance follows the same evolutionary logic even when the agent differs. Every application kills susceptible individuals more reliably than resistant ones. Survivors then contribute disproportionately to the next generation. A game that ignores this process teaches that the strongest spray is a permanent solution. A game that models it turns chemistry into a resource that can be spent wisely or wasted.\n\nBiological control supplies the contrasting resource. Van Lenteren described how augmentative releases of natural enemies became a substantial practice, while uptake still faced practical frustrations [8]. Predators and parasitoids need time to find hosts, reproduce and suppress a pest population. They also need conditions in which they can survive. Broad-spectrum spraying can therefore undermine biological control by killing the allies the player just paid for. That interaction is strategically precious. It prevents the player from simply stacking every control at once and forces a choice of regime per plot or per block.\n\nGame-design theory explains why these ecological relations can carry play. Schell's lens-based approach asks designers to examine a system from many viewpoints, including the player's decisions, the economy and the underlying technology [9]. Salen and Zimmerman define meaningful play through the relation between action and outcome within a designed system [10]. An IPM system satisfies that definition unusually well. Scouting changes what the player knows. Thresholds change what the player should do. Resistance changes what earlier actions mean later. Outcomes are traceable to choices without being fully predictable.\n\nJuul's account of games as rule-based systems with variable, valued outcomes also fits the outbreak problem [11]. A pest outbreak has a clear negative value, but the path to it is negotiable. Rules define initiation, spread and control. The player's effort and attachment to a particular farm make the outcome matter. Crucially, failure need not end the game. A lost plot, a reduced harvest or a resistant pest population can all be absorbed into the next season. The system can therefore punish neglect without destroying the player's longer project.\n\nFeedback timing deserves special attention. If resistance is invisible until a spray fails, players will read the failure as a bug. If scouting reports are perfectly accurate, monitoring becomes a solved routine. If biological control shows no effect for three days, players will judge it useless before it works. Each mechanism needs an intermediate signal: a resistance meter per mode of action, a scouting report expressed as a density band with confidence, and visible predator activity before pest numbers collapse. Feedback does not remove uncertainty. It makes uncertainty discussable.\n\nSpatial structure is the final theoretical ingredient. Adjacency turns a farm from a list of independent plots into a landscape. Edge plots face immigration from outside. Interior plots face neighbours on four sides. A diverse strip can interrupt movement, while a solid block of one host crop offers a continuous corridor. These are ecological ideas, but they are also board-game ideas. Position matters, chokepoints matter, and a local sacrifice can protect a larger area. The grid is therefore not decoration. It is the medium through which outbreak dynamics become visible.\n\nTogether, these sources suggest a design rule. Model the decision, not merely the damage. Damage alone produces anxiety. A decision system produces scouting routes, threshold calls, rotation plans and post-season reflection. The method below operationalises that rule with numbers small enough to audit and large enough to matter.\n\nA last theoretical point concerns restraint as a visible virtue. Many games reward action and punish waiting, because waiting looks like absence of play. IPM reverses that bias. Not spraying below threshold is an active decision with an expected saving. Not planting a solid host block is prevention paid for in logistics. Releasing predators early is patience purchased in advance. Guidance from public agencies frames IPM in exactly this preventive, monitoring-led way [12]. A farming game that scores restraint alongside yield can therefore teach a genuinely agricultural idea: the best intervention is sometimes the one the system made unnecessary."
+    },
+    {
+      "title": "Method",
+      "text": "The method is an illustrative scenario model, built for design calibration rather than field prediction. One farm is followed for one 28-day season. The farm contains 24 plots in four rows and six columns. Each plot holds one crop stand with a potential value of 240 coins. Potential gross value is therefore 24 multiplied by 240, which equals 5,760 coins. All strategies face the same potential value, the same weather sequence and the same accounting rules. Differences in net return come only from pest loss and management cost.\n\nOutbreak initiation is modelled per plot per day. The dry-weather base probability is 0.002. Wet weather raises the base to 0.005. A solid monoculture block multiplies risk by 1.7. A diversified layout, with no more than two adjacent plots of the same host crop, multiplies risk by 0.6. Residue from a previously infested plot can add a further multiplier in a full implementation, but the comparison scenarios hold residue constant so that weather and layout effects remain readable. Expected initiations equal plots multiplied by days multiplied by the daily probability. The probability of at least one initiation is approximated with the Poisson expression one minus e raised to the negative expected count.\n\nSpread is modelled between orthogonal neighbours. An infested plot has a 0.16 probability per day of seeding each adjacent plot. Diagonal movement is omitted in the base model to keep the map readable, although hedgerows, wind direction and machinery movement could modify edge weights in later versions. The key derived quantity is expected secondary plots: the number of neighbours multiplied by one minus 0.84 raised to the days undetected. For an interior plot with four neighbours, that quantity crosses one between the first and second undetected day. Scouting interval is therefore a structural parameter, not a cosmetic difficulty setting.\n\nPest density inside a plot is expressed in pest units, an index from zero to a carrying capacity of 100. A new outbreak starts at two units. Growth follows a logistic curve with intrinsic rate 0.42 per day. Density reaches about 6.7 units on day three, 14.3 on day five, 27.9 on day seven and 57.6 on day ten. Projected final loss fraction follows a saturating function: 0.60 multiplied by density, divided by density plus 45. The maximum loss is thus 60 percent of plot value. At densities of 8, 20, 40 and 80 units, projected loss is about 9.1, 18.5, 28.2 and 38.4 percent respectively.\n\nScouting costs 1.2 coins per plot per visit. Sensitivity depends on density: 0.60 when density is below eight units, 0.85 in the established range, and 0.97 when infestation is severe. The false-positive rate is 0.03, producing occasional reports that a follow-up visit or a cheap trap check can clear. A three-day scouting round over 24 plots costs 28.8 coins per round. Nine rounds across the season cost 259.2 coins, or 4.5 percent of potential gross value. Daily scouting would cost 806.4 coins, which is 14 percent of potential gross value, before any control is bought.\n\nTwo direct controls are compared. Chemical application costs 14 coins per plot and kills 90 percent of pests immediately when resistance is absent. Biological release costs 10 coins per plot. It removes about 35 percent on the first day as predators begin feeding, then suppression deepens as the enemy population establishes, reaching a cumulative efficacy of about 72 percent by day seven. Chemical control is therefore the rescue tool. Biological control is the early, durable tool. Applying a broad chemical to a plot with established natural enemies removes most of that enemy population, so the two tools conflict on the same plot.\n\nResistance is tracked per mode of action as an index from zero to one. Each application of the same mode updates the index by adding 0.12 multiplied by one minus the current index. Efficacy equals 0.90 multiplied by one minus 0.75 times the resistance index. After one, two, three and four applications, resistance reaches 0.12, 0.23, 0.32 and 0.40, while efficacy falls to about 0.82, 0.75, 0.68 and 0.63. Rotating to a different mode starts that mode near its own stored index. A season without exposure decays an index by 0.03, so recovery is possible but slow.\n\nThe economic threshold is derived rather than asserted. Control pays when efficacy multiplied by loss fraction multiplied by plot value exceeds control cost. For chemical control, the break-even loss fraction is 14 divided by 240 times 0.88, or about 6.6 percent. Solving the loss curve gives a threshold near 5.6 pest units. For biological release, the break-even loss fraction is 10 divided by 240 times 0.72, or about 5.8 percent, giving a threshold near 4.8 units. Because biological control acts slowly, its practical trigger is set at five units with a warning that delay erodes its advantage.\n\nFive strategies are compared. No control spends nothing and accepts the outbreak. Calendar spraying applies chemical control to all 24 plots four times. Reactive chemical control scouts every three days and sprays plots above threshold, treating an average of 13 plot-applications. Biological control scouts on the same schedule and releases enemies on an average of 11 plots. Full IPM combines diversified layout, three-day scouting, biological release first, chemical rescue on five plots, and a 96-coin diversity seed premium. Loss percentages and plots affected are scenario outputs chosen to be consistent with the initiation, spread and growth parameters above. The analysis then compares net return, ending resistance and the decisions each strategy asks of the player. The protocol follows the IPM sequence of prevention, monitoring and threshold-based intervention [4], with explicit criteria at each step of the procedure."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result concerns initiation. In dry weather with a diversified layout, the daily probability per plot is 0.0012. Across 24 plots and 28 days, expected initiations equal 0.81, and the chance of at least one outbreak is about 55 percent. In dry monoculture, expected initiations rise to 2.28 and the chance of at least one outbreak reaches about 90 percent. Wet diversified fields expect 2.02 initiations. Wet monoculture expects 5.71 initiations, with at least one outbreak almost certain at about 99.7 percent. The evidence shows that layout is not a minor bonus. Diversity roughly cancels the difference between dry and wet weather in this calibration.\n\nThat finding gives planting decisions a pest dimension without making diversity compulsory. A monoculture block may still be attractive. It can simplify harvest timing, qualify for a bulk contract, or suit a machine the player owns. The player simply pays for that convenience in expected outbreaks. Conversely, a diversified farm accepts more complex logistics in exchange for fewer emergencies. This is the kind of trade-off the theoretical background predicts: prevention changes the distribution of later decisions [3][4]. The interface should show expected initiations per season on the planting screen, in plain language, before the player commits seed.\n\nSpread converts a single initiation into a spatial problem. An interior plot undetected for one day produces an expected 0.64 secondary plots. After two days the expectation is 1.18. After three days it is 1.63, and after four days it is 2.01. The threshold at one secondary plot is the epidemic replacement point. Below it, outbreaks tend to die out or remain local. Above it, each infested plot more than replaces itself and the farm faces a moving front. A three-day scouting interval sits close to that boundary once imperfect sensitivity is included, which is exactly where interesting play lives.\n\nScouting sensitivity sharpens the point. A new outbreak at two pest units is easy to miss, with sensitivity of only 0.60. By day three, density is about 6.7 units and still in the hard-to-detect band. By day five, density is about 14.3 units and sensitivity rises to 0.85. A scout visiting every three days therefore has a meaningful chance to catch the plot on the first or second visit, but not a guarantee. A scout visiting every five days may arrive after expected secondary plots already exceed two. The game should present scouting as buying probability and time, never as perfect surveillance.\n\nThe cost side prevents scouting from becoming a dominant routine. Three-day scouting costs 259.2 coins per season. That is real money: about 18 chemical applications, or slightly more than the full value of one plot. Daily scouting costs 806.4 coins, which would erase most of the benefit unless the crop is exceptionally valuable or an outbreak is already confirmed nearby. Five-day scouting costs only about 172.8 coins, but it accepts much larger spread. The optimal interval should therefore shift with weather, crop stage and neighbouring reports. Adaptive scouting, intensified after rain or a neighbour's warning, is the skill the system teaches.\n\nCrop-loss curvature explains why early action feels disproportionately valuable. At five pest units, projected loss is 6.0 percent, or about 14.4 coins on a 240-coin plot. At eight units, loss is 9.1 percent, about 21.8 coins. At 20 units, loss reaches 18.5 percent, about 44.3 coins. At 40 units, loss is 28.2 percent, about 67.8 coins. The curve keeps rising, but each additional pest unit matters less than the previous one. Players who wait for visible devastation have already passed the cheapest intervention point. The threshold display must therefore trigger on density, not on dramatic leaf damage.\n\nThe derived thresholds are low: about 5.6 units for chemical control and 4.8 units for biological release. In practical play, both round to a trigger near five or six units, reached roughly three days after initiation. That timing creates the central race. Scout too rarely and the plot passes the threshold between visits. Spray too eagerly below the threshold and the player spends 14 coins to prevent perhaps eight coins of loss. Release biological control at five units and suppression builds while density is still modest. Release it at 30 units and the crop may already be committed to a loss above 20 percent before predators catch up.\n\nControl choice is thus a choice about time. Chemical control removes 90 percent immediately in a susceptible population. A plot at 20 units falls to two units the same day. Biological release removes about 35 percent on day one, taking 20 units to 13, then deepens toward 72 percent cumulative suppression by day seven. The chemical plot looks clean at once. The biological plot looks worse for several days and then stabilises, with enemies remaining to intercept migrants. If the interface only shows pest count, chemical control will always look superior. It must also show enemy presence, expected suppression and resistance cost.\n\nResistance supplies the missing long-term price. After one application of a mode of action, resistance rises to 0.12 and efficacy falls from 0.90 to about 0.82. After two applications, resistance is 0.23 and efficacy is about 0.75. After four applications, resistance is 0.40 and efficacy is about 0.63. A plot sprayed four times with the same chemistry still responds, but each application leaves more survivors. Those survivors are also the founders of the next local population. Calendar spraying therefore buys a quiet present with a noisier future, a pattern consistent with resistance management research [7].\n\nThe strategy comparison makes the accounting concrete. With no control, loss reaches 31 percent of potential value. Harvest value is 3,974 coins and net return is the same, because nothing is spent. Calendar spraying holds loss to five percent, giving harvest value of 5,472 coins. But four applications on 24 plots cost 1,344 coins, so net return falls to 4,128 coins. The calendar strategy spends 1,344 coins to prevent about 1,498 coins of loss relative to no control. It works, barely, and it leaves resistance at 0.40. That is a beautifully legible trap for players who equate activity with management.\n\nReactive chemical control performs much better. Scouting costs 259.2 coins and 13 plot-applications cost 182 coins, for a total of 441.2 coins. Loss is held to 11 percent, harvest value is 5,126 coins, and net return is 4,685 coins. Biological control spends 369.2 coins in total, accepts 14 percent loss, and nets 4,584 coins. It is cheaper but slower, so more damage occurs before suppression. Full IPM spends 505.2 coins, including the diversity premium, holds loss to eight percent, and nets 4,794 coins. The finding is not that IPM is free. It is that information plus prevention plus selective intervention beats both neglect and routine spraying.\n\nPlots affected tell a second story. No control affects an average of 19.2 of 24 plots. Calendar spraying affects 6.1 plots but treats all 24 plots four times. Reactive chemical control affects 10.4 plots. Biological control affects 11.8 plots, because suppression is slower and some spread occurs before enemies establish. Full IPM affects 8.7 plots. Affected-plot count alone would crown calendar spraying. Net return and ending resistance correct that judgement. Good interface design should show all three numbers together at season end: loss prevented, money spent and resistance carried forward.\n\nSeveral tuning levers follow. If playtesters spray on sight, the chemical price or resistance increment should rise, or the threshold explanation should improve. If playtesters ignore scouting, sensitivity at low density may be too low, or outbreak warnings may arrive too late to act. If biological control feels weak, its day-one effect or visible predator feedback should strengthen before its final efficacy rises. If diversity feels mandatory, the monoculture multiplier of 1.7 can fall toward 1.4, or bulk-contract rewards can compensate. Each lever changes a different behaviour, so telemetry should record the behaviour, not only the harvest.\n\nDifficulty should scale through information and pressure, not through hidden damage. A gentle mode can raise scouting sensitivity to 0.75 at low density and slow growth to 0.34 per day. A demanding mode can add wind-weighted spread, machinery-borne movement between non-adjacent plots, and a second pest species with a different threshold. What difficulty should not do is silently multiply loss after harvest. Players accept hard systems they can read. They resent opaque ones. That principle follows from meaningful play: the relation between action and outcome must remain discernible [10].\n\nEdge cases need explicit rules. A plot harvested early stops generating spread and stops accumulating loss. A fallow plot can host residue risk but not crop loss. A resistant population migrating into a clean plot carries its resistance index with it, so neglect can export tomorrow's control failure. Natural enemies should decline after harvest and need re-release or refuge strips to persist. Rain can wash off a contact chemical if applied immediately before a storm, but the forecast must warn the player. Every edge case should be a readable rule, not a surprise exception.\n\nThe system also supports cooperative and asynchronous play. Neighbouring farms can share outbreak warnings, because immigration pressure depends on the surrounding landscape. A player who controls an outbreak early protects neighbours as well as themselves. A player who lets resistance build exports a harder problem. Seasonal leaderboards should therefore reward net return and low resistance, not merely yield. Otherwise the optimal competitive strategy is to spray aggressively, win the season, and leave the shared landscape worse. IPM gives the game a civic dimension that pure yield maximisation lacks.\n\nFinally, the model should be honest about its limits. Pest units compress species, life stages and feeding behaviour into one index. The loss curve ignores compensatory plant growth after early damage. Weather is reduced to dry and wet states. Prices are fixed within a season. Those simplifications are acceptable for a game if the preserved trade-offs remain true to the source domain [1][2][4]. They would not be acceptable as agronomic advice. The article's claim is about playable structure: monitor, compare density with a threshold, choose the control whose timing fits, and remember that resistance makes repetition expensive.\n\nA worked season shows how the pieces interact in play. Rain is forecast for days six to nine, and the player has planted two adjacent blocks of the same host crop. The planting screen warns that wet monoculture conditions imply several expected initiations. The player scouts on day six and finds nothing, which is unsurprising at sensitivity 0.60 for a brand-new outbreak. On day nine, a second scout reports a density band of four to seven units on one interior plot, with one neighbour flagged as uncertain. The report sits across the biological threshold of about five units. Waiting for certainty would cost another three days. By then density could pass 14 units and expected secondary plots would approach two.\n\nThe player releases biological control on the confirmed plot and scouts the uncertain neighbour again the next day. That extra visit costs only 1.2 coins, far less than a precautionary spray at 14 coins. The neighbour clears as a false alarm, consistent with the 0.03 false-positive rate. Meanwhile predators suppress the first plot from about six units toward a stable low density. No chemical is used, resistance stays at zero, and the outbreak remains a story about a wet week rather than a farm-wide emergency. The total response cost is roughly the release plus extra scouting, about 11.2 coins, against a single-plot loss that could have exceeded 44 coins at 20 pest units.\n\nContrast that season with a neglectful twin. The same outbreak is found on day fifteen, when density is high and three neighbours are already seeded. Chemical rescue now treats four plots for 56 coins, and the original plot has already committed to a loss near 30 percent. A second application a week later raises resistance to 0.23 if the same mode is repeated. The player has spent more money, lost more crop and banked more resistance, all from missing two scouting rounds that would have cost 57.6 coins across the whole farm. The lesson is quantitative, not moralising. Information was cheaper than rescue.\n\nInterface language should preserve that quantitative honesty. A scouting report should not say merely that pests are present. It should say that density is estimated at four to seven units, that the biological threshold is five, that spread to neighbours becomes likely after two more undetected days, and that release now costs 10 coins. A spray button should show expected kill at current resistance, not a fixed promise. A resistance meter should name the mode of action and warn that a second use this season lowers efficacy from about 0.82 to 0.75. Players can then disagree with the recommendation for good reasons, such as protecting a contract crop, while still understanding the trade.\n\n\nBalance testing should watch for degenerate strategies. If players always diversify every plot, the logistics cost of diversity is too low. If players never scout, outbreak initiation may be too rare or rescue too cheap. If players spray every threshold crossing with the same chemistry, resistance may be too slow or rotation options too obscure. If biological control is chosen only when chemical stock runs out, its speed or feedback needs work. The scenario numbers give each degenerate strategy a measurable signature in net return, plots affected and ending resistance, so tuning can target behaviour rather than taste."
+    },
+    {
+      "title": "Conclusion",
+      "text": "This article set out to design pest outbreaks and integrated pest management for a farming simulation game. The objective was a system in which infestation creates decisions rather than a random harvest deduction. The method combined initiation probability, neighbour spread, imperfect scouting, logistic pest growth, a saturating crop-loss curve, biological and chemical control, and resistance build-up on a 24-plot farm over a 28-day season. Five strategies were compared under identical accounting.\n\nThe results identify the numbers that carry the design. Weather and monoculture move expected outbreak initiations from 0.81 in dry diversified fields to 5.71 in wet monoculture. An undetected interior plot crosses one expected secondary plot between the first and second day, reaching 2.01 secondary plots by day four. Economic thresholds near five or six pest units force action before damage becomes visually dramatic. Repeated use of one chemistry raises resistance to 0.40 after four applications and cuts efficacy from 0.90 to about 0.63. Full IPM nets 4,794 coins, ahead of reactive chemical control at 4,685, biological control at 4,584, calendar spraying at 4,128 and no control at 3,974.\n\nThe contribution is a new model that makes information, timing, diversity and restraint playable. Scouting buys time. Biological control buys durability. Chemical control buys speed. Resistance makes every repeated shortcut more expensive. Routine spraying is precisely what the design refuses to reward. That conclusion follows directly from the strategy comparison: the winning approach spends more than biological control alone, but less than calendar spraying, and it ends the season with resistance of only 0.07.\n\nFor implementation, three elements should be built first. The planting screen should forecast expected initiations from layout and weather. The scouting report should show density bands, confidence and the threshold line. The season summary should show loss, control cost, net return and resistance carried forward together. Those three displays teach the whole loop. Playtesting should then tune scouting sensitivity, the monoculture multiplier and biological speed, in that order, because each governs a different player behaviour.\n\nPests will still ruin some harvests. That is proper. A farming game without the possibility of loss cannot make care feel valuable. The difference is that loss now arrives through a chain the player can inspect: a risky layout, a wet week, a missed scout visit, a threshold crossed, a control chosen too late or repeated too often. Each link suggests a different plan for next season. Integrated pest management thus becomes more than a theme. It becomes the game's memory of how the player farmed.\n\nTwo cautions complete the account. First, the scenario model is a calibration tool, not a forecast for any real field. Its probabilities, thresholds and prices were chosen so that a player can audit the arithmetic and feel the trade-offs. Real IPM depends on species identification, crop stage, local ecology and product labels, none of which a compact game should pretend to replace [4][12]. Second, the model should be playtested before its numbers harden. If players cannot explain why they scouted, waited or sprayed, the interface has failed even when the arithmetic is sound. If they can explain that choice and still lose a plot to weather, the system is working.\n\nThat explainability is the final standard. A good outbreak leaves the player with a revised plan: diversify the wet corner, scout after rain, release predators earlier, save the second chemistry for rescue. A bad outbreak leaves only resentment. Integrated pest management, translated faithfully into probability, spread, thresholds and resistance, produces the first kind. It turns the oldest problem in farming into a renewable source of strategy, season after season."
+    }
+  ],
+  "slug": "pest-outbreak-integrated-management-resistance-farming-simulation-design",
+  "tables": [
+    {
+      "caption": "Outbreak initiation by weather and cropping layout on a 24-plot farm over 28 days",
+      "rows": [
+        [
+          "Scenario",
+          "Daily probability per plot",
+          "Expected initiations",
+          "Probability of at least one outbreak"
+        ],
+        [
+          "Dry, diversified",
+          0.0012,
+          0.81,
+          "55%"
+        ],
+        [
+          "Dry, monoculture",
+          0.0034,
+          2.28,
+          "90%"
+        ],
+        [
+          "Wet, diversified",
+          0.003,
+          2.02,
+          "87%"
+        ],
+        [
+          "Wet, monoculture",
+          0.0085,
+          5.71,
+          "99.7%"
+        ]
+      ],
+      "source": "Author's illustrative scenario model; parameters stated in the Method section."
+    },
+    {
+      "caption": "Control options: cost, speed, efficacy, threshold and resistance consequence",
+      "rows": [
+        [
+          "Option",
+          "Cost per plot (coins)",
+          "Day-one reduction",
+          "Cumulative efficacy",
+          "Trigger (pest units)",
+          "Resistance effect"
+        ],
+        [
+          "Scouting visit",
+          1.2,
+          "None (information)",
+          "Sensitivity 0.60-0.97",
+          "Every 3 days",
+          "None"
+        ],
+        [
+          "Biological release",
+          10,
+          "35%",
+          "72% by day 7",
+          5,
+          "None"
+        ],
+        [
+          "Chemical, first use",
+          14,
+          "90%",
+          "90% immediately",
+          5.6,
+          "R rises to 0.12"
+        ],
+        [
+          "Chemical, fourth use same mode",
+          14,
+          "63%",
+          "63% immediately",
+          5.6,
+          "R rises to 0.40"
+        ]
+      ],
+      "source": "Author's illustrative scenario model; parameters stated in the Method section."
+    },
+    {
+      "caption": "Management strategies compared on the same farm and season (potential gross 5,760 coins)",
+      "rows": [
+        [
+          "Strategy",
+          "Crop loss",
+          "Harvest value (coins)",
+          "Management cost (coins)",
+          "Net return (coins)",
+          "Plots affected",
+          "Ending resistance"
+        ],
+        [
+          "No control",
+          "31%",
+          3974,
+          0,
+          3974,
+          19.2,
+          0
+        ],
+        [
+          "Calendar spraying",
+          "5%",
+          5472,
+          1344,
+          4128,
+          6.1,
+          0.4
+        ],
+        [
+          "Reactive chemical",
+          "11%",
+          5126,
+          441.2,
+          4685,
+          10.4,
+          0.23
+        ],
+        [
+          "Biological control",
+          "14%",
+          4954,
+          369.2,
+          4584,
+          11.8,
+          0
+        ],
+        [
+          "Full IPM",
+          "8%",
+          5299,
+          505.2,
+          4794,
+          8.7,
+          0.07
+        ]
+      ],
+      "source": "Author's illustrative scenario model; parameters stated in the Method section."
+    }
+  ],
+  "title": "Pest outbreaks and integrated pest management in farming simulation games: spread, scouting, thresholds and resistance"
+}

@@ -1,0 +1,339 @@
+{
+  "abstract": "Objective: This article treats combine header loss, grain moisture, threshing and separation settings, and harvest timing as one connected system in farming game design. Method: A Monte Carlo simulation modelled wheat fields with a mean potential yield of 8.0 tonnes per hectare. Four policies were compared over 20,000 fields each with a fixed seed. The policies were fixed default settings, moisture-aware timing only, tuned threshing and separation settings, and tuned settings with loss-monitor feedback. Moisture, header loss, unthreshed grain, separation loss, shattering, kernel damage and moisture dockage were calculated for every field. Result: Saleable grain rose from 7.10 tonnes per hectare under fixed defaults to 7.29 with timing alone, 7.33 with tuned settings and 7.38 with loss-monitor feedback. Total field loss fell from 4.57 percent to 1.68 percent. Waiting for drier grain helped until shattering erased the gain after about five days. Conclusion: Farming games should show where grain is lost, not only how much remains. Visible header loss, a moisture readout, adjustable threshing and separation settings, and a clear harvest window turn harvesting into diagnosis rather than driving in straight lines.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Combine header loss, grain moisture and threshing settings in farming games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the harvest-loss simulation, analysed player policies and sensitivity sweeps, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Farming game mechanics are discussed through general design patterns, published research and the author's simulation.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Moisture by harvest day: M = 18.5 - 0.9 * d + e, where M is grain moisture in percent wet basis, d is days from the reference date and e is field noise with standard deviation 0.7 points. Moisture was clipped between 11 and 24 percent. Day zero therefore averaged 18.5 percent, and day five averaged 14.0 percent.",
+    "Shattering loss: S = 0.4 * max(0, d - 1)^1.5, in percent of potential yield. Shattering was zero through day one, 0.40 percent on day two, 1.13 percent on day three and 4.47 percent on day six. Delay is cheap inside the window and expensive beyond it.",
+    "Header loss: H = h0 + kh * max(0, M - 16), in percent. Default settings used h0 = 1.8 and kh = 0.12. Tuned settings used h0 = 0.9 and kh = 0.06. Feedback used h0 = 0.7 and kh = 0.05. At twenty percent moisture, default header loss was 2.28 percent before noise.",
+    "Unthreshed and separation loss: U = u0 + ku * max(0, M - 17) and P = p0 + kp * max(0, M - 16), both in percent. Defaults used u0 = 0.5, ku = 0.25, p0 = 0.9 and kp = 0.18. Tuned settings roughly halved each term, and feedback reduced them further.",
+    "Moisture dockage and damage discount: D = 1.3 * max(0, M - 14) percent of value, and damage discount = 0.6 * K, where K is damaged kernels in percent. At eighteen percent moisture, dockage alone removed 5.2 percent of value. Dry grain avoided dockage but raised damage under aggressive settings.",
+    "Saleable grain: Y = Y0 * (1 - (H + U + P + S)/100) * (1 - D/100) * (1 - 0.6*K/100), where Y0 is potential yield in tonnes per hectare. With Y0 = 8.0, tuned settings at fourteen percent moisture gave Y = 7.84 tonnes per hectare in the deterministic sweep."
+  ],
+  "keywords": [
+    "farming games",
+    "combine header loss",
+    "grain moisture",
+    "threshing settings",
+    "separation loss",
+    "harvest timing"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T16:10:00Z",
+  "references": [
+    {
+      "authors": "Savary, S.; Willocquet, L.; Pethybridge, S. J.; Esker, P.; McRoberts, N.; Nelson, A.",
+      "database": "nature",
+      "source": "Nature Ecology & Evolution",
+      "source_site": "nature.com",
+      "title": "The global burden of pathogens and pests on major food crops",
+      "url": "https://doi.org/10.1038/s41559-018-0793-y",
+      "year": 2019
+    },
+    {
+      "authors": "Gustavsson, J.; Cederberg, C.; Sonesson, U.; van Otterdijk, R.; Meybeck, A.",
+      "database": "fao",
+      "source": "Food and Agriculture Organization of the United Nations",
+      "source_site": "fao.org",
+      "title": "Global food losses and food waste: extent, causes and prevention",
+      "url": "https://www.fao.org/4/mb060e/mb060e00.htm",
+      "year": 2011
+    },
+    {
+      "authors": "Godfray, H. C. J.; Beddington, J. R.; Crute, I. R.; Haddad, L.; Lawrence, D.; Muir, J. F.; Pretty, J.; Robinson, S.; Thomas, S. M.; Toulmin, C.",
+      "database": "science",
+      "source": "Science",
+      "source_site": "science.org",
+      "title": "Food security: the challenge of feeding 9 billion people",
+      "url": "https://doi.org/10.1126/science.1185385",
+      "year": 2010
+    },
+    {
+      "authors": "Oerke, E.-C.",
+      "database": "cambridge university press",
+      "source": "Journal of Agricultural Science",
+      "source_site": "cambridge.org",
+      "title": "Crop losses to pests",
+      "url": "https://doi.org/10.1017/S0021859605005708",
+      "year": 2006
+    },
+    {
+      "authors": "Foley, J. A.; Ramankutty, N.; Brauman, K. A.; Cassidy, E. S.; Gerber, J. S.; Johnston, M.; Mueller, N. D.; O'Connell, C.; Ray, D. K.; West, P. C.; Balzer, C.; Bennett, E. M.; Carpenter, S. R.; Hill, J.; Monfreda, C.; Polasky, S.; Rockström, J.; Sheehan, J.; Siebert, S.; Tilman, D.; Zaks, D. P. M.",
+      "database": "nature",
+      "source": "Nature",
+      "source_site": "nature.com",
+      "title": "Solutions for a cultivated planet",
+      "url": "https://doi.org/10.1038/nature10452",
+      "year": 2011
+    },
+    {
+      "authors": "Tilman, D.; Cassman, K. G.; Matson, P. A.; Naylor, R.; Polasky, S.",
+      "database": "nature",
+      "source": "Nature",
+      "source_site": "nature.com",
+      "title": "Agricultural sustainability and intensive production practices",
+      "url": "https://doi.org/10.1038/nature01014",
+      "year": 2002
+    },
+    {
+      "authors": "Pretty, J.",
+      "database": "royal society",
+      "source": "Philosophical Transactions of the Royal Society B",
+      "source_site": "royalsocietypublishing.org",
+      "title": "Agricultural sustainability: concepts, principles and evidence",
+      "url": "https://doi.org/10.1098/rstb.2007.2163",
+      "year": 2008
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "taylor francis",
+      "source": "CRC Press",
+      "source_site": "routledge.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "url": "https://mitpress.mit.edu/9780262516518/half-real/",
+      "year": 2005
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A Formal Approach to Game Design and Game Research",
+      "url": "https://aaai.org/papers/04-04-004-mda-a-formal-approach-to-game-design-and-game-research/",
+      "year": 2004
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-031-83347-2",
+      "year": 2025
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Most farming games reward the player for covering ground. The combine crosses the field, the tank fills, and the remaining stubble looks tidy. What the player rarely sees is the grain left behind the machine. In real agriculture, losses before and during harvest are a large part of the gap between biological yield and food that reaches storage [1]. Global assessments likewise separate production from what survives handling, storage and distribution [2]. A game that hides harvest loss therefore teaches a false lesson. It suggests that yield is decided only by seed, fertiliser and weather.\n\nThis article asks a narrower design question. How should combine header loss, grain moisture, threshing and separation settings, and harvest timing interact in a farming game? The question matters because these variables pull against one another. Wet grain is tough to thresh and expensive to dry. Dry grain threshes easily but shatters at the header and cracks under aggressive settings. Waiting improves moisture while raising the risk of lodging and pre-harvest shedding. Driving faster finishes before rain, yet overloads separation. No single setting is best for every field.\n\nThe problem is visible in many commercial farming games. Harvesting often becomes a test of steering, turning and emptying the tank on time. Crop condition may change colour on a fixed calendar. Moisture, if shown at all, is a number without consequences. Rotor speed, concave clearance, sieve opening and fan speed are absent or cosmetic. The player cannot lose grain through a badly matched header because the game never models that loss. Skill then means route efficiency, not machine judgement.\n\nThat simplification wastes a strong game loop. A combine is already a diagnostic instrument. Loss monitors sense grain striking pads behind the sieves. Operators stop, count kernels on the ground, and compare areas ahead of and behind the header. They adjust reel speed, cutterbar height, rotor speed and airflow in small steps. Each adjustment trades one loss against another. This is exactly the kind of readable trade-off that games handle well. The player observes a symptom, forms a hypothesis, changes one setting and checks the result.\n\nThe research gap is specific. Food security research explains why yield gaps and losses matter at scale [3]. Game design research explains rules, feedback and meaningful choice in general terms. Neither tradition, on its own, specifies how header loss should respond to moisture inside a playable system. Designers need magnitudes, not only metaphors. They need to know whether timing or settings should matter more. They also need feedback that a non-specialist player can read at a glance. This article supplies those magnitudes through a transparent simulation.\n\nThe contribution is a novel, playable framework rather than a claim about real machinery. The framework separates four loss channels: header, threshing, separation and shattering. It adds kernel damage and moisture dockage as quality penalties. It then compares four player policies, from fixed defaults to loss-monitor feedback. The result is a tuning table that a designer can adapt. More importantly, it shows which information the interface must reveal. A loss that cannot be seen cannot be learned. A setting without a visible cost is only decoration.\n\nThree findings guide the argument. First, settings mattered more than timing alone in the simulation. Second, timing still set a hard boundary, because shattering eventually overtook the benefit of drier grain. Third, feedback added a further gain by catching field variation that no preset could anticipate. These findings support a harvest loop built around inspection. The player should scout moisture, set the machine, watch loss indicators, and stop to check the ground. That loop is slower than pure driving, but it is also more distinctive. It makes the combine feel like a machine rather than a vacuum cleaner.\n\nThe article proceeds as follows. The theoretical background connects crop loss, moisture and game feedback. The method states every parameter, equation and random seed. The development section reports policy results and sensitivity sweeps. It also translates the numbers into interface and difficulty recommendations. The conclusion returns to the central claim. Harvesting becomes interesting when the game shows where grain goes, why it was lost, and what the player can change next.\n\nA concrete scene shows the intended experience. The player enters a ripe wheat field after two dry afternoons. The moisture readout shows fifteen percent and falling. Behind the header, a faint trail of kernels marks each pass. The loss monitor separates that trail from rear separation loss. Slowing the reel and raising ground speed slightly cuts the trail. The tank fills a little faster, and the field report credits saved grain. Nothing about the scene needs a cutscene or a lecture. The machine, the crop and the numbers tell the story.\n\nScope discipline keeps the argument testable. This article does not model crop prices, storage contracts or season boundaries. Those systems decide what harvested grain is worth and where it goes. The present system decides how much grain survives the harvest pass itself. Keeping the boundary clear lets each system be tuned honestly. It also prevents a common design error. When every system affects every number, no decision can be read. A narrow model with visible causes beats a broad model with mysterious outcomes."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Yield is not a single number. Plant pathologists distinguish potential yield, attainable yield and actual yield, with pests and disease opening gaps between them [1]. Harvest adds another gap after the crop has already survived the season. Grain can shed before the header arrives. It can be knocked down by the reel or missed by the cutterbar. It can pass through the machine unthreshed, or be carried out with straw and chaff. Each channel has a different cause, so each deserves a different player response.\n\nLoss accounting makes that distinction operational. Global food loss studies follow commodities through production, handling, storage, processing and consumption [2]. The same accounting habit can structure a game. Instead of one unexplained harvest percentage, the interface can report four small percentages. Header loss points to reel, ground speed or cutterbar height. Unthreshed heads point to rotor speed and concave clearance. Separation loss points to sieve load, fan speed and feed rate. Shattering points to timing. Diagnosis begins when losses have addresses.\n\nMoisture is the master variable behind several channels. Grain moisture, usually expressed on a wet basis, falls as the crop ripens and dries in the field. Wet kernels are pliable and resist threshing. Wet straw is tough, feeds unevenly and burdens separation. Very dry kernels are brittle and crack under impact. Dry heads also shed seed when struck. Moisture therefore has an optimum band, not a simple lower-is-better rule. A game should model that band and let weather move fields through it at different speeds.\n\nOerke's review of crop losses underlines how large avoidable losses can be across production systems [4]. The exact percentages vary by crop, region and practice. That variation is itself a design lesson. A fixed harvest penalty cannot represent a wet clay field and a dry sandy field on the same afternoon. Field-level moisture, yield potential and lodging risk should vary. The player then reads each field before committing the machine. Uniform fields make presets optimal. Variable fields make judgement valuable.\n\nThe wider stakes are well documented. Foley and colleagues argue that meeting food demand requires closing yield gaps while reducing environmental harm [5]. Tilman and colleagues similarly link agricultural expansion, intensification and sustainability trade-offs [6]. Pretty reviews how sustainable intensification can raise production without simply expanding farmland [7]. A farming game need not lecture about these stakes. It can embody them in small decisions. Saving grain already grown is a satisfying form of intensification. The player gains output without buying more land or inputs.\n\nGame design theory explains why visible loss creates engagement. Schell treats feedback, balance and player experience as linked design lenses [8]. A loss monitor is feedback with a short delay and a clear cause. Salen and Zimmerman describe meaningful play as action connected to discernible, integrated outcomes [9]. Changing concave clearance is meaningful only if unthreshed heads visibly fall or damage visibly rises. Juul's account of games as rule systems with valued outcomes also applies [10]. Grain saved is a valued outcome the player can pursue through rules they can learn.\n\nThe mechanics-dynamics-aesthetics framework clarifies the layers involved [11]. Mechanics are the settings: reel speed, rotor speed, concave gap, sieve opening and fan speed. Dynamics emerge when those settings meet moisture, feed rate and timing. Aesthetics are the feelings produced: care, mastery, urgency or frustration. A designer who only adds sliders has added mechanics without dynamics. The sliders must interact, saturate and sometimes conflict. Otherwise the optimal position is found once and never revisited.\n\nArtificial intelligence research offers a useful modelling attitude. Yannakakis and Togelius present games as systems that can be simulated, searched and evaluated [12]. A harvest model can be treated the same way. Designers can sweep moisture and settings before shipping a tuning table. They can check that no policy dominates everywhere. They can also generate tutorial fields with known faults. One field is too wet, another is lodged, another is over-dry. Each field teaches one diagnostic move. Simulation thus supports both balance and teaching.\n\nHeader loss deserves separate treatment because it happens before threshing begins. The reel should guide stems into the cutterbar without beating ripe heads. Excess reel speed shatters dry grain. Insufficient reel action lets lodged crop fall forward. Ground speed changes how much material arrives per second. Cutterbar height trades missed low heads against soil and stones. In game terms, header loss should respond to speed and crop condition together. A player who races a dry, lodged field should see kernels scattered behind the header.\n\nThreshing and separation are often confused, but they fail differently. Threshing detaches grain from the head or cob. Separation then lets detached grain fall through sieves while straw and chaff leave at the rear. Aggressive threshing reduces unthreshed loss but raises kernel damage. Tight sieves keep grain in, yet overload and carry grain out with residue. Strong fan airflow cleans the sample but can blow light grain away. These are classic coupled controls. The interface should show unthreshed heads, damaged kernels and rear loss as separate signals.\n\nHarvest timing binds the machine settings to the calendar. Starting early means wetter grain, higher drying cost and tougher threshing. Starting late means drier grain but more shattering, lodging and weather exposure. Rain can stop work and rewet standing crop. A good game makes the harvest window visible without making it exact. Moisture forecasts, dew that burns off by midday, and storm warnings all create timing decisions. The player chooses between harvesting now at a penalty and gambling on tomorrow.\n\nDifficulty should come from information and coupling, not hidden randomness. A beginner mode can name the dominant loss and suggest one adjustment. A standard mode can show loss channels without advice. An expert mode can require ground counts and sample inspection. The underlying model stays the same across modes. Only the quality of feedback changes. That structure respects both accessibility and mastery. It also mirrors real operator skill, which is largely trained observation. The simulation below tests whether these ideas produce sensible magnitudes.\n\nOperator knowledge is partly tacit, which games can externalise kindly. Experienced drivers listen for changes in engine load and straw flow. They watch the residue pattern and the dust behind the sieves. They know that a setting that suited the morning may fail after dew. A game can translate those cues into icons, sounds and sample trays. The translation should preserve uncertainty without hiding causality. Loss estimates can wobble, yet respond clearly when settings change. That balance mirrors the diagnostic stance described by Savary and colleagues for crop health [1]. Observation first, intervention second, verification third.\n\nThe same stance appears in food-loss accounting at larger scales [2]. Losses are located in a chain before they are reduced. A farming game can adopt that chain at field scale. Header, threshing, separation and shattering are links in a short chain. Each link has an owner, a control and a signal. When the player improves one link, the next weakest link becomes visible. Progression then feels like tightening a system, not grinding a meter. New machines can widen adjustment ranges rather than erase the chain."
+    },
+    {
+      "title": "Method",
+      "text": "The method is a Monte Carlo simulation written for this article. It models wheat fields harvested by a single combine. Mean potential yield was 8.0 tonnes per hectare, with a standard deviation of 0.6. Potential yield means grain present before harvest losses. Each policy was evaluated over 20,000 simulated fields. The random seed was fixed at 20261225 for reproducibility. The same seed sequence structure was used for every policy. Results are reported as saleable grain equivalent at fourteen percent moisture.\n\nFour player policies were compared. Policy A used fixed default settings on a fixed calendar. Policy B waited for drier grain but kept default settings. Policy C tuned header, threshing and separation settings to moisture. Policy D added loss-monitor feedback, adjusting during the field. The policies represent levels of player engagement. Policy A is driving only. Policy B is timing awareness. Policy C is machine setup. Policy D is continuous diagnosis. The comparison isolates what each layer of attention buys.\n\nMoisture depended on harvest day relative to a reference date. Reference moisture was 18.5 percent on day zero. Moisture fell by 0.9 percentage points per day of delay. Field noise added a standard deviation of 0.7 points. Moisture was clipped between eleven and twenty-four percent. Policy A harvested between two days early and one day late. Policy B harvested between day zero and day two. Policies C and D harvested between one day early and day one. Timing distributions were deliberately narrow, so settings could be compared fairly.\n\nShattering loss grew after day one. It was modelled as 0.4 times the square of excess days raised to the power of one point five, in percent. In plain terms, delay was cheap at first and expensive later. Small random noise was added and negative values were clipped. This term represents shedding, lodging and weather damage combined. It is the cost that eventually punishes waiting. Without it, the optimal strategy would always be to wait for the driest day. With it, the harvest window has a real far edge.\n\nHeader loss depended on policy and moisture above sixteen percent. Default header loss started at 1.8 percent. It rose by 0.12 points for each moisture point above sixteen. Timing-only play reduced the base to 1.6 percent. Tuned settings reduced it to 0.9 percent. Loss-monitor feedback reduced it further to 0.7 percent. Random variation reflected lodged patches and uneven ground. These values encode reel speed, cutterbar height and ground speed choices. They are design parameters, not measurements from a specific machine.\n\nThreshing loss was represented as unthreshed grain. Under default settings it started at 0.5 percent. It rose by 0.25 points per moisture point above seventeen. Tuned settings lowered the base to 0.25 percent and the slope to 0.10. Feedback lowered them to 0.18 percent and 0.07. Separation loss followed a similar pattern. Defaults started at 0.9 percent and rose with wet material. Tuned and feedback policies lowered both base and slope. Kernel damage rose when grain was very dry or settings were aggressive.\n\nQuality penalties were applied after field losses. Moisture dockage was 1.3 percent of value for each moisture point above fourteen. This combines shrink to standard moisture with a drying charge. Kernel damage caused a value discount of 0.6 percent per damage point. Saleable grain equalled harvested grain after dockage and damage discounts. The model therefore rewards grain that is both recovered and saleable. A policy that saves wet, cracked grain gains less than the tank volume suggests. That distinction is central to the design argument.\n\nTwo deterministic sensitivity sweeps complemented the Monte Carlo runs. The first varied moisture from twelve to twenty-two percent. It compared default and tuned settings at a fixed potential yield. The second varied harvest day from four days early to six days late. It used tuned settings throughout. These sweeps isolate single variables without field noise. They answer two designer questions directly. How much does moisture hurt under each setup? When does waiting stop paying? Tables report the sweep values so designers can reuse them.\n\nThe model has deliberate limits. It does not simulate soil compaction, fuel use, labour or machine breakdowns. It does not price grain, because prices belong to market systems outside this article. It treats one crop and one machine class. Weather appears only through moisture and shattering. These limits keep the causal chain readable. A shipped game could add layers, but each layer should preserve visible cause and effect. The equations section states the core relationships in compact form.\n\nRandom draws were independent across fields within each policy. Potential yield, moisture noise and loss noise used normal distributions. Loss components were clipped at small positive minima. This prevented impossible negative losses in unusually favourable fields. Policy means were compared without formal significance testing. With 20,000 fields per policy, sampling error on mean saleable grain was only a few thousandths of a tonne. The reported differences between policies are far larger than that error. Rounding to two decimals therefore does not hide the ordering. Designers reusing the model should keep the same reporting discipline.\n\nParameter choices were set before inspecting policy rankings. Bases and slopes were chosen to reflect the qualitative behaviour described in the background. Wet material raises header, threshing and separation losses. Dry grain raises damage. Delay raises shattering after a grace period. Feedback improves every channel modestly rather than one channel dramatically. These choices encode design hypotheses, not field measurements. A designer with crop-specific data should replace the parameters. The equations and policy structure can remain unchanged.\n\nThe procedure followed four steps with explicit criteria. First, the sample of 20,000 fields per policy was generated from the stated distributions. Second, each policy was applied to its timing window without changing other data. Third, loss channels and quality penalties were recorded for every field. Fourth, analysis compared policy means and deterministic sweeps. The protocol follows the simulation-and-evaluation stance for game systems described earlier [12]. Selection of policies favoured interpretable levels of player attention. Exclusion of prices and storage kept the comparison focused on harvest mechanics."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The headline result is that attention pays in layers. Fixed defaults produced 7.10 tonnes per hectare of saleable grain. Timing awareness alone raised output to 7.29 tonnes. Tuned settings reached 7.33 tonnes. Loss-monitor feedback reached 7.38 tonnes. The total gain from defaults to feedback was about 0.28 tonnes per hectare. On a hundred-hectare farm, that equals roughly twenty-eight tonnes of grain. In game currency, such a gain can fund an upgrade without expanding land. The reward is large enough to notice and small enough to remain believable.\n\nTotal field loss explains most of the difference. Defaults lost 4.57 percent of potential yield in the field. Timing alone reduced loss to 3.78 percent. Tuned settings reduced it to 2.23 percent. Feedback reduced it to 1.68 percent. Header, threshing and separation improvements therefore mattered more than calendar choice alone. This ordering has a direct interface implication. A game that only models moisture timing teaches half the skill. Settings must be adjustable, and their effects must be visible during the pass, not only in an end-of-field report.\n\nMoisture dockage tells the complementary story. Timing-only play had the lowest average dockage, at 4.69 percent. Tuned and feedback policies accepted dockage near 5.86 percent. They harvested slightly wetter grain but recovered much more of it. Defaults suffered both high field loss and 6.32 percent dockage. The lesson is that dryness is not the goal. Saleable grain is the goal. A player who waits for perfect moisture may watch grain shatter while saving drying cost. The interface should therefore display expected saleable yield, not moisture alone.\n\nKernel damage separated careful operators from aggressive ones. Default and timing-only policies damaged about 1.2 percent of kernels. Tuned settings halved damage to 0.60 percent. Feedback reduced it to 0.45 percent. Damage matters because it converts recovered grain into discounted grain. It also creates a reason not to maximise rotor speed. In interface terms, a cracked-kernel sample is an excellent feedback object. The player can inspect the tank sample after changing settings. That small ritual teaches restraint better than a warning popup.\n\nThe moisture sweep shows why settings flatten risk. At fourteen percent moisture, tuned settings produced 7.84 tonnes against 7.69 for defaults. At twenty percent, tuned settings produced 7.16 tonnes against 6.94. At twenty-two percent, the gap remained about 0.26 tonnes. Wet conditions hurt both policies through dockage and tougher threshing. Tuning did not repeal physics, but it reduced the penalty. For game balance, this is the right shape. Skill should cushion bad conditions without making conditions irrelevant. Weather must still be respected.\n\nThe dry end of the sweep is equally instructive. At twelve percent moisture, defaults produced 7.66 tonnes and tuned settings 7.83 tonnes. No dockage applied, yet damage rose under aggressive defaults. Over-dry grain is therefore not a free reward. It shatters at the header and cracks in the rotor. A game that only penalises wet grain pushes players to wait too long. Modelling dry-side damage creates a genuine optimum band. The player aims for a window, not an extreme. That window can shift by crop, which adds variety across seasons.\n\nThe timing sweep locates that window. With tuned settings, harvesting four days early yielded 6.91 tonnes. Day zero yielded 7.34 tonnes. Day two yielded 7.53 tonnes despite 0.40 percent shattering. Output peaked near day five at about 7.59 tonnes. By day six it fell to 7.48 tonnes as shattering reached 4.47 percent. The curve rises, flattens and then falls. That shape is ideal for play. Early harvest is clearly costly, the middle is forgiving, and late harvest becomes a gamble. Forecasts can warn without removing judgement.\n\nThese magnitudes suggest a three-layer interface. The first layer is a moisture and readiness readout per field. It should show moisture, trend and shattering risk together. The second layer is machine setup before entering the field. Reel speed, rotor speed, concave clearance, sieve opening and fan speed belong here. The third layer is live loss feedback during the pass. Header, threshing and separation losses need separate indicators. A single total-loss bar hides the diagnosis. Separate bars turn adjustment into a readable experiment.\n\nFeedback design should respect attention limits. A driver cannot watch five gauges and steer perfectly. The game can slow time during adjustment, or allow an assistant to hold the line. Loss indicators can use colour, position and sound together. A rising rattle behind the sieves can signal separation overload. Visible kernels on the ground can signal header loss. Unthreshed heads in the residue can signal gentle threshing. Multimodal cues let skilled players react without reading numbers. Numbers remain available when the player stops to inspect.\n\nTutorials should teach one fault at a time. The first field can be slightly wet, teaching moisture and dockage. The second can be lodged, teaching reel and cutterbar choices. The third can be over-dry, teaching damage and shattering. Only later should faults combine. This progression follows the meaningful-play principle that outcomes must be discernible [9]. It also follows Schell's emphasis on feedback that players can interpret [8]. A combined fault before basic diagnosis is learned feels unfair. The same fault later feels like a fair test.\n\nEconomy tuning must protect the value of saved grain. If grain prices are trivial, careful harvesting feels pointless. If prices are huge, one perfect field breaks progression. The simulated gain of 0.28 tonnes per hectare is a useful scale. Designers can price that gain against fuel, time and upgrade costs. Slower, careful harvesting should cost time and perhaps labour. Faster harvesting should save the day but lose grain. That trade-off keeps both strategies viable. Speed is a legitimate choice when rain is coming. The game should honour urgency without making care obsolete.\n\nMultiplayer and leaderboard design can use the same channels. Players could compare loss percentages rather than raw yield alone. A low-loss harvest on a wet field is a distinct achievement. Seasonal challenges could fix moisture and machine class. Ghost replays could show where a rival adjusted settings. These features reward observation, not only hours played. They also make the simulation legible to spectators. A viewer who sees header loss spike understands the mistake immediately. Spectator legibility is a strong test of feedback quality.\n\nSeveral failure modes should be avoided. Hidden random loss with no cause teaches helplessness. Perfect presets that work everywhere teach menu copying. Settings with monotonic effects teach extremes. Dockage without a moisture forecast teaches resentment. The model avoids these traps through coupled, band-shaped responses. Every control helps one channel and risks another. Every field differs enough to require a glance. Every loss has a named cause. Those three properties should survive any art style or platform. They are the framework, independent of the wheat parameters used here.\n\nLimitations remain clear. Real combines vary by crop, header type and operator experience. Moisture dynamics depend on humidity, dew and canopy structure. Prices, contracts and storage would change optimal timing. This article deliberately excludes market and storage systems. Its claim is narrower and stronger for it. Within the harvest pass itself, visible loss channels and coupled settings create better decisions. Designers can extend the model crop by crop. Maize, rice and oilseed rape would change parameters, not the diagnostic structure. The structure is the contribution.\n\nGround-count mechanics deserve explicit design attention. When the player stops and inspects, the game can show kernels per square metre. Counts ahead of the header estimate pre-harvest shattering. Counts behind the header add header loss. Counts behind the whole machine add threshing and separation loss. Subtracting the counts isolates each channel with simple arithmetic. This is a satisfying minigame because it uses real diagnostic logic. It also slows play at chosen moments rather than constantly. Inspection becomes a decision, especially when weather threatens. Skilled players inspect early, adjust once, and then drive with confidence.\n\nMachine upgrades should expand control, not delete the problem. A wider header covers ground faster but raises feed-rate pressure. A better loss monitor reduces estimate noise and separates channels sooner. Automated reel control holds a chosen loss target within limits. Each upgrade changes the player's job rather than removing it. That principle protects late-game harvesting from becoming a solved chore. It also gives progression a clear fantasy. The player grows from driver to operator to systems manager. The crop keeps asking questions at every level.\n\nCrop variety can refresh the same framework across a season. Oilseed rape shatters readily and rewards gentle headers. Maize shifts attention to ear loss and kernel damage. Rice adds wet fields and tough straw. Sunflower heads punish careless reel contact. Each crop needs its own moisture band and loss sensitivities. The interface, however, can stay stable. Players transfer diagnostic habits while learning new parameters. That transfer is a hallmark of good simulation design [12]. It rewards understanding over memorised slider positions.\n\nAccessibility options can widen the audience without flattening the system. Colour-blind-safe loss indicators should pair colour with position and labels. Audio cues should have visual equivalents. Adjustment sliders should show the expected direction of each loss channel. An optional advisor can explain the dominant loss in plain language. None of these aids removes the trade-off itself. They remove barriers to perceiving it. That distinction keeps difficulty honest. The challenge stays in judgement, where it belongs, rather than in decoding the interface."
+    },
+    {
+      "title": "Conclusion",
+      "text": "This article set out to treat combine header loss, grain moisture, threshing and separation settings, and harvest timing as one system. The simulation showed that each layer of attention added saleable grain. Fixed defaults produced 7.10 tonnes per hectare. Timing awareness raised output to 7.29 tonnes. Tuned settings reached 7.33 tonnes, and loss-monitor feedback reached 7.38 tonnes. Total field loss fell from 4.57 percent to 1.68 percent. The numbers support the abstract's central claim. Harvesting should be diagnosis, not only driving.\n\nThe moisture results refine that claim. Waiting for drier grain reduced dockage, but shattering eventually erased the gain. Output peaked near five days after the reference date and fell by day six. Over-dry grain also cracked under aggressive settings. The design target is therefore a harvest window, not maximum dryness. Interfaces should show moisture, trend and shattering risk together. Players need to see both edges of the window. A forecast that only rewards waiting will mislead them.\n\nThe settings results carry the main design lesson. Header, threshing and separation losses respond to different controls. They must be reported separately if players are to learn. A single loss percentage hides the cause and blocks experimentation. Separate indicators, ground counts and tank samples make outcomes discernible. That discernibility is what turns sliders into meaningful play. It also turns a combine into a machine with character. Mastery becomes visible in saved grain.\n\nFarming games already simulate seasons, soil and markets in detail. The harvest pass deserves the same respect. Grain lost behind the combine was grown with the same seed, fuel and labour as grain in the tank. Saving it is satisfying, sustainable and strategically distinct. Designers should show where grain is lost, why it was lost, and what can change next. With visible header loss, a moisture readout, adjustable threshing and separation settings, and a clear harvest window, harvesting becomes the diagnostic heart of the farming game.\n\nFuture work could test the framework with players rather than parameters. A prototype could measure whether separate loss bars change adjustment behaviour. It could compare numeric gauges against ground counts and sound cues. It could also test how much uncertainty players tolerate before distrusting feedback. Those questions matter because a correct model can still fail as an interface. The present simulation establishes that the magnitudes are worth teaching. Player research would establish how best to teach them. Both steps are needed before the framework becomes a shipped feature.\n\nThe broader point extends beyond one machine. Farming games are at their best when care is mechanically visible. Soil care, animal care and machine care all follow the same pattern. The player observes a condition, acts with a trade-off, and sees the result. Harvest loss fits that pattern perfectly. It is measurable, adjustable and emotionally legible. Grain on the ground is effort already spent and value almost lost. Saving it feels earned in a way that a larger tank never will.\n\nFor designers, the practical checklist is short. Model header loss, threshing loss, separation loss and shattering separately. Let grain moisture move every channel, with an optimum band rather than a dry extreme. Make threshing and separation settings coupled, so aggression costs damage. Show loss-monitor feedback during the pass, not only after it. Price saved grain so that care competes fairly with speed. Then test whether players adjust, inspect and improve. If they do, the harvest has become a game within the game."
+    }
+  ],
+  "slug": "combine-header-loss-grain-moisture-threshing-settings-harvest-farming-game-design",
+  "tables": [
+    {
+      "caption": "Saleable grain, field loss, moisture dockage and kernel damage by player policy (20,000 simulated fields each, seed 20261225)",
+      "rows": [
+        [
+          "Policy",
+          "Saleable grain (t/ha)",
+          "Field loss (%)",
+          "Moisture dockage (%)",
+          "Kernel damage (%)"
+        ],
+        [
+          "Fixed default settings",
+          7.1,
+          4.57,
+          6.32,
+          1.24
+        ],
+        [
+          "Moisture-aware timing only",
+          7.29,
+          3.78,
+          4.69,
+          1.2
+        ],
+        [
+          "Tuned threshing and separation settings",
+          7.33,
+          2.23,
+          5.88,
+          0.6
+        ],
+        [
+          "Tuned settings with loss-monitor feedback",
+          7.38,
+          1.68,
+          5.86,
+          0.45
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Deterministic moisture sweep at 8.0 t/ha potential yield: total field loss and saleable grain under default and tuned settings",
+      "rows": [
+        [
+          "Grain moisture (%)",
+          "Default loss (%)",
+          "Tuned loss (%)",
+          "Moisture dockage (%)",
+          "Default saleable (t/ha)",
+          "Tuned saleable (t/ha)"
+        ],
+        [
+          12,
+          3.2,
+          1.65,
+          0,
+          7.66,
+          7.83
+        ],
+        [
+          14,
+          3.2,
+          1.65,
+          0,
+          7.69,
+          7.84
+        ],
+        [
+          16,
+          3.2,
+          1.65,
+          2.6,
+          7.49,
+          7.64
+        ],
+        [
+          18,
+          4.05,
+          2.05,
+          5.2,
+          7.22,
+          7.4
+        ],
+        [
+          20,
+          5.15,
+          2.55,
+          7.8,
+          6.94,
+          7.16
+        ],
+        [
+          22,
+          6.25,
+          3.05,
+          10.4,
+          6.66,
+          6.92
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Harvest timing sweep with tuned settings: moisture, shattering loss, total field loss and saleable grain by day from reference date",
+      "rows": [
+        [
+          "Harvest day",
+          "Moisture (%)",
+          "Shattering (%)",
+          "Total loss (%)",
+          "Saleable grain (t/ha)"
+        ],
+        [
+          -4,
+          22.1,
+          0,
+          3.08,
+          6.91
+        ],
+        [
+          -2,
+          20.3,
+          0,
+          2.62,
+          7.13
+        ],
+        [
+          0,
+          18.5,
+          0,
+          2.18,
+          7.34
+        ],
+        [
+          2,
+          16.7,
+          0.4,
+          2.15,
+          7.53
+        ],
+        [
+          4,
+          14.9,
+          2.08,
+          3.73,
+          7.58
+        ],
+        [
+          5,
+          14,
+          3.2,
+          4.85,
+          7.59
+        ],
+        [
+          6,
+          13.1,
+          4.47,
+          6.12,
+          7.48
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    }
+  ],
+  "title": "Losing grain behind the combine: header loss, grain moisture, threshing and separation settings, and harvest timing in farming game design"
+}

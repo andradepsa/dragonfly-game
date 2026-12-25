@@ -1,0 +1,310 @@
+{
+  "abstract": "Objective: This article examines how a brewery management game should model malt and hop supply, where forward contracts, harvest variability, safety stock and variety substitution interact before a single batch is brewed. Method: An original Monte Carlo simulation with fixed seed 20261225 compared five procurement policies over 5,000 simulated brewery-years. Annual malt need was normalised to 1,200 tonnes and hop need to 18 tonnes at nominal alpha-acid content. Correlated harvest shocks moved malt availability, hop availability, alpha content, spot prices and demand. Result: Spot-only buying cost 1,229.0 thousand currency units per year on average. It lost 7.93 percent of planned production and faced a severe shortage in 35.5 percent of years. Forward contracting for 80 percent of need, with four weeks of safety stock, cut average cost to 1,050.7 thousand and lost production to 0.81 percent. A cheaper policy combined 50 percent forward cover, eight weeks of safety stock and permitted substitution. It cost 996.8 thousand, lost 0.27 percent of production, but raised the quality-deviation index to 3.76. Diversified contracts with options and substitution cost 1,071.0 thousand and almost eliminated lost production. Overcontracting fixed varieties cost 1,206.6 thousand and wasted 5.63 percent of contracted volume. Conclusion: Games should price contracts as insurance, make safety stock perishable, and let substitution protect volume at a visible quality cost.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Malt and hop contracting, harvest variability and inventory in brewery management games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the procurement-policy simulation, analysed the five policies and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given.",
+    "ethics": "No human participants, animals or personal data were involved in this study.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Harvest availability: A_malt = clamp(1 + 0.14 S_malt, 0.55, 1.25) and A_hop = clamp(1 + 0.22 S_hop, 0.45, 1.30), where S terms share a weather factor.",
+    "Alpha-adjusted hop need: H_need = D / alpha, where D is demand relative to 18 tonnes and alpha is relative alpha-acid content.",
+    "Spot price multiplier: P_spot = 1 + k x max(0, 1 - A) - 0.35 x max(0, A - 1), with k = 1.15 for malt and k = 1.60 for hops.",
+    "Contract delivery: Q_contract = C x min(1, A + delta), where C is contracted share and delta is 0.08 for malt and 0.05 for hops.",
+    "Lost production: L = max(0, 1 - min(coverage_malt, coverage_hop)), where coverage is usable supply divided by ingredient need.",
+    "Total annual cost: ingredients + carrying cost + option and diversification fees + waste cost + 2,600 x L, in thousand currency units."
+  ],
+  "keywords": [
+    "brewery management games",
+    "forward contracts",
+    "hop supply",
+    "malt inventory",
+    "variety substitution"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T17:05:00Z",
+  "references": [
+    {
+      "authors": "Mozny, M.; Trnka, M.; Vlach, V.; et al.",
+      "database": "nature",
+      "source": "Nature Communications",
+      "source_site": "nature.com",
+      "title": "Climate-induced decline in the quality and quantity of European hops calls for immediate adaptation measures",
+      "url": "https://doi.org/10.1038/s41467-023-41474-5",
+      "year": 2023
+    },
+    {
+      "authors": "Xie, W.; Xiong, W.; Pan, J.; et al.",
+      "database": "nature",
+      "source": "Nature Plants",
+      "source_site": "nature.com",
+      "title": "Decreases in global beer supply due to extreme drought and heat",
+      "url": "https://doi.org/10.1038/s41477-018-0263-1",
+      "year": 2018
+    },
+    {
+      "authors": "Schönberger, C.; Kostelecky, T.",
+      "database": "wiley",
+      "source": "Journal of the Institute of Brewing",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "125th Anniversary Review: The Role of Hops in Brewing",
+      "url": "https://doi.org/10.1002/j.2050-0416.2011.tb00471.x",
+      "year": 2011
+    },
+    {
+      "authors": "Fox, G. P.; Bettenhausen, H. M.",
+      "database": "frontiers",
+      "source": "Frontiers in Plant Science",
+      "source_site": "frontiersin.org",
+      "title": "Variation in quality of grains used in malting and brewing",
+      "url": "https://doi.org/10.3389/fpls.2023.1172028",
+      "year": 2023
+    },
+    {
+      "authors": "Klimczak, K.; Cioch-Skoneczny, M.; Duda-Chodak, A.",
+      "database": "pubmed",
+      "source": "Molecules",
+      "source_site": "mdpi.com",
+      "title": "Effects of Dry-Hopping on Beer Chemistry and Sensory Properties—A Review",
+      "url": "https://doi.org/10.3390/molecules28186648",
+      "year": 2023
+    },
+    {
+      "authors": "Tang, C. S.",
+      "database": "elsevier",
+      "source": "International Journal of Production Economics",
+      "source_site": "sciencedirect.com",
+      "title": "Perspectives in supply chain risk management",
+      "url": "https://doi.org/10.1016/j.ijpe.2005.12.006",
+      "year": 2006
+    },
+    {
+      "authors": "Christopher, M.; Peck, H.",
+      "database": "emerald",
+      "source": "The International Journal of Logistics Management",
+      "source_site": "emerald.com",
+      "title": "Building the resilient supply chain",
+      "url": "https://doi.org/10.1108/09574090410700275",
+      "year": 2004
+    },
+    {
+      "authors": "Agrawal, N.; Nahmias, S.",
+      "database": "wiley",
+      "source": "Production and Operations Management",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Rationalization of the supplier base in the presence of yield uncertainty",
+      "url": "https://doi.org/10.1111/j.1937-5956.1997.tb00432.x",
+      "year": 1997
+    },
+    {
+      "authors": "Lee, H. L.; Padmanabhan, V.; Whang, S.",
+      "database": "informs",
+      "source": "Management Science",
+      "source_site": "pubsonline.informs.org",
+      "title": "Information distortion in a supply chain: The bullwhip effect",
+      "url": "https://doi.org/10.1287/mnsc.43.4.546",
+      "year": 1997
+    },
+    {
+      "authors": "Sterman, J. D.",
+      "database": "informs",
+      "source": "Management Science",
+      "source_site": "pubsonline.informs.org",
+      "title": "Modeling managerial behavior: Misperceptions of feedback in a dynamic decision making experiment",
+      "url": "https://doi.org/10.1287/mnsc.35.3.321",
+      "year": 1989
+    },
+    {
+      "authors": "Ivanov, D.; Dolgui, A.",
+      "database": "taylor francis",
+      "source": "International Journal of Production Research",
+      "source_site": "tandfonline.com",
+      "title": "Viability of intertwined supply networks: extending the supply chain resilience angles towards survivability",
+      "url": "https://doi.org/10.1080/00207543.2020.1750727",
+      "year": 2020
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "taylor francis",
+      "source": "CRC Press",
+      "source_site": "taylorfrancis.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://doi.org/10.1201/b22101",
+      "year": 2019
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A brewery management game usually begins with copper vessels, fermenters and a taproom. The player chooses a recipe, buys ingredients from a menu and watches beer emerge weeks later. Malt and hops, in that familiar loop, are commodities with a fixed price. Real procurement is less forgiving. Both ingredients begin as crops, and crops answer to weather before they answer to brewers. A dry summer can shrink the barley harvest, lower hop yield and reduce alpha-acid content at the same time. European hop production and alpha content have already declined under warming and reduced rainfall [1]. Extreme drought and heat can also cut barley yields and tighten beer supply far beyond the farm gate [2]. A game that sells malt and hops at one calm price misses that central tension. The brewery is not merely buying inputs. It is placing a bet on a harvest it does not control.\n\nThis article argues that procurement should be a first-class system in brewery management games. Forward contracts, safety stock, regional diversification and variety substitution should form one priced system. Each lever protects against a different failure, and each creates a different cost. A forward contract fixes part of the price before the harvest is known. Safety stock buys time when deliveries fall short. Diversification spreads exposure across regions whose weather is imperfectly correlated. Substitution keeps beer flowing when a named variety is scarce. None of these protections is free, and none is complete. The design interest lies in choosing which risk to carry, which to insure and which to pass quietly into the glass.\n\nThe question matters because management games teach through incentives. If spot prices never spike, players will never sign a contract. If safety stock never spoils, players will hoard without limit. If a substitute hop tastes identical, variety names become decoration. If substitution is impossible, one failed harvest becomes a scripted punishment. A better model makes each trade-off legible. Contracted volume should be cheaper in a bad year and regrettable in a good one. Stored malt should lose freshness, tie up cash and occupy silo space. A substitute variety should preserve bitterness while shifting aroma and brand identity. The player then manages exposure, not a shopping list.\n\nTo ground the discussion, the article reports an original simulation of five procurement policies. The simulation is deliberately stylised, and it makes no claim about any real brewery. Its parameters are stated in full, however, so the comparison can be reproduced and challenged. It asks a design question with numbers attached. How much protection does each policy buy, what does that protection cost, and where does apparent prudence become waste? The answer is that the cheapest resilient policy is not the most contracted one. Moderate forward cover, deeper safety stock and disciplined substitution beat both spot buying and rigid overcontracting. Diversification with options is safer still, but the player must pay for that calm.\n\nThe article proceeds in four steps. The theoretical background reviews hop and malt quality, supply risk and game design. It then translates those literatures into playable systems. The method describes the simulation, its harvest shocks and its five policies. The development and discussion section interprets the results as design levers. It covers contract screens, stock ageing, substitution recipes, supplier relationships and campaign balance. The conclusion summarises a procurement model that a designer could implement directly. Its core promise is simple. A harvest should feel like weather, a contract like insurance and a substitute like a compromise.\n\nThe stakes are clearest in a flagship beer. Customers expect the same aroma, bitterness and price across the year. The brewery, however, buys from harvests that refuse to repeat themselves. One year brings generous alpha content and easy allocation. Another brings rationed pellets, expensive malt and difficult conversations with merchants. Management is the work of absorbing that variability before customers taste it. A game that hides procurement behind a fixed shop price removes that work entirely. A game that models contracts, stock and substitution makes the brewery feel connected to fields, seasons and other people's livelihoods. That connection is not background flavour. It is the economic engine beneath every recipe decision the player makes.\n\nThe contribution of this article is a new model of brewery procurement for management games. This new framework treats contracting, inventory and substitution as connected insurance decisions. It extends the usual recipe-and-sales loop backwards into fields, merchants and harvest forecasts. That extension matters because the most consequential brewery decision may occur months before brew day. A player who understands exposure can protect a flagship beer without eliminating uncertainty. A player who ignores exposure can still succeed in calm years. The difference appears when weather, allocation and quality move together, as they did repeatedly in the simulation reported below."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Hops contribute bitterness, aroma, flavour stability and antimicrobial protection to beer. Alpha acids isomerise during boiling and supply much of the perceived bitterness. Essential oils supply floral, citrus, herbal and resinous notes, depending on variety and handling. Reviews of hop chemistry stress that variety, harvest timing and processing all change the result [3]. A kilogram of hops is therefore not a standard unit of brewing value. Its value depends on alpha content, oil composition, freshness and intended use. A game should represent that fact without drowning the player in chemistry. Alpha percentage can govern bittering efficiency, while an aroma profile can govern style fit. When alpha content falls, the brewer needs more hops for the same bitterness. That single relationship turns a poor harvest into higher usage, faster stock depletion and greater cost.\n\nMalt carries a parallel quality problem. Barley variety, growing conditions and malting conditions shape extract, protein, enzymes and flavour precursors. Grain quality for malting is distinct from grain quality for feed or food [4]. A tonne of malt with weak extract yields less fermentable sugar than a richer tonne. Protein outside the desired band can affect fermentation, foam, haze and flavour stability. The player need not see every laboratory measure. Extract potential, modification and freshness are enough for meaningful choices. Cheap malt can then be genuinely cheap for a reason. It may require more grain per batch, longer mashing or blending with better lots. Premium malt can justify its price through yield and consistency, not merely through a gold icon.\n\nSubstitution is where chemistry becomes identity. Dry hopping extracts essential oils on the cold side of brewing. It can create aromas that hot-side additions cannot easily reproduce [5]. Variety choice is therefore especially visible in aroma-led beers. Replacing a citrus hop with an earthy one may preserve bitterness units. It will not preserve the beer's signature. Malt substitution has a similar gradient. One pale malt can often replace another with modest adjustment. Replacing a distinctive Munich, crystal or smoked malt changes colour and flavour more deeply. A good game should model substitution as a distance, not a switch. Near substitutes cost little quality, distant substitutes cost more, and some substitutions should require reformulation or a renamed seasonal release.\n\nSupply-chain research explains why contracts exist. Tang's review of supply-chain risk separates demand, supply, process and environmental risks [6]. It also shows why flexibility, postponement and risk sharing can outperform pure cost minimisation. A forward contract is a risk-sharing device before it is a discount device. The grower or merchant receives demand certainty and can finance planting, trellising or malting capacity. The brewery receives allocation priority and a known price for part of its need. Quantity-flexibility clauses soften the bargain when demand or yield moves. In a game, contract length, contracted share, price, flexibility band and delivery priority should be visible terms. A single button labelled contract would waste the richest decision in the system.\n\nResilience research adds the network view. Christopher and Peck argue that lean, complex supply chains can become vulnerable to disruption [7]. Resilience requires understanding the network, choosing suppliers deliberately and building agility before a crisis. For a brewery, that means knowing which merchant depends on which growing region. It also means noticing when two apparently separate suppliers draw on the same harvest. A supplier list with different logos but identical exposure is false diversification. The game can show regional concentration as a simple exposure bar. Players then learn to ask where supply comes from, not only what it costs. That lesson is recognisably managerial and quietly educational.\n\nYield uncertainty changes the optimal supplier base. Agrawal and Nahmias modelled sourcing when delivered yield from each supplier is random [8]. Their work captures a problem brewers know well. Ordering the exact quantity required does not guarantee receiving the exact quantity required. A supplier may deliver short because the crop failed, quality rejection rose or allocation was rationed. Multiple suppliers reduce variance, but they add administration, minimum orders and relationship costs. A game can price those frictions honestly. Small breweries may accept one trusted merchant and deeper stock. Larger breweries can afford regional contracts, options and a procurement manager. Scale should change the available strategy, not merely multiply every number.\n\nOrdering behaviour can amplify the underlying shock. Lee, Padmanabhan and Whang showed how order variance can exceed demand variance upstream [9]. Rationing games, batching, price swings and demand-signal processing all contribute. A hop shortage invites exactly those behaviours. Brewers who fear allocation may overstate need, contract defensively and hoard pellets. Merchants then read inflated orders as true demand and raise prices further. A single-player game can simulate rival breweries doing the same. The spot market should therefore tighten not only when harvests fail. It should also tighten when everyone panics at once. That feedback makes early contracting feel wise and late panic feel expensive.\n\nThe beer distribution game made such feedback playable long before modern management games. Sterman's experiment showed players misreading delays and feedback in an inventory system [10]. Participants created oscillation even when end demand changed only once. The irony for a brewery game is obvious, but the lesson is serious. Delays hide the consequences of decisions, and hidden consequences invite overcorrection. Harvests arrive annually, contracts are signed months ahead and beer sells daily. Those mismatched clocks are the heart of the design. The interface must show pipeline stock, contracted deliveries and months of cover. Otherwise players will repeat the classic error with better graphics.\n\nViability extends resilience from recovery to survival under structural change. Ivanov and Dolgui describe intertwined supply networks that must adapt, not merely bounce back [11]. Climate pressure on hops and barley is precisely that kind of slow structural change. A game campaign can therefore shift harvest distributions over decades. Regions that were reliable become hotter, drier or more volatile. New varieties and new growing areas become attractive. The player's old contract portfolio slowly stops fitting the world. That progression gives procurement a campaign arc. Early play teaches price, middle play teaches allocation and late play teaches adaptation.\n\nGame-design theory explains how to present these systems. Schell's lenses of consequence, economy and player decision-making are directly relevant [12]. A contract decision should have delayed, attributable consequences. Its economy should have sources, drains and meaningful scarcity. The player should feel like a decision-maker, not an accountant approving invoices. Three modelling choices follow. First, harvest risk should be correlated across malt and hops through shared weather. Second, protection should be layered, because contracts, stock, diversification and substitution fail differently. Third, quality should be a graded outcome, so survival never requires pretending that every substitute is equal. Those choices produce tension without turning procurement into a lottery.\n\nCrop biology sets different clocks for the two ingredients. Barley is an annual crop, so planted area can respond within a season or two. Hops are perennial plants grown on trellis systems that require years of investment. A hop yard cannot be created quickly after a shortage, and grubbing one up destroys future capacity. Contract length therefore matters more for hops than for malt. Multi-year hop contracts help growers finance yards, picking equipment and drying capacity. They also lock breweries into varieties whose fashion may fade. A game should show that asymmetry clearly. Malt contracts can be annual and flexible, while hop contracts should reward commitment and punish abrupt abandonment through future allocation.\n\nLot blending is the quiet craft between harvest and recipe. Brewers and maltsters blend lots to hit extract, colour and flavour targets. Hop merchants blend bales to approach contracted alpha and aroma specifications. Blending reduces variance, but it cannot create quality that the harvest never produced. In game terms, blending is a variance-reduction action with limits. A skilled brewer or a good merchant can narrow quality deviation after a mixed harvest. Nobody can blend away a regional failure. That distinction keeps expertise valuable without making it magical. It also gives quality laboratories and sensory panels a purpose. Testing reveals which lots should be blended, reserved for flagship beer or diverted to seasonal products.\n\nInformation arrives before ingredients do. Flowering reports, rainfall data, crop tours and alpha testing all update expectations. Each signal is useful, and each can mislead. Early optimism may collapse under late heat, while early pessimism may trigger unnecessary panic buying. Supply-chain theory would call this a forecasting and coordination problem [6][9]. Game design should treat information as a purchasable, imperfect resource. A basic weather report is free and coarse. Merchant intelligence is sharper but relationship-dependent. Laboratory alpha results are precise but arrive late. Players then decide not only what to buy, but when to believe. That timing decision is where procurement becomes drama rather than administration."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation is an original Monte Carlo model written for this article in Python. It used fixed seed 20261225, so the reported numbers can be reproduced from the stated rules. The unit of analysis is one brewery-year, repeated 5,000 times under each policy. Annual demand is normalised to 1,200 tonnes of malt and 18 tonnes of hop pellets. Hop tonnage assumes nominal alpha-acid content, so weak alpha raises required hop mass. Demand varies normally around its mean with a standard deviation of seven percent. The model is a design calibration, not an estimate for any real brewery or market. Its purpose is to compare policy structures under identical harvest risk.\n\nHarvest shocks begin with a shared weather factor and ingredient-specific disturbances. Malt availability moves with a standard deviation of fourteen percent around its normal level. Hop availability moves with a standard deviation of twenty-two percent. Alpha content moves with hop conditions and an additional quality disturbance. Availability is bounded to avoid impossible harvests in either direction. Spot prices rise when availability falls, and they rise faster for hops than for malt. The asymmetry reflects thinner hop markets and stronger variety specificity. Contracted deliveries are honoured more reliably than spot allocation, but not perfectly. A severe regional failure still reduces delivered contract volume.\n\nFive policies span the design space. Spot-only buying contracts nothing and holds no safety stock. The second policy contracts eighty percent of need and holds four weeks of safety stock. The third contracts fifty percent, holds eight weeks of stock and permits substitution. The fourth contracts seventy percent across diversified regions, holds six weeks of stock, permits substitution and buys options. The fifth overcontracts one hundred and ten percent of fixed varieties and holds four weeks of stock. Forward prices carry premiums of four percent for malt and six percent for hops. Options and diversification carry explicit annual fees. Safety stock incurs carrying cost and limited expiry waste.\n\nSubstitution is permitted only where a policy explicitly allows it. It can cover part of a hop shortfall, at a twelve percent ingredient premium. It protects production volume while increasing the quality-deviation index. That index also rises with alpha deviation, malt-quality disturbance and lost production. It is a design score, not a sensory measurement. Lost production is the smaller of malt coverage and hop coverage, expressed against need. Total annual cost includes ingredient spending, carrying cost, option and diversification fees, waste cost and lost margin. Lost margin is valued at 2,600 thousand currency units for a fully lost year. Base ingredient spending at nominal prices is 1,000 thousand currency units.\n\nResults are reported as means over the 5,000 brewery-years for each policy. The ninetieth-percentile cost shows tail exposure rather than average performance alone. A severe shortage year is one with lost production above two percent. Waste is reported as a percentage of contracted volume. The same random harvest sequence structure is used across policies for comparability [6][10]. With 5,000 replications, the large policy differences exceed ordinary Monte Carlo noise. Small differences should still be read as calibration guidance, not universal constants. A designer would retune premiums, fees and shock sizes for difficulty and campaign stage.\n\nParameter choices were calibrated for legibility rather than realism in any single market. Hop shocks are larger than malt shocks because hop supply is geographically concentrated and variety-specific [1][3]. Malt shocks remain material because barley quality and yield respond to drought and heat [2][4]. Contract premiums are modest, so protection must justify itself through avoided shortage. Lost margin is large relative to ingredient spending, because idle capacity and missing flagship beer are expensive. Substitution is useful but incomplete, reflecting aroma distance and recipe constraints [5]. These choices create the ordering the design discussion examines. Different absolute values would move the optimum, but they should not erase the trade-offs.\n\nThe analysis followed five steps: policy definition, parameter setting, simulation, outcome recording and comparison. Each policy faced the same distributional harvest risk. No policy received private information or superior forecasting. That restriction isolates procurement structure from managerial skill. A fuller game model would add learning, reputation, rival behaviour and climate drift. Those additions would likely strengthen the value of diversification and relationships. They would also complicate attribution, so they are treated as design extensions rather than simulation inputs. The reported results should therefore be read as a floor for the value of coordination. Even without rivals or panic, structure alone changed cost and shortage risk substantially.\n\nThe protocol used explicit inclusion and exclusion criteria for every policy. Inclusion required a stated contracted share, safety-stock level and substitution rule. Exclusion removed policies with private forecasts or unlimited storage, because those features would confound the comparison. Policy selection followed the design space from spot buying to rigid overcontracting. The sample was the 5,000 brewery-years generated for each policy. No external data source was used, and the search for parameters was limited to the stated calibration rationale. This procedure makes the analysis reproducible from the seed, distributions and cost rules given above."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The headline result is the cost of having no plan. Spot-only buying averaged 1,229.0 thousand currency units per year. It lost 7.93 percent of planned production on average. Severe shortages occurred in 35.5 percent of simulated years. Its ninetieth-percentile cost reached 1,903.7 thousand, far above every protected policy. The mechanism is compounding rather than a single bad price. A weak harvest raises spot prices, reduces allocation and lowers alpha content together. Lower alpha then increases the hop mass required for the same recipes. The brewery must buy more of a scarcer ingredient at a higher price. If allocation still falls short, fermenters stand idle and margin disappears. A game should reproduce that compounding, because it teaches why procurement exists.\n\nForward contracting transformed the risk profile. Contracting eighty percent of need, with four weeks of safety stock, averaged 1,050.7 thousand. Lost production fell to 0.81 percent, and severe shortages fell to 3.9 percent of years. The ninetieth-percentile cost fell to 1,191.4 thousand. Contract premiums were visible in calm years, but they bought allocation and price certainty in poor ones. That is the correct emotional shape for insurance. The player should sometimes regret a contract after a bumper harvest. The regret proves the premium was real. If contracts always win, there is no decision, only a dominant button. If they never win, players learn to gamble. Balance lives in the years where each choice looks clever in retrospect.\n\nThe cheapest resilient policy was more flexible and less rigid. Fifty percent forward cover, eight weeks of safety stock and permitted substitution averaged 996.8 thousand. It lost only 0.27 percent of production, with severe shortages in 2.4 percent of years. Its ninetieth-percentile cost was 1,163.4 thousand, the lowest tail cost reported. The compromise appeared in quality rather than volume. Its quality-deviation index was 3.76, against 2.40 for the eighty-percent contract policy. Substitution kept beer flowing by accepting aroma and recipe drift. Deeper stock also tied up cash and produced 0.54 percent waste. This is an excellent default strategy for a mid-sized brewery in game terms. It rewards planning and adaptability while leaving a visible fingerprint on the product.\n\nDiversified contracting bought calm at a higher price. Seventy percent diversified cover, six weeks of stock, options and substitution averaged 1,071.0 thousand. Lost production was effectively zero, and no severe shortage years were recorded. Quality deviation was 3.27, better than flexible substitution alone but worse than fixed-variety contracting. The policy paid option fees, diversification fees and higher administrative complexity. In return, regional failures rarely aligned and options filled residual gaps. A game should reserve this structure for larger or premium breweries. It suits a flagship brand that cannot disappear from shelves. It is wasteful for a small taproom that can brew a seasonal alternative. Strategy should follow brand promise, not only arithmetic.\n\nOvercontracting fixed varieties was the cautionary tale. Contracting one hundred and ten percent averaged 1,206.6 thousand. Lost production was low at 0.47 percent, and quality deviation was the best reported at 2.33. Waste, however, reached 5.63 percent of contracted volume. The brewery paid for certainty, then paid again to store or discard surplus. Fixed varieties also removed the substitution escape hatch. When demand softened or a harvest was generous, the contract became an obligation rather than a shield. Games often reward hoarding because storage is free and spoilage is absent. This result shows why both must be priced. Prudence without flexibility is merely expensive rigidity wearing a sensible coat.\n\nThe contract screen should therefore show more than price per tonne. It should show contracted share, delivery priority, flexibility band, region and variety. It should also show what happens under a poor, normal and bumper harvest. A simple scenario strip can prevent spreadsheet paralysis. Players can see expected cost, shortage risk and surplus risk for each offer. Multi-year contracts should offer lower premiums in exchange for commitment. Shorter contracts should preserve freedom at a higher price. Quantity-flexibility clauses should let the player take less in a weak demand year. Take-or-pay clauses should be cheaper precisely because they hurt when plans change. Every clause should change behaviour, or it is legal decoration.\n\nSafety stock needs age, capacity and purpose. Malt in a silo and hop pellets in cold storage should not behave identically. Hops lose aroma and alpha value faster when warm or old. Malt loses freshness more slowly but occupies bulk space and attracts pests and moisture risk. The interface should show months of cover by ingredient and variety. It should also show the oldest lot, expected expiry and carrying cost. First-in, first-out use should be automatic unless the player overrides it. A stockpile that silently ages into uselessness feels unfair. A stockpile with visible age creates a satisfying rotation decision. The player learns that inventory is time stored in physical form.\n\nSubstitution deserves a recipe-level interface. When a variety runs short, the game should propose near substitutes with predicted effects. Bitterness can be recalculated from alpha content and utilisation. Aroma distance can be shown as a small profile shift rather than a vague penalty. Brand risk should depend on the beer's promise. A house lager with a loyal following should suffer more from drift than an experimental seasonal ale. Players might rename a heavily substituted batch as a harvest edition. That turns compromise into storytelling, but only if customers notice the honesty. Secret substitution should carry reputation risk when the flavour shift is large. The design goal is not to forbid adaptation. It is to make adaptation a choice with a name.\n\nSupplier relationships should accumulate memory. A merchant who was paid promptly and given honest forecasts should offer better allocation. A brewery that overstates need during rationing should be trusted less later. Growers should remember multi-year commitments through poor seasons. Those relationships can be represented by trust, allocation priority and information quality. Early harvest warnings are a valuable reward for loyalty. A trusted merchant might warn that alpha content is tracking low before spot prices move. That information lets the player contract, substitute or reformulate early. Relationship systems often become gift-giving meters in management games. Here, trust should buy information and priority, which are the currencies of shortage.\n\nRival breweries should make the spot market feel alive. When a poor harvest is forecast, rivals contract earlier and spot liquidity thins. When a bumper harvest arrives, surplus hops and malt press prices downward. The player should see market tightness as a forecast band, not a perfect prediction. Weather reports, crop tours and merchant gossip can carry different reliability. That uncertainty preserves judgement. It also prevents the optimal strategy from becoming a fixed calendar click. In one campaign, early contracting may save the brewery. In another, patience may buy a bargain. The system should reward reading signals, not memorising dates.\n\nCampaign balance can grow with the brewery. A tiny brewery begins with spot buying, one merchant and little storage. Its first shortage teaches contracting. A growing brewery unlocks silos, cold storage, regional merchants and substitution research. A large brewery unlocks options, multi-year portfolios and a procurement manager. Climate drift then changes regional reliability over decades [11]. New hop varieties may offer drought tolerance with unfamiliar aroma. New barley varieties may hold extract under heat but require recipe adjustment. The player must decide whether tradition is a brand asset or a supply liability. That is a rich late-game question with no purely numerical answer.\n\nPresentation should keep three questions answerable at a glance. How many months of cover remain for each critical ingredient? What share of next year's need is contracted, and where? What will substitution cost in quality if the harvest fails? A procurement dashboard can answer those questions with cover bars, exposure maps and scenario costs. Alerts should arrive when cover falls below recipe needs, not after a batch fails. The harvest itself deserves a seasonal moment. Reports arrive, alpha results land, merchants confirm allocations and prices move. That annual reveal gives the brewery calendar a heartbeat. Between harvests, the player manages stock and contracts. At harvest, earlier judgement is graded by weather.\n\nFailure modes in existing management games are worth avoiding explicitly. Do not let storage be infinite, free and timeless. Do not make contracts a simple discount with no obligation. Do not hide regional concentration behind supplier names. Do not make substitution either impossible or perfect. Do not punish shortage only with a cash fine, because idle fermenters and missing flagship beer are clearer consequences. Do not make harvest failure purely random punishment either. Forecasts, diversification and flexibility must give the player agency before the reveal. The simulation establishes the ordering that tuning should preserve. Spot buying is volatile, moderate cover is efficient, diversification is calm and rigid overcontracting wastes money.\n\nPlaytesting should measure decisions, not only outcomes. Designers can log contracted share, safety-stock weeks and substitution frequency by campaign stage. They can ask whether players understand why a contract premium was worth paying. They can check whether quality drift is noticed before reputation falls. If every player contracts everything, premiums or waste are too weak. If nobody contracts, spot risk is too gentle or contract terms are opaque. If substitution is always chosen, its quality cost is too low. If it is never chosen, the penalty or interface is too frightening. The numbers here provide a starting calibration. Playtesting establishes whether the trade-offs are legible at the speed of play.\n\nPricing should let the player decide who absorbs a bad harvest. The brewery can raise beer prices, accept thinner margin, reduce pack size or reformulate. Each response has a different customer and reputation effect. A transparent harvest surcharge may be accepted after a widely reported drought. A silent quality reduction may protect margin once and damage trust for years. Contracting reduces how often that choice appears. Substitution changes the choice from missing beer to altered beer. The game should connect procurement to pricing explicitly, rather than treating ingredient cost as an isolated expense. Players then see why a premium flagship needs premium supply protection. Cheap beer with fragile supply is a strategy, but it should be a conscious one.\n\nCooperative buying offers a middle path for small breweries. Several independent breweries can contract together, share cold storage and split minimum orders. Cooperation improves allocation and price, but it creates governance problems. Members may disagree about varieties, payment timing or whose flagship receives scarce pellets. A game can model a buying group as a relationship with rules. The player gains bargaining power while accepting coordination costs and occasional compromise. That system would suit a campaign about a local brewing community. It also teaches that resilience is sometimes collective rather than individual. The best contract may be the one no single small brewery could obtain alone.\n\nGrower viability should constrain purely extractive play. If breweries cancel contracts after bumper harvests and demand allocation after failures, growers bear all the risk. Yards close, maltsters lose throughput and future supply becomes thinner. A dynamic game world can remember that behaviour across seasons. Fair multi-year contracts keep regional capacity alive and improve later allocation. Opportunistic buying saves money now and shrinks the supplier base later. That feedback gives ethics a mechanical form without preaching. The player is free to squeeze suppliers, but the world responds. Sustainability then becomes strategy over a campaign, not a badge collected in a menu.\n\nAccessibility should adjust shock severity, not remove procurement. A relaxed mode can soften harvest variance, raise contract delivery reliability and reduce quality penalties. A demanding mode can correlate regional failures and make rivals panic earlier. An optional procurement manager can automate routine contracting at a salary cost. That manager should follow a player-set policy, such as target cover and maximum premium. Delegation then remains a management decision rather than a hidden assist. Players who love recipes can delegate purchasing. Players who love markets can negotiate every clause. Both are playing a brewery game, but they are emphasising different crafts.\n\nThese findings align with the wider evidence on risk, resilience and feedback [6][7][9]. Tang's framework predicts that flexibility should beat rigid cost minimisation under supply risk [6]. Christopher and Peck predict that network awareness should matter when disruption is correlated [7]. The bullwhip literature predicts that panic ordering should worsen scarcity beyond the physical shortfall [9]. Sterman's experiment predicts that delayed feedback should invite overcorrection [10]. Schell's design lenses predict that delayed consequences must remain attributable to earlier choices [12]. The simulation results demonstrate each mechanism in a brewery-specific form. Contracting dampened price and allocation shocks, substitution protected volume, and diversification reduced correlated failure."
+    },
+    {
+      "title": "Conclusion",
+      "text": "A brewery is a promise repeated batch after batch. Malt and hops decide whether that promise can be kept when weather turns. The simulation shows that procurement structure matters as much as recipe skill. Spot-only buying was expensive, volatile and frequently short. Moderate forward cover with deeper safety stock and substitution was cheapest among resilient policies. Diversified contracts with options almost removed lost production, at a higher annual price. Rigid overcontracting protected quality while wasting surplus volume. Those orderings give designers a clear procurement economy. Insurance should cost money, flexibility should protect volume and rigidity should eventually bill the player.\n\nFor designers, the prescription is concrete. Model harvests as correlated shocks to quantity, alpha content and price. Sell contracts as allocation and certainty, not as simple discounts. Make safety stock perishable, capacious and visible by age. Let substitution preserve production at a graded quality and brand cost. Show regional exposure honestly, so diversification means different weather rather than different logos. Give the player forecasts with uncertainty, rivals who panic and suppliers who remember. A brewery game built this way turns purchasing into strategy. The player stops asking only what ingredients cost today. The better question becomes which harvest risks the brewery can afford to carry.\n\nThe central lesson is that stability is manufactured. It is manufactured through contracts signed before certainty, stock rotated before expiry and substitutes chosen before desperation. It is also manufactured through relationships with growers and merchants who must survive poor years. A brewery management game that models those choices gains a seasonal rhythm and a deeper economy. Harvests become events, contracts become commitments and inventory becomes stored time. The player's best beer then rests on judgement exercised months before brew day. That is a richer fantasy than buying ingredients from an endless menu. It is also closer to the real craft of keeping a brewery alive.\n\nDesigners should tune the system around ordering, not around a single magic percentage. Spot buying must remain tempting in calm years and dangerous in poor ones. Moderate cover must reward planning without removing judgement. Diversification must buy calm at a price that only some breweries should pay. Substitution must save production while leaving a trace in flavour, reputation or both. When those relationships hold, procurement becomes a story the player can retell. The contract signed in spring explains the flagship beer still pouring in winter. The substitute chosen under pressure explains the harvest edition customers remember. That narrative trace is the real return on modelling supply well."
+    }
+  ],
+  "slug": "malt-hop-contracting-harvest-variability-inventory-brewery-management-game-design",
+  "tables": [
+    {
+      "caption": "Procurement policies over 5,000 simulated brewery-years",
+      "rows": [
+        [
+          "Policy",
+          "Mean cost (thousand)",
+          "Lost production %",
+          "Severe shortage years %",
+          "Quality deviation",
+          "Waste %",
+          "90th-percentile cost"
+        ],
+        [
+          "Spot only, no safety stock",
+          1229,
+          7.93,
+          35.5,
+          3.8,
+          0,
+          1903.7
+        ],
+        [
+          "Forward 80%, 4-week safety stock",
+          1050.7,
+          0.81,
+          3.9,
+          2.4,
+          0,
+          1191.4
+        ],
+        [
+          "Forward 50%, 8-week safety, substitution",
+          996.8,
+          0.27,
+          2.4,
+          3.76,
+          0.54,
+          1163.4
+        ],
+        [
+          "Diversified forward, options, substitution",
+          1071,
+          0,
+          0,
+          3.27,
+          0.15,
+          1205.8
+        ],
+        [
+          "Overcontract 110%, fixed varieties",
+          1206.6,
+          0.47,
+          2.4,
+          2.33,
+          5.63,
+          1253.1
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    },
+    {
+      "caption": "Contract and inventory levers, the risk each lever addresses, and its cost",
+      "rows": [
+        [
+          "Lever",
+          "Risk addressed",
+          "Visible cost"
+        ],
+        [
+          "Forward contract",
+          "Spot price and allocation",
+          "Premium and take-or-pay obligation"
+        ],
+        [
+          "Safety stock",
+          "Delivery shortfall and delay",
+          "Carrying cost, space and expiry"
+        ],
+        [
+          "Regional diversification",
+          "Correlated harvest failure",
+          "Fees, minimum orders and complexity"
+        ],
+        [
+          "Options",
+          "Residual shortage after contracting",
+          "Annual option fee"
+        ],
+        [
+          "Variety substitution",
+          "Named-variety scarcity",
+          "Aroma drift and brand risk"
+        ],
+        [
+          "Overcontracting",
+          "Almost all shortage risk",
+          "Surplus storage and waste"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    },
+    {
+      "caption": "Substitution distance and suggested game response",
+      "rows": [
+        [
+          "Substitution",
+          "Example",
+          "Suggested response"
+        ],
+        [
+          "Near",
+          "Similar pale malt or alpha-equivalent bittering hop",
+          "Small cost, negligible quality change"
+        ],
+        [
+          "Moderate",
+          "Related aroma hop with shifted citrus or floral notes",
+          "Visible aroma drift, minor brand risk"
+        ],
+        [
+          "Distant",
+          "Earthy hop replacing a signature citrus variety",
+          "Reformulate or rename as a harvest edition"
+        ],
+        [
+          "Structural",
+          "New drought-tolerant variety replacing a traditional variety",
+          "Trial batches, customer education and contract change"
+        ],
+        [
+          "Impossible without redesign",
+          "Distinctive smoked or crystal malt removed entirely",
+          "Recipe redesign rather than silent substitution"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    }
+  ],
+  "title": "Contracting against the weather: malt and hop supply, harvest variability and substitution in brewery management game design"
+}

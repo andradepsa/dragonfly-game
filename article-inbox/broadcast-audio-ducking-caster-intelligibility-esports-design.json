@@ -1,0 +1,309 @@
+{
+  "abstract": "Objective: This article examines broadcast audio ducking and caster intelligibility in esports spectating. It asks how deep sidechain ducking should be, which buses it should touch, and how attack and release should be timed. Method: A transparent scenario model follows a peak team fight with caster speech at minus 19 decibels, game audio at minus 16 and crowd noise at minus 23. Six strategies are compared by speech-to-masker ratio, logistic intelligibility for ideal and penalised listeners, and retained game energy. Results: Unducked intelligibility is 24.7 percent. Shallow game ducking reaches 64.2 percent, while deep game-only ducking stalls at 82.1 percent because unducked crowd noise caps the ratio at plus 4 decibels. Ducking the game by twelve decibels, the crowd by six and lifting the caster by two reaches 97.8 percent, with the penalised listener at 85.6 percent. Conclusion: Ducking depth should be allocated across game, crowd and voice buses against a named intelligibility target, with release matched to commentary phrase rhythm.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Broadcast audio ducking and caster intelligibility in esports spectating"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative scenario model of broadcast ducking depth, crowd floor, attack and release timing, analysed caster intelligibility for ideal and penalised listeners, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Esports broadcast audio is discussed through general design patterns, psychoacoustics and published research.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Masker level M = 10 x log10(10^((Lg-Dg)/10) + 10^((Lc-Dc)/10)), with game level Lg = -16 dB, crowd level Lc = -23 dB and ducking depths Dg and Dc. Unducked: M = 10 x log10(10^(-1.6) + 10^(-2.3)) = -15.21 dB. Recommended strategy Dg = 12, Dc = 6: M = 10 x log10(10^(-2.8) + 10^(-2.9)) = -25.46 dB.",
+    "Speech-to-masker ratio SNR = Ls + lift - M, with caster level Ls = -19 dB. Unducked: -19 - (-15.21) = -3.79 dB. Deep game-only ducking (Dg = 12, Dc = 0, lift 0): -19 - (-21.81) = +2.81 dB. Recommended strategy (Dg = 12, Dc = 6, lift 2): -17 - (-25.46) = +8.46 dB.",
+    "Intelligibility I = 100 / (1 + exp(-(SNR + 1) / 2.5)) percent, reaching 50 percent at SNR = -1 dB. Unducked SNR -3.79 gives I = 24.7 percent; deep game-only SNR +2.81 gives 82.1 percent; recommended SNR +8.46 gives 97.8 percent. The penalised listener uses SNR - 5, giving 4.2, 38.3 and 85.6 percent respectively. Ninety percent intelligibility requires SNR = +4.49 dB and ninety-five percent requires +6.36 dB.",
+    "Crowd floor: with game ducked without limit and crowd unducked, masker M approaches Lc = -23 dB, so SNR approaches -19 - (-23) = +4 dB and intelligibility approaches 88.1 percent. Game-only ducking therefore cannot reach the ninety percent target at SNR +4.49 dB, whatever depth is chosen.",
+    "Release recovery: depth decays as D(t) = D0 x exp(-t / tau). Time to fall to 2 dB is tau x ln(D0 / 2); at D0 = 12 dB this is 0.27, 0.72, 1.43 and 2.69 seconds for tau = 0.15, 0.4, 0.8 and 1.5 seconds. Mean depth over a 1.2 second gap is D0 x tau / 1.2 x (1 - exp(-1.2 / tau)), giving 1.5, 3.8, 6.21 and 8.26 dB; initial recovery rate D0 / tau is 80, 30, 15 and 8 dB per second.",
+    "Attack and average loudness: with linear attack over ta and depth 12 dB, mean depth in the first 250 milliseconds is 11.88, 10.8, 7.2 and 3.0 dB for ta = 5, 50, 200 and 500 milliseconds. With speech duty cycle 0.77, average game loudness change is 10 x log10(0.77 x 10^(-D/10) + 0.23), giving -3.73, -4.86, -5.55 and -6.16 dB for D = 6, 9, 12 and 18 dB. Retained game energy during speech is 100 x 10^(-D/10) percent: 25.1, 12.6, 6.3 and 1.6 percent."
+  ],
+  "keywords": [
+    "audio ducking",
+    "caster intelligibility",
+    "esports spectating",
+    "sidechain compression",
+    "crowd noise",
+    "game design"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:05:00Z",
+  "references": [
+    {
+      "authors": "Hamari, J.; Sjöblom, M.",
+      "database": "emerald",
+      "source": "Internet Research",
+      "source_site": "emerald.com",
+      "title": "What is eSports and why do people watch it?",
+      "url": "https://doi.org/10.1108/IntR-04-2016-0085",
+      "year": 2017
+    },
+    {
+      "authors": "Cheung, G.; Huang, J.",
+      "database": "acm digital library",
+      "source": "Proceedings of the SIGCHI Conference on Human Factors in Computing Systems",
+      "source_site": "dl.acm.org",
+      "title": "Starcraft from the stands: understanding the game spectator",
+      "url": "https://doi.org/10.1145/1978942.1979058",
+      "year": 2011
+    },
+    {
+      "authors": "Collins, K.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Game Sound: An Introduction to the History, Theory, and Practice of Video Game Music and Sound Design",
+      "url": "https://mitpress.mit.edu/9780262033787/game-sound/",
+      "year": 2008
+    },
+    {
+      "authors": "Bronkhorst, A. W.",
+      "database": "springer",
+      "source": "Attention, Perception, & Psychophysics",
+      "source_site": "link.springer.com",
+      "title": "The cocktail-party problem revisited: early processing and selection of multi-talker speech",
+      "url": "https://doi.org/10.3758/s13414-015-0882-9",
+      "year": 2015
+    },
+    {
+      "authors": "Moore, B. C. J.",
+      "database": "elsevier",
+      "source": "Academic Press",
+      "source_site": "elsevier.com",
+      "title": "An Introduction to the Psychology of Hearing",
+      "url": "https://www.elsevier.com/books/an-introduction-to-the-psychology-of-hearing/moore/978-0-12-818025-9",
+      "year": 2012
+    },
+    {
+      "authors": "Peelle, J. E.",
+      "database": "wolters kluwer",
+      "source": "Ear and Hearing",
+      "source_site": "journals.lww.com",
+      "title": "Listening effort: how the cognitive consequences of acoustic challenge are reflected in brain and behavior",
+      "url": "https://doi.org/10.1097/AUD.0000000000000494",
+      "year": 2018
+    },
+    {
+      "authors": "Wohn, D. Y.; Freeman, G.",
+      "database": "sage journals",
+      "source": "Games and Culture",
+      "source_site": "journals.sagepub.com",
+      "title": "Live streaming, playing, and money spending behaviors in eSports",
+      "url": "https://doi.org/10.1177/1555412019859184",
+      "year": 2020
+    },
+    {
+      "authors": "Cairns, P.; Power, C.; Barlet, M.; Haynes, G.",
+      "database": "sage journals",
+      "source": "Games and Culture",
+      "source_site": "journals.sagepub.com",
+      "title": "Enabled players: the value of accessible digital games",
+      "url": "https://doi.org/10.1177/1555412019893877",
+      "year": 2021
+    },
+    {
+      "authors": "Zwicker, E.; Fastl, H.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Psychoacoustics: Facts and Models",
+      "url": "https://doi.org/10.1007/978-3-540-68888-4",
+      "year": 2007
+    },
+    {
+      "authors": "Rumsey, F.; McCormick, T.",
+      "database": "elsevier",
+      "source": "Focal Press",
+      "source_site": "elsevier.com",
+      "title": "Sound and Recording: Applications and Theory",
+      "url": "https://www.elsevier.com/books/sound-and-recording/rumsey/978-0-240-52163-3",
+      "year": 2014
+    },
+    {
+      "authors": "European Broadcasting Union",
+      "database": "ebu",
+      "source": "EBU Recommendation R 128",
+      "source_site": "tech.ebu.ch",
+      "title": "Loudness normalisation and permitted maximum level of audio signals",
+      "url": "https://tech.ebu.ch/docs/r/r128.pdf",
+      "year": 2020
+    },
+    {
+      "authors": "International Telecommunication Union",
+      "database": "itu",
+      "source": "ITU-R Recommendation BS.1770",
+      "source_site": "itu.int",
+      "title": "Algorithms to measure audio programme loudness and true-peak audio level",
+      "url": "https://www.itu.int/rec/R-REC-BS.1770",
+      "year": 2023
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "An esports broadcast sells two sounds at once. The game supplies gunfire, ability cues, crowd swells and the low rumble that makes a team fight feel dangerous. The caster supplies the story: who engaged, which cooldown was spent, and why the next ten seconds matter. Spectators come for both, and research on why people watch esports shows that commentary, social presence and spectacle are intertwined motives rather than separate products [1]. Spectating studies likewise show that viewers follow a match through narration layered over play, not through raw game state alone [2]. The mixing problem is therefore not a technical footnote. It is the point where the two products either reinforce or destroy each other.\n\nThe standard tool is sidechain ducking. The caster microphone feeds a detector, and whenever speech is present a compressor or automated fader pulls the game bus down by a chosen depth, then lets it recover with a chosen release time. Done well, ducking is invisible: words sit clear of explosions, and the arena rushes back in every pause. Done badly, it produces the two familiar failures of streamed matches. In the first, the caster shouts over an unducked team fight and half the sentence is masked. In the second, the whole arena audibly pumps, swelling and collapsing around every phrase like a badly tuned radio [3].\n\nThis article asks a precise design question. How deep should broadcast ducking be, how fast should it attack and release, and which buses should it touch, if the goal is caster intelligibility without flattening the spectacle? The question matters because the intuitive answer, duck the game harder, turns out to be incomplete. In the scenario modelled here, ducking the game bus alone runs into a hard ceiling set by crowd noise. Past about twelve decibels of game ducking, extra depth buys almost no intelligibility, because the unducked crowd becomes the dominant masker. The gains that remain live elsewhere: in the crowd bus, in a modest caster lift, and in the timing of attack and release.\n\nThe problem is sharpest exactly when the broadcast matters most. During quiet laning or a slow rotation, game audio is sparse and any reasonable mix works. During a decisive fight, ability sounds stack, the crowd rises, and the caster speaks faster, often at the very moment viewers most need orientation. A mix tuned by ear in a quiet studio moment will fail in that peak. Designers of broadcast audio therefore need numbers that hold at the peak, not impressions gathered in the calm. The model below is built for that peak moment: a loud fight, a raised crowd, and continuous excited commentary.\n\nAccessibility raises the stakes further. A mix that is merely exciting for a young listener on good headphones can be unintelligible for a viewer with hearing loss, a viewer on phone speakers in a kitchen, or a viewer following in a second language. These listeners effectively hear speech at a worse signal-to-noise ratio than the mixing desk reports. If the broadcast is tuned so that the average listener just barely follows, those viewers are silently excluded. A responsible ducking design should therefore be checked against a penalised listener, not only against the ideal one [1][3].\n\nThree research questions organise the analysis. First, how does intelligibility, modelled from speech-to-masker ratio, respond to ducking depth applied to the game bus alone? Second, what changes when crowd noise is ducked at half depth and the caster receives a small level lift? Third, how do attack and release times trade intelligibility at phrase onsets against audible pumping in the gaps? The answers are developed through a transparent scenario model with stated levels, then translated into practical settings for broadcast engineers, stream producers and game-side audio designers who ship spectator clients.\n\nThe scope is deliberately the broadcast mix, not the player's own audio. Players need directional cues at full fidelity and should never have their game ducked by commentary they may not even hear. Spectators need something else: a narrated spectacle. Games that ship a dedicated observer client can help by exposing separate buses for effects, music, crowd and voice, because ducking can only be as surgical as the buses it is given. Where only a single stereo game feed exists, the same principles apply with less precision, and the ceiling effects described here arrive sooner.\n\nA final introductory point concerns honesty of excitement. Ducking is sometimes resisted because it feels like turning the game down. The arithmetic below suggests the opposite framing. Short, well-timed reductions during speech protect the loud moments by contrast: the arena that returns in every pause sounds larger than an arena held at one crushed level. Intelligibility and spectacle are not a fixed sum to be divided. They are a timing problem, and timing is exactly what a sidechain is for [2].\n\nThe stakes are commercial as well as artistic. Broadcast rights, sponsorship and ticket sales all depend on viewers staying through long series, and audio fatigue is a quiet reason to leave that rarely appears in post-match surveys. A viewer who cannot follow the caster during fights experiences the match as noise with pictures, however good the play is. Conversely, a viewer who hears every call clearly feels closer to the analysts and more invested in the next map. Ducking settings made in an afternoon therefore echo through retention numbers read months later, usually without anyone connecting the two [1]."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Speech intelligibility in noise is governed first by masking. When game effects and crowd noise occupy the same frequency regions as the voice, they raise the threshold at which speech sounds can be detected, and the consonants that carry word identity are usually the first casualties. The cocktail-party literature shows that listeners separate a target voice from competing sounds using level, location, timbre and expectation, but every one of those cues weakens when the masker is loud, broadband and unpredictable, as a team fight is [4]. Level difference, expressed as speech-to-masker ratio, remains the single most reliable lever a mixer controls.\n\nPsychoacoustics explains why small decibel changes matter. Loudness grows roughly with the logarithm of intensity, so a few decibels of ducking are clearly audible without silencing a bus, while tens of decibels erase it. Masking is also asymmetric across frequency: low-frequency energy masks higher frequencies more effectively than the reverse, which is why explosion rumble and crowd roar are such efficient destroyers of speech clarity [5]. A ducking system that only watches broadband level therefore treats a bass swell and a hiss of static as equivalent threats, although their masking power over the voice band differs greatly.\n\nIntelligibility does not rise linearly with ratio. It follows a steep S-curve: far below zero decibels almost nothing is understood, a few decibels of improvement then rescue large fractions of words, and finally the curve flattens near perfect understanding. This shape has a direct design consequence. The first six decibels of ducking, applied to a badly masked caster, are worth far more than the next six. Conversely, once speech is already clear, deeper ducking purchases almost no comprehension and pays for it in lost spectacle. Any rational depth setting must locate the mix on that curve [4][5].\n\nListening effort adds a second cost that word scores hide. Even when listeners eventually decode every word, doing so against noise consumes cognitive resources, and fatigue accumulates across a long series. Broadcasts run for hours, often with several matches back to back, so a mix that is technically intelligible but effortful will still lose viewers by the third map [6]. Ducking should therefore aim not at the threshold of bare comprehension, but at a comfortable margin above it, where following the caster feels easy rather than like work.\n\nSpectating research supplies the other half of the trade-off. Viewers watch live streams for excitement, community and the feeling of a shared event, and crowd sound is a carrier of that feeling [7]. Removing the arena entirely would maximise the speech ratio and minimise the reason to watch a broadcast instead of reading a match report. The design target is thus a balance: enough masker reduction for effortless speech, enough retained game and crowd energy for the event to feel alive. That balance cannot be found by maximising one side.\n\nAccessibility research reframes whose ears the balance is for. Enabled-player studies argue that access features work best when they are ordinary, adjustable parts of the product rather than special modes [8]. Applied to broadcast audio, that means the default mix should already clear a comfortable intelligibility margin, and viewers should ideally be offered a commentary-forward alternative mix. A single mix tuned to the median listener quietly rations comprehension. The penalised-listener check used in this article is a simple way to keep that rationing visible during design.\n\nSidechain compression theory describes the timing controls. Attack time governs how quickly gain falls when speech begins; too slow, and the first syllable of every phrase is masked, too fast, and the gain change itself becomes a click or a lurch. Release time governs recovery in pauses; too fast, and the background surges between words, too slow, and the game never returns before the next phrase [9]. Because caster speech has a characteristic rhythm of phrases and short gaps, release can be tuned against that rhythm rather than guessed. The gap structure of commentary is a design input, not an accident.\n\nFrequency-selective ducking refines the broadband picture. Much of speech identity lives between roughly one and four kilohertz, while game spectacle carries heavy energy below that band and crowd noise spreads across it. A dynamic equaliser that carves the voice band out of the game bus during speech can raise the effective ratio where it matters while leaving bass impact and high-frequency sparkle intact [5][9]. This is the audio equivalent of moving a graphic overlay out of the way instead of shrinking the whole screen. Where the tools allow it, band-selective ducking dominates broadband ducking on both sides of the trade-off.\n\nLoudness standards complete the frame. Broadcast loudness practice measures programmes in loudness units relative to full scale and warns against mixes whose short-term peaks mislead the ear [10]. A ducking system changes short-term loudness constantly, so its settings should be judged on the integrated result a viewer hears, including how much overall level the game loses across a match. Depth that looks modest on a gain-reduction meter can still cost several decibels of average game loudness when speech duty cycle is high. The model below therefore reports both the momentary ratio during speech and the average loudness consequence across phrases and gaps.\n\nFinally, agency and trust matter. Viewers forgive a loud moment; they do not forgive feeling that the broadcast is fighting them. Pumping, swallowed first words and shouting casters all signal a production that has lost control of its own mix. Smooth ducking signals the opposite, and it does so continuously, dozens of times per minute. In that sense the sidechain is part of the broadcast's credibility, not merely its plumbing [7][8].\n\nDetector design deserves theoretical attention of its own. A sidechain is only as honest as its trigger: it should respond to speech, not to breaths, desk thumps, keyboard noise or crowd leakage into the caster microphone. High-pass filtering the detector, gating it below speech level and giving each caster a separate trigger path all protect the gain reduction from false orders. Lookahead, where the programme path is delayed a few milliseconds behind the detector, lets depth arrive with the first consonant instead of after it. These details decide whether the elegant ratio arithmetic survives contact with a real desk [9][10]."
+    },
+    {
+      "title": "Method",
+      "text": "The scenario is a peak team-fight moment in an arena broadcast. Three sound sources reach the viewer. Caster speech has a short-term level of minus 19 decibels relative to full scale. The game bus, with stacked ability effects, sits at minus 16 decibels. Crowd noise, raised but not yet roaring, sits at minus 23 decibels. These are illustrative desk levels for a loud moment, chosen so that the unducked mix is genuinely difficult: speech begins below the combined masker. All results can be rebuilt from these three numbers and the formulas stated here.\n\nMasker level is the energetic sum of the game and crowd buses after ducking. Decibel levels cannot be added directly, so each is converted to power, summed, and converted back. Speech-to-masker ratio is then caster level, plus any deliberate caster lift, minus masker level. Six strategies are compared. They range from no ducking, through shallow and deep game-only ducking, to combined strategies that also duck the crowd at half the game depth and lift the caster by two decibels. An extreme strategy tests what happens when depth is pushed to eighteen decibels on the game and nine on the crowd.\n\nIntelligibility is modelled with a logistic curve in speech-to-masker ratio. The curve reaches fifty percent at a ratio of minus one decibel and rises with a scale of two and a half decibels, so each additional two and a half decibels multiplies the odds of understanding by the constant e. This is a transparent proxy for sentence intelligibility with contextual guessing, not a claim about any individual listener. A second, penalised listener is modelled by subtracting five decibels from the ratio, representing some combination of hearing loss, poor playback, room noise or second-language listening. Both listeners are reported for every strategy.\n\nRetained spectacle is tracked as the fraction of game-bus energy remaining during speech, which is ten raised to the power of minus depth over ten. Six decibels of ducking leaves about a quarter of the energy; twelve leaves about a sixteenth; eighteen leaves under two percent. This measure keeps the cost side of the trade-off in the same table as the benefit side. A strategy that wins intelligibility by deleting the game should have to say so in numbers.\n\nRelease behaviour is modelled as exponential gain recovery. When speech stops, ducking depth decays from its full value with time constant tau, and three quantities are reported: the time for depth to fall to two decibels, the mean depth across a typical one point two second commentary gap, and the initial recovery rate in decibels per second, which serves as a pumping-risk indicator. Commentary rhythm is set at four-second phrases separated by one point two second gaps, a speech duty cycle of about seventy-seven percent during excited play. Four release constants are tested, from 0.15 to 1.5 seconds.\n\nAttack behaviour is modelled as a linear gain ramp. The mean ducking depth across the first 250 milliseconds of a phrase, roughly its first word, is computed for attack times of five, fifty, two hundred and five hundred milliseconds at twelve decibels of depth. This isolates the swallowed-first-word failure: a slow attack can have perfect steady-state depth and still mask every phrase onset, which is where casters place names, verbs and calls.\n\nAverage loudness consequence is estimated from duty cycle. Across phrases and gaps, the game bus energy is the duty-weighted sum of its ducked and unducked states, converted back to decibels. This ignores release tails and is therefore a slight underestimate of the loss, stated openly. Recording and mixing practice supports judging such systems on programme loudness rather than momentary meters [10], and loudness measurement follows the established gated approach of broadcast standards [11][12].\n\nSensitivity checks vary the assumptions most likely to differ between productions. Crowd level is examined because arena size and microphone placement move it widely, and the crowd floor is the central mechanism of the article. Caster lift is separated from ducking so that its contribution can be credited honestly. The penalised listener is varied implicitly by reporting both listeners everywhere, since a strategy that only works for ideal ears is a different product from one that works for the audience that actually shows up.\n\nThe model has clear limits. It treats levels as steady during a phrase, although real speech and effects fluctuate. It uses one broadband ratio, although band-selective masking would sharpen the picture. It assumes the sidechain detector triggers perfectly on speech and never on crowd swells or desk noise. These simplifications suit a planning tool whose purpose is to compare strategies under stated assumptions. They would not support a promise about a specific broadcast, and no such promise is made [4][10].\n\nThe procedure follows five steps. First, the selection criteria fix one peak moment, three source levels and six strategies. Second, the protocol assigns ducking depths, crowd ratios and caster lift to each strategy. Third, the analysis computes masker level, ratio, intelligibility for both listeners and retained game energy. Fourth, the compare step ranks strategies and locates the crowd-floor ceiling. Fifth, the review step tests release, attack and average-loudness consequences. Data sources are the stated parameters themselves, since no external sample was collected.\n\nA worked example shows the full chain for the moderate combined strategy. Game ducked by nine decibels falls to minus 25, and crowd ducked by four and a half falls to minus 27.5. Their energetic sum is minus 23.06 decibels, because neither source now dominates the other completely. Caster speech lifted by two decibels sits at minus 17, giving a ratio of plus 6.06. The logistic curve converts that ratio to 94.4 percent intelligibility, and the penalised listener, five decibels worse, reaches 69.5 percent. Every other row of the results table follows the same four operations, so any reader with a calculator can audit the ranking."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The unducked baseline is worse than intuition suggests. Game at minus 16 and crowd at minus 23 sum energetically to a masker of minus 15.21 decibels, because the louder source dominates the sum. Against caster speech at minus 19, the ratio is minus 3.79 decibels. The logistic model puts intelligibility at 24.7 percent for the ideal listener and 4.2 percent for the penalised listener. In plain terms, three quarters of the commentary is being thrown away at exactly the moment of peak action. Any broadcast that sounds like this is not mixing; it is hoping.\n\nShallow ducking rescues a surprising amount. Six decibels on the game bus alone lowers the masker to minus 19.46 decibels and raises the ratio to plus 0.46. Intelligibility jumps to 64.2 percent, and the penalised listener climbs to 19.5 percent. The game retains 25.1 percent of its energy during speech, which still reads as present rather than absent. This is the steep part of the S-curve doing its work: the first six decibels are the cheapest intelligibility in the entire system, and a production that does nothing else should at least do this.\n\nDeep game-only ducking keeps helping, but with visibly diminishing returns. Twelve decibels on the game gives a masker of minus 21.81, a ratio of plus 2.81, intelligibility of 82.1 percent and 38.3 percent for the penalised listener. Game energy during speech falls to 6.3 percent. The second six decibels bought about eighteen points of intelligibility, against about forty points for the first six. The trade is still defensible, but the exchange rate has changed, and the spectacle cost has quadrupled in energy terms.\n\nPushing game-only ducking to eighteen decibels exposes the ceiling. The masker only falls to minus 22.67, the ratio reaches plus 3.67, and intelligibility reaches 86.6 percent, with the penalised listener at 46.7 percent. Six more decibels of depth, cutting game energy to 1.6 percent, bought four and a half points. The reason is arithmetic, not taste. Even if the game bus were muted entirely, the unducked crowd at minus 23 would cap the ratio at plus 4 decibels. Once the ducked game falls below the crowd, the crowd is the masker, and further game depth is theatre. This crowd floor is the central result of the article.\n\nThe finding reframes a common studio argument. When commentary is still unclear after deep ducking, the instinct is to duck deeper or to blame the caster for not shouting. The model shows the bottleneck has moved. The remaining masker is the crowd, and the remaining lever on the speech side is caster level itself. Productions that keep squeezing the game bus are paying spectacle for intelligibility they do not receive, while the actual masker sits untouched on another fader.\n\nCombined strategies break through the floor. Ducking the game by twelve decibels, the crowd by six, and lifting the caster by two decibels gives a masker of minus 25.46 and a ratio of plus 8.46. Intelligibility reaches 97.8 percent for the ideal listener and 85.6 percent for the penalised listener. The same twelve decibels of game depth that stalled at 82.1 percent now sits inside a system that nearly saturates comprehension. Nothing exotic was added: a half-depth crowd duck and a modest voice lift, both ordinary desk moves, did what unlimited game depth could not.\n\nA moderate combined strategy shows that the breakthrough does not require maximal settings. Nine decibels on the game, four and a half on the crowd and the same two-decibel caster lift give a masker of minus 23.06, a ratio of plus 6.06, intelligibility of 94.4 percent and 69.5 percent for the penalised listener. Game energy retained during speech doubles to 12.6 percent compared with the twelve-decibel version. For many broadcasts this is the sweet spot: comprehension near saturation for ideal listeners, a working margin for penalised listeners, and an arena that still feels present under the voice.\n\nThe extreme strategy marks the far boundary. Eighteen decibels on the game and nine on the crowd, without caster lift, reach a ratio of plus 10.88 and intelligibility of 99.1 percent, with the penalised listener at 94.0 percent. Those are the best comprehension numbers in the table and nearly the worst spectacle numbers: 1.6 percent of game energy and 12.6 percent of crowd energy survive during speech. The model does not forbid this choice, but it prices it. A production choosing extreme depth is choosing a radio commentary with arena seasoning, and should know that is the choice being made.\n\nThreshold analysis states the design targets crisply. In this model, ninety percent intelligibility needs a ratio of plus 4.49 decibels, and ninety-five percent needs plus 6.36. Game-only ducking can never reach either target, because its ceiling is plus 4. The moderate combined strategy clears ninety-five for the ideal listener, and the recommended combined strategy clears it with margin while also bringing the penalised listener above eighty-five. Targets like these convert a taste argument into a checkable specification: name the intelligibility, name the listener, then solve for the buses.\n\nRelease timing decides whether the system feels like breathing or pumping. At twelve decibels of depth, a release constant of 0.15 seconds recovers to within two decibels in 0.27 seconds, but its initial recovery rate is 80 decibels per second, a surge the ear hears between words. A constant of 0.4 seconds recovers in 0.72 seconds, inside the typical 1.2 second gap, at a gentler 30 decibels per second, with mean gap depth of 3.8 decibels. A constant of 0.8 seconds needs 1.43 seconds, longer than the gap, so the game never fully returns during excited commentary. At 1.5 seconds the mean gap depth is 8.26 decibels and the arena is effectively held down for the whole fight. The middle setting is not a compromise of indecision; it is the one matched to phrase rhythm.\n\nAttack timing guards the first word. With twelve decibels of depth, a five-millisecond attack delivers mean depth of 11.88 decibels across the first 250 milliseconds, and a fifty-millisecond attack delivers 10.8. A two-hundred-millisecond attack delivers only 7.2, and a five-hundred-millisecond attack only 3.0. Slow attack therefore re-creates the unducked problem at every phrase onset, precisely where casters front-load information. The practical window is roughly five to fifty milliseconds, fast enough to protect onsets, slow enough to avoid gain-change artefacts, ideally with a short lookahead so the duck begins a breath before the voice [9][10].\n\nAverage loudness tells the longer story. With speech occupying about seventy-seven percent of excited play, six decibels of ducking costs 3.73 decibels of average game loudness, nine costs 4.86, twelve costs 5.55 and eighteen costs 6.16. Two lessons follow. First, ducking is never free at programme level, which is why loudness-normalised delivery should be checked with the sidechain active, not bypassed [11][12]. Second, the average cost saturates just as intelligibility does: going from twelve to eighteen decibels of depth costs only 0.61 further decibels on average, because the unducked gaps dominate the energy sum. Depth arguments conducted on peak meters alone mislead in both directions.\n\nCrowd sensitivity deserves emphasis because arenas differ. A small studio crowd ten decibels below the game barely matters, and game-only ducking performs almost as the naive view expects. A stadium crowd near game level makes the floor arrive early and hard. Broadcasters should therefore measure their own crowd bus at peak moments rather than copying settings from another production. The transferable result is the structure: find the floor, then decide which buses move. The specific decibel values belong to each arena, each game and each caster pair.\n\nGame-side design can make all of this easier. Observer clients that expose separate buses for effects, music, crowd and interface sounds let the broadcast duck the masking components hardest and spare the atmospheric ones. Dynamic range that is exciting in a player's headphones can be excessive in a spectator mix, where no one needs to hear a footstep through a wall. Developers who ship a spectator mix preset, with compressed effects and a carved voice band, are not dumbing their game down. They are acknowledging that watching and playing are different audio tasks with different ratios [3][7].\n\nSeveral failure modes in real broadcasts follow from ignoring this structure. If the detector listens to a caster microphone that also picks up arena noise, crowd swells trigger ducking when nobody is speaking, and the game collapses for no reason. If both casters share one sidechain without care, the quieter voice may never trigger depth that the louder voice sets. If music is routed through the game bus, every phrase chops the score. Each failure corresponds to a term of the model being violated: wrong detector, wrong bus, wrong timing. The model's value is that it names the terms before the show does.\n\nTelemetry can replace every illustrative parameter with a measured one. Productions can log short-term levels of speech, game and crowd buses, gain reduction over time, and phrase-gap rhythm per caster. Those logs reveal the actual crowd floor, the actual duty cycle and whether release matches the casters who are really on air. Viewer-side signals, such as rewind behaviour, chat complaints about audibility and retention across maps, can be compared against mix settings. The model tells the team which quantities to log and which comparisons to make once the logs arrive [6][8].\n\nAccessibility options map cleanly onto the parameters. A commentary-forward alternate mix is simply the combined strategy pushed further: deeper crowd duck, more caster lift, perhaps captions carrying what audio still misses. Offering it as a selectable stream costs little once buses exist, and it converts the penalised listener from a design afterthought into a served audience. Default mixes should still clear a comfortable margin, because most viewers never change settings. The penalised-listener column is the honest scoreboard for that default [8].\n\nA counter-argument deserves respect. Some broadcasts deliberately ride the chaos, letting casters shout over fights because the strain itself signals importance. The model does not refute that aesthetic; it prices it. A production choosing chaos should know it is spending comprehension, disproportionately from penalised listeners, to buy excitement. Occasional deliberate peaks, where the crowd genuinely overwhelms for a few seconds, can be thrilling precisely because the surrounding mix is controlled. Permanent masking is not a peak. It is just a mix that never recovers.\n\nMusic and stingers need their own rule. Short musical hits under replays behave like crowd noise: broadband, emotional and expendable during speech. Ducking them at crowd depth, rather than game depth, preserves their identity while clearing the voice. Conversely, a single signature sound that viewers associate with a play, such as a particular ultimate ability cue, may deserve protection from ducking so that the audience hears the event the caster is naming. Bus architecture is where these editorial decisions become enforceable.\n\nFinally, rehearsal should test the peak, not the calm. A sound check with one caster reading levels over a quiet game verifies almost nothing about the fight moment modelled here. Productions should rehearse with recorded peak fights, both casters excited, crowd at full level, and check intelligibility from the penalised seat: phone speaker, room noise, half attention. Settings that survive that test will feel effortless in calm moments. Settings tuned in calm moments will fail exactly when the audience is largest.\n\nCaster technique interacts with the system rather than sitting outside it. A caster who speaks in shorter phrases with cleaner gaps gives the release time room to work, while continuous shouting at one level holds the sidechain down and flattens the arena for minutes at a time. Coaching casters to leave breath gaps after big calls is therefore an audio intervention, not merely a style preference. Similarly, a colour commentator who waits for the play-by-play voice to finish avoids two speech signals competing for one detector. The best ducking settings assume disciplined voices, and disciplined voices make moderate settings sound generous [2][6].\n\nLatency adds a final practical constraint for remote productions. When casters commentate from another city, their voices arrive delayed against the game feed, and a sidechain triggered by the delayed voice ducks the game after the moment it should clear. Aligning detector and programme paths, or delaying the game bus to match the voice, restores the timing the model assumes. Productions that skip this alignment often compensate with deeper ducking, treating a timing fault as a depth problem and paying spectacle for a synchronisation error."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Broadcast ducking is the allocation of a ratio. In the scenario model, unducked commentary over a peak fight reaches only 24.7 percent intelligibility, shallow game ducking raises it to 64.2 percent, and deep game-only ducking stalls at 82.1 percent against a crowd floor that caps the speech-to-masker ratio at plus 4 decibels. Combined ducking breaks that ceiling: twelve decibels on the game, six on the crowd and a two-decibel caster lift reach a ratio of plus 8.46 and 97.8 percent intelligibility, with the penalised listener at 85.6 percent. Depth on one bus is not a strategy. Allocation across buses is.\n\nThe first recommendation is to find the crowd floor before choosing depth. Measure game and crowd levels at peak moments, compute the ratio ceiling that game-only ducking cannot cross, and compare it with the ratio your intelligibility target requires. If the ceiling sits below the target, no game depth will save the mix, and the crowd bus plus caster lift must move. This single check prevents the most common wasted effort in broadcast audio: squeezing a bus that is no longer the masker.\n\nThe second recommendation is to tune timing against commentary rhythm. Attack in the five to fifty millisecond window protects first words without audible lurches. Release near a 0.4 second constant returns the arena inside typical phrase gaps at twelve decibels of depth, while much faster release pumps and much slower release never lets the game back. Measure your casters' phrase and gap structure, then set release so recovery completes inside the gap. Timing matched to speech is what makes ducking feel invisible.\n\nThe third recommendation is to check every mix against a penalised listener. Subtract five decibels, listen on a phone speaker in a noisy room, and confirm that commentary still carries. Offer a commentary-forward alternate mix where the platform allows it. Accessibility in broadcast audio is mostly ratio margin, honestly measured, and the viewers who need it are already in the audience whether the mix acknowledges them or not.\n\nThe contribution of this article is a compact framework for that allocation: energetic masker summation, a logistic intelligibility curve, retained-energy accounting, and exponential release analysis matched to phrase rhythm. A production can dispute any level chosen here. It cannot easily dispute the structure, because each term corresponds to a fader, a detector or a listener that really exists. Future work should replace the illustrative levels with logged bus data from real broadcasts, across games, arenas and caster pairs. Until then, the model stands as a transparent planning tool, ensuring that when the fight peaks and the crowd rises, the caster's words arrive with the spectacle rather than underneath it.\n\nTwo practical checks summarise the method for a production team. First, write down peak speech, game and crowd levels, compute the crowd-floor ceiling, and confirm that the chosen strategy clears the intelligibility target for both the ideal and penalised listener. Second, rehearse the loudest recorded fight with both casters excited and listen from the worst seat in the house. If the words survive there, the mix is ready. These checks take an afternoon and prevent the failures that audiences remember.\n\nThis article offers a new framework for that work and, it is hoped, a practical advance over tuning ducking by ear in quiet moments. The framework is deliberately small enough to run on a spreadsheet and explicit enough for engineers, producers and game audio designers to argue with. Its parameters will differ in every broadcast that adopts it. Its central lesson will not: intelligibility is bought with ratio, the crowd sets the floor, and the sidechain should spend its depth where the masking actually is.\n\nNone of this requires turning esports broadcasts into quiet, polite radio. The arena should roar, the abilities should crack, and the crowd should surge when a series turns. Ducking, allocated across buses and timed to speech, is what allows those moments to stay loud without burying the words that explain them. Productions that measure their crowd floor, name their intelligibility target and rehearse from the worst seat will keep both halves of the product: the spectacle viewers came for, and the story that makes the spectacle mean something."
+    }
+  ],
+  "slug": "broadcast-audio-ducking-caster-intelligibility-esports-design",
+  "tables": [
+    {
+      "caption": "Ducking strategies at a peak team fight: caster minus 19 dB, game minus 16 dB, crowd minus 23 dB",
+      "rows": [
+        [
+          "Strategy",
+          "Game duck (dB)",
+          "Crowd duck (dB)",
+          "Caster lift (dB)",
+          "Masker (dB)",
+          "SNR (dB)",
+          "Intelligibility (%)",
+          "Penalised listener (%)",
+          "Game energy retained (%)"
+        ],
+        [
+          "No ducking",
+          0,
+          0,
+          0,
+          -15.21,
+          -3.79,
+          24.7,
+          4.2,
+          100
+        ],
+        [
+          "Shallow game-only",
+          6,
+          0,
+          0,
+          -19.46,
+          0.46,
+          64.2,
+          19.5,
+          25.1
+        ],
+        [
+          "Deep game-only",
+          12,
+          0,
+          0,
+          -21.81,
+          2.81,
+          82.1,
+          38.3,
+          6.3
+        ],
+        [
+          "Extreme game-only",
+          18,
+          0,
+          0,
+          -22.67,
+          3.67,
+          86.6,
+          46.7,
+          1.6
+        ],
+        [
+          "Moderate combined",
+          9,
+          4.5,
+          2,
+          -23.06,
+          6.06,
+          94.4,
+          69.5,
+          12.6
+        ],
+        [
+          "Recommended combined",
+          12,
+          6,
+          2,
+          -25.46,
+          8.46,
+          97.8,
+          85.6,
+          6.3
+        ],
+        [
+          "Extreme combined",
+          18,
+          9,
+          0,
+          -29.88,
+          10.88,
+          99.1,
+          94,
+          1.6
+        ]
+      ],
+      "source": "Author's illustrative scenario model; parameters stated in the Method section."
+    },
+    {
+      "caption": "Release timing at 12 dB depth against a typical 1.2 second commentary gap",
+      "rows": [
+        [
+          "Release constant tau (s)",
+          "Time to 2 dB depth (s)",
+          "Mean depth in gap (dB)",
+          "Initial recovery rate (dB/s)",
+          "Assessment"
+        ],
+        [
+          0.15,
+          0.27,
+          1.5,
+          80,
+          "Pumping risk between words"
+        ],
+        [
+          0.4,
+          0.72,
+          3.8,
+          30,
+          "Returns inside the gap; recommended"
+        ],
+        [
+          0.8,
+          1.43,
+          6.21,
+          15,
+          "Game never fully returns in excited play"
+        ],
+        [
+          1.5,
+          2.69,
+          8.26,
+          8,
+          "Arena held down for the whole fight"
+        ]
+      ],
+      "source": "Author's illustrative scenario model; exponential release and phrase rhythm stated in the Method section."
+    }
+  ],
+  "title": "Broadcast audio ducking and caster intelligibility in esports spectating: depth, release and the crowd floor"
+}

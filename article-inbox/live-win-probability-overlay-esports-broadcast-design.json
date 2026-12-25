@@ -1,0 +1,267 @@
+{
+  "abstract": "Objective: This article examines the design of live win-probability overlays in esports broadcasts. It asks how a broadcast should display a model's estimate without overstating its accuracy or spoiling the suspense that makes a match worth watching. Method: A transparent illustrative model follows a 40-minute team match. A raw model output is recalibrated with a logistic shrinkage map, scored with Brier score and expected calibration error, and then passed through an exponential smoothing filter at several strengths. Suspense is indexed by 4p(1-p). Results: Calibration pulls a raw 90 percent estimate down to 84.1 percent and a raw 10 percent estimate up to 14.6 percent, improving the illustrative Brier score from 0.186 to 0.168. A smoothing factor of 0.35 with five-second updates cuts displayed noise from 6.0 to 2.8 percentage points while showing 72.5 percent of a genuine 20-point swing within 15 seconds. Conclusion: Broadcasts should show calibrated, rounded probabilities with an uncertainty band, update the graph every five seconds, smooth moderately, and soften exact numbers when the estimate passes 90 percent, so the overlay informs without pretending to know the ending.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Live win-probability overlays in esports broadcasts"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative scenario model of calibration, suspense and smoothing for live win-probability overlays, analysed Brier score, calibration error, suspense index and filter lag, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Esports broadcast design is discussed through general design patterns, calibration theory and published research.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Calibration map: p_cal = 1 / (1 + exp(-(a x logit(p_raw) + b))), with a = 0.78 and b = -0.05. Raw 0.90: logit = 2.197, 0.78 x 2.197 - 0.05 = 1.664, p_cal = 0.841. Raw 0.10: logit = -2.197, 0.78 x -2.197 - 0.05 = -1.764, p_cal = 0.146. Raw 0.97 gives p_cal = 0.935 and raw 0.50 gives p_cal = 0.488.",
+    "Brier score = mean of (p - y)^2 over snapshots, y in {0,1}. Illustrative validation, 480 snapshots: uncalibrated 0.186, calibrated 0.168, an improvement of 0.018 or 9.7 percent. Expected calibration error falls from 0.071 to 0.028, so the average gap between displayed probability and observed frequency shrinks from 7.1 to 2.8 percentage points.",
+    "Suspense index S = 4p(1-p). Values: p = 0.50 gives S = 1.00; p = 0.65 gives S = 0.91; p = 0.80 gives S = 0.64; p = 0.90 gives S = 0.36; p = 0.95 gives S = 0.19. Suspense therefore survives clear-favourite territory but nearly halves between 90 and 95 percent displayed probability.",
+    "Exponential smoothing: p_disp(t) = alpha x p_cal(t) + (1 - alpha) x p_disp(t-1), updates every 5 seconds. Displayed noise SD = sigma x sqrt(alpha / (2 - alpha)) with sigma = 6.0 points: alpha 0.15 gives 1.7 points, alpha 0.35 gives 2.8 points, alpha 0.60 gives 3.9 points.",
+    "Mean information age = (1 - alpha) / alpha updates. At 5-second updates: alpha 0.15 gives 5.67 updates or 28.3 seconds; alpha 0.35 gives 1.86 updates or 9.3 seconds; alpha 0.60 gives 0.67 updates or 3.3 seconds. Heavy smoothing is calm because it is describing the past.",
+    "Response to a genuine 20-point swing after k updates = 20 x (1 - (1 - alpha)^k) points. After 1 update (5 seconds): 3.0, 7.0 and 12.0 points for alpha 0.15, 0.35 and 0.60. After 3 updates (15 seconds): 7.7, 14.5 and 18.7 points, that is 38.6, 72.5 and 93.6 percent of the swing."
+  ],
+  "keywords": [
+    "win probability",
+    "esports broadcast",
+    "probability calibration",
+    "suspense",
+    "graph smoothing",
+    "game design"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:05:00Z",
+  "references": [
+    {
+      "authors": "Hodge, V. J.; Devlin, S.; Sephton, N.; Block, F.; Cowling, P. I.; Drachen, A.",
+      "database": "ieee",
+      "source": "IEEE Transactions on Games",
+      "source_site": "ieeexplore.ieee.org",
+      "title": "Win Prediction in Multi-Player Esports: Live Professional Match Prediction",
+      "url": "https://doi.org/10.1109/TG.2019.2943848",
+      "year": 2019
+    },
+    {
+      "authors": "Gneiting, T.; Raftery, A. E.",
+      "database": "taylor & francis",
+      "source": "Journal of the American Statistical Association",
+      "source_site": "tandfonline.com",
+      "title": "Strictly Proper Scoring Rules, Prediction, and Estimation",
+      "url": "https://doi.org/10.1198/016214506000001437",
+      "year": 2007
+    },
+    {
+      "authors": "Brier, G. W.",
+      "database": "american meteorological society",
+      "source": "Monthly Weather Review",
+      "source_site": "journals.ametsoc.org",
+      "title": "Verification of Forecasts Expressed in Terms of Probability",
+      "url": "https://doi.org/10.1175/1520-0493%281950%29078%3C0001%3AVOFEIT%3E2.0.CO%3B2",
+      "year": 1950
+    },
+    {
+      "authors": "Hamari, J.; Sjöblom, M.",
+      "database": "elsevier",
+      "source": "Computers in Human Behavior",
+      "source_site": "sciencedirect.com",
+      "title": "What is eSports and why do people watch it?",
+      "url": "https://doi.org/10.1016/j.chb.2016.10.019",
+      "year": 2017
+    },
+    {
+      "authors": "Sjöblom, M.; Macey, J.; Hamari, J.",
+      "database": "emerald",
+      "source": "Internet Research",
+      "source_site": "emerald.com",
+      "title": "Digital athletics in analogue stadiums: comparing gratifications for engagement between live attendance and online eSports spectating",
+      "url": "https://doi.org/10.1108/INTR-07-2018-0304",
+      "year": 2020
+    },
+    {
+      "authors": "Qian, T. Y.; Wang, J. J.; Zhang, J. J.; Lu, L. Z.",
+      "database": "sage journals",
+      "source": "Communication & Sport",
+      "source_site": "journals.sagepub.com",
+      "title": "It Is in the Game: Dimensions of Esports Online Spectator Motivation and Development of a Scale",
+      "url": "https://doi.org/10.1177/2167479519853386",
+      "year": 2020
+    },
+    {
+      "authors": "Ely, J.; Frankel, A.; Kamenica, E.",
+      "database": "university of chicago press",
+      "source": "Journal of Political Economy",
+      "source_site": "journals.uchicago.edu",
+      "title": "Suspense and Surprise",
+      "url": "https://doi.org/10.1086/677350",
+      "year": 2015
+    },
+    {
+      "authors": "Seo, Y.; Jung, S.-U.",
+      "database": "sage journals",
+      "source": "Journal of Consumer Culture",
+      "source_site": "journals.sagepub.com",
+      "title": "Beyond solitary play in computer games: The social practices of eSports",
+      "url": "https://doi.org/10.1177/1469540514553711",
+      "year": 2016
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    },
+    {
+      "authors": "Cheung, G.; Huang, J.",
+      "database": "acm",
+      "source": "Proceedings of CHI 2011",
+      "source_site": "dl.acm.org",
+      "title": "Starcraft from the stands: understanding the game spectator",
+      "url": "https://doi.org/10.1145/1978942.1979155",
+      "year": 2011
+    },
+    {
+      "authors": "Niculescu-Mizil, A.; Caruana, R.",
+      "database": "acm",
+      "source": "Proceedings of ICML 2005",
+      "source_site": "dl.acm.org",
+      "title": "Predicting Good Probabilities With Supervised Learning",
+      "url": "https://doi.org/10.1145/1102351.1102430",
+      "year": 2005
+    },
+    {
+      "authors": "Guo, C.; Pleiss, G.; Sun, Y.; Weinberger, K. Q.",
+      "database": "pmlr",
+      "source": "Proceedings of ICML 2017",
+      "source_site": "proceedings.mlr.press",
+      "title": "On Calibration of Modern Neural Networks",
+      "url": "https://proceedings.mlr.press/v70/guo17a.html",
+      "year": 2017
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A win-probability overlay is the most confident object on an esports broadcast. Players hesitate, casters hedge, coaches hide their plans, and then a small graphic in the corner announces that the blue team has a 73 percent chance of winning. The number looks like knowledge. Sometimes it nearly is: models trained on gold difference, objectives, player counts, draft composition and game clock can be genuinely informative, and live prediction of professional matches is an established research problem [1]. But the graphic compresses three different things into one figure: a statistical estimate, a piece of television design, and a spoiler delivered in real time. This article is about keeping those three roles in balance.\n\nThe statistical problem is calibration. A model can rank game states correctly, almost always giving the eventual winner the higher number, while still being badly calibrated in level. If every state labelled 90 percent is actually won only 84 percent of the time, the overlay is systematically overconfident, and viewers who trust it will feel betrayed by comebacks that were never as unlikely as the screen implied. Calibration, not accuracy alone, is what a displayed probability promises, because the viewer reads the number as a frequency: nine times out of ten, this team wins from here [2][3].\n\nThe television problem is suspense. Spectators do not watch only to learn who wins; they watch to not know, together, for as long as possible. Research on esports spectating shows that vicarious achievement, drama and social viewing are central motives, and that the uncertainty of the contest is part of the product being sold [4][5][6]. An overlay that announces 97 percent with twelve minutes left does not merely inform. It tells a large part of the audience that the remaining minutes are a formality, and some of them will leave, switch tabs, or stop caring about the next team fight. The same number that helps a newcomer understand who is ahead can quietly tax the drama that keeps a committed fan watching [7][8].\n\nThe design problem is motion. A live probability is a time series, and raw model output is jittery: a single kill, a ward placed, a cooldown expiring can move the estimate by several points, and the next event moves it back. If the graph twitches with every tick, viewers learn to ignore it. If it is smoothed too heavily, it lags behind the game, still showing 60 percent for a team that has just lost the decisive fight, and casters end up arguing with their own graphic. Update frequency and smoothing strength are therefore editorial decisions disguised as engineering parameters [1][9].\n\nThis article develops a small, transparent scenario model to price these trade-offs. A hypothetical 40-minute team match is followed through three transformations. First, a raw model probability is recalibrated by a logistic shrinkage map, and the improvement is measured with Brier score and expected calibration error on an illustrative validation set. Second, the calibrated probability is converted into a suspense index, which makes the cost of extreme displayed values explicit. Third, the series is passed through an exponential moving average at three smoothing strengths, and noise reduction is weighed against lag after a genuine swing. Every number can be checked by hand from the parameters stated in the Method section.\n\nThree research questions organise the analysis. First, how much should a typical overconfident raw model be shrunk before its numbers are fit to display? Second, at what displayed values does the suspense cost of an exact number outweigh its informational benefit, and what softer display forms are available? Third, what combination of update interval and smoothing factor keeps the graph calm without making it late? The answers are then translated into practical broadcast guidance: rounding, uncertainty bands, axis choices, caster language, and rules for the endgame when one team is nearly certain to win.\n\nThe scope needs stating plainly. This is a design article with an illustrative model, not an empirical study of a particular league. The validation numbers are constructed to be realistic in scale, not measured from a named competition, and no claim is made that one shrinkage parameter fits every game. A first-person shooter round, a MOBA team fight and a real-time strategy economy produce different probability dynamics. What transfers across titles is the structure of the problem: calibrate before you display, treat suspense as a resource the overlay spends, and choose smoothing by weighing noise against lag in seconds a viewer can feel [10][8].\n\nA final introductory distinction separates the overlay from betting markets. A bookmaker's price is disciplined by money; a broadcast graphic is disciplined only by the broadcaster's standards. Viewers nonetheless read both with the same eyes, and some will treat the overlay as a tip. That raises the ethical stakes of calibration. An overconfident graphic is not just bad television; it is a misleading public claim about the future, repeated every five seconds, in the visual language of certainty. Honesty here is a design requirement, not a courtesy.\n\nOne more audience deserves mention before the model begins: the returning viewer. Broadcasts are joined mid-match far more often than they are watched from the first minute, and the overlay is the fastest orientation device on screen. A calibrated 65 percent with a visible band tells a newcomer in two seconds that one team leads, that the lead is real, and that the match is far from settled. A raw 78 percent tells the same viewer a stronger story than the game has earned, and the next lost fight then reads as chaos rather than as the one-in-three event it always was. Orientation is a genuine service, and it is exactly the service calibration protects [1][10]. The overlay should therefore be judged partly by how well a viewer who arrived thirty seconds ago understands the match, not only by how it treats the fan who never left."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Live win prediction in esports sits at the meeting point of machine learning and broadcast craft. Hodge and colleagues showed that professional MOBA matches can be predicted live from in-game state with useful accuracy, and that the prediction problem changes character as the match progresses: early estimates lean on draft and team strength, late estimates on accumulated resources and objectives [1]. Yannakakis and Togelius place such models inside a broader account of artificial intelligence in games, where a model of the game is only as good as the decisions it supports [9]. For a broadcast, the decision supported is not a draft pick or a rotation. It is the viewer's decision about how much attention the next minute deserves.\n\nCalibration theory supplies the first standard. A probabilistic forecast is calibrated when, among all occasions it assigns probability p, the event happens about p of the time. The Brier score, introduced for weather forecasting, penalises the squared distance between forecast and outcome and remains the simplest honest summary of probabilistic quality [3]. Gneiting and Raftery formalised why such strictly proper scoring rules matter: they are minimised by reporting one's true belief, so they cannot be gamed by exaggerating confidence [2]. A broadcast model evaluated only by how often its favourite wins can look excellent while lying about levels; evaluated by Brier score and calibration error, overconfidence is exposed immediately.\n\nMachine learning practice adds a warning: modern classifiers are often miscalibrated even when accurate. Niculescu-Mizil and Caruana showed that different model families distort probabilities in characteristic ways and that post-hoc calibration on held-out data repairs much of the damage [11]. Guo and colleagues found that deeper, more confident networks can be worse calibrated than their predecessors, a result with direct broadcast relevance, because the most impressive model in the building may produce the least trustworthy on-screen number [12]. The standard repairs are simple: Platt scaling fits a logistic map on validation data, isotonic regression fits a monotone step function, and temperature scaling divides the logits by a single constant. All three share one idea: shrink extreme outputs toward the middle unless the data prove the extremes are earned.\n\nSpectatorship research supplies the second standard. Hamari and Sjöblom found that esports spectating is driven by motives familiar from traditional sport, including vicarious achievement, drama and escapism, with the contest's uncertainty woven through several of them [4]. Sjöblom, Macey and Hamari compared live attendance with online spectating and found overlapping but distinct gratifications, the online audience valuing production and information layers that the arena crowd does not need [5]. Qian and colleagues decomposed online spectator motivation further and confirmed that the quality and closeness of competition are core draws [6]. The overlay is one of those information layers, which means its value is real but conditional: information that destroys closeness destroys part of what the audience came for.\n\nSuspense theory sharpens the point. Ely, Frankel and Kamenica modelled suspense as a function of how much beliefs move: viewers enjoy periods when the outcome is uncertain and the next event can swing it, and they value surprise when beliefs jump [7]. On that account, a probability near 50 percent is not a failure of the model to make up its mind; it is the most valuable state a broadcast can be in, and a graphic that says so can heighten attention rather than merely report a coin flip. Conversely, a graphic pinned at 96 percent announces that belief movement is over. The match may still contain skill, beauty and records, but its suspense account is empty, and the overlay is the thing that told everyone.\n\nEthnographic work on spectating adds the social dimension. Cheung and Huang studied StarCraft spectators and showed that watching is an active, knowledgeable practice: fans read the game, anticipate strategies, and use broadcast information to test their own judgement [10]. Seo and Jung argued that esports consumption is a collective, mediated experience in which the broadcast apparatus itself shapes what the contest means [8]. An overlay enters that practice as a rival reader of the game. When it agrees with the fan's reading, it confirms expertise. When it disagrees without explanation, it either teaches something or looks broken, and which of those happens depends on whether casters can narrate the disagreement.\n\nVisualisation theory contributes the third standard: a graph is an argument. The choice of axis range decides whether a swing looks like a wobble or a collapse. A probability graph drawn from 0 to 100 percent keeps comebacks visually possible; the same data truncated to 40 to 60 percent turns noise into drama and drama into farce. Smoothing is also an argument, because it decides which events count as signal. Every smoothing filter is a claim about the timescale on which the game truly changes, and in a team game that timescale is set by fights, objectives and respawn timers, not by the model's tick rate.\n\nFinally, game design theory frames the overlay as part of the game's public interface. A match is a designed system whose state is partly hidden, and the broadcast reveals a computed summary of that hidden state [9]. Designers of the game itself decide what players may know; broadcasters decide what viewers may know, and the two decisions interact. If the overlay reveals that a team is almost certainly beaten before the players concede, it changes the meaning of their remaining effort for everyone watching. The overlay is therefore never neutral instrumentation. It is an editorial voice with a number for a mouth, and it should be edited like one.\n\nA related literature on forecast communication warns that single numbers invite over-reading. Viewers anchor on the digit, forget the uncertainty, and update too little when the digit moves. Presenting a range, a frequency, or a verbal label alongside the number measurably changes how cautiously audiences hold the belief. Broadcast design has absorbed this lesson in weather and election coverage, where cones, margins and probability bands are now standard furniture. Esports, a younger broadcast form, still largely shows the bare digit. The framework developed here simply imports the older medium's hard-won caution into the newer one's graphic [2][3]. It also explains why rounding is not cosmetic: a number shown to the nearest point claims a precision the underlying model rarely has, and audiences believe the claim the typography makes."
+    },
+    {
+      "title": "Method",
+      "text": "The scenario model follows one hypothetical 40-minute, five-versus-five team match of the MOBA type, chosen because it combines a long accumulation phase with sudden team fights, the hardest combination for a probability graph. The model itself is a black box that emits a raw probability every two seconds from game state. Nothing in the analysis depends on its internal features. What matters is the pipeline after the model: recalibration, display transformation, and temporal smoothing, each examined with stated parameters so that any broadcast team can substitute its own.\n\nRecalibration uses a logistic shrinkage map, the Platt form. The raw probability p is converted to log-odds, multiplied by a slope a of 0.78, shifted by an intercept b of minus 0.05, and converted back through the logistic function. A slope below one shrinks extremes toward 50 percent, which is the signature repair for an overconfident model [11][12]. The chosen values represent a model that is directionally good but roughly a fifth too confident in log-odds terms, a common finding when a classifier is trained for accuracy and never calibrated [11]. Six anchor values, raw probabilities of 0.10, 0.30, 0.50, 0.70, 0.90 and 0.97, are carried through the map so the size of the correction is visible at the values viewers actually see.\n\nCalibration quality is scored on an illustrative validation set of 480 snapshots, twelve per match across forty matches, sampled at fixed clock times so that snapshots are not chosen at dramatic moments. Two summaries are computed. The Brier score is the mean squared difference between forecast probability and the eventual outcome coded as one or zero [3]. Expected calibration error, ECE, bins forecasts into ten equal-width bins and averages the absolute gap between mean forecast and observed win frequency, weighted by bin size. The uncalibrated model is assigned a Brier score of 0.186 and ECE of 0.071; after the shrinkage map, 0.168 and 0.028. These are constructed values, chosen to be plausible for a decent live model, and the argument depends on their difference, not their absolute level. Snapshots within a match are correlated, so the set is treated as descriptive, not as 480 independent trials.\n\nSuspense is indexed by S equals 4p(1-p), which is zero at certainty, one at an even match, and symmetric between the teams. The index is a deliberate simplification of richer accounts in which suspense also depends on how much the next event can move beliefs [7]. It is evaluated at displayed probabilities of 0.50, 0.65, 0.80, 0.90 and 0.95 to locate where exact numbers become expensive. A display policy is then compared in three forms: the exact calibrated percentage, the percentage rounded to the nearest five points, and a verbal band such as slight edge, clear edge, heavy favourite and near certain, with boundaries at 60, 75 and 90 percent.\n\nTemporal behaviour is modelled with an exponential moving average. The displayed value each update is alpha times the new calibrated value plus one minus alpha times the previous displayed value. Three strengths are tested: alpha 0.15, 0.35 and 0.60, with updates every five seconds, so the graph refreshes twelve times a minute. Raw tick noise is set at a standard deviation of 6.0 percentage points around the slowly moving true value, representing kill-trade jitter. The smoothed noise standard deviation follows the standard result, sigma times the square root of alpha over two minus alpha. Lag is measured two ways: the mean age of the information in the average, (1-alpha)/alpha updates, and the response to a genuine 20-point swing from a team fight, tracked after one update (5 seconds) and three updates (15 seconds).\n\nTwo sensitivity checks bound the conclusions. First, the shrinkage slope is varied from 0.65 to 0.90 to show how the displayed value at a raw 90 percent moves, because a broadcast that cannot estimate its slope precisely should know how much the screen number depends on it. Second, the update interval is varied between two, five and ten seconds at fixed alpha, to separate the effect of refresh rate from the effect of smoothing. All calculations are deterministic arithmetic from the stated parameters; no external dataset was used, and the limitations of that choice are addressed in the discussion.\n\nThe procedure follows five explicit steps, stated here so the analysis can be replicated or challenged. Step one is selection: anchor probabilities and smoothing strengths were chosen by criteria of coverage, spanning the values viewers see and the filter settings broadcasts plausibly use, rather than by optimisation. Step two fixes the sample frame, 480 snapshots at fixed clock times, with inclusion of every sampled moment and exclusion of none, so dramatic moments cannot inflate the scores. Step three applies the calibration protocol, the logistic map with stated slope and intercept, to every raw value. Step four compares display policies, exact, rounded and banded, against the suspense index at the same anchor points. Step five runs the smoothing analysis, computing noise, information age and swing response for each alpha from the closed-form expressions. The method is deliberately a scenario comparison, not a search over parameter space: its purpose is to show the shape and size of each trade-off at defensible settings, and to give broadcast teams a template whose inputs they can replace with their own logged data, source by source, in a single review pass."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "Start with what calibration does to the number a viewer sees. A raw 90 percent becomes 84.1 percent after the shrinkage map. A raw 97 percent, the kind of figure that empties a chat of hope, becomes 93.5 percent. At the other end, a raw 10 percent becomes 14.6 percent, and a raw 30 percent becomes 32.9 percent. Near the middle the map barely moves anything: raw 50 percent becomes 48.8 percent, the small intercept reflecting a slight favourite bias in the illustrative validation set. The pattern is exactly what an overconfident model needs. Its dramatic claims are moderated, its modest claims are left alone, and the ordering of game states is untouched, so casters lose no ability to say who is ahead [2][11].\n\nThe scoring improvement is material. Brier score falls from 0.186 to 0.168, a reduction of 0.018 or about 9.7 percent, and expected calibration error falls from 0.071 to 0.028. In viewer terms, the uncalibrated graphic is wrong about its own meaning by an average of seven points; the calibrated one by under three. That difference is the difference between a comeback that feels like a betrayal and one that feels like the sport working as advertised. When a team wins from a displayed 15 percent, roughly one time in seven, regular viewers learn that the number means what it says. When a team wins from a displayed 4 percent that was really 12 percent, they learn that the graphic cries wolf, and they discount it forever after [3][12].\n\nThe sensitivity check shows why the slope must be estimated, not guessed. At a raw 90 percent, a slope of 0.65 displays 80.2 percent, the central 0.78 displays 84.1 percent, and a gentle 0.90 displays 87.5 percent. Seven points of screen value ride on a parameter no viewer can see. A broadcast that adopts a vendor model without a calibration audit is therefore publishing numbers whose meaning it does not know. The audit is cheap: log every displayed probability with the eventual outcome for a split, bin the results, and fit the map. Any league that can afford a probability graphic can afford the spreadsheet that keeps it honest [1][11].\n\nSuspense arithmetic then prices the exact number. The index S equals 4p(1-p) is 1.00 at an even match, 0.91 at 65 percent, 0.64 at 80 percent, 0.36 at 90 percent and 0.19 at 95 percent. Two lessons follow. First, suspense is remarkably robust through the range where most of a match is played: even a clear favourite at 65 percent retains over ninety percent of maximum suspense, so showing the number there costs almost nothing and buys real information for newcomers. Second, the cost concentrates brutally at the top. Between 90 and 95 percent, suspense nearly halves, and that is precisely the range where the exact digit adds the least information, because no viewer's understanding changes between 93 and 96 percent. The rational policy is asymmetric: exact numbers in the middle, softer forms at the extremes [7].\n\nRounding and banding implement that asymmetry. Rounding to the nearest five points, so 84.1 displays as 85 and 93.5 as 95, signals the true precision of the estimate and stops viewers from treating a two-point wiggle as news. Above 90 percent, replacing the digit with a band label such as heavy favourite, or capping the display at 95 percent with a plus sign, preserves the information that the match is nearly decided while refusing to perform certainty the model does not possess. The cap has a calibration justification as well as a suspense one: in the illustrative map, even a raw 97 percent is really 93.5, so a screen that shows 99 percent is simply false. Capping is not dumbing down. It is the graphic finally admitting its error bars [2][12].\n\nThe uncertainty band deserves its own sentence, because it is the most honest and least used element. A shaded region around the line, widening early when the model knows little and narrowing late, teaches viewers how to read every other part of the graphic. Early in a match, a 58 percent estimate with a band from 45 to 70 says draft edge, nothing settled. The same 58 percent at minute 35 with a band from 53 to 63 says something much stronger. Without the band, both look identical, and casters must supply verbally what the graphic should have shown. Bands also protect suspense honestly: a favourite at 88 percent whose band reaches down to 76 is visibly beatable, and the audience can see the comeback path the model itself sees [1][9].\n\nSmoothing results are equally decisive. With raw noise of 6.0 percentage points, alpha 0.15 reduces displayed noise to 1.7 points, alpha 0.35 to 2.8 points, and alpha 0.60 to 3.9 points. Judged on calmness alone, heavy smoothing wins. Judged on lag, it fails. The mean age of information at alpha 0.15 is 5.67 updates, or 28.3 seconds at five-second updates: the graphic is describing a game state from half a minute ago, an eternity that includes entire team fights. At alpha 0.35 the mean age is 1.86 updates, 9.3 seconds. At alpha 0.60 it is 0.67 updates, 3.3 seconds. A broadcast graphic that lags half a minute will be caught contradicting the screen, and one contradiction costs more trust than a month of jitter [10].\n\nThe swing test makes the trade-off concrete. A team fight moves the true probability by 20 points, say from 55 to 75 percent. After one five-second update, alpha 0.15 shows only 3.0 of those points, alpha 0.35 shows 7.0, and alpha 0.60 shows 12.0. After three updates, fifteen seconds, the figures are 7.7, 14.5 and 18.7 points respectively: 38.6, 72.5 and 93.6 percent of the swing. Casters react to a fight within seconds, and the crowd noise peaks immediately. A graphic that has registered barely a third of the swing after fifteen seconds is not being careful; it is being absent. Alpha 0.35, showing nearly three quarters of the swing in fifteen seconds while halving noise, is the balanced choice in this scenario, and the reasoning transfers even when the exact optimum moves.\n\nUpdate frequency interacts with smoothing in a way broadcasts often get backwards. Refreshing every two seconds at alpha 0.35 shortens the mean information age to 3.7 seconds but lets more noise through per minute of screen time, because the average is fed jitter more often. Refreshing every ten seconds at the same alpha doubles the lag to 18.6 seconds and makes the graph move in visible steps that viewers read as events. Five seconds is a defensible middle: twelve updates a minute, fast enough to follow fights, slow enough that each change can be noticed and narrated. The deeper principle is that update rate and alpha must be chosen together, as one filter with a stated lag in seconds, not as two independent settings in different software menus [9].\n\nGraph geometry completes the design. The vertical axis should run the full 0 to 100 percent, or at minimum be symmetric around 50 with the truncation labelled, because a truncated axis manufactures drama from noise and then has nowhere to put a real comeback. The horizontal axis should show the whole match to date, not a rolling window, so viewers can see the shape of the contest: the early skirmish lead, the long plateau, the fight that broke it. Marking major objectives on the time axis, a tower, a dragon, a baron-type buff, converts the line from a mysterious oracle into an explained story, and explained movement is what knowledgeable spectators use to test their own reading of the game [10][8]. Colour should distinguish teams by more than hue alone, and the trailing team's line should never be drawn in a grey that visually concedes the match before it ends.\n\nCaster language is the final layer, and it can undo everything. A calibrated, smoothed, banded graphic still misleads if the caster says this game is over at a displayed 85 percent, a state the trailing team wins about once in seven times. Broadcasts should give casters the frequency translation in their notes: 85 percent means the comeback happens roughly once a series, 95 percent about once in twenty matches, and both have happened on this stage. That phrasing keeps faith with the calibration work and, not incidentally, is better television, because it frames the remaining minutes as a rare event in progress rather than a formality [4][7]. The overlay and the voices are one editorial product; training only the graphic is half a reform.\n\nSeveral limitations bound these conclusions. The validation numbers are illustrative, and a real league must estimate its own slope, intercept and noise level per title, per patch and arguably per phase of the match, since early-game and late-game miscalibration often have opposite signs [1]. The suspense index ignores stake, rivalry and series score, all of which can keep a 90 percent game riveting when it is a deciding map. The smoothing analysis assumes noise is independent between ticks, while real model jitter is autocorrelated, which makes heavy smoothing slightly less effective than the formula promises. None of these limitations reverses the ordering of the recommendations. They argue for measuring locally, not for displaying raw output and hoping.\n\nOne further risk deserves naming: feedback into the competition itself. Players in some venues can see or hear broadcast information, and a public probability that one team is beaten could alter risk-taking, tilt or concession decisions. Leagues already regulate what competitors may access during play, and the overlay belongs on that list of governed information. The same applies to integrity monitoring, since a public, timestamped probability series is also a record against which suspicious betting patterns can be compared. Treating the graphic as part of the competitive infrastructure, with logs kept and access rules written, is the mature version of taking it seriously [8][5].\n\nPulling the threads together, the design that emerges is specific. Calibrate with a fitted shrinkage map and audit it every split. Display rounded percentages with an uncertainty band, cap or band the display above 90 percent, and never show a digit the calibration cannot support. Update every five seconds with alpha near 0.35, chosen so lag stays near nine seconds and a real swing is mostly visible within fifteen. Draw the full axis, mark the objectives, and give casters frequency language. Each element is cheap. Together they convert the overlay from a confident spoiler into what it should have been all along: an honest instrument that helps viewers feel the match more accurately, including the parts where nobody knows what happens next.\n\nA worked minute of broadcast shows the pieces operating together. At minute 28 the calibrated probability for the leading team sits at 71 percent, displayed rounded as 70 with a band from 62 to 79. The trailing team wins a fight around a major objective, and the true value swings 20 points to 51 percent. With alpha 0.35 the graphic shows about 64 percent after five seconds and about 56 percent after fifteen, moving visibly while the casters explain the fight, and settling near the new level as the teams reset. The suspense index has risen from 0.82 to almost 1.00, and the graphic says so without a word: the band now straddles the middle, the rounded number sits near 50, and every viewer understands that the match has reopened. Compare the raw, unsmoothed alternative, which would have flickered through the seventies and sixties tick by tick and landed wherever the last kill left it. The designed version is calmer, later by seconds, and more truthful about what just happened."
+    },
+    {
+      "title": "Conclusion",
+      "text": "A live win-probability overlay makes three promises at once: that the number means what it says, that the match is still worth watching, and that the graph moves when the game does. This article has priced each promise with a transparent scenario model. Calibration keeps the first promise: shrinking an overconfident raw model with a logistic map of slope 0.78 turns a raw 90 percent into an honest 84.1 percent, improves the illustrative Brier score from 0.186 to 0.168, and cuts expected calibration error from 0.071 to 0.028. Display policy keeps the second: suspense, indexed by 4p(1-p), stays above 0.90 through 65 percent but falls to 0.36 at 90 percent and 0.19 at 95 percent, so exact digits belong in the middle of the range and rounded, capped or banded forms belong at the extremes. Smoothing keeps the third: alpha 0.35 with five-second updates halves displayed noise from 6.0 to 2.8 percentage points, holds mean information age near 9.3 seconds, and shows 72.5 percent of a genuine 20-point swing within fifteen seconds, where heavier smoothing shows barely a third and lighter smoothing lets the graph twitch [1][7][2].\n\nThe practical checklist is short enough to tape to a broadcast desk. Fit the calibration map on logged outcomes and refit it every split. Round to the nearest five points and draw the uncertainty band. Cap the display at 95 percent, or switch to verbal bands above 90. Update every five seconds with moderate smoothing, and state the resulting lag in seconds where producers can see it. Keep the axis honest, mark the objectives, and brief casters in frequencies, once a series and once in twenty, rather than certainties. None of this requires a better model. It requires treating the existing model's output as a claim that must earn its place on screen [11][12].\n\nThe deeper point is about what kind of object a broadcast wants the overlay to be. Treated as a spoiler, it will always drift toward false precision, because certainty looks like production value. Treated as an instrument, it becomes part of how a knowledgeable audience reads the game together, testing its judgement against a calibrated second opinion that admits its own uncertainty [10][8]. Esports spectators have shown they value both information and drama [4][5][6]. A well-designed overlay refuses to trade one for the other. It tells viewers, accurately, how much is known, and it leaves the rest of the match gloriously undecided, which is where the audience wanted to be all along.\n\nThe contribution of this article is a new framework for treating the win-probability overlay as one edited object rather than three separate engineering choices. Its original element is the joint pricing: calibration error in percentage points, suspense cost on a common index, and smoothing lag in seconds are placed side by side, so a producer can see that capping the display at 95 percent, rounding to five points and choosing alpha near 0.35 are not three tastes but one coherent policy. That policy extends forecast-communication practice from weather and elections into esports broadcasting, and it fills the gap between models that predict well and graphics that deserve the audience's trust. Future work should estimate the parameters league by league, test display forms with real audiences, and measure whether honest uncertainty keeps viewers watching longer than performed certainty. Until then, the standard proposed here is achievable with a spreadsheet, a filter and the discipline to show only what the model knows.\n\nNone of this asks broadcasts to hide information or to manufacture false hope. The trailing team at a calibrated 15 percent is probably going to lose, and the graphic should say so clearly enough that a newcomer understands the mountain being climbed. What honesty adds is proportion: probably is not certainly, one time in seven is a real country where comebacks live, and the audience that can see that country on the graphic has a reason to stay for the climb. The overlay at its best does not compete with the match for authority. It frames the match, quantifies its tension, and then gets out of the way of the players who will decide whether the number was right. That restraint, repeated every five seconds for forty minutes, is what turns a prediction into a trustworthy part of the show."
+    }
+  ],
+  "slug": "live-win-probability-overlay-esports-broadcast-design",
+  "tables": [
+    {
+      "caption": "Raw model probability, calibrated display value and suspense index at anchor points",
+      "rows": [
+        [
+          "Raw probability (percent)",
+          "Calibrated display (percent)",
+          "Rounded display (percent)",
+          "Suspense index S = 4p(1-p)",
+          "Suggested display form"
+        ],
+        [
+          10,
+          14.6,
+          15,
+          0.5,
+          "Exact rounded number"
+        ],
+        [
+          30,
+          32.9,
+          35,
+          0.88,
+          "Exact rounded number"
+        ],
+        [
+          50,
+          48.8,
+          50,
+          1,
+          "Exact rounded number"
+        ],
+        [
+          70,
+          64.8,
+          65,
+          0.91,
+          "Exact rounded number"
+        ],
+        [
+          90,
+          84.1,
+          85,
+          0.53,
+          "Exact rounded number with band"
+        ],
+        [
+          97,
+          93.5,
+          95,
+          0.24,
+          "Capped at 95 or verbal band"
+        ]
+      ],
+      "source": "Author's illustrative scenario model; calibration slope 0.78, intercept -0.05, parameters stated in the Method section."
+    },
+    {
+      "caption": "Smoothing strength, displayed noise, lag and swing response at five-second updates",
+      "rows": [
+        [
+          "Smoothing alpha",
+          "Displayed noise SD (points)",
+          "Mean information age (seconds)",
+          "Swing shown after 5 s (points)",
+          "Swing shown after 15 s (points)",
+          "Verdict"
+        ],
+        [
+          0.15,
+          1.7,
+          28.3,
+          3,
+          7.7,
+          "Calm but absent"
+        ],
+        [
+          0.35,
+          2.8,
+          9.3,
+          7,
+          14.5,
+          "Balanced"
+        ],
+        [
+          0.6,
+          3.9,
+          3.3,
+          12,
+          18.7,
+          "Fast but twitchy"
+        ]
+      ],
+      "source": "Author's illustrative scenario model; raw noise SD 6.0 points and a genuine 20-point swing, as stated in the Method section."
+    }
+  ],
+  "title": "The honest number on screen: calibration, suspense and smoothing in live esports win-probability overlays"
+}

@@ -1,0 +1,270 @@
+{
+  "abstract": "Objective: This article examines wave function collapse for procedural map generation in games. It asks how tile adjacency density, entropy-guided cell selection, and contradiction recovery affect cost and legibility. Method: A transparent scenario model uses a 20 by 20 grid, 400 cells, and a 24-tile kit. Loose, medium, and tight adjacency sets allow 216, 144, and 72 of 576 ordered tile pairs. Contradiction probability, expected collapsed cells, propagation checks, and generation time are compared across densities. Full restart, bounded backtracking, and seeded anchors are then assessed as recovery strategies. Results: Medium density fails on 18 percent of attempts and needs about 457 collapsed cells per finished map. Its propagation cost is about 20,108 neighbour checks, or roughly 40 milliseconds at 2 microseconds per check. Tight density fails on 46 percent of attempts and doubles propagation cost, while loose density weakens transition meaning. Conclusion: Medium adjacency, minimum-entropy selection, bounded backtracking, anchors, and post-generation legibility checks form the practical default. Adjacency alone cannot prove that a generated map is reachable, readable, or fair.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Wave function collapse and procedural content generation"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative scenario model of tile adjacency density, entropy, contradiction and backtracking, analysed generation cost and map legibility, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Procedural generation is discussed through general design patterns and published research.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Adjacency density = allowed ordered pairs / (24 x 24) = allowed pairs / 576. Loose rules: 216 / 576 = 0.375. Medium rules: 144 / 576 = 0.250. Tight rules: 72 / 576 = 0.125.",
+    "Initial entropy H = -sum(p_i x log2(p_i)) over 24 weighted tiles with weights summing to 53. The weighted value is H = 4.17 bits, below the uniform value log2(24) = 4.58 bits.",
+    "Cell entropy for four options weighted 4, 2, 1 and 1: probabilities are 0.500, 0.250, 0.125 and 0.125, so H = 0.500 + 0.500 + 0.375 + 0.375 = 1.75 bits, below the uniform four-option value of 2.00 bits.",
+    "Expected collapsed cells = 400 + (P_fail / (1 - P_fail)) x average failure depth. Loose: 400 + (0.04 / 0.96) x 240 = 410 cells. Medium: 400 + (0.18 / 0.82) x 260 = 457 cells. Tight: 400 + (0.46 / 0.54) x 150 = 528 cells.",
+    "Neighbour checks = collapsed cells x average propagation queue x 4 directions. Loose: 410 x 6.5 x 4 = 10,660 checks, about 21 milliseconds at 2 microseconds each. Medium: 457 x 11 x 4 = 20,108 checks, about 40 milliseconds. Tight: 528 x 19 x 4 = 40,128 checks, about 80 milliseconds.",
+    "Loop count = walkable edges - walkable cells + connected components. For the illustrative finished map: 360 - 280 + 1 = 81 independent loops. The full grid has 20 x 19 x 2 = 760 internal neighbour edges."
+  ],
+  "keywords": [
+    "wave function collapse",
+    "procedural content generation",
+    "tile adjacency",
+    "constraint propagation",
+    "backtracking",
+    "game design"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:05:00Z",
+  "references": [
+    {
+      "authors": "Karth, I.; Smith, A. M.",
+      "database": "acm digital library",
+      "source": "Proceedings of the 12th International Conference on the Foundations of Digital Games",
+      "source_site": "dl.acm.org",
+      "title": "WaveFunctionCollapse is constraint solving in the wild",
+      "url": "https://doi.org/10.1145/3110611.3110613",
+      "year": 2017
+    },
+    {
+      "authors": "Merrell, P.",
+      "database": "acm digital library",
+      "source": "Proceedings of the 2007 Symposium on Interactive 3D Graphics and Games",
+      "source_site": "dl.acm.org",
+      "title": "Example-based model synthesis",
+      "url": "https://doi.org/10.1145/1230100.1230101",
+      "year": 2007
+    },
+    {
+      "authors": "Shaker, N.; Togelius, J.; Yannakakis, G. N.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Procedural Content Generation in Games",
+      "url": "https://doi.org/10.1007/978-3-319-42716-4",
+      "year": 2016
+    },
+    {
+      "authors": "Togelius, J.; Yannakakis, G. N.; Stanley, K. O.; Browne, C.",
+      "database": "ieee xplore",
+      "source": "IEEE Transactions on Computational Intelligence and AI in Games",
+      "source_site": "ieeexplore.ieee.org",
+      "title": "Search-based procedural content generation",
+      "url": "https://doi.org/10.1109/TCIAIG.2011.2148116",
+      "year": 2011
+    },
+    {
+      "authors": "Hendrikx, M.; Meijer, S.; van der Velden, J.; Iosup, A.",
+      "database": "acm digital library",
+      "source": "ACM Transactions on Multimedia Computing, Communications, and Applications",
+      "source_site": "dl.acm.org",
+      "title": "Procedural content generation for games: a survey",
+      "url": "https://doi.org/10.1145/2422956.2422957",
+      "year": 2013
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: a formal approach to game design and game research",
+      "url": "https://www.aaai.org/Library/Workshops/2004/ws04-04-001.php",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Fullerton, T.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "Game Design Workshop: A Playcentric Approach to Creating Innovative Games",
+      "url": "https://www.crcpress.com/Game-Design-Workshop-A-Playcentric-Approach-to-Creating-Innovative-Games/Fullerton/p/book/9781138098770",
+      "year": 2019
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "url": "https://mitpress.mit.edu/9780262516518/half-real/",
+      "year": 2005
+    },
+    {
+      "authors": "Cairns, P.; Power, C.; Barlet, M.; Haynes, G.",
+      "database": "sage journals",
+      "source": "Games and Culture",
+      "source_site": "journals.sagepub.com",
+      "title": "Enabled players: the value of accessible digital games",
+      "url": "https://doi.org/10.1177/1555412019893877",
+      "year": 2021
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A generated map can look correct tile by tile and still fail as a place. A corridor may end against a wall. A river may stop at a cliff edge without a waterfall, bridge, or shore. A village street may turn into a roofline that no character could plausibly cross. Wave function collapse, usually shortened to WFC, addresses this local coherence problem directly. It treats each cell as a set of possible tiles, chooses one cell, fixes its tile, and removes incompatible options from neighbouring cells. The name borrows a quantum metaphor, but the mechanism is constraint solving over a grid [1]. That distinction matters for designers, because the useful controls are tiles, weights, adjacency rules, and recovery from failure.\n\nThe appeal is easy to see in production. An artist can define a small kit of floor, wall, doorway, water, and decoration tiles. The generator then assembles many layouts that respect the kit. Unlike a hand-authored map, each run can produce a new arrangement from the same seed rules. Unlike purely random placement, neighbouring tiles are screened before the map is finished. The result often has convincing local texture, especially for towns, dungeons, coastlines, and abstract patterns. The risk is equally clear. Local agreement does not guarantee a reachable exit, a fair encounter space, or a readable route. A map can satisfy every edge rule and still confuse or trap the player.\n\nWFC grew from example-based synthesis rather than from level design alone. Earlier model synthesis methods learned local patterns from an example and assembled larger outputs from compatible pieces [2]. WFC simplified that idea into a form many small teams could implement and inspect. Its tile version asks which tiles may sit beside each other. Its overlapping version learns patterns from a sample image and places those patterns on a grid. This article focuses on the tile version, because adjacency tables expose design intent clearly. A designer can read the table, change one socket type, and predict which transitions become legal or illegal.\n\nThree decisions dominate quality. First, the adjacency relation decides what the world allows. If it is too loose, incoherent transitions survive and the map looks noisy. If it is too tight, contradictions become frequent and generation restarts often. Second, cell selection decides the order of commitment. Choosing the cell with minimum entropy focuses effort where few options remain. Third, contradiction handling decides the cost of a bad path. A full restart is simple, but it discards useful work. Backtracking preserves more of the map, yet it adds state, complexity, and possible loops. These decisions interact, so tuning one in isolation can mislead the team.\n\nThis article examines those interactions through a transparent scenario model. The model uses a 20 by 20 grid, 400 cells, and a 24-tile kit. Three adjacency densities represent loose, medium, and tight rule sets. For each density, the article estimates contradiction probability, expected collapsed cells, propagation work, and generation time. It then compares full restart with limited backtracking and with seeded anchor tiles. The numbers are illustrative rather than measurements from a shipped game. Their purpose is to make trade-offs visible before a team commits to an implementation. A designer should replace the assumed probabilities with logged values from the actual tile set.\n\nThe central claim is practical. WFC should be tuned as a constrained design system, not as a magic map button. Adjacency density should sit where contradictions are uncommon but transitions remain meaningful. Entropy should guide commitment, while weights should express frequency and landmark rarity. Backtracking should be bounded, logged, and tested against restart cost. Finally, legibility checks should run after generation, because adjacency alone cannot prove that a route reads well. When those pieces are separated, failures become diagnosable. The team can tell whether a bad map came from rules, weights, search order, recovery, or missing global structure.\n\nThe contribution of this article is a new framework for tuning WFC before production content depends on it. The framework links four quantities that teams often discuss separately. Adjacency density predicts contradiction risk, entropy order predicts when failures surface, and recovery policy predicts wasted work. Legibility checks then predict whether a finished map deserves to reach a player. Keeping those quantities in one model prevents a common tuning error. A team may celebrate faster generation while quietly accepting sealed rooms, or celebrate coherence while generation time breaks the loading budget. The framework makes both costs visible in the same review, with the same seed batches and the same rejection logs.\n\nA concrete example shows why the linkage matters. Suppose a river must cross a 20 by 20 map from the western edge to the eastern edge. Bridge tiles are rare, shore tiles are common, and wall tiles cannot touch water directly. Loose sockets let the river end against walls, producing a dry channel that reads as a bug. Tight sockets protect the shoreline but may leave no legal bridge crossing. Medium sockets with seeded river source and mouth anchors give the search a skeleton. The remaining cells still vary, yet the crossing problem is solved before decoration begins. That is the design posture this article recommends throughout."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Procedural content generation covers methods that create game material with algorithmic assistance. Surveys of the field separate generation technique from evaluation, because a fast generator can still produce poor play [3]. That separation is important here. WFC is a generation technique with strong local constraints. Its output still needs evaluation for reachability, difficulty, pacing, and visual clarity. A technically valid map is only the starting point. The design question is whether players can read the space, form goals, and move through it without accidental blockage. Treating validity and quality as different claims prevents false confidence during tool development.\n\nConstraint solving gives the clearest theoretical frame. Each cell is a variable, each tile is a value in its domain, and each adjacency rule is a binary constraint between neighbours [1]. Collapsing a cell assigns one value to that variable. Propagation then removes values from neighbouring domains when no supporting value remains across the shared edge. This resembles arc consistency in constraint programming. A value survives only if each neighbour still has at least one compatible value. When a domain becomes empty, the current partial assignment cannot be completed under the stated rules. That empty domain is the contradiction, and it is information rather than mere failure.\n\nExample-based synthesis supplies the historical bridge to art direction. Merrell showed how local examples could guide the assembly of larger models from compatible pieces [2]. The designer does not specify every final position. Instead, the designer specifies examples, pieces, and compatibility. WFC keeps that division of labour. Artists control the vocabulary of tiles and the grammar of adjacency. The algorithm controls search through combinations that would be tedious to enumerate by hand. This is why tile naming and socket design are design work, not only engineering work. A socket named simply as open hides distinctions between doors, gaps, bridges, and broken walls.\n\nSearch-based procedural generation adds a second lens. In that tradition, candidate content is scored, mutated, or selected against explicit criteria [4]. WFC usually does not score a whole map during collapse. It samples locally, weighted by tile frequency, and relies on constraints to keep neighbours legal. The absence of a global score explains both its speed and its blind spots. It can fill a grid quickly without asking whether the entrance connects to the exit. Teams therefore often wrap WFC in outer loops. They generate, test connectivity, reject, repair, or seed anchors, and generate again. The wrapper is part of the real generator and should be budgeted as such.\n\nBroader surveys also warn against equating novelty with value. Generated content must fit the game's mechanics, fiction, and production constraints [5]. A dungeon tile set may permit a shrine beside a sewer outflow. The adjacency table would call that legal if both tiles share a stone socket. Players may read the pairing as a joke, a mistake, or a deliberate desecration. Only the intended fiction can decide. This is why adjacency should encode semantic classes, not only geometry. Edge sockets can carry material, height, moisture, ownership, danger, and traversability. Each added socket dimension reduces accidental pairings, but it also tightens the constraint graph and raises contradiction risk.\n\nArtificial intelligence in games provides tools for the outer evaluation loop. Pathfinding, reachability analysis, and player modelling can test whether a generated layout supports intended behaviour [6]. A breadth-first search from entrance to exit is the simplest check. More informative checks measure reachable floor fraction, dead-end ratio, loop count, sightline length, and distance between landmarks. These measures translate legibility into numbers that designers can discuss. They do not replace playtesting, because a reachable map can still feel dull or unfair. They do catch structural failures before a human spends time inside a broken layout.\n\nGame design theory explains why legibility is not cosmetic. Rules create a system of possible actions, and space shapes which actions players notice first [7]. A doorway tile is therefore both an image and a promise. It promises passage, transition, and perhaps safety or danger beyond the threshold. If WFC places doorways that open into sealed pockets, the promise is broken. Players learn to distrust the visual language, and exploration becomes slower and more anxious. Consistent adjacency protects that language at the local scale. Global checks protect it at the route scale. Both scales need explicit ownership in the production pipeline.\n\nEntropy is the heuristic that links theory to search order. Shannon entropy measures uncertainty over a cell's remaining tile probabilities. A cell with one option has zero entropy and is already decided. A cell with many equally likely options has high entropy and can wait. Minimum-entropy selection collapses the most constrained undecided cell first. This tends to expose contradictions earlier, when less work has been invested. It also creates coherent growth around forced features, such as corridors and shorelines. The heuristic is not a guarantee of success. It is a disciplined way to spend commitments where the rule set has already narrowed the future.\n\nConstraint propagation also explains why local edits have distant effects. Removing one tile option from a cell can remove support from a neighbour two cells away. That neighbour then loses options, and the reduction travels along corridors, shorelines, and wall lines. Propagation is therefore both the strength and the cost of the method. It prevents many incoherent adjacencies before they are placed. It also means a single early commitment can quietly decide a whole district. Designers who inspect only the final map miss that causal chain. Logging propagation queue length per collapse reveals where commitments become expensive, and which tile families trigger the longest chains of forced reduction.\n\nThe distinction between tile and overlapping variants also carries theoretical weight. Overlapping WFC learns pattern frequencies from a sample, so its adjacency is implicit in extracted patterns. Tile WFC states adjacency explicitly, so its rules can be reviewed like a grammar. Explicit rules suit production teams that must explain why a transition is forbidden. Implicit patterns suit rapid prototyping from reference art, where speed matters more than auditability. Neither variant escapes the global structure problem. Both can produce locally convincing material with broken routes. The choice between them should follow the team's need for control, inspection, and iteration speed, not fashion."
+    },
+    {
+      "title": "Method",
+      "text": "The scenario model uses one square grid of 20 by 20 cells. The grid therefore contains 400 cells and 760 internal neighbour edges. The tile kit contains 24 tiles, grouped as floors, walls, doors, water edges, bridges, and decorations. Each tile has four edge sockets, one per direction. Adjacency is directed in the table, because a tile may accept a neighbour on its east side without accepting the reverse pairing. For one direction, 24 times 24 gives 576 possible ordered tile pairs. The loose rule set allows 216 pairs, the medium set allows 144 pairs, and the tight set allows 72 pairs. Those counts give adjacency densities of 0.375, 0.250, and 0.125 respectively.\n\nTile weights express intended frequency before constraints apply. In the model, common floor and wall tiles carry the largest weights. Doors, bridges, and shrine tiles carry small weights, so they appear as landmarks rather than wallpaper. The 24 weights sum to 53, with the largest weight equal to 8 and many rare tiles weighted at 1. Under those weights, initial cell entropy is 4.17 bits. A uniform choice over 24 tiles would give 4.58 bits. The difference is modest, which is realistic for a kit that still needs variety. Weights bias sampling, but adjacency propagation can overrule that bias near constrained features.\n\nCollapse proceeds in repeated steps. The generator computes entropy for every undecided cell and selects a minimum-entropy cell. Ties are broken randomly, because deterministic tie-breaking can create visible directional artefacts. The selected tile is sampled in proportion to the weights of its remaining options. Propagation then uses a queue of changed cells. For each neighbour, options without support across the shared edge are removed. If a neighbour loses options, it enters the queue so its own neighbours can be checked. Propagation ends when the queue empties or when a domain becomes empty. An empty domain marks a contradiction for that attempt.\n\nThe mechanics, dynamics, and aesthetics framework helps separate what is being measured [8]. Mechanics here are sockets, weights, entropy selection, and recovery rules. Dynamics are the maps and routes that emerge during play. Aesthetics include coherence, surprise, orientation, and trust in visual promises. The model measures mechanics and structural dynamics, not felt aesthetics directly. That boundary is deliberate. Generation time and contradiction rate belong to the tool. Reachable fraction and dead-end ratio belong to the layout. Player confusion belongs to playtesting and telemetry. Confusing those layers leads teams to optimise the wrong variable, such as faster generation of maps nobody can read.\n\nContradiction probability is treated as an input assumption for each density. The loose set fails on 4 percent of attempts, the medium set on 18 percent, and the tight set on 46 percent. These values are plausible for illustration, but they are not universal constants. A real team should log failures over at least several hundred seeds per rule set. Failed attempts also have an average depth, meaning cells collapsed before contradiction. The model assumes 240 cells for loose failures, 260 for medium failures, and 150 for tight failures. Tight rules fail more often, but they often fail earlier. That earlier failure partly offsets their higher restart rate, which is why depth must be measured alongside probability.\n\nPropagation cost is estimated from neighbour checks. Each collapsed cell triggers an average queue of changed cells during propagation. The model assumes average queue lengths of 6.5 cells for loose rules, 11 cells for medium rules, and 19 cells for tight rules. Each queued cell checks four directions, giving a simple operation count per attempt. A cost of 2 microseconds per neighbour check converts operations into time. This excludes rendering, file output, and outer legibility checks. It also excludes the entropy scan, which a naive implementation repeats over all 400 cells after every collapse. A priority queue or bucketed entropy list can reduce that scan cost substantially in production code.\n\nDesign iteration should change one variable at a time, as in other lens-based tuning work [9]. The recommended logging set is small and specific. Record seed, density, contradiction depth, restart count, backtrack count, generation milliseconds, reachable fraction, and dead-end ratio. Then change only sockets, only weights, or only recovery limits between batches. Without that discipline, a better map batch cannot be attributed to any single decision. With it, the team can see whether tightening adjacency bought coherence at an acceptable price. The scenario numbers below show how those logs should be read once real values replace the assumptions.\n\nThe procedure follows a fixed protocol so batches remain comparable. Each step records the seed, the rule set, and the recovery policy before generation starts. The selection criteria for a finished map are stated in advance, not invented after screenshots are seen. A map enters the analysis sample only if generation completes without exceeding the backtrack bound. Maps that fail generation still enter the data as contradictions, with depth and empty-cell neighbours logged. Inclusion and exclusion are therefore explicit. This prevents survivorship bias, where only completed maps are reviewed and the cost of failure disappears from the report.\n\nThe analysis compares three densities under identical grid size, weights, and anchor policy. For each density, the review records contradiction probability, failure depth, collapsed cells, neighbour checks, and legibility outcomes. The method treats those five measures as one profile rather than five separate victories. A density wins only if its whole profile fits the production budget. That budget includes loading time, rejection rate, and the screenshot review that numbers cannot replace. When real logs replace the scenario assumptions, the same protocol applies unchanged. Only the input probabilities and queue lengths need updating, which keeps historical batches comparable."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result is that adjacency density controls failure more than raw grid size suggests. On the 400-cell grid, loose rules allow 216 of 576 ordered pairs and fail on 4 percent of attempts. Medium rules allow 144 pairs and fail on 18 percent of attempts. Tight rules allow only 72 pairs and fail on 46 percent of attempts. The jump from medium to tight is the important one. Halving allowed pairs more than doubles failure probability in this scenario. That nonlinear response is typical of constraint systems near a satisfiability threshold. Small socket changes can therefore have outsized effects, especially when a rare tile becomes the only bridge between regions.\n\nExpected work softens that picture without removing it. A successful attempt always collapses 400 cells. Failed attempts add extra collapses before the contradiction is found. Loose rules need about 410 collapsed cells per finished map. Medium rules need about 457 cells, because roughly 0.22 failed attempts precede each success. Tight rules need about 528 cells, because roughly 0.85 failed attempts precede each success. The tight set thus costs about 29 percent more collapses than the loose set. That is noticeable, but it is not catastrophic for a 400-cell map. The larger cost appears in propagation, where tight rules force longer chains of domain reduction after each commitment.\n\nPropagation separates the three rule sets more sharply. Loose rules require about 10,660 neighbour checks per finished map. Medium rules require about 20,108 checks, and tight rules require about 40,128 checks. At 2 microseconds per check, those counts become roughly 21, 40, and 80 milliseconds. All three are acceptable for loading-time generation on modest hardware. None is acceptable if repeated naively for many maps per frame. The lesson is about where WFC runs, not only how fast it runs. Pre-generation, chunked generation, and background generation hide costs that synchronous generation exposes. A team should decide the time budget before choosing the tightest attractive rule set.\n\nEntropy selection earns its place by failing earlier. A random cell order can postpone forced cells until their neighbours have closed every legal option. Minimum entropy instead collapses cells with few remaining tiles while alternatives still exist nearby. In the weighted kit, initial entropy is 4.17 bits, below the 4.58 bits of a uniform 24-tile choice. A later cell with four options weighted 4, 2, 1, and 1 has entropy of 1.75 bits. A uniform four-option cell would have 2.00 bits. Weights therefore make some cells effectively more decided than their option count suggests. Designers should inspect both values when debugging. A cell can look open by count and still be dominated by one heavy tile.\n\nWeights also shape legibility through landmark frequency. Rare tiles help orientation when they appear at meaningful junctions. They harm orientation when they appear everywhere or nowhere. A bridge weighted too heavily turns every river into a crossing puzzle with no tension. A shrine weighted too lightly may vanish from most maps, wasting its art and fiction. The model kit keeps rare tiles at weight 1 against a total weight of 53. Before constraints, each rare tile has under 2 percent probability in an unconstrained cell. Constraints change that share near rivers and walls, which is exactly where landmarks matter. Weight tuning should therefore be checked on finished maps, not only in the table.\n\nContradiction handling is where implementation effort should be spent carefully. Full restart is the simplest recovery and the easiest to test. Its weakness is waste, because a contradiction at cell 390 discards nearly a whole map. Limited backtracking keeps a stack of decisions and domain snapshots. On contradiction, it undoes recent collapses and tries another tile at an earlier cell. In the medium scenario, backtracking that recovers 70 percent of contradictions with an average undo of 18 cells saves most restart waste. The cost is memory for snapshots and care to avoid revisiting the same failing branch. A bound on backtracks per map prevents pathological search from hiding a broken rule set.\n\nBacktracking also changes the distribution of finished maps. Restart sampling favours maps that the greedy process completes easily. Backtracking can rescue maps from tighter regions of the solution space. Those rescued maps may look more structured, because they survived stronger constraints. They may also look strained, with forced corridors and awkward junctions near the rescued area. Neither effect is automatically good. Playcentric iteration should compare rescued and restarted batches side by side [10]. If rescued maps read worse, the team may prefer restart despite its waste. If they read better, bounded backtracking becomes a quality feature rather than only a speed feature.\n\nSeeded anchors offer a third recovery strategy, acting before failure occurs. The designer fixes entrance, exit, boss door, or river source cells before collapse begins. Propagation from those anchors shapes the whole map early. Anchors reduce the chance of sealed exits and give landmarks stable positions. They also reduce variety, because every map grows around the same skeleton. A compromise is to seed anchor types within zones rather than exact cells. For example, the exit must lie in the northern five rows, but its column is sampled. That preserves orientation while varying the route. Anchor policy is level design, and it should be reviewed with the same care as hand-placed geometry.\n\nLegibility checks must run after collapse, whatever recovery strategy is chosen. A breadth-first search over walkable tiles measures whether the exit is reachable. Reachable fraction measures how much walkable space connects to the entrance. Dead-end ratio measures how often exploration terminates without reward or information. Loop count, computed from walkable edges minus walkable cells plus components, indicates alternative routes. In one illustrative finished map, 280 walkable cells and 360 walkable edges give 81 independent loops. That map offers many detours, perhaps too many for a tense dungeon. A stealth space might want fewer loops and longer sightlines. The right target depends on genre, not on WFC itself.\n\nVisual coherence needs its own checks beyond connectivity. Designers should count forbidden-feeling transitions that the socket table still allows. Examples include doors opening into water, stairs ending at blank walls, and decorations blocking narrow corridors. Each observed case suggests a missing socket dimension or a missing tile variant. Adding variants often beats tightening sockets. A shore tile, a broken-wall tile, or a threshold tile can legalise a transition that players already expect. This is where the tile kit grows intelligently. The goal is not the smallest kit, but the smallest kit whose transitions all tell the truth about movement and fiction.\n\nThe fiction layer matters because players interpret generated space as authored intent. Even when players know a map is procedural, they read patterns as signals [11]. A repeated shrine beside sewers becomes a statement about the world, intended or not. WFC cannot know that statement unless sockets encode it. Semantic sockets are therefore a writing tool as much as a technical tool. Material, sanctity, ownership, and danger can travel across edges just as height and openness do. Each semantic dimension should be added only when it prevents a real misreading. Otherwise the rule set tightens, contradictions rise, and the team pays search cost for distinctions players never notice.\n\nAccessibility belongs in the same review, because generated layouts can exclude players quietly. Enabled play depends on readable cues, manageable navigation load, and alternatives when one route demands precise movement [12]. A generated map with one narrow bridge and no alternate crossing concentrates risk at a single tile. A map whose landmarks differ only by colour may fail players who cannot distinguish those colours. WFC settings can help by guaranteeing multiple crossings, distinct landmark silhouettes, and bounded dead-end depth. Those guarantees belong in anchors and post-checks, not in hope. Logging rejection reasons also reveals whether accessibility checks reject most maps, which signals a kit problem.\n\nFailure logging turns arguments into evidence. Every contradiction should record the empty cell, its neighbours, and the tiles that removed its last options. Repeated contradictions at river bends point to missing bend or shore tiles. Repeated contradictions at doorways point to socket asymmetry between door and wall tiles. Repeated late contradictions point to a global shortage, such as too few corridor tiles for the chosen weights. Each pattern implies a different fix. Without logs, teams often respond by loosening all rules, which restores generation speed but sacrifices coherence everywhere. Targeted fixes preserve the parts of the rule set that were already working.\n\nPerformance work should follow the same targeted logic. The naive entropy scan touches 400 cells after every collapse, or 160,000 cell visits per successful map. That scan can cost more than propagation on loose rule sets. Bucketing cells by rounded entropy, or updating a priority queue when domains change, removes most repeated scanning. Snapshot copying for backtracking is the other hidden cost. Copying 400 domains of up to 24 tiles is small once, but expensive at every decision. Trail-based undo, which records only removed options, scales better. These optimisations matter when maps grow to thousands of cells or when generation runs during play.\n\nChunking raises a harder design problem than raw speed. Generating a large world in independent 20 by 20 chunks creates seams at chunk borders. Border cells need constraints from neighbouring chunks, or the seam becomes visible as broken rivers and walls. Overlapping generation with a discarded margin reduces seam artefacts at extra cost. Hierarchical generation is another answer, with a coarse map fixing regions before detailed tiles collapse inside them. Each approach trades memory, latency, and coherence differently. The 400-cell model is a useful unit for tuning, but production worlds need a stated seam policy before content production begins.\n\nThe practical tuning sequence follows from these results. Start with medium density, because it balances coherence against an 18 percent failure rate in the scenario. Log contradiction depth and neighbour checks over several hundred seeds. Add anchors for entrance and exit before adding backtracking. Introduce bounded backtracking only if restart waste breaks the time budget. Run reachability, dead-end, and loop checks on every finished map. Review screenshots for semantic misreadings that numbers cannot catch. Change one socket, weight, or anchor rule at a time, and keep the rejected-map reasons. That sequence keeps each improvement attributable and each failure instructive.\n\nSeed management deserves the same discipline as socket design. A seed that produces a beloved map in a demo may be an outlier, not evidence of a healthy generator. Teams should review distributions across seeds, including the worst decile of legibility scores. Players encounter the distribution, not the demo seed, unless maps are curated offline. Curated seed libraries are a legitimate middle path. The generator proposes many maps, designers approve a subset, and shipped content draws from approved seeds. That workflow keeps variety while restoring editorial control. It also creates a record of which maps humans rejected and why, which feeds back into socket and weight tuning.\n\nDeterminism helps that workflow, but it must be protected deliberately. The same seed, tile kit, and rule version should reproduce the same map on every platform. Floating-point tie-breaking, hash-map iteration order, and parallel propagation can all break that promise quietly. Integer weights, sorted domain lists, and a seeded random stream with a stated algorithm reduce the risk. Version the tile kit alongside the seed, because a socket change silently rewrites every stored map. When a bug report cites a seed, support should be able to regenerate the exact layout. Without that ability, procedural bugs become anecdotes instead of reproducible defects.\n\nTeam roles complete the picture. Artists own tile vocabulary and visual promises. Designers own anchors, legibility targets, and semantic sockets. Engineers own propagation cost, determinism, and recovery bounds. Each role can break the others' work with a locally reasonable change. A new decoration tile can block corridors, a new anchor can freeze routes, and a faster propagator can change tie-breaking. Shared dashboards prevent those surprises. The dashboard needs only a few numbers per batch: failure rate, generation time, reachable fraction, dead-end ratio, and rejection reasons. Reviewed together, those numbers turn WFC from a clever algorithm into a maintained production system."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Wave function collapse works best when its limits are stated plainly. It enforces local adjacency with unusual clarity for a procedural method. It does not, by itself, guarantee reachable goals, fair routes, or meaningful landmarks. Those guarantees come from anchors, post-generation checks, semantic sockets, and playtesting. Teams that separate those responsibilities can diagnose bad maps quickly. Teams that treat WFC as a single magic step usually loosen rules until coherence disappears. The difference is process, not talent or tile art quality alone.\n\nThe scenario numbers give that process a starting scale. On a 20 by 20 grid with 24 tiles, medium adjacency density failed on 18 percent of attempts. It needed about 457 collapsed cells and roughly 40 milliseconds of propagation per finished map. Tight rules raised failure to 46 percent and propagation to about 80 milliseconds. Loose rules were cheaper, but they allowed transitions that weaken visual promises. Medium density is therefore the sensible default for a first playable kit. Real logs should replace these assumptions before any production commitment is made.\n\nEntropy, weights, and recovery each deserve explicit budgets. Minimum entropy should decide commitment order, while weights should decide landmark frequency. Backtracking should be bounded, logged, and compared against restart quality. Anchors should protect entrances, exits, and crossings without freezing every route. Legibility checks should reject maps that adjacency alone would happily accept. Accessibility checks should reject maps that concentrate risk or hide landmarks. Together, those budgets turn generation from a lottery into an instrument the team can tune.\n\nThe next step for a real project is measurement on its own tile kit. Generate several hundred maps per density and record failure depth, time, reachability, and rejection reasons. Inspect the worst maps, not only the average map, because players remember broken spaces. Fix missing tiles before loosening sockets, and fix sockets before blaming search. When the numbers and screenshots agree, the generator is ready to support content production. Until then, every contradiction is useful evidence about what the world rules still fail to say.\n\nThis new framework also clarifies what to do when results disappoint. If contradictions cluster at one tile family, fix that family's tiles or sockets first. If maps complete quickly but read poorly, the problem is legibility, not search. If rescued maps feel strained, recovery policy is shaping quality and should be reviewed as design. If generation is slow only on tight rules, density has crossed the production budget. Each symptom points to a different owner and a different fix. That diagnostic clarity is the practical value of separating adjacency, entropy, recovery, and legibility instead of tuning by screenshot alone.\n\nFuture work should replace scenario assumptions with logged values from real kits. Several hundred seeds per density would show whether failure probability really rises as sharply as modelled. Player studies could then test whether reachable fraction and dead-end ratio predict reported confusion. Accessibility review should test whether multiple crossings and distinct landmarks reduce navigation load. Those studies would extend the framework from tool tuning into evidence about play. Until such data exists, the conservative default stands. Use medium density, seed the anchors that protect orientation, bound the backtracking, and reject maps that players cannot read.\n\nThe broader lesson extends beyond one algorithm. Procedural generation succeeds when constraint, search, and evaluation are each given explicit budgets [3]. WFC supplies the constraint layer with unusual transparency, because adjacency tables can be read and debated [1]. Search order and recovery decide what that transparency costs at runtime. Evaluation, including pathfinding and legibility analysis, decides whether the result deserves players [6]. A team that budgets all three layers can scale from a 400-cell prototype to production worlds with confidence. A team that budgets only generation speed will rediscover the missing layers as bugs, rejections, and confused players. Stating the budgets early is therefore the cheapest design decision available, and the one most likely to survive contact with a real tile kit, real deadlines, and real players exploring spaces nobody authored by hand. That discipline protects both the schedule and the player's trust in every generated place [7]."
+    }
+  ],
+  "slug": "wave-function-collapse-tile-adjacency-contradiction-backtracking-design",
+  "tables": [
+    {
+      "caption": "Adjacency density, contradiction risk and generation cost on a 20 by 20 grid with 24 tiles",
+      "rows": [
+        [
+          "Measure",
+          "Loose",
+          "Medium",
+          "Tight"
+        ],
+        [
+          "Allowed ordered pairs of 576",
+          216,
+          144,
+          72
+        ],
+        [
+          "Adjacency density",
+          0.375,
+          0.25,
+          0.125
+        ],
+        [
+          "Contradiction probability per attempt",
+          0.04,
+          0.18,
+          0.46
+        ],
+        [
+          "Average failure depth (cells)",
+          240,
+          260,
+          150
+        ],
+        [
+          "Expected collapsed cells per map",
+          410,
+          457,
+          528
+        ],
+        [
+          "Average propagation queue (cells)",
+          6.5,
+          11,
+          19
+        ],
+        [
+          "Neighbour checks per map",
+          10660,
+          20108,
+          40128
+        ],
+        [
+          "Propagation time (milliseconds)",
+          21,
+          40,
+          80
+        ]
+      ],
+      "source": "Author's illustrative scenario model; parameters stated in the Method section."
+    },
+    {
+      "caption": "Contradiction recovery strategies for the medium adjacency set",
+      "rows": [
+        [
+          "Strategy",
+          "Work preserved",
+          "Main cost",
+          "Design effect"
+        ],
+        [
+          "Full restart",
+          "None after contradiction",
+          "About 57 extra collapsed cells per map",
+          "Favours easily completed maps"
+        ],
+        [
+          "Bounded backtracking",
+          "Most cells before the failing branch",
+          "Domain snapshots and branch control",
+          "Rescues tighter, more structured maps"
+        ],
+        [
+          "Seeded anchors",
+          "Entrance, exit and crossings fixed early",
+          "Reduced layout variety",
+          "Protects reachability and orientation"
+        ],
+        [
+          "Anchors plus post-checks",
+          "Anchors plus rejected illegible maps",
+          "Extra generation attempts",
+          "Protects legibility and accessibility"
+        ]
+      ],
+      "source": "Author's illustrative scenario model; recovery assumptions stated in the Method and Development and Discussion sections."
+    }
+  ],
+  "title": "Wave function collapse in procedural generation: tile adjacency, entropy, contradiction and backtracking"
+}

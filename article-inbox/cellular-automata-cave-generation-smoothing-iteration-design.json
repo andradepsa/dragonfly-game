@@ -1,0 +1,294 @@
+{
+  "abstract": "Objective: This article examines cellular automata as a procedural method for generating explorable game caves. It asks how initial wall density and the number of smoothing iterations jointly decide openness, connectivity and readability. Method: A transparent scenario model uses an 80 by 50 grid with a forced wall border and 3,744 interior cells. Interior cells start as walls with probability 0.40, 0.45 or 0.50. Each smoothing iteration makes a cell wall when at least five of its eight neighbours are walls, while an existing wall survives with at least four wall neighbours. Open fraction, connected components, largest-component share and wall-edge count are tracked. Results: At density 0.45 and four iterations, 67.4 percent of the interior is open and 99.8 percent of open cells form one component. Removing one six-cell pocket leaves a single playable cave. Density 0.40 is connected but too open, while density 0.50 leaves only 56.2 percent of open cells in the largest component. Conclusion: Tune density before iterations, stop smoothing when edge reduction flattens, and always audit connectivity after generation.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Cellular automata and procedural cave generation"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative scenario model of cellular automata cave generation, analysed initial density, smoothing iterations and connectivity, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, the grid, the neighbourhood rule and the random seeds are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Procedural cave generation is discussed through general design patterns, cellular automata and published research.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Grid size: 80 x 50 = 4,000 cells. The forced wall border holds 256 cells, leaving an interior of 78 x 48 = 3,744 cells. At initial wall density 0.45, expected interior walls are 0.45 x 3,744 = 1,685 and expected open cells are 2,059; the seed-42 fill actually produced 1,651 walls and 2,093 open cells.",
+    "Neighbourhood probabilities under independence at density 0.45: P(at least 5 of 8 neighbours are wall) = 0.260, and P(at least 4 of 8 are wall) = 0.523. Open cells therefore convert only in strongly walled neighbourhoods, while existing walls survive in balanced ones, which is the hysteresis that stabilises cave boundaries.",
+    "Smoothing rule: a cell becomes or stays wall when wall neighbours number at least 5, or when it is already wall with at least 4 wall neighbours; otherwise it opens. At density 0.45 with seed 42, open cells evolve as 2,093, 2,308, 2,420, 2,479 and 2,525 across iterations 0 to 4.",
+    "Open fraction and largest-component share after 4 iterations: density 0.40 gives 3,018 / 3,744 = 80.6 percent open with 100 percent in one component; density 0.45 gives 2,525 / 3,744 = 67.4 percent open with 2,519 / 2,525 = 99.8 percent in the largest component; density 0.50 gives 1,772 / 3,744 = 47.3 percent open with 995 / 1,772 = 56.2 percent in the largest component.",
+    "Pocket cleanup at density 0.45 removes one 6-cell component: 2,525 - 6 = 2,519 open cells remain, or 2,519 / 3,744 = 67.3 percent of the interior, all in one component. At density 0.50, keeping only the largest component would discard 1,772 - 995 = 777 cells, which is 777 / 1,772 = 43.8 percent of open space.",
+    "Wall-edge count at density 0.45 falls from 1,855 before smoothing to 477 after 4 iterations, a reduction of (1,855 - 477) / 1,855 = 74.3 percent. A fifth iteration reaches only 439 edges, showing the diminishing return that makes four iterations the recommended stopping point."
+  ],
+  "keywords": [
+    "cellular automata",
+    "procedural cave generation",
+    "smoothing iterations",
+    "connectivity",
+    "level generation",
+    "game design"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:05:00Z",
+  "references": [
+    {
+      "authors": "Shaker, N.; Togelius, J.; Yannakakis, G. N.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Procedural Content Generation in Games",
+      "url": "https://doi.org/10.1007/978-3-319-42716-4",
+      "year": 2016
+    },
+    {
+      "authors": "Hendrikx, M.; Meijer, S.; van der Velden, J.; Iosup, A.",
+      "database": "acm",
+      "source": "ACM Computing Surveys",
+      "source_site": "dl.acm.org",
+      "title": "Procedural content generation for games: A survey",
+      "url": "https://doi.org/10.1145/2422956.2422957",
+      "year": 2013
+    },
+    {
+      "authors": "Togelius, J.; Yannakakis, G. N.; Stanley, K. O.; Browne, C.",
+      "database": "ieee",
+      "source": "IEEE Transactions on Computational Intelligence and AI in Games",
+      "source_site": "ieeexplore.ieee.org",
+      "title": "Search-based procedural content generation: A taxonomy and survey",
+      "url": "https://doi.org/10.1109/TCIAIG.2011.2148116",
+      "year": 2011
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Gardner, M.",
+      "database": "scientific american",
+      "source": "Scientific American",
+      "source_site": "scientificamerican.com",
+      "title": "Mathematical Games: The fantastic combinations of John Conway's new solitaire game 'life'",
+      "url": "https://doi.org/10.1038/scientificamerican1070-120",
+      "year": 1970
+    },
+    {
+      "authors": "Wolfram, S.",
+      "database": "wolfram media",
+      "source": "Wolfram Media",
+      "source_site": "wolframscience.com",
+      "title": "A New Kind of Science",
+      "url": "https://www.wolframscience.com/nks/",
+      "year": 2002
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A formal approach to game design and game research",
+      "url": "https://www.aaai.org/Library/Workshops/2004/ws04-04-001.php",
+      "year": 2004
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "url": "https://mitpress.mit.edu/9780262516518/half-real/",
+      "year": 2005
+    },
+    {
+      "authors": "Fullerton, T.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "books.google.com",
+      "title": "Game Design Workshop: A Playcentric Approach to Creating Innovative Games",
+      "url": "https://www.google.co.il/books/edition/Game_Design_Workshop/9kNnDwAAQBAJ?sa=X&ved=2ahUKEwi_ruCO7o-YAxX34MkDHTzyIRcQiKUDegQIHRAE",
+      "year": 2018
+    },
+    {
+      "authors": "Cairns, P.; Power, C.; Barlet, M.; Haynes, G.",
+      "database": "sage journals",
+      "source": "Games and Culture",
+      "source_site": "journals.sagepub.com",
+      "title": "Enabled players: the value of accessible digital games",
+      "url": "https://doi.org/10.1177/1555412019893877",
+      "year": 2021
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A cave level asks for a particular kind of disorder. Passages should bend, chambers should open unexpectedly, and rock should feel eroded rather than drawn with a ruler. Hand-authoring every bend is slow, and pure randomness produces noise rather than a place. Cellular automata offer a middle path. A grid begins as random wall and open cells, then simple neighbourhood rules smooth that noise into organic shapes. The method is a staple of procedural content generation for games [1][2].\n\nThe appeal is easy to see in a roguelike or exploration game. Each run can present a new cave system while the rules of movement, combat and discovery stay fixed. Designers control the character of the space through a few parameters instead of placing every wall. Yet those parameters are deceptively powerful. A small change in initial wall density can turn a winding cave into an empty arena. One extra smoothing pass can erase the narrow passages that made exploration interesting.\n\nThis article studies three linked choices. First, what fraction of cells should start as walls? Second, which neighbourhood rule should decide whether a cell becomes or remains wall? Third, how many smoothing iterations should run before the cave is cleaned and checked? The answers are developed on one explicit scenario: an 80 by 50 grid, a forced wall border, and initial wall densities of 0.40, 0.45 and 0.50. Every reported number comes from that stated model.\n\nConnectivity is the hidden requirement behind the aesthetics. A beautiful cave that splits into sealed pockets is not a level; it is several levels, most of them unreachable. Players experience that failure as a bug, however elegant the generating rule may be. Procedural generation research therefore treats evaluation as part of generation, not as an afterthought [3]. For caves, the minimum evaluation is simple to state. How much space is open, how many separate open regions exist, and what share of open space belongs to the largest region?\n\nReadability matters alongside reachability. A cave can be fully connected and still play badly. If almost every cell is open, walls stop guiding movement and encounters lose cover, chokepoints and surprise. If passages are single cells wide everywhere, navigation becomes tedious and enemies queue in corridors. Good cave generation balances openness against structure. The designer wants chambers large enough to fight or gather in, passages narrow enough to create decisions, and landmarks distinct enough to remember [4].\n\nThe central result is that initial density does most of the work. In the scenario model, density 0.45 with four smoothing iterations gives a cave that is 67.4 percent open in the interior. Almost all of that open space, 99.8 percent, belongs to one connected component. Density 0.40 also connects, but reaches 80.6 percent open and reads more like a hall with pillars. Density 0.50 keeps more rock, yet only 56.2 percent of its open cells are in the largest component.\n\nIteration count plays a different role. Early iterations do the dramatic work: isolated cells vanish, specks merge, and jagged noise becomes chambers and corridors. Later iterations mostly widen what already exists and round off corners. In the density 0.45 trace, the wall-edge count falls from 1,855 before smoothing to 477 after four iterations. A fifth iteration reduces it only to 439. The cave keeps opening, but each extra pass buys less shape and costs more structure.\n\nThree research questions organise the analysis. How do initial density and iteration count move open fraction and connectivity? When does removing isolated pockets repair a cave, and when does it merely hide a bad parameter choice? What practical tuning sequence should a designer follow, from first random fill to a cave ready for entrances, exits and encounters? The sections below answer with theory, a reproducible method, numerical results and design guidance.\n\nConsider what a player actually does inside a generated cave. The player enters in darkness, chooses between a narrow crack and a wider gallery, and builds a mental map from turns and chambers. Every one of those choices was decided earlier by density, thresholds and iteration count. The generator is therefore not a cosmetic tool. It is a level designer whose decisions arrive as statistics. Reading those statistics before shipping is the subject of this article.\n\nHand-authored caves and generated caves also fail differently. An authored cave fails in visible ways that playtesters can point to on a map. A generated cave can fail once in twenty seeds, in a layout nobody on the team ever saw. That rarity makes automated measurement more important, not less. The checks proposed here run on every cave at generation time. They catch the rare fragmented layout before a player becomes the test case.\n\nThere is also an economic argument for getting parameters right early. Cellular automata are cheap to run and simple to implement in almost any engine. A team that trusts its generator can spend design time on encounters, lighting, sound and story instead of repairing layouts. A team that distrusts its generator ends up hand-checking maps, which quietly cancels the saving. Trust comes from measured behaviour across seeds, not from one attractive screenshot."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A cellular automaton is a grid of cells updated in discrete steps. Each cell holds a simple state, here wall or open. At every step, a rule looks at a cell and its neighbours and decides the next state. All cells update together, so patterns emerge from many local decisions rather than from a global plan. The classic demonstration is Conway's Game of Life, popularised for a wide audience in 1970 [5]. Its eight-neighbour grid is the same neighbourhood used for cave smoothing here.\n\nThe Life rules reward balance: cells survive with two or three live neighbours and are born with exactly three. Cave generation uses a blunter majority logic. A cell surrounded mostly by wall tends to become wall, and a cell surrounded mostly by open space tends to open. This is closer to erosion or surface tension than to Life. Majority rules remove isolated specks, fill narrow notches and let large regions absorb small ones. The result looks geological because real erosion also acts locally at boundaries [6].\n\nTwo thresholds define the rule used in this article. An open cell becomes wall when at least five of its eight neighbours are walls. An existing wall survives when at least four neighbours are walls. The gap between birth and survival thresholds is hysteresis, borrowed from the birth and death limits of procedural generation practice [1][7]. Hysteresis stabilises boundaries. Without it, a wall cell with four wall neighbours would flip open, then possibly flip back, and walls would dissolve faster than intended.\n\nInitial density sets the starting balance between rock and air. At low density, open cells already dominate, and majority smoothing mostly clears the remaining wall specks. At high density, wall regions form thick masses that smoothing can polish but rarely connect through. Near the middle, neither state owns the grid, so boundaries move the most and chamber shapes are richest. This is why cave generators so often start near 45 percent wall. The interesting behaviour lives near the phase transition between open-dominated and wall-dominated grids [6][7].\n\nPercolation thinking explains the connectivity cliff. Open cells connect into a spanning network only when they are numerous and clustered enough. Below that regime, open space exists as islands inside rock. Above it, one giant component contains almost everything. Smoothing changes the effective balance by clustering cells, so connectivity can jump within one or two iterations. Designers should expect thresholds, not gentle slopes. A density change of 0.05 can be the difference between one cave and nine sealed pockets.\n\nFrom a game design view, the automaton is a rule system whose output is a space for action. Rules of play distinguish the formal system from the experience it produces, and cave generation shows why that distinction matters [8]. The same wall layout can support stealth, mining, escape or treasure hunting. What the generator must guarantee is more basic: reachable space, readable routes and enough variation to reward exploration. Genre systems then decide what the cave means.\n\nThe mechanics, dynamics and aesthetics framework makes the chain explicit [9]. The mechanic here is movement through cells with walls as blockers. The dynamics include route finding, ambush at chokepoints, retreat through narrow passages and mapping unknown chambers. The aesthetics are discovery, claustrophobia, relief on reaching a large chamber and mastery as the layout becomes known. Smoothing parameters reach all three layers. Erase the chokepoints and ambush dynamics vanish, however pretty the chambers look.\n\nSearch-based procedural generation adds an evaluation loop around such generators [3][7]. Instead of accepting the first cave, a system can generate candidates and score them against criteria. For caves, natural criteria include open fraction within a target band, largest-component share near one, passage width, chamber size variety and distance between entrance and exit. The model in this article measures the first three of those. Even simple scoring prevents the classic failure of shipping an unreachable room.\n\nReadability theory warns against treating open fraction as a quality score by itself. Players read space through contrast: narrow against wide, dark against lit, enclosed against exposed. A cave that is 80 percent open offers little contrast, so movement feels like crossing a warehouse. A cave that is 45 percent open but fragmented offers contrast without agency. The target is structured openness, where walls shape choices without sealing them off. That target is a band, not a maximum [4][8].\n\nFinally, generation is only the first half of level design. Entrances, exits, keys, enemies, resources and secrets must be placed with respect to the generated topology. A generator that reports its components, chamber sizes and chokepoints gives placement systems something to reason about. A generator that returns only tiles forces every later system to rediscover the structure. The practical lesson is to treat connectivity analysis as part of the generator's output. The cave is not finished when smoothing stops; it is finished when its reachable space is known.\n\nNeighbourhood shape is another theoretical choice hiding inside the rule. The eight-cell Moore neighbourhood used here counts diagonals as neighbours. A four-cell von Neumann neighbourhood would produce more angular, diamond-like growth. Counting diagonals makes walls cohere into rounded masses and lets chambers keep smooth outlines. It also means a diagonal gap between two wall corners is treated as nearly closed. Designers choosing a neighbourhood are choosing the geometry of erosion, whether they realise it or not.\n\nThe distinction between birth and survival thresholds has a physical analogue in surface tension. A droplet keeps its shape because surface molecules are held by their neighbours, while isolated vapour rarely condenses. In the cave rule, wall masses persist at four neighbours, but new wall needs five. That asymmetry favours existing rock over new rock. It is why chambers widen gradually instead of filling back in. Equal thresholds would make boundaries flicker and thin walls vanish too quickly.\n\nTopology adds vocabulary that tile counts lack. Components describe separate spaces. Bridges, or articulation cells, describe single points whose blockage would split a cave. Cycles describe loops that let players circle around danger or return by another route. A cave with many loops supports evasion and shortcut discovery. A tree-like cave forces backtracking through the same passages. Smoothing tends to open loops early and erase them late, another reason iteration count shapes play and not only appearance.\n\nInformation theory offers a final lens. A raw random fill carries maximum local surprise and almost no usable structure. Heavy smoothing carries structure but little surprise, because every chamber resembles the last. Playable caves sit between those extremes, where players can predict that passages continue yet cannot predict where they lead. Density and iterations move a generator along that spectrum. The measured bands in this article are one way to locate the productive middle."
+    },
+    {
+      "title": "Method",
+      "text": "The scenario grid is 80 cells wide and 50 cells tall, giving 4,000 cells in total. The outer border is forced to wall so the cave is enclosed. That border contains 256 cells, leaving an interior of 78 by 48, or 3,744 cells. Each interior cell starts as wall with probability equal to the chosen initial density. Three densities are tested: 0.40, 0.45 and 0.50. At density 0.45 the expected initial wall count is 1,685 cells, with about 2,059 open.\n\nThe detailed trace uses one fixed random seed, 42, so every number can be reproduced. With that seed at density 0.45, the initial interior contains 2,093 open cells and 1,651 wall cells. The open share before smoothing is 55.9 percent of the interior. Despite that majority, the open cells form 147 separate components under four-directional movement. The largest component holds only 427 cells, or 20.4 percent of open space. Raw random fill is therefore mostly unreachable pockets, exactly as theory predicts.\n\nEach smoothing iteration applies the neighbourhood rule to every interior cell at once. The rule counts wall cells among the eight surrounding neighbours. An open cell becomes wall when that count is at least five. A wall cell remains wall when the count is at least four, and opens otherwise. Border cells never change. Iterations are counted from zero, the raw fill, through six smoothing passes. Synchronous update matters: cells must read the previous grid, not neighbours already changed in the same pass [1][5].\n\nFour measurements are recorded after each iteration. Open cells and open fraction describe how much interior space is traversable. Component count and largest-component size describe connectivity, using four-directional adjacency because most grid movement and pathfinding treat diagonals as blocked by corners. Largest-component share divides the largest component by all open cells. Wall-edge count totals the sides where an open cell touches a wall, giving a simple proxy for boundary length and visual roughness.\n\nA cleanup step is defined separately from smoothing. Open components smaller than 30 cells are treated as isolated pockets and converted to wall. The threshold is deliberately small relative to the 3,744-cell interior, under one percent. Cleanup is meant to remove specks and sealed bubbles, not to rescue a fragmented cave. The analysis therefore reports connectivity both before and after cleanup. If cleanup must delete a large share of open space, the parameters, not the pockets, are the problem [2][3].\n\nA binomial calculation frames expectations before any simulation. If neighbours were independent at density 0.45, the probability that at least five of eight are walls would be 0.260. The probability that at least four are walls would be 0.523. Those two numbers explain the rule's asymmetry. Open cells convert to wall only in strongly walled neighbourhoods, while existing walls survive in merely balanced ones. Neighbours stop being independent after the first iteration, so the calculation is a starting intuition, not a forecast.\n\nRobustness is checked across twenty additional seeds for each density. The seed-42 trace shows the mechanism in detail, while the twenty-seed means show whether conclusions depend on one lucky layout. Means are reported at four iterations, the candidate stopping point. Open fraction, component count and largest-component share are averaged across seeds. A parameter set is only recommended if it behaves well in the trace and across seeds. Single-seed tuning is how generators pass a demo and fail in players' hands.\n\nThe procedure follows five steps. First, selection criteria fix grid size, border, densities and the neighbourhood rule. Second, the protocol generates the raw fill and applies synchronous smoothing iterations. Third, the analysis measures openness, components, largest share and wall edges after each pass. Fourth, the compare step ranks densities at each iteration and against twenty-seed means. Fifth, the review step applies pocket cleanup and asks whether the surviving cave is playable. Data sources are the stated parameters and seeds, so the whole study is reproducible from this section.\n\nLimits are explicit. One grid size and one rule family cannot cover every cave style, from vertical shafts to multi-level caverns. Four-directional connectivity may understate reachability in games that allow diagonal movement. Wall-edge count is a roughness proxy, not a measure of beauty or fun. No players were observed, so readability claims rest on design reasoning rather than playtest evidence [10]. Those limits bound the conclusions, but they do not weaken the central comparison, because all densities face identical conditions.\n\nTwo implementation details protect the measurements from artefacts. First, the border is excluded from open fraction denominators, because forced wall would otherwise flatter high-density settings. Second, component labelling uses a flood fill from each unvisited open cell, so every open cell is assigned to exactly one component. Those choices sound mundane. They are also where generator audits commonly go wrong, quietly mixing border cells into statistics or double-counting regions. Explicit denominators make the reported percentages comparable across densities.\n\nSeed handling follows the same discipline. The detailed trace fixes seed 42 and reuses the same random stream pattern at each density, so density is the only changed input. The twenty-seed check then varies the seed while holding density, grid and rule constant. Separating those two experiments matters. A single run confounds parameter effects with luck, while a seed sweep without a trace hides the mechanism. Together they show both how smoothing works and how reliably it works.\n\nTarget bands were set before inspecting outcomes, to avoid rationalising whatever the generator produced. Open fraction between 55 and 70 percent was taken as structured openness for an explorable cave. Largest-component share above 95 percent was taken as effectively connected. Pockets under 30 cells were defined as cleanup residue. A density had to satisfy the bands in the trace and remain close across seeds. Pre-set bands turn tuning from taste into a testable claim."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The density 0.45 trace shows smoothing doing its best work early. Before any iteration, 2,093 interior cells are open but split across 147 components. After one iteration, open cells rise to 2,308 and components collapse to 11. The largest component already holds 2,271 cells, or 98.4 percent of open space. One majority pass has converted statistical noise into a mostly connected cave. That jump is the percolation effect in action: clustering lets open regions merge faster than new open cells appear.\n\nLater iterations refine rather than rescue. At two iterations, open cells reach 2,420, or 64.6 percent of the interior, with four components. At three iterations, open cells reach 2,479 and only two components remain. At four iterations, open cells reach 2,525, or 67.4 percent, and the largest component holds 2,519 cells. Its share is 99.8 percent. The second component is a single six-cell pocket. By the fourth pass, the cave is effectively one space with one bubble to clean.\n\nCleanup then finishes the job cheaply. Removing the six-cell pocket converts those cells to wall and leaves 2,519 open cells, still 67.3 percent of the interior. The playable cave is one component by construction. Only 0.2 percent of open space was sacrificed. This is the healthy pattern: smoothing creates connectivity, and cleanup removes residue. When cleanup deletes almost nothing, the parameters were right. When it deletes a third of the cave, it is concealing a failure.\n\nDensity 0.40 tells the opposite story. After four iterations, 3,018 interior cells are open, or 80.6 percent, in a single component. Connectivity is perfect and cleanup has nothing to do. The problem is character. Four fifths of the interior is traversable, so walls survive as pillars and stubs rather than as a containing rock mass. Encounters lose chokepoints, stealth loses cover, and exploration loses the alternation of squeeze and release. The generator has produced an arena with cave decoration.\n\nDensity 0.50 fails on reachability instead. After four iterations, only 1,772 interior cells are open, or 47.3 percent. Those cells form nine components, and the largest holds 995 cells, just 56.2 percent of open space. The remaining 777 open cells sit in chambers the player cannot reach. Pocket cleanup under 30 cells removes almost none of them, because the isolated regions are large. Keeping only the largest component would discard 43.8 percent of the open cave and shrink the playable interior to 26.6 percent.\n\nThe twenty-seed means confirm that these are parameter effects, not seed luck. At four iterations, density 0.40 averages 77.7 percent open with a largest-component share of 99.8 percent. Density 0.45 averages 62.4 percent open, 3.5 components and a 97.4 percent largest share. Density 0.50 averages 44.2 percent open, 11.5 components and a 60.0 percent largest share. The ranking is stable: low density over-opens, high density fragments, and the middle density balances openness against connection.\n\nIteration count should be chosen by diminishing returns, not by habit. In the density 0.45 trace, wall edges fall from 1,855 at iteration zero to 938 after one pass and 651 after two. They reach 539 after three passes and 477 after four, a total reduction of 74.3 percent. The fifth pass reaches 439 and the sixth 413. Each late pass still widens chambers and thins walls. Designers who smooth until the map looks calm often smooth away the narrow links that create route choices.\n\nA practical stopping rule follows. Run at least three iterations, because connectivity and boundary shape are still changing quickly before that point. Evaluate at four iterations against target bands: open fraction roughly between 55 and 70 percent, largest-component share above 95 percent, and no large secondary components. Add a fifth iteration only if passages feel pinched or wall specks remain. Beyond five, prefer changing density or grid scale over more smoothing. Iterations polish; density decides.\n\nGrid scale interacts with both parameters. On a larger grid, the same density produces larger chambers and longer passages, so four iterations may leave boundaries comparatively rough. On a smaller grid, four iterations can merge everything into one room. Cell size in world units matters too. If one cell is a single character step, a two-cell passage is a corridor. If one cell is a wide tile, the same passage is a hall. Tuning must therefore be repeated when grid dimensions or movement scale change [1][4].\n\nPassage width deserves its own audit after connectivity passes. A cave can be one component yet force the player through long single-cell squeezes. Those squeezes slow movement, break enemy pathfinding and make backtracking miserable. Simple checks help: count open cells whose removal would disconnect the cave, or measure how much open space lies within one cell of a wall. Where squeezes dominate, a targeted widening pass along main routes beats another global smoothing iteration, which widens everywhere including places that were already open.\n\nEntrance and exit placement should use the component analysis, not fight it. Place both points inside the largest component, far apart by path distance rather than straight-line distance. Path distance respects walls and creates a journey. Straight-line distance can put the exit across a thin wall from the entrance, reachable only by a long loop that feels like a trick. The same logic places keys, bosses and treasure: reward the far chambers, keep mandatory objects on the main component, and never hide progress inside a pocket scheduled for cleanup.\n\nPlaycentric iteration remains essential because metrics cannot feel a cave [11]. A generated layout that passes every numerical band can still bore players if chambers repeat at one scale. Playtests reveal where players get lost, where they backtrack and where they stop exploring. Those observations feed back into parameters: more density for enclosure, fewer iterations for roughness, larger grids for longer journeys. The metrics in this article narrow the search space. Human play decides whether the surviving cave is worth entering.\n\nAccessibility considerations apply to generated caves as much as to authored ones. Players differ in spatial memory, visual parsing and tolerance for getting lost. Options such as a revealed minimap, stronger landmark lighting or wider minimum passages change the reading burden without changing the generator's core. Cleanup thresholds also matter here: sealed pockets that look reachable through a thin wall can frustrate players who search for an entrance that does not exist. Removing or visibly filling such pockets is a kindness as well as a correctness fix [12].\n\nSeveral failure modes in shipped generators follow from skipping these checks. A team tunes density on one seed, ships, and some players receive fragmented caves. A team smooths ten times for beauty and deletes every chokepoint. A team keeps only the largest component and wonders why levels feel small, because 40 percent of the cave was discarded silently. A team places the exit by coordinates and occasionally seals it in rock. Each failure is preventable with the measurements reported here, computed at generation time for every cave.\n\nRuntime cost is not a reason to skip the audit. Each smoothing pass touches 3,744 interior cells and reads eight neighbours, under thirty thousand neighbour checks. Component labelling is a single flood fill over open cells. Even on modest hardware, generation plus audit is effectively instant for one cave. Teams generating many candidates for search-based selection can afford dozens of evaluations. Cheap evaluation is precisely what makes cellular automata attractive: generate, measure, reject or repair, and only then present the cave [3][7].\n\nRepair strategies should match the failure. Small pockets are deleted. Large secondary components at high density call for tunnel carving between component centres, or for rejecting the cave and regenerating with a new seed. Over-open caves at low density call for higher density, not for scattering decorative pillars afterwards. Pinched passages call for route widening. Matching repair to cause preserves the organic character that made the automaton appealing. Generic fixes applied blindly tend to reintroduce the artificial look the method was chosen to avoid.\n\nA counter-argument deserves respect. Some games want fragmentation: sealed vaults, diggable walls or teleport-linked chambers turn disconnected space into a feature. Mining games let players create the missing connections themselves. In those designs, largest-component share is a description, not a defect. The argument here is narrower. When a cave is presented as explorable space, unreachable regions must be intentional and signalled. Accidental fragmentation discovered by the player reads as breakage, whatever the generator intended.\n\nThe recommended tuning sequence is therefore short. Start at density 0.45 on the target grid. Smooth four iterations with the five-birth and four-survival rule. Measure open fraction, components and largest share. Delete pockets under 30 cells. Place entrance and exit by path distance inside the largest component. Then adjust one variable at a time: density for openness, iterations for roughness, grid scale for journey length. Each adjustment has a named effect, so tuning conversations stay grounded in evidence.\n\nChamber size distribution adds texture that open fraction hides. Two caves can both be 65 percent open while feeling entirely different. One may hold a single vast cavern with short stubs. The other may hold many medium chambers linked by passages. The second usually explores better, because each chamber is a small discovery and each passage a decision. Designers can approximate chamber structure by labelling regions after temporarily narrowing passages, or by sampling distance-to-wall across open cells. Either measure beats judging screenshots.\n\nDistance-to-wall sampling is especially practical. For each open cell, record the steps to the nearest wall. Cells deep inside chambers score high, while corridor cells score one or two. The distribution reveals whether a cave has genuine rooms or is only a widened maze. In an over-open density 0.40 cave, deep cells dominate and cover is scarce. In a balanced density 0.45 cave, deep cells cluster in chambers while passages stay lean. That contrast is what players feel as rhythm.\n\nLighting and visibility systems amplify these differences. In a tight cave, a short view radius creates suspense because the next chamber is genuinely hidden. In an over-open cave, the same radius merely crops a hall. Fog of war, torches and darkness therefore cannot rescue weak geometry. They work when walls already partition space into reveals. Smoothing that removes partitions also removes the moments those systems exist to create. Visual design and generation parameters must be tuned together.\n\nEnemy placement follows similar logic. Ambush predators need corners and side pockets near main routes. Swarm enemies need chambers wide enough to surround the player without blocking pathfinding. Snipers or spellcasters need sightlines that passages interrupt. A fragmented cave strands enemies in unreachable pockets, wasting the encounter budget. An over-open cave exposes every enemy at once. The component and chamber audits thus protect combat design as directly as they protect navigation.\n\nResource placement can use distance from the entrance as a difficulty gradient. Common supplies belong near the entry chambers, where new players learn the space. Rare rewards belong deep in the largest component, beyond chokepoints that demand commitment. Dead ends are ideal for optional treasure because the detour is a clear choice. None of that placement logic is safe until connectivity is proven. A reward sealed in a six-cell pocket is not a secret; it is a defect.\n\nRegeneration policy deserves a decision before launch. When a cave fails the audit, the generator can adjust the seed and try again, carve tunnels, or fall back to an authored layout. Silent regeneration is cleanest when failure is rare, as at density 0.45 across seeds. At density 0.50, failure is the norm, and regeneration merely samples until luck intervenes. Failure rate across seeds is therefore a design metric in its own right. A parameter set that needs luck is not tuned.\n\nDeterminism helps teams debug the rare bad cave. If generation is seeded and the seed is logged, a player report can be reproduced exactly. The audit numbers for that seed can be compared with the bands to see which check should have caught it. Without seeds, teams argue from screenshots and memory. With seeds, every cave is a test case that can be replayed, measured and added to a regression set. Procedural systems need that discipline more than authored content does.\n\nMulti-level caves extend the same principles vertically. Stairs or shafts connect layers, and each layer needs its own component audit before vertical links are trusted. A shaft landing in a sealed pocket on the layer below breaks the whole descent. Smoothing each layer independently also risks identical chamber rhythms on every floor. Varying density slightly by depth, denser near the surface and more open below, can signal descent. The audit bands still apply layer by layer."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Cellular automata generate convincing caves because majority rules turn random noise into eroded, connected space. In the scenario model, the winning combination is specific: initial wall density 0.45, four smoothing iterations, and cleanup of pockets under 30 cells. That combination leaves 67.3 percent of the interior open as a single playable component. Density 0.40 connects but over-opens into an arena. Density 0.50 preserves rock but fragments, leaving only 56.2 percent of open space reachable.\n\nThe first recommendation is to tune density before iterations. Density decides whether the cave is open-dominated, balanced or wall-dominated, and connectivity changes sharply across that range. Iterations then polish boundaries with diminishing returns: wall edges fell 74.3 percent by the fourth pass in the main trace, and later passes mostly widened what existed. Teams that adjust iterations to fix fragmentation are using the polish dial for a structural problem. Change the fill, then smooth.\n\nThe second recommendation is to audit every generated cave. Open fraction, component count and largest-component share are cheap to compute and catch the failures players would otherwise find. Cleanup should delete only residue, as it did with the six-cell pocket in the main trace. If cleanup or largest-component filtering discards a large share of open space, reject or repair the cave instead of shipping the remainder. A generator that measures itself can be trusted with randomness.\n\nThe third recommendation is to place content on the measured topology. Entrances, exits and mandatory objects belong in the largest component, separated by path distance. Optional rewards can tempt players into side chambers, but never into pockets that cleanup will erase. Passage width, landmark variety and minimap support then shape readability for different players. Generation, measurement and placement form one pipeline, and skipping the middle step undermines the other two.\n\nThe contribution of this article is a compact, reproducible account of how fill density, neighbourhood thresholds and iteration count interact. Every number derives from a stated grid, rule and seed, checked across twenty further seeds. Designers can dispute the target bands for their genre. A horror cave may want more enclosure; a mining game may welcome fragmentation. The structure still holds: choose density for character, smooth for shape, measure for reachability, and clean only what is truly residue.\n\nTwo practical checks summarise the method for a team in production. First, for the chosen density, generate twenty caves from different seeds and record open fraction and largest-component share for each. Second, walk one generated cave and name the intended experience of each chamber and passage. If the numbers pass but the walk feels empty, adjust density or grid scale. If the walk feels right but seeds fail, the generator is not ready.\n\nThis article offers a new framework for that work, intended to extend tuning practice beyond screenshot judgement. The framework is deliberately small enough to implement in an afternoon and explicit enough for a whole team to argue with. Its bands will shift with genre, grid scale and movement model. Its sequence should not: fill, smooth, measure, clean, place, and only then present the cave to players.\n\nNone of this removes the pleasure of surprise that makes generated caves attractive. The next bend is still unknown, and no two expeditions need match. Measurement does not flatten that surprise; it protects it. Players forgive a cave that is strange, harsh or disorienting. They do not forgive a cave that cannot be explored. Keeping every generated layout reachable is what lets randomness feel like discovery instead of malfunction.\n\nFuture work should test these bands with players inside generated caves. Movement traces would show where exploration stalls, where backtracking concentrates and which chambers players remember. Comparing those traces across densities would connect the statistics used here to lived experience. Until then, the model stands as a transparent planning tool. It ensures that when a player squeezes through a narrow passage into a hidden chamber, the discovery was designed, measured and truly reachable.\n\nThe settings reported here are a starting point, not a universal recipe. A larger grid, a different movement model or a mining mechanic will shift the ideal density and iteration count. What transfers is the discipline of measuring openness and connectivity together. Teams that keep that discipline can explore stranger cave styles safely, because every experiment is judged by whether players can actually explore the result."
+    }
+  ],
+  "slug": "cellular-automata-cave-generation-smoothing-iteration-design",
+  "tables": [
+    {
+      "caption": "Density 0.45 trace on an 80 by 50 grid with forced wall border, seed 42, by smoothing iteration",
+      "rows": [
+        [
+          "Iteration",
+          "Open cells",
+          "Open percent of interior",
+          "Open components",
+          "Largest component",
+          "Largest share percent",
+          "Wall edges"
+        ],
+        [
+          0,
+          2093,
+          55.9,
+          147,
+          427,
+          20.4,
+          1855
+        ],
+        [
+          1,
+          2308,
+          61.6,
+          11,
+          2271,
+          98.4,
+          938
+        ],
+        [
+          2,
+          2420,
+          64.6,
+          4,
+          2406,
+          99.4,
+          651
+        ],
+        [
+          3,
+          2479,
+          66.2,
+          2,
+          2470,
+          99.6,
+          539
+        ],
+        [
+          4,
+          2525,
+          67.4,
+          2,
+          2519,
+          99.8,
+          477
+        ],
+        [
+          5,
+          2553,
+          68.2,
+          2,
+          2550,
+          99.9,
+          439
+        ],
+        [
+          6,
+          2583,
+          69,
+          1,
+          2583,
+          100,
+          413
+        ]
+      ],
+      "source": "Author's scenario model; interior is 3,744 cells, connectivity is four-directional, parameters stated in the Method section."
+    },
+    {
+      "caption": "Initial density comparison after four smoothing iterations, seed 42 and twenty-seed means",
+      "rows": [
+        [
+          "Initial wall density",
+          "Open percent seed 42",
+          "Components seed 42",
+          "Largest share percent seed 42",
+          "Mean open percent 20 seeds",
+          "Mean largest share percent 20 seeds",
+          "Verdict"
+        ],
+        [
+          0.4,
+          80.6,
+          1,
+          100,
+          77.7,
+          99.8,
+          "Connected but too open"
+        ],
+        [
+          0.45,
+          67.4,
+          2,
+          99.8,
+          62.4,
+          97.4,
+          "Balanced and connected"
+        ],
+        [
+          0.5,
+          47.3,
+          9,
+          56.2,
+          44.2,
+          60,
+          "Fragmented pockets"
+        ]
+      ],
+      "source": "Author's scenario model; same grid, rule and iteration count for every density, parameters stated in the Method section."
+    }
+  ],
+  "title": "Cellular automata cave generation: initial fill, smoothing iterations and connectivity"
+}

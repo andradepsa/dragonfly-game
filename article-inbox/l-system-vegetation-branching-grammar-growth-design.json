@@ -1,0 +1,263 @@
+{
+  "abstract": "Objective: This article examines L-systems, or Lindenmayer grammars, as a tool for procedural vegetation in games. It asks how axiom, rewriting rules, branching angle, iteration depth and stochastic variation should be priced together. Method: A transparent scenario model follows the rule F replaced by F[+F]F[-F]F through six iterations. Segment counts, total branch length, polygon cost, crown width, pruning and distance-based level of detail are computed explicitly for a forest of 1,000 trees. Results: Each iteration multiplies segments by five, so four iterations cost 7,500 branch triangles per tree and five cost 37,500. Widening branching angle from 12 to 35 degrees grows crown reach about 2.8 times at no polygon cost. Pruning side branches with 15 percent probability cuts expected geometry by about 27 percent while breaking mechanical repetition. Distance-banded depth reduces a 1,000-tree forest from 37.5 million to 4.5 million branch triangles, a saving of 88 percent. Conclusion: Angle and rule shape should be tuned first, jitter and pruning second, and depth last, with level of detail treated as the economic foundation of grammar-grown forests rather than late optimisation.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "L-systems and procedural vegetation generation in games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative scenario model of L-system branching angle, iteration depth, stochastic pruning and level of detail, analysed segment growth and forest rendering cost, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Procedural vegetation design is discussed through published research and general design patterns.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Segment count N(n) = 5^n for the rule F replaced by F[+F]F[-F]F. Thus N(3) = 125, N(4) = 625, N(5) = 3,125 and N(6) = 15,625 segments per tree.",
+    "Segment length l(n) = 2.0 x 0.72^n metres. Thus l(4) = 0.54 metres, l(5) = 0.39 metres and l(6) = 0.28 metres, while total branch length L(n) = N(n) x l(n) = 2.0 x 3.6^n gives L(4) = 335.9 metres and L(5) = 1,209.3 metres.",
+    "Branch triangle cost C(n) = 12 x 5^n for six-sided prism segments. Thus C(3) = 1,500, C(4) = 7,500, C(5) = 37,500 and C(6) = 187,500 triangles per tree, and two leaf cards per segment at n = 5 add 2 x 3,125 x 2 = 12,500 triangles.",
+    "Crown reach of a 3.0-metre branch at angle a is 3.0 x sin(a) sideways and 3.0 x cos(a) upward. At 12 degrees this is 0.62 metres sideways and 2.93 metres up, at 22.5 degrees 1.15 and 2.77 metres, and at 35 degrees 1.72 and 2.46 metres.",
+    "With side-branch survival probability 0.85, the expected multiplier is 3 + 2 x 0.85 = 4.7 per iteration. Expected segments at n = 5 are 4.7^5 = 2,293, against 3,125 deterministic, a saving of 1 - 2,293/3,125 = 27 percent. Angle jitter uniform between -6 and +6 degrees has standard deviation 12/sqrt(12) = 3.46 degrees.",
+    "Forest level-of-detail cost for 40 near, 260 mid-distance and 700 far trees is 40 x 37,500 + 260 x 7,500 + 700 x 1,500 = 1,500,000 + 1,950,000 + 1,050,000 = 4,500,000 triangles, against 1,000 x 37,500 = 37,500,000 at full depth, a saving of 88 percent."
+  ],
+  "keywords": [
+    "L-systems",
+    "procedural vegetation",
+    "branching grammar",
+    "level of detail",
+    "procedural content generation",
+    "game design"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:05:00Z",
+  "references": [
+    {
+      "authors": "Lindenmayer, A.",
+      "database": "elsevier",
+      "source": "Journal of Theoretical Biology",
+      "source_site": "sciencedirect.com",
+      "title": "Mathematical models for cellular interactions in development II. Simple and branching filaments with two-sided inputs",
+      "url": "https://doi.org/10.1016/0022-5193(68)90080-5",
+      "year": 1968
+    },
+    {
+      "authors": "Prusinkiewicz, P.; Lindenmayer, A.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "The Algorithmic Beauty of Plants",
+      "url": "https://doi.org/10.1007/978-1-4613-8476-2",
+      "year": 1990
+    },
+    {
+      "authors": "Shaker, N.; Togelius, J.; Yannakakis, G. N.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Procedural Content Generation in Games",
+      "url": "https://doi.org/10.1007/978-3-319-42716-4",
+      "year": 2016
+    },
+    {
+      "authors": "Togelius, J.; Kastbjerg, E.; Schedl, D.; Yannakakis, G. N.",
+      "database": "ieee",
+      "source": "IEEE Transactions on Computational Intelligence and AI in Games",
+      "source_site": "ieeexplore.ieee.org",
+      "title": "What is procedural content generation? Mario on the borderline",
+      "url": "https://doi.org/10.1109/TCIAIG.2011.2148116",
+      "year": 2011
+    },
+    {
+      "authors": "Hendrikx, M.; Meijer, S.; van der Velden, J.; Iosup, A.",
+      "database": "acm",
+      "source": "ACM Transactions on Multimedia Computing, Communications, and Applications",
+      "source_site": "dl.acm.org",
+      "title": "Procedural content generation for games: A survey",
+      "url": "https://doi.org/10.1145/2422956.2422957",
+      "year": 2013
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "url": "https://mitpress.mit.edu/9780262516518/half-real/",
+      "year": 2005
+    },
+    {
+      "authors": "Fullerton, T.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "Game Design Workshop: A Playcentric Approach to Creating Innovative Games",
+      "url": "https://www.crcpress.com/Game-Design-Workshop-A-Playcentric-Approach-to-Creating-Innovative-Games/Fullerton/p/book/9781138098770",
+      "year": 2019
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A formal approach to game design and game research",
+      "url": "https://www.aaai.org/Library/Workshops/2004/ws04-04-001.php",
+      "year": 2004
+    },
+    {
+      "authors": "Cairns, P.; Power, C.; Barlet, M.; Haynes, G.",
+      "database": "sage journals",
+      "source": "Games and Culture",
+      "source_site": "journals.sagepub.com",
+      "title": "Enabled players: the value of accessible digital games",
+      "url": "https://doi.org/10.1177/1555412019893877",
+      "year": 2021
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A forest is one of the most expensive promises a game can make. Players expect thousands of trees, shrubs and grasses, each one distinct enough to feel alive. Yet artists cannot sculpt every plant by hand, and memory cannot hold a unique mesh for every trunk. Procedural vegetation answers that tension by growing plants from rules instead of storing them as finished objects. Among those rules, few are as compact or as expressive as the Lindenmayer system, usually shortened to L-system. A handful of symbols, rewritten a few times, can unfold into a branching crown with a convincing silhouette. The design problem is to control that unfolding so beauty, readability and frame rate survive together.\n\nL-systems began as a model of biological development rather than entertainment. Lindenmayer proposed parallel rewriting to describe how filaments of cells grow and branch over time [1]. In that formalism every symbol is replaced at the same moment, so growth happens everywhere at once. Later work connected the grammar to turtle graphics, where symbols become drawing commands for moving, turning and branching [2]. A letter can mean draw a segment forward. A plus sign can mean turn by a chosen angle. Brackets can save and restore position, which is exactly what a side branch requires. The plant is therefore both a sentence and a structure, readable as text and visible as geometry.\n\nThat dual nature is what makes the technique attractive for games. A designer edits a grammar the way a gardener prunes a hedge, by adjusting tendencies rather than individual leaves. One parameter widens the crown, another deepens the branching, and a third adds irregularity so no two specimens match. Procedural content generation research treats such generators as design tools whose output space must be explored, not merely sampled [3]. A grammar that produces one lovely tree may produce a thousand unreadable thickets. It may also produce geometry that no target machine can draw at sixty frames per second. Tuning therefore means judging a population of plants inside a playable scene, never a single hero specimen in isolation.\n\nThe central trade-off is exponential. Each rewriting pass multiplies the number of segments by the branching factor of the rule. One extra iteration can make a crown look richer, older and more natural. It also multiplies polygon count, shadow cost and overdraw by roughly the same factor. Vegetation is especially unforgiving because it fills the screen with thin shapes and transparent leaf cards. Those shapes alias badly, shimmer under camera motion and hide enemies, paths and collectibles behind visual noise. A grammar tuned only for botanical plausibility can quietly destroy navigation, combat readability and performance in the same stroke. Good vegetation design must therefore price every branch before it is allowed to grow.\n\nThis article builds a transparent numerical model of that pricing. It follows one concrete rule, F replaced by F[+F]F[-F]F, through six iterations of growth. Segment counts, total branch length, polygon cost, crown width and stochastic pruning are computed explicitly. The model then layers distance-based level of detail over a forest of one thousand trees. That layering shows how a rich near tree can coexist with a cheap distant woodland. Angle, iteration depth and randomness are treated as gameplay-facing choices, not only as botanical ones. Each choice is judged by what the player can see, traverse and afford on screen.\n\nThree questions organise the argument. First, how fast does cost grow when a simple grammar is iterated, and where does the growth stop paying for itself visually? Second, how do branching angle and stochastic variation change silhouette, spacing and recognisability between specimens? Third, how should level of detail be assigned so distant plants stay cheap without popping or thinning the forest? The answers are deliberately practical. They give budget numbers a level designer can check before committing a biome to production. They also show why the most natural-looking grammar is rarely the best grammar for a game.\n\nVegetation also carries an unusual share of a game's identity. Players remember the birch grove, the pine ridge and the jungle clearing long after they forget corridor layouts. Screenshots and trailers lean on forests because foliage signals a living world instantly. That marketing value tempts teams to overspend on plants early, before gameplay spaces are proven. The grammar approach resists that temptation by making cost visible from the first prototype. A designer can grow a convincing woodland in an afternoon and still know its triangle price to the nearest thousand. Few other content pipelines offer beauty and accounting in the same gesture, which is why L-systems keep returning to production.\n\nThe argument that follows is deliberately narrow and therefore usable. It does not claim that one grammar fits every biome, engine or art style. It shows how depth, angle, pruning and distance bands interact inside one explicit model. Those interactions generalise even when the exact numbers change. Exponential cost, free silhouette control through angle and cheap individuality through jitter appear in almost every vegetation grammar. A team that understands those three forces can evaluate any plant generator, including commercial middleware. The specific rule studied here is a lens, not a prescription."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "An L-system is defined by an alphabet, an axiom and a set of production rules. The axiom is the starting string, often a single symbol representing a seed or trunk. Each production replaces one symbol with a longer string during a rewriting pass. Crucially, all replacements in a pass happen in parallel, using the string from the previous pass. That parallelism separates L-systems from ordinary sequential grammars and mirrors simultaneous growth across a plant body [1]. After several passes the string is interpreted geometrically, usually by a turtle carrying position, heading and a stack for branches. The grammar decides topology, while the turtle interpretation decides shape in space.\n\nThe classic plant examples show how little notation a convincing tree needs [2]. The symbol F draws a segment, plus and minus rotate the turtle, and brackets push and pop its state. A rule such as F replaced by F[+F]F[-F]F keeps a main axis while sprouting two side branches. Repeated application nests that pattern inside itself, producing self-similar branching at decreasing scales. Self-similarity is the visual signature players read as organic, even when they never name it. Real trees are not perfectly self-similar, but the approximation is strong at game viewing distances. Designers exploit that perceptual shortcut, spending polygons only where the eye can audit the result.\n\nParametric and stochastic extensions loosen the rigidity of the basic grammar. Parametric rules attach numbers to symbols, so segment length, radius and angle can shrink with depth. Stochastic rules choose among alternative productions with stated probabilities, breaking identical repetition between specimens. Context-sensitive rules let neighbours influence growth, which can model crowding or light competition. Environmental extensions feed forces such as gravity, wind and obstacles back into the rewriting process. Each extension buys realism with authoring complexity and debugging cost. A production team should adopt the weakest extension that solves its visible problem, because every added mechanism multiplies the space of possible plants that must be tested.\n\nProcedural generation in games is judged by more than novelty of output. Surveys of the field stress controllability, evaluation and the fit between generator and intended experience [4]. A vegetation grammar sits inside that wider discipline, alongside level, quest and texture generators. Its output must respect gameplay constraints such as collision, sight lines, spawn spacing and traversal routes. Search-based approaches treat generation as optimisation against measurable criteria, including playability and aesthetics [5]. For plants, those criteria can include crown coverage, silhouette variety and triangle budget per hectare. Framing the grammar as a searchable space turns taste arguments into comparable measurements. It also exposes when a beautiful parameter set only works for one lucky seed.\n\nArtificial intelligence methods for games add a second lens, that of player experience modelling [6]. Vegetation rarely adapts to the player directly, yet it shapes mood, orientation and perceived safety. Dense undergrowth signals wilderness and danger, while clipped hedges signal settlement and order. Players read those signals before they read any interface element. A grammar is therefore also an authoring tool for atmosphere, pacing and wayfinding. Changing branching angle can turn a welcoming orchard into a clawed thicket without touching a single texture. Designers who treat plants as pure decoration surrender one of their cheapest storytelling instruments.\n\nGame design theory helps separate the rule system from the experience it produces. Rules define what can happen, while play emerges from players moving through the resulting space [7]. A forest grammar is a rule system whose output becomes terrain, cover and obstacle at once. Its parameters must be evaluated in motion, from the player camera, under real lighting and fog. Screenshots flatter vegetation because they freeze aliasing, shimmer and popping between detail levels. Playtesting in motion reveals whether branches read as solid, whether paths stay legible and whether enemies vanish into foliage. The grammar is finished only when the moving scene remains readable, not when a still render looks lush.\n\nBranching angle deserves special theoretical attention because it governs silhouette. Narrow angles produce upright, columnar crowns suited to conifers, poplars and formal avenues. Wide angles produce spreading crowns that shade ground, block sight and suggest age. Angle also interacts with segment length to set crown radius and canopy overlap between neighbours. Overlap is not merely visual, since overlapping crowns waste polygons on hidden interior branches. They also darken the forest floor, which can help stealth or hurt navigation depending on intent. Angle is thus a spacing decision disguised as a botanical one, and it must be set together with planting density.\n\nIteration depth plays a similar double role. Depth controls the smallest visible twig and therefore the finest scale of detail. Beyond a certain depth, new segments fall below one pixel at normal viewing distances. Those segments still cost vertex processing, shadow rendering and memory bandwidth. The rational depth is set by screen size, not by botanical completeness. This is the theoretical root of level of detail for generated plants. The same grammar can be stopped early for distant trees and run deeper for near ones. One authored rule then serves a whole forest at several price points, which is the economic heart of the method.\n\nTurtle interpretation deserves emphasis because it is where mathematics becomes art direction. The same string can yield a flat fern, a rounded shrub or a towering tree depending on angle, length shrink and radius taper. Roll around the branch axis decides whether side branches spread in a plane or spiral through volume. Gravity bending pulls long branches downward, while upward tropism straightens young shoots toward light. These interpretation choices are invisible in the grammar text yet decisive on screen. Artists should therefore review generated plants, never rule strings alone. A grammar that reads elegantly can still grow an ugly tree, and an ugly rule can grow a beautiful one.\n\nThere is also a long tradition of using grammars beyond plants, from architecture to city layouts. That broader history matters because tools and intuition transfer between domains. A team fluent in rewriting systems can generate fences, coral, lightning and river networks with related machinery. Vegetation is simply the most forgiving application, since players accept wide variation in plant shape. Nobody knows exactly how a given oak should branch, so generated oaks pass easily. Buildings and faces enjoy no such tolerance. Starting procedural work with vegetation is therefore a low-risk way to build team skill and pipeline confidence."
+    },
+    {
+      "title": "Method",
+      "text": "The scenario model uses one deterministic grammar so every number can be checked by hand. The axiom is a single F, interpreted as the initial trunk segment. The only production replaces F with F[+F]F[-F]F at each iteration. Each F therefore becomes five F symbols, giving a branching multiplier of five per pass. Plus and minus rotate the turtle by a fixed branching angle, tested at 12, 22.5 and 35 degrees. Brackets push and pop turtle state, so side branches start from the main axis and return to it. No other symbols are used, which keeps the arithmetic transparent and the failure modes visible.\n\nSegment length shrinks by a factor of 0.72 at each iteration, starting from 2.0 metres. That shrink imitates the taper from trunk to twig and stops crowns from exploding in size. Total branch length is the segment count multiplied by the current segment length. Each segment is rendered as a six-sided prism with twelve triangles and no end caps. Leaf cards are counted separately where they matter, at two triangles per card. These choices are intentionally plain, because the goal is comparing design options rather than benchmarking one engine. Any studio can substitute its own prism resolution and repeat the same calculations.\n\nStochastic variation is modelled in two independent ways. First, each of the two side branches survives with probability 0.85, while the three main-axis segments always continue. The expected multiplier per iteration then falls from 5.0 to 4.7, which prices pruning directly. Second, branching angle receives uniform jitter between minus 6 and plus 6 degrees. Segment length receives jitter of plus or minus 15 percent around its nominal value. Jitter is applied per branch from a seeded random stream, so a forest is reproducible from its seed list. Reproducibility matters because artists must be able to revisit, approve and ship the exact plants they reviewed.\n\nLevel of detail is assigned by camera distance in three bands plus a billboard fallback. Trees closer than 25 metres use five iterations, trees from 25 to 80 metres use four, and trees from 80 to 200 metres use three. Beyond 200 metres a two-triangle billboard replaces the geometry entirely. The test forest contains 1,000 trees distributed as 40 near, 260 mid-distance and 700 far. That distribution reflects how a player camera usually sees a woodland, with most trees far away. Costs are summed across bands and compared with rendering every tree at full depth. The comparison isolates the saving that distance-based depth control provides.\n\nEvaluation follows a playcentric discipline rather than a purely botanical one [8]. Numbers are necessary, but they are read alongside questions of legibility, mood and traversal. A cheaper forest that hides the path is not better, and a richer forest that halves the frame rate is not better either. The model therefore reports cost and silhouette together for every parameter change. Crown width is estimated from a 3.0-metre branch at each test angle using basic trigonometry. That estimate links angle to planting spacing, canopy overlap and the width of clearings. Design judgement enters when deciding which overlap the game actually wants.\n\nThe fictional world framing also matters for how vegetation is read [9]. Players accept stylised plants when the whole scene agrees on its level of abstraction. A low-iteration tree can look deliberate beside flat-shaded rocks and bold colour blocking. The same tree looks broken beside photogrammetric cliffs and realistic skin. Iteration depth should therefore match the art direction of the surrounding assets, not chase an absolute realism target. This principle protects smaller teams from spending their polygon budget where the style cannot reward it. It also explains why some celebrated game forests use surprisingly simple plants with strong silhouettes.\n\nSeveral simplifications bound the conclusions. Wind animation, leaf translucency, shadow map resolution and instancing overhead are excluded from the triangle counts. Collision is assumed to use a simple trunk cylinder, never the full branching structure. Growth over time is not simulated, so the grammar produces final plants rather than seedlings that mature. These exclusions are stated so the numbers are not mistaken for a full rendering budget. They remain valid for comparing grammar settings against each other. Relative cost between depths, angles and pruning rates is the decision the model is built to support.\n\nCrown width estimation uses a deliberately simple geometric proxy. A representative 3.0-metre branch is projected sideways and upward at each test angle. The sideways projection estimates how far the crown reaches from the trunk axis. Doubling that reach gives a rough crown diameter for spacing decisions. Real crowns are irregular, especially under jitter and pruning, so the proxy is a planning figure rather than a measurement. It is still sufficient to compare angle settings and to flag overlap risk. Precise crown volumes can be measured from generated meshes once a pipeline exists.\n\nSeed handling is specified because randomness without records cannot be reviewed. Each specimen is generated from an integer seed stored with its placement. Regenerating with the same seed, grammar version and parameters must reproduce the identical plant. Grammar changes therefore require a version bump and a fresh review of the seed library. This discipline prevents silent changes to shipped levels when a parameter is retuned. It also lets bug reports name a seed instead of describing a tree from memory. Reproducibility turns procedural content from a slot machine into an authored asset with a compact recipe.\n\nThe procedure follows five explicit steps so another team can repeat the analysis. First, the grammar and its parameters are fixed as the sample under study. Second, segment counts and lengths are computed for each iteration as the primary data. Third, triangle cost is derived from the stated prism resolution for comparison across depths. Fourth, angle, pruning and jitter are varied one at a time against selection criteria of silhouette, cost and legibility. Fifth, the distance bands are applied and the forest total is compared with full-depth rendering [3]. Inclusion in the model requires a parameter to change visible shape or measurable cost. Exclusion applies to effects such as translucency that need engine-specific measurement [5]. This protocol keeps the analysis reproducible from the numbers printed in the article."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result is the sheer speed of exponential growth. One iteration yields 5 segments, two yield 25, and three yield 125. Four iterations yield 625 segments, five yield 3,125, and six yield 15,625. At twelve triangles per segment, a four-iteration tree costs 7,500 triangles. A five-iteration tree costs 37,500 triangles, and a six-iteration tree costs 187,500. Each additional pass multiplies geometry cost by five while adding ever finer twigs. The visual return shrinks as the cost multiplies, because the newest segments are the shortest and thinnest. Iteration depth is therefore the most dangerous dial on the whole grammar.\n\nTotal branch length tells the same story from the botanical side. With length shrinking by 0.72 per pass, total length grows by a factor of 3.6 each iteration. It rises from 2.0 metres at the axiom to 93.3 metres at three iterations. Four iterations hold 335.9 metres of branch, and five hold 1,209.3 metres. Six iterations hold 4,353.6 metres of woody structure inside one tree. Real mature trees do contain surprising lengths of branch, so the numbers are not absurd. The problem is purely computational, since every metre must be transformed, lit and shadowed. A forest multiplies that burden by hundreds of specimens.\n\nSegment length shows where detail stops being visible. At four iterations each segment measures about 0.54 metres. At five iterations the length falls to about 0.39 metres, and at six to about 0.28 metres. On a 1080p screen, a 0.28-metre twig at 30 metres subtends only a few pixels. At 80 metres it falls below one pixel and contributes mostly shimmer. Paying five times more geometry for sub-pixel twigs is difficult to justify. Depth should therefore be chosen from the closest expected viewing distance. A tree the player can walk up to earns five iterations, while a backdrop tree earns three.\n\nLeaf cards change the balance further. If two leaf cards are attached to every segment at five iterations, the crown gains 6,250 cards. Those cards add 12,500 triangles, a third again on top of the 37,500 branch triangles. At four iterations the same rule adds only 2,500 triangles to a 7,500-triangle tree. Leaves also bring alpha testing, sorting problems and overdraw that branch prisms avoid. Many production forests therefore attach leaves only to outer segments, or use larger clustered cards. The grammar can mark depth or branch order so leaf placement follows structure rather than density. Without that control, the cheapest-looking rule quietly doubles the true cost of the crown.\n\nBranching angle reshapes the tree without changing its segment count at all. A 3.0-metre branch at 12 degrees reaches 0.62 metres sideways and 2.93 metres upward. At 22.5 degrees it reaches 1.15 metres sideways and 2.77 metres upward. At 35 degrees it reaches 1.72 metres sideways and only 2.46 metres upward. Crown width therefore grows by a factor of about 2.8 between the narrowest and widest settings. Height falls by roughly 16 percent across the same range. Angle is a free parameter in polygon terms, which makes it the cheapest strong lever a designer owns. It should be tuned first, before depth is increased to fix a silhouette problem.\n\nAngle also decides how a forest floor feels. Narrow crowns let light reach the ground and keep sight lines open between trunks. Wide crowns close the canopy, darken paths and create the enclosed feeling of old woodland. Planting spacing must follow crown width, or wide trees will interpenetrate and waste interior geometry. If crowns are about 3.4 metres across, spacing below that value guarantees overlap. Overlap can be a deliberate choice for jungle density, but it should be budgeted as hidden polygons. A level designer who widens angle without widening spacing has silently raised cost and lowered readability. The grammar, the planting tool and the lighting pass must agree on one canopy plan.\n\nStochastic pruning is the most effective cost control that preserves character. When each side branch survives with probability 0.85, the expected multiplier falls to 4.7 per iteration. Expected segment count at five iterations drops from 3,125 to about 2,293. That is a saving of roughly 27 percent of branch geometry, before any level of detail is applied. Pruned trees also look less mechanical, because missing branches break the perfect fractal rhythm. The risk is variance, since some seeds produce sparse or lopsided crowns. A production pipeline should generate several seeds, reject outliers by simple measures such as crown volume, and keep the approved set. Curation of seeds is cheaper than hand-modelling and safer than trusting raw randomness.\n\nAngle and length jitter add individuality at almost no geometry cost. Uniform angle jitter of plus or minus 6 degrees has a standard deviation of about 3.46 degrees. That spread is enough to stop neighbouring trees from looking stamped from one mould. Length jitter of plus or minus 15 percent varies crown outline without changing topology. Together they let one grammar serve a whole species across a biome. The same jitter can destroy a formal garden, where symmetry is the entire point. Jitter magnitude is therefore an art-direction setting, high for wilderness and near zero for avenues. Seeded randomness keeps the result stable between builds, which quality assurance and marketing captures both require.\n\nLevel of detail converts these per-tree numbers into a survivable forest. Rendering all 1,000 test trees at five iterations would cost 37.5 million branch triangles. The distance-banded scheme costs 1.5 million for 40 near trees at five iterations. It adds 1.95 million for 260 mid-distance trees at four iterations. It adds 1.05 million for 700 far trees at three iterations. The total is 4.5 million triangles, a saving of 88 percent against full depth everywhere. Billboard fallback beyond 200 metres would reduce the far band still further. Depth-by-distance is not an optimisation detail but the condition that makes grammar-grown forests viable at all.\n\nReadability is where vegetation budgets meet gameplay most directly. A playcentric process tests the forest with players moving, aiming and searching, not with artists orbiting a specimen [10]. Undergrowth that looks rich in a screenshot may swallow a dropped item or a crouching opponent. Designers can reserve clearings around objectives, thin density near paths and raise canopy above head height. The grammar supports this through density masks painted over the level, which scale iteration depth or pruning by location. A path corridor might cap trees at four iterations and remove shrubs entirely. The forest then guides movement by contrast, dense where exploration is optional and open where progress matters.\n\nThe mechanics, dynamics and aesthetics lens clarifies why such choices feel different [11]. The mechanic is a grammar with parameters, but the dynamic is navigation through partial concealment. The aesthetic outcome ranges from pastoral calm to predatory unease depending on angle, density and light. Small parameter changes move the whole experience because they alter every plant at once. That leverage is powerful and risky, since one slider can retune an entire biome overnight. Teams should version grammar parameters with the same care as combat numbers. A forest change late in production can invalidate stealth balance, encounter sight lines and performance captures simultaneously.\n\nAccessibility belongs in the same conversation. Players with low vision need paths, hazards and interactables to stand out from foliage clutter [12]. High-frequency leaf detail reduces the contrast of everything placed against it. Options that thin vegetation density, strengthen outlines or raise path contrast can restore legibility without removing the forest. Because the plants are generated, density scaling is unusually easy to offer as a setting. The same masks that protect gameplay corridors can respond to an accessibility slider. Generated vegetation thus offers an inclusion advantage that hand-placed clutter rarely matches. The option must be tested so reduced density does not reveal unfinished ground or break stealth assumptions unfairly.\n\nInstancing and memory complete the performance picture. The final string at five iterations contains about 7,811 symbols, and at six iterations about 39,061 symbols. As plain text that is roughly 8 kilobytes or 39 kilobytes per generated specimen. Storing strings is cheap, but expanding them into unique geometry for every tree is not. Production forests usually generate a library of variants, perhaps twenty per species, and instance them with varied rotation and scale. Twenty five-iteration variants hold 750,000 branch triangles in memory once, then repeat cheaply. Rotation, non-uniform scale and colour variation hide the repetition. The grammar supplies variety at build time, while instancing supplies economy at run time.\n\nAnimation adds a further hidden cost. Wind sway is usually computed in the vertex shader from branch depth or distance from the trunk. The grammar can store that depth as a vertex attribute during generation, which is a genuine advantage. Deeper segments sway more, trunks stay rigid, and leaves flutter with a separate high-frequency term. Without stored depth, artists paint wind weights by hand for every variant. Generated structure therefore saves authoring time beyond the mesh itself. The cost is vertex shader work on every segment, which again argues for distance-banded depth. Far trees can freeze or sway as a single billboard without players noticing.\n\nSpecies variety should come from grammar variants, not from one grammar stretched to cover everything. A conifer wants narrow angles, a strong central leader and whorled side branches. A spreading oak wants wide angles, early forking and heavy lower limbs. A shrub wants many short axes from the base and dense leaf cards near the ground. Each species is a small set of rules and parameters sharing one generation pipeline. Mixing two or three species with different silhouettes makes a forest read as an ecosystem. Mixing ten similar species only multiplies memory and testing load. Silhouette contrast, not species count, is what players actually perceive while moving.\n\nFailure modes are predictable once the parameters are understood. Excess depth produces shimmering thickets that alias and hide gameplay. Excess angle produces interpenetrating crowns and a dark, airless floor. Excess jitter produces drunken trees that break the fiction of a tended or natural place. Excess pruning produces skeletal crowns that read as dead or diseased. Each failure has a specific dial responsible, which is the practical virtue of a parametric grammar. Debugging becomes measurement rather than argument, because segment counts and crown widths can be printed per seed. A team that logs those numbers can reject bad specimens automatically before an artist ever sees them.\n\nA sane production workflow follows from all of this. Designers first choose silhouette through angle and rule shape at low iteration depth. They then add jitter and pruning until specimens stop looking stamped. Only then do they raise depth for near trees and set distance bands from the frame budget. Density masks protect paths, objectives and combat spaces. Seed libraries are generated, measured and culled, then instanced across the biome. Finally the forest is playtested in motion for readability, mood and performance together. Reversing that order, by starting with maximum depth and lush screenshots, almost guarantees expensive rework later.\n\nOne further comparison sharpens the depth decision. Moving a near tree from four to five iterations adds 30,000 branch triangles. The same budget could instead plant four additional four-iteration trees nearby. Density usually reads as richness more strongly than twig detail does, especially in motion. Players notice a fuller woodland before they notice finer branching on one trunk. Budget spent on count, spacing and silhouette variety therefore tends to beat budget spent on depth. The exception is the hero tree beside a quest giver or landmark, where close inspection is guaranteed. Grammar depth should follow expected attention, and attention is a level design fact, not a botanical one.\n\nSeasonal and state variation reuse the same structure almost for free. Leaf colour, leaf card density and snow or blossom overlays can change while branch geometry stays fixed. A grammar-grown forest can thus support autumn, drought or magical corruption through material changes alone. Pruning probability can rise for a blighted region, thinning crowns without new assets. Angle cannot change after generation, but colour and density carry most seasonal reading anyway. This reuse strengthens the economic case for generated vegetation in live games. One approved seed library serves many events, biomes and narrative states across years of updates."
+    },
+    {
+      "title": "Conclusion",
+      "text": "L-systems give game teams a compact way to grow vegetation that looks organic and costs a known amount. One short rule, F replaced by F[+F]F[-F]F, already contains the essential drama of the method. Each iteration multiplies segments by five, so depth is both the source of richness and the main budget risk. Four iterations produce a 625-segment tree at 7,500 branch triangles. Five iterations produce 3,125 segments at 37,500 triangles, and six reach 187,500. Those numbers should be printed wherever the grammar is edited, because no artist can feel an exponential from a viewport alone.\n\nBranching angle is the cheapest strong control the designer owns. Moving from 12 to 35 degrees widens a representative branch reach from 0.62 to 1.72 metres. Crown width grows about 2.8 times while polygon count does not change at all. Angle therefore sets silhouette, canopy closure, spacing and mood before any expensive detail is added. Teams should tune angle and rule shape first, at low depth, where iteration is fast. Depth added later should serve a silhouette that already works. Reversing that order spends the budget hiding a shape problem under twigs.\n\nStochastic variation supplies individuality and savings at the same time. Pruning each side branch with 15 percent probability cuts expected five-iteration geometry by about 27 percent. Angle jitter of plus or minus 6 degrees and length jitter of plus or minus 15 percent break the stamped look. Seeded generation keeps every approved specimen reproducible across builds and bug reports. The remaining risk is outlier seeds, which simple crown measures can reject automatically. Randomness handled this way is an authored distribution, not a gamble.\n\nDistance-banded depth makes the forest affordable. One thousand trees at full five-iteration depth would cost 37.5 million branch triangles. Assigning five, four and three iterations by distance band reduces that figure to 4.5 million. The saving of 88 percent preserves rich near trees where players can inspect them. Billboards beyond 200 metres and instanced seed libraries reduce cost further. Level of detail is therefore not polish applied at the end of production. It is the economic foundation that lets a grammar-grown forest exist in a real game at all.\n\nThe wider lesson is that vegetation parameters are gameplay parameters. Density masks protect paths and objectives, canopy width shapes stealth and mood, and clutter levels decide whether players with low vision can read the scene. A grammar makes all of those adjustable in one place, which is its great strength and its great hazard. Version the parameters, measure the seeds, playtest in motion and keep the triangle accounting visible. Teams that follow that discipline can grow forests that are beautiful, legible and affordable at once. The humble rewriting rule, priced honestly, remains one of the most productive tools in game environment design.\n\nThe contribution of this article is a new framework for pricing grammar-grown vegetation before production begins. It extends the classic rewriting model [2] with explicit cost accounting for depth, angle, pruning and distance bands. Designers can apply the same arithmetic to any rule set by substituting their own branching multiplier and prism resolution. The framework also separates decisions that are free, such as angle, from decisions that multiply cost, such as depth. That separation is the practical advance over tuning by screenshot alone. It gives artists, level designers and performance engineers one shared set of numbers to argue from.\n\nFuture work should test these budgets inside a running engine with real shadow maps, wind shaders and leaf materials. Player studies could measure how density and canopy closure affect navigation, stealth success and reported mood. Grammar variants for grasses, vines and coral-like growth would test how far the pricing logic generalises. None of that requires abandoning the simple model presented here. Its role is to make the first decision cheap, explicit and reversible. A forest that begins with honest arithmetic can still end as art, and it is far more likely to ship at a stable frame rate.\n\nThat balance between growth and restraint is the enduring lesson of the Lindenmayer tradition [1]. A grammar is a promise that small rules can carry large worlds. Keeping that promise in a game means counting what the rules will cost before letting them grow everywhere at once."
+    }
+  ],
+  "slug": "l-system-vegetation-branching-grammar-growth-design",
+  "tables": [
+    {
+      "caption": "Growth of the rule F replaced by F[+F]F[-F]F by iteration, length shrink 0.72 and twelve triangles per segment",
+      "rows": [
+        [
+          "Iterations",
+          "Segments",
+          "Segment length (metres)",
+          "Total branch length (metres)",
+          "Branch triangles per tree"
+        ],
+        [
+          3,
+          125,
+          0.75,
+          93.3,
+          1500
+        ],
+        [
+          4,
+          625,
+          0.54,
+          335.9,
+          7500
+        ],
+        [
+          5,
+          3125,
+          0.39,
+          1209.3,
+          37500
+        ],
+        [
+          6,
+          15625,
+          0.28,
+          4353.6,
+          187500
+        ]
+      ],
+      "source": "Author's illustrative scenario model; parameters stated in the Method section."
+    },
+    {
+      "caption": "Distance-banded level of detail for a forest of 1,000 trees against full five-iteration depth everywhere",
+      "rows": [
+        [
+          "Distance band",
+          "Trees",
+          "Iterations",
+          "Triangles per tree",
+          "Band total (triangles)"
+        ],
+        [
+          "Under 25 metres",
+          40,
+          5,
+          37500,
+          1500000
+        ],
+        [
+          "25 to 80 metres",
+          260,
+          4,
+          7500,
+          1950000
+        ],
+        [
+          "80 to 200 metres",
+          700,
+          3,
+          1500,
+          1050000
+        ],
+        [
+          "All bands combined",
+          1000,
+          "3 to 5",
+          "varies",
+          4500000
+        ],
+        [
+          "Full depth everywhere",
+          1000,
+          5,
+          37500,
+          37500000
+        ]
+      ],
+      "source": "Author's illustrative scenario model; saving against full depth is 88 percent."
+    }
+  ],
+  "title": "Growing forests from grammar: L-system branching angle, iteration depth and level of detail in game vegetation"
+}

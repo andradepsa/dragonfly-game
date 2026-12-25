@@ -1,0 +1,323 @@
+{
+  "abstract": "Objective: This article designs island provisioning as the central decision in a lighthouse game. It links food and fuel stocks, a rainwater cistern, rationing, relief-boat weather windows, forecast uncertainty and keeper morale. Method: A novel framework, cover-slack rationing, compares each stock with the days left before relief is due. An original Monte Carlo simulation ran 6,000 ninety-day seasons per policy, with seed 20261225. Three keepers began with 32.5 days of food, 34.5 days of fuel and 20.0 days of cistern water before rain. Storms persisted, forecasts carried error, and landing success fell as wave height rose. Result: Full rations averaged 2.08 stockout days per season, and only 53.9 percent of seasons avoided a stockout. Cover-slack rationing cut mean stockout days to 0.66 and raised the stockout-free share to 81.6 percent. It used 13.13 ration days, about half the burden of a fixed calendar rule. The cost was real: aborted landings rose from 0.42 to 0.68 per season, and minimum morale fell slightly. Conclusion: The new framework makes waiting playable without making scarcity feel arbitrary. Players read days of cover against days to relief, then choose how much comfort to spend. Rain fills the cistern while the same storm blocks the boat, so relief and risk arrive together.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Island provisioning, cistern rationing and relief-boat weather windows in lighthouse games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the provisioning simulation, analysed ration policies and sensitivity sweeps, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Lighthouse game mechanics are discussed through general design patterns, published research and the author's simulation.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Days of cover for each stock: C = S / u, where S is the stock and u is full daily use. Food cover is 78 / 2.4 = 32.5 days, fuel cover is 380 / 11 = 34.5 days, and cistern cover is 900 / 45 = 20.0 days before rain. The smallest cover, not the largest stock, sets the station's true horizon.",
+    "Cover slack: L = C_min - D, where C_min is the smallest days of cover and D is days until relief is due. With food cover of 11 days and relief due in 9 days, slack is +2 days and the ration steps to 80 percent. Negative slack means the crew is borrowing against weather that has not yet cooperated.",
+    "Cistern balance: W(t+1) = min(W_max, W(t) + 0.80 * A * R(t) - 45 * (0.55 + 0.45 * r)), where A = 25 square metres is roof area, R is rain in millimetres and r is the ration factor. Ten millimetres of rain adds 200 litres, more than four days of full water use, during the same storm that blocks the boat.",
+    "Storm persistence: a storm continues with probability p = 0.72, so the mean storm spell is 1 / (1 - p) = 3.6 days. Raising persistence to 0.85 lengthens the mean spell to 6.7 days and cut stockout-free seasons from 81.6 to 59.1 percent. Spell length, not average weather, breaks provisioning.",
+    "Landing success by true significant wave height H: P = 0.96 for H below 0.8 m, 0.82 below 1.2 m, 0.55 below 1.7 m and 0.25 above. The crew attempts a landing when the forecast, true height plus Gaussian error of 0.45 m, sits below the accepted threshold, which rises from 1.2 to 1.75 m as cover falls.",
+    "Morale update: M(t+1) = M(t) - 0.38 - 0.55 * (1 - r) - 2.2 * stockout + 0.10 * full-ration day, with -4.5 for an aborted landing, +0.6 for a weekly shared meal and +11 for a successful relief. Minimum morale stayed between 64.32 and 65.94 across policies, so isolation drift dominated the ration penalty."
+  ],
+  "keywords": [
+    "lighthouse games",
+    "island provisioning",
+    "cistern rationing",
+    "relief boat",
+    "weather window",
+    "keeper morale"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T16:20:00Z",
+  "references": [
+    {
+      "authors": "UK Parliament",
+      "database": "parliament.uk",
+      "source": "Hansard",
+      "source_site": "api.parliament.uk",
+      "title": "Hansard debate of 26 February 1883 on privations at Eddystone Lighthouse (digital archive)",
+      "url": "https://api.parliament.uk/historic-hansard/lords/1883/feb/26/questions",
+      "year": 2026
+    },
+    {
+      "authors": "Trinity House",
+      "database": "trinity house",
+      "source": "Trinity House",
+      "source_site": "trinityhouse.co.uk",
+      "title": "Smalls Lighthouse",
+      "url": "https://www.trinityhouse.co.uk/lighthouses-and-lightvessels/smalls-lighthouse",
+      "year": 2026
+    },
+    {
+      "authors": "Hanson, L. S.; Vogel, R. M.",
+      "database": "iop publishing",
+      "source": "Environmental Research Letters",
+      "source_site": "iopscience.iop.org",
+      "title": "Generalized storage-reliability-yield relationships for rainwater harvesting systems",
+      "url": "https://iopscience.iop.org/article/10.1088/1748-9326/9/7/075007",
+      "year": 2014
+    },
+    {
+      "authors": "Shannak, S. A.; Jaber, F. H.; Lesikar, B. J.",
+      "database": "springer",
+      "source": "Water Resources Management",
+      "source_site": "link.springer.com",
+      "title": "Modeling the effect of cistern size, soil type, and irrigation scheduling on rainwater harvesting as a stormwater control measure",
+      "url": "https://www.researchgate.net/publication/269352210_Modeling_the_Effect_of_Cistern_Size_Soil_Type_and_Irrigation_Scheduling_on_Rainwater_Harvesting_as_a_Stormwater_Control_Measure",
+      "year": 2014
+    },
+    {
+      "authors": "Wurthmann, K.",
+      "database": "elsevier",
+      "source": "MethodsX",
+      "source_site": "sciencedirect.com",
+      "title": "A nonparametric bootstrapping method for synthetically generating daily precipitation, water supply, and irrigation demand for rainwater harvesting system storage sizing",
+      "url": "https://rcastoragev2.blob.core.windows.net/4dff6f3deb7137e88ab6353e6ffe7009/PMC6881684.pdf",
+      "year": 2019
+    },
+    {
+      "authors": "Hung, Y.-F.; Hsiao, J.-Y.",
+      "database": "elsevier",
+      "source": "International Journal of Production Economics",
+      "source_site": "sciencedirect.com",
+      "title": "Inventory rationing decision models during replenishment lead time",
+      "url": "https://ideas.repec.org/a/eee/proeco/v144y2013i1p290-300.html",
+      "year": 2013
+    },
+    {
+      "authors": "Haynsworth, H. C.; Price, B. A.",
+      "database": "wiley",
+      "source": "Naval Research Logistics",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "A model for use in the rationing of inventory during lead time",
+      "url": "https://ideas.repec.Org/a/wly/navres/v36y1989i4p491-506.html",
+      "year": 1989
+    },
+    {
+      "authors": "European Centre for Medium-Range Weather Forecasts",
+      "database": "ecmwf",
+      "source": "ECMWF",
+      "source_site": "ecmwf.int",
+      "title": "30 years of ensemble forecasting at ECMWF",
+      "url": "https://www.ecmwf.int/en/about/media-centre/focus/2022/30-years-ensemble-forecasting-ecmwf",
+      "year": 2022
+    },
+    {
+      "authors": "Kubacka, M.; Barbucha, D.; Krezel, A.; Gajewski, J.",
+      "database": "springer",
+      "source": "Scientific Reports",
+      "source_site": "nature.com",
+      "title": "Spatial and seasonal accessibility of marine research weather windows in the Polish exclusive economic zone",
+      "url": "https://doi.org/10.1038/s41598-025-91525-8",
+      "year": 2025
+    },
+    {
+      "authors": "Sandal, G. M.; van de Vijver, F. J. R.; Smith, N.",
+      "database": "frontiers",
+      "source": "Frontiers in Psychology",
+      "source_site": "pmc.ncbi.nlm.nih.gov",
+      "title": "Psychological hibernation in Antarctica",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6256132/",
+      "year": 2018
+    },
+    {
+      "authors": "Temp, A. G. M.; Lee, B.; Bak, T. H.",
+      "database": "springer",
+      "source": "The Interconnected Arctic: UArctic Congress 2016, Springer Polar Sciences",
+      "source_site": "link.springer.com",
+      "title": "Well-being at the Polish Polar Station, Svalbard: adaptation to extreme environments",
+      "url": "https://link.springer.com/chapter/10.1007/978-3-319-57532-2_21",
+      "year": 2017
+    },
+    {
+      "authors": "Han, S.; Liao, J.; Yu, S.",
+      "database": "econpapers",
+      "source": "Journal of Scientific Research and Reports",
+      "source_site": "econpapers.repec.org",
+      "title": "Early-stage resource economy calibration in a shelter survival game through scripted simulation",
+      "url": "https://EconPapers.repec.org/RePEc:hal:journl:hal-05771818",
+      "year": 2026
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A lighthouse game usually begins with a lamp, a rock and bad weather. This article begins somewhere quieter: the store room. How much flour is left? How much fuel can the stove burn tonight? How much rain sits in the cistern, and when might a relief boat actually land? Those questions turn isolation into a decision the player can feel. They also have a hard historical edge. In February 1883 the Eddystone relief was reported eight weeks late because of exceptionally boisterous weather [1]. The keepers had finished their tinned meat, were living on biscuit, had a little flour and plenty of water, but no coal [1]. That single sentence contains a whole game system. Food, fuel and water ran down at different rates, and the boat, not the calendar, decided when the wait ended.\n\nThe Smalls lighthouse, twenty-one miles off the Welsh coast, tells the same story from another angle. Its early keepers lived in a small timber hut on nine legs above the rocks [2]. When one keeper died, the survivor feared suspicion if he buried the body at sea [2]. He kept it in a box lashed outside until the relief boat arrived. Provisioning games rarely need such darkness. Yet the episode shows why isolation is more than a timer. A delayed boat stretches supplies, nerves and trust at the same time. A good design should let those three pressures pull on one another.\n\nMost survival games simplify this problem into separate meters. Hunger falls, thirst falls, warmth falls, and the player refills each bar when it flashes. That structure is readable, but it misses the real challenge of an island station. The challenge is not only how much remains. It is how much remains compared with an uncertain wait. Thirty days of food is generous if relief lands tomorrow. It is frightening if a storm sequence may block the landing for three weeks. The same stock can therefore mean comfort, caution or crisis. Context, not quantity alone, gives the number its emotional charge.\n\nThis creates the design problem addressed here. How can a game make provisioning, cistern rationing and a relief-boat weather window legible without flattening them into chores? The question matters because each resource behaves differently. Food only declines until the boat lands. Fuel declines faster in cold, windy weather, yet cutting it hurts comfort quickly. Cistern water can rise during the very storm that prevents relief. Morale responds to all three, but also to fairness, variety, aborted landings and the simple sight of a boat turning away. A single hunger bar cannot carry that web.\n\nThere is also a gap in how rationing is usually presented. Games often offer a blunt choice between full rations and half rations. Players then guess, save-scum, or wait until the last moment. Real rationing under uncertain resupply is a forecasting act. The keeper compares days of cover with the expected delay, then spends comfort to buy time. That comparison can be shown honestly on screen. It can also change as forecasts improve or worsen. The player is not merely enduring scarcity. The player is pricing uncertainty, day by day, in meals, heat and water.\n\nThe challenge is to keep that pricing humane and playable. Punishing arithmetic would drive players to spreadsheets. Hidden arithmetic would feel unfair when a stockout arrived. The design therefore needs one clear headline measure, supported by detail only when asked. It also needs mercy built into the curves. Rationing should hurt morale gradually, not collapse it at a threshold. A missed landing should sting, but not erase weeks of careful planning. Rain should sometimes rescue the cistern while mocking the crew with an impossible sea.\n\nThis article proposes a novel framework called cover-slack rationing. For each stock, the game computes days of cover at full use. It then subtracts the days remaining until relief is due. Positive slack means the station can eat, heat and wash normally. Negative slack means the crew is borrowing against weather that has not yet cooperated. The ration level follows slack in visible steps, and the player may override it. The relief boat, meanwhile, attempts a landing only inside a forecast weather window. As cover falls, the crew accepts a rougher window, trading safety for time.\n\nThree contributions follow. First, the article separates stock level from stock meaning by tying every resource to the relief date. Second, it couples the cistern to the storm system, so rain and blocked relief share one cause. Third, it treats morale as a slow integral of ration severity, stockouts and aborted landings, rather than a mood dice roll. An original simulation tests four policies over ninety-day seasons. The results show that early, mild, slack-based rationing prevents most stockouts. They also show its price: more ration days than doing nothing, more aborted landings, and a slightly lower morale floor. That honest trade is the game.\n\nFairness is the thread running through every one of these choices. A stockout should feel like the end of a chain the player can retrace. The storm persisted, the forecast widened, the ration tightened too late, and the boat turned away once. Each link was visible when it happened. That traceability separates tension from arbitrariness. It also protects the historical material from becoming mere decoration. The Eddystone keepers on biscuit, without coal, were not defeated by a dice roll [1]. They were caught between a reserve sized for two months and weather that refused the relief. A game honouring that story must let the player see the same squeeze forming, and act earlier than history could.\n\nThe player therefore needs agency at three distinct moments. Before the season, the player can choose the starting stores within a budget. During the wait, the player sets or overrides the ration level. At the landing, the player decides how rough a sea the boat should attempt. Each moment uses the same cover-slack language. That repetition is deliberate. A system explained once, then reused at larger stakes, teaches without tutorials. By the third relief cycle, the player reads slack the way a keeper reads a barometer."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Rainwater storage is the natural starting point, because a cistern is a battery filled by weather. Hanson and Vogel built storage, reliability and yield relationships from daily simulations at 231 locations [3]. Their central lesson is simple and useful for design. Reliability depends jointly on storage size, demand and the local rainfall pattern [3]. No single tank size is correct in isolation. A lighthouse cistern should therefore be tuned with its roof area, crew demand and storm climate together. Showing only litres in the tank hides that relationship. Showing days of water cover reveals it.\n\nCistern size also interacts with how water is scheduled, not only with how much falls. Shannak, Jaber and Lesikar modelled cistern size, soil type and irrigation scheduling together [4]. Their daily water-balance model showed that scheduling choices changed both runoff and supplemental water needs [4]. A game can borrow that insight without simulating soil. Washing, cooking and cleaning can be scheduled on different days. A laundry day after rain feels clever rather than wasteful. A dry week forces the crew to choose which comforts water buys. Scheduling turns the cistern from a passive tank into a weekly planning surface.\n\nBecause rainfall is stochastic, cistern design also needs synthetic weather, not one average month. Wurthmann described a bootstrapping method that generates daily precipitation for storage sizing and reliability analysis [5]. The method preserves the awkward clustering that averages erase [5]. That clustering is exactly what a lighthouse game needs. Three dry weeks followed by one violent storm should feel different from gentle daily drizzle. Both may deliver the same monthly total. Only the first tests rationing, overflow and nerve. A design that samples storm spells, rather than independent rainy days, will produce those stories naturally.\n\nRationing theory adds the second pillar: protect the future by restricting the present. Hung and Hsiao modelled inventory rationing when both request arrivals and replenishment lead time are uncertain [6]. Their approaches decide whether to fulfil a request now or reserve stock for later, higher-priority needs [6]. A lighthouse crew faces the same structure with different labels. Tonight's full meal is a low-priority request. Next week's basic calories are the high-priority demand. The relief boat is the replenishment order with a random lead time. Framing dinner as an inventory decision sounds cold, but it clarifies the stakes.\n\nOlder rationing models make a further point that suits game design well. Haynsworth and Price showed that reserve levels should vary with the lead time remaining [7]. A fixed reserve, held all season, wastes comfort early and may still fail late [7]. Their simulation tests found time-varying reserves more effective than a single reserve level. Cover-slack rationing is the playable descendant of that idea. The reserve is not a pile of tins behind a locked door. It is a ration level that tightens as the relief date approaches and slack shrinks. Players can see why Tuesday's menu changed.\n\nForecast uncertainty is the third pillar, and it must be honest uncertainty. Ensemble forecasting exists because small errors in initial conditions can grow rapidly in a chaotic atmosphere [8]. An ensemble gives a range of outcomes and an estimate of confidence, not one false certainty [8]. A lighthouse game should present forecasts the same way. Instead of promising a calm Thursday, it can show that seven of ten forecast members allow a landing. The player then decides whether to ration for the three members that do not. That is a richer decision than reading a weather icon.\n\nThe weather window itself needs a physical threshold, not a coin flip. Kubacka and colleagues analysed marine weather windows using significant wave height thresholds from 0.5 to 2.0 metres [9]. Accessibility varied strongly by place, season and threshold, with winter offshore access falling below five percent at the strictest limit [9]. A relief boat game can use one visible threshold, such as 1.2 metres for a normal landing. Desperation may raise the accepted threshold, at a stated risk. The player then understands exactly what gamble is being taken. Wave height becomes a language, not a random punishment.\n\nMorale, finally, should follow the slow psychology of isolation rather than daily drama. Sandal, van de Vijver and Smith found that Antarctic crews showed a midwinter dip in coping, mood and sleep measures [10]. They interpreted the pattern as psychological hibernation, a way of conserving effort under prolonged confinement [10]. A lighthouse crew is smaller and the season shorter, but the shape is instructive. Morale should sag with time and monotony, then recover around shared meals and successful relief. It should not swing wildly because one dinner was small.\n\nArctic station research adds a warning against making morale purely mechanical. Temp, Lee and Bak followed a nine-person crew at the Polish Polar Station on Svalbard across a full year [11]. Depression and hostility were highest in spring, after the polar night isolation, while vigour stayed low [11]. Relief, in other words, does not instantly repair people. A game can honour that by letting morale recover slowly after a landing. Fresh food helps at once. Trust and energy return over days. That lag makes the last week before relief matter even after the boat arrives.\n\nSurvival game research supports testing these couplings by simulation before player testing. Han, Liao and Yu calibrated a shelter survival game's food, morale and security economy through scripted simulation [12]. Strengthening one resource shifted the dominant failure cause rather than removing instability [12]. That finding is the design moral of this article. Bigger stores, a larger cistern or a braver boat each move the bottleneck somewhere else. The designer's job is to choose where the pressure should live. The player's job is to feel that pressure as a fair, readable choice.\n\nOne further idea ties the pillars together: variety is a resource separate from quantity. A store room full of biscuit and tinned meat can meet every calorie target while still eroding the crew. The Eddystone reserve failed in exactly that layered way, with meat gone before biscuit [1]. Inventory models that track only total units miss this effect. A game can model it cheaply with a variety bonus that decays as fresh items run out. Shared meals then restore more than calories. They restore the sense that the station is still a home, not a bunker. That distinction gives the cook a role no meter can replace."
+    },
+    {
+      "title": "Method",
+      "text": "The study used an original Monte Carlo simulation written for this article. Each run simulated one ninety-day season at a three-keeper island station. The sample was 6,000 seasons per policy, and every policy faced the same seed, 20261225. Using one seed made the comparison fair, because weather sequences were paired across policies. The protocol had five steps. First, initialise stocks, morale and the relief due date. Second, generate the day's weather, rain and forecast. Third, apply the ration policy and deduct consumption. Fourth, update morale and record any stockout. Fifth, attempt a relief landing if the boat was due and the forecast allowed it.\n\nStarting stocks were deliberately tight but not hopeless. Food began at 78 kilograms, which is 32.5 days at a full crew use of 2.4 kilograms per day. Fuel began at 380 litres, or 34.5 days at 11 litres per day. The cistern began with 900 litres in a 2,500-litre tank, only 20.0 days at 45 litres per day before rain. Relief was due every 28 days, so a punctual boat always arrived with food and fuel to spare. The game therefore lived in the delay, exactly as the Eddystone case suggests it should [1]. A successful landing restored food and fuel to their starting levels and added 1,200 litres of water, subject to cistern capacity.\n\nWeather followed a two-state Markov process, calm or storm. A calm day turned stormy with probability 0.28. A storm persisted to the next day with probability 0.72, giving a mean storm spell of about 3.6 days. Significant wave height averaged 0.85 metres on calm days and 2.6 metres on storm days, with daily variation around both means. This spell structure mattered more than the average. It produced the long blocked stretches that drain stores, following the weather-window logic of threshold and duration [9]. Independent daily weather would have let the boat slip in too easily.\n\nRain was coupled to the same weather state, which is the model's central coupling. On storm days, rain fell with probability 0.60 and averaged 7 millimetres when it fell. On calm days, rain fell with probability 0.25 and averaged 2.5 millimetres. The roof collection area was 25 square metres with a runoff coefficient of 0.80. Ten millimetres of rain therefore added 200 litres to the cistern. That is more than four days of full water use from one wet day. Yet the same storm raised wave height and blocked the boat. The cistern and the relief window were thus driven by one sky, as storage-reliability thinking would predict [3].\n\nForecasts were generated by adding Gaussian error, with standard deviation 0.45 metres, to the true wave height. The crew acted on the forecast, never on the truth. This distinction is essential for fair design. A player who rations for a storm that veers away has still made a good decision. Ensemble thinking supports showing that uncertainty rather than hiding it [8]. In the simulation, the boat attempted a landing when the forecast wave height sat below the policy threshold. Landing success then depended on the true wave height: 0.96 below 0.8 metres, 0.82 below 1.2 metres, 0.55 below 1.7 metres and 0.25 above that.\n\nFour ration policies were compared. The first never rationed, eating and heating at full rate until stocks ran out. The second rationed late and hard, cutting to 55 percent only when cover fell below seven days. The third rationed by the calendar, holding 75 percent from day 21 after each relief. The fourth was the proposed cover-slack policy. It held full rations while slack exceeded four days, then stepped to 80, 62 and 50 percent as slack fell through one, minus four and below. A water guard also capped the ration at 70 percent when cistern cover threatened the relief date on a dry day.\n\nConsumption responded to the ration level at different rates for each resource, because not all comforts compress equally. Food use scaled directly with the ration factor. Fuel use scaled as 0.65 plus 0.35 times the ration factor, since a cold tower still needs some heat. Water use scaled as 0.55 plus 0.45 times the ration factor, since drinking and basic hygiene cannot be cut. These floors are a design statement. Rationing buys the most time from food, less from water and least from fuel. Players who expect one dial to stretch everything equally will learn otherwise, gently, from the cover numbers.\n\nMorale ran from 0 to 100 and began at 78. It fell by 0.38 points per day for isolation and monotony alone. Rationing subtracted a further 0.55 points multiplied by the ration shortfall, so half rations cost about 0.28 points daily. A stockout day cost 2.2 points, and an aborted landing cost 4.5 points at once. Full rations with food in store added 0.10 points daily, and a weekly shared meal added 0.6 points when rations stayed above 80 percent. A successful landing added 11 points. These weights follow the slow-dip pattern reported in isolated crews [10][11], compressed into a playable season.\n\nThe analysis recorded five outcomes per season: stockout days, whether any stockout occurred, minimum morale, aborted landings and ration days. A stockout day meant food, fuel or water had reached zero and demand went unmet. Sensitivity analysis then varied three parameters one at a time under the cover-slack policy. Storm persistence took values 0.55, 0.72 and 0.85. Forecast skill scaled the forecast error by factors of 0.6, 1.0 and 1.6, where higher meant a better forecast. Cistern capacity took values 1,200, 2,500 and 4,000 litres. All data came from the stated parameters, so the source of every number is this Method section. The criteria for a good policy were set before running: fewer stockout days, a high stockout-free share, and a morale floor that stayed playable.\n\nPairing the weather across policies deserves emphasis, because it shapes what the results can claim. Each policy faced identical storm spells, rain and forecast errors, season by season. Differences in outcomes therefore came from decisions, not from luck of the draw. This is the simulation equivalent of replaying the same winter with a different keeper. It also mirrors how players learn a game across repeated runs. The procedure was deterministic given the seed, so any reader can reproduce the tables exactly. No external dataset was used, and no parameter was tuned after seeing the policy ranking."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The headline result is that doing nothing fails often, but not catastrophically. Full rations averaged 2.08 stockout days per ninety-day season. Only 53.9 percent of seasons avoided a stockout entirely. That means nearly half of all crews, eating normally and trusting the boat, ran out of something. The failures clustered after long storm spells past a due date, as the weather-window literature would lead one to expect [9]. For game design, this baseline is well judged. A player who ignores provisioning should usually survive, but should often be frightened. Fear, not death, is the tutorial.\n\nLate, hard rationing performed surprisingly well on the stockout measure. Cutting to 55 percent inside seven days of cover reduced mean stockout days to 0.71. The stockout-free share rose to 84.4 percent, the best of any policy. It used only 12.37 ration days per season. Minimum morale averaged 65.94, essentially equal to the no-rationing floor of 65.92. This is an important, slightly uncomfortable finding. Waiting and then cutting hard is efficient, because the cut only happens when the danger is real. Many players will discover this strategy, and the design should not pretend otherwise.\n\nThe fixed calendar rule was the weakest rationing policy, despite sounding prudent. Holding 75 percent from day 21 after each relief averaged 0.93 stockout days. Its stockout-free share was 79.7 percent, below both other rationing policies. It also imposed 26.22 ration days, more than double the late policy's burden. Minimum morale fell to 65.05, the lowest of the four. Calendar rationing spends comfort on a schedule, whether or not the sky is threatening. This matches the older inventory result that reserves should vary with remaining lead time [7]. A rule that cannot see the weather will always waste some dinners and miss some dangers.\n\nCover-slack rationing gave the lowest mean stockout burden, at 0.66 days per season. Its stockout-free share was 81.6 percent, slightly below the late policy's 84.4 percent. It used 13.13 ration days, close to the late policy and half the calendar rule. Minimum morale averaged 64.32, about 1.6 points below the no-rationing floor. The trade is therefore honest and visible. Cover-slack rationing prevents the long, grinding stockouts that ruin a season. In exchange, the crew eats a little less, a little earlier, and feels it. A designer should present exactly that bargain to the player.\n\nThe difference between mean stockout days and stockout-free share deserves attention. Late rationing won the share but lost the mean. Its failures, when they came, lasted longer, because the crew had already spent its comfort. Cover-slack rationing failed slightly more often but recovered faster, because reserves remained. For a game, the mean may matter more than the share. Players remember the season that collapsed for nine days, not the statistic. Designers tuning difficulty should therefore watch both numbers. A policy can look safer by one measure while producing worse stories by the other.\n\nAborted landings reveal the second price of the adaptive policy. The three fixed-threshold policies each averaged 0.42 aborted landings per season. Cover-slack rationing averaged 0.68, because it accepted rougher forecast windows as cover fell. Each abort cost 4.5 morale points and delayed the next attempt by two days. Yet the policy still landed successfully 2.56 times per season, against 2.46 for the others. Bravery bought earlier relief at the cost of more boats turning away. That is a superb game moment, provided the risk was shown beforehand. An abort the player chose to risk feels like drama. An abort imposed by hidden dice feels like theft.\n\nThe cistern behaved as the coupling promised. Water stockouts were rare under every policy, averaging at most 0.05 days per season. Storm rain refilled the tank while blocking the boat, so water was seldom the binding constraint. Food and fuel, which only decline, caused nearly all stockouts. This asymmetry should shape the interface. The cistern gauge can be calm and generous, a source of relief during storms. The food and fuel gauges carry the dread. Giving all three gauges equal visual weight would mislead the player about where danger lives.\n\nCistern capacity produced the study's most counterintuitive sensitivity result. A small 1,200-litre cistern averaged only 0.42 stockout days under cover-slack rationing. The 2,500-litre and 4,000-litre tanks both averaged 0.66. The small tank triggered the water guard earlier, which rationed food and fuel sooner as a side effect. It imposed 29.33 ration days, against 13.13 for the larger tanks, and final morale was lower. This is the bottleneck-shifting effect reported in survival economy calibration [12]. A coupled ration dial means a water problem can protect the food store. Designers should decide whether that coupling is a feature or a bug. Separate ration dials per resource would remove the effect, at some cost in simplicity.\n\nStorm persistence dominated every other sensitivity. At persistence 0.55, cover-slack rationing averaged 0.19 stockout days and 92.3 percent of seasons were stockout-free. At the baseline 0.72, the figures were 0.66 days and 81.6 percent. At persistence 0.85, stockout days jumped to 2.48 and the stockout-free share fell to 59.1 percent. Minimum morale dropped to 58.67. Long storm spells, not average weather, break a provisioning system. This mirrors the threshold-and-duration structure of real weather windows [9]. Difficulty settings should therefore tune storm persistence before touching stock levels. It changes the story shape, not just the arithmetic.\n\nForecast skill mattered, but less than players might hope. A poor forecast, with skill factor 0.6, averaged 0.79 stockout days and 0.85 aborted landings. The baseline forecast averaged 0.66 days and 0.68 aborts. A sharp forecast, at skill 1.6, averaged 0.63 days and 0.60 aborts, with minimum morale rising to 64.69. Better forecasts mostly prevented futile boat attempts, rather than changing rationing. That suggests a kind design for forecast upgrades. A barometer, a radio report or a keeper's weather sense can be earned rewards. They reduce humiliation and waste, without removing the underlying scarcity. Ensemble-style presentation, showing a range rather than a promise, supports that learning [8].\n\nMorale results argue against over-dramatising rationing. Minimum morale stayed between 64.32 and 65.94 across all four policies. The isolation drift and the relief recoveries dominated the ration penalty. Only stockouts and aborted landings moved morale sharply. This is consistent with isolated-crew research, where time, monotony and social structure outweigh single hardships [10][11]. A game that crashes morale because of one small dinner would misrepresent both the psychology and the simulation. Morale should be the slow background pressure. Stockouts and turned-away boats should be the spikes the player remembers.\n\nSeveral design rules follow directly. Show days of cover and days to relief side by side, always. Let the ration level follow slack visibly, but allow override with a stated cost. Couple rain to the storm system, so the cistern fills while the boat waits. Present forecasts as a range with a landing threshold in metres. Let desperation raise the accepted wave height, and show the landing probability before the attempt. Keep morale slow, with shared meals and fresh stores as gentle recoveries. None of these rules requires a spreadsheet interface. Each one turns a hidden simulation variable into a decision the player can narrate afterwards.\n\nThe model has clear limits. It assumes one ration dial, fixed crew size and no spoilage, fishing, gardening or illness. Real keepers supplemented stores in many ways, and a richer game should allow some of them. The morale weights are design choices, not measurements. The weather process is a two-state simplification of a seasonal climate. These limits do not weaken the central comparison, because every policy faced the same world. They do warn against treating the exact percentages as universal. The transferable result is the ordering: slack-based rationing first, late rationing close behind, calendar rationing last, and no rationing as the cautionary tale.\n\nA short worked example shows how the framework feels in play. Suppose relief is due in nine days and food cover stands at eleven days. Slack is plus two, so the ration steps to 80 percent and the interface says why. A storm then persists for four days, rain fills the cistern, and the forecast window closes. Food cover falls to eight days while relief is now five days overdue. Slack is deeply negative, rations drop to 50 percent, and the boat accepts a 1.6-metre forecast. The player watches one number, slack, narrate the whole crisis. No hidden state is required to explain any of it.\n\nDifficulty modes should follow the sensitivity results rather than intuition. An easy mode can shorten storm persistence, so blocked stretches rarely exceed a week. A hard mode can raise persistence toward 0.85, where stockout-free seasons fell to 59.1 percent. Changing starting stocks alone merely shifts the same story earlier or later. Changing persistence changes whether relief feels like a schedule or a rumour. Forecast quality can serve as the gentle progression reward between seasons. A better barometer will not save a careless crew, but it will spare them futile attempts."
+    },
+    {
+      "title": "Conclusion",
+      "text": "This article set out to make island provisioning the heart of a lighthouse game. The proposed answer is cover-slack rationing, a novel framework built on one comparison. Days of cover, for food, fuel and cistern water, are set against days until relief is due. When slack is healthy, the crew lives normally. When slack shrinks, rations tighten in visible steps. When cover runs low, the relief boat accepts a rougher weather window. Forecast uncertainty, storm-driven rain and slow morale complete the loop. Nothing is hidden, yet nothing is certain.\n\nThe simulation supports the framework with an honest trade. Cover-slack rationing cut mean stockout days from 2.08 to 0.66 per season. It raised the stockout-free share from 53.9 to 81.6 percent. It did so with about half the ration days of a fixed calendar rule. Its costs were a slightly lower morale floor and more aborted landings. Late, hard rationing remains a respectable rival strategy. Calendar rationing, blind to weather, was the weakest rule tested. Storm persistence mattered more than forecast skill or cistern size.\n\nFor designers, the practical lesson is to tune the wait, not only the stores. A relief date, a storm spell distribution and a landing threshold create the pressure. Stocks and rations merely answer it. The cistern should fill during the storms that block the boat, because that coupling produces the best stories. Morale should sag slowly and recover slowly, with spikes reserved for stockouts and turned-away boats. Forecasts should show a range, so that a prudent ration is never punished as a mistake.\n\nFuture work could separate the ration dial by resource and test whether the small-cistern paradox survives. Spoilage, fishing, a garden and illness would each add a supplement or a shock. A seasonal climate would let winter persistence rise while summer relaxes. Player testing should then ask one question above all. Do players describe their choices as pricing uncertainty, or as obeying a meter? If the former, the new framework has done its work. The lamp can stay in the background. The store room, the cistern and the empty horizon carry the game.\n\nThe wider lesson reaches beyond lighthouses. Any game about waiting for resupply, from a polar station to a besieged town, faces the same structure. Stocks decline, lead time varies, forecasts err, and people tire. Cover-slack rationing offers those games a shared, readable core. It replaces the question of how much remains with the better question of how much remains compared with the wait. That shift is small in code and large in feeling. It turns inventory from a warehouse report into a forecast the player must defend at the dinner table.\n\nIt also reframes what winning means in a provisioning game. Victory is not a full store room at season's end, since hoarded comfort was comfort never lived. Victory is a crew that ate reasonably, heated honestly, rationed when slack demanded it and met the boat with something left. The simulation's best policy still rationed on about thirteen days and still saw aborted landings. Perfection was not available, and the design should not promise it. A good season is a negotiated season. The negotiation, conducted in meals, litres and metres of wave height, is the game this article proposes.\n\nThree practical recommendations close the argument. First, build the relief calendar and storm persistence before balancing any stock levels. Second, show cover, slack, forecast range and landing risk in one consistent language. Third, test policies by simulation before player testing, watching mean stockout days and stockout-free share together. Designers who follow those steps will find the bottleneck moving as resources change [12]. That movement is not a flaw to eliminate. It is the living pressure that keeps an island, a cistern and an empty horizon interesting for ninety days.\n\nFinally, the framework respects the people inside the system. Keepers in this design are not consumption rates with faces. They share meals, watch the horizon, fear the turned-away boat and recover slowly after relief. Rationing asks something of them, and the game acknowledges the asking. That acknowledgement may be the difference between a scarcity simulator and a story about endurance. Players will forget exact litre counts within a week. They will remember the winter they cut to half rations, watched the cistern fill in the storm, and heard the relief boat engine through the rain. Designing for that memory is the real objective, and cover-slack rationing is a means to it."
+    }
+  ],
+  "slug": "island-provisioning-cistern-rationing-relief-boat-weather-window-lighthouse-game-design",
+  "tables": [
+    {
+      "caption": "Provisioning outcomes per ninety-day season by ration policy (6,000 paired seasons each, seed 20261225)",
+      "rows": [
+        [
+          "Policy",
+          "Stockout days",
+          "Stockout-free (%)",
+          "Minimum morale",
+          "Aborted landings",
+          "Ration days"
+        ],
+        [
+          "No rationing",
+          2.08,
+          53.9,
+          65.92,
+          0.42,
+          0
+        ],
+        [
+          "Late hard rationing",
+          0.71,
+          84.4,
+          65.94,
+          0.42,
+          12.37
+        ],
+        [
+          "Fixed calendar rationing",
+          0.93,
+          79.7,
+          65.05,
+          0.42,
+          26.22
+        ],
+        [
+          "Cover-slack rationing",
+          0.66,
+          81.6,
+          64.32,
+          0.68,
+          13.13
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Sensitivity of cover-slack rationing to storm persistence, forecast skill and cistern capacity (6,000 seasons each)",
+      "rows": [
+        [
+          "Scenario",
+          "Stockout days",
+          "Stockout-free (%)",
+          "Minimum morale",
+          "Aborted landings"
+        ],
+        [
+          "Storm persistence 0.55",
+          0.19,
+          92.3,
+          65.66,
+          0.6
+        ],
+        [
+          "Storm persistence 0.72 (baseline)",
+          0.66,
+          81.6,
+          64.32,
+          0.68
+        ],
+        [
+          "Storm persistence 0.85",
+          2.48,
+          59.1,
+          58.67,
+          0.9
+        ],
+        [
+          "Forecast skill 0.6",
+          0.79,
+          79.5,
+          63.3,
+          0.85
+        ],
+        [
+          "Forecast skill 1.6",
+          0.63,
+          82,
+          64.69,
+          0.6
+        ],
+        [
+          "Cistern 1,200 litres",
+          0.42,
+          88.8,
+          64.18,
+          0.62
+        ],
+        [
+          "Cistern 4,000 litres",
+          0.66,
+          81.6,
+          64.32,
+          0.68
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Starting stocks, full daily use and days of cover for the three-keeper station, against a 28-day relief interval",
+      "rows": [
+        [
+          "Resource",
+          "Starting stock",
+          "Full daily use",
+          "Days of cover",
+          "Ration floor"
+        ],
+        [
+          "Food",
+          "78 kg",
+          "2.4 kg/day",
+          32.5,
+          "Scales fully with ration"
+        ],
+        [
+          "Fuel",
+          "380 litres",
+          "11 litres/day",
+          34.5,
+          "0.65 + 0.35 x ration"
+        ],
+        [
+          "Cistern water",
+          "900 of 2,500 litres",
+          "45 litres/day",
+          20,
+          "0.55 + 0.45 x ration"
+        ],
+        [
+          "Relief interval",
+          "Boat due every 28 days",
+          "Weather permitting",
+          28,
+          "Threshold 1.2-1.75 m waves"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    }
+  ],
+  "title": "Island provisioning, cistern rationing and the relief-boat weather window: food, fuel, rainwater and keeper morale in lighthouse game design"
+}

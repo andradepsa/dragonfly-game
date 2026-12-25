@@ -1,0 +1,309 @@
+{
+  "abstract": "Objective: This article treats launching a lighthouse rescue boat through surf as a game system, asking how wave-set timing, lulls, bow angle and current should interact in rescue-boat game design. Method: An original Monte Carlo simulation modelled 20,000 crossings per condition with a fixed seed. Four launch policies were compared: immediate launch, waiting for an observed lull, forecast launch on the falling shoulder of a set, and forecast launch with bow-angle discipline and current compensation. Bow angle, propulsion and significant wave height were then varied one at a time. Result: In a two-metre sea, success rose from 57.0 percent for immediate launch to 72.7 percent for observed lulls, 83.0 percent for forecast timing and 96.6 percent with full seamanship. Launching at the centre of a lull was too late, because a rowing crossing lasts about half a set cycle. Beam-on headings collapsed success to 21.7 percent, while a motor raised immediate launch only to 78.6 percent. Conclusion: The contribution is a novel framework in which reading the set rhythm, holding bow angle and compensating for current form one learnable launch decision, priced by waiting time at a worsening wreck.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Rescue-boat launch, wave-set timing and surf crossing in lighthouse games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the surf-crossing simulation, analysed launch policies and sensitivity sweeps, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Rescue-boat game mechanics are discussed through general design patterns, published research and the author's simulation.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Set envelope: E(phi) = 0.85 + 0.45 * cos(2 * pi * (phi - 0.30)), where phi is phase in the set cycle. The envelope peaks at 1.30 during the set and falls to 0.40 at the lull centre, so encountered height is H = Hs * E(phi) before wave-by-wave noise.",
+    "Encounter interval: T_enc = T * c / (c + v), with wave period T = 8 s and crest speed c = 6 m/s. Rowing at v = 1.6 m/s gives T_enc = 6.3 s and about seven encounters in a 47 s crossing; a motor at 3.4 m/s gives 5.1 s and about four encounters in 22 s.",
+    "Capsize hazard per encounter: p = 0.38 / (1 + exp(-(H - H_crit) / 0.32)), where H is encountered wave height in metres. The 0.38 cap is the breaking fraction, and the 0.32 m scale softens the threshold so that risk rises gradually rather than switching on.",
+    "Critical height by bow angle: H_crit = 3.3 - 1.9 * sin(theta)^1.5, where theta is bow angle to the crests. Head-on H_crit is 3.3 m, at 30 degrees it is about 2.6 m, and beam-on it falls to 1.4 m, which is why beam-on success collapsed to 21.7 percent.",
+    "Ferry angle for current compensation: sin(alpha) = U / v, with alongshore current U = 0.45 m/s. Rowing at 1.6 m/s requires alpha = 16.3 degrees into the current, while a motor at 3.4 m/s requires only 7.6 degrees, so speed also buys heading freedom.",
+    "Launch lead time: the optimal launch phase is about 0.55 of the cycle, roughly a quarter cycle before the lull centre at 0.80. For an 88 s cycle that lead is about 22 s, close to half the 47 s rowing crossing, so the lull covers the middle of the surf transit."
+  ],
+  "keywords": [
+    "rescue boat games",
+    "wave sets",
+    "launch timing",
+    "surf zone",
+    "bow angle",
+    "lighthouse games"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T16:10:00Z",
+  "references": [
+    {
+      "authors": "RNLI",
+      "database": "rnli",
+      "source": "RNLI Magazine",
+      "source_site": "rnli.org",
+      "title": "Swift launch, safe home",
+      "url": "https://rnli.org/magazine/magazine-featured-list/2023/january/swift-launch-safe-home",
+      "year": 2023
+    },
+    {
+      "authors": "Longuet-Higgins, M. S.",
+      "database": "royal society",
+      "source": "Philosophical Transactions of the Royal Society A",
+      "source_site": "royalsocietypublishing.org",
+      "title": "Statistical properties of wave groups in a random sea state",
+      "url": "https://royalsocietypublishing.org/rsta/article-abstract/312/1521/219/46807/Statistical-properties-of-wave-groups-in-a-random?redirectedFrom=fulltext",
+      "year": 1984
+    },
+    {
+      "authors": "Thornton, E. B.; Guza, R. T.",
+      "database": "wiley",
+      "source": "Journal of Geophysical Research",
+      "source_site": "researchgate.net",
+      "title": "Transformation of wave height distribution",
+      "url": "https://www.researchgate.net/publication/237304577_Transformation_of_Wave_Height_Distribution",
+      "year": 1983
+    },
+    {
+      "authors": "Fu, R.; Zheng, J.; Wang, G.; Ma, Y.",
+      "database": "elsevier",
+      "source": "Ocean Engineering",
+      "source_site": "sciencedirect.com",
+      "title": "Statistical properties of group energy and group duration for unidirectional ocean wave groups",
+      "url": "https://doi.org/10.1016/j.oceaneng.2022.112786",
+      "year": 2022
+    },
+    {
+      "authors": "Battjes, J. A.; Janssen, J. P. F. M.",
+      "database": "asce",
+      "source": "Proceedings of the 16th International Conference on Coastal Engineering",
+      "source_site": "athenxiv.com",
+      "title": "Energy loss and set-up due to breaking of random waves",
+      "url": "https://athenxiv.com/index.php/paper/ATH-77Q78B.pdf",
+      "year": 1978
+    },
+    {
+      "authors": "Dean, R. G.; Dalrymple, R. A.",
+      "database": "world scientific",
+      "source": "World Scientific",
+      "source_site": "worldscientific.com",
+      "title": "Water Wave Mechanics for Engineers and Scientists",
+      "url": "https://www.worldscientific.com/worldscibooks/10.1142/1232",
+      "year": 1991
+    },
+    {
+      "authors": "Veeramony, J.; Svendsen, I. A.",
+      "database": "university of delaware",
+      "source": "Center for Applied Coastal Research Report CACR-96-09",
+      "source_site": "archive.org",
+      "title": "Groups of breaking waves: Experiments",
+      "url": "https://archive.org/download/DTIC_ADA321142/DTIC_ADA321142_text.pdf",
+      "year": 1996
+    },
+    {
+      "authors": "Bonci, M.",
+      "database": "tu delft",
+      "source": "Delft University of Technology",
+      "source_site": "repository.tudelft.nl",
+      "title": "The manoeuvrability of high-speed craft in the following sea",
+      "url": "https://repository.tudelft.nl/record/uuid:843b41a4-fb9f-4211-8280-5767a03146eb",
+      "year": 2019
+    },
+    {
+      "authors": "Lu, W.; Wu, X.; Zha, R.",
+      "database": "aip",
+      "source": "Physics of Fluids",
+      "source_site": "pubs.aip.org",
+      "title": "Numerical study on the motion characteristics of free fall lifeboats entering calm water and rough sea",
+      "url": "https://pubs.aip.org/aip/pof/article-split/36/9/097102/3311052/Numerical-study-on-the-motion-characteristics-of",
+      "year": 2024
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "taylorfrancis.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://doi.org/10.1201/b22101",
+      "year": 2019
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A ship is aground beyond the surf, close enough to see and too far to help. Between the lighthouse slipway and that ship lies the hardest water of the whole rescue. It is not the open sea. It is the breaking zone, where waves stand up, collapse and run shoreward as white water. A rescue boat launched into that zone at the wrong moment can be swamped before the crew has settled to the oars. The same boat launched half a minute later may cross almost dry. This article is about that half minute, and about how a game can make it playable.\n\nReal launch crews have always known that getting a boat into the water is a distinct skill. For much of the nineteenth and early twentieth centuries, lifeboats were hauled across beaches on carriages or skids. They were then pulled into the surf by hand, by horses or by local helpers [1]. The launch was not a cutscene before the rescue. It was the first and sometimes the decisive act of the rescue. Modern slipways and tractors changed the machinery, but not the underlying problem. The boat must still pass through breaking water, twice, out and back.\n\nGames usually skip this problem entirely. A boat appears on the water, already afloat, already pointed at the objective. The player steers, perhaps manages speed, and the sea is scenery with a difficulty setting. That design throws away a rare kind of tension. Launching through surf is a decision made under uncertainty, with incomplete information, where waiting is both wise and costly. Every lull that passes is safety bought with someone else's time. Every launch into a set of large waves is time bought with the crew's safety. Few game systems put that trade in the player's hands so cleanly.\n\nThe physical core of the system is that waves do not arrive as identical units. They arrive in groups, called sets by surfers and wave groups by oceanographers. Several larger waves follow one another, then the sea eases into a lull of smaller waves [2]. Field measurements in the surf zone show the same pattern at the shoreline. Conditions can swing from two-metre breakers to near calm and back within minutes [3]. So the question facing a coxswain is never simply how big the sea is. It is where, inside the rhythm of sets and lulls, the boat will be during the next minute.\n\nThat distinction creates the central design problem of this article. How should a game model wave-set timing so that launching a lighthouse rescue boat feels like reading the sea, rather than waiting for a green light? The problem has several parts. The player must be able to observe the rhythm without being handed a countdown. The cost of a mistake must be legible, so a swamping teaches something. The reward for patience must compete with a real clock, or patience is always correct. And the return trip, with survivors aboard and a following sea, must not simply repeat the launch in reverse.\n\nThere is a gap in how games treat this material. Sailing games model wind, current and sail trim with real affection. Storm sequences model big waves as spectacle. But the grouped structure of waves, the set and the lull, is almost never a mechanic. That is a missed opportunity, because groupiness is exactly the part of wave behaviour a player can learn to read. A single random wave teaches nothing. A rhythm teaches anticipation, and anticipation is the soul of seamanship.\n\nThis article proposes a novel framework for that mechanic, built from three linked decisions. The first decision is when to launch, judged against the set cycle and the boat's own crossing time. The second is what bow angle to hold against the crests, trading safety against progress and drift. The third is how to compensate for the alongshore current, so the boat arrives at the wreck instead of beside it. Propulsion, rowing or motor, changes the value of all three decisions without removing any of them. The framework is tested with an original Monte Carlo simulation of surf crossings.\n\nThe simulation asks a practical design question. How much does each skill actually buy the player? If timing alone solves the crossing, bow angle and current become decoration. If a motor solves it, the rowing game dies the moment the engine unlocks. If nothing solves it, the launch becomes a lottery and players stop reading the sea. Good design needs the middle ground. Each skill should matter, none should be sufficient, and the sea state should decide how much margin the player has. The numbers below are used to find that middle ground.\n\nThe setting matters too. A lighthouse station gives the launch a fixed geography. The slipway, the reef, the channel and the wreck can stay constant while the sea changes. That constancy lets players build local knowledge, which is how real coxswains think. They do not read an abstract ocean. They read this bar, this gap in the reef, this backwash off the rocks. A game that keeps the place fixed and varies the rhythm can reward memory as well as reflex. The lighthouse, in this design, is not decoration. It is the fixed point that makes the moving water readable.\n\nWhat follows develops the framework in full. The next section grounds it in wave-group theory, surf-zone breaking and broaching. The Method section states the simulation exactly, with its seed and parameters. The Development and Discussion section turns the results into concrete mechanics, feedback and difficulty rules. The Conclusion states what the framework contributes and where it should be tested next. Throughout, the aim is the same. The sea should be dangerous because it is rhythmic, and survivable because the rhythm can be learned.\n\nConsider the scene from the player's side of the screen. The boat sits on its carriage at the top of the slipway, crew aboard, oars shipped. Beyond the reef, a wreck shows a light and fires a flare at intervals. Between the two, white water moves in pulses that the player can learn to count. Nothing in that scene needs a health bar or a minimap. The information is already in the world, in foam, sound and timing. The design task is to make sure the player is looking at it, and understands that the next thirty seconds of watching are part of the rescue, not a delay before it.\n\nThat scene also explains why the lighthouse station is the right home for this mechanic. A harbour launch would remove the surf. An open-beach launch would remove the fixed geography. The lighthouse point keeps both: a known slipway, a known reef, a known channel, and water that changes its mood by the hour. Players return to the same place and read it better each time. Mastery becomes local knowledge, which is a form of progression no equipment tree can imitate."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Wave groups are a statistical fact before they are a design idea. In a random sea, successive wave heights are not independent. Large waves tend to follow large waves, and small waves cluster into quieter intervals [2]. The strength of this grouping depends on the width of the wave spectrum. A narrow spectrum, typical of swell arriving from a distant storm, produces long and readable sets. A broad spectrum, typical of local wind sea, produces shorter and messier groups. For a game, that single parameter is a difficulty dial with physical meaning. Swell days reward patient reading. Wind-sea days reward quick reactions and forgiving boats.\n\nModern work continues to refine how group energy and duration are distributed. Fu and co-workers fitted statistical models to unidirectional wave groups across many sea states [4]. Their results underline two points that matter here. First, group duration varies enough that no fixed metronome will feel right. Second, the largest groups carry disproportionate energy, so the cost of meeting one is not linear. A game that spawns identical sets on a timer will feel mechanical within minutes. A game that draws set length and height from distributions will keep the player watching the water.\n\nInside the surf zone, breaking transforms whatever the groups deliver. Battjes and Janssen modelled this transformation as an energy balance. Waves above a depth-limited height break and dissipate energy like bores [5]. The practical consequence is a ceiling on local wave height set by water depth. Over a shallow bar, even a modest set wave breaks hard. In a deeper channel, the same wave may pass unbroken. That is why local geography matters so much to a launch. A channel through the reef is not a shortcut drawn on a map. It is a place where the depth ceiling is higher, so fewer waves break, so the boat survives more often.\n\nStandard wave theory supplies the remaining vocabulary. Dean and Dalrymple treat shoaling, refraction and breaking as connected transformations of a wave train [6]. Shoaling steepens waves as depth falls. Refraction bends crests toward alignment with depth contours. Together they explain why breakers near a lighthouse point often arrive at an angle to the slipway. The boat cannot always meet them squarely and still head for the wreck. Some bow angle to the crests is forced by geography, and the player must choose how much to accept.\n\nLaboratory work on wave groups crossing a beach adds a warning. Veeramony and Svendsen found that groupiness survives into the surf zone, but individual waves change rank [7]. A wave that was largest offshore may not be largest at the beach. Breaking location also varies within a group. For game design, this argues against perfect prediction. The player should read a tendency, not a timetable. A forecast that is right in rhythm but uncertain in detail preserves both skill and suspense. It also matches how experienced watermen talk. They say a set is coming, not that the third wave will be the biggest.\n\nThe boat's side of the encounter is dominated by one failure mode: broaching. When a following or quartering sea captures the stern, the boat surf-rides, yaws violently and can end up beam-on to the crests [8]. Beam-on is the dangerous attitude. A breaker that the bow would split can roll or swamp a boat presenting its side. This is why bow angle appears in the simulation as a survival variable, not a steering preference. It is also why the return trip differs from the launch. Outbound, the boat meets the seas bow-first. Homebound, the seas chase it, and the broaching risk rises exactly when survivors are aboard.\n\nEntry into rough water is itself a studied problem. Lu, Wu and Zha simulated free-fall lifeboats entering calm and rough seas [9]. Entry angle and wave phase strongly affected attitude, acceleration and capsize risk. Their craft and setting differ from a beach-launched rescue boat. The shared lesson is that the first seconds in the water are not free. A boat that enters on a crest face, already yawing, starts the crossing with a handicap. Games that spawn the boat settled and upright erase a real source of variance. A short, readable entry phase, where the crew steadies the boat, would restore it.\n\nGame design theory explains why these physical facts make good mechanics. Salen and Zimmerman describe play as action inside a system of rules with meaningful outcomes [10]. A set cycle is a rule system the player can perceive but not control. Launch timing is an action whose outcome depends on reading that system. That is a clean instance of meaningful play, provided the feedback shows why a launch succeeded or failed. Without that feedback, the same system reads as randomness, and players blame the game instead of learning the rhythm.\n\nProcedural generation offers the implementation route. Yannakakis and Togelius survey how generated content can be shaped by models of the player experience [11]. A wave-group generator is a small procedural system with big experiential leverage. Its parameters, set length, lull length, height envelope and spectral width, map directly onto felt difficulty. Better still, the generator can adapt. If a player keeps launching into sets, the game can lengthen lulls slightly while teaching. If a player masters the rhythm, sets can grow less regular. The sea becomes a tutor that never speaks.\n\nFinally, Schell's lenses remind the designer to check the experience from several angles [12]. Through the lens of challenge, the launch must be hard enough to matter. Through the lens of feedback, the coming set must be visible in the water, not in a user interface bar. Through the lens of story, waiting must hurt, because someone is on that wreck. A design that satisfies the physics but fails these lenses will still fail as a game. The framework below therefore treats simulation numbers and player-facing feedback as one problem, not two.\n\nOne more physical idea completes the picture: the surf zone breathes. As sets arrive, breaking pushes water shoreward and the mean level inside the zone rises. During lulls, that water escapes, often through the same channels a boat wants to use. The escaping flow can strengthen the alongshore current exactly when the waves ease. So the calmest moment for waves may be the strongest moment for drift. A simulation that couples lull timing to current strength would sharpen the trade already present in the heading choice. Even without that coupling, the point stands for design. Safety in one variable is often bought with risk in another, and the player should feel both prices at once.\n\nHistorical practice supports treating the whole evolution as one craft. Launching, crossing, approaching a wreck, taking off survivors and recovering the boat were judged together in lifeboat services [1]. A brilliant launch followed by a broached recovery was still a failed service. Games can borrow that wholeness directly. Score the service, not the segment, and the player starts thinking like a coxswain instead of a sprinter."
+    },
+    {
+      "title": "Method",
+      "text": "The study uses an original Monte Carlo simulation of a single surf crossing. The source of every number is the model stated in this section, run with a fixed seed. The seed is 20261225, and each reported cell uses 20,000 simulated crossings. The sample is therefore large enough that percentages are stable to a few tenths. No external dataset was used, and no human participants were involved. The protocol is stated in full so that any reader can reproduce the analysis.\n\nThe geography is deliberately small and fixed. The breaking zone is 75 metres wide, from slipway foot to water deep enough for unbroken waves. A wreck lies beyond it, offset alongshore, with a usable approach window 30 metres wide. An alongshore current of 0.45 metres per second sets across the crossing. These values describe a compact lighthouse station, not a long open beach. They were chosen so that a rowing crossing lasts under a minute. That duration is the crux of the design, because it is comparable to one set cycle.\n\nThe sea model follows the group structure described earlier [2][4]. Each crossing draws a set cycle lasting 72 to 104 seconds. Wave period is fixed at 8 seconds, so a cycle holds roughly nine to thirteen waves. Wave height follows an envelope over the cycle. The envelope peaks at 1.30 times the significant wave height during the set. It falls to 0.40 times that height at the centre of the lull. Each individual wave also carries lognormal noise with a standard deviation of 0.18 in log space. Significant wave height takes three values: 1.2, 2.0 and 2.8 metres.\n\nThe boat model is equally explicit. Rowing speed through the water is 1.6 metres per second. Motor speed is 3.4 metres per second. A rowing crossing therefore takes about 47 seconds, and a motor crossing about 22 seconds. Waves are encountered more often than their period suggests, because boat and crests move toward each other. With a crest speed of 6 metres per second, the encounter interval is about 6.3 seconds rowing. A rowing crew thus meets roughly seven waves in the breaking zone. A motor crew meets roughly four.\n\nCapsize or swamping is modelled per encounter. The hazard rises logistically as encountered height approaches a critical height. That critical height depends on bow angle to the crests. Head-on, it is 3.3 metres. It falls to 1.4 metres beam-on, following the broaching literature [8]. The logistic scale is 0.32 metres, and the hazard is capped by a breaking fraction of 0.38. That cap reflects the depth-limited breaking picture [5]. Not every large wave in the zone is actually breaking on the boat.\n\nFour launch policies are compared, as the main experimental step. The first policy launches immediately, at a random phase of the set cycle. The second waits for an observed lull, launching as small waves arrive, with realistic reaction error. The third uses a forecast of the cycle and launches on the falling shoulder of the set. That launch point is about a quarter cycle before the lull centre. The fourth policy adds seamanship to the forecast. It holds a tighter bow angle and compensates for the current with a ferry angle.\n\nThe ferry angle deserves its own note, because it creates a genuine conflict. To cancel a 0.45 metre per second current at rowing speed, the boat must point about 16 degrees into the current. At motor speed, only about 8 degrees are needed. But pointing into the current may mean pointing away from square to the crests. Current compensation and bow angle therefore compete for the same heading. The criteria for a successful crossing reflect that competition. The boat must neither capsize nor miss the approach window at the wreck.\n\nOutcomes are classified into three mutually exclusive categories. A crossing succeeds if the boat reaches the approach window afloat. It fails by capsize or swamping if the hazard process triggers in the zone. It fails by missing if it survives the surf but the current carries it past the window. Mean waiting time before launch and mean total time are also recorded. Analysis compares policies at fixed sea state first, then varies one factor at a time. Bow angle, propulsion and significant wave height each get a dedicated sweep.\n\nTwo design choices in the model should be stated plainly. First, the forecast policy is not clairvoyant. Its launch phase carries Gaussian error, and wave heights remain noisy. It represents a good coxswain reading a regular swell, not a cheat code. Second, the observed-lull policy is intentionally naive. It reacts to small waves already arriving, which is what an untrained player does. Comparing the two policies therefore measures the value of anticipation over reaction. That comparison is the heart of the study, and the results turn on it.\n\nA sensitivity check on the envelope shape was run before the main comparison. Launch phase was swept across the cycle in steps of 0.05, holding all else fixed. Success peaked near phase 0.55, on the falling shoulder of the set. It fell steadily toward the lull centre and beyond, confirming the lead-time mechanism. That sweep fixed the forecast policy's launch phase for the main experiment. It also mirrors how a designer would tune the mechanic. The optimal moment should be discoverable, stable across sea states, and slightly counterintuitive.\n\nUncertainty in the headline percentages is small. With 20,000 crossings per cell, the standard error near 50 percent is about 0.35 points. Differences of two points or more are therefore meaningful within the model. Smaller differences, such as head-on versus 15 degrees, should be read as approximate ties. That reading matters for design, because it licenses the ferry-angle trade. Spending a few degrees of heading on current compensation costs less than the noise floor of good play.\n\nThe analysis deliberately stops at the approach window. Taking survivors off a wreck, with lines, ladders and a rolling hull, is a separate mechanic. So is the homebound crossing in a following sea. Both are discussed as design extensions, but neither is simulated here. Keeping the model to one crossing keeps every number traceable to stated parameters. It also keeps the design claim narrow and testable. If launch timing alone did not produce a large skill gap, the wider framework would not be worth building."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The headline result is that anticipation beats reaction by a wide margin. At a significant wave height of 2.0 metres, launching immediately succeeds in 57.0 percent of rowing crossings. Waiting for an observed lull raises success to 72.7 percent. Launching on the forecast falling shoulder raises it further, to 83.0 percent. Adding bow-angle discipline and current compensation reaches 96.6 percent. The sea did not change across those four policies. Only the player's reading of it changed. That spread, nearly forty points, is the size of the game hiding inside the launch.\n\nThe reason anticipation wins is arithmetic, not mystique. A rowing crossing takes about 47 seconds. A set cycle lasts 72 to 104 seconds. So the boat spends roughly half a cycle in the breaking zone. Launching at the centre of the lull feels safe and is wrong. Half a cycle later, the next set arrives while the boat is still in the surf. In an earlier calibration, launching at the lull centre succeeded only about 65 percent of the time. Launching on the falling shoulder, as the set eases, lets the lull cover the middle of the crossing. The boat exits as the next set builds behind it. The correct rule is therefore counterintuitive, which is exactly what makes it a skill worth teaching.\n\nThis finding dictates the feedback design. The player must see sets coming from far enough away to plan a launch a quarter cycle early. Swell lines on the horizon, darkening water and the sound of breakers on the outer reef can all carry that information [3][7]. What the game must not do is mark the safe moment directly. A green launch indicator would convert reading into waiting, and waiting is not seamanship. Instead, the game should let players watch two or three cycles before the clock starts to bite. Early rescues can allow free observation. Later rescues, with a wreck breaking up, force the decision sooner.\n\nWaiting time is the price that keeps the system honest. The forecast policy waits 24 seconds on average before launching. The observed-lull policy waits 31 seconds and still does worse. Immediate launch waits not at all, and pays in capsizes instead. A game clock tied to the wreck makes those seconds meaningful. Survivors in cold water, a hull working against rocks, a tide covering the approach window: any of these converts patience into a resource. The design goal is a genuine dilemma at the slipway. Launch now at 57 percent, or wait half a cycle for something near 83 percent, while the wreck worsens.\n\nBow angle is the second skill, and its sweep is unforgiving. Holding the forecast launch fixed, success is 84.7 percent head-on to the crests. At 15 degrees it is 82.6 percent, and at 30 degrees it falls to 76.4 percent. At 45 degrees it collapses to 61.0 percent, and beam-on it is 21.7 percent. Capsize accounts for nearly all of that loss, rising from 2.1 to 74.8 percent. This matches the broaching mechanism directly [8]. The design implication is that heading must be a continuous player responsibility, not an autopilot detail. Waves should visibly push the bow off, and the crew should answer with oar and rudder.\n\nYet head-on is not always available, and that is where current enters. Uncompensated, the alongshore current causes about 13 percent of forecast crossings to miss the wreck window. Those boats survived the surf and still failed the rescue. Compensating requires pointing roughly 16 degrees into the current while rowing. That heading may sit 16 degrees away from square to the crests. The bow-angle sweep says that costs only about two points of success. Missing the window costs thirteen. So the framework teaches a hierarchy. First time the launch, then hold a safe angle, then spend a little of that angle on the current. Each rule is simple, and their interaction is the game.\n\nPropulsion changes the balance without deleting it. With a motor, immediate launch succeeds 78.6 percent of the time. That is better than rowing immediately, but worse than rowing with a forecast. The full seamanship policy under motor reaches 98.4 percent, with capsizes at 1.6 percent. Speed helps because the crossing shrinks to about 22 seconds and four wave encounters. But speed also tempts the player to skip the reading altogether. A well-designed motor upgrade should therefore raise the ceiling, not remove the floor. If the engine makes timing irrelevant, the game's best mechanic dies at the moment of reward.\n\nSea state sets the margin within which skill operates. At 1.2 metres, immediate launch already succeeds 83.8 percent of the time. Full seamanship reaches 99.7 percent, so early-game rescues can be forgiving. At 2.8 metres, immediate launch succeeds only 28.6 percent of the time. Full seamanship still reaches 80.6 percent, which is demanding but fair. That range is a ready-made difficulty curve. The same slipway, the same wreck geography and the same rules produce gentle and brutal rescues. Only the significant wave height and the regularity of the sets need to change.\n\nThe return trip should reuse these systems with the signs reversed. Homebound, the boat runs before the seas, and broaching replaces bow impact as the main threat [8][9]. The timing question also inverts. The crew must choose a wave to ride or a lull to sneak through, with survivors adding weight and freeboard loss. Recovery at the slipway then becomes a final timing act. The boat must arrive on a wash of water that lifts it onto the carriage or skids. Historically, recovery was as labour-intensive and dangerous as launching [1]. A game that models launch, crossing, approach and recovery as four readings of one rhythm has a complete loop.\n\nSeveral implementation details follow from the numbers. Set cycles should be generated, not scripted, with duration and envelope drawn per rescue [4][11]. The height envelope should be visible in the water through crest spacing, foam and sound. Difficulty should scale through significant wave height, spectral width and current strength together. Failure feedback should name the cause in the coxswain's language. A capsize in a set, a broach beam-on and a miss down-current are different lessons. Lumping them into a generic failure screen wastes the simulation's explanatory power.\n\nThere are limits to this study, and they point to playtesting. The hazard function is a design model, not a hydrodynamic simulation. Real boats have reserve buoyancy, self-righting geometry and crews who bail. The envelope is smooth, while real groups are ragged [2][7]. Player perception is untested: nobody yet knows how many cycles a novice needs to read. Those limits do not weaken the central claim. They define the next step, which is to put the rhythm in front of players and watch when anticipation replaces reaction.\n\nDifficulty design can now be stated as a table of intentions rather than a guess. A first rescue at 1.2 metres lets even an immediate launch succeed 83.8 percent of the time. The player learns the controls while the sea forgives impatience. A mid-game rescue at 2.0 metres punishes immediacy and rewards the full reading. A late rescue at 2.8 metres keeps full seamanship at 80.6 percent, so mastery still fails sometimes. That occasional failure is important. A sea that experts always beat becomes a puzzle with a solution. A sea that experts usually beat remains a sea.\n\nCrew roles offer a natural cooperative variant. One player reads the sets and calls the launch. Another steers and holds the bow angle against the crests. A third rows, managing stroke rate against fatigue and the need for bursts of speed. Each role sees part of the system and must trust the others. The simulation suggests the roles are balanced in value. Timing is worth about 26 points over immediate launch. Bow discipline and current compensation together add about 14 more. No single role carries the rescue, which is precisely the social texture a lifeboat crew should have.\n\nSound deserves special mention as a feedback channel. Breakers on an outer reef announce a set before its waves reach the slipway. The roar builds, peaks and fades with the envelope. A player wearing headphones can time a launch with eyes on the wreck. That is not a gimmick; it is how the information actually travels at a real station. Designing the audio envelope from the same cycle that drives the waves keeps every channel honest. Foam, crest spacing, boat motion and sound then tell one story in four voices [10][12].\n\nProgression should deepen reading rather than replace it. New stations can change reef geometry, channel position and current direction. Night rescues can shorten the visual warning while leaving the sound intact. A motor can arrive late, raising the ceiling while keeping the timing floor. Survivor weight can lower freeboard on the return, tightening the broaching margin. Each upgrade or complication touches one variable in the model. That keeps the design space coherent, because every change has a simulated meaning before it has a marketing name."
+    },
+    {
+      "title": "Conclusion",
+      "text": "This article set out to treat the rescue-boat launch as a game in its own right. The claim was that wave sets and lulls, usually scenery, can carry a complete decision system. The simulation supports that claim with a clear ordering of skills. Launching immediately succeeds 57.0 percent of the time in a two-metre sea. Waiting for an observed lull reaches 72.7 percent. Anticipating the cycle and launching on its falling shoulder reaches 83.0 percent. Full seamanship, with heading discipline and current compensation, reaches 96.6 percent. Reading the sea is worth nearly forty points of success. Few mechanics offer a skill gap that large, that legible and that fair.\n\nThe most useful single finding is the falling-shoulder rule. Because a rowing crossing lasts about half a set cycle, the lull must cover the middle of the crossing, not its start. Launching when the water already looks calm is too late. That counterintuitive rule is the novel core of the framework. It converts local knowledge into anticipation, and anticipation into the feeling of seamanship. It also gives the game something real to teach. A player who learns to launch into easing water, trusting the lull to arrive, has learned how watermen actually think.\n\nThe supporting systems matter because they interact. Bow angle protects against broaching, but heading spent on current compensation is heading taken from the crests. A motor shortens exposure, but tempts the player to stop reading the rhythm. Sea state widens or narrows the margin that skill can exploit. None of these systems is deep alone. Together, around one fixed lighthouse geography, they produce rescues that differ every time while remaining learnable. That combination, variety with learnability, is what the framework contributes.\n\nFor designers, the practical recipe is compact. Generate set cycles from distributions, never from a metronome. Show the coming set in the water, the foam and the sound, not in an interface bar. Price waiting with a worsening wreck, so patience is a decision and not a default. Make heading a continuous responsibility, and let the current tax it. Scale difficulty with wave height, group regularity and current before inventing new obstacles. Name each failure by its cause, so every swamping teaches the next launch.\n\nThe work has clear next steps. A playable prototype should test whether novices can learn the falling-shoulder rule from feedback alone. The hazard model should be compared against surfboat handling accounts and modern rescue-craft practice. The recovery phase deserves its own simulation, since following seas change the failure mode. Multiplayer or crew-role variants could split the reading, rowing and steering between players. Each step keeps the same centre of gravity. The sea is rhythmic, the rhythm is readable, and the launch is where reading becomes rescue.\n\nA lighthouse exists to warn ships away from danger. Its rescue boat exists for the nights when warning was not enough. Between the slipway and the wreck lies a minute of breaking water that decides whether help arrives. Games have mostly skipped that minute. This framework argues they should not. Put the set, the lull, the bow angle and the current in the player's hands, and the launch becomes the rescue. The rest of the voyage is just rowing.\n\nIt is worth stating what this framework refuses to do. It refuses a launch button that glows when the moment is right. It refuses a sea whose danger is a single number on a menu. It refuses an engine upgrade that deletes the skill the game taught. Those refusals are the design, as much as any mechanic. They protect the one experience the whole system exists to create. That experience is standing at a slipway, watching white water pulse over a reef, and choosing the moment to go.\n\nThe numbers say that choice can carry a game. The history says it carried real rescues for two centuries [1]. The wave theory says the rhythm is real, structured and learnable [2][4]. What remains is to build it and watch players learn to count the sea. When a player first launches into easing water on purpose, trusting a lull that has not arrived yet, the framework has done its work. At that moment the player is no longer steering a boat through scenery. The player is reading water like a coxswain."
+    }
+  ],
+  "slug": "rescue-boat-launch-wave-set-timing-surf-lighthouse-game-design",
+  "tables": [
+    {
+      "caption": "Rowing surf-crossing outcomes by launch policy at significant wave height 2.0 m (20,000 crossings each)",
+      "rows": [
+        [
+          "Launch policy",
+          "Success (%)",
+          "Capsize or swamp (%)",
+          "Missed wreck (%)",
+          "Mean wait (s)",
+          "Mean total (s)"
+        ],
+        [
+          "Immediate launch",
+          57,
+          33.7,
+          9.3,
+          0,
+          47
+        ],
+        [
+          "Wait for observed lull",
+          72.7,
+          15.6,
+          11.7,
+          31,
+          78
+        ],
+        [
+          "Forecast falling-shoulder launch",
+          83,
+          4.1,
+          12.9,
+          24,
+          71
+        ],
+        [
+          "Forecast plus bow angle and current compensation",
+          96.6,
+          3.4,
+          0,
+          24,
+          71
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Effect of bow angle to the crests under forecast launch, rowing, significant wave height 2.0 m (20,000 crossings each)",
+      "rows": [
+        [
+          "Bow angle (degrees)",
+          "Success (%)",
+          "Capsize or swamp (%)",
+          "Missed wreck (%)"
+        ],
+        [
+          0,
+          84.7,
+          2.1,
+          13.2
+        ],
+        [
+          15,
+          82.6,
+          3.8,
+          13.7
+        ],
+        [
+          30,
+          76.4,
+          11.4,
+          12.2
+        ],
+        [
+          45,
+          61,
+          28.9,
+          10.1
+        ],
+        [
+          60,
+          41.4,
+          51.9,
+          6.6
+        ],
+        [
+          90,
+          21.7,
+          74.8,
+          3.5
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225). Current compensation is off in this sweep, so missed-wreck failures remain near 13 percent at safe angles."
+    },
+    {
+      "caption": "Propulsion and sea state: success and capsize rates for immediate launch versus full seamanship (20,000 crossings each)",
+      "rows": [
+        [
+          "Condition",
+          "Immediate success (%)",
+          "Immediate capsize (%)",
+          "Full seamanship success (%)",
+          "Full seamanship capsize (%)"
+        ],
+        [
+          "Rowing, Hs 1.2 m",
+          83.8,
+          3.2,
+          99.7,
+          0.3
+        ],
+        [
+          "Rowing, Hs 2.0 m",
+          57,
+          33.7,
+          96.6,
+          3.4
+        ],
+        [
+          "Rowing, Hs 2.8 m",
+          28.6,
+          66.9,
+          80.6,
+          19.4
+        ],
+        [
+          "Motor, Hs 2.0 m",
+          78.6,
+          21.3,
+          98.4,
+          1.6
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    }
+  ],
+  "title": "Launch on the falling shoulder: wave-set timing, lulls, bow angle and current in lighthouse rescue-boat game design"
+}

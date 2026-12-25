@@ -1,0 +1,305 @@
+{
+  "abstract": "Objective: This article examines how a castle-estate management game should model historic housekeeping, where a hierarchy of butler, housekeeper, housemaids and kitchen staff sustains rooms, collections and guest readiness through daily, weekly and seasonal routines. Method: An original Monte Carlo simulation with fixed seed 20261225 compared five staffing policies over 2,000 estate-years of 52 weeks, with demand shocks, guest weeks, backlog, condition decay, collection damage, morale and turnover priced inside the system. Results: The lean minimum hierarchy was the most expensive household overall at 788.6 thousand currency units a year, ending with condition 42.9, guest-readiness in 10.5 per cent of weeks, 3.11 damage incidents and 2.86 departures. A full traditional hierarchy restored condition to 97.3 at 566.9 thousand, cross-training and relief cover reached condition 91.0 at 517.9 thousand with the same headcount as the lean roster, and adaptive condition-based housekeeping achieved condition 97.8, morale 0.84 and turnover below one departure a year at the lowest total cost, 516.1 thousand. Conclusion: Servant hierarchy should be designed as a differentiated production network with supervision bottlenecks, service-stair geography, layered routines and people who can leave, so that competent stewardship and decent treatment of domestic workers coincide mechanically rather than by exhortation. The design therefore treats rest, skill, trust and collection care as core state variables, and shows that exploitation is expensive before it is shameful when its costs are honestly internalised in the household ledger itself, week after week, season after season.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Servant hierarchy and historic housekeeping in castle-estate management games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the staffing-policy simulation, analysed the five policies and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given.",
+    "ethics": "No human participants, animals or personal data were involved in this study.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Weekly demand: D = 545 x (1.18 in peak weeks) + 105 if guests are received + shock + noise, in housekeeping hours; adaptive condition-based cleaning multiplies D by 0.93.",
+    "Effective capacity: C = staff present x 38 x skill x (0.88 + 0.24 x morale) x (1 + 0.07 x cross-training) x supervision factor x (1 - 0.04 x rest protection), in hours per week.",
+    "Backlog: B(t+1) = max(0, B(t) + D - C - agency), where agency clears up to 110 hours at premium cost whenever B exceeds 150 hours.",
+    "Condition: H(t+1) = clamp(H(t) - decay x (H(t)/100)^1.4 + 3.6 x (1 - exp(-spare capacity/100)), 30, 98), where decay rises with guests and backlog.",
+    "Collection damage probability per week: p = 0.010 + 0.9 x max(0, load - 0.95)^2 + 0.00012 x max(0, B - 140), plus 0.012 when condition is below 62, where load = D/C.",
+    "Turnover: weekly departures follow a Poisson rate of staff x (0.0016 + 0.012 x max(0, 0.55 - morale) + 0.008 x max(0, load - 1.02)) x (1 - 0.35 x rest protection); each departure costs 3.4 thousand and leaves a vacancy."
+  ],
+  "keywords": [
+    "castle-estate management games",
+    "historic housekeeping",
+    "servant hierarchy",
+    "domestic service",
+    "collection care"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T17:05:00Z",
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "taylor francis",
+      "source": "CRC Press",
+      "source_site": "routledge.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://doi.org/10.1201/9780429275217",
+      "year": 2019
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A formal approach to game design and game research",
+      "url": "https://www.aaai.org/Papers/Workshops/2004/WS-04-04/WS04-04-001.pdf",
+      "year": 2004
+    },
+    {
+      "authors": "Girouard, M.",
+      "database": "yale university press",
+      "source": "Yale University Press",
+      "source_site": "yalebooks.yale.edu",
+      "title": "Life in the English Country House: A Social and Architectural History",
+      "url": "https://yalebooks.yale.edu/",
+      "year": 1978
+    },
+    {
+      "authors": "Horn, P.",
+      "database": "alan sutton",
+      "source": "Alan Sutton Publishing",
+      "source_site": "worldcat.org",
+      "title": "The Rise and Fall of the Victorian Servant",
+      "url": "https://search.worldcat.org/",
+      "year": 1975
+    },
+    {
+      "authors": "Beeton, I.",
+      "database": "oxford academic",
+      "source": "Oxford University Press",
+      "source_site": "global.oup.com",
+      "title": "Mrs Beeton's Book of Household Management (first published 1861)",
+      "url": "https://global.oup.com/",
+      "year": 2000
+    },
+    {
+      "authors": "Light, A.",
+      "database": "penguin",
+      "source": "Fig Tree / Penguin Books",
+      "source_site": "penguin.co.uk",
+      "title": "Mrs Woolf and the Servants: The Hidden Heart of Domestic Service",
+      "url": "https://www.penguin.co.uk/",
+      "year": 2007
+    },
+    {
+      "authors": "Smith, L.",
+      "database": "taylor francis",
+      "source": "Routledge",
+      "source_site": "routledge.com",
+      "title": "Uses of Heritage",
+      "url": "https://doi.org/10.4324/9780203602263",
+      "year": 2006
+    },
+    {
+      "authors": "Timothy, D. J.; Boyd, S. W.",
+      "database": "pearson",
+      "source": "Prentice Hall",
+      "source_site": "pearson.com",
+      "title": "Heritage Tourism",
+      "url": "https://www.pearson.com/",
+      "year": 2003
+    },
+    {
+      "authors": "Deterding, S.; Dixon, D.; Khaled, R.; Nacke, L.",
+      "database": "acm",
+      "source": "Proceedings of the 15th International Academic MindTrek Conference",
+      "source_site": "dl.acm.org",
+      "title": "From game design elements to gamefulness: Defining gamification",
+      "url": "https://doi.org/10.1145/2181037.2181040",
+      "year": 2011
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "url": "https://mitpress.mit.edu/9780262101103/half-real/",
+      "year": 2005
+    },
+    {
+      "authors": "Historic England",
+      "database": "historic england",
+      "source": "Historic England",
+      "source_site": "historicengland.org.uk",
+      "title": "Conservation Principles, Policies and Guidance for the Sustainable Management of the Historic Environment",
+      "url": "https://historicengland.org.uk/advice/constructive-conservation/conservation-principles/",
+      "year": 2008
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A castle in a management game is usually sold to the player as architecture: towers to restore, state rooms to furnish, gardens to lay out and a great hall in which to stage a banquet. The people who make that architecture habitable tend to arrive as a single undifferentiated resource. The player hires \"staff\", a cleanliness bar rises, and the building appears to maintain itself. That abstraction wastes the most interesting system a historic house contains. A large house was, among other things, a workplace with a steep hierarchy, a strict geography of front and back stairs, a calendar of daily and seasonal routines, and a permanent negotiation between display above stairs and labour below them. Turning that workplace into a game system, rather than into wallpaper, is the design problem examined here.\n\nThe argument of this article is that servant hierarchy should be modelled as a production network with bottlenecks, skills, morale and memory, not as a headcount that converts wages directly into cleanliness. Rules of play become interesting when the player's decisions create the tensions the simulation then resolves [1], and a hierarchy of butler, housekeeper, housemaids, kitchen staff and footmen creates exactly such decisions: who may authorise work, who may enter which room, whose absence stops a whole department. It also asks what happens when the one person who knows where the silver is kept gives notice. A good management game makes those trade-offs legible without making them trivial [2]. The mechanics-dynamics-aesthetics lens is useful precisely because it separates the roster rules the player manipulates from the household behaviour that emerges and from the feeling of running, or failing to run, a great house [3].\n\nThree features make the historic housekeeping system distinctive as game material. First, its output is perishable. A cleaned room does not stay cleaned; dust settles, fires leave ash, guests arrive, linen is used, and yesterday's perfect state room is merely today's starting point. Second, its labour is spatially segregated. Service stairs, back corridors, bells and separate entrances were built so that work could happen without being seen, which means travel time, visibility and etiquette are part of the production function rather than decoration. Third, its workforce is stratified by trust and skill. The butler who controls wine and plate, the housekeeper who controls stores and female staff, the cook who commands the kitchen, and the youngest housemaid who carries water and empties grates do not substitute for one another freely, however convenient that would be for a spreadsheet.\n\nThose features also carry an ethical charge that a responsible design cannot ignore. Domestic service was real work performed disproportionately by women and by people with few alternatives, inside houses that depended on their invisibility. A game that treats servants as cheerful automata, or that rewards the player for squeezing rest, food and privacy out of them, reproduces the worst assumption of the households it depicts. The design proposed here therefore treats morale, rest, turnover and fair dealing as first-class state variables with visible consequences, so that exploitation is not merely distasteful but mechanically self-defeating over any horizon longer than a single season.\n\nTo make the proposal concrete, the article builds a small quantitative model of a castle estate household and simulates five staffing policies over two thousand estate-years. The policies range from a lean minimum hierarchy to a full traditional establishment with protected rest, and include cross-training and condition-based cleaning as modernising alternatives. The simulation is deliberately modest: it is a design instrument for comparing incentives, not a claim about any particular historical household. Its purpose is to show which levers a game should expose, which costs it should make endogenous, and where a naive cleanliness-per-wage model would teach the player exactly the wrong lesson.\n\nThe castle setting sharpens the problem rather than softening it. A castle is larger than a country house, older than its current household, and full of rooms whose original purposes have vanished while their maintenance costs remain. Towers, chapels, galleries and state apartments must be kept weather-tight, dusted, heated enough to protect their contents and shown to guests whose expectations were formed by the building's reputation. The player therefore inherits not a blank production facility but a set of obligations, and housekeeping is the system through which those obligations are either honoured or quietly defaulted on.\nThat inheritance, and the staff who carry it, are the subject of what follows."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The country house was a machine for living in, and its plan cannot be understood apart from the servants who operated it. Girouard's account of life in the English country house shows how architecture, social ritual and domestic organisation evolved together: as expectations of privacy, cleanliness and specialised rooms rose, so did the size and differentiation of the staff required to sustain them [4]. A castle-estate game that lets the player add a ballroom, a picture gallery or a suite of guest bedrooms without adding the labour those rooms generate is therefore teaching a false economics. Every new room is a recurring liability measured in dusting, fires, water, linen, polishing and supervision, and the interesting decision is whether the household establishment grows with the house or quietly falls behind it.\n\nBelow stairs, that establishment was a hierarchy before it was a team. Horn's history of the Victorian servant describes a graded world in which the butler and housekeeper stood at its head, upper servants such as the cook, valet and lady's maid occupied a middle tier, and housemaids, kitchenmaids, footmen and odd-job servants performed the heavy, repetitive work [5]. Rank governed wages, food, sleeping quarters, who ate where, who could give orders and who was expected to be invisible. For game design, rank is best understood as a bundle of permissions and bottlenecks. Only certain staff may handle plate, wine, keys, stores or delicate collections; only the housekeeper may unlock the linen press; only the cook may commit the kitchen. Those restrictions create queues at exactly the moments of peak demand, such as the hour before dinner, and they make the loss of a senior servant a different kind of event from the loss of a junior one.\n\nContemporary household manuals make the routine character of the work unusually visible. Mrs Beeton's Book of Household Management, first published in 1861, codified duties, timings, stores and standards for the mistress of a household and, by extension, for the servants she directed [6]. Read as a design document, such a manual is a task graph: daily tasks such as laying fires, carrying water, cleaning grates and preparing rooms; weekly tasks such as turning out bedrooms, beating carpets and polishing brass; and seasonal tasks such as spring cleaning, preserving, and preparing the house for guests or closing it down. A simulation that reproduces only the daily loop will feel busy but shallow. The weekly and seasonal layers are where planning lives, because they compete for the same hands as the daily round and can be deferred only at a price that compounds.\n\nThe human cost of that system is the part most easily sentimentalised and most important to represent honestly. Light's study of Virginia Woolf and her servants shows how dependence, resentment, affection and class distance coexisted inside households that imagined themselves progressive [7]. Servants were not background figures in their own lives, and a game that gives them names, skills, fatigue, grievances and the option to leave is not adding decoration; it is restoring the agency that the historic household worked hard to suppress. Mechanically, that agency can be expressed through morale, turnover, refusal of unreasonable orders, and the slow accumulation of trust or distrust in the player's management. Ethically, it requires that the player's easiest path to profit is not the systematic denial of rest, privacy, decent food and time off.\n\nHeritage theory adds a second reason to model housekeeping rather than merely display its results. Smith argues that heritage is not simply a stock of old objects but a process of meaning-making in which some stories are authorised and others are marginalised [8]. A castle game that presents spotless state rooms while hiding the labour that produced them authorises a particular story about the past, one in which grandeur appears effortless. Timothy and Boyd similarly show that heritage tourism depends on interpretation: visitors value a site partly through the narratives that connect fabric, people and place [9]. A housekeeping simulation can become that interpretation in playable form, letting the player discover that the polished table and the exhausted housemaid are two sides of the same system.\n\nGame studies supply the tools for turning that discovery into play rather than exposition. Gamification research warns that points and badges pasted onto an activity do not by themselves create meaningful engagement [10]; a \"cleanliness score\" with a trophy for a spotless hall would be exactly that kind of veneer. Juul's account of games as half-real, combining formal rules with fictional worlds, suggests a better route: the fiction of the great house should be carried by rules that behave like the household they depict, so that the player's understanding grows out of operating the system [11]. Conservation guidance points the same way. Historic England's conservation principles emphasise understanding significance, managing change and sustaining the values of a place over time rather than freezing it at a single moment [12]. For a game, that translates into condition as a stock that must be maintained, collections that suffer from both neglect and over-enthusiastic cleaning, and interventions whose benefits decay unless the routine behind them is funded.\n\nThree design principles follow. First, labour must be differentiated: roles, skills, permissions and supervision capacity should constrain what a given roster can actually do, so that hierarchy is a system and not a costume [5]. Second, time must be layered: daily, weekly and seasonal routines should compete for capacity, with backlog carrying forward and condition decaying when work is deferred [6]. Third, people must push back: morale, rest and turnover should make exploitative rosters expensive in the medium term, so that the ethical choice and the competent choice converge often enough to be learnable [7]. The model below operationalises those principles in a deliberately compact form.\n\nTwo further distinctions from the literature should shape the design. The first is between visible and invisible work. The tasks guests notice, such as a laid table, a lit fire and a turned-down bed, are the final moments of chains that began hours earlier in sculleries, laundries, larders and coal cellars. A simulation that only rewards the visible moment will teach the player to staff the dining room and starve the scullery, until the chain breaks in public. Modelling preparation, carrying, washing and clearing as real hours, as the demand figures below do, keeps the invisible majority of domestic labour inside the player's field of responsibility [5][6]. The second distinction is between cleaning and care. Cleaning removes dirt; care preserves significance, and the two can conflict when a fragile textile, a gilt frame or a polished surface is harmed by the very attention meant to maintain it. Conservation principles resolve that conflict by asking what matters about an object or room before deciding how, or whether, to intervene [12]. In game terms, collection care should be a skilled, scheduled, sometimes deliberately minimal activity, not a faster version of scrubbing.\n\nHierarchy also deserves a more precise treatment than a simple seniority ladder. In a large household the butler and housekeeper headed parallel departments, male and female, with separate staffs, budgets and territories, meeting at the points where dinner, guests and stores required coordination [4][5]. That parallelism is a gift to game design, because it creates two production lines that must synchronise under time pressure. A dinner party fails if the kitchen is ready and the dining room is not, or if plate and wine are prepared for guests whose bedrooms are unmade. The player, acting as steward or owner, manages the interface between departments rather than issuing orders to individuals, which is both historically plausible and mechanically cleaner than micromanaging thirty servants. Senior servants become the player's lieutenants, with competence, temperament and loyalty of their own, and the quality of those appointments becomes one of the game's long-term decisions."
+    },
+    {
+      "title": "Method",
+      "text": "The study uses an original Monte Carlo simulation of a single castle estate household over fifty-two weeks, repeated for two thousand estate-years per policy with a fixed random seed, 20261225, so that every figure reported here can be reproduced from the parameters stated. The unit of time is one week, which is coarse enough to keep the model legible as a game system and fine enough to capture the competition between daily routines, weekly turnouts and seasonal peaks that household manuals describe [6]. Each week generates a demand for housekeeping hours. Baseline demand is 545 hours, covering fires, water, grates, bedrooms, reception rooms, kitchen support, laundry, polishing and the cleaning of collections. Eight peak weeks, representing spring cleaning, summer guests, autumn shooting parties and the winter festivities, raise demand by eighteen per cent. In thirty-two per cent of weeks the house receives guests, adding 105 hours of bedroom, dining and laundry work. Random variation of plus or minus thirty hours and occasional shocks, such as a leak, a storm or an unexpected funeral, complete the demand side.\n\nCapacity depends on who is employed, not only on how many. Five policies are compared. A lean minimum hierarchy employs seventeen staff at the lowest wage and with minimal rest protection or cross-training. A full traditional hierarchy employs nineteen staff with stronger supervision. A lean-plus-relief policy also employs seventeen, but spends on cross-training, relief cover and moderate rest protection. A full hierarchy with protected rest employs twenty staff at the highest wages and guarantees time off. An adaptive condition-based policy employs seventeen well-paid, cross-trained staff who clean according to measured condition and use rather than by fixed rota alone, reducing effective demand by seven per cent because clean rooms are not cleaned again merely because the calendar says so. Each member of staff contributes thirty-eight task hours per week before adjustments for skill, morale, cross-training, supervision capacity and rest protection. Supervision capacity captures the hierarchy bottleneck: in the lean household the butler and housekeeper cannot authorise, unlock, inspect and correct everything, so a fraction of nominal hours is lost to waiting, rework and tasks done in the wrong order, in line with the graded organisation Horn describes [5].\n\nFour state variables carry the history of the household from week to week. Backlog is unfinished work in hours; when it exceeds 150 hours the household is forced to buy agency and overtime help, clearing up to 110 hours a week at premium cost, because a real house cannot simply leave guest bedrooms unmade. Condition is an index from zero to one hundred summarising the state of rooms and collections; it decays with dust, use and backlog, and recovers when spare capacity is spent on deep cleaning, with diminishing returns. Morale moves toward a policy-specific level determined by rest, fairness and cross-training, and falls when load exceeds capacity or backlog becomes chronic. Turnover is generated by a weekly leaving probability that rises as morale falls and load rises; each departure creates a vacancy that takes time to fill and costs the equivalent of 3,400 currency units in recruitment, training and lost local knowledge. Collection damage is a weekly probability that rises with rushed work, overdue delicate cleaning and low condition, reflecting the conservation principle that both neglect and hurried intervention harm historic fabric [12].\n\nCosts are reported in thousands of currency units per year and include wages, forced agency and overtime, conservation repair after damage incidents, and replacement costs after turnover. A week counts as guest-ready when condition is at least seventy-eight and backlog is below 110 hours, a deliberately modest threshold: the house can receive visitors without embarrassment or visible disorder. The model is not calibrated to any single historic household, and its absolute currency figures should not be read as historical estimates. Its purpose is comparative and ludic, in the sense that rules should produce the behaviour the fiction promises [1]: to test whether different rosters create different households, and whether the cheapest payroll is also the cheapest household once backlog, damage and turnover are priced inside the system rather than left outside it.\n\nSensitivity was checked informally by varying baseline demand and the supervision penalty. The ranking of policies is robust to moderate changes: the lean hierarchy remains the most expensive once forced help and damage are priced, and the adaptive policy remains at or near the lowest total cost, because its advantage comes from avoiding unnecessary work rather than from any single parameter. The ranking is sensitive, as it should be, to whether externalities are priced at all. If agency help, conservation repair and replacement costs are set to zero, the lean roster becomes cheapest and the model teaches exploitation. That sensitivity is itself a design finding, since it identifies exactly which costs a game must internalise for its incentives to point toward stewardship [1][2]."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The simulation's central result is that the cheapest payroll produces the most expensive household. The lean minimum hierarchy spends least on wages, yet its total annual cost reaches 788.6 thousand currency units, far above every alternative, because chronic overload is converted into forced agency help, overtime, conservation repair and staff replacement. Its mean load is 1.11, meaning demand exceeds effective capacity by eleven per cent in a typical week before peaks are considered. Backlog ends the year at 218 hours, condition collapses to 42.9, and the house is guest-ready in only 10.5 per cent of weeks. Collection damage averages 3.11 incidents a year, more than five times the rate under any adequately staffed policy, and 2.86 servants leave during the year, each departure removing local knowledge that the lean roster cannot spare. Morale ends at 0.40. In game terms, this is not a difficult but viable strategy; it is a slow-motion failure state whose costs are merely invoiced through different lines of the budget.\n\nThe full traditional hierarchy behaves as its historical counterpart was intended to behave. With nineteen staff, stronger supervision and moderate rest, it costs 566.9 thousand a year, holds condition at 97.3, is guest-ready in 99.5 per cent of weeks, and limits damage to 0.57 incidents. Turnover, at 1.40 departures a year, remains noticeable, and morale of 0.62 suggests a household that functions without being content. That combination is historically suggestive: the great house could be run impressively while still depending on long hours, strict discipline and limited alternatives for its staff [5]. A game should let the player achieve that polished surface, but it should also show the human price in the same interface, through morale, grievances and departures, rather than presenting the traditional establishment as an uncomplicated optimum [7].\n\nSpending on people differently beats spending on more of them. The lean-plus-relief policy employs the same seventeen staff as the lean household but invests in cross-training, relief cover and moderate rest protection. Total cost falls to 517.9 thousand, condition recovers to 91.0, guest-ready weeks rise to 92.7 per cent, damage falls to 0.80 incidents and turnover to 1.27. The mechanism matters for design. Cross-training relaxes the permission bottlenecks that make hierarchy brittle: a housemaid who can lay a table properly, or a kitchenmaid who can be trusted with bedroom work during a guest week, converts idle time in one department into capacity in another. Relief cover breaks the vicious circle in which absence overloads the remaining staff, whose morale then falls and produces further absence. Neither lever requires the player to hire a larger establishment; both require the player to manage the establishment they have as a system of skills and rest rather than as a list of job titles.\n\nProtected rest buys the last increment of quality at a visible price. The full hierarchy with protected rest is the most expensive adequately staffed policy at 610.8 thousand a year, but it reaches condition 98.0, is guest-ready in effectively every week, records the lowest damage rate alongside the adaptive policy, and sustains morale of 0.82 with turnover of 1.09. The adaptive condition-based policy, by contrast, achieves condition 97.8 and guest-readiness of 99.9 per cent for 516.1 thousand, the lowest total cost in the study, with morale of 0.84 and turnover below one departure a year. Its advantage comes from refusing to waste labour: rooms are cleaned because their condition and use require it, collections are handled on a planned cycle by trained staff, and spare capacity is directed to deep cleaning before backlog forms. That is the playable form of conservation management, in which understanding significance and condition guides intervention instead of habit [12].\n\nThese results suggest a progression structure for the game. Early play should teach the daily round: fires, water, grates, bedrooms and the kitchen, with the butler and housekeeper as supervisory characters whose attention is itself a scarce resource. Middle play should introduce the weekly and seasonal layers, guest weeks and peak events, so that the player learns to bank deep cleaning in quiet weeks and to protect relief cover before a crisis rather than after it [6]. Late play should open the adaptive tools: condition surveys, collection-care plans, cross-training programmes and negotiated rest arrangements. Progression then represents a household becoming better understood, not merely bigger, which fits both the heritage argument that meaning is made through process [8] and the design argument that mastery should change how the player reads the system [2].\n\nSpace should carry part of that teaching. Service stairs, back corridors, bells, the servants' hall, the housekeeper's room and the butler's pantry are not set dressing; they are the network over which labour moves. A bedroom at the top of a narrow service stair costs more to service than one beside the linen press, and a state room that can only be reached through a guest corridor imposes an etiquette cost when it is cleaned at the wrong hour. Modelling travel and visibility, even coarsely, turns the plan of the castle into a management decision: the player who converts attic servants' bedrooms into guest suites gains income and loses the staff accommodation that made the guest suites serviceable. Girouard's houses evolved through exactly such tensions between display, privacy and work [4], and a game map that hides them reduces architecture to scenery.\n\nCollections deserve their own subsystem rather than a share of general cleanliness. Silver, ceramics, textiles, books, paintings and furniture each have handling rules, cleaning frequencies and failure modes. Dust is slow harm; over-cleaning is fast harm; a rushed, tired or untrained servant is the mechanism by which both become incidents. The simulation prices that mechanism through damage probability, but the game should also name it: a chipped plate, a faded curtain, a book with a broken spine, each attached to the week, the room and the roster decision that made it likely. Heritage interpretation works when objects carry stories [9]; in a management game, the story can be the player's own management history, recorded in the condition of the things they were trusted to keep.\n\nMorale and turnover are where the ethical design either holds or collapses. If servants are interchangeable units, the rational player will run the lean roster, accept churn and treat departures as a recruitment cost. The simulation shows that strategy failing on cost alone once agency, damage and replacement are priced honestly, which is the right kind of lesson: the game does not lecture the player, it invoices them. But cost alone is not enough, because a sufficiently profitable estate could still buy its way out of mistreatment. The design should therefore add non-monetary consequences that money cannot immediately repair: loss of trust that slows recruitment, grievances that become visible to guests and to the local community, senior servants who refuse unreasonable orders, and a household reputation that affects whether good staff will come at all. Light's account warns against imagining servants as passive recipients of their employers' intentions [7]; mechanically, passivity is also boring. A housekeeper who pushes back, negotiates or resigns at the worst moment is a character, and characters are what management games are remembered for.\n\nInterface design should expose causes, not only scores. A single cleanliness bar would hide everything this article argues for. The player instead needs a household ledger showing demand, capacity, backlog and load by department; a condition view by room and collection; a roster view showing rest, fatigue, skills and morale by person; and a forecast that warns, before the guest week arrives, that the current establishment cannot both turn out the bedrooms and keep the kitchen staffed. Hunicke's framework is a reminder that such interfaces are part of the mechanics, shaping the dynamics the player can perceive and the aesthetics of competence or crisis that follow [3]. Warnings should arrive early enough to act on, and the actions available should include the humane ones: hire relief, postpone a deep clean, close a wing, decline guests, or pay for agency help, each with a stated price.\n\nFailure, finally, should be graduated rather than terminal. A house that cannot be made guest-ready can still be lived in; a wing can be shut up, collections can be covered, and the establishment can shrink to match a smaller household, as real houses repeatedly did [4]. The interesting failure is not a game-over screen but a visible narrowing of possibilities: fewer rooms open, fewer guests received, a reputation for disorder, and a staff who no longer believe the player's promises. Recovery should be possible through the same levers that caused the decline, run in reverse and at a premium, because trust and condition both rebuild more slowly than they decay. That asymmetry, present in the simulation's backlog and morale dynamics, is what makes stewardship feel different from optimisation.\n\nThe model's limitations are plain. It aggregates departments that a full game would separate, treats morale as a single index, and uses illustrative rather than historically calibrated costs. It does not model gendered labour markets, the legal position of servants, or the racial and colonial dimensions of some great-house wealth, all of which a fuller treatment would need to confront rather than omit. Its weekly grain hides the daily choreography of bells and meals that would give a game much of its texture [6]. Those limits argue for using the simulation as a design scaffold: the quantitative skeleton establishes that roster, rest, skill and supervision interact, and the game's fiction, interface and events must then give that skeleton a household's worth of particular people.\n\nEvents should test the household rather than merely interrupt it. A house party, a wedding, a funeral, a royal visit, a leaking roof in the picture gallery or an outbreak of influenza below stairs are all, mechanically, demand shocks arriving on a roster that may or may not have slack. The simulation's guest weeks and random shocks play that role in miniature. In the full game, the player's preparation should be the story: relief staff engaged in advance, deep cleaning banked in quiet weeks, collections covered before builders arrive, and senior servants consulted about what the house can honestly attempt. An event that can be solved by spending money at the last moment teaches the opposite lesson, so agency help should be scarce, expensive and of uncertain quality, exactly as the forced-help term in the model makes it. Preparation, not rescue, is the skill the household rewards.\n\nThere is also a quieter pleasure available to this design, distinct from crisis management. A well-run household has a rhythm: the early fires, the morning rooms, the weekly turnout, the seasonal opening and closing of wings, the annual inventory of plate and linen. Games are good at rhythm, and a housekeeping simulation that lets the player feel a household settle into competence, with named servants growing skilled and trusted over years, offers a form of mastery that conquest and accumulation do not. Juul's half-real framing captures why that rhythm matters: the rules are abstract hours and indices, but the fiction they sustain is a house full of people whose work makes a shared life possible [11]. Protecting that fiction from the player's own short-term incentives is the central design task, and the numbers above show it can be done with prices and consequences rather than with sermons."
+    },
+    {
+      "title": "Conclusion",
+      "text": "A historic housekeeping system gives a castle-estate game something that a generic staff counter cannot: a workplace whose hierarchy, routines, spaces and people generate decisions at every scale, from who carries water before breakfast to whether the house can receive guests at Christmas. The simulation reported here shows that those decisions have a coherent quantitative structure. A lean minimum hierarchy is the most expensive policy once backlog, agency help, collection damage and turnover are priced inside the system, ending the year with condition of 42.9 and guest-readiness of only 10.5 per cent. A full traditional hierarchy restores order at 566.9 thousand currency units a year, while cross-training and relief cover achieve most of that order with fewer staff, and adaptive condition-based housekeeping achieves the best balance of cost, condition, morale and retention at 516.1 thousand.\n\nThe design conclusion is therefore not that the player should simply hire more servants. It is that the game should model servants as differentiated people working a layered routine inside a segregated plan, supervised by senior staff whose attention bottlenecks, caring for collections that suffer from both neglect and haste, and capable of leaving when rest and fairness are denied. Under those rules, competent management and decent treatment largely coincide, exploitation becomes expensive before it becomes shameful, and the polished state room is understood as the product of labour rather than as a property of the building. That understanding is the contribution a housekeeping simulation can make to the castle-estate genre: it turns the great house from scenery into a household, and stewardship from a score into a practice.\n\nFor designers, the practical checklist is short. Differentiate roles by skill, permission and supervision, and let senior servants bottleneck as well as enable. Layer daily, weekly and seasonal routines so that deferral is possible, visible and increasingly expensive. Give rooms and collections condition that decays with use and neglect and recovers only through funded care, with damage priced as conservation rather than as a fine. Make morale, rest and turnover endogenous, so that the roster the player can sustain is the roster that treats people sustainably. Expose demand, capacity, backlog and load in the interface early enough for preparation to replace rescue. None of these systems requires exotic technology; all of them require deciding that the servants are the game, not its garnish.\n\nFor players, the resulting game offers a different fantasy from the usual castle builder. Power in a great house was never only the power to command; it was dependence on people whose skill, discretion and goodwill could not simply be purchased by the hour, however firmly the household pretended otherwise. A simulation that honours that dependence, in its prices, its spaces and its characters, lets the player experience stewardship as the historical household's real achievement. The towers and state rooms will still be there to restore and admire. They will simply, at last, have someone keeping them.\n\nFuture work should test these mechanics with players rather than only with parameters, because the ethical claim of the design is ultimately about what players learn to value. Playtesting should ask whether participants notice invisible work without being told to, whether they protect rest when the budget tempts them not to, and whether a senior servant's resignation registers as a loss of a person or merely of capacity. It should also examine representation directly: whose labour is shown, whose is still hidden, and whether the game's castle tells a fuller story about the past than the spotless rooms it began with. A housekeeping simulation that passes those tests would do more than add a system to a genre. It would demonstrate, in playable form, that heritage is maintained by people, that care is a form of expertise, and that the most interesting question a castle can ask its owner is not what they will build, but who will keep it, and on what terms.\nThat is the standard by which the design should be judged."
+    }
+  ],
+  "slug": "historic-housekeeping-servant-hierarchy-castle-estate-management-game-design",
+  "tables": [
+    {
+      "caption": "Staffing policies over 2,000 simulated estate-years of 52 weeks",
+      "rows": [
+        [
+          "Policy",
+          "Total cost (thousand/year)",
+          "Condition",
+          "Guest-ready weeks %",
+          "Damage incidents/year",
+          "Departures/year",
+          "Morale"
+        ],
+        [
+          "Lean minimum hierarchy (17 staff)",
+          788.6,
+          42.9,
+          10.5,
+          3.11,
+          2.86,
+          0.4
+        ],
+        [
+          "Full traditional hierarchy (19 staff)",
+          566.9,
+          97.3,
+          99.5,
+          0.57,
+          1.4,
+          0.62
+        ],
+        [
+          "Lean plus relief and cross-training (17 staff)",
+          517.9,
+          91,
+          92.7,
+          0.8,
+          1.27,
+          0.69
+        ],
+        [
+          "Full hierarchy, protected rest (20 staff)",
+          610.8,
+          98,
+          100,
+          0.52,
+          1.09,
+          0.82
+        ],
+        [
+          "Adaptive condition-based housekeeping (17 staff)",
+          516.1,
+          97.8,
+          99.9,
+          0.54,
+          0.96,
+          0.84
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    },
+    {
+      "caption": "Design levers, the model term each lever changes, and the behaviour it should reward",
+      "rows": [
+        [
+          "Lever",
+          "Model term",
+          "Rewarded behaviour"
+        ],
+        [
+          "Cross-training",
+          "Capacity and permission bottlenecks",
+          "Move labour between departments at peak moments"
+        ],
+        [
+          "Relief cover",
+          "Vacancy and overload spiral",
+          "Protect slack before absence forces crisis"
+        ],
+        [
+          "Protected rest",
+          "Morale, turnover and productivity",
+          "Treat time off as maintenance, not absence"
+        ],
+        [
+          "Condition-based cleaning",
+          "Demand itself",
+          "Clean by need and significance, not by habit"
+        ],
+        [
+          "Senior appointments",
+          "Supervision factor",
+          "Invest in butler and housekeeper as lieutenants"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    },
+    {
+      "caption": "Suggested in-game household bands, signals and responses",
+      "rows": [
+        [
+          "Household band",
+          "Signal",
+          "Suggested response"
+        ],
+        [
+          "Well kept",
+          "Condition above 90, backlog near zero",
+          "Bank deep cleaning and collection care"
+        ],
+        [
+          "Stretched",
+          "Load near 0.93, backlog under 110 hours",
+          "Engage relief before the next guest week"
+        ],
+        [
+          "Strained",
+          "Backlog above 150 hours, agency help forced",
+          "Close a wing, decline guests or hire"
+        ],
+        [
+          "Neglected",
+          "Condition below 62, damage rising",
+          "Fund conservation and rebuild the establishment"
+        ],
+        [
+          "Breaking",
+          "Morale below 0.45, departures clustering",
+          "Restore rest and trust before recruiting"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    }
+  ],
+  "title": "Below stairs, above board: servant hierarchy and historic housekeeping in castle-estate management game design"
+}

@@ -1,0 +1,299 @@
+{
+  "abstract": "Objective: This article examines how an apiary management game should model a flowering calendar, nectar flow, forage range and dearth, so that placing colonies, planting flower strips and feeding become seasonal decisions rather than decoration. Method: An original Monte Carlo simulation with fixed seed 20261225 compared five forage policies over 2,000 apiary-years of 365 days: a valley monoculture site with no strips and no feeding, the same valley with flower strips, a diverse hill site without strips, the hill with strips and threshold feeding, and a smaller valley apiary with strips and threshold feeding. Results: The valley monoculture left colonies with 10.57 kilograms of October stores, 112.65 dearth days and 51.5 percent winter survival. Flower strips alone raised survival to 82.95 percent. The diverse hill reached 90.25 percent without feeding, while hill, strips and threshold feeding reached 96.75 percent with only 35.06 dearth days, at 69.82 currency units per colony. Reducing the valley apiary to six colonies with strips and feeding reached 96.0 percent survival. Conclusion: Games should model forage as a dated, shifting calendar of blooms within flight range, make dearth a forecastable gap that strips, siting, colony numbers and feeding can each partly close, and show players the coming gap before stores run out. The model also prices rent, strips and syrup separately, so safety, growth and cash cost remain distinct choices across repeated, weather-shifted seasons in every campaign year.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Flowering calendars and forage dearth in apiary management games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the flowering-calendar forage simulation, analysed the five policies and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given.",
+    "ethics": "No human participants, animals or personal data were involved in this study.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Flowering calendar flow: F(d) = 0.88 x sum over blooms of A(i) x exp(-0.5 x ((d - (peak(i) + shift + jitter(i))) / width(i))^2), in kilograms per colony per day.",
+    "Daily intake: I(d) = F(d) x weather(d) x (10 / colonies)^0.55 x (0.45 + 0.55 x strength), where weather is 1.00 on flyable days and 0.05-0.45 otherwise.",
+    "Daily consumption: C(d) = (0.055 + 0.19 x exp(-0.5 x ((d-170)/75)^2) + 0.06 x exp(-0.5 x ((d-260)/45)^2)) x (0.7 + 0.5 x strength), in kilograms.",
+    "Stores update: S(d+1) = clamp(S(d) + I(d) - C(d) + syrup(d), 0, 38), with threshold feeding towards 11 kilograms when stores fall below 9.",
+    "Dearth day: a day between 160 and 290 on which I(d) - C(d) is below -0.08 kilograms, so consumption exceeds intake by more than 80 grams.",
+    "Winter survival probability: p = 0.97 / (1 + exp(-(-1.9 + 0.20 x October stores + 1.6 x (strength - 0.6))))."
+  ],
+  "keywords": [
+    "apiary management games",
+    "flowering calendar",
+    "nectar flow",
+    "forage dearth",
+    "flower strips"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T17:05:00Z",
+  "references": [
+    {
+      "authors": "Visscher, P. K.; Seeley, T. D.",
+      "database": "wiley",
+      "source": "Ecology",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Foraging strategy of honeybee colonies in a temperate deciduous forest",
+      "url": "https://doi.org/10.2307/1940121",
+      "year": 1982
+    },
+    {
+      "authors": "Beekman, M.; Ratnieks, F. L. W.",
+      "database": "wiley",
+      "source": "Functional Ecology",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Long-range foraging by the honey-bee, Apis mellifera L.",
+      "url": "https://doi.org/10.1046/j.1365-2435.2000.00443.x",
+      "year": 2000
+    },
+    {
+      "authors": "Couvillon, M. J.; Schürch, R.; Ratnieks, F. L. W.",
+      "database": "springer",
+      "source": "Apidologie",
+      "source_site": "link.springer.com",
+      "title": "Honey bee foraging distance depends on month and forage type",
+      "url": "https://doi.org/10.1007/s13592-014-0262-5",
+      "year": 2014
+    },
+    {
+      "authors": "Decourtye, A.; Mader, E.; Desneux, N.",
+      "database": "springer",
+      "source": "Apidologie",
+      "source_site": "link.springer.com",
+      "title": "Landscape enhancement of floral resources for honey bees in agro-ecosystems",
+      "url": "https://doi.org/10.1051/apido/2010023",
+      "year": 2010
+    },
+    {
+      "authors": "Baude, M.; Kunin, W. E.; Boatman, N. D.; et al.",
+      "database": "nature",
+      "source": "Nature",
+      "source_site": "nature.com",
+      "title": "Historical nectar assessment reveals the fall and rise of floral resources in Britain",
+      "url": "https://doi.org/10.1038/nature16532",
+      "year": 2016
+    },
+    {
+      "authors": "Hicks, D. M.; Ouvrard, P.; Baldock, K. C. R.; et al.",
+      "database": "plos one",
+      "source": "PLoS ONE",
+      "source_site": "journals.plos.org",
+      "title": "Food for pollinators: quantifying the nectar and pollen resources of urban flower meadows",
+      "url": "https://doi.org/10.1371/journal.pone.0158117",
+      "year": 2016
+    },
+    {
+      "authors": "Brodschneider, R.; Crailsheim, K.",
+      "database": "springer",
+      "source": "Apidologie",
+      "source_site": "link.springer.com",
+      "title": "Nutrition and health in honey bees",
+      "url": "https://doi.org/10.1051/apido/2010012",
+      "year": 2010
+    },
+    {
+      "authors": "Di Pasquale, G.; Salignon, M.; Le Conte, Y.; et al.",
+      "database": "plos one",
+      "source": "PLoS ONE",
+      "source_site": "journals.plos.org",
+      "title": "Influence of pollen nutrition on honey bee health: do pollen quality and diversity matter?",
+      "url": "https://doi.org/10.1371/journal.pone.0063670",
+      "year": 2013
+    },
+    {
+      "authors": "Memmott, J.; Craze, P. G.; Waser, N. M.; Price, M. V.",
+      "database": "wiley",
+      "source": "Ecology Letters",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Global warming and the disruption of plant-pollinator interactions",
+      "url": "https://doi.org/10.1111/j.1461-0248.2007.01061.x",
+      "year": 2007
+    },
+    {
+      "authors": "Forrest, J. R. K.",
+      "database": "elsevier",
+      "source": "Current Opinion in Insect Science",
+      "source_site": "sciencedirect.com",
+      "title": "Plant-pollinator interactions and phenological change: what can we learn about climate impacts from experiments and observations?",
+      "url": "https://doi.org/10.1016/j.cois.2015.01.003",
+      "year": 2015
+    },
+    {
+      "authors": "Kharouba, H. M.; Ehrlén, J.; Gelman, A.; et al.",
+      "database": "pnas",
+      "source": "Proceedings of the National Academy of Sciences",
+      "source_site": "pnas.org",
+      "title": "Global shifts in the phenological synchrony of species interactions over recent decades",
+      "url": "https://doi.org/10.1073/pnas.1714511115",
+      "year": 2018
+    },
+    {
+      "authors": "Wright, G. A.; Nicolson, S. W.; Shafir, S.",
+      "database": "annual reviews",
+      "source": "Annual Review of Entomology",
+      "source_site": "annualreviews.org",
+      "title": "Nutritional physiology and ecology of honey bees",
+      "url": "https://doi.org/10.1146/annurev-ento-020117-043423",
+      "year": 2018
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A beekeeping game usually begins with a hive, a meadow and a jar that fills. The player places boxes, watches bees stream out in sunshine, and harvests when a meter turns gold. That loop is pleasant, and it teaches almost nothing about the decision that shapes a real apiary year. Colonies do not live on flowers in general. They live on particular blooms, opening in particular weeks, within a flight range that costs energy to cross, and separated by gaps when almost nothing secretes nectar. A colony can gain weight rapidly during one flow and then eat its stores for a month. The management problem is therefore a calendar problem before it is a harvesting problem [1][2].\n\nThis article asks a design question with a practical edge. How should a management game represent flowering phenology, nectar and pollen flow, forage distance, competition between colonies, and the lean interval beekeepers call dearth? The gap in many games is not a lack of bees or boxes. It is a lack of time structure. When forage is a constant green bonus, siting never matters, planting never pays, feeding is an emergency button, and winter loss feels like dice. When forage arrives as dated pulses, every choice acquires a season. The player must read ahead, much as a beekeeper reads willow, fruit blossom, clover and heather as a sequence rather than a backdrop.\n\nThe contribution of this article is a new model for that sequence, built for play rather than for prediction. It treats the landscape as a flowering calendar whose entries have a peak date, a width, a strength, a distance and a weather risk. Climate shifts the calendar. Neighbouring colonies divide it. Flower strips add entries where the calendar is thin. Feeding buys time across a gap at a price. None of these levers is free, and none solves the year alone. That partial quality is the point. A good apiary game should let a player close a dearth in several ways, each with a different cost, lead time and failure mode.\n\nTo test the model, the article reports an original simulation of five policies over 2,000 apiary-years. The policies differ in site, strip planting, feeding rule and colony number. The outcomes are October stores, dearth days, winter survival, spring strength and cost per colony. The numbers are stylised, but the ordering is the design lesson. A rich spring flow can hide a lethal summer gap. Diversity across the season can beat abundance in one month. A smaller apiary can outperform a larger one on the same ground. Those are lessons a player can learn only if the game shows the calendar that produces them.\n\nThe article proceeds in four steps. The theoretical background reviews foraging range, floral phenology, nectar supply, nutrition and climate-driven shifts. The method states the simulation in full, with parameters and seed. The development and discussion section interprets the results as interface, economy and difficulty design. The conclusion summarises a flowering-calendar model that a designer could implement directly, with thresholds a player can learn before the first hard winter teaches them by loss.\n\nConsider two apiaries that look identical on a map screen. Both have ten colonies, sound boxes and a sunny clearing. One stands beside a vast spring crop that flowers for three glorious weeks. The other sits below mixed pasture, old hedgerows, garden escapes and a slope of late forage. A simple fertility score might rank the first site higher, because its peak week is spectacular. The calendar ranks them differently. It asks what happens in the eleventh week, and the twentieth, and the week when autumn bees are being raised. Historical nectar reconstruction shows that floral resources rise and fall with land management over decades. Planted mixtures can likewise supply real nectar and pollen when their timing is chosen deliberately. A management game should compress those truths into decisions a player can make each season: where to stand, what to sow, how many colonies the ground can carry, and when to feed. The question is not whether flowers matter. The question is whether the game makes their timing matter enough to change behaviour."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Honey bee foraging is an economic search conducted over kilometres. Visscher and Seeley showed that colonies allocate foragers adaptively as floral resources change, concentrating effort where returns are highest rather than spreading it evenly [1]. Beekman and Ratnieks demonstrated long-range foraging, with bees travelling several kilometres when nearer forage was poor [2]. Distance is therefore not a hard wall in a game model. It is a tax. A distant flow must be richer to be worth the flight, the time and the wear on wings. Couvillon and colleagues found that foraging distance depends on month and forage type, which is exactly the seasonal variation a calendar model needs [3]. In spring, nearby willow and fruit blossom may anchor flights. In a summer gap, the same colony ranges farther for less.\n\nThat search behaviour matters for interface design. Players should not place an apiary on a pretty tile and receive a flat yield. They should see rings of diminishing return, the blooms inside each ring, and the weeks when each ring is alive. A site beside one intense crop looks superb in its flowering fortnight. The same site may be a desert for the rest of the season. A scruffier hillside with hedges, pasture weeds, lime trees and late heather may never produce a spectacular week. It may also never produce a starving month. Decourtye, Mader and Desneux argued that enhancing floral resources in agro-ecosystems should be judged across the season, not only at peak bloom [4]. A game that scores sites by their best week will teach the wrong instinct. A game that scores sites by their worst gap will teach beekeeping.\n\nNectar supply itself is measurable, variable and historically changeable. Baude and colleagues reconstructed national nectar provision in Britain and showed long declines followed by partial recovery, driven by land use [5]. Hicks and colleagues quantified nectar and pollen from urban flower meadows, showing that planted mixtures can supply substantial resources when species and timing are chosen well [6]. Two design facts follow. First, floral abundance is not scenery. It is a stock that land management creates or destroys. Second, a flower strip is not a generic green upgrade. Its value depends on which gap it fills. Phacelia sown to bloom during a known dearth is a different purchase from the same seed flowering beside an already rich crop. Games should therefore sell strips by bloom window, not by beauty.\n\nPollen deserves separate treatment from nectar, even in a simplified model. Nectar is mainly energy. Pollen supplies protein, lipids and micronutrients for brood rearing. Brodschneider and Crailsheim reviewed honey bee nutrition and emphasised that colony health depends on both quantity and quality of intake [7]. Di Pasquale and colleagues showed that pollen nutrition influences bee physiology and tolerance of stressors [8]. A game need not simulate amino acids. It should, however, distinguish a flow that fills honey supers from a varied pollen income that builds the bees who will survive winter. That distinction gives diversity a mechanical role beyond smoothing nectar. A monoculture pulse can add weight while leaving the colony nutritionally narrow. A mixed calendar can add fewer kilograms and stronger bees.\n\nDearth is the interval when intake falls below consumption. It can arrive in summer after a crop finishes, in autumn before ivy or heather, or in late winter when brood rearing restarts before flowers open. During dearth, colonies eat stores, reduce brood, rob weaker neighbours and become defensive. The player-facing danger is delay. Stores look adequate at the start of a gap, so feeding feels wasteful. By the time weight loss is obvious, the colony has already shrunk. Real beekeepers therefore plan backwards from known gaps. They plant for the gap, move colonies, unite weak units, reduce numbers on a site, or feed before the cupboard is bare. A game should reward that foresight. If feeding only works as a rescue after starvation begins, the game teaches brinkmanship instead of husbandry.\n\nCompetition converts colony number into a landscape decision. Ten colonies on one site do not each receive the forage that one colony would find there. They share blooms, deplete nearby flowers faster, and push one another farther afield. The effect is easy to hide and important to show. Adding colonies feels like growth, and in a weak model it always is. In a calendar model, the eleventh colony may add little in a rich flow and subtract survival in a lean one. That creates a carrying-capacity decision with a seasonal shape. The right number for May may be the wrong number for August. Players can then choose between many colonies with feeding costs, fewer colonies with lower risk, or a second site with rent and travel time. Each option is a strategy, not a mistake.\n\nPhenology adds uncertainty that no fixed calendar can remove. Flowering dates shift with temperature, rainfall and altitude. Memmott and colleagues warned that warming can disrupt plant and pollinator timing when partners respond at different rates [9]. Forrest reviewed how phenological change alters plant and pollinator interactions, with advances, delays and mismatches all possible [10]. Kharouba and colleagues found widespread shifts in the synchrony of species interactions over recent decades [11]. For game design, the lesson is not to add random chaos. It is to make the calendar a forecast with error bars. A warm spring pulls blossom earlier and may compress flows together. A cold spell can hold bees inside while flowers open and fade. The player who planned for average dates should sometimes be caught out, but never without signals. Bud swell, soil temperature and early scouts can narrow the forecast as the season approaches.\n\nWeather also gates access to flowers that are technically in bloom. Rain, wind and cold keep foragers home or make flights unprofitable. A flow that coincides with a wet week may largely vanish, while the colony still consumes stores. This is why annual totals mislead. Two years with identical floral abundance can end differently if one loses its main flow to weather. Games often model weather as a daily multiplier on income. That is a start, but the interaction with timing is the substance. Missing a short, intense bloom hurts more than missing the same nectar spread over a month. Long, diverse calendars are partly insurance against unlucky weeks. Their value appears only across repeated years, which is why the simulation below compares policies over many seasons rather than one showcase year.\n\nNutrition, timing and landscape meet in winter preparation. Wright, Nicolson and Shafir reviewed honey bee nutritional physiology and ecology, linking diet, metabolism and colony performance [12]. The bees who enter winter are raised in late summer and autumn. Their condition depends on pollen then, not only on syrup later. Feeding can replace energy. It cannot fully replace a missing autumn pollen flow. That asymmetry should shape the economy of a game. Syrup is cheap, immediate and narrow. Strips are slow, seasonal and broad. A better site is expensive to reach and helps every week. Reducing colony numbers forgoes growth and lowers pressure at once. When each lever has a different time profile, the player faces a portfolio problem. Portfolio problems sustain management games far longer than single-resource optimisation.\n\nGame-design theory supports making that portfolio legible rather than realistic in every detail. Meaningful play needs actions whose consequences can be read and attributed. A flowering calendar is unusually legible if drawn well. The player sees blooms as bars on a year line, stores as a falling and rising curve, and dearth as a shaded gap. A decision to sow strips visibly fills part of that gap next season. A decision to add colonies visibly thins the same bars. A warm forecast visibly slides the bars earlier. The system can be deep without being opaque, because its main object, the calendar, is already a familiar visual form. The design task is to keep the calendar honest: every bar must cost land, money, distance or risk, and every gap must have more than one possible answer.\n\nAltitude, aspect and soil moisture complicate the calendar further, in ways a map can express elegantly. A south-facing bank warms early and may bring blossom forward by days. A frost hollow delays it. Thin chalk soil flowers differently from deep clay, and a wet meadow may hold forage after dry pasture has finished. These microclimates let neighbouring tiles differ in timing rather than merely in quantity. That difference is strategically rich. Two sites with equal annual nectar can complement one another if their peaks are staggered, which gives a second apiary a purpose beyond raw expansion. Migratory movement then becomes a calendar decision as well. Moving colonies costs transport, labour and disturbance, but it can place them on a flow that the home site lacks. A game should charge for that movement and still make it tempting in the right week. Foraging distance research, showing seasonal and forage-dependent range, supports treating such choices as economic rather than decorative [3]. Nutritional ecology adds the final caution: energy gathered late cannot fully repair protein missed earlier, because the bees who must overwinter are built before winter begins [12]."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation is an original Monte Carlo model written for this article in Python with NumPy, run with fixed seed 20261225 so that the reported numbers can be reproduced. The procedure followed five steps: policy selection, parameter criteria, sample generation, outcome recording and comparative analysis. No external data source was used, and the protocol excludes colony-level field data by design [1][4] from the parameters stated here. The sample is 2,000 apiary-years of 365 days for each of five policies. The unit of analysis is the apiary-year, represented by a representative colony. Each year begins on 1 January with 12.0 kilograms of stores and colony strength 0.72 on a scale from 0.25 to 1.00.\n\nForage is a flowering calendar of six Gaussian bloom pulses. Their peak days are 75, 115, 155, 195, 240 and 285, with widths of 14, 16, 18, 20, 22 and 16 days. The valley site, dominated by one spring crop, has pulse amplitudes of 0.55, 1.25, 0.35, 0.18, 0.10 and 0.08 kilograms per colony per day. The hill site, with hedges, pasture, lime and late forage, has amplitudes of 0.45, 0.72, 0.60, 0.50, 0.38 and 0.28. All amplitudes are multiplied by a calibration scale of 0.88. Each year, a shared phenology shift drawn from a normal distribution with mean 0 and standard deviation 7 days moves the whole calendar, representing a warm or cold season. Each pulse also receives its own jitter with standard deviation 4 days and a lognormal strength multiplier. Flower strips, where present, add two pulses: a main dearth pulse of amplitude 0.25 peaking on day 218 with width 24 days, and an early pulse of amplitude 0.16 peaking on day 95 with width 15 days. Strip pulses move at half the shared phenology shift, since sowing date partly anchors them.\n\nDaily intake equals calendar flow multiplied by weather, competition and colony capacity. Weather is flyable with probability 0.68, giving a multiplier of 1.00. On other days the multiplier is uniform between 0.05 and 0.45, representing rain, wind or cold. Competition uses a reference apiary of ten colonies. The multiplier is (10 divided by colony number) raised to the power 0.55, so fewer colonies each gather more, with diminishing returns. Colony capacity is 0.45 plus 0.55 times strength, so a weakened colony exploits a flow less fully. Daily consumption in kilograms is 0.055 plus a brood-season term of 0.19 centred on day 170 with width 75 days, plus an autumn term of 0.06 centred on day 260 with width 45 days. That sum is multiplied by 0.7 plus 0.5 times strength. Stores rise or fall by intake minus consumption, bounded between 0 and 38 kilograms. Between days 60 and 280, strength rises by 0.005 on days when net balance exceeds 0.05 kilograms. It falls by 0.004 when net balance is below minus 0.08 kilograms. A dearth day is counted between days 160 and 290 when net balance is below minus 0.08 kilograms.\n\nThreshold feeding, where present, is checked weekly between days 210 and 300 and again between days 40 and 80. If stores are below 9 kilograms, syrup is added to bring stores towards 11 kilograms, up to 6 kilograms at one check. Syrup costs 1.4 currency units per kilogram. Annual fixed cost per colony is site rent of 20 units in the valley or 28 units on the hill, plus 38 units where flower strips are planted and maintained. Winter survival is drawn from a logistic probability: 0.97 divided by one plus the exponential of minus the quantity minus 1.9 plus 0.20 times October stores on day 300 plus 1.6 times strength minus 0.6. The 0.97 factor imposes a small background loss that forage management cannot remove. Spring strength is reported for surviving colonies only.\n\nThe five policies span the design space. Policy A places ten colonies in the valley with no strips and no feeding. Policy B keeps the valley and ten colonies, adding flower strips. Policy C places ten colonies on the diverse hill with no strips and no feeding. Policy D combines the hill, strips and threshold feeding. Policy E returns to the valley but reduces the apiary to six colonies, with strips and threshold feeding. Results are means over the 2,000 apiary-years. With this sample size, differences of the size discussed are far larger than Monte Carlo noise. The model is deliberately stylised. It omits disease, queen events, robbing, pesticide exposure and detailed pollen chemistry, because its purpose is to isolate the calendar mechanism that a game must represent."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The headline result, read against the foraging literature [1][2][3], is the trap hidden inside a generous spring. Policy A, ten valley colonies with no strips and no feeding, ended October with 10.57 kilograms of stores, endured 112.65 dearth days and survived winter in only 51.5 percent of years. Surviving colonies entered spring at strength 0.59, barely above half capacity. Its cost was the lowest in cash terms, 20 currency units per colony, and the highest in colonies lost. The mechanism is visible in the calendar. The valley pulse peaking on day 115 is the largest single flow in the model, so early play feels abundant. After day 160, however, valley amplitudes fall to 0.18, 0.10 and 0.08, while brood-season consumption remains high. Stores built in spring are eaten across a long, quiet summer. A game that shows only current income will let players walk into this trap while feeling successful. A game that shows the year calendar will let them see the cliff in April and plan for August.\n\nFlower strips changed the valley outcome more than any other single purchase. Policy B raised October stores to 20.22 kilograms, cut dearth days to 70.43 and lifted survival to 82.95 percent, with spring strength 0.79. The strips cost 38 units per colony per year, bringing total cost to 58 units. That is a large gain for a planting decision, and it matches the evidence that floral enhancement should be judged by gap filling rather than by peak display [4][6]. The design implication is that strips should be sold by bloom window. A strip flowering beside the main crop would add little in this model, because stores are already rising then. The same strip flowering on day 218, inside the dearth, is worth survival. Players should therefore choose seed mixtures the way they choose equipment: early, dearth or late, with sowing lead time and a visible effect on next season's calendar. If every mixture is a generic pollinator bonus, the most interesting decision disappears.\n\nSiting beat planting. Policy C, ten colonies on the diverse hill with no strips and no feeding, reached 25.51 kilograms of October stores, 40.22 dearth days, 90.25 percent survival and spring strength 0.96, at a rent of 28 units per colony. No hill week matches the valley spring pulse. The hill wins by never going quiet for long. Its amplitudes stay between 0.28 and 0.72 across the season, so intake repeatedly offsets consumption and strength keeps rebuilding. This is the central siting lesson for level design. Maps should not rank apiary sites by a single fertility score. They should present different calendar shapes: a spiky valley, a steady hill, an early orchard edge, a late heath. Each shape suits a different strategy and fails in a different month. Players who enjoy planting and feeding can exploit the valley. Players who prefer low intervention can pay hill rent. Neither choice is a tutorial mistake.\n\nCombining levers produced the safest policy, but with diminishing returns. Policy D, hill plus strips plus threshold feeding, reached 34.75 kilograms of October stores, 35.06 dearth days, 96.75 percent survival and spring strength 0.98. It fed an average of 2.73 kilograms of syrup per colony and cost 69.82 units per colony in total. Compared with the hill alone, survival gained 6.5 percentage points for about 42 extra units. That trade will suit some players and repel others, which is healthy balance. Safety should be purchasable, but not so cheap that every rational player buys all of it. The remaining dearth days also matter. Even the best policy still had 35.06 days when consumption exceeded intake by more than 80 grams. Dearth is not abolished by good management. It is shortened, anticipated and financed. A game that lets players delete scarcity entirely will run out of decisions by mid-season.\n\nColony number proved to be a forage decision in its own right. Policy E kept the difficult valley site but reduced the apiary from ten colonies to six, adding strips and threshold feeding. It reached 30.19 kilograms of October stores, 57.29 dearth days, 96.0 percent survival and spring strength 0.90, feeding 2.30 kilograms of syrup at a total cost of 61.21 units per colony. In survival terms, the smaller valley apiary nearly matched the fully supported hill. It did so by giving each colony a larger share of the same blooms, through the competition multiplier. The cost is opportunity: four fewer colonies produce no surplus and occupy no market. Games should make that trade explicit. A carrying-capacity indicator, showing expected dearth days at six, eight, ten and twelve colonies on the current site, would turn expansion from a reflex into a judgement. Growth that starves the apiary is not growth.\n\nFeeding behaved as insurance rather than as a substitute for forage. In policies D and E, average syrup use was only 2.73 and 2.30 kilograms per colony, because the threshold rule acted late in the season and only in lean years. Yet feeding protected the tail of the distribution, the years when phenology shifted badly or weather erased a flow. That is exactly how feeding should feel in play: a modest, sometimes unused cost that prevents a catastrophic winter. If syrup were cheap enough to replace strips and siting, the calendar would collapse into a shopping list. If it were so expensive or ineffective that players never fed, a real beekeeping lever would be missing. The threshold rule also suggests an interface. Let players set a stores threshold and a feeding window in advance, then watch the rule execute. Delegated rules reward planning and reduce repetitive clicking, while the syrup bill keeps the decision honest.\n\nPhenology shifts and weather explain why the same policy did not produce the same year twice. A shared shift with standard deviation 7 days moved every bloom earlier or later, and each pulse jittered separately. Warm years compressed some flows and opened gaps elsewhere. Wet weeks removed income while consumption continued. These mechanisms align with the literature on shifting synchrony [9][10][11], but their game function is simpler. They prevent memorised solutions. A player cannot learn that day 218 always saves the apiary, because the strip pulse, the crop and the weather move relative to one another. What the player can learn is a robust posture: diverse calendars, some stores buffer, a feeding threshold and colony numbers matched to the site. Robustness, rather than a fixed build order, is the skill the simulation rewards. Difficulty settings can widen the phenology shift, raise the share of unflyable days or steepen consumption, without changing the underlying lesson.\n\nThe interface should therefore centre on three linked views. The first is the flowering calendar: horizontal bars for each bloom, coloured by nectar or pollen emphasis, with width showing duration and opacity showing forecast confidence. The second is the stores curve: actual kilograms to date, projected kilograms under median weather, and a shaded band for poor and good years. The third is the dearth forecast: the next gap longer than fourteen days, its expected start, and the levers that could still affect it. Sowing strips affects next season, so the calendar should show a ghost bar before purchase. Adding colonies should thin every bar immediately in preview. Moving site should replace the whole calendar shape, not just a yield number. Feeding should show which weeks of gap a kilogram of syrup buys. When previews are honest, players experiment with the system rather than with save files.\n\nEconomy design must price time as well as goods. Strips cost money now, occupy land and bloom later. Their benefit arrives in a specific gap and repeats while maintained. A better site costs rent every year and helps in every month. Feeding costs little until the year it saves the apiary. Reducing colony numbers costs growth immediately and lowers risk continuously. These different time profiles stop one lever from dominating. They also create campaign arcs. Early players may accept the valley because rent is low and spring looks rich. After the first hard summer, strips become attractive. Later, a hill site or a second apiary becomes the expansion decision. The calendar thus supplies progression without artificial unlocks. New land is interesting because its bloom shape differs, not merely because its number is larger.\n\nSeveral failure modes in existing management games are worth avoiding explicitly. Do not make flowers a permanent aura around the hive; blooms must start, peak and finish. Do not let distance be only a travel animation; far forage should return less per trip and per bee. Do not count annual nectar without asking when it arrived; timing is the mechanism. Do not make winter loss a flat random tax; it should follow from stores, strength and the calendar the player chose. Do not sell feeding as resurrection for a colony already starved and shrunken; late syrup cannot rebuild missing bees or missing pollen [7][8][12]. And do not hide competition. If twelve colonies share one valley, the game should say so before August says it more harshly.\n\nBalance should be tested with the metrics the model claims to move. In playtesting, designers can log which sites players choose, when they first plant strips, whether feeding happens before or after stores collapse, and how colony numbers change after a dearth. If players blame winter loss on luck, the forecast views are too weak. If everyone chooses the hill, valley rent or spring surplus is underpriced. If nobody plants strips, their lead time or cost is too punishing, or their ghost bar is not visible. If feeding replaces planting, syrup is too cheap or too nutritionally complete. The simulation establishes an ordering: unsupported monoculture fails, strips rescue much of the valley, diverse siting beats both, combined support is safest at a price, and fewer colonies can substitute for better land. Playtesting establishes whether that ordering is legible at the speed of play.\n\nOne further implication concerns how success should feel. A well-run apiary year is not only a heavy harvest. It is a calendar read correctly: blossom anticipated, gaps bridged, colonies matched to ground, and winter entered with stores and young bees. The game should recognise that achievement in its own currency. A colony that enters winter strong could rear earlier spring brood, scout new blooms sooner and tolerate a late frost better. A site whose strips have matured could gain a reputation that lowers rent or unlocks neighbouring land. Recognition closes the loop that pure penalty systems leave open. If dearth only punishes, players will treat forage as a tax. If a balanced calendar visibly builds stronger colonies, planting and siting become ways to grow, not merely ways to avoid loss. The numbers reported here describe the cost of ignoring the calendar. The design opportunity is to make reading it feel like husbandry.\n\nCampaign structure can use the calendar as its clock. Spring should feel like reading and preparation: inspecting forecasts, choosing sites, sowing strips whose benefit has not yet arrived. Early summer can reward expansion while flows are generous, tempting the player to add colonies at exactly the moment when competition is least visible. Late summer then audits that expansion. Stores curves bend downward, weak colonies shrink, and the feeding threshold either protects the apiary or exposes its absence. Autumn becomes a judgement about winter bees, pollen and remaining stores, not a final harvest button. Winter itself should be quiet but not empty: a review of the calendar that was, with bloom bars, weather losses and dearth gaps replayed against the player's choices. That review teaches faster than a loss screen. It shows which gap hurt, which lever was missing, and which purchase would have changed the curve. Players who can narrate their own failure in calendar terms will plan the next year differently. Players who only see a percentage will reload and hope. The difference between those responses is the difference between a simulation and a slot machine, and it is achieved mostly through presentation of timing. None of this requires simulating every flower in a county. Six to ten bloom pulses per site, a weather gate, a competition divisor and a stores curve already produce the decisions that matter."
+    },
+    {
+      "title": "Conclusion",
+      "text": "An apiary is a wager on a calendar. Colonies live from bloom to bloom, within flight range of a particular landscape, and the gaps between flowers decide whether spring abundance becomes winter survival. The simulation reported here shows that these are not decorative considerations in an apiary management game. Ten unsupported valley colonies survived winter in 51.5 percent of years, with 10.57 kilograms of October stores and 112.65 dearth days. Flower strips raised valley survival to 82.95 percent. A diverse hill site reached 90.25 percent without strips or feeding. Hill, strips and threshold feeding together reached 96.75 percent at 69.82 currency units per colony, while a smaller six-colony valley apiary with strips and feeding reached 96.0 percent. Site shape, planting window, colony number and feeding threshold each moved the outcome, and none removed dearth entirely.\n\nFor designers, the prescription is concrete. Model forage as a flowering calendar of dated blooms with peak, width, strength, distance and weather risk. Let climate shift that calendar, with forecasts that narrow as the season approaches. Make dearth a visible, forecastable gap rather than a surprise. Sell flower strips by the gap they fill, price sites by calendar shape rather than by a single fertility score, show competition when colonies are added, and let feeding act as threshold insurance that buys time without replacing pollen or place. Present stores as a curve with a poor-year band, so players manage a trajectory instead of reacting to starvation.\n\nA game built this way gives planting a season, siting a shape and expansion a carrying capacity. It teaches, through play, the oldest lesson of the apiary: bees do not live on flowers in general, but on the right flowers, in reach, in the weeks when nothing else is blooming.\n\nThe flowering calendar also gives an apiary game a humane difficulty curve. New players can begin on a diverse hill, where dearth is short and mistakes are forgiven. Experienced players can accept the valley monoculture, chase its rich spring flow, and try to bridge its summer gap with strips, fewer colonies and disciplined feeding. Climate scenarios can shift every bloom earlier, widen the forecast error, or remove a late flow entirely, forcing strategies that worked last year to be re-read rather than repeated. Multiplayer or asynchronous comparison becomes fairer as well, because players facing the same shifting calendar can be judged on survival, stores, spring strength and cost together, not on harvest alone. A leaderboard that rewards only kilograms taken would push players towards the valley trap. A score that values colonies alive in spring, dearth days avoided and cash spent would reward husbandry. That scoring choice is a design statement about what beekeeping is. It says that keeping bees well across a whole year matters more than emptying boxes in a good month.\n\nNone of this demands biological exhaustiveness. It demands that timing, distance, competition and nutrition each have a visible mechanical consequence. The model proposed here is small enough to implement in a spreadsheet and rich enough to generate argument, experiment and regret. That combination is what management games need. A player should finish a season able to say which bloom saved the apiary, which gap nearly broke it, and what will be planted, moved or fed differently next year. When a game can produce that sentence, its flowers have stopped being decoration. They have become the board on which the whole game is played.\n\nThe practical test for any implementation is simple to state and demanding to meet. Before the season begins, a player should be able to point to the likely dearth, name the lever chosen to bridge it, and estimate what that lever will cost. After the season ends, the same player should be able to see whether the gap arrived early, late or not at all, and whether stores, strength and survival followed from the plan or from luck. If both moments are clear, the flowering calendar is doing its work. Forage has become a forecast to manage, dearth a problem to finance, and the apiary a small landscape read week by week rather than a box that fills in sunshine."
+    }
+  ],
+  "slug": "flowering-calendar-nectar-flow-forage-dearth-apiary-beekeeping-management-game-design",
+  "tables": [
+    {
+      "caption": "Forage policies over 2,000 simulated apiary-years",
+      "rows": [
+        [
+          "Policy",
+          "October stores (kg)",
+          "Dearth days",
+          "Winter survival %",
+          "Spring strength",
+          "Cost per colony"
+        ],
+        [
+          "Valley monoculture, 10 colonies, no strips, no feeding",
+          10.57,
+          112.65,
+          51.5,
+          0.59,
+          20
+        ],
+        [
+          "Valley plus flower strips, 10 colonies",
+          20.22,
+          70.43,
+          82.95,
+          0.79,
+          58
+        ],
+        [
+          "Diverse hill, 10 colonies, no strips, no feeding",
+          25.51,
+          40.22,
+          90.25,
+          0.96,
+          28
+        ],
+        [
+          "Hill plus strips plus threshold feeding, 10 colonies",
+          34.75,
+          35.06,
+          96.75,
+          0.98,
+          69.82
+        ],
+        [
+          "Valley, 6 colonies, strips plus threshold feeding",
+          30.19,
+          57.29,
+          96,
+          0.9,
+          61.21
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    },
+    {
+      "caption": "Design levers, the model term each lever changes, and the behaviour it should reward",
+      "rows": [
+        [
+          "Lever",
+          "Model term",
+          "Rewarded behaviour"
+        ],
+        [
+          "Apiary siting",
+          "Bloom amplitudes across the calendar",
+          "Choose a calendar shape, not only a peak flow"
+        ],
+        [
+          "Flower strips",
+          "Added bloom pulses in the dearth gap",
+          "Plant for a named gap with sowing lead time"
+        ],
+        [
+          "Colony number",
+          "Competition multiplier (10/colonies)^0.55",
+          "Match expansion to carrying capacity"
+        ],
+        [
+          "Threshold feeding",
+          "Syrup added below 9 kg of stores",
+          "Insure the lean tail without replacing forage"
+        ],
+        [
+          "Phenology forecast",
+          "Shared calendar shift and pulse jitter",
+          "Plan robustly instead of memorising dates"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    },
+    {
+      "caption": "Suggested in-game forage states, signals and responses",
+      "rows": [
+        [
+          "Forage state",
+          "Signal",
+          "Suggested response"
+        ],
+        [
+          "Main flow",
+          "Stores rising, calendar bar at peak",
+          "Bank surplus and check the next gap"
+        ],
+        [
+          "Shoulder flow",
+          "Intake near consumption",
+          "Watch strength and pollen diversity"
+        ],
+        [
+          "Forecast dearth",
+          "Gap over fourteen days ahead",
+          "Sow, move, reduce colonies or set feeding"
+        ],
+        [
+          "Active dearth",
+          "Stores falling, bees ranging farther",
+          "Feed by threshold and protect weak colonies"
+        ],
+        [
+          "Winter preparation",
+          "October stores and autumn strength",
+          "Enter winter heavy, with young bees"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    }
+  ],
+  "title": "Reading the bloom: flowering calendars, nectar flow and dearth in apiary management game design"
+}

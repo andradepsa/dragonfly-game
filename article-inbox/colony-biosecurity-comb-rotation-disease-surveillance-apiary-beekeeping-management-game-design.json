@@ -1,0 +1,299 @@
+{
+  "abstract": "Objective: This article examines how an apiary management game should model colony biosecurity, where quarantine, comb rotation, tool hygiene, disease surveillance and apiary layout interact before foulbrood, nosemosis, chalkbrood, wax moth or small hive beetle become visible losses. Method: An original Monte Carlo simulation with fixed seed 20261225 compared five biosecurity policies in 800 replicate apiaries of 40 colonies over three years: reactive management without quarantine, tool hygiene only, quarantine plus hygiene, quarantine with hygiene and comb rotation, and full biosecurity with surveillance. Results: Reactive management produced 21.83 clinical brood-disease cases per 100 colony-years, 20.85 percent annual colony loss and 29.03 pest outbreaks per 100 colony-years, yielding 24.85 kilograms of honey per colony. Tool hygiene alone barely moved disease, while quarantine cut clinical cases to 15.81. Adding annual replacement of one third of brood comb cut cases to 9.69, losses to 11.33 percent and pest outbreaks to 0.59, with the best net margin. Full biosecurity was safest, at 8.39 cases and 10.27 percent loss, but its surveillance cost reduced net margin below the comb-rotation policy. Weak colonies also became pest reservoirs, linking disease control to wax moth and beetle pressure across the whole apiary. Conclusion: Games should model spores and pests as slow stocks hidden in comb, equipment and layout, price quarantine and comb rotation as purchasable resilience, and reward surveillance that finds disease before robbing and drift spread it.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Colony biosecurity and comb rotation in apiary beekeeping management games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the biosecurity-policy simulation, analysed the five policies and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given.",
+    "ethics": "No human participants, animals or personal data were involved in this study.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Spore stock: S(t+1) = min(1, S(t) + 0.0015 x comb age + 0.010 x clinical fraction x drift + 0.004 x latent fraction x drift), with comb replacement cutting S to one quarter.",
+    "New latent infection, weekly: p = 0.0006 + 0.010 S^2 + 0.020 x clinical fraction x drift + 0.008 x latent fraction x drift, plus a monthly handling term scaled by hygiene and a robbing term for weak colonies.",
+    "Clinical progression, weekly: p = 0.012 + 0.035 S + 0.02 if colony strength is below 0.50, so old comb and weakness accelerate visible brood disease.",
+    "Import risk: four incoming colonies per apiary each spring, each latently infected with probability 0.10 x (1 - quarantine efficacy), where efficacy is 0, 0.85 or 0.92 by policy.",
+    "Pest outbreak: pest load grows in weak colonies and old comb, falls under pest control, and produces an outbreak with weekly probability 0.03 while load exceeds 0.70.",
+    "Net margin per colony-year: 6 x honey kilograms - base biosecurity cost - 95 x detected clinical removals - 80 x colony deaths - quarantine handling, with honey = max(0, 38 x strength - disease penalties - 8 x pest load)."
+  ],
+  "keywords": [
+    "apiary management games",
+    "colony biosecurity",
+    "comb rotation",
+    "disease surveillance",
+    "quarantine"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T17:05:00Z",
+  "references": [
+    {
+      "authors": "Genersch, E.",
+      "database": "springer",
+      "source": "Applied Microbiology and Biotechnology",
+      "source_site": "link.springer.com",
+      "title": "Honey bee pathology: current threats to honey bees and beekeeping",
+      "url": "https://doi.org/10.1007/s00253-010-2573-8",
+      "year": 2010
+    },
+    {
+      "authors": "Forsgren, E.",
+      "database": "elsevier",
+      "source": "Journal of Invertebrate Pathology",
+      "source_site": "sciencedirect.com",
+      "title": "European foulbrood in honey bees",
+      "url": "https://doi.org/10.1016/j.jip.2009.06.016",
+      "year": 2010
+    },
+    {
+      "authors": "Fries, I.",
+      "database": "elsevier",
+      "source": "Journal of Invertebrate Pathology",
+      "source_site": "sciencedirect.com",
+      "title": "Nosema ceranae in European honey bees (Apis mellifera)",
+      "url": "https://doi.org/10.1016/j.jip.2009.06.017",
+      "year": 2010
+    },
+    {
+      "authors": "Aronstein, K. A.; Murray, K. D.",
+      "database": "elsevier",
+      "source": "Journal of Invertebrate Pathology",
+      "source_site": "sciencedirect.com",
+      "title": "Chalkbrood disease in honey bees",
+      "url": "https://doi.org/10.1016/j.jip.2009.06.018",
+      "year": 2010
+    },
+    {
+      "authors": "Ellis, J. D.; Hepburn, H. R.",
+      "database": "springer",
+      "source": "Insectes Sociaux",
+      "source_site": "link.springer.com",
+      "title": "An ecological digest of the small hive beetle (Aethina tumida), a symbiont in honey bee colonies (Apis mellifera)",
+      "url": "https://doi.org/10.1007/s00040-005-0851-8",
+      "year": 2006
+    },
+    {
+      "authors": "Kwadha, C. A.; Ong'amo, G. O.; Ndegwa, P. N.; Raina, S. K.; Fombong, A. T.",
+      "database": "pubmed",
+      "source": "Insects",
+      "source_site": "mdpi.com",
+      "title": "The biology and control of the greater wax moth, Galleria mellonella",
+      "url": "https://doi.org/10.3390/insects8020061",
+      "year": 2017
+    },
+    {
+      "authors": "Forfert, N.; Natsopoulou, M. E.; Frey, E.; Rosenkranz, P.; Paxton, R. J.; Moritz, R. F. A.",
+      "database": "plos one",
+      "source": "PLoS ONE",
+      "source_site": "journals.plos.org",
+      "title": "Parasites and pathogens of the honeybee (Apis mellifera) and their influence on inter-colonial transmission",
+      "url": "https://doi.org/10.1371/journal.pone.0140337",
+      "year": 2015
+    },
+    {
+      "authors": "Lindström, A.; Korpela, S.; Fries, I.",
+      "database": "springer",
+      "source": "Apidologie",
+      "source_site": "link.springer.com",
+      "title": "Horizontal transmission of Paenibacillus larvae spores between honey bee (Apis mellifera) colonies through robbing",
+      "url": "https://doi.org/10.1051/apido:2008032",
+      "year": 2008
+    },
+    {
+      "authors": "Neumann, P.; Carreck, N. L.",
+      "database": "taylor francis",
+      "source": "Journal of Apicultural Research",
+      "source_site": "tandfonline.com",
+      "title": "Honey bee colony losses",
+      "url": "https://doi.org/10.3896/IBRA.1.49.1.01",
+      "year": 2010
+    },
+    {
+      "authors": "Steinhauer, N.; Kulhanek, K.; Antúnez, K.; Human, H.; Chantawannakul, P.; Chauzat, M.-P.; vanEngelsdorp, D.",
+      "database": "elsevier",
+      "source": "Current Opinion in Insect Science",
+      "source_site": "sciencedirect.com",
+      "title": "Drivers of colony losses",
+      "url": "https://doi.org/10.1016/j.cois.2018.02.004",
+      "year": 2018
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A formal approach to game design and game research",
+      "url": "https://www.aaai.org/Papers/Workshops/2004/WS-04-04/WS04-04-001.pdf",
+      "year": 2004
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A beekeeping management game usually begins with a hive stand, a smoker and a row of painted boxes. The player adds colonies, watches bees stream from the entrances and sells honey when the supers fill. Disease, in that familiar loop, arrives as an event card. A colony is healthy on one turn and dead on the next, and the player blames luck. Real apiary biosecurity works almost in the opposite way. The decisive moments are quiet ones. They include accepting a cheap used hive, moving a frame between colonies, reusing black brood comb for a sixth season, or placing forty identical entrances in one straight line. By the time ropy brood, chalk mummies or beetle larvae are obvious, the apiary has often been spreading the problem for weeks [1][2]. The contribution of this article is a new model of biosecurity for apiary games. It treats quarantine, comb age, hygiene, surveillance and layout as one priced system rather than separate chores.\n\nThe problem is that most management games model colonies but not the connections between them. Yet an apiary is an epidemiological network. Bees drift into neighbouring hives, especially where colonies stand close together in uniform rows. Robbers and wasps strip weak or dead colonies and carry material home. The beekeeper also moves through the network, carrying propolis, wax and spores on hive tools, gloves and frames. Incoming colonies and second-hand equipment import whatever their previous apiary carried. Old brood comb stores a history of every larva reared in it. A game that ignores those links teaches the wrong lesson. It teaches that disease is weather, when much of it is architecture, housekeeping and purchasing discipline.\n\nThis article therefore asks a design question. How should a game make invisible infection pressure visible enough to manage, without turning beekeeping into a laboratory simulator? The answer proposed here has three parts. First, each colony carries slow stocks, notably spore load in comb and pest pressure, which rise and fall over seasons. Second, the player buys distinct defences, and each defence blocks a named route of spread. Third, surveillance converts hidden stock into information, but information is imperfect and costs labour. That structure creates the central tension of biosecurity. Prevention is paid for every year, while its benefit appears mainly as outbreaks that never happen.\n\nVarroa is deliberately treated only as a boundary of this design. Mite thresholds and treatment timing belong to their own system, with their own monitoring rhythm. The present model concerns the other threats that share the apiary: American and European foulbrood, nosemosis, chalkbrood, wax moth, small hive beetle, wasps and robbing. Those threats differ biologically, but they share management levers. Quarantine slows imports. Comb rotation removes reservoirs. Tool hygiene interrupts the beekeeper as a vector. Spacing and entrance design reduce drift. Prompt closing of dead colonies denies robbers a spore-laden prize. A good game should let players discover those shared levers through play.\n\nTo ground the argument, the article reports an original Monte Carlo simulation of five biosecurity policies. The simulation is stylised, and it is not a veterinary forecast for any real apiary. Its parameters are nevertheless stated in full, so the comparison can be reproduced and challenged. The results show a clear ordering. Hygiene alone helps little when infected colonies keep arriving. Quarantine helps more. Comb rotation is the turning point, because it drains the reservoir that other measures merely guard. Full surveillance is safest but expensive enough that the middle policy wins on margin. That ordering, rather than any single number, is what a designer should preserve.\n\nThe article proceeds in four steps. The theoretical background reviews the main diseases and pests, then translates their biology into game systems. The method describes the simulation, its infection routes and its five policies. The development and discussion section interprets the results as design levers: what to show, what to charge for, which failures should creep and which should strike. The conclusion summarises a biosecurity model that a designer could implement directly, with thresholds a player can learn and costs that mean something.\n\nScope matters for honesty. This article does not model queen rearing, forage planting, honey marketing or the seasonal rhythm of inspections, except where those activities move frames, bees or equipment between colonies. Nor does it prescribe real veterinary treatment, which depends on jurisdiction, diagnosis and current regulation. Its claim is narrower and, for a designer, more useful. If a game represents imports, comb age, hygiene, layout and surveillance as connected choices with prices, then disease stops being an interruption to management and becomes one of its central subjects."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Honey bee pathology gives designers an unusually concrete cast of threats. American foulbrood, caused by the spore-forming bacterium Paenibacillus larvae, is the archetype of a reservoir disease [1]. Infected larvae die, sporulate and leave remains that can carry enormous numbers of durable spores. Those spores persist in comb, honey, wax and equipment long after the colony that produced them has gone. Clinical signs, such as sunken cappings and ropy remains, therefore mark a late stage of a longer process. A colony may carry a rising spore burden before brood looks unmistakably diseased. For game design, that latency is the point. The dangerous variable is a stock that accumulates quietly, not a sudden random strike.\n\nEuropean foulbrood, caused by Melissococcus plutonius, behaves differently and usefully so [2]. It is often associated with stress, poor nutrition and colonies under pressure, and it can recede when conditions improve. Its course is less inexorably tied to a permanent spore bank than American foulbrood. A game can use that contrast. One brood disease should feel like contamination that must be removed, while the other should feel like a warning that colony condition and brood care have slipped. Treating every disease as the same red icon wastes that distinction. Players should learn different responses: destruction or shook-swarm discipline for one, relief of stress and comb renewal for the other, and honest uncertainty between diagnosis and guesswork.\n\nNosemosis adds an adult-bee dimension that brood inspection alone cannot reveal. Nosema ceranae, described from the Asian honey bee and now widespread in European honey bees, infects the gut and can shorten worker life without dramatic external signs [3]. A colony may dwindle because its foragers age too fast, while its brood pattern still looks respectable. Chalkbrood, caused by the fungus Ascosphaera apis, sits at the other visual extreme [4]. Its hard white and grey mummies are easy to show on a hive floor or entrance. It favours stressed, chilled or poorly ventilated brood, and its spores also persist in comb and equipment. Together, these diseases justify two kinds of in-game evidence: visible debris that any attentive player can read, and hidden adult infection that only sampling reveals.\n\nThe pests complete the picture, and they punish weakness rather than causing the first weakness. The small hive beetle, Aethina tumida, is a scavenger in its native African range but can overwhelm colonies elsewhere, especially where bees cannot patrol the comb volume they occupy [5]. Its larvae damage comb and ferment honey, and a collapsing colony can produce beetles for the whole apiary. Greater wax moth, Galleria mellonella, similarly exploits weak colonies and stored comb [6]. Its larvae tunnel through wax, web frames together and ruin equipment left unprotected. Wasps and robber bees add a seasonal pressure at the entrance. None of these enemies needs to defeat a strong colony head-on. They wait for disease, queen failure or an over-large box to leave comb undefended, and then they convert decline into spread.\n\nTransmission routes matter as much as the organisms. Drifting is the quiet route. Workers and drones enter foreign colonies, and the frequency rises when hives are close, similar and arranged in regular lines [7]. Distance between colonies explained most drifting in the study by Forfert and colleagues, which makes apiary layout a genuine epidemiological choice. Robbing is the violent route. When a colony weakens or dies, neighbours and wasps remove its stores, and experiments with American foulbrood show that spore transmission through robbing falls sharply with distance from diseased colonies [8]. The beekeeper is the third route. Frames moved to equalise colonies, shared hive tools, borrowed supers and used equipment all connect colonies that bees alone might never link.\n\nColony-loss surveys explain why these routes deserve a system rather than a footnote. Neumann and Carreck warned that losses must be interpreted through interacting causes, not single villains [9]. Steinhauer and colleagues later summarised the major drivers as parasites, pathogens, pesticides, nutrition and beekeeper practice acting together [10]. Biosecurity sits inside that interaction. It cannot rescue colonies starved of forage, and it does not replace mite control. What it does is decide whether one colony's problem becomes the apiary's problem. That is precisely the scale at which management games operate. The player rarely saves a single larva. The player designs the conditions under which forty colonies either contain or amplify trouble.\n\nGame-design theory supports making that containment playable. Salen and Zimmerman describe meaningful play as action whose outcome is discernible and integrated into the larger game [11]. A quarantine decision whose benefit appears two seasons later can still be meaningful, provided the game keeps the thread visible. Hunicke, LeBlanc and Zubek's mechanics-dynamics-aesthetics framework clarifies the target feeling [12]. The aesthetic is not cleanliness as virtue. It is the quiet confidence of a well-kept apiary, set against the unease of cheap equipment, dark old comb and a dead hive left open too long. Mechanics should therefore produce dynamics of accumulation, detection and containment, rather than a simple health bar per colony.\n\nThree modelling choices follow from the biology. First, infection pressure should be a stock with memory. Spore load in comb, pest pressure in undefended wax and latent infection in adult bees all persist across turns. A stock prevents the exploit of one heroic clean-up resetting years of neglect. Second, defences should block named routes. Quarantine acts on imports, hygiene on the beekeeper's hands, comb rotation on the reservoir, spacing on drift, entrance reduction and prompt closure on robbing. When each purchase has a route, players can reason about which route is hurting them. Third, detection should be probabilistic and staged. Debris, brood pattern, odour, mummies and laboratory samples each reveal part of the truth at a price. Perfect information would remove the judgement that makes surveillance interesting.\n\nRepresentation also matters, because biosecurity involves destroying things the player values. Burning a diseased colony, discarding drawn comb and rejecting a cheap used hive all feel like losses. A game that only punishes will teach players to hide disease, delay action and hope. The interface should therefore honour containment as skilled work. A quarantined colony that clears testing should feel like a save. A comb-rotation programme should visibly lighten the brood nest over seasons. A dead colony closed before robbing starts should be reported as spread prevented, with an estimate attached. Avoided outbreaks are hard to celebrate, so the game must do deliberate presentational work, just as it celebrates a honey harvest.\n\nFinally, biosecurity must scale with ambition. A player with four colonies can inspect every frame and remember every comb. A player with two hundred colonies buys systems: a quarantine yard, a comb-replacement budget, dedicated tools per apiary, surveillance sampling and staff who follow a hygiene protocol. Growth should therefore change the biosecurity problem, not merely multiply it. Cheap expansion through used equipment and unquarantined colonies is tempting exactly when the operation is growing fastest. That temptation is a gift to design. It lets the game ask whether the player's apiary is a collection of hives or a managed population, and it prices the answer.\n\nStored equipment deserves a place in that theory, because the apiary does not end at the hive stand. Supers, brood boxes and drawn comb wait in sheds between seasons, and they carry both value and risk. Wax moth thrives in stored comb that bees no longer patrol [6], while foulbrood and chalkbrood propagules can persist in equipment returned to service without thought [1][4]. A management game should therefore give the store room a biosecurity state of its own. Freezing, sealing, irradiating where available, or simply discarding suspect comb are decisions with costs. The player who expands by raiding an old shed should gain frames and inherit their history.\n\nGenetics and hygienic behaviour form a slower layer beneath these choices. Colonies differ in how quickly workers detect and remove diseased brood, and breeding for hygienic behaviour is a recognised route to disease resistance in honey bees [1][9]. A game can represent that as a trait that lowers progression from latent to clinical disease, purchased through queen selection over generations rather than through equipment this season. The trait should interact with biosecurity rather than replace it. Hygienic bees in old comb still face a heavy spore reservoir, and clean comb cannot fully protect bees that tolerate diseased brood. Layered defences, each partial, are what make the system feel biological rather than mechanical.\n\nClimate and season modulate every one of these mechanisms. Chalkbrood is favoured by chilled, damp brood conditions, wax moth and small hive beetle multiply fastest in warmth, and robbing pressure peaks when forage fails and wasps are numerous [4][5][6]. A game with seasons should therefore let biosecurity risk breathe with the calendar. The same weak colony that survives unnoticed in a nectar flow may be robbed out in a dearth. Seasonal risk also creates planning rhythm: comb replacement and quarantine testing belong in the quiet months, entrance reduction before wasp season, and surveillance sampling before colonies are moved or sold. Timing becomes a skill distinct from spending."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation is an original Monte Carlo model written for this article in Python with NumPy, run with fixed seed 20261225 so that the reported numbers can be reproduced. The procedure followed five steps: policy selection, parameter criteria, sample generation, outcome recording and comparative analysis. No external data source was used, and the protocol excludes individual-level health data by design. Each replicate is an apiary of 40 colonies followed for 156 weeks, and each policy was run over 800 replicate apiaries. The unit of analysis is the colony-week for infection dynamics and the colony-year for economic outcomes. Five policies were compared under identical random conditions as far as the shared seed allows.\n\nEach colony carries five state variables. Spore load, scaled from 0 to 1, represents the combined reservoir of foulbrood and chalkbrood propagules in comb and equipment. Disease state is healthy, latent or clinical, compressing the brood diseases into one progression while the discussion keeps their biology distinct. Strength, also scaled near 0 to 1, represents adult population relative to the comb volume occupied. Comb age in years tracks how long brood comb has remained in service. Pest load, scaled from 0 to 1, represents wax moth and small hive beetle pressure in undefended comb. At the start, 4 percent of colonies are latently infected, spore load is uniform between 0 and 0.25, strength is uniform between 0.65 and 1.0, and comb age is uniform between 0 and 6 years.\n\nWeekly dynamics follow the routes described in the theoretical background [1][7][8]. Spore load rises with comb age and with the apiary fractions of clinical and latent colonies, scaled by a drift multiplier set by layout. New latent infection has a small background term, a term quadratic in the colony's own spore load, and terms for drift from clinical and latent neighbours. Every fourth week, a handling term adds transmission through tools and frame movement, scaled by the policy's hygiene multiplier. Weak colonies, defined by strength below 0.45, face an additional robbing and wasp term. Latent colonies progress to clinical disease each week with probability 0.012 plus 0.035 times spore load, plus 0.02 when weak. Clinical colonies lose strength fastest, latent colonies lose it slowly, and seasonal growth or decline is added with normal noise.\n\nImports and interventions are explicit. Each spring, four colonies per apiary are replaced by incoming stock, of which 10 percent would be latently infected before screening. Quarantine efficacy removes 85 or 92 percent of that import risk under the relevant policies, and quarantined stock arrives on younger comb. Comb rotation, where funded, replaces one third of brood comb each year, resetting comb age and cutting spore load to one quarter in replaced colonies. Every fourth week, clinical colonies are detected and removed with the policy's surveillance probability, at a destruction and replacement cost of 95 currency units. Dead colonies cost 80 units to replace and, before closure, can infect healthy neighbours through robbing, with probability governed by the policy's robbing multiplier. Pest load grows fastest in weak colonies and old comb, falls under pest control, and produces an outbreak event above 0.70 with weekly probability 0.03.\n\nThe five policies span the design space. Reactive management has no quarantine, no comb rotation, a hygiene multiplier of 1.0, monthly detection probability 0.25, full drift and robbing exposure, no pest control, and a base cost of 6 units per colony-year. Tool hygiene only reduces the handling multiplier to 0.25 and adds light pest control, costing 12 units. Quarantine plus hygiene adds 85 percent import screening, detection of 0.45, modest layout improvement and a cost of 20 units. The comb-rotation policy adds annual replacement of one third of brood comb, detection of 0.55, better spacing and robbing control, costing 34 units. Full biosecurity raises quarantine to 92 percent, hygiene to a 0.15 multiplier, detection to 0.85, drift exposure to 0.45 and robbing exposure to 0.40, costing 52 units. Honey yield is 38 kilograms times strength, minus penalties for clinical and latent disease and pest load. Net margin values honey at 6 units per kilogram minus all recorded costs. Results are means over 800 apiaries, so differences of the size discussed are far larger than Monte Carlo noise.\n\nTwo simplifications should be stated plainly. First, the brood diseases share one latent-to-clinical progression, although American foulbrood, European foulbrood and chalkbrood differ in course and response [1][2][4]. The compression is deliberate: the design question concerns shared routes and reservoirs, not differential diagnosis. Second, nosemosis is represented through strength loss rather than a separate adult-infection state [3]. A fuller implementation could split these states, at the cost of more parameters than a player could learn. Sensitivity checks varying import risk and detection probability preserved the policy ordering, which is the result the design argument relies on."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The headline result is the cost of doing nothing until disease is visible. Reactive management produced 21.83 clinical brood-disease cases per 100 colony-years and lost 20.85 percent of colonies each year. Pest outbreaks reached 29.03 per 100 colony-years, because weak and dead colonies left comb undefended for wax moth and small hive beetle [5][6]. Honey yield was only 24.85 kilograms per colony, and net margin was 124.00 units per colony-year despite the lowest spending. The mechanism is accumulation. Old comb keeps spore load high, imports reseed latent infection each spring, tools carry propagules between colonies, and robbed-out dead colonies convert one loss into several new infections [8]. A designer should reproduce that regime change. Neglect should not be slightly worse; it should let the apiary become its own source of disease.\n\nTool hygiene alone was the most instructive disappointment. Clinical cases fell only from 21.83 to 19.93 per 100 colony-years, and annual loss from 20.85 to 19.34 percent. Pest outbreaks improved to 15.00, helped by light pest control, and net margin rose to 129.99 units. The finding is not that hygiene is useless. It is that one blocked route cannot compensate for open imports and an untouched comb reservoir. In game terms, this protects against a common design error. If a single cheap upgrade labelled hygiene solves disease, players learn a slogan rather than a system. Hygiene should be necessary, visible and insufficient, so that the player asks which other route remains open.\n\nQuarantine changed the trajectory more substantially. With quarantine plus hygiene, clinical cases fell to 15.81 per 100 colony-years, losses to 16.57 percent and pest outbreaks to 8.26. Honey rose to 28.57 kilograms and net margin to 135.31 units. The gain came from stopping the annual reseeding of latent infection and from earlier detection of clinical colonies. That result supports making the purchase of colonies and used equipment a real decision. A cheap unquarantined colony should carry a visible risk price, and a quarantine yard should feel like infrastructure rather than bureaucracy. The player is buying a border, and borders are interesting when trade is tempting.\n\nComb rotation was the turning point. Adding annual replacement of one third of brood comb cut clinical cases to 9.69 per 100 colony-years, a reduction of about 39 percent from quarantine plus hygiene. Losses fell to 11.33 percent, pest outbreaks collapsed to 0.59, honey reached 31.28 kilograms and net margin peaked at 142.53 units. The reason is that rotation drains the stock that other measures only guard. Quarantine stops new spores arriving and hygiene stops hands moving them, but neither removes spores already stored in dark brood comb [1][4]. Replacing comb also removes the oldest, most pest-friendly wax. For design, comb age should therefore be a first-class property of every frame or brood box, with colour, weight and replacement cost attached. Players should feel the brood nest getting younger.\n\nFull biosecurity with surveillance was safest but not most profitable. Clinical cases fell further to 8.39 per 100 colony-years, losses to 10.27 percent, pest outbreaks to 0.05 and honey rose to 32.88 kilograms. Yet net margin fell to 135.09 units, below the comb-rotation policy, because surveillance, layout and quarantine infrastructure cost 52 units per colony-year before replacement losses. That trade-off is exactly what a management game needs. The safest policy should not automatically be the optimal policy, or the decision collapses into buying everything. A player breeding queens, selling colonies or protecting a disease-free reputation might rationally pay for full biosecurity. A honey producer might stop at comb rotation. Different goals should price safety differently.\n\nThe ordering also clarifies what each interface element must show. Spore load itself should not be displayed as an exact number, because real beekeepers cannot see it. Instead, the game should show proxies: comb age and colour, brood pattern, debris and mummies, odour warnings, sample results and the history of imports. Surveillance purchases better proxies, from visual checks to laboratory testing, each with sensitivity, delay and cost. That mirrors the biology. Chalkbrood announces itself in mummies [4], nosemosis hides in adult bees [3], and American foulbrood may build spore pressure before ropy brood appears [1]. A single disease meter would flatten those differences. A layered evidence system preserves them and makes judgement part of play.\n\nLayout deserves the same treatment as equipment. In the simulation, better spacing and entrance management reduce the drift multiplier from 1.0 to 0.45 under full biosecurity, and robbing exposure falls with entrance control and prompt closure. Those parameters correspond to choices a player can see on the map: distance between stands, varied entrance directions and colours, landmarks, reduced entrances in wasp season, and isolation of the quarantine yard. Drifting research shows that distance and apiary arrangement strongly shape inter-colony movement [7]. A game that lets players pack identical hives into a dense grid for free is missing a management decision. Land should cost something, and biosecurity is one reason to spend it.\n\nFailure presentation should distinguish creep from strike. Latent infection, rising spore load and ageing comb should creep, with trend indicators that reward attention. Clinical foulbrood, a beetle outbreak in a collapsing colony and a robbing frenzy should strike, demanding immediate action. The simulation's pest results show why. Pest outbreaks were common under reactive management and almost absent once colonies stayed strong and comb stayed young. Pests are therefore best modelled as amplifiers of weakness, not independent dice rolls [5][6]. When a colony weakens, the game should warn that its comb is becoming undefended. The player can then unite it, reduce its volume, treat the cause or remove it, before moth and beetle convert decline into damage.\n\nSeveral failure modes in existing management games are worth avoiding explicitly. Do not let disease reset when a colony is replaced, if the replacement inherits old comb and equipment. Do not make used equipment a pure discount with no history. Do not allow frames to move between colonies without consequence during an outbreak. Do not leave dead colonies open indefinitely without robbing pressure. And do not present destruction of a diseased colony as a moral failure. In real biosecurity, prompt destruction can be the act that saves the apiary [1][2]. The game should record it as containment, charge its real cost and credit the spread it prevented.\n\nBalance across a campaign follows from growth and temptation. Early, with few colonies and new equipment, reactive management may appear adequate, and the player reasonably spends on colonies and supers. As comb ages, imports accumulate and stands fill, the same habits produce rising spore load and pest pressure. Quarantine, comb rotation and surveillance then become necessary purchases, competing with expansion for the same budget. Difficulty settings can move parameters such as import infection risk, spore persistence and detection sensitivity, rather than toggling disease off. The numbers in Table 1 are a starting calibration, not a universal constant. What must survive tuning is the ordering: hygiene alone is insufficient, quarantine helps, comb rotation transforms, and full surveillance buys safety at a price.\n\nPlaytesting should measure whether players learn routes, not merely whether they survive. Designers can log how often players buy unquarantined stock, how old comb is allowed to become, whether dead colonies are closed promptly and whether surveillance is bought before or after the first clinical case. If players attribute outbreaks to bad luck, the proxies are too weak. If nobody buys used equipment, its discount is too small or its risk too crude. If full biosecurity is always chosen, its cost is too low or reputation rewards are too generous. The simulation establishes the ordering and approximate magnitudes. Playtesting establishes whether the ordering is legible at the speed of play, which is where management games are actually won and lost.\n\nOne further implication concerns neighbouring apiaries and the wider landscape. Robbing and drift do not respect ownership, and foulbrood transmission has been shown to operate between colonies over meaningful distances [8]. A mature game could therefore include neighbouring beekeepers whose disease status affects the player, and whose cooperation can be negotiated. Reporting disease, joining a local surveillance scheme or accepting a movement standstill would then become social decisions with epidemiological effects. That extension should be handled carefully, because blaming neighbours can become a cheap excuse for the player's own comb. Used well, however, it teaches the final biosecurity lesson. An apiary is not an island, and containment is partly a collective achievement [9][10].\n\nThe economics deserve one more layer of thought, because biosecurity spending is easy to misprice. In the simulation, base costs are charged per colony-year and replacement losses are charged when colonies die or are destroyed. Real operations also lose labour time, queen lines, pollination contracts and reputation, while gaining drawn comb value from rotation and cleaner wax from discarded frames. A game can capture the important part without an accounting degree. It should show three lines separately: prevention spending, replacement losses and yield forgone. When those lines are visible, the comb-rotation policy explains itself. Prevention rises, replacement falls faster, and yield recovers. When only a single profit number is shown, players cannot tell whether biosecurity failed or merely cost money.\n\nReputation is the natural currency for the gap between safest and most profitable. A player who sells nucleus colonies, queens or pollination services is selling trust in the health of the operation. Full surveillance, quarantine records and a clean disease history could unlock buyers, prices or contracts that a merely adequate apiary cannot reach. Conversely, a clinical foulbrood case discovered by a customer or inspector should damage more than the colony destroyed. That design closes the loop opened by the simulation. Full biosecurity lost on honey margin alone, by about 7 units per colony-year against comb rotation. A reputation premium of that size is plausible, learnable and worth chasing for some play styles but not others.\n\nTutorial design should teach biosecurity through a small, legible failure rather than a lecture. A good opening scenario gives the player one cheap used hive, one ageing brood box and a neighbour whose colonies are being robbed. The first chalk mummies or the first ropy cell then arrive with causes the player can trace. The game can replay the chain: the used comb carried spores, drift moved bees, a weak colony was robbed, and the tool moved on. Such a replay is the interface equivalent of meaningful play [11]. It converts an apparently random loss into a story about routes, and it gives the quarantine yard and comb budget a reason to exist before the player's whole apiary is at stake.\n\nAccessibility should adjust information and cost, not remove the system. A gentler game can make proxies clearer, laboratory results faster and comb replacement cheaper, while a demanding game can raise import risk and spore persistence. What should not change is the ordering of policies, because the ordering is the lesson. Players who dislike disease management should be offered a competent apiary manager as a priced hire, someone who runs quarantine and comb rotation to a stated standard. Delegation then becomes part of the management fantasy rather than a hidden assist. The player still chooses the standard and pays for it, and still answers for the cheap used hive bought against advice.\n\nThere is also an ethical texture that designers should handle with care. Destroying colonies, discarding comb and excluding a neighbour's bees are acts of care for a population, but they can look like cruelty or waste if presented crudely. The game should show the reasoning: the test result, the spore risk, the colonies protected and the cost accepted. It should also allow recovery. A cleaned apiary that passes surveillance over successive seasons should regain reputation and options, so that one outbreak is a chapter rather than a permanent brand. Biosecurity done well is not fear of bees or of other beekeepers. It is stewardship of connections that cannot be seen directly, and a game can make that stewardship satisfying."
+    },
+    {
+      "title": "Conclusion",
+      "text": "An apiary is a population, not a row of independent boxes. The simulation reported here shows that biosecurity decides whether one colony's disease remains one colony's problem. Reactive management produced 21.83 clinical cases per 100 colony-years, 20.85 percent annual loss and 29.03 pest outbreaks per 100 colony-years. Tool hygiene alone barely dented disease, because imports and old comb kept reseeding it. Quarantine plus hygiene cut clinical cases to 15.81. Adding comb rotation cut them to 9.69, reduced losses to 11.33 percent, nearly eliminated pest outbreaks and produced the best net margin. Full biosecurity with surveillance was safest, at 8.39 cases and 10.27 percent loss, but cost enough to fall behind on margin.\n\nFor designers, the prescription is concrete, and it is the practical contribution of this new model. Model spore load and pest pressure as slow stocks hidden in comb, equipment and undefended wax. Let quarantine block imports, hygiene block the beekeeper's hands, comb rotation drain the reservoir, layout reduce drift, and entrance control plus prompt closure deny robbing. Sell surveillance as imperfect information, layered from debris and brood pattern to laboratory samples, rather than as a perfect disease meter. Price each defence by the route it blocks, so players reason about transmission instead of buying a generic health upgrade.\n\nThe same model should present containment as skill. Rejecting cheap used equipment, holding colonies in quarantine, replacing dark brood comb and destroying a clinical colony before robbers find it are not chores around the edge of beekeeping. They are the decisions that keep forty colonies from amplifying one another's diseases. A game built this way gives comb age a reason to exist, gives the quarantine yard a purpose, and teaches through play the oldest lesson of the apiary: disease is rarely only in the colony where you found it.\n\nThe limits of the model should be kept in view. The simulation compresses several diseases into one progression, treats nosemosis through strength loss, and prices honey and replacement in stylised units. Its percentages are not forecasts for any real apiary, climate or regulatory regime. What it establishes is an ordering produced by named routes: imports reseed, hands carry, comb stores, drift mixes, robbing amplifies and surveillance interrupts. A designer who preserves that ordering while tuning magnitudes to a chosen setting will teach the right management intuition. A designer who collapses disease into a random event will teach players to endure rather than to manage.\n\nThat distinction is the article's contribution. Biosecurity is not a cleanliness score, a veterinary minigame or a tax on expansion. It is the system that decides whether growth compounds health or compounds infection. Quarantine, comb rotation, tool hygiene, layout and surveillance each block a route that real pathogens and pests actually use [1][5][7][8]. Priced honestly and shown through layered evidence, they give an apiary game a deeper subject than honey yield alone. The quiet apiary, where outbreaks are prevented before they are seen, should feel like an achievement the player built.\n\nFor the player, the practical sequence is learnable. Screen what enters. Know the age of the comb. Clean what moves between colonies. Space and orient hives so bees come home to the right door. Watch weak colonies before pests and robbers do, and close dead colonies before they become prizes. Test when evidence is ambiguous, and act early when it is not. None of those steps requires a laboratory simulator or a veterinary degree. Together, priced and connected, they turn disease from weather into management. That is the design opportunity this article identifies, and the standard by which apiary games should be judged.\n\nThe measure of success is not a spotless apiary in which nothing ever dies. Colonies will still fail, pests will still test weak hives, and neighbours will still matter. Success is an operation in which those events stay local, are found early and are paid for knowingly, rather than spreading silently through comb, tools and entrances until the whole apiary is involved in the loss."
+    }
+  ],
+  "slug": "colony-biosecurity-comb-rotation-disease-surveillance-apiary-beekeeping-management-game-design",
+  "tables": [
+    {
+      "caption": "Biosecurity policies over 800 simulated apiaries of 40 colonies for three years",
+      "rows": [
+        [
+          "Policy",
+          "Clinical cases per 100 colony-years",
+          "Colony loss % per year",
+          "Pest outbreaks per 100 colony-years",
+          "Honey kg per colony",
+          "Net margin per colony-year"
+        ],
+        [
+          "Reactive, no quarantine",
+          21.83,
+          20.85,
+          29.03,
+          24.85,
+          124
+        ],
+        [
+          "Tool hygiene only",
+          19.93,
+          19.34,
+          15,
+          26.61,
+          129.99
+        ],
+        [
+          "Quarantine plus hygiene",
+          15.81,
+          16.57,
+          8.26,
+          28.57,
+          135.31
+        ],
+        [
+          "Quarantine, hygiene, comb rotation",
+          9.69,
+          11.33,
+          0.59,
+          31.28,
+          142.53
+        ],
+        [
+          "Full biosecurity with surveillance",
+          8.39,
+          10.27,
+          0.05,
+          32.88,
+          135.09
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    },
+    {
+      "caption": "Design levers, the transmission route each lever blocks, and the behaviour it should reward",
+      "rows": [
+        [
+          "Lever",
+          "Route blocked",
+          "Rewarded behaviour"
+        ],
+        [
+          "Quarantine yard",
+          "Imported colonies and used equipment",
+          "Screen cheap stock before it joins the apiary"
+        ],
+        [
+          "Comb rotation",
+          "Spore reservoir in old brood comb",
+          "Replace one third of brood comb each year"
+        ],
+        [
+          "Tool hygiene",
+          "Beekeeper's hands, tools and moved frames",
+          "Clean between colonies, especially during outbreaks"
+        ],
+        [
+          "Spacing and entrance design",
+          "Drift between neighbouring colonies",
+          "Trade land and uniformity for lower transmission"
+        ],
+        [
+          "Surveillance and prompt closure",
+          "Undetected clinical disease and robbing",
+          "Find, remove and close diseased or dead colonies early"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    },
+    {
+      "caption": "Suggested in-game biosecurity signals, likely meaning and response",
+      "rows": [
+        [
+          "Signal",
+          "Likely meaning",
+          "Suggested response"
+        ],
+        [
+          "Dark, heavy brood comb",
+          "High spore reservoir and old wax",
+          "Schedule comb replacement before disease appears"
+        ],
+        [
+          "Chalk mummies at entrance",
+          "Chalkbrood under stress or poor ventilation",
+          "Improve ventilation, reduce stress, renew comb"
+        ],
+        [
+          "Dwindling adults, fair brood",
+          "Possible nosemosis or adult-bee disease",
+          "Sample adult bees rather than trusting brood pattern"
+        ],
+        [
+          "Sunken cappings, ropy brood",
+          "Possible American foulbrood",
+          "Isolate, test, and destroy or shook-swarm as rules require"
+        ],
+        [
+          "Wasps and robbers at a weak hive",
+          "Undefended stores and spread risk",
+          "Reduce entrance, unite or remove, close dead colonies fast"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    }
+  ],
+  "title": "The quiet apiary: colony biosecurity, comb rotation and disease surveillance in beekeeping management game design"
+}

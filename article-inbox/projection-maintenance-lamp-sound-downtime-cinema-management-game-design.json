@@ -1,0 +1,299 @@
+{
+  "abstract": "Objective: This article examines how cinema management games should model projection and auditorium maintenance, where laser and lamp projectors, sound calibration, preventive servicing, failures during a screening, refunds and downtime interact across every auditorium. Method: An original Monte Carlo simulation with fixed seed 20261225 compared five maintenance policies over 2,000 cinema-years for an eight-screen site running about 13,140 shows annually: reactive lamp repair, monthly calendar servicing, usage-based lamp servicing with spares, laser projection with monitoring, and laser projection with a hot spare and dedicated technician. Results: Reactive lamp operation interrupted 44.6 shows per year, caused 28.4 hours of downtime and 29.3 thousand currency units of refunds, and cost 132.8 thousand in total once emergency work and lost concessions were counted. Monthly servicing halved interruptions to 23.7 but raised total cost to 140.5 thousand. Usage-based lamp servicing cut interruptions to 16.7 and downtime to 4.8 hours, yet cost 164.7 thousand. Monitored laser projection interrupted only 5.7 shows, with 1.4 downtime hours, for 132.1 thousand, while the hot-spare laser policy reached 4.4 interruptions at 182.2 thousand. Conclusion: Games should price downtime, refunds and reputation beside the service invoice, let lamp age and dust raise failure hazard gradually, and make monitoring, spares and laser conversion distinct purchases rather than a single reliability upgrade.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Projection and auditorium maintenance in cinema management games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the maintenance-policy simulation, analysed the five policies and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given.",
+    "ethics": "No human participants, animals or personal data were involved in this study.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Lamp hazard per show: p_lamp = 0.0012 + 0.000012 x max(0, lamp age days - 90)^1.15 + 0.0022 x dust^2 + 0.0015 if days since service exceeds 45.",
+    "Laser hazard per show: p_laser = 0.00045 + 0.0011 x dust^2 + 0.0006 if days since service exceeds 70, with no lamp-age term.",
+    "Sound hazard and monitoring: p_failure = (p_projector + 0.0007 x (0.4 + dust)) x monitoring multiplier, where the multiplier ranges from 1.00 reactive to 0.35 with hot spare and technician.",
+    "Dust dynamics: dust(t+1) = min(1, dust(t) + 0.008) per day, reset to 0.05 by preventive service and to 0.10 by repair after failure.",
+    "Downtime: minutes = lognormal(median about 30, sigma 0.7) x spares factor, from 1.00 reactive to 0.18 with hot spare; shows over 20 minutes count as dark shows.",
+    "Annual total cost = fixed policy charge + service visits + lamp replacements + emergency callouts + refunds + lost concessions, with refund fractions 0.08, 0.35 and 0.85 for downtime up to 8, 8 to 20 and over 20 minutes."
+  ],
+  "keywords": [
+    "cinema management games",
+    "projection maintenance",
+    "laser and lamp projectors",
+    "sound calibration",
+    "downtime and refunds"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T17:05:00Z",
+  "references": [
+    {
+      "authors": "Belton, J.",
+      "database": "oxford academic",
+      "source": "Screen",
+      "source_site": "academic.oup.com",
+      "title": "If film is dead, what is cinema?",
+      "url": "https://doi.org/10.1093/screen/hju037",
+      "year": 2014
+    },
+    {
+      "authors": "Verschaffelt, G.; Roelandt, S.; Meuret, Y.; et al.",
+      "database": "nature",
+      "source": "Scientific Reports",
+      "source_site": "nature.com",
+      "title": "Speckle disturbance limit in laser-based cinema projection systems",
+      "url": "https://doi.org/10.1038/srep14105",
+      "year": 2015
+    },
+    {
+      "authors": "Zhang, H.; Hu, Y.; Peng, S.; Liu, Y.",
+      "database": "mdpi",
+      "source": "Photonics",
+      "source_site": "mdpi.com",
+      "title": "Study on speckle noise reduction in laser projection displays",
+      "url": "https://doi.org/10.3390/photonics11040290",
+      "year": 2024
+    },
+    {
+      "authors": "Brennesholtz, M. S.; Stupp, E. H.",
+      "database": "wiley",
+      "source": "Projection Displays",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Projection Displays",
+      "url": "https://doi.org/10.1002/9780470515345",
+      "year": 2008
+    },
+    {
+      "authors": "Toole, F. E.",
+      "database": "aes",
+      "source": "Journal of the Audio Engineering Society",
+      "source_site": "aes.org",
+      "title": "The measurement and calibration of sound reproducing systems",
+      "url": "https://doi.org/10.17743/jaes.2015.0064",
+      "year": 2015
+    },
+    {
+      "authors": "Jardine, A. K. S.; Lin, D.; Banjevic, D.",
+      "database": "elsevier",
+      "source": "Mechanical Systems and Signal Processing",
+      "source_site": "sciencedirect.com",
+      "title": "A review on machinery diagnostics and prognostics implementing condition-based maintenance",
+      "url": "https://doi.org/10.1016/j.ymssp.2005.09.012",
+      "year": 2006
+    },
+    {
+      "authors": "Carvalho, T. P.; Soares, F. A. A. M. N.; Vita, R.; et al.",
+      "database": "elsevier",
+      "source": "Computers & Industrial Engineering",
+      "source_site": "sciencedirect.com",
+      "title": "A systematic literature review of machine learning methods applied to predictive maintenance",
+      "url": "https://doi.org/10.1016/j.cie.2019.106024",
+      "year": 2019
+    },
+    {
+      "authors": "Zonta, T.; da Costa, C. A.; da Rosa Righi, R.; et al.",
+      "database": "elsevier",
+      "source": "Computers & Industrial Engineering",
+      "source_site": "sciencedirect.com",
+      "title": "Predictive maintenance in the Industry 4.0: a systematic literature review",
+      "url": "https://doi.org/10.1016/j.cie.2020.106889",
+      "year": 2020
+    },
+    {
+      "authors": "Tsang, A. H. C.",
+      "database": "emerald",
+      "source": "Journal of Quality in Maintenance Engineering",
+      "source_site": "emerald.com",
+      "title": "Strategic dimensions of maintenance management",
+      "url": "https://doi.org/10.1108/13552510210420577",
+      "year": 2002
+    },
+    {
+      "authors": "Smith, A. K.; Bolton, R. N.; Wagner, J.",
+      "database": "sage",
+      "source": "Journal of Marketing Research",
+      "source_site": "journals.sagepub.com",
+      "title": "A model of customer satisfaction with service encounters involving failure and recovery",
+      "url": "https://doi.org/10.1177/002224379903600305",
+      "year": 1999
+    },
+    {
+      "authors": "Tax, S. S.; Brown, S. W.; Chandrashekaran, M.",
+      "database": "sage",
+      "source": "Journal of Marketing",
+      "source_site": "journals.sagepub.com",
+      "title": "Customer evaluations of service complaint experiences: implications for relationship marketing",
+      "url": "https://doi.org/10.1177/002224299806200505",
+      "year": 1998
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "routledge.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://doi.org/10.1201/9780429275217",
+      "year": 2019
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A cinema management game usually begins with a lobby, a poster wall and a choice of films for the coming week. The player sets ticket prices, schedules showtimes, hires ushers and watches audiences file into darkened rooms. Projection, in that familiar loop, is often a binary switch: the film either plays or it does not. Real exhibition is less forgiving. A xenon lamp dims and flickers as its hours accumulate, dust chokes filters and optics, a server or media block refuses a playlist, an amplifier channel drops, and a surround speaker that was merely quiet last month becomes silent during the loudest scene of the year. None of these faults respects the schedule. Each one arrives in front of a seated audience that has paid for an uninterrupted illusion [1].\n\nThe contribution of this article is a new model, and it argues that projection and auditorium maintenance should be a first-class system in cinema management games, modelled as accumulating wear rather than as random breakdown cards. Lamp age, filter dust, thermal stress, sound-chain condition and calibration drift are stocks that rise with use and fall only when somebody services them. The manager's decision is therefore a wager about timing. Servicing early spends money and booth hours to protect future shows, while deferring service saves cash this month and quietly raises the probability that a Saturday evening screening stops in front of a full house. That delayed, probabilistic trade-off is exactly the kind of decision management games are built to teach.\n\nThe stakes are asymmetric, which is what makes the system interesting. A preventive visit is a modest, predictable invoice. A failure during a screening is a compound loss: the show stops, staff improvise in the dark, some patrons accept a restart, others demand refunds, concession sales attached to that audience evaporate, and the story leaves the building with the audience. Two cinemas can spend the same annual sum on maintenance and deliver very different evenings, depending on whether the money bought planned work in empty hours or emergency work in front of customers. A game that charges only for repairs, and never for the interrupted show itself, will teach players to run equipment into the ground, because deferral will always look cheaper on the ledger it presents.\n\nTechnology choice sharpens the wager. Lamp-based projection carries a consumable heart: brightness falls, colour shifts, striking the lamp becomes less certain, and replacement is a recurring, foreseeable cost that can be scheduled or gambled on. Laser projection removes the lamp cycle and holds brightness far longer, but it does not abolish maintenance. Optics still gather dust, cooling still matters, sound chains still drift and fail, servers still need attention, and the capital or lease cost of conversion must be recovered from avoided lamps, avoided failures and better presentation. The design question is not which technology wins in a brochure. It is how a game prices reliability so that conversion, monitoring, spares and technician time each solve a recognisably different problem.\n\nTo ground the discussion, this article reports an original Monte Carlo simulation of five maintenance policies for an eight-screen cinema over 2,000 simulated years. The model is deliberately stylised rather than a claim about any real exhibitor, but its parameters are stated in full so the comparison can be reproduced and challenged. It asks a design question with numbers attached: how many interrupted shows does each policy buy away, what does the protection cost once refunds and lost concessions are counted, and where does extra resilience stop paying for itself? The answer, developed below, is that reactive repair is a false economy, calendar servicing alone is an inefficient middle, and monitored laser projection matches the reactive total cost while interrupting roughly one eighth as many shows.\n\nThe historical booth explains why this system feels invisible today. A skilled projectionist once threaded reels, watched focus, listened for trouble and changed over without a visible seam. Automation absorbed much of that craft into playlists, cues and remote monitoring. The work did not disappear. It moved into service visits, calibration sessions and alarm dashboards that players rarely see. A management game can restore that hidden labour to view. It can make the booth a department with its own calendar, budget and pride. It can also show what happens when nobody owns that department. Screens do not stay bright by themselves. Sound does not stay calibrated by goodwill. Reliability is produced, week after week, by decisions the player either makes or postpones.\n\nThat is why the booth deserves the same design care as the box office. Ticket pricing decides who comes. Programming decides what they see. Maintenance decides whether the evening survives contact with reality. A game that models only the first two decisions is half a cinema. Adding the third turns scheduling into stewardship. It gives every quiet Tuesday a purpose. It makes the loudest Saturday a test the player prepared for, or did not."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Exhibition technology gives game designers a usable set of physical facts. Digital cinema replaced the projectionist's craft of threading, focusing and changeovers with servers, playlists and automated cues, but it did not replace wear. Belton's account of the digital transition stresses that cinema became a file-based, standards-driven system whose reliability depends on an invisible technical chain [1]. That chain has many links: ingest and storage, the media block and its keys, the projector's light source and optics, masking and lens, the sound processor, amplifiers and loudspeakers, and the room itself. A game does not need to simulate every link. It needs enough links that failures have causes the player can inspect, because a fault with a visible cause is a management problem, while a fault without one is merely weather.\n\nThe light source is the clearest stock to model. A xenon lamp loses output over its life, so holding screen brightness means driving it harder, which hastens the decline it compensates for. Lamp hours therefore belong on the auditorium screen beside the film title, with brightness and flicker risk attached. Laser sources change the shape of the problem rather than deleting it. Verschaffelt and colleagues showed that laser cinema projection must manage speckle, the granular interference pattern that coherent light creates on a rough screen [2]. Zhang and colleagues likewise treat speckle contrast as a measurable quality variable that design choices can reduce [3]. For a game, the lesson is that laser conversion trades a consumable with a familiar decline curve for a stable source with its own quality parameters, capital cost and calibration needs.\n\nProjection optics and the booth environment supply the second stock: contamination and heat. Brennesholtz and Stupp's treatment of projection displays makes clear that brightness, contrast and uniformity are system outcomes, not projector specifications alone [4]. Dust on filters restricts airflow, raises internal temperatures and stresses electronics, while dust on optics and port glass scatters light into dark scenes and washes out contrast. These effects are gradual, observable and reversible by cleaning, which makes them ideal game variables. A filter that visibly loads with dust over weeks gives the player a decision with a forecast attached. The same logic applies to calibration drift. Colour, focus, geometry and masking wander slowly, so presentation quality can decay below the standard the audience paid for long before anything technically breaks.\n\nSound deserves equal standing, because audiences forgive a dim image sooner than unintelligible dialogue. Toole's work on measuring and calibrating sound reproducing systems emphasises that cinema calibration is a room-and-loudspeaker problem, not a volume knob [5]. A sound chain has its own failure modes: a processor that loses a channel, an amplifier that overheats, a driver that rubs or dies, a subwoofer that rattles its mounting loose. Calibration checks with test signals can find a dead surround or a drifting level before patrons do, but only if somebody runs them and only if the game reports the result as information rather than as a pass stamp. Modelling sound as one condition value per auditorium, with channel-level faults as events, captures the managerial essence without turning the booth into an oscilloscope.\n\nMaintenance theory supplies the policy vocabulary. Jardine, Lin and Banjevic review condition-based maintenance, in which monitoring detects deterioration early enough to plan intervention before functional failure [6]. Carvalho and colleagues survey machine-learning methods for predictive maintenance and note that prediction only creates value when it changes a decision in time [7]. Zonta and colleagues similarly frame predictive maintenance as an organisational capability, combining sensing, analysis and the capacity to act [8]. Tsang's strategic view of maintenance management warns against judging maintenance by its own budget line, because its purpose is to protect the performance of the whole operation [9]. Translated into game terms, these ideas separate four purchases that are often blurred together: inspection that reveals condition, preventive work that resets wear, spares that shorten repair, and staffing that makes response immediate.\n\nThe audience side of a failure is governed by service-recovery research. Smith, Bolton and Wagner model how customers judge encounters involving failure and recovery, showing that the response shapes satisfaction beyond the failure itself [10]. Tax, Brown and Chandrashekaran find that complaint handling is judged on fairness, speed and the effort required of the customer [11]. A stopped screening is a unusually pure service failure: everyone experiences it together, the cause is visible, and the recovery, restart, move, refund or voucher, happens in public. Games should therefore price an interruption as more than a refund line. The same twenty minutes of downtime costs little at a Tuesday matinee and a great deal at a sold-out premiere, and a prompt, generous recovery should protect reputation better than a grudging one. Downtime duration, audience size and recovery quality belong inside the failure cost, not in a footnote.\n\nGame-design theory explains why this system belongs in play rather than in a tooltip. Schell's lenses of consequence and of the player as decision-maker point to decisions whose delayed effects the player can attribute to earlier choices [12]. A lamp-age gauge that the player watched climb into the red, followed by a failure during the weekend peak, is attributable in exactly that sense. The aesthetic to aim for is the quiet pride of a well-run booth: every screen bright, every channel alive, and a service calendar that never quite becomes an emergency. That pride needs contrast. The player must be able to defer, to gamble on one more week from an old lamp, and occasionally to win the gamble, or the maintenance screen becomes a tax form. Risk that sometimes pays is what makes prudence a choice instead of a chore.\n\nThree modelling choices follow from the literature. First, wear should accumulate as stocks with memory, lamp hours, dust load, days since service and sound condition, rather than resetting each morning. Second, failure hazard should rise non-linearly as those stocks worsen, so that the last portion of a lamp's life or the last weeks before a service are visibly more dangerous than the first. Third, the cost of failure should be counted where it lands: refunds, lost concessions, emergency callout premiums and reputation, beside the planned invoices. A model with those three properties produces the ordering this article tests, in which the cheapest invoice total and the cheapest year are different things.\n\nReliability engineering adds a warning about timing. Newly serviced equipment can fail early if a part was seated badly or a setting was left wrong. Long-serving equipment fails late as materials age and tolerances drift. Between those regions lies the stable middle that good maintenance tries to prolong. Games can use that shape without teaching the vocabulary. A service visit should mostly reset wear, yet carry a small chance of a teething fault. That risk rewards servicing before the weekend, not during it. It also rewards testing after work. A short test screening, a channel check and a brightness reading become meaningful actions. They cost booth time. They buy information. Condition-based maintenance depends on exactly that exchange [6][7].\n\nThe auditorium itself is part of the machine. Seats break, aisle lights fail, curtains snag and masking sticks halfway. Heating and cooling decide whether patrons blame the film or the room. Hearing loops, caption devices and audio-description headsets carry their own batteries and faults. Accessibility failures rarely stop a show. They quietly exclude the patrons who needed that equipment. A thoughtful game should count that exclusion as a service failure too. It need not model every seat bolt. It should model the room systems that audiences notice together. Light leaks, dead aisle lights and a stuck curtain all break the same illusion as a dim lamp. Maintenance, in other words, protects darkness as much as brightness."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation is an original Monte Carlo model written for this article in Python, run with fixed seed 20261225 so that the reported numbers can be reproduced. The procedure followed five steps: policy selection, parameter criteria, sample generation, outcome recording and comparative analysis. No external dataset was used, and the protocol excludes individual-level audience data by design [6][7] from the parameters stated here. It models one eight-screen cinema for 365 days, repeated for 2,000 cinema-years under each of five maintenance policies. Each screen runs four or five shows per day with equal probability, averaging 4.5 shows daily and about 13,140 shows per cinema-year. The unit of analysis is the screen-day, and every policy faces the same demand pattern so that differences come from maintenance rather than from programming.\n\nEach screen carries three state variables. Days since service counts time since the last preventive visit or repair. Lamp age counts days since the lamp was fitted, for lamp policies, and is irrelevant for laser policies. Dust load rises by 0.008 per day from its post-service floor towards a ceiling of one, representing filter and optics contamination. Preventive service resets days since service and returns dust to 0.05, while a repair after failure resets service age and returns dust to 0.10. Lamp replacement, scheduled at the policy's lamp interval or triggered after some failures, resets lamp age. These stocks are the game's visible gauges, and the hazard function below is what makes watching them worthwhile.\n\nFailure hazard is computed per show. For a lamp projector, the base probability is 0.0012 plus 0.000012 times the excess of lamp age over ninety days raised to the power 1.15, plus 0.0022 times dust squared, plus 0.0015 when service age exceeds forty-five days. For a laser projector, the base is 0.00045 plus 0.0011 times dust squared, plus 0.0006 when service age exceeds seventy days. Both then add a sound-chain term of 0.0007 times the sum of 0.4 and dust, covering processor, amplifier and loudspeaker faults. A monitoring multiplier scales the total: 1.00 for reactive operation, 0.85 for calendar servicing, 0.65 for usage-based lamp servicing with spares, 0.45 for monitored laser and 0.35 for the hot-spare laser policy. Monitoring here represents condition checks, remote alerts and calibration tests that catch faults before the show [6][8].\n\nWhen a show is interrupted, downtime in minutes is drawn from a lognormal distribution with median about thirty minutes, scaled by a spares-and-staffing factor: 1.00 reactive, 0.85 calendar, 0.45 usage-based with spares, 0.40 monitored laser and 0.18 with a hot spare and dedicated technician. Audience size is drawn around a mean of eighty-five patrons, bounded between fifteen and one hundred eighty. Refund behaviour depends on downtime: interruptions over twenty minutes refund 85 percent of the eleven-unit ticket and count as dark shows, interruptions of eight to twenty minutes refund 35 percent, and shorter interruptions refund 8 percent. Lost concession margin is charged at 4.5 units per patron scaled by the same refund fraction. Emergency callout cost is drawn uniformly between 0.4 and 1.6 thousand units per failure, and lamp failures carry a 35 percent chance of forcing immediate lamp replacement.\n\nAnnual maintenance cost combines a fixed policy charge, service visits, lamp replacements and emergency callouts. Fixed charges, in thousand currency units, are 18 for reactive operation, 42 for calendar servicing, 68 for usage-based lamp servicing with spares, 95 for monitored laser including conversion amortisation and monitoring, and 148 for the hot-spare laser policy including the dedicated technician. A preventive visit costs 0.35 thousand per screen for lamp policies and 0.45 thousand for laser policies, reflecting calibration work. A replacement lamp costs 1.2 thousand. The five policies are: reactive lamp repair with lamp replacement at 180 days; monthly calendar servicing every thirty days; usage-based servicing every twenty-one days with spares and lamp replacement at 165 days; laser projection serviced every forty-five days with monitoring; and the same laser policy plus hot spare and technician. Results are means over the 2,000 cinema-years.\n\nThree checks kept the model honest. First, show volume was held constant across policies. No policy could win by quietly cancelling screenings. Second, every failure was charged where it landed. Refunds, concessions, callouts and parts all entered the same annual total. Third, fixed charges included conversion amortisation for laser policies. Laser projection could not win by treating new projectors as free. The model excludes film rental, staffing outside the technician policy and long-run reputation dynamics. Those exclusions are deliberate. They isolate the maintenance decision from programming and marketing effects. They also mean the totals compare policies, not whole-cinema profit. A designer adding reputation should expect reactive operation to look worse. Repeated dark shows would compound beyond the refund line reported here [10][11]."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The headline result is that the cheapest way to run the booth is not the cheapest year. Reactive lamp operation, fixing things only when they break, interrupted 44.6 shows annually, about 0.340 percent of all shows, with 28.4 hours of downtime and 32.0 dark shows that ran past twenty minutes. Refunds reached 29.3 thousand currency units and lost concessions a further 12.0 thousand, on top of 91.6 thousand of maintenance dominated by emergency callouts and forced lamp changes. The total, 132.8 thousand, was barely above the best policy and far above what its modest fixed charge of 18 thousand suggests. That gap between the visible contract and the true year is the single most important behaviour for a designer to reproduce. Deferral must look cheap on the invoice screen and expensive in the annual account, because learning to see the second number is the management skill being taught.\n\nMonthly calendar servicing shows why simply spending more is not the answer. Servicing every screen every thirty days cut interruptions to 23.7 and downtime to 12.8 hours, roughly halving the audience-facing damage, and refunds fell to 14.6 thousand. Yet total cost rose to 140.5 thousand, the second highest of the five policies, because calendar visits were bought for every screen on schedule whether its condition needed them or not, while lamp age still climbed towards its 180-day replacement between visits. In game terms, this is the policy a well-meaning player chooses first: regular, defensible and wasteful. A good design lets that player discover that the timing and targeting of work matter more than its volume, which is precisely the distinction condition-based maintenance research draws [6][9].\n\nUsage-based lamp servicing with spares pushed the same logic further and exposed its limit. Servicing every twenty-one days, replacing lamps at 165 days and holding spares cut interruptions to 16.7, downtime to 4.8 hours and dark shows to 4.8, with mean downtime per failure falling to about seventeen minutes because the part and the person were already on site. Refunds dropped to 6.7 thousand. But maintenance itself climbed to 155.2 thousand and the total reached 164.7 thousand, well above reactive operation. Squeezing a lamp fleet this hard buys reliability at a price the box office cannot justify at this scale. The design lesson is that preventive intensity needs diminishing returns with a visible knee, so that players can find the efficient frontier instead of assuming that more servicing is always better.\n\nMonitored laser projection changed the shape of the trade-off rather than merely moving along it. With no lamp cycle, forty-five-day servicing and condition monitoring, interruptions fell to 5.7 per year, 0.043 percent of shows, downtime to 1.4 hours and dark shows to 1.3. Refunds were 2.1 thousand and maintenance, including conversion amortisation inside the 95 thousand fixed charge, was 129.1 thousand. The total, 132.1 thousand, was the lowest of the five policies, marginally below reactive operation, while delivering roughly one eighth as many interrupted shows. That combination, equal money and a different class of evening, is what a technology conversion should feel like in a management game. It should not be a simple upgrade that dominates on every line, nor a prestige purchase that never pays. It should retire one failure mode, the lamp, while leaving dust, sound and calibration for the player to keep managing [2][4].\n\nThe hot-spare laser policy marks the ceiling and its price. Adding a spare projector path and a dedicated technician cut interruptions only from 5.7 to 4.4, because monitoring had already removed most preventable faults, but downtime per failure collapsed to about seven minutes and dark shows nearly vanished at 0.1 per year. Total cost jumped to 182.2 thousand, fifty thousand above monitored laser alone. For an eight-screen site selling ordinary tickets, that insurance is overpriced. For a premium house selling opening-weekend certainty, or a larger multiplex spreading the technician across more screens, the same purchase could be rational. Games should therefore scale the value of redundancy with audience size, ticket price and screen count, rather than fixing it as good or bad in the abstract. Redundancy is a bet on the cost of the worst evening, and the game must let players price that evening honestly.\n\nTranslating these findings into systems, each auditorium needs a small set of legible gauges. Lamp hours with a brightness estimate, dust or filter load, days since service, sound condition by channel group and a calibration status would cover the stocks in this model. The gauges should show bands and trends rather than false precision, with the hazard consequence stated in plain language: this lamp is in the age range where failures cluster. A service calendar that can be dragged against the film schedule turns maintenance into programming, because the cheapest hour to service a screen is the hour nobody wants to watch a film in it. That scheduling tension, protect the weekend peak by working in the Tuesday trough, is a genuinely cinematic management decision that generic factory-maintenance systems do not offer.\n\nFailure presentation matters as much as failure probability. When a show stops, the player should choose the recovery: restart and continue, move the audience to another screen, refund in full, or offer vouchers and concessions. Service-recovery research suggests that speed, fairness and low customer effort protect satisfaction [10][11], so those choices should trade cash against reputation in the open. A restart that succeeds in six minutes with a complimentary drink is a story about competence. A forty-minute silence followed by a grudging partial refund is a story about contempt. The simulation's refund fractions, 8, 35 and 85 percent by downtime band, are a starting calibration for that choice architecture. What must survive tuning is the ordering: minutes matter, audience size multiplies, and generous recovery is cheaper than the reputation it saves.\n\nSeveral failure modes in existing management games are worth avoiding explicitly. Do not make breakdowns purely random events disconnected from condition, or players will resent luck instead of managing wear. Do not let a single service visit reset every stock to perfection, or the calendar collapses into one repeated button. Do not charge for maintenance while making downtime free, or deferral will always win. Do not make laser conversion delete the maintenance screen, because dust, sound, servers and calibration remain, and deleting them removes a whole department of play. And do not hide the true annual cost: the accounts screen should show planned maintenance, emergency work, refunds and lost concessions as separate lines that sum to the number the player is actually managing [9].\n\nBalance across a campaign follows from growth. A two-screen starter cinema can survive reactive repair, because failures are rare in absolute terms and the owner is the technician. As screens, showtimes and ticket prices rise, the same hazard rate produces more interrupted evenings in front of larger audiences, and monitoring, spares and eventually laser conversion become the necessary purchases. That arc teaches the system in the order real exhibitors learn it. Difficulty settings can move the parameters, lamp life, dust accumulation, monitoring effectiveness, refund generosity, rather than toggling the system off. Playtesting should log how long players defer service, whether they can explain a failure from the gauges they saw beforehand, and whether the annual account changes their policy. If players attribute every stoppage to bad luck, feedback is too weak; if nobody ever gambles on an old lamp, the gamble is priced too harshly [12].\n\nThe booth interface should make condition readable at a glance. Eight auditorium cards can carry lamp or laser status, dust, service age and sound health. Colour bands help, but words help more. Show-ready, watch, at risk and failure-prone are decisions, not decorations. Each card should name the next sensible action and its cost. Book service, replace lamp, run calibration and order spares belong one click from the warning. A forecast strip can project hazard across the coming fortnight. It should mark the weekend peak in the same view. Players then see the collision before it happens. That collision, rising hazard meeting peak audience, is the drama this system exists to create.\n\nStaffing turns maintenance from a purchase into an organisation. A lone manager with a phone number is the reactive policy in human form. A visiting engineer on contract is calendar servicing. A trained in-house projectionist changes response time and test discipline. That person can catch a dead surround during morning checks. They can also become a single point of failure during holidays. Games should model skill, availability and fatigue for booth staff. They should also let players train ushers in basic checks. Distributed competence is cheaper than one hero. It is also more fragile in interesting ways. The hot-spare policy in this simulation bundles person and parts together. Separating them would let players discover which half they actually need.\n\nChains and larger sites change the arithmetic again. A spare projector shared across twelve screens costs less per screen than one held by eight. A regional engineer can serve several sites on one route. Monitoring dashboards gain value when one analyst watches forty auditoriums. The simulation's hot spare looks wasteful at eight screens for this reason. Scale spreads fixed resilience costs across more shows. Games with expansion should therefore revisit maintenance economics at each new site. The policy that was extravagant for the starter cinema becomes prudent for the flagship. That progression gives growth a technical dimension. Bigger is not only more screens. Bigger is a different reliability strategy becoming affordable.\n\nPremium formats raise the stakes inside a single room. Large-format screens need more light, so lamp decline shows sooner. Immersive sound adds channels, amplifiers and calibration points. Three-dimensional presentation throws away brightness that ageing lamps cannot spare. Each premium ticket also raises the refund and reputation cost of stopping. A designer can capture this with format multipliers on hazard exposure and failure cost. The premium auditorium then deserves earlier service and better spares. Players will feel that priority naturally. They will protect the room whose failure hurts most. That instinct is sound management, and the game should reward it rather than flatten every screen into identical risk.\n\nAccessibility equipment deserves the same seriousness. Caption devices with flat batteries fail one patron at a time. Audio-description headsets that crackle rarely trigger a refund queue. Hearing loops that hum are reported late, if at all. Because these failures are quiet, games tend to omit them. Omitting them teaches that only loud failures count. A better model gives access systems their own condition checks. Morning routines can test loops, charge devices and log faults. The cost is small. The reputational and ethical return is large. Players who maintain access equipment should see loyal audiences grow. That is a rare chance for maintenance to create demand, not merely protect it.\n\nEvents can stress the system in memorable ways. A festival weekend compresses changeovers and removes service windows. A premiere fills the premium room with critics and sponsors. A heatwave loads cooling systems across every auditorium at once. A power dip tests servers, amplifiers and restart procedures together. These events should interact with condition, not replace it. A well-maintained cinema rides out the heatwave. A neglected one discovers every weak filter on the same evening. That interaction keeps preparation meaningful. It also stops events feeling like random punishment. The player who serviced early earns a quieter crisis. Few rewards in management games feel better than a disaster that does not happen."
+    },
+    {
+      "title": "Conclusion",
+      "text": "A cinema sells an uninterrupted two hours in the dark, and maintenance is what makes that promise credible. The simulation reported here shows that the promise has a measurable price structure. Reactive lamp repair interrupted 44.6 shows a year and cost 132.8 thousand currency units once refunds, lost concessions and emergency work were counted. Monthly calendar servicing halved the damage but cost more in total, at 140.5 thousand. Intensive usage-based lamp servicing reached 16.7 interruptions at 164.7 thousand, past the point of economic sense for this site. Monitored laser projection interrupted 5.7 shows for 132.1 thousand, matching the reactive total while transforming the audience's evening, and a hot spare with dedicated technician bought near-perfect continuity at 182.2 thousand, insurance this cinema did not need.\n\nFor designers, the prescription is concrete. Model lamp age, dust, service age and sound condition as accumulating stocks with non-linear failure hazard. Separate the purchases that inspect, prevent, shorten repair and guarantee continuity, because each solves a different problem. Price downtime where it lands, in refunds, concessions and reputation, scaled by audience and minutes, and let players choose the recovery in public. Keep laser conversion honest: it retires the lamp cycle, not the booth. Present condition in bands with trends, put the service calendar against the film schedule, and show the true annual account in lines the player can act on. A game built this way gives the projection booth a reason to exist, gives capital spending a reliability story, and teaches the oldest lesson of exhibition: the audience never sees good maintenance, but it always sees its absence.\n\nThe practical checklist is short enough to implement. Give every auditorium lamp or laser status, dust load, service age and sound condition. Let hazard rise non-linearly as those stocks worsen. Charge failures by minutes, audience and recovery quality. Sell inspection, prevention, spares, conversion and redundancy as separate tools. Show planned work, emergency work, refunds and lost concessions in one annual account. Put the service calendar beside the film schedule. None of this requires simulating every bolt in the booth. It requires respecting the causal chain audiences already understand. Neglect accumulates quietly. Failure arrives publicly. Recovery is judged immediately.\n\nFuture work should test this model against play and against exhibition practice. Playtesting can measure whether gauges change decisions or merely decorate screens. Interviews with projectionists and service engineers can challenge the hazard shapes used here. Real service logs, where exhibitors share them, could calibrate lamp life and callout costs. Reputation dynamics deserve a model of their own. So do energy use, since laser conversion and cooling loads interact. Accessibility reliability needs data that refund queues never capture. Each extension should preserve the ordering found here. Deferral must remain tempting. Prevention must remain finite. Continuity must remain purchasable at a price.\n\nCinema management games already celebrate the visible parts of exhibition. Posters change, queues form, popcorn sells and opening weekends thrill. The booth offers a quieter satisfaction. It is the satisfaction of a promise kept two hours at a time. Maintenance systems let players earn that satisfaction deliberately. They also let players gamble it away for one more week of savings. That gamble, priced honestly, is a fine game. It is also, as any projectionist could testify, the real job.\n\nDesigners should also decide what excellence looks like before failure forces the lesson. A cinema that runs a full season without a dark show has achieved something. The game can recognise that achievement in its own currency. Distributors may offer better terms to reliable houses. Staff may take pride in a clean service record. Audiences may choose the venue whose shows simply start, bright and clear, every time. Recognition matters because maintenance otherwise reads as pure cost. Players minimise costs they cannot connect to pride. They invest in systems that visibly build reputation. A reliability record, displayed beside box-office charts, closes that loop. It turns the absence of failure into an asset. It also gives the careful player a trophy no single blockbuster can match. The dark screen that never happens is, in the end, the product."
+    }
+  ],
+  "slug": "projection-maintenance-lamp-sound-downtime-cinema-management-game-design",
+  "tables": [
+    {
+      "caption": "Maintenance policies over 2,000 simulated cinema-years, eight screens and about 13,140 shows per year",
+      "rows": [
+        [
+          "Policy",
+          "Interrupted shows/year",
+          "Downtime hours/year",
+          "Refunds (thousand)",
+          "Maintenance (thousand)",
+          "Total cost (thousand)"
+        ],
+        [
+          "Reactive lamp repair",
+          44.6,
+          28.4,
+          29.3,
+          91.6,
+          132.8
+        ],
+        [
+          "Monthly calendar servicing, lamp",
+          23.7,
+          12.8,
+          14.6,
+          120,
+          140.5
+        ],
+        [
+          "Usage-based servicing + spares, lamp",
+          16.7,
+          4.8,
+          6.7,
+          155.2,
+          164.7
+        ],
+        [
+          "Laser + monitoring",
+          5.7,
+          1.4,
+          2.1,
+          129.1,
+          132.1
+        ],
+        [
+          "Laser + hot spare and technician",
+          4.4,
+          0.5,
+          0.7,
+          181.2,
+          182.2
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    },
+    {
+      "caption": "Design levers, the model term each lever changes, and the behaviour it should reward",
+      "rows": [
+        [
+          "Lever",
+          "Model term",
+          "Rewarded behaviour"
+        ],
+        [
+          "Preventive service visit",
+          "Dust load and days since service",
+          "Work in empty hours before hazard climbs"
+        ],
+        [
+          "Condition monitoring",
+          "Failure hazard multiplier",
+          "Inspect and calibrate to catch faults pre-show"
+        ],
+        [
+          "Spare lamps and parts",
+          "Downtime spares factor",
+          "Shorten repair when failure still happens"
+        ],
+        [
+          "Laser conversion",
+          "Lamp-age hazard term removed",
+          "Trade capital for a retired failure mode"
+        ],
+        [
+          "Hot spare and technician",
+          "Downtime and hazard multipliers",
+          "Buy continuity where the worst evening is costly"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    },
+    {
+      "caption": "Suggested in-game condition bands, signals and responses for each auditorium",
+      "rows": [
+        [
+          "Condition band",
+          "Signal",
+          "Suggested response"
+        ],
+        [
+          "Show-ready",
+          "Lamp young, dust low, sound calibrated",
+          "Normal programming; bank the quiet weeks"
+        ],
+        [
+          "Watch",
+          "Lamp past ninety days or dust rising",
+          "Book service into a low-demand slot"
+        ],
+        [
+          "At risk",
+          "Service overdue, channel faults logged",
+          "Service before the weekend peak, hold spares ready"
+        ],
+        [
+          "Failure-prone",
+          "Old lamp, loaded filters, drifted calibration",
+          "Replace or convert; the next stoppage is a scheduling choice"
+        ],
+        [
+          "Dark show",
+          "Interruption over twenty minutes",
+          "Recover generously and count refunds in the annual account"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    }
+  ],
+  "title": "The dark screen: projection and auditorium maintenance, lamp and sound downtime in cinema management game design"
+}

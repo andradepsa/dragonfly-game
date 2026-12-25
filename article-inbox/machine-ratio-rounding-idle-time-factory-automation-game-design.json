@@ -1,0 +1,285 @@
+{
+  "abstract": "Objective: This article examines machine ratio rounding in factory automation game design, asking how integer machine counts turn exact production ratios into idle time, visible bottlenecks and buffer behaviour. Method: An illustrative three-stage chain uses craft times of 3.2, 5 and 8 seconds, then compares buildable layouts of 1:2:3, 2:3:5, 2:4:5, 5:8:13 and the exact 16:25:40 ratio. Throughput, utilisation, idle share and buffer fill or drain times are calculated from stated parameters. Results: The compact 2:3:5 layout reaches 0.600 items per second against an ideal 0.625, losing four percent while leaving the outer stages idle four percent of the time. Adding one middle machine removes that loss but leaves the enlarged stage idle 21.875 percent. Exact balance needs eighty-one machines, so perfection is a scale decision rather than an early-game expectation. Conclusion: Good ratio design makes rounding readable through buffers, animation and throughput feedback, rewards near ratios before exact ratios, and treats small idle shares as information about flow rather than as player failure.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Machine ratio rounding, idle time and buffers in factory automation game design"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative scenario model of machine ratio rounding, analysed throughput, idle time and buffer behaviour, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Factory automation design is discussed through general design patterns and published research.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Per-machine rate r = 1 / t, where t is craft time in seconds. The press gives r = 1 / 3.2 = 0.3125 items per second, the cutter gives r = 1 / 5 = 0.200, and the assembler gives r = 1 / 8 = 0.125 items per second.",
+    "Required machines n_i = R x t_i for target flow R. At R = 0.625 items per second, counts are 0.625 x 3.2 = 2.000 presses, 0.625 x 5 = 3.125 cutters and 0.625 x 8 = 5.000 assemblers, exposing the fractional cutter.",
+    "Line throughput R_line = min(n_i / t_i). For 2:3:5, stage capacities are 2 / 3.2 = 0.625, 3 / 5 = 0.600 and 5 / 8 = 0.625, so R_line = 0.600 items per second, four percent below the 0.625 ideal.",
+    "Utilisation U_i = R_line / (n_i / t_i) and idle share = 1 - U_i. In 2:3:5, presses and assemblers have U = 0.600 / 0.625 = 0.960, so each idles 4.0 percent, while cutters have U = 1.000 and idle 0.0 percent.",
+    "Buffer boundary time T = B / |r_in - r_out|, where B is stored items. With B = 10 and mismatch 0.625 - 0.600 = 0.025 items per second, T = 10 / 0.025 = 400 seconds to fill or drain the buffer."
+  ],
+  "keywords": [
+    "machine ratio",
+    "factory automation game",
+    "idle time",
+    "bottleneck",
+    "buffer design",
+    "production flow"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T13:05:00Z",
+  "references": [
+    {
+      "authors": "Schell, J.",
+      "database": "taylorfrancis",
+      "source": "CRC Press",
+      "source_site": "taylorfrancis.com",
+      "title": "The Art of Game Design: A Book of Lenses, Third Edition",
+      "url": "https://doi.org/10.1201/b22101",
+      "year": 2019
+    },
+    {
+      "authors": "Hopp, W. J.; Spearman, M. L.",
+      "database": "waveland",
+      "source": "Waveland Press",
+      "source_site": "waveland.com",
+      "title": "Factory Physics, Third Edition",
+      "url": "https://waveland.com/",
+      "year": 2008
+    },
+    {
+      "authors": "Little, J. D. C.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "A proof for the queuing formula L = lambda W",
+      "url": "https://doi.org/10.1287/opre.9.3.383",
+      "year": 1961
+    },
+    {
+      "authors": "Kingman, J. F. C.",
+      "database": "cambridge",
+      "source": "Mathematical Proceedings of the Cambridge Philosophical Society",
+      "source_site": "cambridge.org",
+      "title": "The single server queue in heavy traffic",
+      "url": "https://doi.org/10.1017/S0305004100036094",
+      "year": 1961
+    },
+    {
+      "authors": "Dallery, Y.; Gershwin, S. B.",
+      "database": "springer",
+      "source": "Queueing Systems",
+      "source_site": "link.springer.com",
+      "title": "Manufacturing flow line systems: a review of models and analytical results",
+      "url": "https://doi.org/10.1007/BF01158636",
+      "year": 1992
+    },
+    {
+      "authors": "Gershwin, S. B.",
+      "database": "pearson",
+      "source": "Prentice Hall",
+      "source_site": "pearson.com",
+      "title": "Manufacturing Systems Engineering",
+      "url": "https://www.pearson.com/",
+      "year": 1994
+    },
+    {
+      "authors": "Buzacott, J. A.; Shanthikumar, J. G.",
+      "database": "pearson",
+      "source": "Prentice Hall",
+      "source_site": "pearson.com",
+      "title": "Stochastic Models of Manufacturing Systems",
+      "url": "https://www.pearson.com/",
+      "year": 1993
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mitpress",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/",
+      "year": 2004
+    },
+    {
+      "authors": "Papadopoulos, H. T.; Heavey, C.; Browne, J.",
+      "database": "taylorfrancis",
+      "source": "Chapman and Hall",
+      "source_site": "taylorfrancis.com",
+      "title": "Queueing Theory in Manufacturing Systems Analysis and Design",
+      "url": "https://www.taylorfrancis.com/",
+      "year": 1993
+    },
+    {
+      "authors": "Sweetser, P.; Wyeth, P.",
+      "database": "acm",
+      "source": "Computers in Entertainment",
+      "source_site": "dl.acm.org",
+      "title": "GameFlow: a model for evaluating player enjoyment in games",
+      "url": "https://doi.org/10.1145/1077246.1077253",
+      "year": 2005
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mitpress",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "url": "https://mitpress.mit.edu/",
+      "year": 2005
+    },
+    {
+      "authors": "Cairns, P.; Power, C.; Barlet, M.; Haynes, G.",
+      "database": "sage journals",
+      "source": "Games and Culture",
+      "source_site": "journals.sagepub.com",
+      "title": "Enabled players: the value of accessible digital games",
+      "url": "https://doi.org/10.1177/1555412019893877",
+      "year": 2021
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A factory automation game begins with a seductive promise. Place a press, connect a belt, feed a cutter and watch raw material become a finished part. The first machines seem obedient because each one repeats a simple recipe. Then a belt fills, an assembler waits empty, and the player discovers that production is a relationship between rates. The factory has become a timing puzzle built from buildings. Its difficulty comes less from aiming or reflexes than from noticing which stage quietly governs all the others.\n\nRatios express that relationship in compact form. If one stage finishes every three seconds and another every two seconds, three of the slower stage balance two of the faster stage in an idealised 3:2 arrangement. Players learn to speak this language quickly. They say that a line is short one furnace, long two assemblers, or starved at the final stage. Such speech is a design achievement. It means arithmetic has become spatial, visible and discussable without opening a spreadsheet.\n\nThe trouble is that exact ratios are rarely small. Craft times chosen for readable animation, recipe variety or technological progression often produce fractions when converted into machine counts. A designer may want a press cycle of 3.2 seconds because the stroke feels weighty. A cutter may need five seconds and an assembler eight seconds. Those pleasant local choices imply 3.2:5:8 machine proportions, which reduce to an exact 16:25:40 layout. Nobody builds eighty-one machines to learn the first lesson.\n\nRounding is therefore not a defect at the edge of the system. It is the normal condition of early and middle play. The player must choose whether to round a stage down and accept a bottleneck, round it up and accept idle machines, or scale the whole line until the fraction becomes affordable. Each option spends a different resource. Rounding down spends throughput, rounding up spends space, power and materials, and scaling spends time before the factory becomes elegant.\n\nIdle time is the visible price of those choices. A machine that pauses with an empty input tells one story. A machine blocked by a full output tells another. A machine waiting because its neighbour is slightly slower tells a subtler story about ratio error. Designers should not treat every pause as waste to be hidden. Pauses are diagnostic signals, and their rhythm can teach flow more effectively than a warning icon. The challenge is making the cause legible at factory scale.\n\nBuffers complicate the signal in useful ways. A chest, belt segment or storage tank between stages absorbs mismatch for a while. It lets a fast stage work through a slow stage's pause and lets a slow stage continue during a supply interruption. Yet a buffer also postpones evidence. A line can look healthy while a stockpile slowly drains toward starvation. Conversely, a filling buffer may reveal a bottleneck long before finished output falls. Buffer size thus controls how quickly truth arrives.\n\nThis article studies ratio rounding as a design material rather than as a maths inconvenience. It asks how much throughput a compact layout loses, where idle time appears, how buffers expose or conceal mismatch, and when exact balance becomes a worthwhile goal. The argument follows a simple chain whose numbers are small enough to inspect. That transparency matters because factory games often ask players to trust hidden simulation. Here every rate can be checked with division.\n\nThe perspective joins game design with operations thinking. Schell's lenses encourage designers to examine the experience produced by a system, not merely its rules [1]. In a factory game, the experience of a ratio is a pattern of motion and stillness across a floor. Hopp and Spearman describe production systems through throughput, inventory and cycle time, concepts that map naturally onto belts and buffers [2]. The player feels those quantities before naming them.\n\nA good factory game should reward approximate understanding early. A player who builds two presses, three cutters and five assemblers has grasped the shape of the chain. Punishing that layout with mysterious collapse would teach distrust. Rewarding it with near-optimal output and a readable four percent loss teaches refinement. The remaining gap becomes an invitation to expand, add a machine, share output with another line or accept the loss. Design quality lies in keeping those choices meaningful.\n\nThe central claim is that small idle shares are information, not failure. Exact ratios belong to mature factories, shared production blocks and players who enjoy optimisation. Early design should expose bottlenecks, let buffers translate mismatch into time, and provide feedback that separates starvation, blockage and ratio idle. When those signals are clear, rounding becomes a strategic decision. The player is no longer fighting arithmetic. The player is composing with it.\n\nConsider the moment when a player first notices a pause. The press stops, then starts, then stops again in a steady rhythm. Nothing has broken and no enemy has attacked. The factory itself is asking a question about proportion. That question can feel like an invitation or an accusation. Tone depends on feedback, cost and whether the player has tools to respond. A pause with a clear cause invites experimentation. A pause with no explanation feels like the simulation is withholding information.\n\nRatio design also shapes the look of a factory. Rows of machines communicate expected proportion before any graph is opened. Five assemblers beside three cutters look intentional. Four cutters beside five assemblers may look generous or wasteful depending on context. Players read these silhouettes when copying blueprints and visiting other factories. A layout therefore carries social meaning. It shows whether the builder valued compactness, resilience, exactness or room to grow.\n\nThe contribution of this article is a new framework for reading rounding through throughput loss, idle cause and buffer time. It extends ratio advice beyond exact counts toward the decisions players actually face. That framing keeps small factories respectable while still explaining why large exact blocks feel satisfying. It also gives designers testable feedback choices instead of a single command to balance every line."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Production theory begins with flow conservation. In steady operation, finished output cannot exceed the capacity of the slowest stage for long. Inventory may hide that limit temporarily, but it cannot repeal it. This is why a bottleneck deserves special attention. Improving a non-bottleneck stage mainly changes where waiting occurs. Improving the bottleneck changes what the whole line can deliver. Factory games dramatise that principle every time one belt remains full while the rest of the floor looks busy.\n\nLittle's law links inventory, throughput and time in a system [3]. For a player, the law appears as a simple observation about buffers. More stored parts mean a longer delay before a change upstream is felt downstream. A large buffer smooths interruptions but slows diagnosis. A small buffer reacts quickly but offers little protection. Neither extreme is universally better. The right size depends on whether the design moment calls for stability, experimentation or rapid feedback.\n\nQueueing theory adds variability to the picture. Kingman's work on heavy traffic shows why waiting grows sharply as utilisation approaches capacity [4]. A stage loaded to ninety-six percent has some slack for hiccups. A stage loaded to one hundred percent has none, so any pause becomes lost output unless inventory covers it. Games often simplify variability away, yet player interventions create it. Power cuts, belt edits, train delays and recipe changes all disturb an otherwise deterministic line.\n\nManufacturing flow line research distinguishes starvation from blockage [5]. A starved machine waits for input. A blocked machine cannot release output. Both are idle, but their remedies point in opposite directions. Starvation asks for more supply or a larger upstream buffer. Blockage asks for more downstream capacity or storage. Interface design should preserve that distinction. A single generic idle icon forces the player to investigate every pause from first principles.\n\nGershwin's treatment of manufacturing systems emphasises decomposition, because a complex line can be understood through interactions between stages and buffers [6]. Players naturally decompose in the same way. They isolate a block, watch its inputs, count its machines and compare its output with the next block. Game tools should support that habit. Production graphs, machine status colours and buffer histories are not administrative extras. They are lenses for seeing a system that exceeds one screen.\n\nStochastic models of manufacturing also warn against judging a stage by utilisation alone [7]. A machine can be busy making inventory nobody needs. Another can be idle because it has spare capacity ready for demand. High utilisation looks efficient in a screenshot, yet it may signal fragility. Low utilisation looks wasteful, yet it may provide resilience or future expansion headroom. Designers who score only busy time risk teaching players to overbuild bottlenecks and underbuild flexibility.\n\nRules of play emerge when components, procedures and goals interact [8]. In factory games, ratio rules are rarely stated as formal instructions. They emerge from craft times, belt speeds, inserter rates, power limits and spatial costs. Players discover them by building. That discovery is pleasurable when feedback is timely and reversible. It becomes tedious when the only evidence is a finished-goods graph falling minutes after the mistake. Emergence needs instrumentation.\n\nThe bottleneck concept also shapes progression. Early recipes can use friendly times that divide neatly into small ratios. Later recipes can introduce awkward fractions, by-products, shared inputs and variable demand. This progression teaches one idea at a time. It also respects the player's growing factory. A ratio that is unreasonable at ten machines becomes reasonable at eighty. Scale transforms rounding from a compromise into a planning target. Progression design should acknowledge that transformation explicitly.\n\nBuffers sit between arithmetic and experience. In theory, a buffer decouples stages. In play, it also creates a visible reservoir whose level tells a story. A slowly rising level says upstream capacity exceeds downstream use. A slowly falling level says the opposite. A level pinned at full or empty says the mismatch has exhausted storage. Animating that trend, rather than only showing a count, helps players estimate time. Time is often the resource they actually need.\n\nIdle time therefore has at least three meanings. Ratio idle comes from spare capacity created by rounding up. Starvation idle comes from missing input. Blockage idle comes from missing output space. A fourth kind, deliberate idle, comes from demand control or power saving. Each meaning suggests a different player action. Collapsing them into one efficiency percentage hides the decision. The theory points toward diagnostic feedback, modest buffers and ratios that become exact only at a scale the game has earned.\n\nCapacity planning adds a distinction between installed capacity and effective capacity. Installed capacity counts machines on the floor. Effective capacity accounts for starvation, blockage, maintenance, power and transport. Ratio rounding creates a gap between the two even in a clean simulation. Players often respond to installed capacity because it is visible. Designers should help them see effective capacity through output history. The difference explains why adding a machine sometimes changes nothing.\n\nVariability pooling is another relevant idea. Shared buffers and shared machine groups can absorb fluctuations better than isolated lines. A spare cutter serving two assembler groups may be busy more often than a dedicated spare. Pooling turns rounding residue into flexible capacity. It also creates contention when both groups demand help at once. That tension is good design material. It rewards layout thinking beyond repeating identical blocks.\n\nFeedback timing deserves theoretical attention. A signal that arrives before a buffer empties supports prevention. A signal that arrives afterward supports repair. Both are useful, but they create different emotions. Prevention feels like competence. Repair can feel like punishment if the cause was hidden. Ratio feedback should therefore be anticipatory where possible. Trend lines, projected empty times and bottleneck warnings all move knowledge earlier in the causal chain."
+    },
+    {
+      "title": "Method",
+      "text": "The model uses one linear chain with three stages. Stage one is a press with a craft time of 3.2 seconds per plate. Stage two is a cutter with a craft time of five seconds per gear. Stage three is an assembler with a craft time of eight seconds per finished unit. Each stage consumes one item from the previous stage and produces one item. Belts, inserters, power and transport delay are assumed sufficient, so machine ratio effects can be isolated.\n\nPer-machine throughput is the reciprocal of craft time. The press produces 0.3125 plates per second. The cutter produces 0.200 gears per second. The assembler produces 0.125 finished units per second. These rates are exact consequences of the chosen times. They also explain why slower stages need more machines. Equal flow requires machine counts proportional to craft times, not equal counts in every row. A visually symmetrical factory can be badly unbalanced.\n\nFor a target flow of 0.625 items per second, required counts are two presses, 3.125 cutters and five assemblers. The fractional cutter is the design problem in miniature. A player cannot build 0.125 of a cutter in most factory games. Rounding down gives the compact 2:3:5 layout. Rounding up gives 2:4:5. Scaling the target by eight gives sixteen presses, twenty-five cutters and forty assemblers, all exact. The model compares those choices with smaller and intermediate layouts.\n\nFive layouts are evaluated. The minimal 1:2:3 layout shows early rounding with six machines. The compact 2:3:5 layout rounds the cutter down. The relieved 2:4:5 layout rounds the cutter up. The intermediate 5:8:13 layout scales the chain while retaining small errors. The exact 16:25:40 layout removes ratio error at eighty-one machines. Together they show how error changes with scale, footprint and willingness to overbuild one stage.\n\nLine throughput is the minimum stage capacity. Stage capacity equals machine count divided by craft time. Utilisation equals line throughput divided by stage capacity. Idle share equals one minus utilisation. These definitions assume steady operation after buffers have settled. They do not claim that a real player factory is steady. Rather, they provide a baseline against which disturbances, demand changes and transport limits can be judged. Clear baselines make deviations informative.\n\nBuffer analysis uses net flow. When inflow exceeds outflow, a buffer fills at the difference between the rates. When outflow exceeds inflow, stored stock drains at that difference. In the compact layout, press capacity exceeds cutter capacity by 0.025 items per second. Cutter capacity falls short of assembler capacity by the same amount. That symmetry makes buffer timing easy to read. Ten stored items represent four hundred seconds of mismatch at the stated difference.\n\nA second buffer scenario examines interruption rather than steady mismatch. If assemblers stop while cutters continue at 0.600 gears per second, storage absorbs output until it fills. Buffer sizes of five, ten, twenty and forty items are compared. This scenario represents power loss, a blocked output belt or a player rebuilding downstream. It separates protection time from diagnosis time. The same chest can be generous in one role and inadequate in another.\n\nThe model is illustrative, not empirical. No players were observed and no commercial game was measured. Craft times were selected because they create a clear fractional ratio and exact decimal rates. That choice supports teaching and design reasoning. It does not prove that players prefer one layout or notice a four percent loss. Those questions need playtesting with interface variants. The arithmetic nevertheless sets boundaries that any interface must communicate honestly.\n\nSeveral simplifications deserve emphasis. Recipes have one input and one output, so shared ingredients and by-products are absent. Machines never break, quality never varies and demand is unlimited. Belt throughput is not modelled, although real games often make transport the true bottleneck. Power draw is discussed qualitatively rather than calculated. These limits keep the ratio effect visible. They also mark where a fuller simulation would need additional terms.\n\nEvaluation follows three design criteria. First, throughput loss should be proportionate to rounding error. Second, idle time should point toward its cause. Third, buffers should give players enough time to react without hiding mismatch indefinitely. Papadopoulos and colleagues treat manufacturing analysis as a way to compare system behaviour under stated assumptions [9]. Sweetser and Wyeth similarly argue that enjoyment depends on clear goals and feedback [10]. The model joins those concerns.\n\nThroughput per machine is reported as a compact efficiency indicator. It equals line throughput divided by total machines in the layout. The measure favours layouts that convert buildings into finished output. It does not capture land shape, belt length, power poles or defensive perimeter. Those omissions matter in real play. Still, the indicator prevents a common illusion. A larger exact block is not automatically more efficient per building than a smaller near ratio.\n\nRounding direction is classified for each layout. Rounding down means a stage has fewer machines than the exact proportion at the chosen scale. Rounding up means it has more. Mixed layouts can do both at different stages. The classification matters because the bottleneck usually sits where rounding down was deepest. Idle time usually sits where rounding up was deepest. Naming the direction helps players predict the effect of one more machine.\n\nThe procedure followed a simple protocol. First, selection of craft times created one fractional machine count at a compact target flow. Second, the analysis compared five layouts under identical recipe assumptions. Third, buffer scenarios separated steady mismatch from downstream stoppage. Inclusion required exact decimal rates, while exclusion removed transport, power and demand variation from the numerical model. These criteria keep the method reproducible from the stated data and source parameters."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The minimal 1:2:3 layout produces 0.3125 finished units per second. Presses form the bottleneck and run continuously. Cutters are idle 21.875 percent of the time. Assemblers are idle 16.667 percent. This layout uses only six machines, so its inefficiency is easy to forgive. It teaches the chain order and lets the player see finished goods quickly. Its main risk is misdiagnosis, because two stages pause while only the press limits output.\n\nAdding machines in the compact 2:3:5 layout raises throughput to 0.600 items per second. The ideal target was 0.625, so the loss is four percent. Cutters become the bottleneck and run continuously. Presses and assemblers each idle four percent of the time. That symmetry is elegant and matches flow-line expectations about balanced stage capacities [5]. The player sees brief pauses at both ends and steady work in the middle. A small, regular idle rhythm can signal near balance rather than failure.\n\nThe four percent loss should be judged against cost. Ten machines deliver ninety-six percent of the ideal flow for that scale. Many players would accept that bargain while expanding elsewhere. The design should not flash a red warning for such a layout. A neutral status such as near ratio would be more truthful. It would also preserve alarm for severe starvation or blockage. Feedback severity should track consequence, not deviation from mathematical perfection.\n\nRounding the cutter up produces 2:4:5 and restores throughput to 0.625 items per second. Presses and assemblers now run continuously. Cutters idle 21.875 percent of the time because four cutters can make 0.800 gears per second. The extra machine buys four percent more finished output. It also costs floor space, materials, power connection and future demolition effort. Whether that purchase is wise depends on scarcity elsewhere in the game economy.\n\nThis comparison exposes a common tutorial trap. Telling players to eliminate all idle time sounds rigorous, yet it may push them toward overbuilding. The relieved layout has no throughput loss but substantial cutter idle. The compact layout has modest loss and modest idle. Neither dominates on every criterion. Good design presents the trade-off instead of declaring one answer. Players can then choose based on space, demand, power and plans for expansion.\n\nScaling offers a third path. The 5:8:13 layout produces 1.5625 items per second with twenty-six machines. Presses limit the line. Cutters idle 2.344 percent and assemblers idle 3.846 percent. Throughput per machine rises to about 0.0601 items per second, close to the exact layout's 0.0617. Larger blocks dilute rounding error because one machine is a smaller fraction of the whole. Scale is a solvent for awkward ratios, a result consistent with capacity pooling in production systems [2].\n\nExact balance at 16:25:40 produces five items per second with no ratio idle. It is satisfying as an engineering object. It is also a poor first target. Eighty-one machines demand logistics, power, defence, land clearing and blueprint management. By the time a player can build it, exactness may be only one concern among many. The game should frame exact ratios as a mastery option. It should not make them the price of basic competence.\n\nBottleneck identity matters as much as bottleneck size. In the minimal layout, presses limit output while downstream machines wait. In the compact layout, cutters limit output while both neighbours pause briefly. In the relieved layout, presses and assemblers share the limit. Each pattern suggests a different next build. Interface highlights should therefore name the limiting stage. A factory-wide efficiency number cannot tell the player where to place the next machine.\n\nBuffers translate these patterns into time. With 2:3:5, plate storage gains 0.025 items per second if presses run freely. A ten-plate buffer fills in four hundred seconds. Gear storage drains at the same net rate if assemblers draw from stock. Ten gears also last four hundred seconds. These are long, gentle trends. They suit observation and planning. They also risk being ignored until the buffer reaches an endpoint.\n\nTrend arrows can solve that attention problem by applying inventory-time reasoning to the buffer display [3]. A buffer display might show level, net rate and estimated minutes to full or empty. Such information turns storage into a clock. The player learns that a mismatch is small because its clock is slow. A severe mismatch produces a fast clock and deserves urgency. This is more instructive than a static count. It connects ratio error to the time available for a decision.\n\nInterruption protection follows a different clock. If assemblers stop and cutters continue at 0.600 per second, a forty-item gear buffer fills in about 66.7 seconds. A ten-item buffer fills in about 16.7 seconds. The steady mismatch clock for ten items was four hundred seconds. Designers must not confuse these roles. A buffer sized for diagnosis may be far too small for outage protection. A buffer sized for outages may hide ratio error for a very long time.\n\nBelt storage deserves the same treatment. A long belt is a buffer stretched through space. It can absorb bursts and reveal flow direction, but it also delays feedback. Players may add machines upstream because the downstream end still looks empty. Minutes later, surplus arrives and blocks the line. Showing belt saturation or flow rate near machines can reduce that overshoot. Spatial storage should not be exempt from instrumentation.\n\nAnimation can carry part of the diagnostic burden. A starved machine might show an open, waiting posture. A blocked machine might show a finished item held at its output. A ratio-idle machine might pause briefly between normal cycles. These distinctions should remain readable when zoomed out. Colour alone is risky for colour-blind players and busy scenes. Shape, motion and iconography can reinforce one another without turning the factory into a dashboard.\n\nSound can help in smaller factories. Regular machine cycles create a rhythm, and a bottleneck changes that rhythm. Yet large factories produce dense noise, and many players mute the game. Audio should therefore support rather than carry ratio feedback. A subtle change when a selected block becomes starved may help. Constant alarms for four percent idle would quickly become punitive. Feedback must respect attention as a scarce resource.\n\nJuul's account of games as rule systems with valued outcomes helps explain why optimisation feels meaningful [11]. Players value output because the game frames it as progress, survival or mastery. If output goals are vague, ratio precision feels like housekeeping. If goals are clear, a four percent gain can matter. Designers should connect ratio choices to visible purposes such as research speed, defence supply or export contracts. Purpose gives arithmetic emotional weight.\n\nThe MDA framework separates mechanics, dynamics and aesthetics, a lens consistent with systems-focused design analysis [1]. Craft times and machine counts are mechanics. Bottlenecks, buffer trends and idle rhythms are dynamics. Satisfaction, anxiety and pride in a clean factory are aesthetics. Ratio rounding sits at the junction of all three. A designer who tunes only craft times may miss the experienced result. Playtesting should watch where players look, what they infer and which pause they try to fix first.\n\nRecipe design can soften rounding before players build. Friendly craft times create small exact ratios and suit introductory chains. Awkward times create planning depth and suit later chains. Mixed recipes can share a stage between products, turning spare capacity into useful flexibility. A cutter idle in one chain might serve another chain nearby. Shared capacity transforms rounding waste into an opportunity for layout ingenuity. That is often more interesting than forcing exactness.\n\nModules, beacons and speed upgrades complicate ratios in productive ways. A faster machine changes effective craft time and may break a previously exact block. Designers should show effective rate after modifiers, not only base recipe time. Otherwise players must recalculate hidden percentages for every stage. A ratio planner could preview counts at a chosen target flow. Such a tool does not remove play, because clear feedback supports flow rather than replacing decisions [10]. It removes arithmetic drudgery while preserving layout decisions.\n\nDemand variation also changes the meaning of idle. If finished goods are needed in bursts, spare assembler capacity may be valuable. Buffers can accumulate during quiet periods and drain during demand spikes. In that setting, continuous utilisation is the wrong goal. The factory is an insurance system as well as a production system. Scoring should reward meeting demand reliably, not merely keeping every machine busy. Resilience needs room to look idle.\n\nPower systems create another reason to tolerate pauses. A machine that idles during low demand saves energy or avoids brownouts. Smart controls might pause upstream stages when buffers are full. That deliberate idle protects the grid and reduces inventory. Players should be able to distinguish controlled pauses from accidental starvation. Labels such as paused by circuit condition preserve trust. Automation should explain itself when it chooses stillness.\n\nTutorial design can sequence these lessons gently. First, let players build a small line and see finished output. Second, highlight the bottleneck stage and invite one additional machine. Third, introduce a buffer and show its trend clock. Fourth, present a compact near ratio and ask whether the small loss matters. Finally, offer blueprints or planners for exact large blocks. Each step adds one concept. None requires eighty-one machines to prove understanding.\n\nThe broader lesson is that perfection should scale with ambition. Small factories need forgiving ratios, readable pauses and quick recovery. Large factories can support exact blocks, shared capacity and detailed graphs. Buffers should reveal mismatch at a pace matched to the player's tools. When designers respect that progression, rounding becomes a source of decisions rather than a hidden tax. The factory floor teaches flow through motion, storage and time.\n\nBlueprint sharing changes how ratios are learned. A copied block may arrive with exact counts but no explanation. The player gains output without gaining understanding. Designers can annotate blueprints with target flow, bottleneck stage and expected idle. Such notes turn a copied object into a lesson. They also help players adapt the block when recipes or modifiers change. Knowledge should travel with the layout.\n\nMultiplayer factories add coordination problems. One player may expand presses while another expands assemblers, each acting sensibly alone. Together they may overshoot the cutter stage and create blockage. Shared production dashboards can prevent that duplication. A simple marker showing the current bottleneck helps a team divide work. Ratio feedback is therefore also communication design. It tells collaborators where help is actually needed.\n\nSpeedrunning and challenge modes value ratios differently. A compact near ratio may be faster to build than an exact block. The four percent throughput loss can be repaid by earlier production. Time to first finished item often matters more than steady-state elegance. Designers should not assume that optimal play means exact ratios. Under time pressure, good enough now can beat perfect later. That principle gives rounding strategic depth.\n\nAccessibility considerations apply to ratio feedback as well. Dense graphs, small icons and colour-only warnings exclude some players. Text labels, scalable panels, pause-and-inspect tools and clear status summaries widen access. A player should not need perfect vision or rapid mouse work to diagnose a bottleneck. Factory games are often contemplative, which makes accessibility especially achievable. Clear information supports both inclusion and mastery, echoing evidence that accessible games widen participation without removing meaningful challenge [12].\n\nMaintenance and upgrade paths should preserve ratio knowledge. Replacing a cutter with a faster model changes the whole block balance. The game could preview new bottleneck and idle shares before confirmation. That preview prevents an upgrade from silently unbalancing a factory. It also teaches that faster is not always better in isolation. System effects matter more than local specifications.\n\nEnvironmental constraints can make spare capacity valuable. Pollution, heat, noise or enemy attention may punish large exact blocks. A compact near ratio might produce slightly less while attracting less danger. Idle machines might still draw standby power or occupy defended land. Those costs should be explicit. When trade-offs are visible, players can choose a factory philosophy rather than chase one hidden optimum."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Machine ratio rounding is unavoidable when pleasant craft times meet integer buildings. The model chain shows the choice clearly. Two presses, three cutters and five assemblers lose four percent of ideal throughput. Adding a cutter removes the loss but creates substantial idle capacity. Scaling reduces error gradually, while exact balance requires eighty-one machines. No single layout is best without knowing the player's constraints.\n\nIdle time should therefore be read diagnostically. Ratio idle indicates spare capacity from rounding. Starvation indicates missing input. Blockage indicates missing output space. Deliberate idle may indicate demand control or power management. Interfaces that separate these states help players act with confidence. Interfaces that merge them into one efficiency score invite overbuilding and frustration.\n\nBuffers are clocks as much as containers. Their fill and drain rates reveal mismatch size and time available to respond. A ten-item buffer can represent four hundred seconds of gentle ratio error. The same buffer can represent only seconds of outage protection. Designers should size and display buffers according to their intended role. Trend and time-to-boundary information make that role visible.\n\nBottlenecks deserve named feedback because they govern finished output. Improving a non-bottleneck mainly moves waiting elsewhere. Improving the bottleneck changes the line. Players need to know which stage limits flow and by how much. That knowledge turns a vague sense of inefficiency into a concrete next build. It also prevents the common error of adding machines where motion already looks busy.\n\nProgression should move from forgiving ratios to exacting ones. Early chains can use friendly times and near ratios. Later chains can introduce awkward fractions, shared stages, modifiers and variable demand. Exact blocks then become a mastery goal supported by blueprints and planners. This sequence respects both learning and ambition. It avoids demanding mature optimisation from a first factory.\n\nDesigners should also protect approximate competence. A player who builds a near ratio has understood the system. The game should acknowledge that achievement through stable output and calm feedback. Small losses can be shown without alarm. Severe starvation and blockage can receive stronger signals. Proportionate feedback teaches judgement, which is more valuable than memorised ratios [1].\n\nFuture work should test these claims with players. Interface variants could compare idle icons, buffer trend clocks and bottleneck highlights. Studies could measure time to diagnosis, unnecessary machines built and satisfaction after expansion. Different genres, from belt factories to colony simulations, may need different signal density. The arithmetic boundaries are clear, but human interpretation remains the design question.\n\nA factory is at its best when arithmetic becomes visible as behaviour. Presses pause, cutters govern, assemblers wait and buffers slowly tell the truth. Rounding gives those behaviours texture. Treated well, it creates choices about cost, scale, resilience and elegance. The goal is not a floor where nothing ever idles. The goal is a floor where every pause can be understood.\n\nThe practical recommendation is modest but firm. Show the bottleneck, separate idle causes, display buffer trends and respect near ratios. Let exactness emerge through scale, tools and player ambition. Do not hide arithmetic behind unexplained pauses. A factory game earns trust when its simulation can be inspected. That trust encourages larger, stranger and more personal factories.\n\nRounding will remain part of the genre because buildings are discrete and recipes are varied. The design task is to make that discreteness playable. Small losses, spare machines and slow buffer trends are not blemishes to erase. They are signals, choices and rhythms. When players can read them, the factory becomes more than a production chart. It becomes a machine for thinking about flow.\n\nUltimately, ratio rounding tests whether a game respects player reasoning. Players count, compare, predict and revise. The system should answer those actions with clear evidence. When it does, even a four percent loss becomes part of the pleasure. The factory is not merely producing items. It is producing understanding, one measured pause at a time. That understanding survives recipe changes, expansion plans and new technologies. It also helps players forgive small imperfections while still pursuing better flow."
+    }
+  ],
+  "slug": "machine-ratio-rounding-idle-time-factory-automation-game-design",
+  "tables": [
+    {
+      "caption": "Machine layouts for craft times of 3.2, 5 and 8 seconds: throughput, bottleneck and idle shares",
+      "rows": [
+        [
+          "Layout (press:cutter:assembler)",
+          "Total machines",
+          "Throughput (items/s)",
+          "Bottleneck stage",
+          "Press idle (%)",
+          "Cutter idle (%)",
+          "Assembler idle (%)",
+          "Throughput per machine (items/s)"
+        ],
+        [
+          "1:2:3",
+          6,
+          0.3125,
+          "Press",
+          0,
+          21.875,
+          16.667,
+          0.05208
+        ],
+        [
+          "2:3:5",
+          10,
+          0.6,
+          "Cutter",
+          4,
+          0,
+          4,
+          0.06
+        ],
+        [
+          "2:4:5",
+          11,
+          0.625,
+          "Press and assembler",
+          0,
+          21.875,
+          0,
+          0.05682
+        ],
+        [
+          "5:8:13",
+          26,
+          1.5625,
+          "Press",
+          0,
+          2.344,
+          3.846,
+          0.0601
+        ],
+        [
+          "16:25:40",
+          81,
+          5,
+          "All stages balanced",
+          0,
+          0,
+          0,
+          0.06173
+        ]
+      ],
+      "source": "Author's illustrative scenario model; parameters stated in the Method section."
+    },
+    {
+      "caption": "Buffer timing in the 2:3:5 layout: gentle ratio mismatch versus downstream stoppage",
+      "rows": [
+        [
+          "Buffer size (items)",
+          "Net mismatch (items/s)",
+          "Fill or drain time at mismatch (s)",
+          "Fill or drain time at mismatch (min)",
+          "Cutter inflow during stoppage (items/s)",
+          "Time to fill during stoppage (s)"
+        ],
+        [
+          5,
+          0.025,
+          200,
+          3.33,
+          0.6,
+          8.33
+        ],
+        [
+          10,
+          0.025,
+          400,
+          6.67,
+          0.6,
+          16.67
+        ],
+        [
+          20,
+          0.025,
+          800,
+          13.33,
+          0.6,
+          33.33
+        ],
+        [
+          40,
+          0.025,
+          1600,
+          26.67,
+          0.6,
+          66.67
+        ]
+      ],
+      "source": "Author's illustrative scenario model; steady mismatch of 0.025 items per second and stoppage inflow of 0.600 items per second."
+    }
+  ],
+  "title": "Machine ratio rounding in factory automation game design: idle time, bottlenecks and buffers that teach flow"
+}

@@ -1,0 +1,277 @@
+{
+  "abstract": "Objective: This article examines dice-roll transparency and RNG trust in digital adaptations of board games. It asks what visible evidence players need before a software roll deserves the confidence a physical throw earns for free. Method: A transparent scenario model follows a public 2d6 roll with mean 7 and standard deviation 2.42. Exact streak probabilities, run lengths inside sessions, standard errors, a chi-square audit example and sample sizes for detecting biased faces are computed, and history displays, seeded or committed randomness and animation are assessed against them. Results: Ordinary misfortune is common: a run of ten rolls without a seven occurs somewhere in a fifty-roll game with probability about 83.7 percent. A hundred-roll sample leaves the mean uncertain by nearly half a point, while exposing a face inflated from 16.7 to 20 percent needs roughly 980 die rolls and a one-point inflation roughly 10,900. Conclusion: Trust needs three layers scaled to stakes: a complete visible roll history, distribution displays annotated with expected values and ordinary variation, and verifiable generation with honest animation of the drawn outcome.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Dice-roll transparency and RNG trust in digital board games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the transparent scenario model of 2d6 streaks, audit sample sizes and verifiable randomness, analysed roll history, distribution displays and animation honesty, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The illustrative audit sample is labelled as such, and the scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Dice transparency in digital board games is discussed through general design patterns, probability and published research.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Two fair dice have 36 equally likely ordered outcomes; sums 2 to 12 occur with counts 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1. Mean = 7, variance = 35/6 = 5.83, standard deviation = 2.42. P(sum = 7) = 6/36 = 16.7 percent, P(sum >= 10) = 6/36 = 16.7 percent and P(sum <= 4) = 6/36 = 16.7 percent.",
+    "No seven in a specified block: P = (5/6)^n, giving 0.162 for n = 10, 0.026 for n = 20 and 0.0042 for n = 30. A run of ten non-sevens somewhere in a session, by run-length dynamic programming, has probability 0.837 in 50 rolls and 0.980 in 100 rolls.",
+    "Doubles occur with probability 6/36 = 1/6, so at least one double in 5 rolls has probability 1 - (5/6)^5 = 0.598, and no double in 12 rolls has probability (5/6)^12 = 0.112. Three consecutive failures to reach 7 or more, failure probability 15/36, have probability (15/36)^3 = 0.072 in a specified window and about 0.912 somewhere in 50 rolls.",
+    "Standard error of the mean sum = 2.42 / sqrt(n). For n = 100 the standard error is 0.242 and the 95 percent interval half-width is 1.96 x 0.242 = 0.47; for n = 1000 it is 0.15; for n = 10000 it is 0.047.",
+    "Chi-square audit over the 11 sum categories has 10 degrees of freedom and a 5 percent critical value of 18.307. For n = 360 the expected counts are 10, 20, 30, 40, 50, 60, 50, 40, 30, 20, 10; the illustrative observed counts 14, 18, 34, 38, 55, 52, 48, 44, 26, 19, 12 give chi-square = 5.46, well below 18.307.",
+    "Rolls needed to detect a face-probability change delta near p = 1/6, two-sided 5 percent test with 80 percent power: n = 7.84 x p x (1 - p) / delta^2. For delta = 0.0333 (16.7 to 20 percent), n = 982 die rolls; for delta = 0.01, n = 10889. The rarest sum categories expect n/36 rolls, so expected counts of at least 5 require n >= 180."
+  ],
+  "keywords": [
+    "dice roll transparency",
+    "RNG audit",
+    "digital board games",
+    "streak perception",
+    "verifiable randomness",
+    "game design"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:05:00Z",
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Costikyan, G.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Uncertainty in Games",
+      "url": "https://mitpress.mit.edu/9780262018289/uncertainty-in-games/",
+      "year": 2013
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Elias, G. S.; Garfield, R.; Gutschera, K. R.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Characteristics of Games",
+      "url": "https://mitpress.mit.edu/9780262017138/characteristics-of-games/",
+      "year": 2012
+    },
+    {
+      "authors": "Engelstein, G.; Shalev, I.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "Building Blocks of Tabletop Game Design: An Encyclopedia of Mechanisms",
+      "url": "https://www.crcpress.com/Building-Blocks-of-Tabletop-Game-Design-An-Encyclopedia-of-Mechanisms/Engelstein-Shalev/p/book/9781138365490",
+      "year": 2019
+    },
+    {
+      "authors": "Feller, W.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "wiley.com",
+      "title": "An Introduction to Probability Theory and Its Applications, Volume 1",
+      "url": "https://www.wiley.com/en-us/An+Introduction+to+Probability+Theory+and+Its+Applications%2C+Volume+1%2C+3rd+Edition-p-9780471257080",
+      "year": 1968
+    },
+    {
+      "authors": "Ross, S. M.",
+      "database": "pearson",
+      "source": "Pearson",
+      "source_site": "pearson.com",
+      "title": "A First Course in Probability",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/first-course-in-probability-a/P200000003286",
+      "year": 2019
+    },
+    {
+      "authors": "Tversky, A.; Kahneman, D.",
+      "database": "science",
+      "source": "Science",
+      "source_site": "science.org",
+      "title": "Judgment under uncertainty: heuristics and biases",
+      "url": "https://doi.org/10.1126/science.185.4157.1124",
+      "year": 1974
+    },
+    {
+      "authors": "Gilovich, T.; Vallone, R.; Tversky, A.",
+      "database": "elsevier",
+      "source": "Cognitive Psychology",
+      "source_site": "sciencedirect.com",
+      "title": "The hot hand in basketball: on the misperception of random sequences",
+      "url": "https://doi.org/10.1016/0010-0285(85)90010-6",
+      "year": 1985
+    },
+    {
+      "authors": "Kahneman, D.",
+      "database": "macmillan",
+      "source": "Farrar, Straus and Giroux",
+      "source_site": "macmillan.com",
+      "title": "Thinking, Fast and Slow",
+      "url": "https://www.macmillan.com/books/9780374533557/thinkingfastandslow/",
+      "year": 2011
+    },
+    {
+      "authors": "L'Ecuyer, P.",
+      "database": "informs",
+      "source": "Operations Research",
+      "source_site": "pubsonline.informs.org",
+      "title": "Good parameters and implementations for combined multiple recursive random number generators",
+      "url": "https://doi.org/10.1287/opre.47.1.159",
+      "year": 1999
+    },
+    {
+      "authors": "Matsumoto, M.; Nishimura, T.",
+      "database": "acm",
+      "source": "ACM Transactions on Modeling and Computer Simulation",
+      "source_site": "dl.acm.org",
+      "title": "Mersenne Twister: a 623-dimensionally equidistributed uniform pseudo-random number generator",
+      "url": "https://doi.org/10.1145/272991.272995",
+      "year": 1998
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A pair of physical dice carries its own audit trail. Everyone at the table sees the throw, watches the cubes bounce, and can pick them up and inspect the pips. Suspicion is possible, but it has a target: a loaded die, a practised throw, a surface that favours one face. A digital adaptation removes that physical evidence and replaces it with a claim. Somewhere on a server or inside a client, a random number generator produced two integers, an animation showed two faces, and the game moved a token. The player is asked to trust that the integers were fair, that the animation showed the integers actually drawn, and that nobody rewrote the result after seeing the board state [1][2].\n\nThat trust is not a cosmetic concern. In a board game adaptation, dice often decide production, movement, combat or income, so a suspected roll is a suspected transfer of advantage. Players who believe the generator is rigged do not merely complain about one result; they reinterpret every later streak as confirmation, accuse opponents of exploiting the system, and eventually leave. The design problem is therefore wider than choosing a good pseudorandom algorithm. It is the design of visible evidence: roll histories, distribution displays, animation that cannot quietly disagree with the outcome, and, where stakes justify it, seeded or verifiable randomness that a sceptical player can check after the fact [3][4].\n\nThis article examines dice-roll transparency and RNG trust in digital adaptations of board games, using the familiar two-dice sum as its running example. The choice is deliberate. A 2d6 roll is simple enough that every probability can be computed exactly, yet rich enough to generate the complaints that dominate real forums: seven has not appeared for ages, doubles arrive in clusters, one player keeps rolling tens while another rolls fours. The mathematics below shows that most such experiences are ordinary. Ten consecutive rolls without a seven, for example, occur with probability 16.2 percent for any specified block of ten, and a run of ten non-sevens somewhere in a fifty-roll game is more likely than not, at about 83.7 percent.\n\nThe central argument is that transparency has three distinct layers, and confusing them produces interfaces that look open while proving nothing. The first layer is visibility: players can see what was rolled, by whom, in what order, and with what consequence. The second layer is statistical legibility: histories and distribution displays are presented with the sample sizes and expected variation that make them interpretable, rather than as raw counts that invite false alarms. The third layer is verifiability: the generation process itself is committed in advance or logged in a form that allows independent checking. A colourful history panel satisfies only the first layer. A hash commitment without a readable history satisfies only the third. Trust needs all three, scaled to the stakes of the game [2][5].\n\nA transparent scenario model structures the analysis. It follows a 2d6 roll with mean 7 and standard deviation 2.42, computes the probabilities of the streaks players actually notice, and asks how many rolls an audit needs before it can detect a stated bias. The numbers are unfashionable but decisive. One hundred rolls locate the mean only within about plus or minus 0.47 at 95 percent confidence, far too coarse to settle an argument. Detecting a single face inflated from 16.7 percent to 20 percent requires roughly 980 rolls for conventional power, and detecting a one-percentage-point inflation requires roughly 10,900. Any interface that invites players to judge fairness from the last twenty rolls is inviting them to judge noise.\n\nFour research questions organise the article. First, which streaks and clusters should players expect from an honest 2d6 generator, and how should a history display teach that expectation? Second, how large must an audit sample be before chi-square tests and mean estimates can detect biases of a size worth caring about? Third, what do seeded, committed and replayable randomness schemes actually prove, and what do they leave unproved? Fourth, how should animation be designed so that the faces a player watches settle are the faces the rules consume, with no silent reroll, substitution or timing trick in between?\n\nThe scope is limited to dice in digital board game adaptations, where rolls are public, sequential and tied to a visible board state. Hidden-information card shuffles, loot tables and matchmaking randomness raise related but different questions, because there the outcome itself is partly secret. Dice are the clean case: the result is meant to be public, so every concealment is a design choice that needs justification. The recommendations that follow are correspondingly direct. Show the roll, show its history with honest uncertainty, animate only the result that was drawn, and offer verification proportionate to what a dishonest roll could steal."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Randomness in games is not one thing. Costikyan distinguishes the uncertainty a player faces before a roll from the resolution that follows it, and notes that the pleasure of dice lies partly in surrendering control to a process nobody at the table commands [2]. Elias, Garfield and Gutschera similarly treat luck as a structural element that can equalise skill, create drama and shorten the distance between a losing and a winning position [4]. In a physical game that surrender is mutual and visible. In a digital adaptation the surrender is to software, and the equality of exposure must be demonstrated rather than assumed. The same mechanic therefore carries a heavier burden of proof online than it does across a kitchen table.\n\nThe mathematics of 2d6 is elementary but its shape explains many disputes. There are 36 equally likely ordered outcomes. The sums 2 through 12 occur with counts 1, 2, 3, 4, 5, 6, 5, 4, 3, 2 and 1, so seven is six times as likely as two or twelve. The mean is exactly 7, the variance is 35/6 or about 5.83, and the standard deviation is about 2.42. A roll of ten or more has probability 6/36, one in six, exactly the same as a roll of four or less. Players who feel that high rolls are rare and low rolls are common are often comparing a vivid threshold with a vague one, not two symmetric events [6][7].\n\nHuman judgement under uncertainty supplies the second theoretical pillar. Tversky and Kahneman showed that people assess sequences by representativeness: a short run is expected to look like the long-run distribution in miniature, so clusters and droughts feel like evidence against randomness itself [8]. The gambler's fallacy is the local form of that expectation, the belief that a seven is due because it has been absent. The hot-hand literature adds the mirror error, reading a cluster of successes as a state that will persist [9]. A dice interface sits directly on top of these biases. Every history panel, streak counter and distribution chart either corrects them with context or amplifies them by presenting noise as a pattern awaiting explanation [10].\n\nPerception of fairness also depends on agency and timing. A player who presses a button and watches dice tumble feels, however irrationally, partly responsible for the throw; a result that simply appears in a log feels imposed. Animation is therefore not decoration. It is the digital substitute for watching physical dice bounce, and it performs the same epistemic work: it shows a process unfolding in time, with an outcome that was not visibly chosen at the end. If the animation is fake in the wrong way, for instance if the dice visibly settle on one face and then flip to another, or if a slow device shows a different intermediate sequence, the substitute fails and suspicion attaches to the generator even when the generator is honest [1][3].\n\nPseudorandom generation itself is a solved problem at the level most games need. Modern generators such as the Mersenne Twister have periods so long that exhaustion is not a practical concern, and the statistical literature on generator quality concerns defects far subtler than any board game could reveal through play [11][12]. The realistic threats are not mathematical. They are implementation and governance threats: a seed derived from a predictable clock, a server operator who can reroll unfavourable outcomes, a client that reports its own rolls without authority, a bug that maps random integers to faces with modulo bias, or a well-meaning pity system that secretly softens losing streaks. Transparency design should aim at these threats, because they are the ones a sceptical player is actually imagining.\n\nModulo bias deserves a precise statement because it is the rare defect that is both real and tiny. Mapping a uniform integer from 0 to 255 onto six faces by remainder gives faces 0 through 3 a probability of 43/256 and faces 4 and 5 a probability of 42/256, a relative difference of about 2.4 percent between favoured and unfavoured faces. With a 32-bit source the same bias shrinks to roughly one part in a billion and is undetectable in any feasible sample. The lesson generalises. Some alleged biases are large enough to matter and small enough to hide in a single session, which is exactly why audit design needs sample-size arithmetic rather than impressions [7][11].\n\nVerifiable randomness schemes import an idea from cryptography: commitment. The server publishes a hash of a secret seed before play, generates rolls deterministically from that seed combined with a public nonce or counter, and reveals the seed afterwards. Anyone can then recompute the hash, confirm it matches the commitment, and replay the sequence to confirm that the rolls shown were the rolls the committed seed produces. Variants add a client contribution so that neither side alone controls the seed, or use a public randomness beacon. The scheme proves consistency with a prior commitment. It does not prove that the committed seed was chosen fairly, that the server did not try many seeds and commit to a favourable one, or that the mapping from generator output to dice faces was the mapping described. Those gaps are where design attention belongs [12][5].\n\nDistribution displays have their own theory. A histogram of past sums is a descriptive statistic, and its message depends entirely on the comparison it invites. Bars without an expected curve invite the eye to compare bar heights with each other, which for 2d6 guarantees apparent anomalies because the true distribution is triangular. Bars against expected counts, with a band showing ordinary sampling variation, invite the correct comparison. The same holds for a player's personal history: a mean roll of 6.4 over forty rolls sounds like persecution until the display notes that the standard error at that sample size is about 0.38, putting 6.4 within ordinary range of 7. Legibility is not more data; it is data with its uncertainty attached [8][10].\n\nFinally, tabletop design theory reminds us what the dice are for. Engelstein's encyclopedia of mechanisms treats dice rolling as a resolution device whose output distribution is part of the game's economy: the triangular 2d6 curve is chosen precisely because central results are common and extremes are rare [5]. An adaptation that secretly flattened that curve, whether to reduce frustration or to manufacture drama, would not merely be dishonest; it would be a different game from the one on the box. Transparency is therefore also fidelity. The digital version owes players the distribution the physical game promised, and the evidence that it delivered that distribution."
+    },
+    {
+      "title": "Method",
+      "text": "The scenario model is a single public 2d6 roll, repeated, in a digital board game where each roll is shown to all players and recorded in order. The two dice are fair and independent, giving 36 equally likely ordered outcomes and the triangular sum distribution stated in the theoretical background. Three quantities are tracked throughout: the sum, whether the roll is a double, and whether the sum crosses thresholds that typical games care about, such as seven exactly, ten or more, and four or less. No pity system, streak breaker or weighted table is present in the baseline; departures from the baseline are treated as design interventions that must be disclosed.\n\nStreak probabilities are computed exactly from independence. The probability of no seven in a specified block of n rolls is (5/6) raised to n, because each roll avoids seven with probability 30/36. The probability of at least one double in n rolls is one minus (5/6) raised to n, since doubles also occur with probability 6/36. Runs anywhere inside a longer session are computed by a small dynamic program over current run length, which counts the probability that a run of a stated length has occurred at least once. This distinction between a specified block and somewhere in a session is the single most important correction the article offers to player intuition, so both forms are reported side by side.\n\nAudit calculations use two standard tools. The first is the standard error of the mean sum: the standard deviation 2.42 divided by the square root of the number of rolls, with a 95 percent interval of plus or minus 1.96 standard errors. The second is the chi-square goodness-of-fit test over the eleven sum categories, which has ten degrees of freedom and a 5 percent critical value of 18.307. Expected counts for a sample of size n are n multiplied by each category probability; the rarest categories, sums of 2 and 12, each expect n/36 rolls, so the usual requirement that expected counts reach at least five already forces n to at least 180 before the test is even well behaved [6][7].\n\nSample size for detecting a biased face uses the normal approximation for a proportion. To detect a change of size delta in a face probability near 1/6, with a two-sided 5 percent test and 80 percent power, the required number of individual die rolls is approximately 7.84 times p times (1 minus p), divided by delta squared, where 7.84 is the square of 1.96 plus 0.84. This approximation is deliberately transparent rather than exact; its purpose is to show orders of magnitude. A bias worth arguing about, such as one face rising from 16.7 to 20 percent, and a bias at the edge of relevance, a rise of one percentage point, are both evaluated so that designers can see what verification can and cannot promise.\n\nAn illustrative audit sample of 360 rolls is used to demonstrate the chi-square calculation end to end. Expected counts are then the integers 10, 20, 30, 40, 50, 60, 50, 40, 30, 20 and 10. The observed counts in the example are 14, 18, 34, 38, 55, 52, 48, 44, 26, 19 and 12, which sum to 360 and look, to an unaided eye, like a distribution with too many extreme lows and too few sevens. The test statistic is computed term by term so that readers can see how unremarkable the total is. The example is labelled illustrative wherever it appears; it is a teaching sample constructed for this article, not telemetry from a shipped game.\n\nHistory displays are evaluated against a legibility criterion with three parts. A display passes if a player can read, without leaving the panel, how many rolls the summary covers, what the expected value or expected counts are, and how much variation is ordinary at that sample size. A last-twenty-rolls strip is examined in detail because it is the most common design: in twenty rolls the expected number of sevens is 3.33 with a standard deviation of 1.67, the probability of no seven at all is 2.6 percent, and the probability of six or more sevens is about 10.2 percent. Any strip that shows counts without those anchors fails the criterion, however attractive its typography.\n\nVerifiability schemes are assessed by the questions they answer. For each scheme the method asks who chose the seed, when it was committed, what public input is mixed in, how generator output maps to faces, when the seed is revealed, and what a player can recompute without trusting the operator's software. Animation honesty is assessed by a matching criterion: the outcome must be fixed before the animation starts, the animation must be a function of that fixed outcome rather than a second random draw, and any client that renders the roll late, skips it or replays it from history must show the same faces. Schemes and animations are then graded against the stakes of the game, from a casual family adaptation to a ranked or prize-bearing one.\n\nThe model has clear limits. It assumes independent fair dice as the promised baseline, so it cannot decide whether a particular game's design should use dice at all, or whether a disclosed catch-up mechanism improves it. It treats players as observers of a public sequence, ignoring chat dynamics, reputation and the social cost of accusing an opponent. Its power calculations use normal approximations that a production audit should replace with exact tests. These limits are acceptable for the article's purpose, which is to price transparency options and to show which arguments about fairness can be settled by evidence at which sample sizes. No claim is made about any specific commercial adaptation.\n\nThe procedure can be summarised as a protocol with explicit selection criteria. The first step selects the promised baseline, fair independent dice, and excludes hidden weighting from the baseline by definition. The second step defines the data source for each calculation: exact enumeration for probabilities, the run-length program for session streaks, and stated sample sizes for audit quantities. The third step performs the analysis, comparing specified-block probabilities with somewhere-in-session probabilities and comparing observed audit counts with expected counts. The fourth step is a review against the legibility criterion and the animation-matching criterion, checking inclusion of sample size, expectation and uncertainty in every display assessed. This protocol keeps each claim tied to a reproducible calculation rather than to impressions of fairness."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result is a catalogue of ordinary misfortune. A specified block of ten rolls contains no seven with probability 16.2 percent, roughly one block in six. Twenty rolls without a seven has probability 2.6 percent for a specified block, uncommon but unexceptional across a player base. Inside a fifty-roll game, however, a run of ten consecutive non-sevens somewhere occurs with probability about 83.7 percent, and inside a hundred-roll session the probability rises to about 98.0 percent. The drought that feels like a verdict on the generator is, at session scale, close to a certainty. An interface that does nothing to teach this will spend its life answering accusations that the mathematics already acquits.\n\nDoubles tell the same story from the other side. At least one double appears in five rolls with probability 59.8 percent, and twelve rolls without a double has probability 11.2 percent. Clusters of doubles are therefore expected, and so are their absences. Threshold streaks are sharper still. Needing seven or more succeeds with probability 21/36, about 58.3 percent, so three consecutive failures in a specified window have probability about 7.2 percent, and somewhere in fifty rolls a run of three such failures occurs with probability about 91.2 percent. A player who needs three good rolls in a row at three dramatic moments is not being persecuted when the sequence breaks; the break is the default outcome of the session length.\n\nThese numbers set the design requirement for roll history. A history strip that shows only the last twenty sums, colour-coded by player, will regularly display droughts and clusters that look meaningful. In twenty rolls the count of sevens has mean 3.33 and standard deviation 1.67, so zero sevens (2.6 percent) and six or more sevens (about 10.2 percent) are both routine sights across many players and many evenings. The remedy is not to hide the history; hiding it feeds the suspicion it was meant to calm. The remedy is to annotate it. Show the count of rolls covered, mark the expected count for the highlighted category, and, where space allows, shade the range that contains the central bulk of honest outcomes. A player who sees that two sevens in twenty rolls sits inside the ordinary band has been given an answer, not a dismissal.\n\nDistribution displays need the same discipline at larger scale. A season histogram for a player with 360 rolls should plot observed counts against the expected 10, 20, 30, 40, 50, 60, 50, 40, 30, 20 and 10, not against a flat line and not against another player's bars alone. The illustrative audit sample in the method section shows why. Its counts, 14, 18, 34, 38, 55, 52, 48, 44, 26, 19 and 12, look lopsided: too many twos, too few sevens, a bulge at eight. The chi-square statistic is nevertheless only about 5.46 on ten degrees of freedom, far below the 5 percent critical value of 18.307. An honest generator produces a sample at least this lopsided most of the time. A display that prints the statistic, its degrees of freedom and a plain-language reading turns an accusation into a checkable claim.\n\nThe audit arithmetic then draws the boundary of what evidence can settle. With 100 rolls, the standard error of the mean sum is 0.242 and the 95 percent interval is about plus or minus 0.47, so a player averaging 6.6 over a hundred rolls has learned almost nothing. With 1,000 rolls the interval tightens to about plus or minus 0.15, and with 10,000 rolls to about plus or minus 0.047. Personal histories reach the informative range only after sustained play, which means the platform, not the individual, is the right unit for fairness auditing. Aggregate statistics across all players, published on a schedule with sample sizes attached, can detect defects that no individual's history ever could. A transparency page that reports last month's ten million rolls by sum category is worth more than any per-player chart.\n\nFace-level bias detection sharpens the point. Raising one face from 16.7 percent to 20 percent is a large, game-distorting defect, yet detecting it with conventional power needs roughly 980 individual die rolls. A one-percentage-point inflation, 16.7 to 17.7 percent, needs roughly 10,900 rolls. Two consequences follow. First, support teams should never promise to investigate a single match for bias; the sample cannot carry the conclusion, and pretending otherwise teaches players that noise is evidence. Second, engineering should log rolls centrally and test them automatically, because only central logging reaches the sample sizes where a real defect, such as a bad integer-to-face mapping after an update, becomes visible within days rather than seasons [7][11].\n\nMultiple testing is the quiet trap inside every public statistics page. Eleven sum categories, six faces, several game modes and dozens of player cohorts produce hundreds of implicit comparisons, and at a 5 percent threshold some will look significant by construction. A Bonferroni correction across just the eleven categories moves the per-category threshold to about 0.0045. Teams that publish dashboards without such discipline will manufacture their own scandals: a category crosses a naive threshold, a screenshot circulates, and the correction, however correct, reads as an excuse. The display should therefore show effect sizes with intervals rather than red and green verdicts, and the audit policy should state in advance which tests trigger action [8][10].\n\nSeeded and committed randomness addresses a different fear: not that the distribution is wrong in aggregate, but that this roll, in this match, was chosen after the fact. The commit-reveal pattern answers that fear directly. Before the match the server publishes a hash of its secret seed; rolls are derived from the seed and a public counter; after the match the seed is revealed and anyone can replay the sequence. The strength of the scheme rests on details players rarely see. The seed must carry enough entropy that guessing it from the hash is infeasible, a 128-bit seed makes brute force a non-issue, and the derivation must be specified exactly, including how generator output becomes faces, or the replay proves nothing about the step that matters.\n\nCommitment alone does not prove the seed was chosen fairly. An operator who can try many seeds offline and commit to one that favours a preferred player has broken the spirit while honouring the letter. Mixing in a client contribution, so that the final seed depends on values from both server and players, closes much of that gap, provided the contributions are themselves committed before any party can adapt. Public randomness beacons and verifiable random functions offer stronger guarantees at higher complexity. The design question is proportionality. A casual adaptation needs a logged, replayable sequence and honest statistics. A ranked ladder with prizes justifies commit-reveal with client contribution and a published verification tool. Applying prize-grade cryptography to a family game wastes effort; applying family-grade trust to a prize game invites exactly the dispute the scheme exists to prevent [12][5].\n\nAnimation honesty is cheaper than cryptography and, for most players, more persuasive. The rule is simple: draw the outcome first, then animate to it. The tumbling dice are a rendering of a fixed result, never a second draw that might disagree. Three failure modes break the rule in shipped-feeling ways. A physics simulation that settles where it settles, with the rules reading the simulated faces, makes the outcome depend on frame rate and device, so two clients can honestly disagree. A predetermined outcome with a careless animation can show a face, hesitate, and flip to the recorded face, which reads as substitution even when the record never changed. A skip or fast-forward that reveals a different pair from the one a watching opponent saw destroys the shared-history premise on which the whole interface rests.\n\nThe remedies are correspondingly concrete. Simulate the tumble as a visual trajectory that ends on the drawn faces, with the final orientation fixed from the first frame. Keep animation duration independent of outcome, so that a long dramatic roll does not correlate with high sums and teach players to read the timing instead of the dice. On reconnect or replay, render the recorded faces exactly, labelled as a replay. If a player skips animation, show the same faces in the log entry the skip produces. None of this requires new mathematics. It requires treating the animation as evidence and testing it like evidence, across devices, frame rates and interruption paths [1][3].\n\nStreak perception deserves its own interface answer because it is the complaint players actually file. A well-designed history panel can meet the complaint on its own terms. When a player opens the panel after a drought, the panel can state the longest run without the relevant result in this match and the probability that an honest session of this length contains a run at least that long. That single sentence, computed by the run-length dynamic program in the method section, reframes the experience accurately: a ten-roll drought in a fifty-roll game is an 83.7 percent event, not a one-in-a-million insult. The same treatment applies to an opponent's cluster. Showing that three consecutive rolls of ten or more, probability about 0.46 percent in a specified window, becomes unremarkable across the many windows a session contains, defuses the accusation without mocking the accuser [8][9].\n\nDisclosed intervention is the boundary case that separates design from deception. Some adaptations soften dice: a catch-up roll after repeated failures, a draft that weights against recent extremes, a beginner mode with a flatter distribution. The model in this article does not forbid such systems. It forbids hiding them. A disclosed pity rule is a rule, and players can price it into their decisions exactly as they price the triangular curve. A hidden one corrupts every transparency instrument built on top of it: histories stop matching the published distribution, audits flag the intervention as bias, and the eventual discovery, which is a matter of time once players aggregate data, retrospectively poisons every honest roll the game ever produced. If the design needs mercy, print the mercy in the rules [2][4].\n\nGovernance completes the technical picture. Someone must own the roll log, the audit schedule and the incident response when a test does fire. The log should record match identifier, roll index, faces, the seed commitment where one exists, and the software version that produced the roll, because the most likely real defect is a versioned bug, not a conspiracy. Retention should match the dispute window: long enough for a player to challenge a match and for the team to replay it, with personal data minimised to what the replay needs. Publishing an annual or seasonal fairness report, with total rolls, category counts and test results, converts transparency from a feature into a track record, and a track record is what trust actually accumulates from.\n\nA counter-argument holds that all this machinery answers a vocal minority while most players never open a history panel. The premise is probably true and the conclusion does not follow. Transparency instruments work partly by existing: the player who never checks still plays differently in a game where checking is possible, and the accuser who does check becomes, when the numbers acquit the generator, the most credible defender in the thread. The cost asymmetry also favours building them. A history log and an annotated distribution are modest features; a public belief that rolls are rigged is an existential one. Designers insure against rare catastrophic beliefs with cheap visible evidence, exactly as physical games do when they let any player inspect the dice.\n\nAccessibility and clarity constraints shape how the evidence is presented. Colour alone must not carry the distinction between expected and observed, between one player's rolls and another's, or between a replay and a live roll. Counts and intervals should be available as text for screen readers, not only as bar heights. Animation controls, including reduced motion and instant results, must preserve the recorded faces and the log entry, so that the accessible path is not a less verifiable path. Transparency that only some players can use is a two-tier trust system, and the tier that cannot check will reasonably wonder why [3][5].\n\nPutting the layers together gives a proportionate specification. Every adaptation should log public rolls in order, show a history with sample size and expected values, animate only the drawn outcome, and publish aggregate distribution statistics on a schedule. Competitive adaptations should add seed commitment before the match, reveal after it, and a verification tool that a player can run without trusting the operator's word. Prize-bearing play should add client contribution or an equivalent guard against seed shopping, independent audit of the derivation code, and a stated dispute procedure. Each layer answers the fear the previous layer cannot: visibility answers what happened, statistics answer whether the pattern is ordinary, and verifiability answers whether this match could have been rewritten."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Dice-roll transparency is the work of replacing physical evidence with designed evidence. The scenario model shows that the experiences players cite against digital generators, droughts of sevens, clusters of doubles, an opponent's run of high rolls, are ordinary products of honest 2d6 randomness at session scale. A ten-roll drought inside a fifty-roll game has probability about 83.7 percent. Three consecutive failures to reach seven or more occur somewhere in fifty rolls with probability about 91.2 percent. The generator is usually innocent; the interface, which shows the streak without its context, is what stands accused.\n\nThe first recommendation is to make history legible rather than merely visible. Every roll log and distribution display should carry its sample size, its expected values and the ordinary variation at that size. A last-twenty panel should know that sevens average 3.33 with a standard deviation of 1.67. A season histogram should plot counts against the triangular expectation and report its chi-square statistic with degrees of freedom, remembering that the illustrative lopsided sample in this article scored only about 5.46 against a critical value of 18.307. Evidence presented without uncertainty manufactures the suspicion it was meant to settle.\n\nThe second recommendation is to audit at the scale where auditing works. A hundred-roll history pins the mean sum down only to roughly half a point either way, while exposing a face inflated to 20 percent takes roughly 980 die rolls and a one-point inflation roughly 10,900. Fairness is therefore a platform-level, centrally logged, automatically tested property, published in aggregate on a schedule, with multiple-testing discipline stated in advance. Promising to investigate individual matches for bias promises what arithmetic cannot deliver, and the broken promise costs more trust than a clear explanation of sample size ever will.\n\nThe third recommendation is to match verifiability to stakes and to keep animation honest at every level. Casual play needs a complete public log and statistics. Ranked play justifies seed commitment and reveal with a player-runnable verification tool. Prize play justifies client contribution against seed shopping and independent review of the derivation from generator output to faces. At all levels the outcome is drawn before it is animated, the animation renders that outcome and no other, timing does not leak the result, and replays, skips and reconnects show the recorded faces. A disclosed mercy rule is a legitimate design choice; a hidden one invalidates every instrument above it.\n\nThe contribution of this article is a layered framework, visibility, statistical legibility and verifiability, priced with exact 2d6 arithmetic that any team can recompute. Future work should test history annotations with real players, measuring whether expected-value context reduces rigging accusations without reducing the drama dice exist to create. Until then, the standard is the one physical dice set for free: any player, at any moment, can look at the evidence and satisfy themselves that the roll was fair. A digital adaptation that meets that standard has not merely implemented randomness. It has earned the surrender that makes dice worth rolling.\n\nTwo practical checks summarise the method for a team in production. First, open the history panel after a deliberately unlucky session and confirm that it states the sample size, the expected counts and the probability of a run at least as extreme as the one shown; if it shows only coloured sums, it is an accusation generator. Second, take one completed match, replay its rolls from the log and, where commitment is offered, from the revealed seed, on a clean client; if any face differs, or the replay needs the operator's private software, the verification layer is theatre. Both checks take an afternoon. The trust they protect is the game's licence to roll dice at all.\n\nA last word concerns tone. Players who accuse a generator are rarely asking for a lecture on probability; they are asking whether the game respects them enough to show its work. The instruments proposed here answer in that spirit. A history that admits its own uncertainty, an audit published before anyone demanded it, a seed revealed without being chased and an animation that never flinches from the drawn faces all say the same thing in different registers: nothing here needs your blind faith. Games built on dice ask players to accept outcomes they did not choose and cannot control. That acceptance is the foundation every other mechanic stands on, and it is renewed or spent with every roll the software makes. Transparency is how a digital adaptation keeps renewing it, session after session, streak after ordinary streak, until trust stops being a question players ask and becomes part of the furniture of play."
+    }
+  ],
+  "slug": "dice-roll-transparency-rng-audit-digital-board-game-design",
+  "tables": [
+    {
+      "caption": "Distribution of the sum of two fair dice and expected counts in 360 rolls",
+      "rows": [
+        [
+          "Sum",
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        [
+          "Ordered outcomes",
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        [
+          "Probability (percent)",
+          2.78,
+          5.56,
+          8.33,
+          11.11,
+          13.89,
+          16.67,
+          13.89,
+          11.11,
+          8.33,
+          5.56,
+          2.78
+        ],
+        [
+          "Expected count in 360 rolls",
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          50,
+          40,
+          30,
+          20,
+          10
+        ]
+      ],
+      "source": "Author's exact calculation from 36 equally likely ordered outcomes."
+    },
+    {
+      "caption": "What an audit can see at increasing sample sizes for a 2d6 roll",
+      "rows": [
+        [
+          "Rolls audited",
+          "Standard error of mean sum",
+          "95 percent interval half-width",
+          "Expected count of rarest sum",
+          "Detectable face bias (percentage points)"
+        ],
+        [
+          100,
+          0.242,
+          0.47,
+          2.8,
+          10.4
+        ],
+        [
+          400,
+          0.121,
+          0.24,
+          11.1,
+          5.2
+        ],
+        [
+          1000,
+          0.076,
+          0.15,
+          27.8,
+          3.3
+        ],
+        [
+          10000,
+          0.024,
+          0.047,
+          277.8,
+          1
+        ]
+      ],
+      "source": "Author's scenario model; detectable bias uses the normal approximation in the Method section, two-sided 5 percent test with 80 percent power."
+    }
+  ],
+  "title": "Visible rolls, honest streaks: dice transparency and RNG audit in digital board games"
+}

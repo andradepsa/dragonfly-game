@@ -1,0 +1,270 @@
+{
+  "abstract": "Objective: This article examines rules automation and legal-move highlighting in digital adaptations of board games, including automated upkeep and scoring, legal move previews, forced-move skipping, teaching versus hiding the rules, and edge-case adjudication. Method: A transparent scenario model follows a four-player session of 20 rounds and 80 turns, comparing manual and automated rule handling by session overhead, expected rule errors and highlighting computation cost. Results: Automation saves 966 seconds per session, about 16.1 minutes or 20.3 percent of the manual session, and cuts expected rule errors from 6.0 to 0.48, a 92 percent reduction. Highlighting legality costs only 24.3 milliseconds per turn, while outcome preview grows from 7.2 milliseconds at one ply to 2.33 seconds at three plies, marking where annotation becomes strategy supplied by machine. Conclusion: Adaptations should automate enforcement completely, reveal legality always, announce rather than silently skip forced moves, narrate reasons early and fade that narration, and cite stated principles when adjudicating edge cases.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Rules automation and legal-move highlighting in digital board game adaptations"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative scenario model of rules automation, legal-move highlighting, forced-move skipping and edge-case adjudication in digital board game adaptations, analysed session overhead, expected rule errors and preview computation cost, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Digital board game design is discussed through general design patterns and published research.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Session shape: 4 players x 20 rounds = 80 turns. Deliberation baseline = 80 x 45 = 3,600 seconds. Manual overhead = upkeep 20 x 45 + illegal correction 80 x 0.35 x 6 + forced handling 12 x 8 = 900 + 168 + 96 = 1,164 seconds, giving a manual session of 4,764 seconds (79.4 minutes).",
+    "Automated overhead = upkeep 20 x 3 + illegal correction 80 x 0.05 x 6 + forced announcements 12 x 1.5 + highlight scanning 80 x 1.2 = 60 + 24 + 18 + 96 = 198 seconds. Saving = 1,164 - 198 = 966 seconds = 16.1 minutes, which is 966 / 4,764 = 20.3 percent of the manual session.",
+    "Expected rule errors E = rounds x checks per phase x error rate per check. Manual: 20 x 12 x 0.025 = 6.0 errors per session. Automated: 20 x 12 x 0.002 = 0.48 errors per session. Reduction = (6.0 - 0.48) / 6.0 = 92 percent; expected repair burden at 90 seconds per error falls from 540 to 43.2 seconds.",
+    "Legal-move highlighting cost = candidates x predicates x cost per predicate + legal moves x draw cost = 42 x 9 x 0.05 + 18 x 0.3 = 18.9 + 5.4 = 24.3 milliseconds per turn, which is 24.3 percent of a 100-millisecond interaction budget.",
+    "Outcome preview cost at depth d = branching factor^d x 0.4 milliseconds, with branching factor 18. One ply: 18 x 0.4 = 7.2 milliseconds. Two plies: 324 x 0.4 = 129.6 milliseconds. Three plies: 5,832 x 0.4 = 2,332.8 milliseconds = 2.33 seconds.",
+    "Edge-case exposure: interacting card pairs = 48 x 47 / 2 = 1,128 pairs. Direct test coverage of 250 pairs gives 250 / 1,128 = 22.2 percent pairwise coverage. Guided narration cost = 5 rounds x 10 seconds = 50 seconds, less than the 90-second repair cost of a single rule dispute it may prevent."
+  ],
+  "keywords": [
+    "rules automation",
+    "legal-move highlighting",
+    "digital board games",
+    "automated upkeep",
+    "forced moves",
+    "game design"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:05:00Z",
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Fullerton, T.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "Game Design Workshop: A Playcentric Approach to Creating Innovative Games",
+      "url": "https://www.crcpress.com/Game-Design-Workshop-A-Playcentric-Approach-to-Creating-Innovative-Games/Fullerton/p/book/9781138098770",
+      "year": 2019
+    },
+    {
+      "authors": "Adams, E.",
+      "database": "new riders",
+      "source": "New Riders",
+      "source_site": "pearson.com",
+      "title": "Fundamentals of Game Design",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/fundamentals-of-game-design/P200000003172",
+      "year": 2014
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "url": "https://mitpress.mit.edu/9780262516518/half-real/",
+      "year": 2005
+    },
+    {
+      "authors": "Egenfeldt-Nielsen, S.; Smith, J. H.; Tosca, S. P.",
+      "database": "taylor francis",
+      "source": "Routledge",
+      "source_site": "routledge.com",
+      "title": "Understanding Video Games: The Essential Introduction",
+      "url": "https://www.routledge.com/Understanding-Video-Games-The-Essential-Introduction/Egenfeldt-Nielsen-Smith-Tosca/p/book/9781138739178",
+      "year": 2020
+    },
+    {
+      "authors": "Costikyan, G.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Uncertainty in Games",
+      "url": "https://mitpress.mit.edu/9780262018965/uncertainty-in-games/",
+      "year": 2013
+    },
+    {
+      "authors": "Norman, D. A.",
+      "database": "basic books",
+      "source": "Basic Books",
+      "source_site": "basicbooks.com",
+      "title": "The Design of Everyday Things: Revised and Expanded Edition",
+      "url": "https://www.basicbooks.com/titles/don-norman/the-design-of-everyday-things/9780465050659/",
+      "year": 2013
+    },
+    {
+      "authors": "Cairns, P.; Power, C.; Barlet, M.; Haynes, G.",
+      "database": "sage journals",
+      "source": "Games and Culture",
+      "source_site": "journals.sagepub.com",
+      "title": "Enabled players: the value of accessible digital games",
+      "url": "https://doi.org/10.1177/1555412019893877",
+      "year": 2021
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A formal approach to game design and game research",
+      "url": "https://www.aaai.org/Library/Workshops/2004/ws04-04-001.php",
+      "year": 2004
+    },
+    {
+      "authors": "Engelstein, G.; Shalev, I.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "Building Blocks of Tabletop Game Design: An Encyclopedia of Mechanisms",
+      "url": "https://www.crcpress.com/Building-Blocks-of-Tabletop-Game-Design-An-Encyclopedia-of-Mechanisms/Engelstein-Shalev/p/book/9781138365490",
+      "year": 2020
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A physical board game distributes its rules across the table. One player remembers the upkeep order, another checks whether a tile may legally be placed, a third recounts victory points aloud, and the rulebook arbitrates whatever memory cannot settle. That social machinery is slow, but it is also visible. Everyone can watch a score being counted, challenge a placement before it hardens into state, and learn the system by repeatedly performing its procedures. A digital adaptation removes most of that machinery and replaces it with code. The central design question of this article is what that replacement should do to the player's relationship with the rules: execute them silently, display them continuously, or teach them while executing them [1][2]?\n\nRules automation covers several distinct functions that are often bundled together and should not be. Automated upkeep advances phases, collects income, refreshes exhausted cards, moves markers and applies end-of-round scoring without asking anyone to remember the sequence. Legal-move highlighting works in the opposite direction: instead of removing a decision, it annotates the decision space, showing which placements, purchases or movements the rules currently permit. Forced-move skipping removes a turn that contains no choice at all, because exactly one legal action exists. Edge-case adjudication is the least visible function: the program must decide what happens when two special cards, a timing window and a tie-break rule collide in a combination the designer may never have consciously imagined.\n\nThese functions pull against each other. Automation saves time and prevents arithmetic slips, yet every silently executed step is a step the player no longer practises, and therefore may never learn. Highlighting prevents illegal attempts, yet a board covered in glowing options can quietly replace strategic reading with menu scanning: the player stops asking what the position demands and starts asking which highlighted square looks best. Skipping forced moves respects the player's time, but a forced move is sometimes the moment a beginner finally understands why the position has collapsed to a single option. The adaptation that maximises speed is not automatically the adaptation that preserves the game.\n\nThis article prices those trade-offs in a transparent scenario model. The reference game is a four-player digital adaptation played over 20 rounds, giving 80 player turns. Each round ends with an upkeep and scoring phase containing 12 rule checks. On an average turn the position offers 18 legal moves drawn from 42 candidate actions the interface might plausibly present. Fifteen percent of turns are forced, with exactly one legal move. These numbers describe a medium-weight euro-style board game rather than any specific title, and every result below can be recomputed from them.\n\nThe headline result is that automation is worth a great deal of time and a great deal of correctness. Manual upkeep, illegal-move correction and forced-move handling add 1,164 seconds of overhead to the session. The automated equivalent, even after charging the player 1.2 seconds per turn for scanning highlighted options, adds 198 seconds. The saving is 966 seconds, or 16.1 minutes, roughly one fifth of the manual session length. Expected rule errors fall from 6.0 per session to 0.48, a reduction of 92 percent, under the error rates stated in the Method section. Few interface decisions in a board game adaptation buy that much.\n\nThe second result qualifies the first. Highlighting legality is cheap for the computer and expensive to extend. Validating 42 candidates and drawing 18 highlights costs about 24.3 milliseconds, comfortably inside a 100-millisecond interaction budget. Previewing the outcome of every legal move one ply deep is also cheap. Extending that preview to two plies costs 129.6 milliseconds of scoring alone, and three plies cost 2.33 seconds, at which point the interface is no longer annotating the game but playing a visible fragment of it on the player's behalf. Somewhere between showing what is legal and showing what is good, assistance becomes substitution, and the boundary can be located with arithmetic as well as with taste.\n\nA third result concerns teaching. A fully automated adaptation can be played competently by someone who could not state a single rule of the underlying game, which is a triumph of access and a failure of transmission. If that player later sits at a physical copy, or if the digital version changes a rule in an update, the hidden machinery becomes a liability. The design answer developed here is graduated disclosure: automate execution from the first minute, but reveal reasons on demand and by default early on, so that the program behaves like a patient teacher who does the bookkeeping while narrating it, then gradually stops narrating [3][4].\n\nThree research questions organise the analysis. First, how much session time and how many rule errors does automation of upkeep, legality and forced moves actually save under stated assumptions? Second, what does legal-move highlighting cost computationally as candidate count, branching factor and preview depth grow, and where does preview stop being annotation? Third, how should an adaptation divide labour between hiding rules for fluency and teaching rules for transfer, including the adjudication of edge cases that no tutorial anticipated? The answers are developed through the scenario model and then translated into concrete interface policy.\n\nThe scope excludes neighbouring adaptation problems. Turn timers, undo systems and dice randomisation raise different questions and are not treated here, except where an automated ruling must be explainable after the fact. The subject is strictly the rule engine and its presentation: what the program enforces, what it shows, what it skips and what it explains."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Rules are the defining material of games, and board games make that material unusually explicit. In the classic account, a game is a system of rules that players agree to inhabit, and the pleasure of play depends partly on the tension between the formal system and the fiction or theme laid over it [1][5]. At a physical table the formal system is operated by the players themselves. Counting, checking and remembering are not overhead external to the game; for many groups they are part of its ritual texture, the moments in which the state of the contest is publicly confirmed. Digitisation breaks that arrangement. The formal system still exists, but it is operated by software, and the player's contact with it becomes mediated by whatever the interface chooses to reveal.\n\nGame design theory distinguishes the rules as written, the rules as enforced and the rules as understood. A rulebook states the first. A referee, human or computational, implements the second. Each player's mental model constitutes the third. At a physical table these three drift apart constantly, and the drift is repaired socially: a misremembered upkeep step is caught, argued over and corrected, and the correction itself teaches. In a digital adaptation the enforced rules are whatever the code does, with perfect consistency and no embarrassment. If the code diverges from the rulebook, players experience the divergence as the game itself, and if the interface never shows the underlying rule, the understood rules may remain permanently thinner than either of the other two [2][6].\n\nMeaningful choice provides the sharpest criterion for forced-move skipping. A decision with exactly one legal option is not a choice in any sense that design theory recognises; it is a confirmation ritual. Removing it cannot reduce strategic depth, because there was no depth in that node of the tree. Yet the ritual sometimes carries information. Watching the interface announce that only one move remains legal tells a player that their position has narrowed, and executing that move by hand can be the moment the consequence of earlier decisions becomes emotionally real. The theory therefore supports skipping the input while preserving the announcement: remove the click, keep the comprehension [3][7].\n\nLegal-move highlighting sits at the boundary between interface and cognition. Human-computer interaction research has long held that recognition is easier than recall, and that systems should show available actions rather than requiring users to remember them. A highlighted board converts a memory test into a perception task. That conversion is merciful for beginners and for players returning after months away, but it changes the skill being exercised. Expert board play includes an internalised legality sense, a felt knowledge of what the position permits, built through years of attempted and rejected moves. Highlighting externalises that sense. Whether the externalisation is a ramp or a crutch depends on whether the player is expected ever to play without it [8][9].\n\nThe mechanics, dynamics and aesthetics framework clarifies what automation alters. Automating upkeep changes a mechanic, the procedure by which state advances, but its largest effects appear one layer up. Dynamics change because players stop budgeting attention for bookkeeping and spend it on strategy, and because errors that once created accidental comebacks or grievances disappear. Aesthetics change because the game feels smoother, faster and more authoritative, but also more opaque, closer to a video game and further from a shared table ritual. Designers who evaluate automation only as a convenience feature will miss the dynamic and aesthetic shifts, which are where player attachment is won or lost [10].\n\nTabletop design literature adds a warning about hidden state and hidden procedure. Mechanisms in physical games are constrained by what components can show: a track displays a score, a card in hand conceals information, a token marks exhaustion. Digital adaptations can compute anything, including quantities the physical game deliberately left to estimation, such as exact remaining scoring potential or the precise set of moves that avoid elimination. Computing a quantity and displaying it are separate decisions. The physical game's information design, what is public, what is private and what is merely hard to calculate, is part of its balance, and an adaptation that casually displays everything the engine knows can unbalance a design that was tuned around productive uncertainty [11][12].\n\nLearning theory frames the teaching-versus-hiding dilemma as a problem of scaffolding. A scaffold supports performance while a skill is fragile and is withdrawn as competence grows. Permanent, invisible automation is a scaffold that is never withdrawn and never even seen; it produces fluent performance with no underlying model. Graduated disclosure applies the scaffolding idea to rule presentation: early games narrate upkeep steps and explain why a move is illegal or forced, later games compress those explanations into icons and logs, and expert settings silence them almost entirely. The automation itself need not change at all. Only its narration fades [4][6].\n\nAccessibility research strengthens the case for automation while complicating its presentation. Automated bookkeeping removes barriers for players with memory, arithmetic or attention difficulties, and legal-move highlighting removes the need to hold a large rule set in working memory while planning. These are substantial inclusions, not cosmetic ones. But highlighting that relies on colour alone, explanations that vanish before they can be read, and forced moves skipped without announcement create new barriers for other players. The accessible design is therefore not the most automated design; it is the design whose automation is perceivable, reviewable and adjustable in speed and verbosity [9].\n\nEdge cases deserve theoretical attention because they expose the difference between a rule system and a program. A rulebook can rely on a general principle, such as resolving effects in turn order, and trust humans to apply it to combinations nobody enumerated. A program must produce a definite outcome for every reachable state, including states created by the interaction of expansion cards released years apart. Each such outcome is effectively a ruling, and rulings accumulate into precedent whether or not anyone intended them. Treating adjudication as design, with principles stated in advance and logs that cite them, keeps that precedent coherent instead of accidental [5][11].\n\nFinally, trust ties the threads together. Players accept automated rulings when the system has earned credibility: consistent behaviour, visible state changes, explanations available at the moment of surprise, and a record that can be inspected afterwards. They resist automation when scores change without visible cause or a move they believed legal is silently absent from the highlighted set. The difference is rarely the correctness of the code. It is whether the interface gives players enough of the rule system to predict the code, because prediction is what turns an opaque authority into a trusted referee [8][10]."
+    },
+    {
+      "title": "Method",
+      "text": "The scenario is a single session of a four-player digital board game adaptation. The game runs for 20 rounds, so the session contains 80 player turns. Ordinary deliberation, the time a player spends thinking about strategy, is set at 45 seconds per turn and is identical in every configuration compared. That gives a deliberation baseline of 3,600 seconds, or 60 minutes, against which rule-handling overhead is measured. Holding deliberation constant is a deliberate simplification: in practice automation may change how long people think, and that effect is discussed qualitatively rather than hidden inside the arithmetic.\n\nEach round ends with one upkeep and scoring phase, so the session contains 20 such phases. A phase comprises 12 discrete rule checks: income collection, card refresh, marker movement, majority scoring, tie-breaking and similar steps. Performed manually by players at a table or in a minimally assisted digital client, a phase is assumed to take 45 seconds, including counting aloud and resolving small disagreements. Automated, the same phase takes 3 seconds of animation that players can watch or skip. Manual upkeep therefore costs 900 seconds per session and automated upkeep costs 60 seconds, a saving of 840 seconds before any other function is considered.\n\nLegal-move handling is modelled through illegal attempts. Without highlighting, a player is assumed to attempt an illegal action 0.35 times per turn on average, a rate that blends beginners, who attempt often, with experienced players, who rarely do. Each attempt costs 6 seconds: the rejection, the explanation or argument, and the return to planning. Across 80 turns that is 168 seconds. With highlighting, illegal attempts fall to 0.05 per turn, because most illegality is visible before commitment, leaving 24 seconds of correction. Highlighting is not free for the player, however. Scanning the highlighted set is charged at 1.2 seconds per turn, or 96 seconds per session, representing the attention spent reading the annotation rather than the raw position.\n\nForced moves occur on 15 percent of turns, which is 12 of the 80 turns. Handled manually, a forced turn costs an extra 8 seconds beyond deliberation: the player searches for alternatives, confirms none exist and executes the sole option. Automated skipping replaces that with a 1.5-second announcement showing the forced action and its reason. Manual forced-move handling therefore costs 96 seconds and automated handling costs 18 seconds, saving 78 seconds. The announcement time is retained deliberately; an instantaneous skip would save slightly more and teach considerably less, a trade examined in the discussion.\n\nRule errors are modelled separately from time. Each of the 12 checks in each of the 20 upkeep phases can be performed incorrectly. The manual error rate is set at 2.5 percent per check, reflecting arithmetic slips, forgotten steps and misapplied tie-breaks across a mixed-experience group. Expected manual errors are therefore 20 times 12 times 0.025, which equals 6.0 errors per session. The automated error rate is set at 0.2 percent per check, representing residual implementation defects and unanticipated edge cases rather than arithmetic. Expected automated errors are 0.48 per session. Each error, when discovered, is assumed to cost 90 seconds of dispute and repair, giving expected repair burdens of 540 seconds manually and 43.2 seconds automated; these repair figures are reported separately and are not added into the session overhead totals, to avoid double counting with the correction time already charged.\n\nComputational cost is modelled for the highlighting function. On an average turn the interface considers 42 candidate actions, of which 18 are legal. Validating one candidate requires checking 9 rule predicates, such as resource sufficiency, adjacency, occupancy, timing window and card-specific restrictions, at an assumed 0.05 milliseconds per predicate. Validation therefore costs 42 times 9 times 0.05, which is 18.9 milliseconds. Drawing each legal highlight costs 0.3 milliseconds, so 18 highlights cost 5.4 milliseconds. The total highlighting cost is 24.3 milliseconds, compared against a 100-millisecond interaction budget, the conventional threshold below which a response feels immediate.\n\nPreview depth extends the same calculation. Scoring the outcome of one resulting position is assumed to cost 0.4 milliseconds. A one-ply preview of all 18 legal moves costs 7.2 milliseconds. A two-ply preview, in which each legal move is followed by each of an assumed 18 replies, scores 324 positions and costs 129.6 milliseconds. A three-ply preview scores 5,832 positions and costs 2,332.8 milliseconds, or about 2.33 seconds. Branching is held at 18 for simplicity; real games vary, and the sensitivity of the conclusion to that assumption is examined by noting that cost scales with the branching factor raised to the preview depth.\n\nEdge-case exposure is quantified through card interactions. The game is assumed to contain 48 special cards whose effects can interact. The number of unordered card pairs is 48 times 47 divided by 2, which is 1,128 pairs. If a test programme exercises 250 of those pairs directly, pairwise coverage is 22.2 percent. That figure is used to discuss adjudication policy: most interacting combinations will first be met in live play, so the engine needs stated resolution principles and a legible log, not merely a large test suite.\n\nThe procedure follows five steps. First, the selection criteria fix the session shape: four players, 20 rounds, 80 turns, 12 checks per upkeep phase and 18 legal moves from 42 candidates on an average turn. Second, the protocol defines manual and automated handling for upkeep, illegal attempts, forced moves and errors, with a stated cost for each. Third, the analysis computes session overhead, expected errors and highlighting cost under both configurations. Fourth, the compare step ranks configurations by time saved, errors avoided and computational headroom, and locates the preview depth at which annotation becomes substitution. Fifth, the review step tests the teaching implications and the edge-case policy that the numbers imply. Data sources are the stated parameters themselves, since no external sample was collected, and every result can be rebuilt from them.\n\nThe model has clear limits. Deliberation time is held constant although automation plausibly changes it. Error rates are illustrative, not measured, and a veteran group playing a familiar game would err far less than 2.5 percent per check. Branching factor, candidate count and predicate cost vary widely between titles. These simplifications are acceptable for a design tool whose purpose is to compare configurations under stated assumptions and to identify which quantities a development team should measure. They would not support a claim about any particular commercial adaptation, and no such claim is made [2]."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The time results are dominated by upkeep. Manual upkeep and scoring consume 900 seconds of the session, fifteen minutes spent counting, refreshing and advancing markers rather than deciding anything. Automation reduces that to 60 seconds of animation. The 840 seconds saved is 87 percent of the total saving identified in this model, which carries a practical lesson: teams debating exotic assistance features while leaving scoring semi-manual are polishing the small term. The first automation priority in any board game adaptation is the phase nobody enjoys performing and everybody performs slightly differently, the end-of-round bookkeeping whose correct execution is pure procedure [11].\n\nIllegal-move correction is the second term. Without highlighting, illegal attempts cost 168 seconds per session, and that figure understates the damage because it counts only clock time. An illegal attempt interrupts planning, exposes a misunderstanding of the rules in front of the group and can leak strategic intention: the move a player tried to make announces what they wanted. Highlighting cuts correction time to 24 seconds, saving 144 seconds, and it prevents the interruption and the leak as well as the delay. Against this stands the scanning charge of 96 seconds, the attention cost of reading 18 highlighted options each turn. Net of scanning, highlighting still saves 48 seconds of clock time, and its larger benefits are cognitive rather than chronological.\n\nForced-move skipping is the smallest term and the easiest decision. Twelve forced turns cost 96 seconds manually and 18 seconds as announced skips, saving 78 seconds. Because a forced turn contains no choice, none of that saving is purchased with strategic depth. The only thing surrendered is the confirmation ritual, and the 1.5-second announcement preserves the informational part of that ritual: the player sees that the position allowed exactly one action, sees what it was, and can open the explanation if the reason is not obvious. An adaptation that skips silently and instantly would save a further 18 seconds and spend player comprehension to get them, which is a poor exchange rate.\n\nTotal overhead makes the comparison concrete. Manual rule handling adds 1,164 seconds to the 3,600 seconds of deliberation, for a session of 4,764 seconds, about 79.4 minutes. Automated handling adds 198 seconds, for a session of 3,798 seconds, about 63.3 minutes. The saving of 966 seconds is 16.1 minutes, or 20.3 percent of the manual session. In practical terms that is the difference between a game that fits a weeknight and one that does not, and between finishing a campaign scenario and abandoning it at midnight. Time saved by automation is not an abstract efficiency; it is additional games played, which is the currency adaptations are ultimately judged in.\n\nError reduction is at least as valuable. Expected rule errors fall from 6.0 per session manually to 0.48 automated, a reduction of 92 percent, or 5.52 errors avoided. At 90 seconds of dispute and repair per discovered error, expected repair burden falls from 540 seconds to 43.2 seconds. But the deeper cost of a manual error is not the repair time. It is the undiscovered error: the upkeep step forgotten in round six that silently distorts every later decision, and the discovered-too-late error that cannot be unwound without invalidating an hour of play. Automation's real gift is that the state is always the state the rules produce, so outcomes can be attributed to decisions rather than to bookkeeping accidents [1][5].\n\nThat gift has a shadow. When errors were manual, they were also instructive and socially negotiable; a group could forgive, rewind or house-rule. Automated errors, the residual 0.48 per session in this model, arrive with the full authority of the software and cannot be negotiated at the table. A wrong automated ruling feels like a betrayal in a way a friend's miscount does not, precisely because the system claimed infallibility by hiding its workings. The implication is that automation must be paired with auditability: a log that shows each upkeep step, each score change and each adjudication with its reason, so that the rare wrong ruling can be identified, reported and, in casual play, compensated. Authority without audit is fragile [8].\n\nHighlighting cost turns out to be a non-problem at the legality layer and a real problem at the evaluation layer. Validating 42 candidates against 9 predicates costs 18.9 milliseconds, and drawing 18 highlights costs 5.4 milliseconds, for a total of 24.3 milliseconds, under a quarter of the 100-millisecond interaction budget. Even a game with three times the candidates would fit. Legality highlighting should therefore be treated as essentially free computationally, and any decision not to provide it must be defended on design grounds, such as preserving memory skill or information uncertainty, rather than on performance grounds. The interesting costs begin when the interface starts evaluating rather than validating.\n\nOne-ply outcome preview, showing the immediate score or resource change of each legal move, costs 7.2 milliseconds of scoring on top of highlighting, still trivial. Two-ply preview, which also models the best reply, costs 129.6 milliseconds and already exceeds the immediacy budget before rendering. Three-ply preview costs 2.33 seconds, which is not an interface annotation at all but a visible computation the player waits for. The exponential is the point: each additional ply multiplies cost by the branching factor of 18, so the boundary between feasible and infeasible preview is sharp, and it sits exactly where the assistance stops describing the rules and starts supplying strategy.\n\nThat coincidence is fortunate, because the design boundary lies in the same place. Showing that a move is legal teaches the rule system. Showing its immediate consequence, the points gained or resources spent, teaches the economy and is information a competent player would compute anyway. Showing the best reply and the counter-reply performs the opponent modelling that constitutes much of board game skill. An adaptation can defend the first two layers as interface and should recognise the third as an artificial intelligence opponent whispering over the player's shoulder. Where a game wants that whisper, for teaching mode or solo play, it should be labelled as advice, not smuggled in as highlighting [2][7].\n\nBranching factor sensitivity sharpens the policy. In a low-branching game with 6 legal moves, three-ply preview scores 216 positions and costs 86.4 milliseconds, suddenly feasible, while in a high-branching game with 40 legal moves even two-ply preview scores 1,600 positions and costs 640 milliseconds. Feasibility therefore cannot be the criterion; a small game would receive deep advice merely because its tree is narrow. The criterion must be what the preview does to the skill being exercised, applied uniformly, with computation treated as an implementation detail. Designers should decide the deepest preview they are willing to defend pedagogically, then engineer to that depth, rather than letting the branching factor decide for them.\n\nThe teaching question can now be priced rather than merely debated. Suppose guided narration during the first 5 rounds adds 10 seconds per round of explanation, 50 seconds in total, while upkeep is still automated. If that narration prevents even one later rule dispute costing 90 seconds, it has paid for itself in clock time alone, before counting the value of a player who can transfer to the physical game or survive a rules update. Conversely, permanent silence saves those 50 seconds and risks producing the fluent-but-ignorant player described earlier. Graduated disclosure is cheap insurance, and the model shows its premium is smaller than a single error's repair cost [4][6].\n\nWhat should the narration contain? The upkeep log is the natural curriculum, because upkeep is where the rule system's causal structure is densest: income because of territory, points because of majority, exhaustion because of use. Showing each step as a labelled line, with the rule named and the quantities visible, converts 3 seconds of animation into a repeated, contextual lesson delivered exactly when the rule matters. Legal-move highlighting teaches a different lesson, the shape of the possibility space, and it teaches best when a non-highlighted action can be interrogated: selecting a greyed option should explain which predicate failed, in plain language, rather than merely refusing. A refusal with a reason is a tutorial; a refusal without one is a wall [3][9].\n\nForced moves belong in the same curriculum. The announcement that only one move is legal, with the reason stated, is often the clearest possible signal that a strategy has run out of room. Skipping the input while keeping the announcement preserves that signal at a cost of 1.5 seconds. Designers tempted to skip instantly for speed should compare the 18 seconds saved across a whole session with the comprehension lost at the exact moments comprehension is most available. The arithmetic argues for keeping the announcement, and the learning theory agrees.\n\nEdge-case adjudication is where the residual automated error rate of 0.2 percent per check actually lives. With 48 special cards there are 1,128 interacting pairs, and a test programme covering 250 pairs reaches only 22.2 percent pairwise coverage, before considering triples, timing windows and turn-order interactions. Most combinations will therefore be adjudicated first in live play. The engine needs explicit resolution principles, such as active player first, then turn order, with simultaneous effects resolved by a stated priority, and it needs to cite the principle in the log when it applies one. A ruling that cites its principle can be debated, patched and learned from; a ruling that merely happens can only be resented [11][12].\n\nPrecedent management follows. When an edge case is adjudicated in live play, the outcome becomes the de facto rule for every future occurrence, and changing it later in a patch will feel to affected players like a rules change, because it is one. Teams should therefore treat adjudication logs as design documents: review novel combinations that the engine resolved, decide whether the resolution matches intent, and publish clarifications the way physical publishers publish errata. The digital adaptation has quietly become the living rulebook, and it should be edited with the same care.\n\nInformation design deserves a separate caution. Because the engine knows the exact score, the exact legal set and the exact consequences, the temptation is to display all of it continuously. In the physical game some of that information is public but effortful, and the effort is part of the balance: a player who tracks scores mentally earns an advantage that the design may intend to reward. Displaying exact running scores, or highlighting only the moves that avoid elimination, redistributes that advantage to everyone and can flatten the skill gradient the game was tuned around. Automation of enforcement does not oblige automation of awareness. Each displayed quantity should be a decision, not a default [10][12].\n\nAccessibility cuts across every layer and mostly argues for more automation, better presented. Automated upkeep removes arithmetic and memory load. Highlighting removes the need to hold legality rules in working memory while planning. Announced forced moves remove pointless input. The corresponding obligations are presentational: highlights must not rely on colour alone, explanations must persist long enough to be read and be reviewable in a log, animation speed must be adjustable, and narration verbosity must be a player setting rather than a designer's guess. An adaptation that automates enforcement while neglecting presentation has done the easy half [9].\n\nCompetitive integrity adds a final consideration. In ranked play, every assistance layer is also a potential equaliser or a potential exploit. Uniform legality highlighting equalises rules knowledge and shifts competition toward strategy, which most ranked systems want. Outcome preview beyond one ply, if available to all, shifts competition toward evaluating machine suggestions, which few ranked systems want. The policy conclusion is to fix assistance layers explicitly per mode, disclose them in the mode description, and never let them vary silently between opponents. A rule engine that treats players asymmetrically, even through presentation, has stopped being a referee.\n\nTelemetry can replace every illustrative parameter in this model with a measured one. Teams can log upkeep duration, illegal attempt rate with and without highlighting, forced-turn frequency, dispute reports, explanation opens and the combinations involved in novel adjudications. Those logs estimate the true error and correction rates for their audience and reveal whether narration is being read or skipped. The model's role is to identify which quantities matter and what comparisons to make once the logs arrive, so that automation policy is set by evidence about a specific game rather than by genre habit [2][7].\n\nA counter-argument deserves respect. Some adaptations deliberately preserve manual procedure, asking players to move their own tokens and count their own scores, because the ritual is the product being sold to nostalgic audiences. The model does not refute that choice; it prices it at roughly 16 minutes and about five and a half extra rule errors per session under the stated assumptions. A team choosing ritual should know the price and should ensure its audience is buying the ritual knowingly, ideally as an option beside an automated mode rather than as the only way to play. Incoherence, where the marketing promises the table experience and the interface delivers neither ritual nor fluency, is the failure to avoid.\n\nThe synthesis is a division of labour. Let the program enforce everything, because enforcement is where its consistency is worth 16 minutes and 92 percent of errors. Let the interface reveal legality always, immediate consequences usually, and deeper evaluation only as labelled advice. Let narration teach early and fade late, let forced moves be announced but not performed, and let every adjudication cite its principle in a log players can inspect. Automation then does what it is good at, arithmetic and consistency, while players keep what the game is actually about: reading a position, choosing among real options and understanding why the rules made those the options."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Rules automation in a digital board game adaptation is worth a great deal, and the scenario model puts figures on it. Automating upkeep, legal-move presentation and forced-move handling saves 966 seconds in an 80-turn session, about 16.1 minutes or one fifth of the manual session length, even after charging players for scanning the highlighted options. Expected rule errors fall from 6.0 to 0.48 per session, a 92 percent reduction, and with them falls the dispute, repair and silent distortion that manual bookkeeping injects into outcomes. No other interface investment in an adaptation buys time and correctness at that rate.\n\nThe first recommendation is to automate enforcement completely and in priority order. End-of-round upkeep and scoring come first, because they contribute 840 of the 966 seconds saved and most of the error exposure. Legal-move highlighting comes second, preventing illegal attempts, interruptions and leaked intentions at a computational cost of about 24.3 milliseconds per turn, far inside any interaction budget. Forced-move skipping comes third, announced rather than silent, because the 1.5-second announcement preserves the comprehension that the removed click would have forced.\n\nThe second recommendation is to draw the assistance boundary at evaluation, not at legality. Showing what is legal and what it immediately yields is interface; showing the best reply and counter-reply is strategy supplied by machine, and its cost curve, 7.2 milliseconds at one ply, 129.6 at two and 2.33 seconds at three in this model, marks the same boundary computationally. Where deeper preview is offered, label it as advice, confine it to teaching or solo modes, and fix assistance layers explicitly and symmetrically in competitive play.\n\nThe third recommendation is to teach while automating. Graduated disclosure, narrating upkeep steps and refusal reasons early and fading that narration as competence grows, costs about 50 seconds across the first five rounds in this model and pays for itself by preventing a single 90-second dispute, besides producing players who understand the game they are playing. The upkeep log, the interrogable greyed-out option and the announced forced move are the curriculum, delivered at the moments the rules actually bite.\n\nThe fourth recommendation concerns adjudication. With 1,128 interacting card pairs and realistic test coverage near 22 percent, most edge cases will be ruled on first in live play. State the resolution principles in advance, cite them in a player-visible log, review novel rulings as design decisions and publish clarifications as errata. The engine is the living rulebook of the adaptation, and its precedents should be managed as deliberately as its features.\n\nThe contribution of this article is a compact framework for these decisions: session overhead decomposed into upkeep, correction, forced handling and scanning; expected errors from checks and error rates; highlighting cost from candidates, predicates and preview depth. A team can dispute any parameter chosen here, and should replace them with telemetry from its own game. The structure, however, identifies the quantities that decide whether automation serves the game or hollows it out. Automate the arithmetic, reveal the legality, narrate the reasons, and leave the choosing to the players, because choosing, in the end, is the part of the rules that was never bookkeeping.\n\nTwo practical checks summarise the method for a team in production. First, for each assistance layer, write down what it costs the player in seconds and attention, what it saves in correction and dispute, and what skill it externalises; a layer that saves less than it costs, or that externalises the very skill the game exists to exercise, should be cut or made optional. Second, walk through one full round as a new player would meet it, reading only what the interface shows: every score change should have a visible cause, every refusal a stated reason, every forced action an announcement, and every adjudication a log entry citing its principle. If any state change cannot be explained from what is on screen, the automation has outrun its narration, and the fix is presentation rather than less enforcement.\n\nNone of this requires abandoning the pleasures of the physical table. Counting a score aloud, arguing a placement and discovering that only one move remains are social acts that many groups value, and an adaptation can offer a ritual mode that restores them for players who want them. The argument here is only that ritual should be a chosen mode with a known price, roughly sixteen minutes and several extra rule errors per session under the assumptions modelled, rather than the accidental consequence of unfinished automation. Offered as a choice, manual procedure becomes a feature; imposed by default, it is friction wearing the costume of authenticity. The best adaptations will let each group decide how much of the rulebook they want to carry themselves, while guaranteeing that whatever they hand to the machine is enforced consistently, revealed honestly and explained on request."
+    }
+  ],
+  "slug": "rules-automation-legal-move-highlighting-digital-board-game-design",
+  "tables": [
+    {
+      "caption": "Manual versus automated rule handling in an 80-turn, 20-round session",
+      "rows": [
+        [
+          "Measure",
+          "Manual",
+          "Automated",
+          "Saving"
+        ],
+        [
+          "Upkeep and scoring (seconds)",
+          900,
+          60,
+          840
+        ],
+        [
+          "Illegal-move correction (seconds)",
+          168,
+          24,
+          144
+        ],
+        [
+          "Forced-move handling (seconds)",
+          96,
+          18,
+          78
+        ],
+        [
+          "Highlight scanning (seconds)",
+          0,
+          96,
+          -96
+        ],
+        [
+          "Total rule-handling overhead (seconds)",
+          1164,
+          198,
+          966
+        ],
+        [
+          "Session length including deliberation (seconds)",
+          4764,
+          3798,
+          966
+        ],
+        [
+          "Expected rule errors per session",
+          6,
+          0.48,
+          5.52
+        ],
+        [
+          "Expected error repair burden (seconds)",
+          540,
+          43.2,
+          496.8
+        ]
+      ],
+      "source": "Author's illustrative scenario model; parameters stated in the Method section."
+    },
+    {
+      "caption": "Highlighting and outcome-preview computation cost by depth, branching factor 18",
+      "rows": [
+        [
+          "Assistance layer",
+          "Positions or candidates evaluated",
+          "Computation (milliseconds)",
+          "Verdict"
+        ],
+        [
+          "Legal-move highlighting",
+          42,
+          24.3,
+          "Annotation; well inside 100 ms budget"
+        ],
+        [
+          "One-ply outcome preview",
+          18,
+          7.2,
+          "Immediate consequence; still annotation"
+        ],
+        [
+          "Two-ply preview with best reply",
+          324,
+          129.6,
+          "Exceeds immediacy budget; begins supplying strategy"
+        ],
+        [
+          "Three-ply preview",
+          5832,
+          2332.8,
+          "Visible computation; advice, not highlighting"
+        ]
+      ],
+      "source": "Author's illustrative scenario model; preview rows give incremental scoring cost at 0.4 milliseconds per position."
+    }
+  ],
+  "title": "Rules automation and legal-move highlighting in digital board games: enforce everything, reveal legality, teach the reasons"
+}

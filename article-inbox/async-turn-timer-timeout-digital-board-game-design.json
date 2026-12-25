@@ -1,0 +1,279 @@
+{
+  "abstract": "Objective: This article examines asynchronous turn timers, timeout and forfeit rules, and reminder cadence in digital adaptations of board games played over hours and days. Method: A transparent scenario model follows a four-player, twenty-five-round game with engaged, typical and slow players whose mean response latencies are four, twelve and thirty hours. Turn windows of twenty-four, forty-eight and seventy-two hours are compared with and without a midpoint reminder, computing timeout probability, expected game duration and forfeit risk under a three-timeout rule. Results: Extending the window from twenty-four to forty-eight hours lengthens the expected game only from about 43 to 49 days, yet cuts the typical player's timeout rate from 13.5 percent to 1.8 percent, and to 0.37 percent with a midpoint reminder. Under a three-strike forfeit rule, about 66 percent of typical players would forfeit on the strict setting, against almost none on the generous one. Conclusion: Windows should be set from measured latency, reminders treated as a budgeted cadence, and penalties graduated so that forfeiture targets abandonment rather than ordinary life.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Asynchronous turn timers and timeout rules in digital board games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative scenario model of asynchronous turn windows, reminder cadence and timeout penalties, analysed timeout probability, expected game duration and forfeit risk by player type, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Asynchronous board game design is discussed through general design patterns and published research.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Timeout probability p = exp(-W / mu), where W is the turn window in hours and mu is mean response latency. Typical player, mu = 12: W = 24 gives p = exp(-2) = 0.135; W = 48 gives p = exp(-4) = 0.018; W = 72 gives p = exp(-6) = 0.0025. Slow player, mu = 30: W = 48 gives p = exp(-1.6) = 0.202.",
+    "Expected turn duration E = mu x (1 - p), counting a timeout as consuming the full window. Typical player: W = 24 gives 12 x 0.865 = 10.38 hours; W = 48 gives 12 x 0.982 = 11.78 hours; W = 72 gives 12 x 0.998 = 11.97 hours. Over 100 sequential player-turns these give expected game durations of 43.2, 49.1 and 49.9 days.",
+    "With one midpoint reminder multiplying the response rate by 1.8 in the second half of the window, timeout probability becomes p = exp(-1.4 x W / mu). Typical player: W = 24 gives exp(-2.8) = 0.061; W = 48 gives exp(-5.6) = 0.0037. Slow player at W = 72 gives exp(-3.36) = 0.035, against 0.091 without the reminder.",
+    "Expected turn duration with the midpoint reminder integrates the two survival halves: E = mu x (1 - exp(-a)) + exp(-a) x (mu / 1.8) x (1 - exp(-1.8a)), where a = W / (2mu). Typical player at W = 48: a = 2, so E = 12 x 0.865 + 0.135 x 6.67 x 0.973 = 10.38 + 0.88 = 11.25 hours, against 11.78 without the reminder.",
+    "Timeouts per player over 25 turns are approximated as Poisson with mean lambda = 25p. Typical player, W = 24, no reminder: lambda = 3.38, and the probability of three or more timeouts is 1 - exp(-3.38) x (1 + 3.38 + 5.72) = 0.657. With the reminder at W = 48: lambda = 0.092, and the same probability is about 0.0001.",
+    "Mixed table check, W = 48 with reminders: expected turn durations are 11.25 hours for each of two typical players, 4.00 for the engaged player and 22.24 for the slow player, totalling 48.74 hours per round. Over 25 rounds the expected game duration is 48.74 x 25 / 24 = 50.8 days, with the slow player contributing about 46 percent of the calendar."
+  ],
+  "keywords": [
+    "asynchronous play",
+    "turn timer",
+    "timeout and forfeit",
+    "reminder cadence",
+    "digital board games",
+    "game design"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:05:00Z",
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "url": "https://mitpress.mit.edu/9780262516518/half-real/",
+      "year": 2005
+    },
+    {
+      "authors": "Fullerton, T.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "Game Design Workshop: A Playcentric Approach to Creating Innovative Games",
+      "url": "https://www.crcpress.com/Game-Design-Workshop-A-Playcentric-Approach-to-Creating-Innovative-Games/Fullerton/p/book/9781138098770",
+      "year": 2019
+    },
+    {
+      "authors": "FIDE",
+      "database": "fide",
+      "source": "FIDE Handbook",
+      "source_site": "handbook.fide.com",
+      "title": "FIDE Laws of Chess",
+      "url": "https://handbook.fide.com/chapter/E012023",
+      "year": 2023
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A formal approach to game design and game research",
+      "url": "https://www.aaai.org/Library/Workshops/2004/ws04-04-001.php",
+      "year": 2004
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    },
+    {
+      "authors": "Costikyan, G.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Uncertainty in Games",
+      "url": "https://mitpress.mit.edu/9780262018962/uncertainty-in-games/",
+      "year": 2013
+    },
+    {
+      "authors": "Engelstein, G.; Shalev, I.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "Building Blocks of Tabletop Game Design: An Encyclopedia of Mechanisms",
+      "url": "https://www.crcpress.com/Building-Blocks-of-Tabletop-Game-Design-An-Encyclopedia-of-Mechanisms/Engelstein-Shalev/p/book/9780367600132",
+      "year": 2022
+    },
+    {
+      "authors": "Woods, S.",
+      "database": "mcfarland",
+      "source": "McFarland",
+      "source_site": "mcfarlandbooks.com",
+      "title": "Eurogames: The Design, Culture and Play of Modern European Board Games",
+      "url": "https://mcfarlandbooks.com/product/eurogames/",
+      "year": 2012
+    },
+    {
+      "authors": "Cairns, P.; Power, C.; Barlet, M.; Haynes, G.",
+      "database": "sage journals",
+      "source": "Games and Culture",
+      "source_site": "journals.sagepub.com",
+      "title": "Enabled players: the value of accessible digital games",
+      "url": "https://doi.org/10.1177/1555412019893877",
+      "year": 2021
+    },
+    {
+      "authors": "Ryan, R. M.; Rigby, C. S.; Przybylski, A.",
+      "database": "springer",
+      "source": "Motivation and Emotion",
+      "source_site": "link.springer.com",
+      "title": "The motivational pull of video games: a self-determination theory approach",
+      "url": "https://doi.org/10.1007/s11031-006-9051-8",
+      "year": 2006
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A digital adaptation of a board game changes the meaning of a turn. Around a physical table, a turn lasts minutes and the social cost of delay is immediate: three friends watch the fourth player think. In asynchronous play, the same turn may last a day. The active player is at work, asleep in another time zone, or simply unaware that the game is waiting. The turn timer is therefore not an administrative detail bolted onto the adaptation. It is the rule that decides how the game's central resource, other people's attention, is allocated, protected and, when necessary, taken away [1][2].\n\nEvery asynchronous platform must answer four questions. How long may a player hold a turn before the clock expires? What happens at expiry: a skipped turn, a bot move, a forfeit, or merely a warning? How are players reminded that the clock is running, and how often? And what legitimate absences, such as holidays, illness or a broken phone, excuse a player from the clock altogether? The answers interact. A generous window with a harsh forfeit rule can be crueller than a short window with a gentle auto-pass, and a well-timed reminder can rescue more games than any penalty ever will.\n\nThis article prices those choices with a transparent scenario model. A four-player game lasts twenty-five rounds, so each player takes twenty-five turns and the table takes one hundred player-turns in sequence. Players differ in responsiveness: an engaged player answers in four hours on average, a typical player in twelve hours, and a slow player in thirty hours. Turn windows of twenty-four, forty-eight and seventy-two hours are compared, with and without a reminder sent halfway through the window. The outputs are the probability that a turn times out, the expected calendar duration of the whole game, and the probability that repeated timeouts trigger a forfeit rule.\n\nThe headline result is counter-intuitive and practically important. Extending the window from twenty-four to forty-eight hours barely lengthens the expected game, from about forty-three days to about forty-nine days for a table of typical players, because most turns are answered long before either deadline. Yet the same extension cuts the typical player's timeout probability from 13.5 percent to 1.8 percent per turn, and with a midpoint reminder to 0.37 percent. Deadline length is cheap insurance: the calendar pays for the players who actually use the extra day, not for everyone, while the protection applies to every turn.\n\nThe opposite error is equally common. Platforms that set a twenty-four-hour window to keep games brisk discover that briskness is mostly illusory. The typical table finishes only about six days sooner, but each typical player expects more than three timeouts across twenty-five turns, and almost every player times out at least once. If three timeouts mean forfeiture, roughly two thirds of typical players would forfeit a game they were actively playing. A rule intended to punish abandonment ends up punishing ordinary life: a busy weekend, a night shift, a dead battery.\n\nThree research questions organise the analysis. First, how do window length and player responsiveness jointly determine timeout probability and expected game duration? Second, how much of the timeout problem can reminder cadence solve, and at what point do reminders become harassment that players mute? Third, what penalty ladder, from auto-pass through bot substitution to forfeit, keeps abandoned games moving without expelling slow but committed players, and how should vacation pauses fit into that ladder? The answers are developed numerically, then translated into design guidance for matchmaking, clocks, notifications and mercy rules.\n\nThe scope is deliberately narrow. This article concerns turn-based board game adaptations played asynchronously over hours and days, the format popularised by correspondence chess, play-by-email games and modern board game platforms. It does not address real-time timers that pressure decisions within a sitting, nor the separate questions of undo policies, dice randomness or rules automation. Within its scope, however, the claim is strong: the turn clock is a game-design system with measurable trade-offs, and it should be tuned with the same care as scoring or turn order [3][4].\n\nA concrete picture helps. Four friends start a heavy strategy game on a platform with a twenty-four-hour clock. One checks at breakfast, one at lunch, one after the children are asleep, and one, whose job involves travel, every second day. Nothing is wrong with this table; it is exactly the table asynchronous play exists to serve. Yet within the first month the travelling friend has collected three timeouts, two bot moves have wrecked a carefully built engine, and the other three are discussing whether to restart without them. The game did not fail because anyone lost interest. It failed because the clock was tuned for a table that does not exist, four players with identical daily rhythms, and punished the real one for its diversity. Most timer failures look like this from inside: not abandonment, but a mismatch between the assumed player and the actual friends."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Asynchronous play descends from correspondence chess, where moves travelled by post and a single game could last years. The historical solution to delay was the reflection-time rule: each player received a total budget of thinking time, conventionally thirty days for ten moves, with postal transit excluded. Two ideas in that rule survive in every modern implementation. First, time is a budget owned by the player, not a per-move ultimatum. Second, the budget must distinguish time spent thinking from time spent merely unreachable. Digital platforms inherited the budget idea as the chess-style clock bank and the ultimatum idea as the fixed turn window, and much confusion comes from mixing the two without noticing [5].\n\nGame design theory frames the timer as a rule that creates a particular dynamic. In the mechanics, dynamics and aesthetics sense, the mechanic is the deadline, the dynamic is the rhythm of checking, reminding and occasionally rushing, and the aesthetic is a feeling of a game that is alive but not demanding. A well-set clock makes the game feel like a conversation with a relaxed tempo. A badly set clock makes it feel like an inbox with penalties. The same board game can produce either feeling depending only on timer parameters, which is why adaptation teams cannot treat the clock as a platform default outside design [6].\n\nMeaningful choice applies to time as much as to moves. A player who receives a turn notification during a workday faces a real decision: move now with shallow analysis, or move tonight with proper thought and accept clock risk. For that decision to be meaningful rather than coerced, both options must be viable. If the window is so short that evening play risks timeout, the game has quietly mandated daytime play and excluded anyone whose job forbids it. If the window is so long that nobody feels any pull to move, the game loses momentum and the table drifts apart. The design target is a window inside which the choice of when to move is genuinely the player's [1][7].\n\nUncertainty theory adds a warning about what timeouts do to the game itself. A board game is a structure of decisions under uncertainty, and an auto-passed or bot-played turn injects a different kind of uncertainty: not the designed randomness of cards or dice, but administrative randomness about whether a player's plan will survive their calendar. Occasional administrative noise is tolerable and even humanising. Frequent noise destroys strategy, because long-term plans assume that the planner will be present to execute them. The acceptable timeout rate is therefore not a matter of politeness; it is a bound on how much non-game randomness the design can absorb [8].\n\nTabletop design literature stresses that turn structure is the skeleton of a board game: who acts, in what order, with what information. Asynchronous adaptation stretches that skeleton across days, which changes the value of every part. Simultaneous-action phases, minor conveniences at a physical table, become enormous accelerants online because four players can answer in parallel. Conversely, interrupt windows and reaction phases, trivial face to face, become schedule hazards when each reaction requires another day of waiting. Timer design cannot be separated from turn-structure design, and adaptations that keep a reaction-heavy structure need either shorter sub-clocks for reactions or a willingness to batch them [9][10].\n\nThe social contract of the table also changes. Face to face, slow play is regulated by presence: sighs, jokes and the visible boredom of friends. Online, that regulation is delegated to software, and software is a blunt regulator. It cannot tell the difference between a player who has abandoned the game, a player in hospital, and a player thinking deeply about a championship move. Every penalty rule is therefore a guess about intent made from a single signal, silence. Good design keeps the cost of a wrong guess low, which argues for graduated penalties that start with reversible consequences and reserve expulsion for patterns that silence alone can prove [2][4].\n\nNotification design is the other half of the system. A reminder is not free: each push notification spends a little of the player's tolerance, and players who mute notifications become unreachable in exactly the moments the system needs them. Research on accessible and humane game design suggests treating attention as a resource the game borrows rather than owns. The practical consequence is a cadence problem. Too few reminders and turns expire unnoticed; too many and the channel is muted, after which no cadence works at all. The optimum is usually a small number of well-placed messages whose timing carries information, such as a midpoint nudge and a final warning, rather than a stream of identical pings [11].\n\nFinally, pace is a matching problem before it is a punishment problem. A table of four engaged players and a table of four slow players are both healthy; the pathology is the mixture, where one player's normal rhythm is another player's abandonment. Modern platforms increasingly let players declare a preferred pace and match within it, which converts most timer conflicts into a sorting task. The clock then only has to handle genuine absence rather than honest differences in tempo. This article's model quantifies that claim by showing how differently the same window treats engaged, typical and slow players, and why no single window can be fair to all three at once [3][12]."
+    },
+    {
+      "title": "Method",
+      "text": "The scenario is a four-player asynchronous board game of twenty-five rounds. Turns are taken one player at a time, so the game contains one hundred player-turns in sequence. This is a simplification: many adaptations batch simultaneous decisions, and the effect of batching is discussed later. Sequential turns are the conservative case for duration, because no two players' waiting times overlap, and they are the common case for classic board game adaptations where each move changes the position the next player faces.\n\nPlayer responsiveness is modelled as an exponential distribution of response latency, the time between a turn becoming available and the player completing it. Three player types are defined by their mean latency: engaged at four hours, typical at twelve hours and slow at thirty hours. The exponential assumption means that a player who has not yet moved is, in each following hour, equally likely to move; it is the standard memoryless model for waiting times and it makes every result computable by hand. Real latency distributions have daily rhythms, with sleep and work creating dead zones, and the limits section returns to that point. For comparing windows and reminder policies, the exponential model captures the essential shape: many fast replies, a long tail of slow ones.\n\nA turn window of length W hours expires if latency exceeds W. Under the exponential model the timeout probability is the exponential of negative W divided by mean latency. Windows of twenty-four, forty-eight and seventy-two hours are evaluated, corresponding to the one-day, two-day and three-day settings most platforms offer. The expected duration of a single turn, counting a timeout as consuming the full window, is the mean latency multiplied by one minus the timeout probability. Multiplying by one hundred turns gives the expected calendar duration of the game for a uniform table, and mixing the three player types gives the duration for a realistic mixed table.\n\nReminders are modelled as a hazard multiplier. In the reminder policy, one message is sent at the midpoint of the window, and from that moment the player's response rate rises by a factor of 1.8, equivalently dividing their remaining mean latency by 1.8. The factor is an assumption, stated openly so teams can replace it with measured values; it represents a reminder that genuinely reaches the player and prompts action rather than being swiped away. Timeout probability under this policy is the exponential of negative 1.4 times W divided by mean latency, because the first half of the window runs at the base rate and the second half at 1.8 times that rate. Expected turn duration follows from integrating the survival curve over the two halves.\n\nPenalty rules are evaluated at game level rather than turn level. The illustrative ladder is: first timeout, the turn is auto-passed or played by a simple bot; second timeout, the same with a warning; third timeout, the player forfeits and is replaced or eliminated. With twenty-five turns per player, the number of timeouts is approximated as Poisson with mean twenty-five times the per-turn timeout probability. The probability of reaching three timeouts, and therefore forfeiting, is computed for each player type and policy. This is the number that reveals whether a forfeit rule targets abandonment or merely slow play.\n\nVacation and pause rules are treated as a separate budget. The illustrative policy grants each player a pause bank of seven days per game, usable in blocks of at least twenty-four hours, during which their clock does not run and the table is told why. The model asks how much of the timeout tail such a bank can absorb: specifically, whether a typical player's rare long absences, rather than their everyday latency, are what the bank needs to cover. Bot substitution quality is discussed qualitatively, since a bot that plays too well creates its own perverse incentives.\n\nSensitivity checks vary the assumptions most likely to differ between platforms. Reminder effectiveness is tested at hazard multipliers of 1.3 and 2.5, representing a weak nudge and a strong one. Window choice is examined for a mixed table of two typical players, one engaged and one slow, which is the realistic matchmaking outcome. Game length is considered at fifteen and forty rounds to show how timeout exposure scales with the number of turns each player must survive. Each check changes one input at a time so its effect can be attributed cleanly.\n\nThe model's limits are clear. Exponential latency ignores time zones, weekends and the difference between a player who checks twice a day and one who checks once. It assumes independence between turns, although a player on holiday will miss several turns in a row, which is precisely the case pause banks exist for. It treats all turns as equally important, although players naturally hurry trivial moves and deliberate over decisive ones. These simplifications are acceptable for a tuning tool whose purpose is to compare policies under stated assumptions. They would not justify predicting any individual player's behaviour, and no such claim is made [7][9].\n\nA worked example shows the full chain for a typical player on a forty-eight-hour window with a midpoint reminder. Mean latency is twelve hours, so the window is four mean latencies long. Without a reminder the timeout probability is the exponential of negative four, about 1.8 percent. With the reminder the exponent becomes negative 1.4 times four, or negative 5.6, giving a timeout probability of about 0.37 percent. Expected turn duration is about 11.25 hours, slightly less than the twelve-hour mean because the deadline truncates the tail and the reminder accelerates the second half. Over twenty-five turns the player expects about 0.09 timeouts, so forfeiture under a three-timeout rule is a remote event rather than a routine hazard.\n\nThe procedure follows five steps. First, the selection criteria fix the game shape: four players, twenty-five rounds, sequential turns. Second, the protocol assigns mean latencies to engaged, typical and slow players and defines the window and reminder policies. Third, the analysis computes timeout probability, expected turn duration and expected game duration for each combination. Fourth, the compare step evaluates penalty ladders at game level, including forfeit probability under a three-timeout rule. Fifth, the review step tests sensitivity to reminder strength, table mixture and game length. Data sources are the stated parameters themselves, since no external sample was collected, and every result can be rebuilt from them."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result is how unequally one window treats three honest players. On a twenty-four-hour window without reminders, the engaged player times out on 0.25 percent of turns, the typical player on 13.5 percent and the slow player on 44.9 percent. The same rule is invisible to one player, a recurring tax on the second and a near-coin-flip on the third. Nothing about the slow player's behaviour is pathological; checking a game once a day and sometimes missing a day is a normal way to play. Yet the twenty-four-hour window reads that rhythm as repeated delinquency. Any platform that offers only a one-day window has, whether it knows it or not, decided that slow players are not welcome.\n\nExtending the window to forty-eight hours transforms the typical player's experience while barely touching the calendar. Timeout probability falls from 13.5 percent to 1.8 percent, a sevenfold reduction, because the exponential tail thins quickly once the window exceeds about three mean latencies. Expected turn duration rises only from 10.38 to 11.78 hours, and the expected hundred-turn game lengthens from about 43.2 days to about 49.1 days. The intuition to carry away is that a deadline is not a schedule. Most players answer when they answer, governed by their own routines; the window only truncates the tail. Doubling the truncation point therefore costs little time and buys a great deal of forgiveness.\n\nSeventy-two hours continues the pattern with diminishing returns for typical players and continuing value for slow ones. The typical timeout probability falls to 0.25 percent and expected game duration rises only to about 49.9 days, less than a day more than the forty-eight-hour setting. For the slow player, however, seventy-two hours is the difference between a 20.2 percent timeout rate at forty-eight hours and 9.1 percent at seventy-two. The policy conclusion is not that longer is always better, but that the marginal calendar cost of generosity is startlingly small until windows become so long that momentum, rather than arithmetic, is the binding constraint. A game that nobody feels pulled to check dies of neglect at any window length; the model's job is to show that this psychological limit arrives well after the mathematical one.\n\nReminders are the second lever, and they are stronger than their reputation. A single midpoint reminder with hazard multiplier 1.8 cuts the typical player's twenty-four-hour timeout rate from 13.5 percent to 6.1 percent, and the forty-eight-hour rate from 1.8 percent to 0.37 percent. It also shortens the game, because accelerated replies in the second half of the window reduce expected turn duration from 10.38 to 9.63 hours at twenty-four hours and from 11.78 to 11.25 hours at forty-eight. A reminder is thus the rare policy that improves both fairness and speed at once: fewer timeouts and a faster game. The catch is that the multiplier must be earned by a message players actually welcome, which is a copywriting and cadence problem as much as a technical one.\n\nCombining the levers gives the practical sweet spot. A forty-eight-hour window with a midpoint reminder leaves the typical player timing out on 0.37 percent of turns, expecting about 0.09 timeouts in a twenty-five-turn game, with only an 8.8 percent chance of even one timeout. The expected game lasts about 46.9 days for a uniform typical table. Compare the twenty-four-hour window without reminders: 13.5 percent timeouts, about 3.4 expected timeouts per player, a 97.4 percent chance of at least one, and a game only about four days shorter. Framed that way, the strict setting purchases four days with near-certain punishment of every player at the table. Few designers would sign that trade if it were stated plainly, which is exactly why stating it plainly matters.\n\nGame-level forfeiture arithmetic is where strict windows become indefensible. Under a three-timeout forfeit rule, the typical player on a twenty-four-hour window without reminders forfeits with probability about 65.7 percent. With a midpoint reminder the figure falls to about 19.6 percent, still one active player in five expelled by the clock. On the forty-eight-hour window with reminder it falls to about 0.01 percent, effectively reserving forfeiture for genuine abandonment. The slow player tells the matching story: at forty-eight hours with reminders the forfeit probability is still about 49.7 percent, while at seventy-two hours with reminders it drops to about 5.8 percent. A forfeit rule is therefore never fair or unfair in itself. Its fairness is entirely determined by the window and reminder policy underneath it, and by whether the table was matched for pace.\n\nThe mixed table shows why matchmaking beats punishment. Consider two typical players, one engaged and one slow, playing twenty-five rounds. With forty-eight-hour windows and midpoint reminders, expected turn durations are about 11.25, 11.25, 4.00 and 22.24 hours, so one round takes about 48.7 hours and the game about 50.8 days. The slow player contributes nearly half the calendar while taking a quarter of the turns, and the engaged player spends most of the game waiting. Shortening everyone's window to twenty-four hours cuts the game to about 40.4 days but pushes the slow player's timeout rate to 32.6 percent even with reminders, guaranteeing bot moves or auto-passes that distort the contest for everyone. Sorting players by declared pace, so slow tables get seventy-two hours and engaged tables get twenty-four, achieves the speed without the distortion.\n\nClock banks deserve rehabilitation as the grown-up alternative to fixed windows. In a bank system each player receives an initial reserve, say seventy-two hours, plus an increment, say twelve hours, added after each completed turn, and the clock runs only while it is their move. A typical player using about 11.25 hours per turn against a twelve-hour increment never drains the bank and can absorb a four-day absence from the reserve. A player who habitually uses twenty hours per turn drains eight hours per move and exhausts the reserve in about nine turns, which correctly identifies them as mismatched to the table's pace rather than merely unlucky once. Banks punish patterns, windows punish incidents, and asynchronous play needs pattern punishment with incident forgiveness. Correspondence chess understood this a century ago [5].\n\nThe penalty ladder should be designed around reversibility. A first timeout ideally costs the player their move but not their position: an auto-pass in games where passing is legal, a conservative bot move where it is not, and in both cases a clear record of what the substitute did and why. A second timeout can add a visible warning and a shortened personal window for the next few turns, signalling that the table's patience is finite. Only the third timeout, which the arithmetic shows should be rare for matched players, should trigger forfeiture or replacement. Each rung should also decay: a timeout from three weeks ago, followed by twenty punctual turns, should not count toward expulsion, because the pattern it belonged to has ended.\n\nBot substitution quality is a design variable with perverse edges. A bot that plays badly punishes the absent player twice, once by taking the move and once by ruining the position, and it gifts opponents an unearned advantage. A bot that plays well creates an incentive to time out deliberately in hard positions, outsourcing the difficult decision. The defensible middle is a bot that plays transparently and conservatively: it makes legal, non-suicidal moves, avoids irreversible commitments where the rules allow waiting, and is labelled in the game log so opponents know the move was substituted. Where the game permits, the best substitution is often the player's own pre-registered instruction, a standing order or conditional move recorded in advance, because it preserves agency rather than simulating it.\n\nVacation pauses handle the tail that neither windows nor reminders can. Even a typical player on the generous policy faces rare multi-day absences: travel, illness, family emergencies. A pause bank of seven days per game, taken in blocks of at least a day and announced to the table, converts those absences from timeouts into declared silence. The announcement matters as much as the mechanism. Opponents tolerate a known holiday with good grace and resent unexplained silence, although the calendar cost is identical. Design details follow: pauses should not be usable to dodge a losing position's final move without limit, a cap on blocks prevents fragmentation abuse, and ranked play may reasonably offer a smaller bank than casual play.\n\nReminder cadence needs the same quantitative respect as the window. The model assumes one midpoint message with multiplier 1.8. Sensitivity analysis shows the stakes: at multiplier 1.3, representing a weak or easily ignored nudge, the typical forty-eight-hour timeout rate is about 1.0 percent rather than 0.37; at multiplier 2.5, a strong and welcome reminder, it falls to about 0.09 percent. A second reminder four hours before expiry helps mainly players whose latency is governed by forgetfulness rather than absence, and each additional message spends notification tolerance. The recommended cadence is therefore sparse and informative: one message when the turn arrives only if the player opted in, one at the midpoint, and one final warning whose wording states the consequence and the exact deadline in the player's own time zone.\n\nTime zones and daily rhythm are the model's known blind spot, and design must compensate. A twenty-four-hour window that expires at 3 a.m. in the player's time zone is effectively a shorter window, because the last waking hours to act are the evening before. Platforms should either align expiry to waking hours, display deadlines as local clock times rather than countdowns alone, or prefer forty-eight-hour windows where the phase of the day matters half as much. Weekend effects argue similarly: a window spanning a working week and a window spanning a holiday weekend are different instruments with the same label. None of this invalidates the exponential model, but it means measured timeout rates will cluster by expiry hour, and tuning should look at that clustering before blaming players.\n\nGame length scales exposure in a way designers underestimate. At fifteen rounds the typical player on a twenty-four-hour window with reminders expects about 0.9 timeouts and forfeits under the three-strike rule with probability around 6 percent. At forty rounds the same player expects about 2.4 timeouts and forfeits with probability around 43 percent. Long games therefore need more generous clocks than short ones, not merely the same clock repeated, because each additional turn is another draw from the latency tail. A platform that sets one global window for a fifteen-minute filler game and a six-month campaign game has made an arithmetic error with a settings page.\n\nSeveral failure modes in shipped adaptations follow from ignoring this structure. A short window chosen to make games feel snappy produces bot moves in a third of slow players' turns and teaches everyone that positions are provisional. A harsh forfeit rule attached to that window expels active players and fills forums with justified complaints. Reminders sent every few hours train players to mute the app, after which even the final warning never arrives. A pause feature hidden in settings, or usable only before the game starts, fails exactly when illness strikes mid-game. Each failure corresponds to one term of the model being set by habit rather than by calculation.\n\nTelemetry can replace every illustrative parameter with a measured one. Platforms can log turn-available time, reminder sends, move completion and timeout outcomes, segmented by declared pace and game length. Those logs estimate mean latency per cohort directly, measure the true reminder multiplier by comparing response rates before and after the midpoint message, and reveal whether timeouts cluster at particular expiry hours. The model's role is to tell the team which quantities to log and which comparisons to make: timeout rate against window, forfeit rate against player type, and game duration against the same settings, so that speed is never bought with invisible expulsion [9][12].\n\nA counter-argument deserves respect. Some communities genuinely prefer strict clocks: competitive ladders where pace is part of the skill, and where a twenty-four-hour window with real forfeits keeps a season moving. The model does not refute that choice; it prices it. Such a ladder should recruit players who know their latency fits the window, publish the expected timeout rate honestly, and match by pace so that strictness selects for commitment rather than for a forgiving job schedule. Incoherence, where marketing promises relaxed play with friends while the clock expels anyone with a busy week, is the failure this article warns against [2][8]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The turn clock in an asynchronous board game adaptation is a pricing system for attention, and its prices can be computed before they are charged. In the scenario model, a forty-eight-hour window with one midpoint reminder leaves a typical player timing out on 0.37 percent of turns and forfeiting under a three-strike rule with probability near zero, while a twenty-four-hour window without reminders times out on 13.5 percent of turns and forfeits about two thirds of typical players. The strict setting finishes the hundred-turn game only about four to six days sooner. Generosity is cheap because deadlines truncate tails; they do not schedule the typical turn.\n\nThe first recommendation is to set windows from measured latency, not from round numbers. Estimate mean response time for each pace cohort, then choose a window of at least four mean latencies for the cohort the table claims to serve: forty-eight hours for typical players, seventy-two for slow tables, twenty-four only for genuinely engaged ones. Match players by declared pace so that one window is not asked to be fair to three different rhythms at once. Where a single setting must serve everyone, err long; the calendar cost is small and the fairness gain is large.\n\nThe second recommendation is to treat reminders as a designed cadence with a budget. One midpoint message and one final warning, stating the consequence and the local deadline, capture most of the achievable reduction in timeouts. Measure the reminder multiplier in telemetry and improve the message before increasing its frequency, because a muted channel has a multiplier of exactly one. Notifications are borrowed attention, and the borrowing terms decide whether the clock system works at all.\n\nThe third recommendation is to build the penalty ladder around patterns and reversibility. Auto-pass or conservative, labelled bot substitution for a first timeout; a warning and temporarily shortened personal window for a second; forfeiture only at a third, with strikes decaying after punctual play. Add a declared pause bank, around seven days per game in casual play, so that holidays and illness are announced silence rather than punished absence. Prefer clock banks with increments where the platform can support them, because banks punish habitual slowness while forgiving the single bad week.\n\nThe contribution of this article is a compact framework for those choices: timeout probability from window and mean latency, expected duration from the truncated tail, reminder effect as a hazard multiplier, and forfeit risk accumulated over the turns a player must survive. A team can dispute any parameter chosen here, and should replace each one with logged data from its own players. It cannot easily dispute the structure, because each term corresponds to a quantity players feel and telemetry can measure. Future work should fit latency distributions with daily and weekly rhythms, and test how declared pace matching changes the cohorts themselves. Until then, the model stands as a transparent planning tool, ensuring that when a player's turn expires, the game has honestly priced both the wait and the taking.\n\nTwo practical checks summarise the method for a team in production. First, for each offered window, write down the timeout rate and three-strike forfeit probability for the slowest cohort allowed at that table, and confirm that forfeiture targets abandonment rather than ordinary life. Second, walk through the absence cases one by one: a busy weekend, a week's holiday, a lost phone, a hospital stay, and name what the system does in each. If any answer is expulsion by default, either the window, the reminder cadence or the pause bank needs work. These checks take an afternoon and prevent the most common asynchronous failures before they reach players.\n\nNone of this requires abandoning momentum. Games should move, tables should feel alive, and players who abandon games should be replaced so that others can finish. A well-priced clock achieves all of that more reliably than a strict one, because it spends its penalties only where silence truly proves intent. The relaxed tempo that makes asynchronous board games worth playing, a move with morning coffee, a reply after work, a position pondered across a day, survives only when the timer protects it. Price the wait honestly, and the game can wait well.\n\nThe deeper point is that asynchronous play is a promise about fitting games into lives rather than lives around games. Every timer parameter either keeps that promise or quietly breaks it. A window matched to real latency, a reminder cadence that respects attention, a penalty ladder that distinguishes absence from abandonment and a pause bank that treats holidays as normal together form a coherent philosophy: the game waits patiently, nudges politely, substitutes reluctantly and expels almost never. Platforms that adopt that philosophy will see longer games finish, fewer positions ruined by substitutes and tables that survive the ordinary turbulence of adult schedules. The clock, tuned this way, stops being the opponent nobody chose and becomes what it should have been all along, the quiet guarantor that the next turn will come."
+    }
+  ],
+  "slug": "async-turn-timer-timeout-digital-board-game-design",
+  "tables": [
+    {
+      "caption": "Timeout probability per turn and expected turn duration by player type and turn window, without reminders",
+      "rows": [
+        [
+          "Player (mean latency)",
+          "24h timeout %",
+          "48h timeout %",
+          "72h timeout %",
+          "24h expected turn (h)",
+          "48h expected turn (h)",
+          "72h expected turn (h)"
+        ],
+        [
+          "Engaged (4h)",
+          0.25,
+          0.001,
+          0,
+          3.99,
+          4,
+          4
+        ],
+        [
+          "Typical (12h)",
+          13.5,
+          1.8,
+          0.25,
+          10.38,
+          11.78,
+          11.97
+        ],
+        [
+          "Slow (30h)",
+          44.9,
+          20.2,
+          9.1,
+          16.52,
+          23.94,
+          27.28
+        ],
+        [
+          "Expected 100-turn game, uniform typical table (days)",
+          43.2,
+          49.1,
+          49.9,
+          0,
+          0,
+          0
+        ]
+      ],
+      "source": "Author's illustrative scenario model; parameters stated in the Method section."
+    },
+    {
+      "caption": "Effect of one midpoint reminder (hazard multiplier 1.8) on timeout risk and three-strike forfeit probability over 25 turns",
+      "rows": [
+        [
+          "Policy",
+          "Typical timeout %",
+          "Slow timeout %",
+          "Typical expected timeouts",
+          "Typical forfeit %",
+          "Slow forfeit %"
+        ],
+        [
+          "24h, no reminder",
+          13.5,
+          44.9,
+          3.38,
+          65.7,
+          99.9
+        ],
+        [
+          "24h, midpoint reminder",
+          6.1,
+          32.6,
+          1.52,
+          19.6,
+          98.8
+        ],
+        [
+          "48h, no reminder",
+          1.8,
+          20.2,
+          0.46,
+          1.1,
+          87.9
+        ],
+        [
+          "48h, midpoint reminder",
+          0.37,
+          10.6,
+          0.09,
+          0.01,
+          49.7
+        ],
+        [
+          "72h, midpoint reminder",
+          0.02,
+          3.5,
+          0.01,
+          0,
+          5.8
+        ]
+      ],
+      "source": "Author's illustrative scenario model; forfeit means three or more timeouts in 25 turns, Poisson approximation."
+    }
+  ],
+  "title": "Turn clocks, timeouts and reminders in asynchronous board games: pricing the wait"
+}

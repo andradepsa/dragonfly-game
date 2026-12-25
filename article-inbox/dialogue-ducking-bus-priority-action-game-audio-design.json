@@ -1,0 +1,320 @@
+{
+  "abstract": "Objective: This article examines dialogue ducking, bus priority and sidechain compression in action games. It asks how much competing music and combat sound must move so that spoken lines stay intelligible. Method: A transparent scenario model follows one twelve-word warning line during combat. Dialogue, music, combat effects and ambience are assigned stated levels, and seven strategies are compared by masker level, signal-to-noise ratio, an intelligibility proxy and total mix level. Threshold, attack and release behaviour are modelled separately. Result: Without ducking, dialogue sits 3.3 decibels below its combined maskers and most words are lost. Balanced ducking makes the line usable, deep ducking makes it clear but drops total level by 3.6 decibels, and balanced ducking plus a three-decibel dialogue lift matches deep clarity with only a 0.6 decibel dip. Ducking music alone fails because combat is the dominant masker. Conclusion: Priority should be assigned from measured bus contributions, split between ducking and dialogue lift, timed to protect the first syllable, and strengthened in an accessibility preset.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Dialogue ducking, bus priority and sidechain compression in action games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative scenario model of dialogue ducking and bus priority, analysed masker level, signal-to-noise ratio, intelligibility proxy and sidechain timing, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Game audio design is discussed through general mixing practice, auditory masking and published research.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Combined masker level L = 10 x log10(sum of 10^(Li/10)). Before ducking, music -18, combat -16 and ambience -28 dBFS combine as 10 x log10(10^-1.8 + 10^-1.6 + 10^-2.8) = -13.7 dBFS. Dialogue SNR is -17 - (-13.7) = -3.3 decibels.",
+    "Balanced ducking lowers music to -24, combat to -20 and ambience to -30 dBFS, giving masker 10 x log10(10^-2.4 + 10^-2.0 + 10^-3.0) = -18.2 dBFS and SNR -17 - (-18.2) = +1.2 decibels. Deep ducking gives masker -21.4 dBFS and SNR +4.4 decibels.",
+    "Intelligibility proxy p = 1 / (1 + exp(-SNR / 2.5)). No ducking: p = 1 / (1 + exp(3.3 / 2.5)) = 0.21, missing 12 x 0.79 = 9.5 words. Balanced plus dialogue lift at SNR +4.2: p = 0.85, missing 12 x 0.15 = 1.9 words.",
+    "Sidechain gain reduction GR = max(0, dialogue - threshold) x (1 - 1/ratio), capped per bus. Threshold -24 dBFS and ratio 4 give normal dialogue (-17) GR = 7 x 0.75 = 5.3 decibels, a whisper (-26) GR = 0, and a shout (-11) GR = 13 x 0.75 = 9.8 decibels before caps.",
+    "Attack fraction reached f = 1 - exp(-t / attack). Attack 20 milliseconds: f = 0.78 at 30 milliseconds and 0.98 at 80 milliseconds. Attack 120 milliseconds: f = 0.22 at 30 milliseconds and 0.49 at 80 milliseconds, so the first syllable is spoken into a half-ducked mix.",
+    "Release residual r = exp(-gap / release) after a 400 millisecond gap. Release 80 milliseconds leaves r = 0.01, release 300 leaves r = 0.26 and release 900 leaves r = 0.64. Total level falls from -12.0 dBFS unducked to -15.7 under deep ducking, but only to -12.6 under balanced ducking plus dialogue lift."
+  ],
+  "keywords": [
+    "dialogue ducking",
+    "bus priority",
+    "sidechain compression",
+    "speech intelligibility",
+    "action game audio",
+    "game design"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:05:00Z",
+  "references": [
+    {
+      "authors": "Collins, K. C.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Game Sound: An Introduction to the History, Theory, and Practice of Video Game Music and Sound Design",
+      "url": "https://mitpress.mit.edu/9780262537773/game-sound/",
+      "year": 2016
+    },
+    {
+      "authors": "Stevens, R.; Raybould, D.",
+      "database": "taylor francis",
+      "source": "Focal Press",
+      "source_site": "routledge.com",
+      "title": "Game Audio Implementation: A Practical Guide Using the Unreal Engine",
+      "url": "https://www.routledge.com/Game-Audio-Implementation-A-Practical-Guide-Using-the-Unreal-Engine/Stevens/p/book/9781138428133",
+      "year": 2016
+    },
+    {
+      "authors": "Bridgett, R.",
+      "database": "taylor francis",
+      "source": "Routledge",
+      "source_site": "routledge.com",
+      "title": "Leading with Sound: Proactive Sound Practices in Video Game Development",
+      "url": "https://www.routledge.com/Leading-with-Sound-Proactive-Sound-Practices-in-Video-Game-Development/Bridgett/p/book/9780367535902",
+      "year": 2021
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Warren, R. M.",
+      "database": "cambridge university press",
+      "source": "Cambridge University Press",
+      "source_site": "assets.cambridge.org",
+      "title": "Auditory Perception: An Analysis and Synthesis",
+      "url": "https://assets.cambridge.org/97805216/88895/frontmatter/9780521688895_frontmatter.pdf",
+      "year": 2008
+    },
+    {
+      "authors": "Benesty, J.; Sondhi, M. M.; Huang, Y.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Springer Handbook of Speech Processing",
+      "url": "https://doi.org/10.1007/978-3-540-49127-9",
+      "year": 2008
+    },
+    {
+      "authors": "Loizou, P. C.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "routledge.com",
+      "title": "Speech Enhancement: Theory and Practice",
+      "url": "https://www.routledge.com/Speech-Enhancement-Theory-and-Practice/Loizou/p/book/9781466504219",
+      "year": 2013
+    },
+    {
+      "authors": "Farnell, A.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Designing Sound",
+      "url": "http://mitpress.mit.edu/9780262014410/designing-sound",
+      "year": 2010
+    },
+    {
+      "authors": "Stevens, R.; Raybould, D.",
+      "database": "elsevier",
+      "source": "Focal Press",
+      "source_site": "sciencedirect.com",
+      "title": "The Game Audio Tutorial: A Practical Guide to Sound and Music for Interactive Games",
+      "url": "https://www.sciencedirect.com/book/monograph/9780240817262/the-game-audio-tutorial",
+      "year": 2011
+    },
+    {
+      "authors": "Grimshaw, M.",
+      "database": "igi global",
+      "source": "IGI Global",
+      "source_site": "igi-global.com",
+      "title": "Game Sound Technology and Player Interaction: Concepts and Developments",
+      "url": "https://doi.org/10.4018/978-1-61692-828-5",
+      "year": 2011
+    },
+    {
+      "authors": "Cairns, P.; Power, C.; Barlet, M.; Haynes, G.",
+      "database": "sage journals",
+      "source": "Games and Culture",
+      "source_site": "journals.sagepub.com",
+      "title": "Enabled players: the value of accessible digital games",
+      "url": "https://doi.org/10.1177/1555412019893877",
+      "year": 2021
+    },
+    {
+      "authors": "Riviere, A.",
+      "database": "taylor francis",
+      "source": "Focal Press",
+      "source_site": "routledge.com",
+      "title": "Game Audio Mixing: Insights to Improve Your Mixing Performance",
+      "url": "https://www.routledge.com/Game-Audio-Mixing-Insights-to-Improve-Your-Mixing-Performance/Riviere/p/book/9781032397351",
+      "year": 2024
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A companion shouts a warning while rifles crack, a boss theme swells and debris falls. The player hears noise, energy and urgency, but not the one sentence that mattered. This failure is rarely a recording problem. The voice line may be clean, well acted and correctly triggered. It fails because three other buses are competing for the same ears at the same moment [1][2].\n\nDialogue ducking is the deliberate lowering of competing sound while speech plays. In mixer language it is usually sidechain compression: the dialogue signal feeds a detector, and that detector reduces gain on music, effects or ambience buses. Bus priority is the wider policy behind the trick. It decides, in advance, which category of sound may mask which other category, by how much, and for how long [2][3].\n\nAction games make this policy unusually hard. Combat effects carry survival information, such as enemy direction, attack timing and weapon state. Music carries emotional pacing and often signals danger before the player sees it. Dialogue carries plot, objectives and character, sometimes all three in one short line. Lowering everything whenever anyone speaks protects the words but can flatten the fight. Lowering nothing protects the fight but sacrifices the words.\n\nThis article treats intelligibility as a measurable design quantity rather than a mixing taste. A transparent scenario model follows one twelve-word warning line spoken during combat. Dialogue, music, combat effects and ambience are assigned stated levels. Seven mix strategies are then compared, from no ducking at all to deep ducking, and from music-only ducking to a balanced duck combined with a dialogue lift.\n\nThe central result is that where the decibels come from matters as much as how many there are. Ducking music alone by eight decibels barely helps, because the louder combat bus still masks the voice. A balanced duck across music and combat helps far more. Deep ducking helps most of all, but it also drops total mix level enough to sound like the world has stepped back. The best compromise in the model pairs a moderate duck with a modest dialogue lift.\n\nTiming is the second theme. A duck that arrives late misses the first syllable, which often carries the verb or the name being called. A duck that releases too fast makes music pump between words. A duck that releases too slowly leaves the scene muffled after the line ends. Attack, hold and release settings therefore decide whether ducking feels like clear speech or like a faulty volume knob [3][4].\n\nThree questions organise the analysis. First, how much duck depth, applied to which buses, moves dialogue from masked to intelligible in a stated combat scene? Second, how do threshold, attack and release settings shape that result across whispers, normal speech and shouts? Third, what priority policy follows for critical lines, ordinary barks, music, combat effects and accessibility presets?\n\nThe scope is deliberately practical. This is not a study of voice acting, localisation or subtitle design, although all three interact with mixing. Nor does it claim that one decibel target fits every game, room or playback device. It offers a worked model that a team can rerun with its own bus levels. The aim is to replace arguments about whether dialogue feels buried with numbers that can be checked, disputed and retuned.\n\nA final introductory distinction matters. Ducking is not the same as turning dialogue up. Raising the voice bus is simple, but it consumes headroom and can make speech harsh against a loud master chain. Ducking creates space by moving competitors aside, preserving peaks while changing the balance. Used together, in small amounts each, the two moves often achieve clarity with less audible damage than either move used alone.\n\nConsider how a player actually experiences a missed line. The companion speaks, the subtitle flashes while the player is aiming, and the moment passes. Later the player does not know why a door opened, which enemy to prioritise, or what the character just promised. The story has not merely become quieter. Its causal chain has a missing link, and the player fills the gap with confusion or indifference.\n\nStudios often discover this problem late, when voice lines are final and encounters are dense. At that stage the cheapest fixes are global: raise dialogue, lower music, or add more subtitles. Each global fix damages scenes that were already working. A priority system built earlier, with tagged lines and measured buses, allows surgical fixes instead. The warning line can be protected without making quiet exploration sound like a radio broadcast.\n\nThere is also a competitive dimension in multiplayer action games. Voice chat, callouts from teammates and in-game character speech compete in the same ears. Ducking game buses under player voice chat is now a familiar option, and the same principles apply. The detector changes, but the question remains identical: which information may mask which, and who decided?\n\nThis article therefore speaks to designers and audio implementers together. Designers decide which lines are critical and what missing them costs. Implementers decide routing, thresholds and timing. Neither side can solve intelligibility alone. A critical line routed through a low-priority bus will be lost, and a perfect sidechain protecting trivial barks will annoy. The model gives both sides one shared table to argue over.\n\nThe argument that follows is deliberately unsentimental about spectacle. A battle that swallows its own dialogue is not more immersive for the loss. It is simply less legible, and legibility is what lets spectacle mean something. Protecting a sentence for three seconds costs little drama. Losing it can cost the player the reason the drama happened at all."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Game sound differs from film sound because the mix is assembled live. A film mixer knows exactly when the explosion arrives relative to the line. A game mixer knows only the rules: the player may fire, retreat, trigger music or interrupt the speaker at any moment. Priority systems exist precisely because those collisions cannot be rehearsed one by one. They are standing instructions for conflicts that have not happened yet [1][5].\n\nAuditory masking explains why collisions hurt speech so much. A louder sound raises the threshold at which a quieter sound can be heard, especially when both occupy similar frequencies. Combat effects are rich in the same midrange energy that carries consonants. Music adds sustained harmonic energy underneath vowels. The result is not merely that dialogue becomes quieter in relative terms. Parts of words disappear, and the brain must guess them from context [5][6].\n\nConsonants are the fragile part of speech. Vowels carry most of the energy and survive masking comparatively well. Consonants carry much of the meaning, distinguishing words that otherwise sound alike, yet they are shorter and weaker. A mix can therefore preserve the impression of a voice while destroying its content. Players report that someone spoke, but not what was said. That report is a masking symptom, not an attention failure.\n\nSignal-to-noise ratio gives this problem a usable scale. Here the dialogue level is compared with the combined level of everything masking it. Negative ratios mean the maskers are louder than the voice. Small positive ratios mean the voice has begun to win. Speech research shows intelligibility rising steeply across a fairly narrow ratio range, which is why a few decibels of ducking can feel transformative rather than incremental [6][7].\n\nSidechain compression supplies the mechanism. A compressor normally watches the signal it is turning down. In a sidechain design it watches a different signal, here the dialogue bus, and applies gain reduction elsewhere. Threshold sets the dialogue level at which ducking begins. Ratio sets how strongly gain falls once that threshold is crossed. Attack and release set how quickly the reduction arrives and departs [7][8].\n\nThese controls interact in ways that preset copying handles badly. A low threshold makes even breaths and quiet barks duck the whole scene. A high threshold protects the music but abandons whispered lines. A fast attack catches the first syllable but can click or chop transients. A slow release hides pumping between words but leaves effects dull after speech ends. Each setting trades one audible artefact against another.\n\nBus architecture decides what the sidechain can reach. If music, weapons, enemies, ambience and interface sounds share one effects bus, ducking that bus ducks survival cues with the noise. Separating buses by function allows finer policy: music ducks deepest, ambience ducks gently, enemy telegraphs duck least or not at all. The mix hierarchy is thus built into the routing before any compressor is switched on [2][9].\n\nPriority is also narrative, not only acoustic. A tutorial instruction, a boss weakness callout and a companion joke do not deserve equal protection. Treating every line as critical produces constant ducking and a scene that breathes unnaturally. Treating every line as decoration loses information the design intended the player to use. Tagging dialogue by importance lets the mixer spend clarity where the game actually needs it [3][10].\n\nMusic deserves special care because players notice its movement. A sudden six-decibel drop under every bark reads as damage to the score. The same drop, reached smoothly and held through a full sentence, reads as the mix making room. Composers can help by leaving spectral space in arrangements, avoiding dense midrange layers during dialogue-heavy sections. Ducking then completes a job that composition already started.\n\nAccessibility widens the target further. Players differ in hearing, language fluency, listening environment and playback equipment. A mix that is just intelligible on studio monitors may fail on television speakers in a noisy room. Options for dialogue emphasis, reduced dynamic range and subtitle support are not cosmetic extras. They are alternative routes to the same information, and ducking policy should be tested with them in mind [11][12].\n\nLoudness management frames the whole discussion. Modern platforms and players expect consistent overall level, so simply raising everything is not available. Headroom spent on dialogue peaks is headroom denied to impacts. Ducking is attractive because it reallocates existing level rather than demanding more. The cost appears as a dip in total energy, which the model below measures explicitly instead of ignoring.\n\nFinally, ducking must respect player agency. If a player chooses to fire through a conversation, some masking is a fair consequence of that choice. The system should still protect critical information, but it need not make the world silent for every optional remark. Good priority design distinguishes information the game owes the player from atmosphere the player is free to talk over.\n\nFrequency-selective masking refines the broadband picture. Speech intelligibility depends heavily on energy between roughly one and four kilohertz, where consonant cues live. A bass-heavy explosion may measure loud yet mask speech less than a quieter burst of midrange gunfire. Dynamic equalisation can exploit this, ducking only the speech band of music or effects. The scene keeps its weight while the voice gains its window.\n\nSpatial separation offers another form of release from masking. A voice placed centrally while effects spread wide is easier to follow than everything summed to mono. Headphone players receive more of this benefit than television players, whose speakers sit close together. Mixers who test only in headphones therefore overestimate clarity for the living room. Priority policy should assume the least favourable common playback, then let better systems sound better still.\n\nReverberation complicates separation further. A voice recorded dry but placed in a reverberant space gains reflections that smear consonants into the following syllables. Combat effects in the same space add their own tails, filling the gaps where speech cues would recover. Ducking the dry buses while leaving a shared reverb return untouched can leave the masker alive in the tail. The reverb return often needs its own, gentler duck.\n\nCognitive load completes the theory. A player tracking enemies, cooldowns and movement has less attention available for reconstructing masked words. The same SNR that suffices in a cutscene may fail mid-fight, not because the ears changed but because the mind is busy. This argues for stronger protection exactly when gameplay is densest, which is also when maskers are loudest. The conflict is structural, and priority systems exist to resolve it deliberately.\n\nProsody and performance interact with all of this. A shouted warning cuts through noise better than a calm remark at the same measured level, because pitch, effort and articulation change. Directors who record important lines with genuine urgency are, in effect, pre-mixing them. Conversely, an intimate line deliberately played against a battle needs either strong ducking or acceptance that intimacy will be read from subtitles.\n\nThese mechanisms also explain why experienced mixers distrust solo-button judgement. Dialogue auditioned alone always sounds clear, and music auditioned alone always sounds balanced. Masking only exists in combination, at the moment of collision. Priority systems must therefore be judged in the full scene, at full density, with the player busy. Anything quieter flatters the mix and misleads the team."
+    },
+    {
+      "title": "Method",
+      "text": "The scenario is one warning line spoken during an action encounter. The line contains twelve words and lasts about three seconds. Dialogue sits at minus seventeen decibels RMS relative to full scale, written here as -17 dBFS. Music sits at -18 dBFS, combat effects at -16 dBFS and ambience at -28 dBFS. These are illustrative bus levels during the line, not peak levels and not measurements from a shipped title.\n\nMasker level is computed by adding bus powers, not by adding decibel numbers directly. Music, combat and ambience combine to -13.7 dBFS before any ducking. Dialogue signal-to-noise ratio, abbreviated SNR, is dialogue level minus that combined masker level. Without ducking the ratio is -3.3 decibels, meaning the maskers together are louder than the voice. Every strategy is judged first by how far it moves this ratio.\n\nSeven strategies are compared. No ducking leaves all buses unchanged. Gentle ducking lowers music by three decibels and combat by two. Balanced ducking lowers music by six, combat by four and ambience by two. Deep ducking lowers music by ten, combat by seven and ambience by four. Two single-bus strategies duck only music or only combat. The final strategy combines balanced ducking with a three-decibel dialogue lift.\n\nAn intelligibility proxy converts SNR into an expected share of words understood. The proxy is a logistic curve centred at zero decibels SNR, with a scale of 2.5 decibels. At zero SNR it predicts half the words understood. At plus four decibels it predicts about eighty-five percent. Multiplying the missed share by twelve gives expected missed words in the line. The proxy is a planning tool, not a claim about any individual listener [6][7].\n\nTotal mix level is also computed for each strategy, again by power addition across all four buses. This captures the audible dip that ducking creates. A strategy that buys clarity by making the whole scene much quieter may still be right for a critical line. The same dip under routine barks would feel like the game flinching. Reporting both numbers prevents clarity from being bought invisibly.\n\nThreshold behaviour is modelled with a four-to-one sidechain ratio. Gain reduction equals the amount by which dialogue exceeds threshold, multiplied by one minus one over ratio, then capped by each bus duck depth. With threshold at -24 dBFS, normal dialogue at -17 dBFS requests 5.3 decibels of reduction. A whisper at -26 dBFS requests none. A shout at -11 dBFS requests 9.8 decibels, so bus caps become the real limit.\n\nAttack behaviour is modelled as exponential approach to full gain reduction. The fraction reached after time t is one minus the exponential of negative t over attack time. Fractions are reported at thirty and eighty milliseconds, roughly the first consonant and the first syllable. Release behaviour uses the mirror calculation: residual ducking after a four-hundred-millisecond gap between lines, for release times from eighty to nine hundred milliseconds.\n\nSensitivity checks vary the assumptions a real team would dispute. An accessibility preset raises dialogue by four decibels and ducks music and combat more deeply. A small-speaker case raises dialogue by two decibels under balanced ducking. Single-bus strategies test whether music or combat is the true masker. Each check changes stated inputs only, so differences can be attributed cleanly.\n\nThe model has clear limits. It uses broadband levels, ignoring frequency-specific masking, spatial separation and reverberation. It treats the line as steady, although real speech rises and falls syllable by syllable. It assumes the player is listening for the line, which is not always true. These simplifications suit a tuning comparison under stated assumptions. They do not predict comprehension for a particular player, language or room [11].\n\nThe procedure follows five steps. First, selection criteria fix one scene, four bus levels and one twelve-word line. Second, the protocol defines seven ducking strategies and the sidechain settings. Third, the analysis computes masker level, SNR, word proxy, missed words and total level. Fourth, the compare step ranks strategies by clarity bought per decibel of mix dip. Fifth, the review step tests threshold, attack, release and accessibility variants. Data sources are the stated parameters themselves, since no external sample was collected.\n\nA worked example traces the balanced strategy end to end. Music falls from -18 to -24 dBFS, combat from -16 to -20 and ambience from -28 to -30. Power addition gives a masker of -18.2 dBFS. Dialogue at -17 therefore sits 1.2 decibels above the masker. The logistic proxy converts that ratio to sixty-two percent of words understood. Total level, including dialogue, is -14.6 dBFS, which is 2.5 decibels below the unducked total.\n\nThe same chain explains why gentle ducking disappoints. Its masker of -16.0 dBFS still sits above dialogue, so SNR remains negative. The proxy improves from twenty-one to forty percent, which sounds large in relative terms. In absolute terms the player still misses most of the line. Reporting missed words alongside percentages prevents relative improvement from disguising absolute failure.\n\nParameter choices were selected to resemble a plausible action mix rather than to favour a conclusion. Combat louder than dialogue reflects encounters where effects are mixed for impact. Music one decibel below dialogue reflects a score competing for emotional foreground. Ambience far below both reflects its background role. A team with different levels should rerun the arithmetic, not adopt the conclusions unchanged.\n\nRounding is kept to one decimal place for decibel values and whole percentages for the proxy. Finer precision would imply measurement accuracy the scenario does not possess. The important comparisons are separated by whole decibels, so rounding cannot reverse any ranking reported here. Where two strategies nearly tie, the text says so explicitly instead of hiding behind decimals.\n\nOne further convention should be stated plainly. Decibel values here describe relative bus levels inside the mix, not sound pressure at the player's ear. Playback volume scales every bus together and leaves SNR unchanged. That invariance is precisely why SNR is the right design variable. It survives the volume knob, even though absolute audibility does not."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The unducked scene is already losing. Music at -18 dBFS, combat at -16 and ambience at -28 combine to a masker of -13.7 dBFS. Against dialogue at -17, SNR is -3.3 decibels. The word proxy predicts only twenty-one percent of words understood, or about nine to ten missed words from twelve. In play, subtitles would be carrying the scene while the voice merely confirms that somebody spoke.\n\nGentle ducking improves matters without solving them. Lowering music by three decibels and combat by two brings the masker to -16.0 dBFS and SNR to -1.0. The proxy rises to forty percent, still missing about seven words. This is the uncomfortable middle where many mixes sit: the ducking is audible as movement, yet the line remains unreliable. Paying the artefact without collecting the clarity is the worst bargain available.\n\nBalanced ducking crosses into usable territory. Music down six, combat down four and ambience down two produce a masker of -18.2 dBFS. SNR becomes plus 1.2 decibels and the proxy reaches sixty-two percent, missing about four or five words. Context, subtitles and repeated callouts can plausibly repair that loss. For ordinary combat dialogue this may be enough, especially when the alternative is a scene that visibly ducks.\n\nDeep ducking is the clarity champion and the atmosphere problem. Music down ten, combat down seven and ambience down four yield a masker of -21.4 dBFS and SNR of plus 4.4. The proxy reaches eighty-five percent, missing fewer than two words. But total mix level falls from -12.0 to -15.7 dBFS, a dip of 3.6 decibels. Under a story-critical line that trade is defensible. Under every bark it would sound like the battle repeatedly stepping aside.\n\nThe most instructive strategy pairs balanced ducking with a dialogue lift. Raising dialogue by three decibels while keeping the balanced duck gives SNR of plus 4.2, nearly matching deep ducking. The proxy reaches eighty-five percent, again missing about two words. Yet total level is -12.6 dBFS, only 0.6 decibels below the unducked mix. Splitting the work between voice lift and competitor duck buys deep clarity at a shallow loudness cost.\n\nSingle-bus ducking exposes where masking really lives. Ducking music alone by eight decibels reaches SNR of only -1.7, because combat at -16 dBFS still dominates the masker sum. Ducking combat alone by seven reaches -0.5, better but still negative. Teams that duck only the score, because it feels safest, are treating the smaller masker. The loudest competitor sets the ceiling, and priority policy must start there [2][12].\n\nThis follows from power addition, which punishes half-measures. Removing a quiet bus entirely barely moves the combined level. Reducing the loudest bus moves it almost decibel for decibel. Bus priority should therefore be assigned by measured contribution during dialogue, not by category prestige. In this scene combat is the main masker, music is second and ambience is nearly irrelevant until the other two are controlled.\n\nThreshold choice decides which lines receive protection. With threshold at -24 dBFS and a four-to-one ratio, normal dialogue requests 5.3 decibels of gain reduction. Bus caps then shape that request into six decibels on music, four on combat and two on ambience. A whisper at -26 dBFS never crosses threshold and receives no help at all. If whispered lines matter, they need a lower threshold, a manual lift, or a priority tag that forces the duck.\n\nShouts create the opposite problem. Dialogue at -11 dBFS requests 9.8 decibels of reduction, far beyond the balanced caps. The caps are doing essential work here, preventing a loud line from silencing the encounter. Designers should set caps per bus as policy, not as safety afterthoughts. Music may tolerate ten decibels of duck, combat seven, and enemy telegraphs perhaps none, whatever the detector requests [8][9].\n\nAttack time decides whether the first word survives. With a twenty-millisecond attack, gain reduction reaches seventy-eight percent by thirty milliseconds and ninety-eight percent by eighty. The opening consonant is mostly protected. With a one-hundred-and-twenty-millisecond attack, only twenty-two percent has arrived at thirty milliseconds and forty-nine percent at eighty. The duck eventually works, but the verb at the start of the warning was spoken into the unducked mix.\n\nVery fast attack is not free either. A five-millisecond attack is essentially complete within the first consonant, but abrupt gain movement can click, distort low-frequency music and chop effect transients. Lookahead solves this elegantly where the engine allows it: delaying the masker buses slightly lets the detector act before the syllable lands. Where lookahead is unavailable, a short fade triggered by the dialogue event itself can pre-duck before the voice file starts.\n\nRelease time decides how the scene recovers. After a four-hundred-millisecond gap, an eighty-millisecond release leaves almost no residual ducking, so music surges back between short lines. A three-hundred-millisecond release leaves about twenty-six percent of the duck in place, smoothing gaps inside a conversation. A nine-hundred-millisecond release leaves sixty-four percent, which holds clarity across pauses but keeps combat muffled after the final word.\n\nHold time bridges attack and release. Speech contains natural pauses between phrases, and a release that starts in every pause makes the mix pump. A hold of roughly one hundred to two hundred milliseconds ignores those micro-pauses. The duck then behaves as one gesture per sentence rather than a flicker per word. Players perceive sentence-level ducking as intentional mixing, while word-level flicker reads as a fault [3][4].\n\nThe accessibility preset shows how far policy can go when clarity is the explicit goal. Dialogue raised by four decibels, music ducked by eight, combat by six and ambience by three produce SNR of plus 7.2. The proxy reaches ninety-five percent, missing well under one word in twelve. Offered as a player option, this preset respects different hearing and rooms without forcing the deepest duck on everyone.\n\nThe small-speaker case is a quieter version of the same lesson. Raising dialogue by two decibels under balanced ducking, as a television or handheld preset might, gives SNR of plus 3.2 and a proxy of seventy-nine percent. Playback devices that reproduce little bass also reproduce less combat weight, but they reproduce less vocal body too. Presets should be auditioned on the weakest expected device, not only on the studio system.\n\nDialogue tagging turns these numbers into a hierarchy. Critical lines, such as objective changes and boss weakness callouts, earn the deep or lifted treatment. Standard story lines earn balanced ducking. Ambient barks earn gentle ducking or none, accepting that some will be half-heard. Enemy telegraphs and player damage cues sit outside the duck entirely, because masking them trades one information loss for another.\n\nMusic implementation can reduce how hard the sidechain must work. Arrangements that thin out during dialogue, avoid sustained midrange pads and keep percussion sparse leave spectral room for consonants. Vertical layering helps here: dropping one music layer under speech is less noticeable than turning the whole score down. Ducking then becomes the final adjustment rather than the only tool [1][10].\n\nTelemetry and playtesting can replace every illustrative level with a measured one. Teams can log bus levels during dialogue, duck depth applied, line priority and whether players later act on the information. Comprehension checks after encounters reveal which lines are actually landing. The model tells the team which quantities to log. It also warns against judging by loudness meters alone, since the unducked mix was loudest and least intelligible.\n\nSeveral shipped-game failure modes map directly onto these results. Dialogue buried under combat usually means the combat bus was never ducked, however much music moved. Pumping music means release is too fast or hold is missing. A muffled aftermath means release is too slow. Missing first words mean attack is late or threshold is high. Each symptom points at one parameter, which is what makes the model useful in a mix review.\n\nA counter-argument deserves respect. Some action games intentionally overwhelm the player, and half-heard shouts are part of the chaos. The model does not refute that aesthetic. It prices it. A team choosing chaos should know which lines players will miss, ensure nothing essential rides on those lines, and offer clarity options for players who need them. Deliberate overwhelm is a style. Accidental unintelligibility is a bug with good explosions.\n\nImplementation details decide whether these numbers survive contact with an engine. The sidechain detector should listen to the dialogue bus after its own compression, so that quiet and loud lines present a consistent level to the threshold. Listening before dialogue compression makes duck depth depend on recording level. Listening after fader moves made for other reasons can surprise. The detector tap point is a design decision and should be documented in the mix template.\n\nVoice activity detection offers an alternative trigger where sidechains are unavailable. The dialogue event itself can fire a timed duck envelope matched to line length. This is predictable and easy to tag by priority, but it cannot react to pauses inside the line. Sidechain detection follows the performance naturally. Hybrid systems use the event to pre-duck, then the detector to hold and release, combining anticipation with responsiveness.\n\nDucking depth can also be scaled by line priority at runtime. A critical line might request the full balanced profile plus lift. A standard line requests balanced ducking alone. A bark requests gentle ducking, and only on music. Because the caps live per bus, these profiles compose safely even when lines overlap. The loudest request wins per bus rather than requests summing into silence.\n\nOverlapping dialogue needs its own rule. Two companions speaking at once mask each other in the speech band, where ducking other buses cannot help. The system should queue, interrupt or spatially separate competing lines by priority. Ducking is a tool for protecting speech from non-speech. Speech against speech is a scheduling problem, and treating it as a mixing problem wastes effort.\n\nMusic ducking interacts with interactive score structure. If the score already drops intensity layers when combat ends, dialogue ducking during combat may double-count the reduction. Conversely, a score that swells at scripted story beats will collide with the very lines those beats accompany. Audio and music teams should review story moments together, deciding whether the swell or the sentence owns each second.\n\nQuality assurance can test this system repeatably. A test scene with looping combat, music and a known line lets testers compare profiles quickly. Recording the output and measuring bus levels during the line verifies that intended duck depths actually occur. Listening checks on television speakers, laptop speakers and headphones then verify that measured clarity is audible clarity. Both checks matter, because either can pass while the other fails.\n\nLocalisation adds a final practical constraint. Translated lines differ in length, level and consonant density from the original recording. A duck envelope timed to the source language may release early under a longer translation. Detector-driven ducking adapts automatically, which is a strong argument for sidechains over fixed envelopes. Thresholds should still be checked against the quietest language mix, not only the first one shipped."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Dialogue ducking is the allocation of a scarce resource: the player's ability to separate one voice from everything else. In the scenario model, the unducked combat scene leaves dialogue 3.3 decibels below its maskers and loses most of a twelve-word line. Balanced ducking makes the line usable. Deep ducking makes it clear but audibly empties the scene. Balanced ducking plus a small dialogue lift matches deep clarity while barely moving total level.\n\nThe first recommendation is to duck the loudest masker, not the most convenient bus. Measure bus contributions during dialogue and assign depth by contribution. In this scene combat mattered more than music, and music-only ducking failed despite an eight-decibel move. Priority policy written before measurement is guesswork. Priority policy written from bus levels is engineering.\n\nThe second recommendation is to split the work. Moderate ducking across several buses, combined with a modest dialogue lift, beats extreme movement on any single control. Caps per bus should encode how much each category may yield, protecting telegraphs and damage cues entirely. Threshold should be set from real dialogue levels, including whispers, rather than copied from a music-production preset.\n\nThe third recommendation is to tune time as carefully as depth. Attack must arrive inside the first syllable, through fast settings, event pre-ducking or lookahead. Hold must span phrase pauses so the mix moves per sentence, not per word. Release must restore the scene promptly without pumping between lines. A duck with perfect depth and poor timing still loses words and still sounds broken.\n\nThe fourth recommendation is to tag dialogue by importance and offer clarity as an option. Critical lines earn deep protection, barks earn little, and an accessibility preset can push SNR far beyond the default mix. Subtitles remain essential, but they should complement audible speech rather than substitute for a mix that never gave the voice a chance.\n\nThe contribution of this article is a compact framework: power-summed maskers, SNR, a word-understanding proxy, total-level cost, and threshold, attack and release behaviour. Any team can dispute the levels chosen here. The structure is harder to dispute, because each term corresponds to something players hear and mixers control. Future work should replace the illustrative proxy with measured comprehension across devices and hearing profiles. Until then, the model stands as a transparent planning tool, ensuring that when a companion shouts the warning that matters, the mix has already made room for it to be understood.\n\nTwo practical checks summarise the method for a team in production. First, during a representative dialogue moment, write down each bus level and compute the combined masker. If dialogue sits below that masker, no amount of hoping will make the line clear. Second, name the intended treatment for each dialogue category: critical, standard, bark and player voice. If every category has the same answer, the priority system is not yet a system.\n\nNone of this requires making action games quiet or polite. Explosions can still dominate the seconds when nobody is speaking. Music can still swell between lines. The claim is narrower: when the game chooses to speak, it should mean it. Ducking, timed well and assigned by measured priority, is how a mix keeps that promise without surrendering the battle around the words.\n\nThis article offers a new framework for that work and, it is hoped, a practical advance over tuning dialogue by feel alone. Its parameters will differ in every game that adopts it. Its central lesson will not: intelligibility is bought with decibels taken from somewhere, and the craft lies in choosing where, how fast, and for which lines.\n\nThe framework also gives teams a language for disagreement. Instead of debating whether dialogue feels buried, they can dispute a bus level, a duck depth or a priority tag. Each dispute has a measurable consequence for SNR and missed words. That shift, from taste to quantities, is what makes the system maintainable across a long production with many hands.\n\nFinally, the same thinking extends beyond combat. Racing games duck engines under co-driver calls, strategy games duck battle noise under advisor reports, and horror games duck ambience under whispered clues. Wherever speech competes with a designed soundscape, priority must be decided before the collision. Deciding it in advance, in decibels, is the whole craft."
+    }
+  ],
+  "slug": "dialogue-ducking-bus-priority-action-game-audio-design",
+  "tables": [
+    {
+      "caption": "Ducking strategies for one twelve-word line during combat, dialogue at -17 dBFS unless lifted",
+      "rows": [
+        [
+          "Strategy",
+          "Music duck (dB)",
+          "Combat duck (dB)",
+          "Masker (dBFS)",
+          "SNR (dB)",
+          "Words understood",
+          "Missed of 12",
+          "Total level (dBFS)"
+        ],
+        [
+          "No ducking",
+          0,
+          0,
+          -13.7,
+          -3.3,
+          "21%",
+          9.5,
+          -12
+        ],
+        [
+          "Gentle duck",
+          -3,
+          -2,
+          -16,
+          -1,
+          "40%",
+          7.2,
+          -13.4
+        ],
+        [
+          "Balanced duck",
+          -6,
+          -4,
+          -18.2,
+          1.2,
+          "62%",
+          4.5,
+          -14.6
+        ],
+        [
+          "Deep duck",
+          -10,
+          -7,
+          -21.4,
+          4.4,
+          "85%",
+          1.8,
+          -15.7
+        ],
+        [
+          "Music only",
+          -8,
+          0,
+          -15.3,
+          -1.7,
+          "34%",
+          7.9,
+          -13.1
+        ],
+        [
+          "Combat only",
+          0,
+          -7,
+          -16.5,
+          -0.5,
+          "45%",
+          6.6,
+          -13.7
+        ],
+        [
+          "Balanced + dialogue lift",
+          -6,
+          -4,
+          -18.2,
+          4.2,
+          "85%",
+          1.9,
+          -12.6
+        ]
+      ],
+      "source": "Author's illustrative scenario model; bus levels and proxy stated in the Method section."
+    },
+    {
+      "caption": "Sidechain threshold, attack and release behaviour for the same scene",
+      "rows": [
+        [
+          "Setting",
+          "Case",
+          "Result",
+          "Design reading"
+        ],
+        [
+          "Threshold -24 dBFS, ratio 4",
+          "Whisper at -26 dBFS",
+          "0 dB requested",
+          "No protection without tag or lift"
+        ],
+        [
+          "Threshold -24 dBFS, ratio 4",
+          "Normal line at -17 dBFS",
+          "5.3 dB requested",
+          "Bus caps shape the duck"
+        ],
+        [
+          "Threshold -24 dBFS, ratio 4",
+          "Shout at -11 dBFS",
+          "9.8 dB requested",
+          "Caps prevent scene silencing"
+        ],
+        [
+          "Attack 20 ms",
+          "First 30 / 80 ms",
+          "78% / 98% reached",
+          "First syllable protected"
+        ],
+        [
+          "Attack 120 ms",
+          "First 30 / 80 ms",
+          "22% / 49% reached",
+          "Opening word exposed"
+        ],
+        [
+          "Release 80 ms",
+          "After 400 ms gap",
+          "1% residual",
+          "Music pumps between lines"
+        ],
+        [
+          "Release 300 ms",
+          "After 400 ms gap",
+          "26% residual",
+          "Smooth sentence-level recovery"
+        ],
+        [
+          "Release 900 ms",
+          "After 400 ms gap",
+          "64% residual",
+          "Combat stays muffled"
+        ]
+      ],
+      "source": "Author's illustrative scenario model; formulas stated in the Method section and equations."
+    }
+  ],
+  "title": "Dialogue ducking and bus priority in action games: making speech survive combat and music"
+}

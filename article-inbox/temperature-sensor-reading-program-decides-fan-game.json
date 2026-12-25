@@ -1,0 +1,333 @@
+{
+  "slug": "temperature-sensor-reading-program-decides-fan-game",
+  "title": "Two Degrees of Patience: A Temperature Sensor Game Where the Program Decides to Switch the Fan",
+  "language": "en",
+  "article_type": "theoretical",
+  "discipline": "Game",
+  "author": "Paulo Sérgio de Andrade",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T18:46:28Z",
+  "bncc": "EM13MAT405",
+  "classification": [
+    "Game Studies",
+    "Game Design",
+    "Computer Science Education",
+    "Programming Education",
+    "Control Systems in Play"
+  ],
+  "abstract": "The objective of this article is to examine a classroom game in which a temperature sensor sends one reading each minute and the program decides whether to switch a fan on or off, so that memory, noise, and patience become visible moves. The approach is a structured theoretical design analysis: the rules, rounds, scoring, and exact temperature traces are built step by step and checked against research on programming education, feedback control, thermal comfort, and game-based learning. In the game, teams predict the fan state before each reading is revealed, first under a single threshold and then under a two-degree band that switches the fan on at twenty-eight and off at twenty-six. The results show that one threshold makes the fan chatter whenever readings hover near it, while the band gives the program a memory: inside the band, the correct answer depends on what the fan was already doing. The evidence also shows why sensor placement, sampling interval, stuck readings, and a sudden patch of sunlight must be judged before any switch is trusted. The conclusion is that this sensor game contributes a reusable model for teaching beginners that deciding well means remembering the last decision, not merely comparing the newest number.",
+  "keywords": [
+    "temperature sensor",
+    "hysteresis",
+    "fan control",
+    "threshold game",
+    "programming education",
+    "feedback"
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "The fan switched on, then off, then on again, four times in one minute, and nobody in the room had touched it. A small sensor taped near the window was sending its reading to a program a student had written that morning. The rule looked innocent: if the temperature reaches twenty-seven degrees, switch the fan on; otherwise, switch it off. The afternoon air, however, was hovering almost exactly at twenty-seven, drifting a tenth above and a tenth below as clouds crossed the sun. Each new reading reversed the previous decision. The fan clicked, sighed, clicked again, and the class laughed, then stopped laughing, because the program was doing precisely what it had been told to do. The bug was not in the machine. The bug was in the promise.\n\nThat clicking fan states the problem of this article. Beginners meet the conditional as a comparison between one value and one threshold, yet a sensor program lives in time: readings arrive again and again, each one slightly imperfect, and the output is a physical object that wears out, makes noise, and spends electricity every time it changes its mind. The research question is therefore practical. Can a game built around a temperature sensor and a fan make memory, hysteresis, noise, and sampling into readable moves, with a clear objective, fair scoring, and predictions that players must defend before the next reading is revealed? The challenge is to keep the control honest while keeping the mood playful, because a game that rewards switching fast teaches the wrong habit, and a comfort game that never hovers at the threshold teaches a promise the sensor cannot keep.\n\nThe gap is easy to see in ordinary lessons. A student writes the single-threshold rule, tests it with a warm reading and a cool reading, watches the fan obey twice, and stops. Nobody feeds the program twenty readings in a row near the threshold. Nobody asks what the sensor reports when sunlight strikes it directly, when it hangs beside the fan it controls, or when it freezes and repeats the same value forever. The program looks finished because the friendly readings agree with it, and the unfriendly readings, the ones real air actually produces, remain unexamined. Computational thinking is usually described through decomposition, pattern recognition, abstraction, and algorithms [1], and the sensor loop sits at the crossing of abstraction and state: one comparison standing for a whole policy about comfort, repeated every minute. Constructionist traditions argue that learners build powerful ideas by making things that talk back [2], and a fan that chatters talks back in a voice nobody can ignore. Reviews of programming education show that novices struggle less with grand ideas than with notation, invisible state, and fragile mental models of execution [3]. A fan whose correct state depends on its previous state is invisible state made audible.\n\nThe contribution claimed here is a complete, original game design built around that single device. Its novel move is to make the program remember out loud: temperature cards arrive one per minute, the current fan state stays written on the board, and the team must predict the next state, in words, before any reveal. Players do not merely write a comparison. They endure the chattering round, invent the two-degree band that cures it, defend a fan that stays on at twenty-seven degrees in one round and stays off at the same temperature in another, and face rival cards that smuggle in sunlight, a stuck sensor, and a reading taken inside the fan's own breeze. Explanation earns more points than speed, and unnecessary switching costs points, so stating the rule beats poking the sensor.\n\nThe setting is deliberately ordinary. A classroom, a fan, a sensor, readings in degrees Celsius, a switch-on point of twenty-eight and a switch-off point of twenty-six: these are numbers a class might plausibly meet in its first month of programming with physical computing. The computing is equally ordinary and therefore transferable. Comparing a reading with a threshold, keeping one boolean variable for the current state, sampling at a stated interval, and refusing impossible readings all appear without heavy notation. The design aligns with the Brazilian curricular expectation that students use initial concepts of a programming language to implement algorithms [4], while remaining playable with printed cards where no sensor or fan is available. That ordinariness is a feature, not a compromise, because a decision whose first job is cooling a classroom can be judged by everyone sitting in it, including the student whose fan clicked four times in a minute.\n\nThree promises organise the pages that follow. First, the theory section grounds the game in feedback, hysteresis, sensor error, and thermal comfort, and in how games and formative assessment support learning. Second, the approach section gives rules precise enough for another teacher to run the game tomorrow, including the scoring that taxes chattering and rewards stated predictions. Third, the development section plays the game on paper, round by round, with exact readings and exact fan states, so that every claim about thresholds, memory, and noise can be checked by hand. The article closes by stating limits plainly: one fan cannot teach all of control engineering, a single sensor cannot measure a whole room fairly, and the design does not pretend otherwise.\n\nA word about audience is also in order. The game is written for the first month of programming in secondary school, when students can already read a decimal aloud, compare it with a threshold, and argue about whether twenty-seven degrees feels warm, but cannot yet be assumed to know why the same reading may deserve two different answers. It also suits teacher training, where the same card can be played twice: once as students, for the pleasure of the prediction, and once as teachers, watching where the scoring pushes attention. In both settings the entry cost is one printed temperature scale, and the exit ticket is one spoken sentence about what the program remembers. That economy matters in schools where sensor kits are shared, booked, and occasionally broken, because a lesson about feedback should not collapse when the hardware does. If a real sensor and fan are working, the final reveal can happen live. If they are not, the teacher's answer key performs the same office, and the game loses nothing essential, because the thinking was never in the hardware."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A sensor program is a promise made in four parts. A reading must arrive, a rule must judge it, the output must change only when changing helps, and the whole cycle must repeat without forgetting what it decided last time. In the fan program used throughout this game, a temperature arrives once a minute, the rule compares it with stated thresholds, the fan switches or holds, and the program waits for the next reading with its state intact. Standard teaching material presents the if statement as the basic tool for executing a block only when a condition holds, with else covering every remaining case [5]. When any of the four promises is broken, the failure has a characteristic shape, and those shapes are the real curriculum of the game. A fan chattering at one threshold, a sensor blinded by sunlight, and a frozen reading trusted forever are three different broken promises, and players learn to tell them apart.\n\nThe central distinction is between a threshold and a band. A single threshold at twenty-seven divides all readings into two sets and forgets everything else, so readings of 27.1, 26.9, 27.1, and 26.9 command four switches in four minutes. A band uses two thresholds: switch on at twenty-eight or above, switch off at twenty-six or below, and hold the current state strictly between them. Control engineering calls this hysteresis, and textbooks on feedback treat the deliberate separation of switch-on and switch-off points as the standard cure for rapid cycling in on-off control [6]. Design-oriented teaching insists that data definitions and examples come before code: first say which readings belong to which answer, then write the comparisons that match [7]. The game turns that order into a rule. Teams must shade the temperature scale, marking the always-on region, the always-off region, and the remembering region between them, before they are allowed to write any symbol, because the picture is the policy and the symbol is only its spelling.\n\nInside the band, one quantity does quiet work, and it carries an invariant. The fan state is a single boolean, on or off, and every reading either confirms it, reverses it at a band edge, or leaves it untouched in the middle. That boolean is the program's memory, and it is what makes the same reading of twenty-seven degrees correct with the fan running in one minute and correct with the fan still in another. A function that decides the next state can be designed as a small contract of its own, with the reading and the current state coming in and the next state going back [8]. Two inputs, not one: that is the whole lesson in a single signature. Beginners who write a decision that looks only at the newest number have written a program with amnesia, and amnesia at a threshold sounds like clicking.\n\nWhy do novices find this hard? Research on learning programming reports persistent difficulties with notation, with invisible state, and with imagining what the machine actually does between one line and the next [3]. A state variable quietly carrying last minute's decision, and a sensor quietly reporting its own sunlit plastic rather than the room, are prime suspects. Barriers are also social and affective: a fan that will not settle can feel like a verdict on ability, which is one reason lowering the barriers to programming has been a long-standing design goal [9]. Block-based environments such as Scratch were built partly to make structures like conditionals and loops visible and graspable, with shapes showing what belongs inside each part [10]. Frameworks for assessing computational thinking treat conditionals, loops, and data as core practices [11]. The sensor loop is small enough to hold in the hand and general enough to be worth naming, which is exactly the size at which feedback stops being a slogan.\n\nComputational thinking supplies the wider frame. Wing's influential formulation presents it as a way of solving problems and designing systems that draws on concepts fundamental to computer science [1]. In school research, Grover and Pea argue for teaching these ideas with attention to what is genuinely computational, rather than relabelling general problem solving [12]. Denning and Tedre similarly treat computational thinking as a disciplined practice with principles, not a slogan [13]. The present game accepts that discipline: its claim is narrow, namely that predicting a state, placing two thresholds, and distrusting a bad reading are teachable, observable sub-skills. Kafai and Burke add that making shareable artefacts, such as a fan controller the whole class can test, gives those sub-skills an audience and a purpose [14]. A rule built by one team and challenged by rivals is a shareable artefact in miniature, and its behaviour over twenty minutes is the artefact's public performance.\n\nControl theory explains why the fan is wrapped in patience rather than mere comparison. Feedback systems measure an output, compare it with what is wanted, and act to close the gap, accepting that measurement is imperfect and action has costs [6]. Classic treatments of feedback control emphasise that on-off controllers are simple and robust precisely because they ask little of the model, and that their price is a limit cycle, a permanent oscillation around the desired point [15]. The two-degree band is that price made visible and chosen deliberately: the room is allowed to drift between twenty-six and twenty-eight so that the fan switches rarely and decisively. Modern control texts likewise warn that sampling interval matters, because a controller that looks too rarely misses excursions and one that looks too often chases noise [16]. A reading every minute, judged against a band two degrees wide, is a child's version of that trade-off, and it is honest enough to argue about.\n\nThermal comfort research explains why the band is wide rather than narrow. Studies of adaptive comfort show that occupants of naturally ventilated buildings accept a broad range of indoor temperatures, adjusting clothing, posture, and expectation as outdoor conditions change [17]. A classroom does not need one exact temperature defended at all costs; it needs air that feels acceptable while the fan spends little and annoys less. Sensor practice adds the complementary warning. Common digital temperature sensors report with finite resolution and accuracy, commonly a few tenths of a degree, so the last decimal is partly opinion [18]. A program that switches on a tenth of a degree is therefore obeying noise dressed as knowledge. The band absorbs that uncertainty: two degrees of patience are wider than the sensor's own doubt, which is why the fan can finally be calm.\n\nGame theory explains why the decision is wrapped in play. Salen and Zimmerman define games through rules, conflict, and quantifiable outcomes, all of which a hovering temperature supplies naturally: the band is the rule, the rival reading card is the conflict, and the exact fan state each minute is the outcome [19]. Gee argues that good games teach through situated problems and feedback that arrives exactly when it is needed [20]. The MDA framework separates mechanics, dynamics, and aesthetics, which helps a designer see that reading cards are a mechanic, prediction under uncertainty is the dynamic, and the fan settling into a long, quiet run is the aesthetic payoff [21]. Schell's lenses likewise invite checking whether the core loop of read, predict, and reveal remains interesting after the novelty fades [22]. Here the novelty is renewed by the cards themselves, because every new reading is a small act of weather authored by the opposing team.\n\nEvidence on games and learning supports cautious optimism. A systematic review and meta-analysis by Clark, Tanner-Smith, and Killingsworth found that digital games can improve learning relative to non-game conditions, with design features mattering greatly [23]. Wouters and colleagues reached a similar conclusion for serious games, noting stronger effects when play is combined with other instruction [24]. Neither result licenses the claim that any game teaches anything. Both support the narrower design stance taken here: one clear mechanic, immediate feedback, explanation rewarded, and a teacher-led debrief that names the underlying principle. Papert's constructionism adds the older and deeper warrant: the controller is a thing the learner builds, names, and then uses as a building block for larger things, which is how powerful ideas are appropriated rather than recited [2]. The older tradition of structure and interpretation makes the same point abstractly: a decision procedure is known by the cases it separates, not by its keywords [25].\n\nThe theory therefore converges on a design brief. Make the state visible, make each threshold speakable, make predictions cheap to state and expensive to fake, and make the reveal a small event rather than a lottery. The hovering readings must appear, because the contrast between one threshold and two is the lesson. Bad readings must appear, because a controller that has never met sunlight on its sensor is only a hope. And energy must be counted once, because a student who can write the comparison but cannot say what an hour of fan costs has learned the syntax and missed the policy. The sensor reports faithfully; the human must decide, once and clearly, how much patience deciding is promised."
+    },
+    {
+      "title": "Approach",
+      "text": "The method of this article is a structured theoretical design analysis. No classroom sample was measured and no learning gain is claimed from data. Instead, the game was designed step by step, each rule was checked against the sources reviewed above, from the conditional documented for beginners [5] to the hysteresis of on-off control [6] and the rules-and-outcomes account of play [19], and every worked example was traced exactly so that another teacher can reproduce the session and compare outcomes. The protocol below states the materials, the turn procedure, the scoring criteria, and the selection of rounds, in enough detail to be replicated with printed cards or with a projector. Where a choice could have gone either way, the reason for the choice is stated, so that a teacher who disagrees can change one rule and know what else will move.\n\nMaterials are deliberately cheap. Each team of three or four players receives a long strip of paper showing the temperature scale from twenty to thirty-two degrees, a deck of reading cards marked with a minute and a temperature, fan-state cards naming on, off, and hold, and a pencil. One player is the reader, who reads each sensor value aloud exactly as written, including any suspicious jump. One is the keeper, who shades the scale and guards the current fan state, moving a paper switch only when the rule commands it. One is the sceptic, whose job is to challenge any prediction that has not been justified, and to ask the two questions printed on the sceptic card: what was the fan already doing, and is this reading even believable? Roles rotate every round, so that reading, keeping, and doubting are practised by everyone. The teacher holds the answer key, which lists the exact fan state after every card.\n\nThe procedure has five steps, and skipping a step is the only illegal move. Step one: state the current rule and the current fan state aloud, naming both thresholds once the band exists. Step two: read the new temperature and say whether it is a plausible classroom reading, before any switching is discussed. Step three: predict the next fan state in writing, with the comparison that produces it. Step four: only then does the teacher reveal the answer, or the program run, and the team compares prediction with result. Step five: the keeper marks the reading on the scale, moves the paper switch if commanded, and the sceptic records any minute where memory, noise, or a bad reading decided the outcome, with the reason. The order matters: state before reading, plausibility before switching, prediction before reveal, because each step protects the next from guessing.\n\nScoring follows the criteria that the theory recommends, rewarding explanation over speed in line with the game-learning evidence [23][24]. Stating the rule and the current state correctly earns one point, because a controller begins with knowing where it stands. Judging plausibility before switching earns two points. Predicting the exact next state earns two points, and predicting the memory case, the same temperature holding opposite states in different rounds, earns two more. Explaining in one sentence why that state and no other earns one point, while each unnecessary switch the team's rule commands costs two points, so that the chattering solution is legal but ruinous once the cards accumulate. A perfect round is therefore worth eight points, and a team that predicts a patient hold through the whole band with a flawless explanation and then makes a copying slip scores more than a team that switches fast and clicks the fan six times. The analysis of scores across rounds is itself a debrief tool: rising prediction points with falling switch penalties is the visible signature of the intended learning.\n\nRound selection follows an inclusion rule and an exclusion rule. Included cards must use temperatures a classroom might plausibly reach, must be traceable by hand in under two minutes, and must differ from the previous card in exactly one respect, so that the lesson of each round has a name. Excluded cards are those needing humidity models, proportional fan speeds, or weather forecasts, because those demands would blur the single idea being trained. Five rounds form the core session. Round one uses a single threshold and friendly readings far from it, isolating the basic comparison. Round two hovers at that threshold, so that chattering appears and must be counted. Round three introduces the two-degree band, so that memory enters and the same temperature holds opposite states. Round four attacks the sensor itself, with sunlight, a stuck value, and a reading inside the fan's breeze. Round five hands the surviving rule to rival teams, who invent cards of their own, including one energy audit, and try to break the controller fairly.\n\nTwo design decisions deserve explicit defence. First, the game is unplugged by default. Screens invite the very trial-and-error the scoring punishes, because rerunning the program is free and watching the fan obey takes a second. Paper makes each prediction a public commitment, and the teacher's reveal becomes a shared event. A digital version is possible later, once the predicting habit exists, and the same cards transfer directly, with readings arriving once a minute and every card judged by the same rule. Second, an implausible reading is treated as a request to check the sensor, not as a command to switch. The program may hold its state through a jump of nine degrees in one minute, but it may not silently obey it, because a sunlit sensor is a different fact from a hot room. Thresholds, in controllers as in fences, are where the promise is tested.\n\nThe data recorded during play are simple enough for a teacher to collect without instruments. For each round, the keeper's scale shows the predicted state, the revealed state, and the sceptic's note on any difference, while a switch tally counts every change of mind. Those artefacts let the teacher compare teams, revisit the exact card where chattering first bit, and separate three kinds of mistake that look identical in a final answer: choosing the wrong thresholds, predicting the right rule wrongly, and copying the right state carelessly. That separation is the practical heart of the method, because each mistake needs a different next lesson. A team that switches inside the band needs the memory discussion. A team that obeys the sunlit sensor needs the plausibility discussion. A team that predicts perfectly and copies badly needs only slower boxes. One score would hide all three; the shaded scale keeps them apart.\n\nOne further protocol choice protects the game from its own success. When a team finishes early, the teacher does not hand it more friendly readings, because volume is clerical rather than conceptual. Instead, the early team writes the next rival card for another team, with its own answer key on the back, and the teacher checks that key before the card is played. Writing a fair trap is harder than escaping one: the card must be legal under the stated rule, its correct state must be unambiguous, and its memory or plausibility behaviour must be stated in advance. That authorship step turns speed into design judgement, keeps every team inside the same idea, and quietly prepares the class for round five, where rival cards are the whole point. It also gives the teacher a fresh source of weather written in the vocabulary of the room, which no printed deck can match."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The game was played on paper through its five rounds, and the results are exact traces rather than impressions. Round one begins with the rule stated in words: a reading of twenty-seven degrees or more switches the fan on, and every lower reading switches it off. The first card reports 24.5 degrees and the fan stays off. The second reports 29.0 and the fan switches on. The third reports 30.2 and the fan holds on, the fourth reports 25.0 and the fan switches off, and the scale shows two readings in the warm region and two outside it. The finding of round one is small and decisive. With friendly readings, one comparison is enough, and a player who can say that sentence can predict every later round. Teams that wrote two separate conditions, one for switching on and one for switching off with a gap between them, had accidentally invented the band early, which the scoring rewarded and the class could see.\n\nRound two hovers at the threshold. The cards report, minute by minute, 27.1, 26.9, 27.2, 26.8, 27.0, and 26.9 degrees. Under the single-threshold rule the fan switches on, off, on, off, on, and off: six decisions, six switches, and a room whose true temperature barely moved. The evidence of the round is that chattering is not bad luck. It is the certain behaviour of an amnesiac rule fed with honest readings near its only threshold, made worse by a sensor whose last decimal is partly noise [18]. A program tested only with friendly readings would pass every test in round one while clicking through every real afternoon, which is why testing only far from the threshold is a way of not testing at all. The same failure returns in every later controller, from refrigerator compressors to water pumps, which is why six clicks are worth a whole round.\n\nRound three introduces the band. The rule now reads: switch on at twenty-eight or above, switch off at twenty-six or below, and between those points hold the current state. The cards report 25.8, 27.4, 28.1, 27.6, 26.4, and 25.9 degrees, starting with the fan off. The trace is off, off, on, on, on, off: the reading of 27.4 does not start the fan, the reading of 28.1 does, and the readings of 27.6 and 26.4 keep it running until 25.9 finally rests it. Two switches replace six, and the room spends the round inside a two-degree drift that adaptive comfort research says occupants readily accept [17]. The most instructive minute is the second one, because 27.4 degrees with the fan off and 27.6 degrees with the fan on are nearly the same air receiving opposite answers, both correct. That pair of minutes is the lesson: the correct output is a function of the reading and the remembered state together [6][8], and any student who can defend both minutes owns the idea of state.\n\nRound four attacks the sensor. A card reports a jump from 27.0 to 36.0 degrees in one minute, and the correct move is to hold and check, because classrooms do not gain nine degrees between two readings, while a sensor newly struck by sunlight reports exactly that. The next cards repeat 27.0, 27.0, and 27.0 with suspicious perfection while the room visibly warms, and the class must decide when a stuck sensor stops being trusted and starts being reported. A final card places the sensor inside the fan's own breeze, so that switching the fan on cools the sensor, which switches the fan off, which warms the sensor, which switches the fan on: a limit cycle built from placement rather than thresholds [15]. The results show three ideas arriving together: plausibility precedes switching, a frozen value is information about the sensor rather than the room, and where a sensor hangs is part of the program whether the programmer admits it or not. A controller game that only sends honest readings would hide all three, which is why sensor attacks belong in the core session rather than in an extension for fast finishers.\n\nRound five hands the surviving rule to rival teams. One rival card runs the fan for forty minutes of a sixty-minute lesson and asks for the energy audit: a sixty-watt fan running forty minutes spends forty watt-hours, while the chattering rule of round two, extended over the same lesson, would have switched dozens of times for no extra comfort. Another rival card samples every ten seconds instead of every minute, and the class must argue whether faster looking helps or merely gives noise more chances to command the switch [16]. A final rival card opens the classroom door to a hot corridor, testing whether the band should widen, the thresholds should move, or the room should simply accept a warmer afternoon. The finding of round five is that controllers need governance: who sets the thresholds, who owns the band, and who may declare the sensor broken are social rules before they are comparisons. That governance is exactly what larger systems formalise as policy, alarm, and maintenance.\n\nThree wider lessons follow from the traces. First, a state that stays visible is a state that can be argued about. The paper switch on the table did the work that a state diagram does for professionals, showing the remembered decision after every card, and the argument about twenty-seven degrees happened because everyone could see which way the switch stood [5][10]. Second, prediction converts feedback into learning. A revealed state that merely confirms a guess teaches little, while a revealed state that contradicts a written prediction teaches the precise point of difference, which aligns with the evidence that game feedback works best when it arrives at the moment of need [20][23]. Third, the humble fan controller is a gateway feedback structure. Refrigerators, incubators, irrigation pumps, and battery chargers all begin as answers to the questions this game asks: where do the thresholds stand, what does the program remember, and which readings will be refused? A student who has defended those answers for a classroom fan has a vocabulary for every controller that follows [11][25].\n\nLimits must be stated as plainly as findings. This is a theoretical design analysis, not a classroom trial, so no claim is made that scores rise or that misconceptions fall by any measured amount. The traces prove that the game is internally consistent and that its fan behaves as promised; they do not prove that children learn faster with it than with a well-taught direct lesson. The classroom setting, for all its warmth, also hides real complications: humidity, radiant heat from walls, fans with several speeds, and rooms where one sensor must speak for thirty bodies. Each complication is a possible later round, but adding them now would blur the single idea of a remembered decision honestly applied. Finally, the paper version cannot show electrical wear honestly, the case where a relay switched thousands of times fails early. That surprise deserves a real relay, a counter, and its own lesson, and the present design says so rather than faking it with cards.\n\nWhat remains unknown should be named. This article does not measure how any real class writes its first controller, how comfort bands vary across climates and seasons, or how prediction quality changes across ages and languages. Those questions require consented classroom data, local comfort vocabularies, and evaluation separated by setting and prior experience [12][24]. Until such evidence exists for a given setting, the respectful course is clear. Keep the state visible, state both thresholds, predict before revealing, and admit uncertainty. Patience in a program lives in the decisions that respect their stated band, so teaching that hides the memory to spare an argument hides exactly what beginners came to learn.\n\nA short comparison with neighbouring controllers sharpens the design. A refrigerator that switches its compressor at one exact temperature would wear itself out, which is why real appliances already carry the band this game invents. An incubator for eggs needs a narrower band and a faster alarm, which is correct for embryos and wrong for a classroom that can open a window. A battery charger that stops at a voltage and never restarts is memory taken to its limit, correct for safety and wrong for a fan that must cool again tomorrow. Each neighbour is the classroom fan with one promise changed, and naming the changed promise is a complete lesson in choosing thresholds. The game therefore ends by asking teams which device their own next program must govern, and the answers, defended with two degrees of patience, are the first control designs many students will ever write."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this article was to examine a temperature sensor game in which the program decides, minute by minute, whether to switch a classroom fan on or off. The approach was a structured theoretical design analysis, with rules, rounds, scoring, and exact temperature traces checked against research on programming education, feedback control, thermal comfort, and game-based learning. The results show that one visible band can teach comparison, memory, hysteresis, plausibility, and the governance of thresholds, provided that prediction comes before reveal and unnecessary switching is taxed. The evidence of the five rounds is that a controller becomes discussable when the fan state stays on the table and every decision must state its promise in one sentence.\n\nThe contribution is a reusable model rather than a single lesson. Any beginner controller can be taught the same way: state the rule in words, shade the regions, predict the next state, and let rivals try to break the controller fairly. A refrigerator, an incubator, or an irrigation pump each changes the answers, but the questions survive, and the questions are the transferable part. Teachers can run the game with printed cards tomorrow, adapt the thresholds to their own climate, and keep the scoring that rewards stating the rule over poking the sensor.\n\nThe conclusion is therefore modest and firm. Twenty-seven degrees should hold whatever state the stated band says it holds, in a classroom or in a program, and beginners deserve a game where that principle is visible, countable, and worth points. A controller that decides openly, remembers its last decision, and refuses to obey a reading it cannot believe is a small machine for trust: what was promised to the room at the threshold is what the fan delivers, until someone with the right to change the rule says otherwise, out loud, and the shaded scale shows the change. Teaching that trust early gives every later feedback structure a foundation that syntax alone cannot provide.\n\nThere is also a quieter reason to begin with a fan. Every student already knows what it feels like when a machine cannot make up its mind, because every classroom has heard the clicking. That shared experience means the teacher never has to manufacture motivation for hysteresis, only to give it a name, a band, and a score. Threshold, state, hold, and check the sensor stop being vocabulary to memorise and become answers to a problem the class has lived. When the same students later meet a system that must not chatter at its limit, or a device that must remember what it decided a minute ago, the two degrees of patience will still be there in their minds, with the fan settling into its long, quiet run.\n\nThe objective, the approach, and the results therefore meet in one small habit worth keeping. Before trusting any program that decides from a sensor, ask what it remembers, where its band begins and ends, and which readings it refuses to obey. A team that can answer those three questions for a fan can answer them for the next device too, and that transfer, from one clicking classroom to every quiet controller afterwards, is the contribution this game was built to make."
+    }
+  ],
+  "declarations": {
+    "ethics": "No human participants, animals or personal data were involved in this article.",
+    "funding": "No external funding was received for this article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All sources used are cited in the reference list and are publicly available.",
+    "author_contributions": "The author conceived, wrote and revised the article.",
+    "license": "CC BY 4.0"
+  },
+  "references": [
+    {
+      "authors": "Wing, J. M.",
+      "year": 2006,
+      "title": "Computational Thinking",
+      "source": "Communications of the ACM",
+      "doi": "10.1145/1118178.1118215",
+      "database": "acm",
+      "source_site": "https://dl.acm.org/"
+    },
+    {
+      "authors": "Papert, S.",
+      "year": 1980,
+      "title": "Mindstorms: Children, Computers, and Powerful Ideas",
+      "source": "Basic Books",
+      "url": "https://www.basicbooks.com/",
+      "database": "Basic Books",
+      "source_site": "https://www.basicbooks.com/"
+    },
+    {
+      "authors": "Robins, A.; Rountree, J.; Rountree, N.",
+      "year": 2003,
+      "title": "Learning and Teaching Programming: A Review and Discussion",
+      "source": "Computer Science Education",
+      "doi": "10.1076/csed.13.2.137.14200",
+      "database": "taylor francis",
+      "source_site": "https://www.tandfonline.com/"
+    },
+    {
+      "authors": "Brasil, Ministerio da Educacao",
+      "year": 2018,
+      "title": "Base Nacional Comum Curricular",
+      "source": "Ministerio da Educacao",
+      "url": "http://basenacionalcomum.mec.gov.br/",
+      "database": "MEC",
+      "source_site": "http://basenacionalcomum.mec.gov.br/"
+    },
+    {
+      "authors": "Python Software Foundation",
+      "year": 2024,
+      "title": "More Control Flow Tools",
+      "source": "The Python Tutorial",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html",
+      "database": "Python Software Foundation",
+      "source_site": "https://docs.python.org/3/tutorial/controlflow.html"
+    },
+    {
+      "authors": "Astrom, K. J.; Murray, R. M.",
+      "year": 2008,
+      "title": "Feedback Systems: An Introduction for Scientists and Engineers",
+      "source": "Princeton University Press",
+      "url": "https://press.princeton.edu/",
+      "database": "Princeton University Press",
+      "source_site": "https://press.princeton.edu/"
+    },
+    {
+      "authors": "Felleisen, M.; Findler, R. B.; Flatt, M.; Krishnamurthi, S.",
+      "year": 2018,
+      "title": "How to Design Programs: An Introduction to Programming and Computing",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/",
+      "database": "MIT Press",
+      "source_site": "https://mitpress.mit.edu/"
+    },
+    {
+      "authors": "Python Software Foundation",
+      "year": 2024,
+      "title": "Defining Functions",
+      "source": "The Python Tutorial",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html",
+      "database": "Python Software Foundation",
+      "source_site": "https://docs.python.org/3/tutorial/controlflow.html"
+    },
+    {
+      "authors": "Kelleher, C.; Pausch, R.",
+      "year": 2005,
+      "title": "Lowering the Barriers to Programming: A Taxonomy of Programming Environments and Languages for Novice Programmers",
+      "source": "ACM Computing Surveys",
+      "doi": "10.1145/1089733.1089734",
+      "database": "acm",
+      "source_site": "https://dl.acm.org/"
+    },
+    {
+      "authors": "Maloney, J.; Resnick, M.; Rusk, N.; Silverman, B.; Eastmond, E.",
+      "year": 2010,
+      "title": "The Scratch Programming Language and Environment",
+      "source": "ACM Transactions on Computing Education",
+      "doi": "10.1145/1868358.1868363",
+      "database": "acm",
+      "source_site": "https://dl.acm.org/"
+    },
+    {
+      "authors": "Brennan, K.; Resnick, M.",
+      "year": 2012,
+      "title": "New Frameworks for Studying and Assessing the Development of Computational Thinking",
+      "source": "Proceedings of the 2012 Annual Meeting of the American Educational Research Association",
+      "url": "https://www.aera.net/",
+      "database": "AERA",
+      "source_site": "https://www.aera.net/"
+    },
+    {
+      "authors": "Grover, S.; Pea, R.",
+      "year": 2013,
+      "title": "Computational Thinking in K-12: A Review of the State of the Field",
+      "source": "Educational Researcher",
+      "doi": "10.3102/0013189X12463051",
+      "database": "sage",
+      "source_site": "https://journals.sagepub.com/"
+    },
+    {
+      "authors": "Denning, P. J.; Tedre, M.",
+      "year": 2019,
+      "title": "Computational Thinking",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/",
+      "database": "MIT Press",
+      "source_site": "https://mitpress.mit.edu/"
+    },
+    {
+      "authors": "Kafai, Y. B.; Burke, Q.",
+      "year": 2014,
+      "title": "Connected Code: Why Children Need to Learn Programming",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/",
+      "database": "MIT Press",
+      "source_site": "https://mitpress.mit.edu/"
+    },
+    {
+      "authors": "Franklin, G. F.; Powell, J. D.; Emami-Naeini, A.",
+      "year": 2019,
+      "title": "Feedback Control of Dynamic Systems",
+      "source": "Pearson",
+      "url": "https://www.pearson.com/",
+      "database": "Pearson",
+      "source_site": "https://www.pearson.com/"
+    },
+    {
+      "authors": "Ogata, K.",
+      "year": 2010,
+      "title": "Modern Control Engineering",
+      "source": "Prentice Hall",
+      "url": "https://www.pearson.com/",
+      "database": "Pearson",
+      "source_site": "https://www.pearson.com/"
+    },
+    {
+      "authors": "de Dear, R. J.; Brager, G. S.",
+      "year": 2002,
+      "title": "Thermal Comfort in Naturally Ventilated Buildings: Revisions to ASHRAE Standard 55",
+      "source": "Energy and Buildings",
+      "doi": "10.1016/S0378-7788(02)00005-1",
+      "database": "elsevier",
+      "source_site": "https://www.sciencedirect.com/"
+    },
+    {
+      "authors": "Analog Devices",
+      "year": 2024,
+      "title": "DS18B20 Programmable Resolution 1-Wire Digital Thermometer",
+      "source": "Analog Devices Datasheet",
+      "url": "https://www.analog.com/",
+      "database": "Analog Devices",
+      "source_site": "https://www.analog.com/"
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "year": 2004,
+      "title": "Rules of Play: Game Design Fundamentals",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "database": "MIT Press",
+      "source_site": "https://mitpress.mit.edu/9780262240451/rules-of-play/"
+    },
+    {
+      "authors": "Gee, J. P.",
+      "year": 2003,
+      "title": "What Video Games Have to Teach Us About Learning and Literacy",
+      "source": "Palgrave Macmillan",
+      "url": "https://link.springer.com/book/9781403961695",
+      "database": "springer",
+      "source_site": "https://link.springer.com/book/9781403961695"
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "year": 2004,
+      "title": "MDA: A Formal Approach to Game Design and Game Research",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "url": "https://aaai.org/",
+      "database": "AAAI",
+      "source_site": "https://aaai.org/"
+    },
+    {
+      "authors": "Schell, J.",
+      "year": 2019,
+      "title": "The Art of Game Design: A Book of Lenses",
+      "source": "CRC Press",
+      "url": "https://www.routledge.com/",
+      "database": "Routledge",
+      "source_site": "https://www.routledge.com/"
+    },
+    {
+      "authors": "Clark, D. B.; Tanner-Smith, E. E.; Killingsworth, S. S.",
+      "year": 2016,
+      "title": "Digital Games, Design, and Learning: A Systematic Review and Meta-Analysis",
+      "source": "Review of Educational Research",
+      "doi": "10.3102/0034654315582065",
+      "database": "sage",
+      "source_site": "https://journals.sagepub.com/"
+    },
+    {
+      "authors": "Wouters, P.; van Nimwegen, C.; van Oostendorp, H.; van der Spek, E. D.",
+      "year": 2013,
+      "title": "A Meta-Analysis of the Cognitive and Motivational Effects of Serious Games",
+      "source": "Journal of Educational Psychology",
+      "doi": "10.1037/a0031311",
+      "database": "American Psychological Association",
+      "source_site": "https://www.apa.org/"
+    },
+    {
+      "authors": "Abelson, H.; Sussman, G. J.",
+      "year": 1996,
+      "title": "Structure and Interpretation of Computer Programs",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/",
+      "database": "MIT Press",
+      "source_site": "https://mitpress.mit.edu/"
+    }
+  ],
+  "tables": [
+    {
+      "caption": "Five rounds of the sensor game: readings each minute, exact fan state afterwards, and the rule that decides it.",
+      "source": "Exact hand traces from the reading cards designed and analysed in this article.",
+      "rows": [
+        [
+          "Round",
+          "Readings in degrees",
+          "Fan state afterwards",
+          "Rule that decides it"
+        ],
+        [
+          "1",
+          "24.5, 29.0, 30.2, 25.0",
+          "Off, on, on, off",
+          "Single threshold at 27 with friendly readings"
+        ],
+        [
+          "2",
+          "27.1, 26.9, 27.2, 26.8, 27.0, 26.9",
+          "On, off, on, off, on, off",
+          "Single threshold chatters: six switches in six minutes"
+        ],
+        [
+          "3",
+          "25.8, 27.4, 28.1, 27.6, 26.4, 25.9",
+          "Off, off, on, on, on, off",
+          "Band holds memory between 26 and 28: two switches"
+        ],
+        [
+          "4",
+          "Jump to 36.0; stuck 27.0 three times; sensor in the breeze",
+          "Hold and check the sensor",
+          "Plausibility precedes switching; placement is part of the program"
+        ],
+        [
+          "5",
+          "Fan on 40 of 60 minutes; sampling every 10 seconds; hot corridor",
+          "40 watt-hours for a 60 watt fan",
+          "Energy, sampling, and threshold governance are argued openly"
+        ]
+      ]
+    }
+  ],
+  "equations": [
+    "Band rule: switch on when the reading is at least 28, switch off when it is at most 26, and hold the remembered state strictly between 26 and 28",
+    "Chattering count: readings 27.1, 26.9, 27.2, 26.8, 27.0, 26.9 under one threshold at 27 command 6 switches, while the band trace 25.8 to 25.9 commands 2",
+    "Round score: 1 point for stating rule and current state, 2 for judging plausibility first, 2 for the exact predicted state, 2 for the memory prediction, 1 for explaining the state, minus 2 per unnecessary switch"
+  ]
+}

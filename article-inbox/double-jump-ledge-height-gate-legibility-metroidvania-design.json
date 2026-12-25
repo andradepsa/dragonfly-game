@@ -1,0 +1,293 @@
+{
+  "abstract": "Objective: This article examines how ledge height communicates jump requirements in a metroidvania. It asks when a raised edge reads as reachable with one jump, reachable only after a double jump, or not reachable at all. Method: A transparent scenario model uses tile units, fixed gravity, and stated jump velocities. It derives single-jump and double-jump apex heights, safety margins for ledges from one and a half to five tiles, timing losses from an early second jump, horizontal range while rising to a ledge, and an illustrative perception error for different visual cue systems. Results: The single jump reaches 2.42 tiles and the double jump reaches 4.42 tiles. Ledges at two and four tiles therefore keep a comfortable margin of 0.42 tiles. Ledges at two and a half and four and a half tiles sit in the ambiguous zone. They fail by only 0.08 tiles, so small assists or visual offsets can reverse the reading. Integer heights, a contrasting lip, and consistent materials shrink that zone. Conclusion: Height gating is legible when geometry, movement tuning, and surface signalling tell the same story. Designers should reserve half-tile heights near thresholds for deliberate secrets, tutorials, or clearly marked exceptions.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Double-jump ledge height gate legibility in metroidvania design"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative scenario model of ledge height bands and perception error, analysed the resulting tables, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be recomputed from the equations and tables in this article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Metroidvania ledge design is discussed through a stated scenario model and published design literature.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Single-jump apex height h1 = v1^2 / (2g), where v1 is take-off velocity and g is gravity. With v1 = 11 tiles per second and g = 25 tiles per second squared, h1 = 121 / 50 = 2.42 tiles. A two-tile ledge therefore leaves a margin of 2.42 - 2.00 = 0.42 tiles, while a two-and-a-half-tile ledge fails by 0.08 tiles before any assist.",
+    "Double-jump apex height h2 = h1 + v2^2 / (2g) when the second jump resets vertical velocity to v2 at the first apex. With v2 = 10 tiles per second, the added height is 100 / 50 = 2.00 tiles, so h2 = 2.42 + 2.00 = 4.42 tiles. The ratio h2 / h1 = 4.42 / 2.42 = 1.83, so the double jump is generous without quite doubling the single jump.",
+    "Margin m = h - H, where h is the relevant apex height and H is ledge height. A ledge is comfortable when m is at least 0.35 tiles, ambiguous when m lies between -0.10 and 0.35 tiles, and closed when m is below -0.10 tiles. For H = 4 tiles under the double jump, m = 4.42 - 4.00 = 0.42 tiles, which is comfortable. For H = 4.5 tiles, m = -0.08 tiles, which is ambiguous.",
+    "Early-trigger height h(t) = v1 t - (1/2) g t^2 + v2^2 / (2g), where t is the time of the second jump. The first apex occurs at t = 11 / 25 = 0.44 seconds. Triggering at t = 0.30 seconds gives h = 3.30 - 1.125 + 2.00 = 4.18 tiles, a loss of 0.24 tiles. Triggering at t = 0.20 seconds gives h = 2.20 - 0.50 + 2.00 = 3.70 tiles, a loss of 0.72 tiles.",
+    "Air time and range follow T = v1 / g + v2 / g + sqrt(2h2 / g) for a double jump landing at take-off height. Numerically, T = 0.44 + 0.40 + sqrt(8.84 / 25) = 0.44 + 0.40 + 0.59 = 1.43 seconds. At a run speed of 6 tiles per second, range R = 6 x 1.43 = 8.61 tiles. Landing on a four-tile ledge shortens the fall, giving T = 0.44 + 0.40 + sqrt(0.84 / 25) = 1.02 seconds and R = 6.14 tiles.",
+    "Perception discriminability d = |H - h| / sigma, where sigma is the standard deviation of judged height in tiles. For a ledge 0.25 tiles from a threshold, plain half-tile geometry with sigma = 0.25 gives d = 1.00 and a normal-approximation misreading risk near 15.9 percent. A contrasting lip with sigma = 0.08 gives d = 3.13 and a risk near 0.09 percent. The ambiguous width around the threshold is approximated as 4 sigma, falling from 1.00 tile to 0.32 tiles."
+  ],
+  "keywords": [
+    "metroidvania",
+    "double jump",
+    "ledge height",
+    "level design",
+    "gate legibility",
+    "visual signalling"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T13:41:00Z",
+  "references": [
+    {
+      "authors": "Totten, C. W.",
+      "database": "taylor francis",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "An Architectural Approach to Level Design",
+      "url": "https://www.routledge.com/An-Architectural-Approach-to-Level-Design/Totten/p/book/9781138590335",
+      "year": 2019
+    },
+    {
+      "authors": "Swink, S.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "Game Feel: A Game Designer's Guide to Virtual Sensation",
+      "url": "https://doi.org/10.1201/9780080919827",
+      "year": 2009
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "taylor francis",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Björk, S.; Holopainen, J.",
+      "database": "charles river media",
+      "source": "Charles River Media",
+      "source_site": "routledge.com",
+      "title": "Patterns in Game Design",
+      "url": "https://www.routledge.com/Patterns-in-Game-Design/Bjork-Holopainen/p/book/9781584503545",
+      "year": 2005
+    },
+    {
+      "authors": "Norman, D. A.",
+      "database": "basic books",
+      "source": "Basic Books",
+      "source_site": "basicbooks.com",
+      "title": "The Design of Everyday Things: Revised and Expanded Edition",
+      "url": "https://www.basicbooks.com/titles/don-norman/the-design-of-everyday-things/9780465050659/",
+      "year": 2013
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A formal approach to game design and game research",
+      "url": "https://aaai.org/papers/04-04-001-mda-a-formal-approach-to-game-design-and-game-research/",
+      "year": 2004
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    },
+    {
+      "authors": "Fullerton, T.",
+      "database": "taylor francis",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "Game Design Workshop: A Playcentric Approach to Creating Innovative Games",
+      "url": "https://www.routledge.com/Game-Design-Workshop-A-Playcentric-Approach-to-Creating-Innovative-Games/Fullerton/p/book/9781138098770",
+      "year": 2019
+    },
+    {
+      "authors": "Adams, E.",
+      "database": "new riders",
+      "source": "New Riders",
+      "source_site": "pearson.com",
+      "title": "Fundamentals of Game Design",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/fundamentals-of-game-design/P200000003172",
+      "year": 2014
+    },
+    {
+      "authors": "Bourg, D. M.; Seemann, G.",
+      "database": "oreilly",
+      "source": "O'Reilly Media",
+      "source_site": "oreilly.com",
+      "title": "Physics for Game Developers",
+      "url": "https://www.oreilly.com/library/view/physics-for-game/9781449392512/",
+      "year": 2013
+    },
+    {
+      "authors": "Rogers, S.",
+      "database": "google books",
+      "source": "Wiley",
+      "source_site": "books.google.com",
+      "title": "Level Up! The Guide to Great Video Game Design",
+      "url": "https://books.google.com/books?isbn=1118877160",
+      "year": 2014
+    },
+    {
+      "authors": "Cairns, P.; Power, C.; Barlet, M.; Haynes, G.",
+      "database": "sage journals",
+      "source": "Games and Culture",
+      "source_site": "journals.sagepub.com",
+      "title": "Enabled players: the value of accessible digital games",
+      "url": "https://doi.org/10.1177/1555412019893877",
+      "year": 2021
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A metroidvania teaches geography through the body. A corridor is not only a route. It is also a promise about what the character can do now, later, or never. Few promises are read faster than a ledge. The player sees a raised floor, compares it with the character, and decides whether to jump, return later, or look elsewhere. That decision often takes less than a second. It still shapes exploration, frustration, and trust in the world. Level design writing treats such spatial reading as part of architecture, not decoration [1]. The edge, the wall below it, and the landing surface all carry information. When those elements agree, movement feels obvious. When they disagree, the player tests the wall by collision. The test costs time and confidence.\n\nThe double jump makes this reading harder, not easier. Before the upgrade, the question has two answers. A ledge is reachable or it is not. After the upgrade, the same room contains three classes of height. Some ledges need one jump. Some need two. Some remain closed until another ability arrives. The player must sort those classes at a glance, often while moving, fighting, or backtracking through a familiar shaft. Game feel depends on this kind of immediate legibility [2]. A jump can be physically generous and still feel unfair. That happens when the world does not show which generosity applies. Conversely, a strict jump can feel fair when every edge announces its class clearly.\n\nThis article isolates one narrow problem. It does not discuss ability gating in general. It does not ask whether a double jump should exist, where it should be found, or which biomes it should open. It asks how high a ledge may be before its message changes. The answer is expressed in tiles, margins, and visual cues. A tile is the smallest repeated unit of the level grid. Heights are measured from the take-off floor to the top surface of the ledge. The character, camera, and collision box are held constant. Those simplifications are deliberate. They let one variable, height, show its effect without hiding behind combat, story, or art style. Design lenses are useful exactly when they narrow attention this way [3].\n\nThree height bands organise the argument. The first band is comfortable with a single jump. The second band needs the double jump and remains comfortable once that ability is known. The third band stays out of reach even with both jumps. Between these bands lies an ambiguous zone. There, success depends on exact timing, a ledge grab, a sloped lip, a moving platform, or a few pixels of collision forgiveness. Ambiguity is not always a defect. It can mark a secret, a shortcut for experts, or a reward for experimentation. It becomes a defect when ordinary progress depends on it. Patterns of play emerge from repeated readings of this kind [4]. A player who misreads three ordinary ledges learns to distrust every fourth one.\n\nThe central claim is simple. Legibility comes from distance to the threshold, not from height alone. A two-tile ledge and a four-tile ledge can send the same message. Both sit safely inside their bands in the model developed below. A ledge at two and a half tiles sends a weaker message. It looks almost reachable with one jump and trivial with two. A ledge at four and a half tiles creates the mirror problem after the upgrade. It invites repeated double jumps that fail by a hair. Those near misses are the expensive cases. They consume attempts, blur the rule, and teach the player that the grid cannot be trusted. Clear design keeps routine ledges away from thresholds. It then spends visual emphasis where a threshold must be crossed.\n\nVisual signalling is the second half of the claim. Height is a continuous quantity, but the player needs a categorical answer. One jump, two jumps, or not yet. Cues turn a measurement into a category. A bright lip can mark the landing surface. A recessed shadow can separate a background platform from a playable one. A consistent material can mean that a surface belongs to the current ability set. A broken trim can warn that a similar-looking edge is decorative. None of these cues changes physics. Each cue reduces the error with which height is judged. That reduction matters most near a threshold. Far from a threshold, geometry speaks for itself. Near one, the surface must help.\n\nThe article proceeds in four steps. First, it grounds ledge reading in affordances, movement feel, and spatial patterns. Second, it states a small scenario model with fixed gravity and jump velocities. Third, it derives height bands, timing losses, horizontal reach, and perception error. Fourth, it converts those results into placement and signalling rules. The model is illustrative rather than a measurement of a commercial game. Its numbers are chosen so that every step can be checked by hand. The value lies in the relationships. A team can replace the velocities, gravity, and tile size with its own values. The bands, margins, and warnings then move in predictable ways.\n\nA concrete scene shows the stakes. The player enters a flooded shaft from the left. A dry ledge sits two tiles above the waterline. Another ledge, across the shaft, sits four tiles above a broken stair. A third opening glows five tiles up, beyond a smooth wall. No text explains the room. None is needed if the heights follow the grammar. The first ledge is taken now. The second is noted for the double jump. The third is noted for a later power. Exploration becomes planning rather than guessing. That quiet planning is the genre at its best [1]. It depends on half-tile decisions made months earlier in a blockout."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "An affordance is a possibility for action that an environment offers an actor. In games, the idea is usually read through perception. The player does not calculate an apex. The player sees whether the body fits the opening. Norman's account of signifiers adds the missing design term [5]. An affordance may exist without being perceived. A signifier shows where and how action is possible. A ledge that is physically reachable but visually indistinguishable from a higher ledge has an affordance without a signifier. A glowing edge on an unreachable platform has a signifier without an affordance. Both mismatches produce the same behaviour. The player jumps, fails, and revises trust in the room rather than in the jump.\n\nRules and play meet at exactly this point. The formal rule is a set of velocities, gravity, and collision shapes. The experienced rule is a sentence the player can say. Two tiles is one jump. Four tiles is two. Five tiles means come back later. Salen and Zimmerman describe this meeting of system and experience as the core of game design [6]. The sentence matters because exploration is memory work. A metroidvania asks the player to remember blocked places for hours. A ledge stored as 'too high for now' is useful memory. A ledge stored as 'maybe I jumped badly' is noise. The first memory supports a plan. The second supports only another attempt.\n\nThe mechanics, dynamics, and aesthetics framework clarifies where height acts [7]. Mechanics include gravity, jump velocity, coyote time, and ledge grabbing. Dynamics include route choice, backtracking, and the decision to test a wall. Aesthetics include mastery, discovery, and the pleasure of returning stronger. A small change in ledge height crosses all three layers. Raising a platform by half a tile changes a mechanic threshold. It then changes whether players test the room now or later. Finally, it changes whether the double jump feels like liberation or like a key that almost fits. Designers who tune only the jump arc miss the later effects. Designers who tune only the art miss the threshold that creates them.\n\nMovement feel adds a temporal condition. A ledge is not read only as a static height. It is read against the rhythm of running, jumping, and landing. Swink treats feel as a relation between input, motion, and response [2]. A double jump triggered at the apex gives the greatest height. The same input triggered early gives less height and a different arc. Players rarely know this distinction explicitly. They feel that one attempt 'had it' and another did not. If a ledge sits near the maximum, ordinary timing variation becomes part of the gate. The gate then tests execution when the designer intended to test possession of an ability. That substitution is especially costly in a genre built on revisiting old rooms. The player already owns the key. The door should not demand a perfect turn of it.\n\nSpatial patterns give the player a grammar for these judgments [4]. A staircase of one-tile steps teaches vertical rhythm. A shaft with platforms every three tiles teaches double-jump rhythm. A blank wall five tiles high teaches refusal. Repetition is what makes the grammar learnable. If three-tile rises sometimes need a wall jump, sometimes a double jump, and sometimes nothing, the pattern collapses. Consistency does not require monotony. Rooms can vary in width, enemy placement, lighting, and route shape. The height classes should stay stable while those other elements vary. Stability lets novelty appear elsewhere. It also lets an exception mean something. A single ambiguous ledge can then signal a secret precisely because ordinary ledges are clear.\n\nArchitecture supplies a useful analogy. Totten argues that level spaces guide movement through form, light, and threshold [1]. A doorway frames passage. A stair announces ascent. A balcony overlooks without inviting entry. Metroidvania ledges perform the same three roles. A low ledge is a step. A double-jump ledge is a stair that only the upgraded body can climb. A high blank ledge is a balcony. It shows a future route while refusing present entry. Trouble begins when a balcony is built at stair height. The player reads invitation where the designer meant display. Trouble also begins when a stair is dressed as a balcony. The player walks past progress while looking for another door. Form must match the intended verb.\n\nSignalling theory warns against relying on one cue. Colour alone fails for some players and some displays. Height alone fails when the camera crops the take-off floor. Animation alone fails when the player arrives from above. Redundant cues survive these losses. A contrasting lip, a consistent landing material, and a shadow gap can repeat the same message in different channels. Schell's lenses encourage checking a design from several such viewpoints [3]. The practical rule is not to decorate every edge. It is to make the category recoverable from any normal approach. A player entering from below needs the height class. A player dropping from above needs to know whether return is possible. A player backtracking at speed needs the answer before stopping. Each approach stresses a different cue.\n\nFinally, ambiguity has a legitimate but narrow role. Uncertainty can invite experiment when the cost of failure is low [4]. A near-threshold ledge above a safe floor can teach the exact limit of a jump. The same ledge above spikes teaches avoidance. A secret route can demand an early double jump and a ledge grab. A main route should not. The distinction is not difficulty in the abstract. It is the contract of the room. Optional spaces may test mastery. Mandatory gates should test possession and recognition. Keeping that contract is what makes later mastery challenges feel chosen rather than imposed. The model below therefore separates comfortable bands from marginal ones instead of treating reachability as a yes-or-no property.\n\nMemory research in level design points the same way. Players remember places by what they could do there. A room where a jump failed by a hair is remembered as an insult, not as a route. A room where a ledge clearly refused is remembered as a promise. The difference is small in tiles and large in feeling. Swink's account of feel explains why [2]. The failed near miss breaks the loop between intention, input, and response. The clear refusal preserves that loop. Intention was tested, response was consistent, and the conclusion is stable. Stable conclusions are the building blocks of a mental map. Unstable ones dissolve into retesting. Computational accounts of player experience likewise treat perception and action as coupled rather than separate stages [8]."
+    },
+    {
+      "title": "Method",
+      "text": "The method is a scenario model with stated parameters. It is not telemetry from a shipped game. It is not a survey of players. Its purpose is comparison under shared assumptions. Playcentric design still needs such models before testing [9]. A model tells the team which heights deserve playtest attention. It also prevents a common tuning error. That error is changing jump velocity, level geometry, and art cues at the same time. When all three move, no one knows which change repaired the room. Here, only height and cue condition vary. Gravity, velocities, run speed, and tile size stay fixed. Every result can therefore be traced to one decision.\n\nThe unit is one tile. Gravity is twenty-five tiles per second squared. The first jump leaves the ground at eleven tiles per second. The double jump resets vertical velocity to ten tiles per second. Run speed is six tiles per second. These values are brisk but plausible for a two-dimensional action platformer. They are not copied from a named title. Adams notes that such parameters belong to the core mechanic and must be tuned as a system [10]. The chosen values produce apex heights slightly above whole tiles. That offset is the interesting case. If the apex were exactly three tiles, every integer ledge would sit on a threshold. Real tuning usually avoids that knife edge. The model shows why.\n\nFour quantities are derived. First, apex height for each jump follows the standard relation between velocity and gravity. Second, margin subtracts ledge height from apex height. A positive margin means the feet can clear the surface. A negative margin means they cannot, before assists. Third, timing loss measures the cost of triggering the second jump before the first apex. Fourth, horizontal range multiplies air time by run speed. Physics for games is often approximated in exactly this transparent way [11]. The approximations ignore air drag, variable jump height, and acceleration curves. Those omissions are acceptable for band placement. They would not be acceptable for final character tuning. The distinction keeps the model honest about its scope.\n\nA comfort margin of 0.35 tiles separates routine from marginal design. The value is a design allowance, not a physical constant. It absorbs small timing errors, landing correction, and the visual thickness of the character's feet. A ledge with margin at or above 0.35 tiles is called comfortable. A ledge with margin between minus 0.10 and 0.35 tiles is called ambiguous. Assists may rescue it, but the unaided arc does not clear it with room to spare. A ledge below minus 0.10 tiles is treated as closed for that jump class. Rogers emphasises that level metrics must leave room for ordinary play, not only perfect play [12]. The comfort margin is that room, expressed in tiles.\n\nLedge heights run from one and a half to five tiles in half-tile steps. Half tiles matter because art and collision often drift by that amount. A platform drawn on a half-tile offset may still use integer collision. A decorative cornice may raise the visual top above the landing surface. A sloped lip may lower the effective top at one end. Each drift moves the reading without moving the designer's intention. Testing half-tile heights exposes that drift. It also mirrors a common production accident. A room is blocked out on the grid, then dressed with trim that quietly changes every threshold. The model prices that accident before it ships.\n\nPerception is modelled with a simple error term. The player is assumed to judge height with a standard deviation, written as sigma, in tiles. Four cue conditions are compared. Plain half-tile geometry has sigma of 0.25 tiles. Integer-only heights have sigma of 0.15 tiles. A contrasting lip lowers sigma to 0.08 tiles. A lip with shadow separation and consistent material lowers sigma to 0.05 tiles. These are illustrative values, not measured constants. Their role is to show scale. The ambiguous width around a threshold is approximated as four sigma. Misreading probability at a fixed distance from the threshold uses the normal approximation. Fullerton's playcentric approach would replace these placeholders with observed errors in testing [9].\n\nThree assists are discussed but not folded into the apex numbers. Coyote time lets a jump begin shortly after leaving an edge. A ledge grab lets hands reach above the feet. Jump buffering accepts an input pressed slightly before landing. Each assist widens the effective band. Each also blurs the category if it rescues near misses inconsistently. Keeping assists outside the base calculation is therefore informative. The designer can see which ledges depend on rescue. A routine ledge should not depend on rescue. A secret ledge may. That separation is the methodological point. It turns 'players eventually got up there' into a sharper question. Did they get up because the room communicated, or because the assists forgave a room that did not?\n\nThe limits of the model should be stated plainly. It assumes flat take-off and landing surfaces. It assumes the player starts below the ledge with room to run. It ignores ceilings, enemies, moving platforms, and wall sliding. It treats the double jump as a velocity reset. Some games add velocity instead, which rewards early triggering differently. It also treats perception error as symmetric. Real players may overestimate heights they fear and underestimate heights they desire. None of these limits invalidates band placement. They mark where a team must substitute its own movement code and playtest data. The equations are a scaffold. The discipline of margins is the contribution that transfers.\n\nA worked example fixes the procedure. Take a ledge at three and a half tiles. Its single-jump margin is 2.42 minus 3.50, which equals minus 1.08 tiles. It is closed before the upgrade, clearly. Its double-jump margin is 4.42 minus 3.50, which equals 0.92 tiles. It is comfortable after the upgrade, even with an early second jump. The ledge therefore changes class exactly once, at the moment the ability arrives. That single clean transition is the design ideal. Every routine gate should behave this way. The audit that follows from the method is simply a search for ledges that change class messily, gradually, or not at all.\n\nSensitivity checks confirm that the conclusions are not fragile. If gravity rises to twenty-eight tiles per second squared while velocities stay fixed, the single apex falls to 2.16 tiles. Two-tile ledges then keep only 0.16 tiles of margin and enter the ambiguous zone. If the double-jump velocity rises instead, the upper bands move while the lower bands stay put. Each parameter moves a different threshold. That separation is useful in production meetings. A complaint about early-game ledges points at the first jump or gravity. A complaint about late-game gates points at the second jump. The model turns vague feedback about floatiness into a choice among three numbers [10]."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The single jump reaches 2.42 tiles. The double jump reaches 4.42 tiles when triggered at the first apex. Those two numbers create the whole geography of the model. A one-tile ledge is a step. A two-tile ledge is a routine single jump with 0.42 tiles to spare. A three-tile ledge refuses the single jump by 0.58 tiles and accepts the double jump with 1.42 tiles to spare. A four-tile ledge is the routine double-jump gate, again with 0.42 tiles to spare. A five-tile ledge refuses even the double jump by 0.58 tiles. The symmetry is instructive. The comfortable gates and the clear refusals sit the same distance from their thresholds. Players learn both messages at the same speed.\n\nHalf-tile heights break that symmetry. A ledge at two and a half tiles fails the single jump by only 0.08 tiles. It accepts the double jump with 1.92 tiles to spare. Before the upgrade, it looks like a jump the player almost made. After the upgrade, it feels trivial. Neither reading is stable. A ledge at four and a half tiles repeats the problem one class higher. It fails the double jump by 0.08 tiles. That is close enough to invite repeated attempts. It is far enough to refuse every unaided attempt. Near misses of this size are the most expensive geometry in the model. They convert a categorical gate into an execution test that cannot be passed. The player blames timing, then the controller, then the game.\n\nTable 1 makes the bands explicit. Its lesson is not that half tiles are forbidden. Its lesson is that half tiles near a threshold carry a signalling debt. A two-and-a-half-tile ledge on the main path must explain itself. It may need a visible handhold, a lower side step, or a material that marks it as a future route. Without that explanation, players will spend single jumps on it before the upgrade. A four-and-a-half-tile ledge needs the opposite explanation. It must show that another ability is required. A smooth overhang, a different trim, or a visible mechanism can carry that message. Silence is not neutral at these heights. Silence invites the next attempt.\n\nTiming loss deepens the problem. Triggering the second jump at the apex gives the full 4.42 tiles. Triggering it at 0.30 seconds, before the apex at 0.44 seconds, gives about 4.18 tiles. The loss is roughly a quarter of a tile. Triggering it at 0.20 seconds gives 3.70 tiles. The loss is then 0.72 tiles, larger than the comfort margin. A four-tile ledge therefore has two different difficulties. With patient timing it is comfortable. With eager timing it is impossible. Skilled players learn patience. New owners of the double jump often press early, because the first jump feels like it is ending. If the first double-jump gates sit at four tiles, the game teaches patience by refusal. A better teaching sequence starts at three tiles, then three and a half, then four. Height becomes curriculum.\n\nHorizontal distance interacts with height in ways players feel but rarely name. A single jump stays airborne for 0.88 seconds. At six tiles per second, it covers about 5.28 tiles on flat ground. A double jump to flat ground lasts about 1.44 seconds and covers about 8.61 tiles. Landing on a four-tile ledge is stricter. The player reaches that height about 1.02 seconds after take-off, covering roughly 6.14 tiles. A wide gap before a high ledge can therefore fail even when the height band is correct. The player reads the failure as a height problem. The real problem is arrival time. Level metrics must pair every high ledge with a take-off zone. Rogers treats such metrics as the contract between character and level [12]. Breaking the contract in width looks identical to breaking it in height.\n\nCeilings create a second hidden interaction. A double jump needs headroom above the take-off point, not only above the ledge. A low ceiling truncates the first arc and forces an early second jump. The timing loss then applies before the player reaches the wall. Rooms that teach the double jump under a ceiling teach the wrong rhythm. Rooms that gate progress under a ceiling may quietly move a four-tile ledge into the ambiguous zone. The fix is geometric honesty. Either raise the ceiling, lower the ledge to three and a half tiles, or mark the route as an expert shortcut. What the designer should not do is leave the numbers unchanged and blame player skill. The model shows the loss is mechanical, not moral.\n\nVisual cues shrink the ambiguous zone without touching physics. Table 2 compares four cue conditions. Plain half-tile geometry leaves an ambiguous width of about one tile around each threshold. Integer-only heights reduce that width to 0.60 tiles. A contrasting lip reduces it to 0.32 tiles. A lip with shadow separation and consistent material reduces it to 0.20 tiles. The misreading probability at a quarter tile from the threshold falls from about sixteen percent to under one percent across the same conditions. These values are illustrative, but the ordering is robust. Structure helps first. Contrast helps next. Redundancy helps most. Art direction is therefore part of movement tuning, whether the team budgets for it or not.\n\nCue design must respect accessibility. Colour contrast alone is a fragile channel. Cairns and colleagues argue that accessible design widens who can play without flattening the game [13]. A lip can differ in brightness, thickness, and silhouette, not only hue. A future-route material can carry a pattern as well as a colour. A landing surface can catch light while the wall below stays matte. These differences survive colour-vision variation and small screens better than a hue swap. They also help every player at speed. Accessibility here is not an extra mode. It is the same legibility problem, solved with redundant channels instead of one.\n\nBacktracking gives these rules their genre-specific force. The player meets a four-tile ledge before owning the double jump. The correct memory is 'return with more height'. Hours later, the same ledge should be recognised instantly. Recognition fails if the room has been redressed, if the ledge height differs from other double-jump gates, or if a decorative platform nearby sits at four and a half tiles. The player then retests the whole shaft. Totten's architectural reading predicts this cost [1]. Landmarks and thresholds must stay stable for memory to work. A metroidvania map is only as good as the height grammar written into its rooms. The map screen shows where the player has been. The ledges show what the player can do.\n\nSecrets are the controlled exception. An ambiguous ledge can hide an optional reward precisely because routine ledges are clear. The player who notices a two-and-a-half-tile lip with unusual trim has found a question worth testing. Failure costs a few jumps over a safe floor. Success feels like reading the world more closely than required. This pleasure depends on contrast with the main path. If every ledge is ambiguous, the secret has no signal. If no ledge is ambiguous, the secret has no hiding place. The design target is a clear grammar with deliberate, marked deviations. Schell's lenses help audit that balance room by room [3]. The question is never only whether a ledge can be reached. It is what the ledge teaches about the next one.\n\nProduction workflow should enforce the bands before art begins. Blockout tools can colour ledges by class automatically. Two tiles and below render as single-jump green. Three to four tiles render as double-jump blue. Five tiles and above render as closed grey. Half-tile heights near thresholds render as warnings. Designers then justify each warning in writing. It is a secret, a tutorial, a shortcut, or a mistake. This audit is cheap because the model is arithmetic. It is valuable because it runs before trim, lighting, and enemy placement hide the geometry. Fullerton's iterative testing still decides the final feel [9]. The audit simply ensures that playtests measure communication rather than discover arithmetic.\n\nTuning changes must reprice every room. Raising double-jump velocity from ten to eleven tiles per second adds about 0.42 tiles of height. Four-and-a-half-tile ledges then become comfortable. Five-tile ledges become ambiguous. A change sold as 'more generous' silently opens future gates and creates new near misses. Lowering gravity has the same effect with longer air time. The team should therefore treat apex height as a published metric. Any change triggers a band audit across the map. Adams warns that core mechanics propagate through every system that touches them [10]. Ledge height is where that propagation becomes visible. The audit makes it visible before players do.\n\nEnemy placement can silently rewrite a height class. A flying enemy patrolling a four-tile ledge forces the player to jump early or late. The timing loss then applies under pressure. A ledge that was comfortable in an empty room becomes ambiguous in a fight. The repair is rarely to lower the ledge. It is to move the patrol, widen the landing, or give the player a safe first landing before the fight begins. Combat and traversal should take turns asking questions. When both ask at once, the height grammar is the first thing players stop trusting. Playtesting should therefore record failed jumps by cause. A failure caused by an enemy is not evidence about height. A failure caused by height is not evidence about combat."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Ledge height is a sentence the level speaks to the player's body. In the model studied here, that sentence has three clear forms. Two tiles means jump once. Four tiles means jump twice. Five tiles means return later. Each form keeps a margin of about half a tile from its threshold. That margin is what makes the sentence readable at speed, from memory, and under pressure. Half-tile heights near thresholds speak a fourth sentence. It says almost. Almost is useful for secrets and tutorials. It is corrosive on the main path, where it converts ability gates into timing tests and memory into doubt.\n\nThe practical rules follow directly. Place routine ledges at integer heights inside their bands. Keep a comfort margin near 0.35 tiles or more. Treat half-tile heights within that margin of a threshold as warnings that need justification. Teach the double jump on lower ledges before demanding apex timing at four tiles. Pair high ledges with honest take-off space and headroom. Signal the landing surface with redundant cues that survive colour-vision variation and fast backtracking. Audit the whole map whenever jump velocity or gravity changes. None of these rules limits imagination. They protect the grammar that lets imagination be read.\n\nThe model's limits point to the next study. Real teams should replace the illustrative perception errors with observed misreadings. They should record where players jump, not only where they succeed. A cluster of failed single jumps under a two-and-a-half-tile ledge is data. A cluster of early double jumps before a four-tile ledge is different data. The first asks for geometry or signage. The second asks for teaching or timing forgiveness. Separating those clusters is the empirical version of this article's argument. Height, timing, and signalling fail in different ways. They should be repaired in different ways too.\n\nA double jump should feel like the world opening. That feeling is not produced by velocity alone. It is produced when old rooms visibly change their meaning. The four-tile ledge that once refused now invites. The five-tile wall still refuses, honestly. The player trusts both messages because earlier ledges told the truth. Legibility is therefore a form of generosity. It spends the player's attempts on discovery instead of on decoding. Designers who guard the height bands give the upgrade its full emotional value. The character jumps higher. The world, at last, says so clearly.\n\nThree audiences can use the result differently. Level designers can adopt the band audit in blockout, before art hides the geometry. Character programmers can publish apex height as a metric and warn when tuning changes move a band. Art directors can treat the landing lip, shadow gap, and future-route material as part of the movement system. Each audience owns one term of the same equation. Height without signalling is a measurement nobody reads. Signalling without height discipline is decoration on a broken rule. The double jump succeeds when all three audiences agree on what two, four, and five tiles mean.\n\nThe argument also reframes difficulty. A hard jump is not the same as an unclear gate. Expert players enjoy narrow margins when the contract is optional and the signal is honest. They resent narrow margins disguised as ordinary progress. Keeping routine ledges comfortable does not make a metroidvania easy. It moves difficulty to places where difficulty belongs. Combat arenas, secret routes, and mastery challenges can demand precision openly. The main path demands recognition instead. That division respects both kinds of player. It also respects the returning player, who may meet a gate hours after first seeing it and deserves to read it in one glance.\n\nFuture work should test the grammar against real rooms. A team could catalogue every ledge in a finished map by height class. It could then compare that catalogue with recorded player jumps. Ledges that attract repeated failed attempts would stand out as signalling debt. Ledges that nobody attempts, although they guard progress, would stand out as hidden invitations. Both lists are actionable. Both are invisible to a review that only asks whether the game can be finished. Completion is a low bar for a genre built on return. The better question is whether the world still explains itself on the tenth visit.\n\nThe contribution of this new model is a practical rule. The ledge is a user interface. It reports ability, timing, and future possibility in a single silhouette. Treating that silhouette with arithmetic and redundant cues is not a constraint on art. It is what allows art, movement, and memory to reinforce one another. The player who trusts the next ledge explores faster, backtracks with purpose, and feels the double jump as freedom. That trust is built half a tile at a time."
+    }
+  ],
+  "slug": "double-jump-ledge-height-gate-legibility-metroidvania-design",
+  "tables": [
+    {
+      "caption": "Ledge height bands in the scenario model: margins under single and double jump, reading, and recommended signalling",
+      "rows": [
+        [
+          "Ledge height (tiles)",
+          "Single-jump margin (tiles)",
+          "Double-jump margin (tiles)",
+          "Reading",
+          "Recommended signalling"
+        ],
+        [
+          1.5,
+          0.92,
+          2.92,
+          "Comfortable single jump",
+          "Plain step; no special cue needed"
+        ],
+        [
+          2,
+          0.42,
+          2.42,
+          "Routine single-jump gate",
+          "Standard landing lip"
+        ],
+        [
+          2.5,
+          -0.08,
+          1.92,
+          "Ambiguous before upgrade",
+          "Mark as future route or add side step"
+        ],
+        [
+          3,
+          -0.58,
+          1.42,
+          "Clear double-jump teaching height",
+          "Double-jump material or trim"
+        ],
+        [
+          3.5,
+          -1.08,
+          0.92,
+          "Comfortable double jump",
+          "Double-jump material or trim"
+        ],
+        [
+          4,
+          -1.58,
+          0.42,
+          "Routine double-jump gate",
+          "Double-jump material; honest take-off space"
+        ],
+        [
+          4.5,
+          -2.08,
+          -0.08,
+          "Ambiguous after upgrade",
+          "Show another ability is required"
+        ],
+        [
+          5,
+          -2.58,
+          -0.58,
+          "Closed to both jumps",
+          "Blank wall or balcony treatment"
+        ]
+      ],
+      "source": "Author's illustrative scenario model; gravity 25 tiles per second squared, jump velocities 11 and 10 tiles per second, parameters stated in the Method section."
+    },
+    {
+      "caption": "Visual cue conditions and illustrative perception error around a height threshold",
+      "rows": [
+        [
+          "Cue condition",
+          "Sigma (tiles)",
+          "Ambiguous width, 4 sigma (tiles)",
+          "Misreading risk 0.25 tiles from threshold (percent)",
+          "Design use"
+        ],
+        [
+          "Plain half-tile geometry",
+          0.25,
+          1,
+          15.9,
+          "Avoid near thresholds"
+        ],
+        [
+          "Integer heights only",
+          0.15,
+          0.6,
+          4.8,
+          "Baseline blockout discipline"
+        ],
+        [
+          "Integer heights plus contrasting lip",
+          0.08,
+          0.32,
+          0.09,
+          "Routine gates and backtracking routes"
+        ],
+        [
+          "Lip plus shadow separation and consistent material",
+          0.05,
+          0.2,
+          0.01,
+          "Main-path gates, secrets, accessibility"
+        ]
+      ],
+      "source": "Author's illustrative perception model; sigma values are stated assumptions for comparison, not measured player data."
+    }
+  ],
+  "title": "Double-jump ledge height and gate legibility in metroidvania design: reachable bands, the ambiguous zone and visual signalling"
+}

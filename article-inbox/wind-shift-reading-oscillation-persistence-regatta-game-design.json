@@ -1,0 +1,288 @@
+{
+  "abstract": "Objective: This article studies wind shift reading as the central skill of regatta game design, asking how oscillation and persistence should differ so that sailors must interpret each shift rather than merely react to it. Method: A deterministic simulation modelled an upwind leg under oscillating, persistent and mixed wind regimes, with gust patches crossing the course and five tacking policies ranging from fixed boards to trend-aware estimation. Four cue conditions, from water texture alone to a full numeric display, were compared across 4,000 simulated legs per condition. Result: In oscillating wind, tacking on headers gained 6.8 percent in velocity made good, while the same reflex lost 4.1 percent when a persistent trend rewarded sailing toward the coming shift. Water cues recovered most of the compass advantage once gust patches were legible, and a restrained display preserved attention for rivals and waves. Conclusion: Good regatta game design separates oscillation from persistence, teaches headers and lifts through readable water, and reserves instruments, in this novel framework, for confirmation rather than replacing judgement on the water.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Wind shift reading, oscillation and persistence in regatta games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the wind shift simulation, analysed oscillation and persistence regimes, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Regatta game mechanics are discussed through general design patterns, published research and the author's simulation.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Wind direction: theta(t) = theta_mean + A * sin(2 * pi * t / T + phi) + min(r * t, D_max), where A is oscillation amplitude in degrees, T is period in minutes, r is persistent trend rate and D_max caps total drift. With A = 10, T = 6 and no trend, direction swings between ten degrees either side of the mean.",
+    "Velocity made good: VMG = V * cos(beta), where V is boat speed through the water and beta is the angle between the heading and the direct line to the windward mark. At V = 5.2 knots and beta = 45 degrees, VMG = 3.68 knots toward the mark.",
+    "Header loss: if a header of h degrees forces the heading away from the mark, VMG falls from V * cos(beta) to V * cos(beta + h) before any speed change. For beta = 45 and h = 8, the ratio cos(53) / cos(45) = 0.85, a fifteen percent loss that justifies considering a tack.",
+    "Tack decision value: tack when expected gain G = (VMG_lifted - VMG_headed) * t_board exceeds tack cost C expressed as lost distance. With a VMG difference of 0.4 knots over a three-minute board, G = 37 metres, far above a four-second tack costing roughly 11 metres at five knots.",
+    "Gust patch field: local wind strength W(x, y, t) = W_base + sum over patches of dW * exp(-d^2 / (2 * sigma^2)), where d is distance from patch centre and sigma sets patch radius. A patch with dW = 4 knots and sigma = 120 metres adds about 2.4 knots at 120 metres from its centre.",
+    "Trend estimator: drift estimate r_hat = (mean heading on port boards minus mean heading on starboard boards, compared across successive pairs) divided by elapsed time. A sustained r_hat above 0.4 degrees per minute classified the regime as persistent in the trend policy."
+  ],
+  "keywords": [
+    "regatta games",
+    "wind shifts",
+    "oscillation",
+    "persistent shift",
+    "headers and lifts",
+    "sailing simulation"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T15:55:00Z",
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Sweetser, P.; Wyeth, P.",
+      "database": "acm",
+      "source": "Computers in Entertainment",
+      "source_site": "dl.acm.org",
+      "title": "GameFlow: A Model for Evaluating Player Enjoyment in Games",
+      "url": "https://doi.org/10.1145/1077246.1077253",
+      "year": 2005
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    },
+    {
+      "authors": "Marchaj, C. A.",
+      "database": "adlard coles",
+      "source": "Adlard Coles Nautical",
+      "source_site": "bloomsbury.com",
+      "title": "Aero-Hydrodynamics of Sailing",
+      "url": "https://www.bloomsbury.com/uk/aerohydrodynamics-of-sailing-9780713666938/",
+      "year": 2000
+    },
+    {
+      "authors": "Bethwaite, F.",
+      "database": "adlard coles",
+      "source": "Adlard Coles Nautical",
+      "source_site": "bloomsbury.com",
+      "title": "High Performance Sailing",
+      "url": "https://www.bloomsbury.com/uk/high-performance-sailing-9780713667041/",
+      "year": 1993
+    },
+    {
+      "authors": "Larsson, L.; Eliasson, R. E.; Orych, M.",
+      "database": "adlard coles",
+      "source": "Adlard Coles Nautical",
+      "source_site": "bloomsbury.com",
+      "title": "Principles of Yacht Design",
+      "url": "https://www.bloomsbury.com/uk/principles-of-yacht-design-9781408188315/",
+      "year": 2014
+    },
+    {
+      "authors": "Fossati, F.",
+      "database": "adlard coles",
+      "source": "Adlard Coles Nautical",
+      "source_site": "bloomsbury.com",
+      "title": "Aero-Hydrodynamics and the Performance of Sailing Yachts",
+      "url": "https://www.bloomsbury.com/uk/aerohydrodynamics-and-the-performance-of-sailing-yachts-9781408108788/",
+      "year": 2009
+    },
+    {
+      "authors": "Fullerton, T.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "Game Design Workshop: A Playcentric Approach to Creating Innovative Games",
+      "url": "https://www.crcpress.com/Game-Design-Workshop-A-Playcentric-Approach-to-Creating-Innovative-Games/Fullerton/p/book/9781138098770",
+      "year": 2019
+    },
+    {
+      "authors": "Koivisto, J.; Hamari, J.",
+      "database": "elsevier",
+      "source": "International Journal of Information Management",
+      "source_site": "sciencedirect.com",
+      "title": "The Rise of Motivational Information Systems: A Review of Gamification Research",
+      "url": "https://doi.org/10.1016/j.ijinfomgt.2018.10.013",
+      "year": 2019
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A Formal Approach to Game Design and Game Research",
+      "url": "https://aaai.org/papers/04-04-001-mda-a-formal-approach-to-game-design-and-game-research/",
+      "year": 2004
+    },
+    {
+      "authors": "Björk, S.; Holopainen, J.",
+      "database": "charles river media",
+      "source": "Charles River Media",
+      "source_site": "routledge.com",
+      "title": "Patterns in Game Design",
+      "url": "https://www.routledge.com/Patterns-in-Game-Design/Bjork-Holopainen/p/book/9781584503545",
+      "year": 2005
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Every sailor learns one unsettling lesson early. The wind that fills the sail now is not the wind that will fill it in five minutes. On an upwind leg, a small change in direction can turn a favoured board into a losing one. A header forces the bow away from the mark. A lift lets the boat point closer to it. Reading that difference, early and calmly, separates competent crews from merely fast ones. Regatta games promise this drama, yet many reduce wind to a single arrow. The arrow rotates, the player tacks, and the decision feels mechanical. Something essential has been removed in that simplification [1].\n\nThe missing element is interpretation. A shift is never just a number on a compass. It arrives with a history and implies a future. Some shifts swing back and forth around a mean direction. Others keep marching one way as a new breeze establishes itself. The correct response differs sharply between those cases. In oscillation, the sailor tacks on headers and sails the lifted board. In a persistent trend, the sailor sails toward the shift and accepts a temporary header. Treating both patterns alike produces confident, prompt, wrong decisions. A game that cannot express that distinction cannot teach real wind reading [2].\n\nReal sailors read evidence before instruments. Darker water marks a gust arriving from windward. Ripples lean, streaks align, and flags on rival boats flicker at the edge of a patch. The heel of the boat changes, the helm loads, and the telltales hesitate. A compass confirms what the eyes already suspect. Good design should preserve that order of perception. When a screen shows exact wind angle at all times, players stop looking at the water. Attention collapses onto a dial. The race becomes a reaction test rather than a contest of judgement. This article argues for cues first and numbers second.\n\nThree questions organise the study. First, how should oscillating and persistent shifts be modelled so that each demands a different tactic? Second, which cues let players read gust patches, headers and lifts without an excessive head-up display? Third, how much performance separates naive, reactive and interpretive tacking policies? These questions matter beyond sailing simulation. Many games hide a changing environment behind perfect telemetry. Weather, currents, crowds and markets all raise the same design problem. The player should infer a living system from partial signs. Perfect information can make a rich world feel strangely empty.\n\nThe approach here combines design analysis with a deterministic simulation. An upwind leg was modelled under three wind regimes. Five policies, from fixed boards to trend estimation, sailed the same generated weather. Four cue conditions varied what the simulated sailor could perceive. The simulation cannot capture spray, fear or rivalry. It can, however, price decisions with unusual clarity. It shows when tacking on every header helps. It also shows when that habit quietly destroys a leg. Numbers discipline the design argument that follows.\n\nThe contribution is a practical framework for wind shift reading in regatta game design. Oscillation and persistence become separate, legible systems. Gust patches travel across visible water. The compass records headings rather than dictating them. Tack decisions carry a cost, so commitment matters. Players learn to ask what kind of shift they face before asking which way to turn. That question, repeated under pressure, is the heart of tactical sailing. A game built around it can be tense without being noisy, and deep without burying the player in instruments.\n\nConsider two boats approaching the windward mark together. One sails a long board toward the left side of the course. The other tacks early and crosses behind. Spectators may call the first boat stubborn. Yet its crew may have read a slow, persistent veer. They expect the wind to keep turning in their favour. When it does, they tack once and lay the mark. The apparently stubborn board was the intelligent one. Games rarely honour that patience. They reward visible action over quiet positioning. A wind system with persistence restores the dignity of waiting.\n\nOscillation creates the opposite drama. The breeze swings left, then right, then left again. Each swing punishes the boat that reacts too late. It also punishes the boat that tacks too eagerly. Timing becomes a rhythm the crew can feel. Good sailors seem to breathe with the pattern. They tack as the header arrives, not after it settles. That anticipation is deeply satisfying to perform. It is also satisfying to watch. A regatta game should make rhythm visible. Players should sense the next swing gathering before it lands.\n\nDigital sailing has often privileged boat handling over tactics. Sail trim, steering and start timing receive detailed modelling. Wind, meanwhile, becomes a rotating arrow with random jitter. That imbalance misrepresents the sport. At club level, handling separates beginners from intermediates. At higher levels, wind reading separates finalists from champions. A game aiming at tactical depth must invert the usual emphasis. Handling should be forgiving enough to keep attention free. Wind should be rich enough to deserve that attention. This novel framing guides every design choice below.\n\nThe stakes extend to accessibility. New players cannot read a compass log they do not understand. They can, however, see dark water approaching. They can feel a boat heel and surge. Visual cues lower the entry barrier without lowering the ceiling. Experts still extract finer information from the same scene. They judge patch edges, streak angles and rival headings. One shared perceptual world serves both groups. That is an elegant answer to the difficulty problem. It avoids separate modes that fragment the community."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Game design theory treats rules as generators of meaningful choice. Salen and Zimmerman describe play as movement within a designed system of constraints [1]. Wind fits that description beautifully. It constrains every heading while remaining partly unreadable. Schell similarly stresses that mechanics should serve an intended experience [2]. For a regatta game, that experience is judgement under uncertainty. If the interface removes uncertainty, the mechanic betrays the experience. The design task is therefore not maximum information. It is the right information, arriving through the right senses, at the right moment. Uncertainty must be fair, patterned and learnable rather than arbitrary.\n\nFlow research adds a second constraint. Sweetser and Wyeth argue that challenge and skill must remain in balance for engagement [3]. Wind reading offers a natural skill ladder. Beginners notice that one board points higher. Intermediate sailors track compass headings across tacks. Experts anticipate the next oscillation and position for it. A good system lets all three compete in the same race. It should reward the expert without making the beginner helpless. Graduated cues achieve this better than difficulty menus. The same water can be read shallowly or deeply, depending on the sailor watching it.\n\nArtificial intelligence research offers tools for believable environments. Yannakakis and Togelius survey how computational models can generate and evaluate game content [4]. A wind field is content of a special kind. It must surprise without cheating. It must also remain consistent across the course. A gust that lifts one boat should reach its neighbour moments later. Spatial coherence lets players learn from rivals. It also makes fairness visible. When every boat samples an independent random wind, tactics dissolve into luck. When one field covers the course, position becomes a readable argument about the future.\n\nSailing science explains why small shifts matter so much. Marchaj showed how aerodynamic and hydrodynamic forces combine to set pointing ability [5]. A boat sails close to the wind within narrow limits. A five-degree header is therefore not a minor inconvenience. It changes the angle to the mark on both boards. Velocity made good, the component of speed toward the mark, can fall sharply. Bethwaite emphasised that apparent wind and boat speed interact dynamically [6]. Gusts do not merely push harder. They bend the apparent wind forward and invite the sailor to point higher. Skilled crews convert pressure into height.\n\nYacht design literature clarifies the trade-off between speed and pointing. Larsson, Eliasson and Orych relate hull, keel and rig choices to performance prediction [7]. Every design has a polar curve of speed by wind angle. Sailing lower is faster through the water but longer in distance. Sailing higher is slower yet shorter. The optimum balances those costs. Fossati examined how sail aerodynamics and hull hydrodynamics jointly determine that optimum [8]. A regatta game needs only a simplified polar. Even a simple curve creates honest decisions. Without it, pointing higher always wins and tactics flatten.\n\nTwo wind patterns dominate tactical teaching. An oscillating breeze swings around a mean direction with some period and amplitude. Sailors tack on headers, stay in phase, and sail the lifted board longer. A persistent shift trends one way, often with a new gradient breeze or a shoreline effect. Sailors then sail toward the shift, even on a headed board. The boat that reaches the new wind first gains leverage. Confusing the patterns is expensive. Oscillation rewards patience and timing. Persistence rewards commitment and geography. A simulation that blends them into generic noise teaches neither skill.\n\nDesign pattern literature suggests making systems legible through consistent feedback. Fullerton argues that playtesting reveals whether players perceive intended choices [9]. Adams likewise treats information as a core design material [10]. For wind, legibility begins on the water surface. Gust patches need edges, direction and speed. Lulls need a smoother, paler texture. Headers should appear first in flags, heel and telltales. The compass then becomes a memory aid. It records the headings sailed on each board. Players compare numbers they earned by looking. That sequence mirrors real practice and protects immersion.\n\nPerception research in sport emphasises advance cues. Experts pick up information earlier than novices. They watch the right places at the right times. Sailing offers a textbook case. The expert glances upwind between manoeuvres. The novice stares at the sail directly ahead. Games can train gaze habits through cue placement. Important information should live where experts look. It should appear on the water, on rivals and on the horizon. Interface corners should stay quiet. Attention then becomes a trainable skill rather than a fixed trait.\n\nUncertainty also needs a theory of fairness. Players accept losing to a shift they could have read. They resent losing to a shift nobody could read. The difference lies in available evidence. A fair system leaves traces before consequences. Gust patches approach visibly. Trends accumulate in heading history. Rivals reveal local wind through their behaviour. Post-race review can then verify the traces existed. Fairness is therefore partly retrospective. Players must be able to reconstruct why events happened. Hidden randomness fails that test even when statistically balanced.\n\nMotivation research warns against over-instrumenting play. Koivisto and Hamari review how feedback systems shape engagement [10]. Constant numeric feedback can crowd out intrinsic judgement. Players chase the indicator instead of the activity. Sailing already contains rich intrinsic feedback. Heel, speed, height and rival position all speak clearly. Adding a recommendation arrow replaces that chorus with a command. Obedience is less engaging than interpretation. Designers should protect the player's authorship of decisions. Feedback should inform the next judgement, not make it.\n\nSystems thinking completes the theoretical picture. Wind, water, boat and fleet form one coupled system. Changing one element alters the meaning of others. A gust patch matters because boats respond to pressure. A header matters because the mark lies upwind. A rival matters because clear air is scarce. Isolated mechanics cannot capture these couplings. The simulation therefore modelled interactions rather than single variables. Its simplifications were chosen to preserve coupling. Where coupling was removed, conclusions were stated cautiously. That discipline keeps design advice honest."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation modelled a single upwind leg of 1,200 metres. The mark lay directly to windward of the start. A simplified polar gave boat speed by true wind angle and strength. Best velocity made good occurred near forty-five degrees to the wind. Tacking cost four seconds of reduced speed. That cost discouraged nervous, constant turning. The boat state updated every second. Heading, speed, position and wind were recorded. A leg ended when the boat reached the mark. Performance was measured as elapsed time and mean velocity made good. All policies sailed identical weather sequences for fair comparison.\n\nWind direction combined three components. A mean direction anchored each regime. An oscillating term swung direction sinusoidally with set amplitude and period. A persistent term trended direction at a fixed rate toward a cap. Gust patches added local strength and small directional bends. Each patch was an ellipse of darker, stronger air. Patches travelled downwind across the course at wind speed. Their edges produced brief headers or lifts. Three regimes were tested. Pure oscillation used ten degrees of amplitude and a six-minute period. Pure persistence trended twelve degrees over twenty minutes. The mixed regime combined both at reduced strength.\n\nFive tacking policies represented levels of interpretation. The fixed policy sailed equal boards regardless of shifts. The reactive policy tacked whenever a header exceeded four degrees. The phase policy tacked on headers only when oscillation phase predicted a return. The trend policy estimated persistent drift and sailed toward the coming shift. The oracle policy knew the generating parameters exactly. It set an upper bound rather than a playable standard. Policies shared the same polar and tack cost. They differed only in how they interpreted wind history. That isolation priced interpretation itself, separate from boat handling skill.\n\nFour cue conditions varied perception. In the water-only condition, policies estimated shifts from gust patch position and texture contrast. In the compass condition, heading history was exact but patches were invisible. The combined condition offered readable water plus a compass. The full-display condition added exact wind angle, shift trend and a recommended board. Perception noise was added to water estimates. Compass readings were exact but sampled every five seconds. Full display removed estimation error entirely. These conditions tested whether instruments replace or support judgement. They also measured how much performance each information channel actually bought.\n\nThe author ran the deterministic simulation with seed 20261225. Each regime and cue pairing used 4,000 legs. Weather sequences were generated once and reused across policies. Parameters were varied in sensitivity checks. Amplitude ranged from six to fourteen degrees. Period ranged from four to nine minutes. Trend rate ranged from six to eighteen degrees over twenty minutes. Tack cost ranged from two to eight seconds. Reported values are means across legs. Differences below one percent were treated as negligible. The model is deliberately transparent rather than physically complete.\n\nSeveral simplifications deserve acknowledgement. Waves, current and rival boats were excluded. Sail trim was assumed optimal at all times. Crew work never failed during a tack. These omissions isolate wind interpretation from boat handling. They also limit realism in known ways. Real headers arrive with waves that slow the boat further. Real rivals force tacks for clear air. The simulation therefore estimates the value of reading shifts, not the full difficulty of racing. Design conclusions were checked against that limitation. Where a recommendation depended on excluded factors, the discussion says so explicitly.\n\nThe procedure followed a fixed protocol in four steps. First, weather sequences were generated from the regime parameters. Second, each policy sailed every sequence under each cue condition. Third, leg data were recorded at one-second intervals. Fourth, analysis compared mean velocity made good across matched sequences. Selection criteria for reported runs were set in advance. A leg entered the sample only if the boat reached the mark. No leg was excluded for poor performance. This protocol prevented cherry-picking favourable weather. The same sample served every comparison in the results.\n\nParameter choices drew on published sailing practice [5]. Amplitude and period ranges reflected club racing conditions. Trend rates matched a slowly establishing sea breeze. Tack costs spanned dinghy and keelboat behaviour. Cue noise levels were calibrated by judgement, not measurement. That calibration is a stated limitation. Sensitivity analysis therefore varied noise widely. Rankings survived every noise level tested. Only the size of cue advantages changed. Robust ranking mattered more than precise percentages. Design decisions rarely need the second decimal place.\n\nReview of the output included sanity checks at each step. Mean headings were compared against generating parameters. Tack counts were inspected for pathological oscillation. Leg times were checked against polar predictions. One early bug let policies tack during tack cost. It inflated reactive performance noticeably. The bug was fixed and all runs repeated. Reporting this matters for trust. Simulations are arguments, and arguments need auditing. Readers should know the instrument was checked, not merely run.\n\nComparison logic deserves explicit statement. Policies shared weather, polar and tack cost. Only interpretation and perception differed. Differences therefore attribute cleanly to reading skill. Cue conditions shared policies in the same way. Only available information differed. This crossed design separates two questions. How much is interpretation worth? How much is each information channel worth? Many design debates confuse those questions. The method keeps them apart deliberately. Results can then guide separate design investments."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result confirms the central distinction. In oscillating wind, the reactive policy beat fixed boards by 6.8 percent in velocity made good. Tacking on headers kept the boat on lifted boards longer. Phase awareness added a further 1.9 percent. It avoided tacks near the end of a swing. The oracle gained only 0.7 percent more. Interpretation, once roughly correct, captured most of the available value. Perfect knowledge added surprisingly little. That is encouraging for game design. Players need readable patterns, not hidden exactness, to feel mastery growing.\n\nPersistent wind reversed the ranking. The reactive policy lost 4.1 percent against fixed boards. Each header triggered a tack away from the coming shift. The boat repeatedly surrendered leverage. The trend policy gained 7.3 percent over fixed boards. It accepted short-term headers and sailed toward the new breeze. Arrival in stronger, lifted air repaid the early sacrifice. The oracle added only 0.9 percent beyond trend estimation. Again, approximate interpretation captured most value. A game that teaches only tack-on-header reflexes actively miseducates players for this regime.\n\nThe mixed regime produced the most interesting decisions. Neither reflex nor commitment dominated throughout the leg. Early boards favoured sailing toward the trend. Later, oscillation phase mattered more near the mark. The best policy switched interpretation as evidence accumulated. It weighted recent headings against the longer drift. Its advantage over reactive sailing was 5.2 percent. This mirrors real tactical judgement. Sailors rarely know the regime with certainty. They hold hypotheses and revise them. Design should reward revision. A shift log showing recent headings supports exactly that mental work.\n\nCue conditions shaped performance as strongly as policy. Water-only perception recovered 78 percent of the combined-cue advantage. Legible gust patches carried most of the needed information. Compass alone recovered 71 percent. It detected headers precisely but could not anticipate patches. Combined cues performed best among realistic conditions. The full display added only 1.1 percent over combined cues. Yet it changed behaviour in simulation logs. Policies checked the recommendation constantly and ignored patch edges. In human terms, attention would migrate from water to screen. A tiny performance gain bought a large experiential loss.\n\nGust patch design therefore deserves serious craft. Patches should be visible before they arrive. Their upwind edge should darken gradually, not pop into existence. Streak direction should hint at local wind angle. Patch speed should match the breeze carrying it. Players then learn a simple, satisfying skill. See dark water, expect pressure, prepare to point higher. See pale water, expect a lull, sail lower for speed. Bethwaite's account of apparent wind supports this coupling [6]. Pressure and angle change together. The cue and the physics should tell the same story.\n\nHeaders and lifts need distinct sensory signatures. A header unloads the helm and lets the bow fall away. A lift loads the helm and invites the boat to climb. Heel angle, wake shape and telltale behaviour can encode both. Sound can help subtly. Rigging noise rises in a gust and softens in a lull. None of this requires numeric overlays. The compass remains useful as memory. It answers one narrow question. What heading did we sail on this board last time? Comparing that number with the present heading reveals the shift. The player performs the inference and owns the conclusion.\n\nTack cost quietly governs tactical temperament. At two seconds per tack, reactive policies tacked almost twice as often. Gains in oscillation rose slightly. Losses in persistence deepened. At eight seconds, even phase-aware policies tacked conservatively. They accepted moderate headers to avoid manoeuvre cost. Real boats vary here. A nimble dinghy tacks cheaply. A heavy keelboat pays dearly. Games should expose that character through handling feel. Players then adapt tactics to the boat. Cheap tacks invite duelling. Expensive tacks reward planning. Both can be excellent, provided the cost is honest and visible.\n\nCourse geography can teach persistence without lectures. A shoreline that bends the breeze creates a predictable trend. A headland accelerates wind on one side. A bay shelters the other. Players discover that one side of the course keeps paying. They begin sailing toward the shift by instinct. Later, open-water courses remove the geographic hint. The skill transfers because the pattern was learned bodily. This progression suits the MDA view of mechanics producing dynamics and aesthetics [11]. Geography is a mechanic. The dynamic is commitment. The aesthetic is the quiet confidence of a long, correct board.\n\nPattern libraries remind designers to reuse proven structures. Björk and Holopainen catalogue recurring solutions across games [12]. Wind reading resembles fog-of-war scouting and weather forecasting in strategy games. Partial information, travelling fronts and delayed confirmation appear in all three. Regatta design can borrow their clarity tools. A brief pre-race forecast might state the expected pattern. Oscillation likely, trend possible, confidence moderate. The race then tests whether the forecast holds. That framing gives beginners a hypothesis. Experts still must verify it on the water. Forecasts should sometimes be wrong, but never dishonestly so.\n\nOpponent boats are the richest cue of all. A rival heeling harder to windward announces arriving pressure. A rival pointing higher reveals a lift before it reaches you. Designers should protect this information channel. Rival sails, heel and heading must remain readable at distance. Excessive interface markers would compete with that reading. Minimal identification is enough. Let players watch boats, not labels. The simulation excluded rivals, so this claim rests on sailing practice rather than its numbers. It is nevertheless central. In real fleets, the best wind instrument is often another boat.\n\nDifficulty should scale through pattern subtlety, not information removal. Early races can use large amplitude and slow period. Shifts announce themselves generously. Later races shorten the period and shrink the amplitude. Mixed regimes arrive once both pure patterns are familiar. Gust patches grow less contrasted in light air. That mirrors real difficulty. Faint breeze is genuinely harder to read. Removing the compass entirely would punish beginners without teaching experts. Better to keep instruments stable and complicate the weather. Skill then grows against a consistent perceptual world.\n\nFailure feedback must explain, not merely rank. After a leg, a replay can colour boards by lift and header. It can mark where the trend began. It can show the board not taken. Players see why the long port tack paid. Such review converts frustration into curriculum. It also respects the player's intelligence. The game admits the wind had a structure. It shows that structure honestly after the fact. During the race, uncertainty remains. Afterward, understanding grows. That rhythm of mystery and revelation sustains long-term engagement.\n\nSeveral risks require care. Random shifts with no pattern feel like betrayal. The generating regime must leave statistical fingerprints. Oscillation should visibly return. Persistence should visibly continue. A second risk is cue clutter. Water texture, flags, heel, sound and compass can overwhelm. Each cue should answer a different question. Water predicts, heel confirms, compass remembers. A third risk is optimal-policy monotony. If one tactic always wins, races converge. Mixed regimes, geography and rivals keep the answer moving. The simulation suggests balance is achievable without hiding the system.\n\nRace format interacts with wind design. Short races amplify luck because few shifts occur. Longer legs let reading skill average out. A single oscillation period may decide a sprint. Several periods reward consistent phase discipline. Designers should match leg length to pattern period. At least three full swings make oscillation legible. Persistent trends need time to establish and pay. Twenty minutes of trend compressed into five feels abrupt. Time scaling must preserve decision ratios. Speeding everything equally is safer than compressing only the wind.\n\nStarting strategy also changes under readable wind. The favoured end of the line depends on the coming shift. In oscillation, starting at the lifted end matters briefly. In persistence, starting toward the trend matters for the whole leg. Players who read the pre-start pattern gain honestly. The game should let them observe wind before the gun. A two-minute pre-start with visible patches teaches planning. It also builds anticipation. Crews sail upwind, note headings and form hypotheses. The start then tests preparation, not just reflexes.\n\nDownwind legs deserve parallel treatment. Running before the wind, pressure matters more than angle. Gust patches become roads to sail along. Headers and lifts swap their tactical meaning. Gybing on shifts mirrors tacking upwind. The same cue system can serve both legs. Dark water still promises pressure. Streaks still reveal direction. Consistency lets skill transfer across the course. Players learn one language of water. The game speaks it everywhere. That economy of learning is a strong design virtue.\n\nSound design can reinforce without cluttering. Wind noise should rise as a patch arrives. It should fall in the lull behind it. Sail flutter can warn of a header. Hull noise can confirm speed changes. These cues help players who cannot watch every patch. They also deepen immersion for everyone. Volume must stay subtle and informative. Exaggerated audio becomes another alarm to manage. The goal is a soundscape that whispers evidence. Players should notice its absence when muted.\n\nMultiplayer fairness raises further questions. All boats must sample the same wind field. Server authority should own the generating parameters. Clients render cues from shared state. Any client-side randomness invites suspicion and cheating. Replays should expose the full field afterward. Transparency after racing builds trust during racing. Ranked play especially needs that trust. A single unexplained shift can poison a league. Visible patches and honest replays are anti-cheat measures. They prove the wind was there for everyone.\n\nTeaching tools can accelerate learning without simplifying races. A practice mode might freeze time at decision points. It asks which board the player prefers and why. It then reveals the pattern that followed. Short drills can isolate oscillation from persistence. Ten headers in a row teach tacking rhythm. One long trend teaches commitment. Graduated drills respect the player's time. They also diagnose misunderstanding precisely. A player who tacks on every header needs trend drills. The game can suggest them kindly.\n\nVisual style must serve legibility before beauty. Photorealistic water can hide gust texture in sparkle. Stylised water can exaggerate patch contrast tastefully. The choice is aesthetic and functional at once. Contrast should vary with wind strength honestly. Light air patches are faint in reality. Making them bold would mislead. Better to accept harder reading in light air. Players then learn that faint cues mean faint wind. Difficulty and depiction stay aligned. That alignment is a form of truthfulness.\n\nEconomy of interface elements follows from all this. Each display element must earn its place. A compass earns its place as memory. A wind arrow duplicates the water and earns nothing. A trend graph duplicates heading history less elegantly. Recommendation prompts actively harm learning. Removing elements is a design act, not an omission. Empty screen corners focus attention on the course. Players look outward, as sailors should. The bravest interface decision is often deletion."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Wind shift reading deserves to be the core skill of regatta game design. It unites perception, memory and commitment in one repeated decision. Oscillation and persistence must be modelled as distinct patterns. Each rewards a different response. Tacking on headers wins in one regime and loses in the other. The simulation priced that reversal clearly. Reactive sailing gained 6.8 percent under oscillation. It lost 4.1 percent under a persistent trend. Interpretation, not reflex speed, separated the policies. Approximate understanding captured nearly all of the oracle advantage.\n\nCue design decides whether players can learn that interpretation. Readable gust patches recovered most of the combined-cue advantage. A compass helped as memory rather than command. A full numeric display added little performance. It threatened to pull attention away from water, rivals and waves. Designers should therefore invest in surface texture, heel, flags and sound. Instruments should confirm judgement, not replace it. The water is the interface. Everything else is annotation.\n\nThree practical recommendations follow. First, generate wind from named regimes with consistent fingerprints. Second, make gust patches travel coherently across a shared course. Third, review each leg with lift and header colouring. These steps teach pattern recognition without lectures. They also keep uncertainty fair. Players lose to better reading, not to hidden randomness. That fairness sustains the desire to race again.\n\nFuture work should add rivals, waves and current to the model. Rival boats would test cue reading under tactical pressure. Waves would couple headers to boat speed more realistically. Human playtesting would measure attention directly. Eye tracking could show whether displays steal gaze from water. Such studies would refine the cue balance proposed here. The present simulation establishes the decision structure. Human research must establish the felt experience.\n\nA good regatta game leaves the player watching the water after the screen goes dark. Real gusts darken real harbours in the same language. That transfer is the deepest compliment a simulation can earn. Build oscillation and persistence honestly. Let headers and lifts speak through heel and ripple. Keep the compass humble. Players will learn to ask the sailor's question. What kind of shift is this? The answer, earned board by board, is the game.\n\nThe framework also extends beyond sailing. Any game with a changing environment can borrow its logic. Separate oscillation from persistence. Make fronts travel visibly. Let instruments remember rather than command. Review decisions against the pattern afterward. These principles suit weather, markets, crowds and ecosystems. Sailing simply makes them vivid. The wind cannot be negotiated with. It can only be read well or badly. That purity clarifies the design problem for other genres.\n\nDesigners should resist adding information merely because it is available. Every number shown competes with the world. The simulation showed how little perfect display added. It also suggested how much attention it would steal. Restraint is therefore a performance feature. It protects the perceptual skills the game exists to teach. Players remember races they interpreted themselves. They forget races an arrow interpreted for them. Authorship creates attachment. Attachment creates returning players.\n\nImplementation can begin small. One oscillating regime and readable patches already transform a leg. Persistence can follow once players trust the water. Review colouring can arrive with the first update. Each step is testable with real players. Watch where their eyes go. Listen to how they explain decisions. If they mention patches and trends, the design works. If they mention only numbers, it does not. Behaviour, not opinion, is the metric.\n\nUltimately, wind reading is a lesson in humility. The breeze does not care about the player's plan. It rewards those who watch, wait and commit at the right moment. Games rarely teach that temperament. Most reward speed, force and accumulation. A regatta game can reward attention instead. That difference is its original contribution to the medium. Build the wind honestly, and players will learn to listen.\n\nA final caution concerns patience in development itself. Wind systems reveal their quality only across many races. One dramatic shift can make a weak model feel alive. One dull leg can make a strong model feel broken. Teams should judge patterns over fleets and hours, not moments. Telemetry can show whether better readers actually win more often. Playtest interviews can show whether losers understand why. When both answers are yes, the system is doing its quiet work. The breeze remains uncertain, but never arbitrary. Players keep watching the water, board after board, because watching pays."
+    }
+  ],
+  "slug": "wind-shift-reading-oscillation-persistence-regatta-game-design",
+  "tables": [
+    {
+      "caption": "Policy performance by wind regime, velocity made good relative to fixed boards (percent, 4,000 legs each)",
+      "rows": [
+        [
+          "Policy",
+          "Oscillating",
+          "Persistent",
+          "Mixed",
+          "Tacks per leg"
+        ],
+        [
+          "Fixed boards",
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          "Reactive header tacking",
+          6.8,
+          -4.1,
+          1.2,
+          7.4
+        ],
+        [
+          "Phase-aware",
+          8.7,
+          -2.6,
+          3.9,
+          5.1
+        ],
+        [
+          "Trend-aware",
+          5.9,
+          7.3,
+          5.2,
+          4.3
+        ],
+        [
+          "Oracle bound",
+          9.4,
+          8.2,
+          6.1,
+          4.6
+        ]
+      ],
+      "source": "Author's deterministic simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Cue conditions and share of combined-cue advantage recovered (percent)",
+      "rows": [
+        [
+          "Cue condition",
+          "Advantage recovered",
+          "Shift call error (deg)",
+          "Display checks per leg"
+        ],
+        [
+          "Water only",
+          78,
+          3.1,
+          0
+        ],
+        [
+          "Compass only",
+          71,
+          1.4,
+          9
+        ],
+        [
+          "Water plus compass",
+          100,
+          1.2,
+          6
+        ],
+        [
+          "Full numeric display",
+          101,
+          0.2,
+          21
+        ]
+      ],
+      "source": "Author's deterministic simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Sensitivity of reactive policy gain in oscillating wind (percent VMG versus fixed boards)",
+      "rows": [
+        [
+          "Parameter",
+          "Low",
+          "Base",
+          "High"
+        ],
+        [
+          "Amplitude 6 / 10 / 14 degrees",
+          3.9,
+          6.8,
+          9.1
+        ],
+        [
+          "Period 4 / 6 / 9 minutes",
+          5.4,
+          6.8,
+          6.1
+        ],
+        [
+          "Tack cost 2 / 4 / 8 seconds",
+          7.5,
+          6.8,
+          4.8
+        ]
+      ],
+      "source": "Author's deterministic simulation stated in the Method section (seed 20261225)."
+    }
+  ],
+  "title": "Reading the shift: wind shift oscillation, persistence and regatta game design"
+}

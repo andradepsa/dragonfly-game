@@ -1,0 +1,319 @@
+{
+  "abstract": "Objective: This article designs mistake-rate rubber-banding for believable racing rivals. It replaces hidden speed scaling with visible braking, line and recovery errors by artificial intelligence drivers. Method: A quantitative design model links the signed time gap to an error probability at each braking zone. Baseline rates, gap sensitivity, floors, caps, error costs, cooldowns and difficulty settings are specified. Worked scenarios use fourteen braking zones per lap and a mean error cost of 0.85 seconds. Results: At the standard setting, a rival six seconds ahead errs with probability 0.11 per zone. That rival loses an expected 1.31 seconds per lap through mistakes. A rival six seconds behind errs with probability 0.015 and loses only 0.18 seconds. The extra help therefore stays partial, visible and bounded by explicit caps. Sandbagging cannot pay, because surrendered time exceeds the induced mistake benefit. Conclusion: Mistake-rate rubber-banding keeps races closer without secretly changing vehicle performance. Braking offsets, wide lines and slow recoveries give players a readable cause. Disclosure, difficulty choice and an off switch protect trust, mastery, learning and competitive integrity across arcade and simulation audiences alike.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "AI mistake-rate rubber-banding and believability in racing games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative signed-gap mistake-rate model, priced braking, line and recovery errors, analysed caps, anti-exploit checks and disclosure, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Racing difficulty design is discussed through general design patterns, believability research and published work on dynamic difficulty adjustment.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Error probability by signed gap: p = clamp(p0 + k x g, floor, cap). Standard difficulty uses p0 = 0.05, k = 0.010 per second, floor = 0.015 and cap = 0.14, so g = +6 gives p = 0.05 + 0.060 = 0.11, while g = -6 gives 0.05 - 0.060 = -0.01, clamped to 0.015.",
+    "Mean cost per error from the error mix: braking 0.50 x 0.60 + wide line 0.35 x 0.90 + slow recovery 0.15 x 1.55 = 0.300 + 0.315 + 0.233 = 0.848 seconds, rounded to 0.85 seconds per error.",
+    "Expected loss per lap with 14 braking zones: loss = 14 x p x 0.85. At p = 0.05, loss = 14 x 0.05 x 0.85 = 0.595, about 0.60 seconds; at p = 0.11, loss = 14 x 0.11 x 0.85 = 1.309, about 1.31 seconds; at p = 0.015, loss = 0.179, about 0.18 seconds.",
+    "Probability of at least one error per lap = 1 - (1 - p)^14: p = 0.015 gives 1 - 0.985^14 = 0.191 (19.1%); p = 0.05 gives 1 - 0.95^14 = 0.512 (51.2%); p = 0.11 gives 1 - 0.89^14 = 0.804 (80.4%); p = 0.14 gives 1 - 0.86^14 = 0.879 (87.9%).",
+    "Anti-sandbagging check at standard difficulty: surrendering 3.00 seconds moves a rival from g = 0 to g = +3, raising expected loss from 0.60 to 0.95 seconds per lap, a gain of 0.36 x 3 laps = 1.07 seconds. Net result = 1.07 - 3.00 = -1.93 seconds, so deliberate slowing loses time.",
+    "Difficulty contrast at g = +6 seconds: novice p = 0.09 + 0.014 x 6 = 0.174, loss = 14 x 0.174 x 0.85 = 2.07 seconds per lap; expert p = 0.03 + 0.006 x 6 = 0.066, loss = 0.79 seconds; simulation p = 0.02 + 0.003 x 6 = 0.038, loss = 0.45 seconds."
+  ],
+  "keywords": [
+    "rubber-banding",
+    "racing games",
+    "dynamic difficulty adjustment",
+    "believable AI",
+    "mistake modelling",
+    "game design"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:40:00Z",
+  "references": [
+    {
+      "authors": "Mi, Q.; Gao, T.",
+      "database": "sage",
+      "source": "ICGA Journal",
+      "source_site": "doi.org",
+      "title": "Adaptive rubber-banding system of dynamic difficulty adjustment in racing games",
+      "url": "https://doi.org/10.3233/ICG-220207",
+      "year": 2022
+    },
+    {
+      "authors": "Hunicke, R.",
+      "database": "acm",
+      "source": "Proceedings of the 2005 ACM SIGCHI International Conference on Advances in Computer Entertainment Technology",
+      "source_site": "doi.org",
+      "title": "The case for dynamic difficulty adjustment in games",
+      "url": "https://doi.org/10.1145/1178477.1178573",
+      "year": 2005
+    },
+    {
+      "authors": "Rietveld, A.; Bakkes, S.; Roijers, D.",
+      "database": "ieee",
+      "source": "2014 IEEE Games Media Entertainment (GEM)",
+      "source_site": "doi.org",
+      "title": "Circuit-adaptive challenge balancing in racing games",
+      "url": "https://doi.org/10.1109/GEM.2014.7048075",
+      "year": 2014
+    },
+    {
+      "authors": "Chen, J.",
+      "database": "acm",
+      "source": "Communications of the ACM",
+      "source_site": "doi.org",
+      "title": "Flow in games (and everything else)",
+      "url": "https://doi.org/10.1145/1232743.1232769",
+      "year": 2007
+    },
+    {
+      "authors": "Sweetser, P.; Wyeth, P.",
+      "database": "acm",
+      "source": "Computers in Entertainment",
+      "source_site": "doi.org",
+      "title": "GameFlow: a model for evaluating player enjoyment in games",
+      "url": "https://doi.org/10.1145/1077246.1077253",
+      "year": 2005
+    },
+    {
+      "authors": "Georgiou, T.; Demiris, Y.",
+      "database": "springer",
+      "source": "User Modeling and User-Adapted Interaction",
+      "source_site": "doi.org",
+      "title": "Adaptive user modelling in car racing games using behavioural and physiological data",
+      "url": "https://doi.org/10.1007/s11257-017-9192-3",
+      "year": 2017
+    },
+    {
+      "authors": "Even, C.; et al.",
+      "database": "frontiers",
+      "source": "Frontiers in Computer Science",
+      "source_site": "doi.org",
+      "title": "Assessing the believability of computer players in video games: a new protocol and computer tool",
+      "url": "https://doi.org/10.3389/fcomp.2021.774763",
+      "year": 2021
+    },
+    {
+      "authors": "Chrysafiadi, K.; Kamitsios, M.; Virvou, M.",
+      "database": "springer",
+      "source": "Multimedia Tools and Applications",
+      "source_site": "doi.org",
+      "title": "Fuzzy-based dynamic difficulty adjustment of an educational 3D-game",
+      "url": "https://doi.org/10.1007/s11042-023-14515-w",
+      "year": 2023
+    },
+    {
+      "authors": "Rosa, M. P. C.; et al.",
+      "database": "springer",
+      "source": "HCI International 2021 - Late Breaking Papers: Design and User Experience",
+      "source_site": "doi.org",
+      "title": "Dynamic difficulty adjustment using performance and affective data in a platform game",
+      "url": "https://doi.org/10.1007/978-3-030-90238-4_26",
+      "year": 2021
+    },
+    {
+      "authors": "Ascarza, E.; Netzer, O.; Runge, J.",
+      "database": "elsevier",
+      "source": "International Journal of Research in Marketing",
+      "source_site": "doi.org",
+      "title": "Personalized game design for improved user retention and monetization in freemium games",
+      "url": "https://doi.org/10.1016/j.ijresmar.2025.01.006",
+      "year": 2025
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "routledge",
+      "source": "Routledge (CRC Press)",
+      "source_site": "routledge.com",
+      "title": "The Art of Game Design: A Book of Lenses, Third Edition",
+      "url": "https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Demediuk, S.; Tamassia, M.; Li, X.; Raffe, W. L.",
+      "database": "acm",
+      "source": "Proceedings of the Australasian Computer Science Week Multiconference",
+      "source_site": "doi.org",
+      "title": "Challenging AI: evaluating the effect of MCTS-driven dynamic difficulty adjustment on player enjoyment",
+      "url": "https://doi.org/10.1145/3290688.3290748",
+      "year": 2019
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A close finish is the promise that sells a racing game. The player should see a rival ahead, believe the gap can shrink, and feel that better driving might still change the result. Yet a procession is dull when the leader disappears after two corners. Equally, a defeat feels stolen when a slower rival suddenly gains impossible straight-line speed. Designers therefore need compression without visible cheating. Adaptive rubber-banding systems already pursue that balance in racing games [1]. The problem addressed here is narrower and more specific. Can compression come from rival mistakes rather than hidden vehicle performance?\n\nClassic dynamic difficulty adjustment changes challenge while play continues [2]. In racing, the familiar version scales rival speed according to distance from the player. A leader becomes slower, while a trailing rival becomes faster. The race stays close, but the mechanism contradicts the fiction. The same car brakes later, accelerates harder or corners faster only because the player is elsewhere. Experienced players notice inconsistent sector times and identical overtaking patterns. Once noticed, every later defeat looks manufactured. The challenge is not simply to hide adjustment better. It is to give adjustment a cause inside the simulated world.\n\nHuman drivers do not lose time through a smooth percentage penalty. They brake a fraction late, miss an apex, open the steering, hesitate on the throttle or recover awkwardly from a slide. Those events are discrete, local and readable. A spectator can point to the corner where time disappeared. This article therefore treats the rival error rate as the control variable. When a rival leads the player, that rival becomes somewhat more error-prone. When a rival trails, that rival becomes more consistent, but never faster than the car allows. Vehicle physics, engine output and tyre grip remain fixed throughout.\n\nThe distinction matters for believability, fairness and learning. A wide line teaches the player where pressure can create an opening. A late brake shows a defensive weakness that can be attacked next lap. Hidden speed scaling teaches only suspicion, because no driving lesson follows from it. Circuit-adaptive balancing shows that alternatives to capability scaling are worth exploring [3]. Mistake modelling is another alternative, operating through behaviour rather than track shape. It also fits personalities, since cautious, aggressive and inexperienced rivals should fail in different ways. The aim is not random incompetence. It is a governed distribution of plausible driving faults.\n\nThis article makes three contributions through a new model and a practical framework. First, it defines a signed-gap equation for error probability at each braking zone. Second, it prices braking, line and recovery errors in expected seconds per lap. Third, it adds floors, caps, cooldowns, anti-exploit checks and disclosure rules. The central question is quantitative as well as aesthetic. How much compression can mistakes deliver before rivals look foolish or manipulated? The answer developed below is deliberately modest. Mistakes can keep a contest alive, but they should not erase a large, honestly earned lead.\n\nThe scope is single-player and cooperative racing against artificial rivals. Ranked human competition needs stricter rules, because altered opponents affect records and rewards. The model suits arcade, simcade and accessible simulation modes with adjustable difficulty. It assumes fourteen meaningful braking zones on a ninety-second lap. It also assumes eleven rivals, three laps and a readable replay or telemetry view. Those assumptions are illustrative rather than universal. Shorter circuits, rally stages and oval tracks need different zone counts and costs. The governing principle remains transferable. Adjust the probability of humanlike failure, never the secret performance envelope of the car.\n\nConsider a familiar final-lap scene from the player's seat. The leader is four seconds ahead, visible only as a timing number. Suddenly that number falls by a second in one sector. No incident is shown, no traffic explains it, and the replay reveals nothing unusual. The player gains hope but loses confidence in the contest. Now replay the scene with a visible lock-up at the hairpin. The leader runs deep, gathers the car, and loses the same second. Hope arrives with evidence attached. That difference in evidence is the heart of this design.\n\nRacing games already ask players to read small behavioural cues. Brake lights, steering angle, wheelspin and racing lines communicate intention constantly. A good rival feels like a driver with habits, strengths and weaknesses. Hidden speed scaling breaks that reading exercise at the exact moment it matters most. Mistake modelling extends it instead. The player learns that one rival defends the inside poorly. Another becomes ragged after several laps on worn tyres. A third rarely errs, so overtaking must happen through strategy. Identity and adaptation can therefore reinforce each other.\n\nThere is also a production argument for this approach. Speed scaling is cheap to implement but expensive in trust, support complaints and community investigation. Players record sector times, compare builds and publish evidence of invisible boosts. Mistake systems require animation, audio, telemetry and careful staging, so they cost more to build. Their behaviour, however, can be shown openly in replays and patch notes. Designers can tune a distribution rather than defend a secret. In a live game, that openness has lasting value. It turns balancing into a visible craft."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Flow theory explains why a fixed challenge suits only part of an audience [4]. A novice falls behind and feels anxiety, while an expert escapes and feels boredom. Racing intensifies that mismatch because small pace differences compound every lap. A rival who is two percent faster gains about 1.8 seconds on a ninety-second lap. After three laps, the gap exceeds five seconds and interaction ends. Dynamic adjustment can restore contact, but contact alone is not enjoyment. The player must still believe that positions respond to driving decisions. Perceived agency therefore constrains how far adaptation may go.\n\nGameFlow similarly links enjoyment with challenge, control, feedback and clear goals [5]. Hidden speed scaling weakens feedback because cause and effect become ambiguous. Did the player gain through a better exit, or did the game slow the leader? Did a rival catch up through skill, or through an invisible boost? Mistake-based compression gives clearer feedback. The rival runs wide, the player sees the opening, and the gain has an observable source. Feedback remains imperfect, since probability still governs when errors occur. Nevertheless, each realised event can be inspected, replayed and understood as driving behaviour.\n\nAdaptive racing research also shows the value of modelling the individual player [6]. Behavioural and physiological signals can reveal where a driver struggles or disengages. A production system need not use physiological sensors to benefit from that insight. Sector pace, braking consistency, off-track frequency and recent lap variance already describe performance. Those measures can select a difficulty band before the race begins. They should not rewrite rival behaviour after every corner. Stable parameters during an event feel more like a sporting contest. Between events, the game may recommend a harder or easier field.\n\nBelievability research warns that computer players are judged in context [7]. A bot is not credible merely because its average lap time looks human. Timing, variation, recovery and response to pressure all shape judgement. Perfect repetition is especially damaging in racing. If every leader brakes late at the same corner, the pattern becomes a script. Errors therefore need varied locations, severities and recovery styles. They also need occasional clean laps under pressure. A believable rival sometimes withstands the player and sometimes cracks. Probability supplies that uncertainty, provided the distribution is visibly bounded.\n\nDynamic difficulty methods increasingly combine performance with player state [8]. Fuzzy rules and hybrid models can soften abrupt transitions between easy and hard behaviour. The present model uses a simpler linear rule for transparency and tuning. Simplicity is a design virtue when players may inspect the system. A designer can explain that leaders make more mistakes under pressure. A designer cannot easily explain an opaque network that changes pace invisibly. Hybrid signals may still choose the baseline difficulty before a race. Inside the race, however, the signed gap should remain the dominant input.\n\nPerformance and affective data can also keep players in a productive challenge zone [9]. That evidence supports adaptation, but it does not settle the form adaptation should take. In racing, form carries narrative meaning. A rival who locks a wheel tells a story about pressure and judgement. A rival who gains speed on a straight tells a story about developer intervention. The first story can preserve respect for both competitors. The second story damages trust even when the finish becomes closer. Designers should therefore evaluate believability and fairness alongside lap-time compression.\n\nPersonalised difficulty can affect retention and later engagement in commercial games [10]. That finding creates an ethical warning as well as an opportunity. Adaptation should serve the player's chosen challenge, not quietly maximise spending or session length. Disclosure is consequently part of the mechanism, not marketing decoration. Menus can state that rival consistency changes with race position. Higher difficulties can reduce that effect, and simulation modes can disable it. Players who reject adaptation should still receive a complete, respectable game. Consent turns a suspicious trick into an agreed sporting format.\n\nGood game design often depends on viewing one system through several lenses [11]. Through the lens of challenge, mistake rates compress the field. Through the lens of fiction, errors preserve car performance and driver identity. Through the lens of fairness, caps prevent adaptation from deciding every result. Through the lens of learning, visible faults show where pressure works. Research on challenging artificial opponents also shows that enjoyment depends on how strength is expressed [12]. A strong rival who occasionally errs under pressure may feel more sporting than a weaker rival with magically variable speed.\n\nThree theoretical claims follow from this background. First, adaptation should act on behaviour that players can observe and interpret. Second, the effect should be partial, because mastery requires consequences for building a lead. Third, players deserve knowledge and control over the adaptation rule. These claims reject both extremes. Pure fixed rivals can produce empty processions for mismatched players. Aggressive hidden scaling can produce close finishes that nobody trusts. Mistake-rate rubber-banding occupies the middle ground. It accepts some artificiality, but places that artificiality inside driver fallibility rather than vehicle physics.\n\nPressure is a useful fictional explanation for position-dependent errors. A leader who knows the player is closing may defend too eagerly. A trailing rival with clean air may settle into a rhythm and drive precisely. Neither story requires supernatural speed or sudden incompetence. The gap becomes a proxy for psychological and tactical pressure. That proxy is crude, because real pressure depends on mirrors, radio messages and championship stakes. Games routinely compress such causes into readable variables. The important point is direction. Pressure should alter judgement before it alters machinery.\n\nMastery also needs a memory. If a player improves braking points across a season, results should improve in a stable way. Hidden scaling can erase that memory by moving the target invisibly. Mistake caps preserve a clearer relationship between skill and outcome. Better driving still builds a lead, and the lead still mostly survives. Adaptation merely softens the extremes of mismatch. This resembles a handicap system in club sport, where weaker competitors receive a declared allowance. Declared handicaps are accepted because everyone knows the terms before play begins."
+    },
+    {
+      "title": "Method",
+      "text": "The method is an illustrative design model, not a report of human-subject results. Its purpose is to make assumptions explicit and testable before implementation. The reference event has eleven artificial rivals and a ninety-second lap. Each lap contains fourteen braking zones where a meaningful error can occur. A race lasts three laps, giving forty-two error opportunities per rival. The signed gap g is measured in seconds. Positive g means the rival is ahead of the player. Negative g means the rival is behind the player. Gap is sampled at sector boundaries, not continuously every frame.\n\nThe core rule converts gap into error probability p at the next braking zone. The formula is p equals the clamped value of p0 plus k multiplied by g. Here p0 is the baseline error probability for the difficulty setting. The coefficient k states how strongly position changes consistency. Clamping applies a floor and a cap for each difficulty. Standard difficulty uses p0 of 0.05 and k of 0.010 per second. Its floor is 0.015 and its cap is 0.14. Thus a rival at the player's pace still makes occasional mistakes.\n\nThree error families carry different probabilities and time costs. Late or early braking represents fifty percent of realised errors. Its mean cost is 0.60 seconds, including the compromised corner exit. A wide line or missed apex represents thirty-five percent of errors. Its mean cost is 0.90 seconds, because the rival travels farther and accelerates later. Slow recovery represents fifteen percent of errors. Its mean cost is 1.55 seconds, covering wheelspin, hesitation or a cautious rejoin. The weighted mean is 0.85 seconds per error after rounding.\n\nExpected errors per lap equal fourteen multiplied by p. Expected time loss equals expected errors multiplied by 0.85 seconds. The probability of at least one error equals one minus one minus p, raised to fourteen. These three measures answer different design questions. Expected loss estimates compression strength across a lap. Error count estimates how foolish a rival may appear. At-least-one probability estimates how often the player witnesses fallibility. A system can look acceptable on average yet fail visually. All three measures therefore need caps and playtest review.\n\nSeveral guardrails prevent probability from becoming caricature. A rival may suffer at most one induced error in any twenty-second window. A rival may suffer at most two induced errors per lap. No induced error occurs in the final sector of the final lap. Errors also require a visible cause, such as a brake marker offset. The offset ranges from four to eight metres at typical approach speeds. Apex displacement ranges from 1.2 to 2.5 metres. Throttle delay during recovery ranges from 0.25 to 0.45 seconds.\n\nPersonality modifies the error mix without changing the expected cost very much. An aggressive rival brakes late more often and recovers quickly. A cautious rival brakes early, runs wide less dramatically and hesitates before accelerating. A rookie makes more line errors, while a veteran makes fewer but costlier pressure errors. Each personality keeps the same difficulty-level p0 unless the event states otherwise. This separation matters for fairness. Identity should change how failure looks, not secretly change how much help the player receives. Telemetry can verify that promise across a season.\n\nThe analysis compares gaps from minus six to plus ten seconds. It also compares novice, standard, expert and simulation difficulty settings. Anti-exploit analysis asks whether deliberate slowing could manufacture rival mistakes. Believability analysis asks whether error frequency remains plausible for each class. Disclosure analysis asks what the player is told before and after the race. Proposed playtests then measure detection, fairness, enjoyment and rematch intention. No invented participant results are claimed in this article. Numerical results below are consequences of the stated model, ready for empirical testing.\n\nSampling rules matter as much as the headline formula. Gap is read at the end of each sector and then held for the next sector. This prevents a rival from becoming error-prone halfway through a corner. It also prevents rapid oscillation when cars run side by side. If the absolute gap is below 0.8 seconds, baseline probability applies unchanged. Close combat already creates pressure, traffic and defensive compromises. Adding induced errors there would feel like interference in a duel. Dynamic difficulty should support the contest, not referee every wheel-to-wheel moment [2].\n\nRandom draws use a seeded stream per rival and per event. Seeds make bugs reproducible in quality assurance without making races identical for players. Each braking zone receives one draw, compared against the current probability. A successful draw selects an error family from the personality mix. Severity then scales the mean cost by a factor between 0.7 and 1.3. That range avoids identical one-second losses at every incident. Telemetry records gap, probability, draw, family, corner and realised loss. Designers can therefore audit both intended and observed behaviour.\n\nCalibration proceeds in three passes before any player testing. First, simulation runs ten thousand laps at fixed gaps for each difficulty. Observed error rates must sit within two percentage points of the formula. Second, designers watch replays for repetition, staging and recovery quality. Third, telemetry checks sector variance, corner concentration and cooldown compliance. Only then should human playtests compare fairness and believability. This order prevents subjective impressions from masking arithmetic errors. It also follows the evaluation discipline expected in adaptive difficulty research [8]."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The standard setting produces a measured, partial compression effect. At zero gap, p is 0.05 per braking zone. The rival makes 0.70 expected errors per lap and loses 0.60 seconds. At a three-second lead, p rises to 0.08. Expected errors rise to 1.12 per lap, with 0.95 seconds lost. At a six-second lead, p reaches 0.11. Expected errors reach 1.54 per lap, with 1.31 seconds lost. The leader therefore gives back an extra 0.71 seconds per lap, relative to baseline.\n\nThat extra 0.71 seconds is meaningful without being decisive. Over three laps at a constant six-second gap, it totals 2.14 seconds. The player must still find the remaining time through pace, traffic or strategy. This restraint protects the meaning of a strong opening stint. It also avoids the insulting spectacle of a leader collapsing on schedule. Adaptive rubber-banding research seeks better experience through more responsive systems [1]. Responsiveness, however, should not be confused with total gap erasure. A believable system nudges the contest back toward contact. It does not guarantee a photo finish.\n\nThe trailing side is equally important and more delicate. At three seconds behind, p falls to 0.02 per zone. Expected errors fall to 0.28 per lap, with 0.24 seconds lost. At six seconds behind, the floor sets p to 0.015. Expected errors are 0.21 per lap, with 0.18 seconds lost. The rival gains only by avoiding mistakes, never by exceeding the car. Relative to baseline, that consistency is worth 0.42 seconds per lap. A player who builds a lead still keeps most of it.\n\nWitness probability explains why the system can feel alive. At zero gap, the chance of at least one error in a lap is 51.2 percent. At a six-second lead, that chance rises to 80.4 percent. At six seconds behind, it falls to 19.1 percent. Players therefore see leaders falter often enough to sustain hope. They also see trailing rivals drive cleanly without impossible speed. The contrast is legible in replays and sector traces. Dynamic adjustment should preserve the core experience rather than disrupt it [2]. Visible fallibility does that better than invisible pace changes.\n\nCaps prevent extreme gaps from producing slapstick. At ten seconds ahead, the uncapped formula would give p of 0.15. The standard cap holds p at 0.14 per zone. Expected errors are 1.96 per lap, with 1.67 seconds lost. The cooldown and two-error lap limit further restrain realised behaviour. A runaway leader may still escape, especially on a short race. That outcome is acceptable and sometimes necessary. If every lead collapses, qualifying and early laps lose meaning. Designers who need stronger compression should lengthen races or improve matchmaking.\n\nDifficulty settings change both baseline fallibility and gap sensitivity. Novice uses p0 of 0.09, k of 0.014, a floor of 0.03 and a cap of 0.18. At six seconds ahead, novice p reaches 0.174. That means 2.44 expected errors and 2.07 seconds lost per lap. Expert uses p0 of 0.03, k of 0.006, a floor of 0.01 and a cap of 0.08. At six seconds ahead, expert p is only 0.066. That means 0.92 expected errors and 0.79 seconds lost.\n\nSimulation difficulty makes adaptation faint and optional. It uses p0 of 0.02, k of 0.003, a floor of 0.008 and a cap of 0.05. At six seconds ahead, p is 0.038, giving 0.53 expected errors per lap. Expected loss is 0.45 seconds, only 0.21 seconds above its baseline. Many simulation players may still prefer the effect switched off. That preference should be honoured without penalty or locked content. Player modelling can recommend a setting, but the player should confirm it [6]. Autonomy is part of believable sport.\n\nError presentation determines whether the mathematics feels human. A braking error should begin before the corner, with a visibly late lift or lock-up. The car should run deep, compromise rotation and delay full throttle. A line error should miss the apex and use extra road on exit. A recovery error should show wheelspin, a correction or cautious rejoin. Sound, tyre marks and commentary can reinforce the cause. Commentary must not announce that the system helped the player. It should describe pressure, traffic, tyres or judgement, as broadcasters would.\n\nRepetition is the fastest route to disbelief. The same rival must not run wide at the same hairpin every lap. Error location should be weighted by corner difficulty and recent history. A rival who just erred at one corner becomes temporarily careful there. Different rivals receive independent random draws and personality mixes. Believability assessment must consider this whole behavioural pattern [7]. Average error rate alone cannot capture credibility. Replay review should check spacing, variety, recovery and response to nearby cars. A plausible distribution can still fail through poor staging.\n\nAnti-exploit design is essential because players optimise any visible rule. Suppose a player deliberately surrenders three seconds to enlarge a rival lead. Moving that rival from zero to plus three raises expected loss by 0.36 seconds per lap. Across three laps, the induced benefit is only 1.07 seconds. The player spent 3.00 seconds to gain 1.07 seconds, losing 1.93 seconds overall. Sandbagging therefore cannot pay under the standard parameters. The same check should be automated for every difficulty and track. Any profitable exploit requires lower sensitivity or a longer sampling delay.\n\nTraffic and multi-rival effects need special care. Only rivals within eight seconds of the player receive gap adjustment. Rivals farther away use baseline p0 for their difficulty and personality. This prevents the whole field from synchronising its mistakes around the player. It also preserves battles elsewhere on the circuit. When two adjusted rivals fight each other, each uses gap to the player only. Their relative battle remains emergent rather than scripted. Circuit-adaptive work shows that balancing can target gaps without only scaling capability [3]. Here, locality protects the wider race story.\n\nDisclosure should be plain, brief and available before commitment. A menu line can say that rival consistency changes with position. A detail panel can show baseline, sensitivity, floor and cap by difficulty. Post-race telemetry can list rival errors without labelling them as assistance. Ranked or record modes should disable the system or separate their leaderboards. Personalisation research shows that difficulty changes can alter behaviour and spending [10]. That power demands consent, especially where purchases or rewards are involved. Hidden adaptation for monetisation would betray the trust this design tries to build.\n\nPlaytesting should compare three conditions on identical tracks and fields. Condition A uses fixed baseline error rates with no gap adjustment. Condition B uses hidden speed scaling matched for average compression. Condition C uses mistake-rate adjustment with the parameters above. Measures should include finishing gap, overtakes, perceived fairness and believability. Players should also guess which system was active and explain their evidence. A target is detection below forty percent in condition C. Another target is fairness at least 0.5 points higher on a seven-point scale.\n\nTelemetry targets can guard against both weakness and caricature. At standard difficulty, leaders six seconds ahead should average near 1.54 errors per lap. Their realised loss should average near 1.31 seconds per lap. No rival should exceed two induced errors in a lap. No more than twenty-five percent of errors should share one corner. Sector-time variance should rise through discrete events, not smooth pace drift. These checks follow the spirit of adaptive difficulty evaluation [8][9]. They also give designers exact failure signals instead of vague impressions.\n\nSeveral limitations remain. The model assumes braking zones are independent, although real errors affect tyre state and confidence. It treats mean error cost as stable across weather, damage and traffic. It does not model defensive driving, pit strategy or safety-car periods. Oval racing has fewer braking zones, so line and recovery errors need larger roles. Rally racing has no direct rival visibility, making disclosure and timing presentation different. These limits argue for track-specific calibration, not abandonment. The framework separates the control variable from presentation, so each discipline can tune both.\n\nThe strongest objection is that any position-dependent error rate is still artificial. That objection is correct, and the design should not pretend otherwise. All single-player difficulty systems make choices about challenge and drama. The relevant question is whether the artificiality respects the fiction and the player. Mistakes respect vehicle limits, create readable events and preserve earned advantage. Disclosure respects autonomy, while caps respect mastery. Through several design lenses, that combination is defensible [11]. It offers closeness without asking the player to believe in magic speed.\n\nWeather can enrich the model without breaking its logic. Rain raises baseline error probability for every driver, including the player. The gap coefficient should nevertheless shrink in heavy rain. Otherwise leaders would slide constantly and the event would become a lottery. A wet-weather multiplier of 1.4 on p0 and 0.7 on k is a reasonable starting point. Standard p0 becomes 0.07, while sensitivity falls to 0.007 per second. At six seconds ahead, p is 0.112, almost unchanged from the dry value. Conditions feel harder overall, but adaptation does not become stronger.\n\nTyre wear offers another believable channel for late-race fallibility. As tyres age, braking distances grow and traction becomes less forgiving. The model can raise p0 gradually after a stated wear threshold. It must apply the same physical logic to the player's car. Rival errors then arise from a shared simulation rather than a private penalty. Pit strategy also gains meaning, because fresh tyres restore consistency. A leader who stays out too long may genuinely crack. That story is sporting, strategic and easy for commentary to explain.\n\nDefensive driving should interact carefully with induced errors. A rival protecting the inside line already accepts a slower corner exit. The system should not add a braking mistake on top of that compromise. Instead, defensive laps can convert some error probability into line compromise. The time loss remains similar, but the visual cause becomes tactical. Players then learn to force rivals into defensive lines repeatedly. This rewards racecraft rather than waiting for random gifts. It also makes pressure an active skill, which is exactly what close racing should teach.\n\nChampionship context can justify small, declared variations in sensitivity. A title rival under pressure in the final round may carry a slightly higher k. A rookie in a support race may carry a higher baseline but lower sensitivity. Such traits must appear in driver profiles before the event. Secret narrative manipulation would undermine the disclosure principle. Declared traits, by contrast, become part of scouting and preparation. Players can choose tyres, strategy and aggression around known rival tendencies. The fiction grows richer because the numbers have names and histories.\n\nAccessibility benefits deserve explicit attention. Some players need stronger compression because reaction speed, vision or input devices limit pace. Mistake-rate settings can provide that help without slowing every rival unnaturally. A generous assist preset might use novice parameters on any difficulty. It should not reduce rewards, block achievements or mark saves as lesser. Other players may need the opposite, with adaptation disabled for predictable practice. Both choices respect different relationships with challenge. Good accessibility expands the audience without hiding the terms of play.\n\nLive-service tuning must be conservative and versioned. Changing k between seasons alters records, rival behaviour and player expectations. Patch notes should state old and new values in plain language. Leaderboards should carry the adaptation version used for each result. A/B tests should never secretly assign different fairness rules in ranked play. Personalised difficulty can influence retention, which makes restraint especially important [10]. The goal is a trusted sporting format, not maximum session length. Trust compounds slowly and disappears quickly when players discover undisclosed manipulation.\n\nA final tuning rule protects the emotional arc of a race. Early laps should establish pace differences honestly, with sensitivity rising only after the opening sector. Middle laps can carry the full effect, when contact creates strategy and traffic. Late laps should taper sensitivity so results settle through driving. A taper factor of 0.7 on the final lap is a sensible starting point. The final sector exclusion then guards the run to the flag. Drama remains possible, but it must come from the competitors. That restraint gives victories and defeats a cleaner aftertaste."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Mistake-rate rubber-banding offers believable racing rivals without hidden speed scaling. The objective was to replace secret vehicle performance changes with visible driver fallibility. The method linked signed gap to braking-zone error probability through baseline, sensitivity, floors and caps. Braking, line and recovery errors each carried a stated time cost. That structure makes the system tunable, explainable and open to telemetry checks. It also preserves the central sporting promise. Cars keep their performance, while drivers remain capable of cracking under pressure.\n\nThe quantitative result is partial compression rather than guaranteed closeness. At standard difficulty, a rival six seconds ahead loses 1.31 seconds per lap through mistakes. A rival six seconds behind loses only 0.18 seconds per lap. The difference keeps hope alive while protecting an earned lead. Sandbagging loses time, cooldowns prevent caricature, and the final sector stays clean. Difficulty settings scale the effect from generous novice help to faint simulation pressure. An off switch remains essential for purists and record modes.\n\nBelievability depends on staging as much as arithmetic. Errors need visible causes, varied corners, plausible recoveries and occasional clean laps. Repetition, synchronised field-wide mistakes or commentary about assistance would expose the mechanism. Disclosure should therefore be honest but diegetic in presentation. Menus explain the rule, while races show braking offsets, wide lines and slow recoveries. Players can then judge the contest with full knowledge. Trust becomes a feature of the difficulty system, not a casualty of it.\n\nFuture work should test the model with players across arcade and simulation audiences. Studies should compare fixed errors, hidden speed scaling and mistake-rate adjustment directly. Fairness, believability, detection, enjoyment and rematch intention all matter. Track-specific calibration should examine weather, traffic, tyre wear and defensive pressure. Personality research could refine how aggressive, cautious and rookie rivals fail. The contribution is a new framework for compression through fallibility. Its success should be judged by close races that players still believe.\n\nThe design also gives smaller teams a practical tuning language. Baseline, sensitivity, floor and cap can be discussed in one meeting and tested in one build. Designers do not need a black-box model to explain why a race changed. Artists and animators know which failures must read clearly at speed. Audio designers know which cues should accompany lock-ups and wheelspin. Quality assurance can reproduce incidents from seeds and telemetry. That shared language may be as valuable as the compression itself. It aligns craft disciplines around visible driver behaviour.\n\nNo system can make every race close and every result feel earned. Sometimes a player is simply faster, and the field should fall behind. Sometimes a rival is superb, and defeat should stand. Mistake-rate rubber-banding respects those outcomes by limiting its own power. It helps mismatched contests remain connected without confiscating achievement. It also gives trailing rivals consistency rather than impossible speed. Those two restraints define the proposal. Adaptation serves the race, but it never becomes the race.\n\nRacing is compelling because small judgements have visible consequences. A brake marker missed by metres can decide a podium. A calm recovery can save a championship. Building adaptation from those moments honours the sport's own drama. Hidden speed scaling borrows closeness from the player's trust. Mistake modelling earns closeness through pressure, fallibility and readable cause. With disclosure, caps and player choice, that bargain is fair. The finish can be close, and the player can still believe it.\n\nDesigners adopting this framework should begin with the standard parameters and resist stronger settings. The temptation to guarantee close finishes is understandable, especially in trailers and demonstrations. Real players, however, live with the system across hundreds of races. They learn its rhythms, test its edges and share their findings. A modest, disclosed and well-staged effect survives that scrutiny. A powerful hidden effect becomes the story instead of the racing. The numbers in this article deliberately leave room for skill, luck and personality. That room is where believable rivals live, and where players decide to race again."
+    }
+  ],
+  "slug": "ai-mistake-rate-rubber-banding-believability-racing-design",
+  "tables": [
+    {
+      "caption": "Standard difficulty: signed gap, error probability, expected errors, expected loss and witness probability per lap",
+      "rows": [
+        [
+          "Signed gap g (s)",
+          "Error probability p",
+          "Expected errors/lap",
+          "Expected loss (s/lap)",
+          "At least one error"
+        ],
+        [
+          "-6 (rival behind)",
+          0.015,
+          0.21,
+          0.18,
+          "19.1%"
+        ],
+        [
+          "-3",
+          0.02,
+          0.28,
+          0.24,
+          "24.6%"
+        ],
+        [
+          "0",
+          0.05,
+          0.7,
+          0.6,
+          "51.2%"
+        ],
+        [
+          "+3",
+          0.08,
+          1.12,
+          0.95,
+          "68.9%"
+        ],
+        [
+          "+6 (rival ahead)",
+          0.11,
+          1.54,
+          1.31,
+          "80.4%"
+        ],
+        [
+          "+10 (capped)",
+          0.14,
+          1.96,
+          1.67,
+          "87.9%"
+        ]
+      ],
+      "source": "Author's illustrative scenario model; parameters stated in the Method section."
+    },
+    {
+      "caption": "Difficulty settings: baseline, sensitivity, floor, cap and behaviour at a six-second rival lead",
+      "rows": [
+        [
+          "Difficulty",
+          "p0",
+          "k per second",
+          "Floor",
+          "Cap",
+          "p at g = +6",
+          "Errors/lap",
+          "Loss (s/lap)"
+        ],
+        [
+          "Novice",
+          0.09,
+          0.014,
+          0.03,
+          0.18,
+          0.174,
+          2.44,
+          2.07
+        ],
+        [
+          "Standard",
+          0.05,
+          0.01,
+          0.015,
+          0.14,
+          0.11,
+          1.54,
+          1.31
+        ],
+        [
+          "Expert",
+          0.03,
+          0.006,
+          0.01,
+          0.08,
+          0.066,
+          0.92,
+          0.79
+        ],
+        [
+          "Simulation",
+          0.02,
+          0.003,
+          0.008,
+          0.05,
+          0.038,
+          0.53,
+          0.45
+        ]
+      ],
+      "source": "Author's illustrative scenario model; parameters stated in the Method section."
+    },
+    {
+      "caption": "Error families: share, visible cause, presentation range and mean time cost",
+      "rows": [
+        [
+          "Error family",
+          "Share of errors",
+          "Visible cause",
+          "Presentation range",
+          "Mean cost (s)"
+        ],
+        [
+          "Late or early braking",
+          "50%",
+          "Brake marker offset, lock-up or early lift",
+          "4-8 m offset",
+          0.6
+        ],
+        [
+          "Wide line or missed apex",
+          "35%",
+          "Apex displacement and extra road on exit",
+          "1.2-2.5 m displacement",
+          0.9
+        ],
+        [
+          "Slow recovery",
+          "15%",
+          "Wheelspin, correction or cautious rejoin",
+          "0.25-0.45 s throttle delay",
+          1.55
+        ]
+      ],
+      "source": "Author's illustrative scenario model; weighted mean cost 0.85 seconds per error."
+    }
+  ],
+  "title": "Mistake-rate rubber-banding for believable racing rivals: replacing hidden speed scaling with braking, line and recovery errors"
+}

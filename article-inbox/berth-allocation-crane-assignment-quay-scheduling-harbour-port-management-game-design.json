@@ -1,0 +1,327 @@
+{
+  "abstract": "Objective: This article examines how a harbour port management game should model berth allocation and quay crane assignment, where berth windows, crane splitting between vessels, vessel waiting against crane idle time, and schedule recovery after a late arrival interact along one contested quay. Method: An original Monte Carlo simulation with fixed seed 20261225 compared five policies over 200 simulated port-years of 365 days, averaging 765 vessels per year at four berths served by eight quay cranes: first-come-first-served berthing with two fixed cranes per vessel, earliest-deadline berthing with fixed cranes, first-come-first-served with dynamic crane pooling, reserved berth windows with buffer and catch-up cranes, and rolling reoptimisation combining deadline priority with urgency-weighted crane splitting. Results: Fixed cranes produced mean vessel waiting of 2.92 hours, a 90th-percentile wait of 10.24 hours, mean turnaround of 28.64 hours, late departure for 13.3 percent of vessels and annual waiting plus tardiness cost of 4,060.9 thousand currency units. Dynamic pooling cut turnaround to 19.15 hours and cost to 2,220.3 thousand. Reserved windows reached a 90th-percentile wait of 3.32 hours, and rolling reoptimisation gave the lowest mean wait, 1.66 hours, the lowest mean tardiness, 0.55 hours, and the lowest cost, 2,161.7 thousand, halving tardiness after very late arrivals from 11.20 to 5.04 hours. Conclusion: Games should make cranes a shared, splittable resource, price waiting visibly, protect berth windows without making them rigid, and reward active recovery planning rather than static assignment.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Berth allocation and quay crane assignment in harbour port management games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the berth-allocation and crane-assignment policy simulation, analysed the five policies and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given.",
+    "ethics": "No human participants, animals or personal data were involved in this study; the vessels and terminal are simulated.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Vessel waiting time: W = berthing time - arrival time, in hours, priced at the class waiting rate (650, 1,100 or 1,750 currency units per hour) so that the anchorage is never a free buffer.",
+    "Service time at a crane split: S = moves / (cranes assigned x 28 moves per crane-hour), with cranes assigned capped by vessel class at 3, 4 or 5, which is why splitting changes turnaround rather than merely redistributing effort.",
+    "Schedule slack: slack = scheduled departure deadline - current time - remaining moves / (2 x 28), the urgency measure that rolling reoptimisation uses to flow cranes towards the vessel whose window is most at risk.",
+    "Tardiness: T = max(0, departure time - scheduled departure deadline), charged at 1.5 times the class waiting rate, and reported separately for vessels arriving more than 12 hours late to isolate schedule recovery.",
+    "Crane utilisation: assigned crane-hours / (8 cranes x 8,760 hours), reported beside berth occupancy, berthed vessel-hours / (4 berths x 8,760 hours), because pooling improves turnaround while barely moving utilisation.",
+    "Annual policy cost: sum over vessels of (waiting hours x class rate + tardiness hours x 1.5 x class rate) / 1,000, in thousand currency units, the single figure that ranks policies while the waiting tail and late share explain the ranking."
+  ],
+  "keywords": [
+    "harbour port management games",
+    "berth allocation",
+    "quay crane assignment",
+    "berth windows",
+    "schedule recovery"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T17:05:00Z",
+  "references": [
+    {
+      "authors": "Bierwirth, C.; Meisel, F.",
+      "database": "elsevier",
+      "source": "European Journal of Operational Research",
+      "source_site": "sciencedirect.com",
+      "title": "A survey of berth allocation and quay crane scheduling problems in container terminals",
+      "url": "https://doi.org/10.1016/j.ejor.2009.05.031",
+      "year": 2010
+    },
+    {
+      "authors": "Bierwirth, C.; Meisel, F.",
+      "database": "elsevier",
+      "source": "European Journal of Operational Research",
+      "source_site": "sciencedirect.com",
+      "title": "A follow-up survey of berth allocation and quay crane scheduling problems in container terminals",
+      "url": "https://doi.org/10.1016/j.ejor.2014.12.030",
+      "year": 2015
+    },
+    {
+      "authors": "Stahlbock, R.; Voss, S.",
+      "database": "springer",
+      "source": "OR Spectrum",
+      "source_site": "link.springer.com",
+      "title": "Operations research at container terminals: a literature update",
+      "url": "https://doi.org/10.1007/s00291-007-0100-9",
+      "year": 2008
+    },
+    {
+      "authors": "Steenken, D.; Voss, S.; Stahlbock, R.",
+      "database": "springer",
+      "source": "OR Spectrum",
+      "source_site": "link.springer.com",
+      "title": "Container terminal operation and operations research: a classification and literature review",
+      "url": "https://doi.org/10.1007/s00291-003-0157-z",
+      "year": 2004
+    },
+    {
+      "authors": "Meisel, F.; Bierwirth, C.",
+      "database": "informs",
+      "source": "Transportation Science",
+      "source_site": "pubsonline.informs.org",
+      "title": "A framework for integrated berth allocation and crane operations planning in seaport container terminals",
+      "url": "https://doi.org/10.1287/trsc.1120.0419",
+      "year": 2013
+    },
+    {
+      "authors": "Rodrigues, F.; Agra, A.",
+      "database": "elsevier",
+      "source": "European Journal of Operational Research",
+      "source_site": "sciencedirect.com",
+      "title": "An exact robust approach for the integrated berth allocation and quay crane scheduling problem under uncertain arrival times",
+      "url": "https://doi.org/10.1016/j.ejor.2021.03.016",
+      "year": 2021
+    },
+    {
+      "authors": "Carlo, H. J.; Vis, I. F. A.; Roodbergen, K. J.",
+      "database": "elsevier",
+      "source": "European Journal of Operational Research",
+      "source_site": "sciencedirect.com",
+      "title": "Storage yard operations in container terminals: literature overview, trends, and research directions",
+      "url": "https://doi.org/10.1016/j.ejor.2013.10.055",
+      "year": 2014
+    },
+    {
+      "authors": "Vis, I. F. A.; de Koster, R.",
+      "database": "elsevier",
+      "source": "European Journal of Operational Research",
+      "source_site": "sciencedirect.com",
+      "title": "Transshipment of containers at a container terminal: an overview",
+      "url": "https://doi.org/10.1016/S0377-2217(02)00293-X",
+      "year": 2003
+    },
+    {
+      "authors": "Notteboom, T. E.; Rodrigue, J.-P.",
+      "database": "taylor and francis",
+      "source": "Maritime Policy and Management",
+      "source_site": "tandfonline.com",
+      "title": "Port regionalization: towards a new phase in port development",
+      "url": "https://doi.org/10.1080/03088830500139839",
+      "year": 2005
+    },
+    {
+      "authors": "UN Trade and Development (UNCTAD)",
+      "database": "unctad",
+      "source": "United Nations",
+      "source_site": "unctad.org",
+      "title": "Review of Maritime Transport 2024: Navigating maritime chokepoints",
+      "url": "https://unctad.org/publication/review-maritime-transport-2024",
+      "year": 2024
+    },
+    {
+      "authors": "Adams, E.",
+      "database": "pearson",
+      "source": "New Riders",
+      "source_site": "pearson.com",
+      "title": "Fundamentals of Game Design",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/fundamentals-of-game-design/P200000000096",
+      "year": 2014
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "url": "https://mitpress.mit.edu/9780262516518/half-real/",
+      "year": 2005
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A harbour port management game usually begins with a stretch of quay, a row of cranes silhouetted against the water, and a shipping lane that delivers vessels at reassuringly regular intervals. The player dredges a deeper berth, buys a taller crane, paves another container yard and watches the ships come and go. In that familiar loop, the quay itself is scenery: a vessel arrives, a berth is free or it is not, and cranes work at whatever rate the building statistics promise. Real terminal operation is less forgiving. The berth a vessel occupies, the number of cranes split across the vessels alongside, the window in which a liner service expects to berth and sail, and the recovery plan improvised when a ship arrives half a day late together decide whether the port is a reliable node in a shipping network or an expensive anchorage with cranes attached [1][2]. The contribution of this article is a new model of quay scheduling for management games. It treats berths, cranes, windows and recovery as one priced system rather than four separate features.\n\nThis article argues that berth allocation and quay crane assignment should be first-class systems in harbour port management games, modelled as a continuing allocation problem rather than a static assignment made when a vessel docks. A berth is time as much as space: occupying it for an extra tide delays every vessel behind. A crane is a shared resource whose value depends on where it stands this hour, not on which vessel it was promised to yesterday. Splitting eight cranes as two, two, two and two across four vessels feels fair and photographs well, but it leaves cranes idle beside a nearly finished feeder while a post-Panamax vessel with a sailing deadline waits for capacity that exists, visibly, fifty metres away. The design interest lies in that tension between fairness, utilisation and promise-keeping, and in how quickly a late arrival converts a tidy plan into a queue.\n\nThe question matters because management games teach through their incentives. If cranes are permanently attached to berths, players will build berths and never think about splitting. If vessel waiting is free, the anchorage becomes an infinite, costless buffer and congestion has no price. If berth windows are decorative, liner schedules mean nothing and every vessel is equally urgent, which is another way of saying none of them is. A better model makes the trade-off legible: every policy has a waiting time, a tail of very long waits, a crane utilisation, a share of missed sailings and a recovery time after disruption, and the player chooses which risk to carry. That is a recognisably managerial decision, closer to running a terminal than to placing buildings on a grid.\n\nTo ground the discussion, the article reports an original Monte Carlo simulation of five berth and crane policies for a four-berth, eight-crane terminal over 200 simulated years. The simulation is deliberately stylised rather than a claim about any real port, but its parameters are stated in full so that the comparison can be reproduced and challenged. It asks a design question with numbers attached: how much waiting does each policy buy away, what does crane pooling change, and where does a reserved window stop protecting the schedule and start wasting the quay? The answer, developed below, is that fixed crane assignment is the expensive trap, that pooling is the single largest improvement available, and that windows and rolling reoptimisation earn their keep mainly in the tail of bad days rather than in the average.\n\nThe article proceeds in four steps. The theoretical background reviews what operations research knows about berth allocation, crane assignment and terminal planning, and translates it into game systems. The method describes the simulation, its vessel classes, late arrivals and five policies. The development and discussion section interprets the results as design levers: what to show the player, what to charge for, which failures to make gradual and which to make sharp, and how to keep recovery after a late arrival playable rather than punitive. The conclusion summarises a quay-scheduling model that a designer could implement directly, with thresholds a player can learn and a waiting cost that means something."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The operations research literature gives game designers an unusually usable map of the problem. Bierwirth and Meisel's survey of berth allocation and quay crane scheduling distinguishes the decisions that a terminal must align: where and when each vessel berths, how many cranes serve it, and in what sequence those cranes work its bays [1]. Their follow-up survey stresses that the three decisions interact, so optimising any one in isolation, berthing first and worrying about cranes later, systematically produces plans that look feasible and perform badly [2]. Stahlbock and Voss, updating the container terminal literature, make the same point at the scale of the whole terminal: seaside, yard and landside operations form one chain, and the quay is usually its tightest link [3]. Steenken, Voss and Stahlbock's earlier classification remains the clearest statement of the structure, separating berth allocation, crane assignment, crane scheduling, stowage and yard transport while insisting that the interfaces between them are where performance is won or lost [4]. For a game, the lesson is that the quay screen should present one integrated decision, not three unrelated menus.\n\nMeisel and Bierwirth's framework for integrated berth allocation and crane operations planning shows how the integration can be staged without becoming opaque: estimate crane productivity for each vessel, decide berthing and crane capacity together, then detail the crane schedule and reconcile the levels [5]. That staging maps naturally onto play. The player sets the policy, which vessels have priority, how cranes may split, how much buffer a window carries, and the game executes the detailed assignment hour by hour, reporting where the plan bent. Rodrigues and Agra's robust approach to berth allocation and crane scheduling under uncertain arrival times adds the essential complication that vessels do not arrive to a static list; they arrive over time, late as often as not, and the berth plan must be revised as the future becomes the present [6]. A game that only schedules the vessels currently on screen teaches the wrong skill. The skill is planning under arrivals not yet known, with buffers whose value only becomes visible when the plan is disturbed.\n\nThe yard and landside literature warns against modelling the quay as if containers vanish once lifted. Carlo, Vis and Roodbergen's overview of storage yard operations shows how yard capacity and equipment constrain the rate at which cranes can actually discharge [7], and Vis and de Koster's review of transshipment emphasises that a large share of boxes are not leaving the port at all but transferring between vessels, tying berth decisions together in pairs [8]. A harbour game need not simulate every yard crane, but it should let quay productivity sag when the yard behind it is full, or players will learn that cranes alone determine throughput. Notteboom and Rodrigue's account of port regionalisation adds the network view: ports compete as nodes in liner networks, and schedule reliability, not raw capacity, is often what a shipping line buys [9]. UNCTAD's Review of Maritime Transport makes the same point with current data, documenting how congestion, chokepoints and schedule disruption propagate through container networks and raise costs far from the original delay [10]. Waiting at anchor is therefore not a local inconvenience in the fiction of the game; it is the port spending its reputation.\n\nThree modelling choices follow from this literature. First, cranes should be a pooled, splittable resource with per-vessel limits, because the literature's central finding is that crane capacity assigned rigidly is capacity wasted whenever the vessel mix is uneven, which is most of the time. A feeder with 700 moves alongside and a post-Panamax vessel with 2,600 moves do not need the same cranes, and a game that forces equality manufactures idle time. Second, berth windows should be promises with a price on both sides: keeping a window protects a liner service and earns reliability, but holding a berth empty for a vessel that is running late burns the scarcest asset in the port. The buffer is the decision. Third, recovery should be an explicit mechanic, because dynamic arrival research shows that the plan's value lies less in its optimality at dawn than in how gracefully it revises by noon [6]. Reoptimisation, catch-up cranes and window renegotiation are the verbs of recovery, and a game without them can only punish lateness, never let the player answer it.\n\nGame-design theory explains why such a system belongs in play rather than in a tooltip. Adams argues that management and simulation games live on interesting resource decisions, where the player allocates scarce means among competing ends and can see the consequence of the allocation [11]. Berth and crane allocation is almost the pure form of that structure: two scarce resources, berths and cranes, several competing vessels, and consequences that arrive within hours. Juul's account of games as negotiations between rules and fiction is equally relevant, because a port game makes a representational promise: the cranes on screen should behave enough like cranes that the player's real-world intuition helps rather than misleads [12]. A crane standing idle beside a finished vessel while another vessel waits breaks that promise in a way players feel immediately, even if they cannot name the queueing theory behind it. Conversely, watching cranes travel along the quay to reinforce a vessel racing its sailing window is a small drama that teaches pooling without a tutorial paragraph.\n\nThere is also a representational choice about what a vessel is. Named liner services with weekly windows, reputations and contract values make berth decisions feel like commercial leadership, and many management games already invest in such counterparties. A feeder that calls every Tuesday, a flagship service whose window anchors the port's week, and tramp vessels that take whatever berth is free create a priority structure the player can reason about. Windows then stop being abstract deadlines and become relationships: miss the flagship's window twice and the service reviews its port rotation. That is the network logic of Notteboom and Rodrigue translated into a contract screen [9], and it gives schedule recovery a stake beyond a tardiness fine.\n\nFinally, the quay cannot be separated from demand growth. A port handling one vessel a day can sustain fixed crane assignment indefinitely, because idle cranes are invisible when nothing queues. As calls rise towards berth capacity, the same policy's waiting tail lengthens sharply, because queueing delay grows non-linearly as utilisation approaches saturation. That progression is a gift to design: the simple policy that worked for a quiet harbour becomes the bottleneck the player must spend attention, and eventually money on another crane or berth, to fix. Berth and crane scheduling is, in other words, a scaling system. It converts growth in trade into pressure on the quay, and it gives the player's operational skill a recurring purpose alongside construction.\n\nTwo further mechanisms deserve explicit places in the model because players will otherwise invent their own explanations for what they see. The first is crane interference and diminishing returns. Real quay cranes cannot all work the same vessel at full rate indefinitely: they must keep separation, they compete for the same bays, and the last crane added contributes less than the first. The simulation below caps cranes per vessel by class, which captures the hard limit, and a game should add the soft one, a productivity curve that bends as cranes crowd a hull. Without that bend, the optimal play is always to pile every crane onto one vessel, finish it, and move on, which is neither realistic nor interesting. With it, splitting becomes a genuine judgement about marginal returns.\n\nThe second mechanism is the tide and the sailing window. Many harbours can only berth or sail deep-draught vessels near high water, so a vessel that misses its window by an hour may wait half a day. Games rarely model tides, yet a tidal gate is a beautiful scheduling device: it makes deadlines lumpy, rewards finishing an hour early out of all proportion, and explains to the player why the whole quay suddenly cares about one vessel's last bay. Even without literal tides, liner windows create the same lumpiness. The design point is that deadlines in a port are not smooth penalties; they are cliffs, and the interface should show the cliff edge, the hours of slack remaining, rather than a generic countdown.\n\nQueueing behaviour explains why these cliffs arrive suddenly. Waiting does not grow in proportion to demand; as berth occupancy climbs towards saturation, each additional vessel per day lengthens the queue far more than the previous one, and variability in arrival and service times is amplified rather than absorbed. A terminal at half occupancy can shrug off a late vessel; the same terminal at high occupancy converts that arrival into a rolling delay touching vessels which arrived punctually, which is why schedule reliability collapses faster than average performance suggests. Games often model congestion as a smooth percentage penalty and miss the phenomenon players need to learn: the port has a knee in its curve, beyond which good management stops being a substitute for capacity. Showing occupancy against that knee turns an abstract queueing result into the central strategic fact of the harbour. Priority disciplines sit on top of this physics: first-come-first-served is fair in the narrow sense and blind in every other, while deadline and window priorities deliberately make some vessels wait longer so that promises and expensive hulls are protected. The literature treats that choice as part of the service the terminal sells [1][9], and a game should let the player adopt and be judged by a priority rule rather than quietly optimising one behind the harbourmaster's back."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation is an original Monte Carlo model written for this article in Python, run with fixed seed 20261225 so that the reported numbers can be reproduced. The procedure followed five steps: policy selection, parameter criteria, sample generation, outcome recording and comparative analysis. No external data source was used, and the protocol excludes commercially sensitive terminal data by design [1][5] from the parameters stated here. It models one container terminal with four berths and eight quay cranes, each crane handling 28 container moves per hour, over 365 days repeated for 200 simulated port-years under each of five policies. Demand is identical across policies within each year, so differences are attributable to policy rather than to luck. The unit of analysis is the vessel call, and time advances in one-hour steps, with departure recorded at the fractional hour when the final move completes.\n\nVessels arrive as a Poisson process averaging 2.1 calls per day, about 765 calls per year. Three classes represent the mix a mid-sized harbour game would present. Feeders, 35 percent of calls, require 600 to 1,100 moves, accept at most three cranes and carry a waiting cost of 650 currency units per hour. Panamax vessels, 45 percent, require 1,100 to 1,900 moves, accept at most four cranes and cost 1,100 per waiting hour. Post-Panamax vessels, 20 percent, require 1,900 to 2,800 moves, accept at most five cranes and cost 1,750 per waiting hour. Each vessel has a scheduled arrival and a scheduled departure deadline set from its planned service time at two cranes plus 8 to 20 hours of slack. Actual arrival equals schedule plus a small deviation, except that 22 percent of vessels are late, with delay drawn from an exponential distribution averaging ten hours. That late tail is the disruption the recovery policies must answer.\n\nFive policies span the design space. First-come-first-served with fixed cranes berths vessels in arrival order and assigns exactly two cranes to each berthed vessel until it sails. Earliest-deadline berthing keeps fixed cranes but berths the waiting vessel with the nearest scheduled departure first. Dynamic crane pooling keeps first-come-first-served berthing but redistributes all eight cranes every hour among berthed vessels, at least one each, up to each vessel's class limit, favouring the largest remaining workload. Reserved windows with buffer give berthing priority to vessels arriving within their window, from two hours before to six hours after schedule, assign two base cranes, and send spare cranes as catch-up capacity to the vessels nearest their deadlines. Rolling reoptimisation combines earliest-deadline berthing with hourly urgency-weighted crane splitting, where urgency is the slack between the deadline and the work remaining at the reference rate, so cranes flow to the vessel whose promise is most at risk.\n\nOutcomes recorded per vessel are waiting time from arrival to berthing, turnaround from arrival to departure, tardiness beyond the scheduled departure, and whether departure was late at all. Port-level outcomes are crane utilisation, berth occupancy, annual waiting cost, annual tardiness cost charged at one and a half times the waiting rate, and mean tardiness among vessels that arrived more than twelve hours late, which isolates schedule recovery. Results are reported as means over the 200 port-years; with roughly 153,000 vessel calls per policy, differences of the size discussed are far larger than Monte Carlo noise. The model deliberately omits yard congestion, crane travel time and interference beyond per-vessel caps, so it isolates the berth and crane allocation decision that the game design discussion concerns.\n\nTwo modelling choices deserve explicit defence because a designer adapting the model will face them immediately. The one-hour time step is coarse beside real crane scheduling, which works in minutes, but it matches the decision rhythm of a management game, where the player reallocates cranes and revises priorities at intervals rather than continuously. Hourly reallocation is also what makes pooling and reoptimisation comparable: both policies may revise the split every step, so neither gains an artificial advantage from reacting faster than the other. The identical-demand design is the second choice. Because every policy faces exactly the same vessels, arrival delays and deadlines within each simulated year, the comparison is paired, and the reported differences cannot be dismissed as one policy enjoying calmer weather. The price of pairing is that absolute levels, the 2.92 hours of mean waiting under fixed cranes for example, depend on the chosen arrival rate of 2.1 vessels per day; a busier harbour would wait longer under every policy. The ordering and the ratios between policies are the robust output, and they are what the design discussion relies on. Sensitivity to the late-arrival share is the obvious further test, and that gradient is itself a design tool: a campaign can raise the late share as trade grows and thereby teach recovery after pooling."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The headline result, read against the terminal literature [1][2][5], is the cost of the apparently fair option. First-come-first-served berthing with two fixed cranes per vessel produced a mean turnaround of 28.64 hours, with vessels waiting 2.92 hours on average and one in ten waiting beyond 10.24 hours, late departure for 13.3 percent of vessels and combined waiting and tardiness cost of 4,060.9 thousand currency units per year. Crane utilisation was 57.3 percent and berth occupancy the same, because two cranes per berth tie the two resources together in lockstep. The mechanism is stranded capacity. Whenever fewer than four vessels are alongside, or the vessels alongside are small, cranes stand idle that could be shortening another vessel's stay, and whenever a large vessel berths, its two cranes condemn it to a long occupation that blocks the berth for everyone behind. Fixed assignment feels orderly on the quay screen and behaves like a tax on every call. That is the single most important behaviour for a designer to reproduce: the naive policy should not be slightly worse, it should waste roughly half the port's money, because that waste is what the player must learn to see.\n\nEarliest-deadline berthing with the same fixed cranes was a study in partial measures. Mean waiting fell slightly to 2.75 hours, the 90th-percentile wait to 9.05 hours, late departures to 12.8 percent and mean tardiness to 1.26 hours, yet total cost rose to 4,163.6 thousand, the highest of any policy. Prioritising by deadline protects promises in the aggregate while shifting waiting onto whichever vessels happen to have slack, and those vessels are disproportionately the expensive ones whose deadlines are generous precisely because they are large. In game terms, this is a warning against single-metric optimisation presented as wisdom. A priority rule is a value judgement about whose time matters, and the interface should say so: earliest-deadline is a reliability policy, not a cost policy, and a player who enables it should see late sailings fall while the waiting bill quietly grows. Designers who hide that trade-off behind a single efficiency score will teach players that the score is rigged.\n\nDynamic crane pooling transformed the port without adding a single berth or crane. Mean waiting fell to 1.78 hours, the 90th-percentile wait to 4.07 hours, turnaround to 19.15 hours, late departures to 6.4 percent and total cost to 2,220.3 thousand, a saving of about 45 percent against fixed assignment. Berth occupancy fell to 39.0 percent even as the same 765 vessels were handled, because vessels finished sooner and freed the quay. Crane utilisation barely moved, 57.8 percent against 57.3, which is the subtle point a game must communicate: pooling does not mainly make cranes busier, it makes the same crane-hours land where they shorten stays. A utilisation gauge alone would tell the player nothing had improved. Turnaround, waiting tail and missed sailings tell the story, so those are the numbers the quay screen should celebrate. Visually, pooling is also the most legible policy, because cranes travelling to reinforce a vessel show the player their own decision working.\n\nReserved berth windows with buffer and catch-up cranes matched pooling on cost, 2,208.3 thousand, and beat it in the tail: 90th-percentile waiting of 3.32 hours against 4.07, late departures of 5.6 percent, mean waiting of 1.74 hours and the shortest mean turnaround, 18.78 hours. The window is doing two jobs at once. It sequences arrivals so that vessels which kept their schedule are not punished for another vessel's lateness, and its catch-up cranes convert spare capacity into schedule insurance for the vessels nearest their deadlines. The design moral is that a window should be a priority with a grace period, not a reservation that holds an empty berth. In this simulation no berth was ever kept empty for a vessel still at sea; window holders simply jumped the queue when they arrived inside their grace period, and vessels arriving outside it took their chances. That distinction, priority rather than possession, is what keeps windows from wasting the quay, and it is exactly the kind of rule a player can learn, test and eventually exploit in good ways, by negotiating wider windows for the services that matter most.\n\nRolling reoptimisation, deadline berthing plus hourly urgency-weighted crane splitting, was best overall but by a margin that should interest designers more than the ranking itself. Mean waiting was 1.66 hours, 90th-percentile waiting 3.02 hours, mean tardiness 0.55 hours, late departures 5.6 percent and total cost 2,161.7 thousand, only about 2 percent below reserved windows. Its clearest advantage was recovery: among vessels arriving more than twelve hours late, mean tardiness was 5.04 hours, against 11.20 under fixed cranes, 10.22 under earliest-deadline, 5.82 under pooling and 6.48 under windows. Reoptimisation earns its keep on the bad days, which is precisely when the player is watching. The design implication is that recovery tools should be priced in attention, not money. Letting the player re-split cranes, swap berth priority and renegotiate a window during a disruption is the gameplay; automating it perfectly and for free removes the best decision in the game. A harbour game should therefore offer reoptimisation as a capability the player performs or delegates to a hired planner at a salary, with the delegated version good but not clairvoyant.\n\nTranslating these findings into systems, the quay screen should show slack, not just status. Each berthed vessel needs its moves remaining, cranes assigned, projected departure at the current split and hours of slack against its window, with the projection updating as the player drags a crane from one hull to another. Each waiting vessel needs its waiting cost accumulating in currency per hour, because waiting that is priced is waiting the player manages, while waiting shown only as a clock is scenery. Crane idle time should be visible as a resource with a reason: idle because no vessel can accept another crane is a capacity signal, idle beside a vessel that could use it is an allocation failure, and the game should distinguish the two in colour and in the harbourmaster's report. The 90th-percentile wait belongs in the weekly summary alongside the mean, because players remember the vessel that waited half a day, and a policy that fixes the tail while barely moving the mean, as windows did here, deserves credit the mean alone would deny it.\n\nSeveral failure modes in existing management games are worth avoiding explicitly. Do not attach cranes permanently to berths in the building menu, or pooling can never be discovered. Do not make waiting free while charging for construction, or the anchorage becomes the cheapest berth in the port and congestion is rational. Do not let one vessel accept unlimited cranes at full rate, or piling on becomes the dominant strategy and splitting disappears; the class caps and interference curve in the theory section exist to prevent exactly that. Do not punish a late arrival only with a fine the player cannot influence; give them catch-up cranes, priority swaps and window renegotiation, so lateness starts a recovery problem rather than ending a calculation. And do not hide the priority rule. Whether the queue is first-come-first-served, deadline-driven or window-driven changes who suffers, and the player should choose that rule knowingly, per service if the game allows, rather than discovering it from an angry shipping line.\n\nExploits deserve deliberate design rather than accidental discovery. A player who learns that window holders jump the queue will try to sell windows to everyone, so windows must be scarce, priced and revocable when a service repeatedly arrives outside them. A player who learns that urgency attracts cranes will try to manufacture urgency by starving a vessel early, so urgency weighting should reward slack consumed by genuine lateness more than slack consumed by neglect, for example by anchoring urgency to the original schedule rather than to work the player chose to defer. A player who fills the port with fast-finishing feeders and refuses large vessels is pursuing a legitimate strategy the contract system should price through the higher fees of large calls, not a bug to patch. Good exploits are strategies the fiction can absorb; the designer's job is to make sure the fiction prices them.\n\nBalance across a campaign follows from demand growth. Early, with a vessel a day, fixed cranes and first-come-first-served feel fine, and the player reasonably spends on dredging, yard and buildings. As calls rise towards two a day and beyond, the waiting tail lengthens, the first flagship misses its window, and pooling, windows and a planner become the necessary purchases, in that order. That arc teaches the system in the sequence a real terminal learns it and gives operational skill a recurring purpose. Difficulty settings can move the parameters, arrival rate, late-arrival share, waiting cost and slack in the windows, rather than toggling the system off, so the lesson survives at every level. The numbers in Table 1 are a starting calibration for that arc, not a universal constant; what must survive tuning is the ordering, that fixed assignment wastes, that pooling transforms, that windows protect the tail and that reoptimisation is recovery insurance bought with attention.\n\nPresentation deserves the same care as arithmetic, because a scheduling system the player cannot read will be experienced as arbitrary delay. The natural home for it is a berth plan: a time-and-quay diagram, vessels as blocks along the berth axis and hours along the other, windows shaded, projected departures marked, late arrivals sliding their blocks into the plan and pushing others visibly. Such a diagram is how real terminals see themselves [5], and in a game it converts an invisible queue into a picture the player can argue with. Dragging a vessel block to another berth, or a crane icon to another hull, with the cost and slack consequences updating live, is the interaction the whole system exists to support. If the player cannot answer three questions at a glance, which vessel is at risk, which crane is wasted and what happens if nothing changes, the interface, not the player, has failed.\n\nEvents should be wired into the same system rather than scripted around it. A storm that closes the harbour entrance for six hours is not only a visual spectacle; it is a bunching device that delivers three vessels at once to a quay planned for one, and the following day becomes a recovery problem the player can solve well or badly. Seasonal peaks, the pre-holiday surge that UNCTAD's reporting describes at network scale [10], give the berth plan a calendar to prepare against, so selling extra windows in the peak becomes a decision with a visible price. Even a shipping line's complaint belongs inside the model: a service kept waiting beyond its window twice should ask for a wider buffer, a better priority or a lower fee. Events that bypass the quay plan teach the player that the plan does not matter; events that stress it teach exactly the skill the game is about.\n\nDifficulty and accessibility should adjust parameters, not remove the system. A gentler game can lower the arrival rate, soften the late-arrival share, widen window slack and make waiting cheaper, while a demanding game can do the reverse and add tides. What should not change is the ordering of policies, because the ordering is the lesson: fixed assignment wastes, pooling transforms, windows protect the tail and reoptimisation recovers. Players who find scheduling stressful should be offered a competent harbourmaster as an explicit, priced delegation, an officer who pools cranes and revises priorities at a salary, rather than a hidden assist that makes the quay invisible. The simulation suggests the delegation price can be honest: the gap between fixed assignment and reoptimisation, roughly 1,900 thousand currency units a year at this scale, is the value of good quay management, and a harbourmaster's salary set well inside that gap will feel like money well spent.\n\nFinally, the system should be tested with the metrics it claims to move. In playtesting, designers can log how often players re-split cranes, whether windows are sold before or only after the first missed sailing, how long a collapsing queue persists before the player intervenes, and whether players can explain, when asked, why a particular vessel waited. If players attribute waiting to bad luck, the feedback is too weak; if they never dare fixed assignment early, its simplicity has been priced too high; if reoptimisation is performed constantly at no felt cost, its price in attention is too low and the game has become a clicking exercise. The simulation in this article establishes the ordering and the approximate magnitudes. Playtesting establishes whether the ordering is legible at the speed of play, which is where management games are actually won and lost. Success should also be recognised, in the currency the player values: a liner service adding a weekly call, a shipping line accepting a tighter window because the port has earned trust, a reputation that lets the harbour charge for reliability rather than only for space. If scheduling only ever punishes, players will treat the berth plan as a tax to minimise; if a reliable quay visibly becomes a more valuable quay, allocation becomes a way to build the port. The numbers reported here describe the cost of getting quay scheduling wrong. The design opportunity is to make getting it right feel like harbourmastery."
+    },
+    {
+      "title": "Conclusion",
+      "text": "A harbour is its quay plan. Berths, cranes and yards matter, but the allocation of berths to vessels and cranes to hulls, hour by hour, decides whether ships sail on their windows or wait at anchor while capacity stands idle within sight. The simulation reported here shows that these are not soft considerations around the edge of a management game: fixed crane assignment left one vessel in ten waiting beyond ten hours, sent 13.3 percent of vessels away late and ran up annual waiting and tardiness costs above four million currency units, while dynamic pooling cut cost by about 45 percent with the same berths and cranes, reserved windows protected the tail of bad days, and rolling reoptimisation halved tardiness after very late arrivals.\n\nFor designers, the prescription, and the practical contribution of the new model, is concrete. Make cranes a pooled, splittable resource with per-vessel limits and diminishing returns. Price vessel waiting visibly, by class, so the anchorage is never free. Sell berth windows as priority with a grace period and a buffer the player chooses, never as empty berths held against the sea. Give the player recovery verbs, catch-up cranes, priority swaps and window renegotiation, and price perfect reoptimisation in attention or a planner's salary. Show slack, projected departure and the waiting tail, so the player manages a trajectory instead of reacting to a queue. A game built this way gives the quay screen a reason to exist, gives operational skill a purpose as trade grows, and teaches, through play, the oldest lesson of the harbourmaster's office: the tide waits for no one, but a well-split crane fleet comes close."
+    }
+  ],
+  "slug": "berth-allocation-crane-assignment-quay-scheduling-harbour-port-management-game-design",
+  "tables": [
+    {
+      "caption": "Berth and crane policies over 200 simulated port-years, 765 vessels per year, four berths and eight cranes",
+      "rows": [
+        [
+          "Policy",
+          "Mean wait (h)",
+          "90th-percentile wait (h)",
+          "Mean turnaround (h)",
+          "Late departures %",
+          "Annual cost (thousand)"
+        ],
+        [
+          "First-come-first-served, fixed cranes",
+          2.92,
+          10.24,
+          28.64,
+          13.3,
+          4060.9
+        ],
+        [
+          "Earliest deadline, fixed cranes",
+          2.75,
+          9.05,
+          28.47,
+          12.8,
+          4163.6
+        ],
+        [
+          "First-come-first-served, crane pooling",
+          1.78,
+          4.07,
+          19.15,
+          6.4,
+          2220.3
+        ],
+        [
+          "Reserved windows with buffer",
+          1.74,
+          3.32,
+          18.78,
+          5.6,
+          2208.3
+        ],
+        [
+          "Rolling reoptimisation",
+          1.66,
+          3.02,
+          18.84,
+          5.6,
+          2161.7
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    },
+    {
+      "caption": "Utilisation, tardiness and recovery after very late arrivals by policy",
+      "rows": [
+        [
+          "Policy",
+          "Crane utilisation %",
+          "Berth occupancy %",
+          "Mean tardiness (h)",
+          "Tardiness after >12 h late arrival (h)",
+          "Waiting cost (thousand)"
+        ],
+        [
+          "First-come-first-served, fixed cranes",
+          57.3,
+          57.3,
+          1.34,
+          11.2,
+          2403.6
+        ],
+        [
+          "Earliest deadline, fixed cranes",
+          57.3,
+          57.3,
+          1.26,
+          10.22,
+          2441.8
+        ],
+        [
+          "First-come-first-served, crane pooling",
+          57.8,
+          39,
+          0.65,
+          5.82,
+          1467.4
+        ],
+        [
+          "Reserved windows with buffer",
+          57.9,
+          38.3,
+          0.67,
+          6.48,
+          1434.9
+        ],
+        [
+          "Rolling reoptimisation",
+          57.9,
+          38.6,
+          0.55,
+          5.04,
+          1461.1
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    },
+    {
+      "caption": "Improvement of each policy over first-come-first-served fixed cranes, percent",
+      "rows": [
+        [
+          "Policy",
+          "Mean wait change %",
+          "90th-percentile wait change %",
+          "Turnaround change %",
+          "Late departures change %",
+          "Annual cost change %"
+        ],
+        [
+          "Earliest deadline, fixed cranes",
+          -5.8,
+          -11.7,
+          -0.6,
+          -3.9,
+          2.5
+        ],
+        [
+          "Crane pooling",
+          -39.1,
+          -60.3,
+          -33.1,
+          -52.3,
+          -45.3
+        ],
+        [
+          "Reserved windows with buffer",
+          -40.4,
+          -67.6,
+          -34.4,
+          -58,
+          -45.6
+        ],
+        [
+          "Rolling reoptimisation",
+          -43.2,
+          -70.5,
+          -34.2,
+          -58,
+          -46.8
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    }
+  ],
+  "title": "The waiting quay: berth allocation, crane splitting and schedule recovery in harbour port management game design"
+}

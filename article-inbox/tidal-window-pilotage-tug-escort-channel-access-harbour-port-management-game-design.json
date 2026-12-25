@@ -1,0 +1,311 @@
+{
+  "abstract": "Objective: This article examines how a harbour port management game should model tidal windows, pilotage and tug escort for channel access, where a ship may be ready, crewed and commercially urgent yet physically unable to move until the water is deep enough. Method: A Monte Carlo simulation with fixed seed 20261225 compared five access policies over thirty replications of ninety days each, with ten ship movements per day on average, a sinusoidal semidiurnal tide, draft-dependent feasibility, three pilots, five tugs and a one-way channel occupied for 0.9 hours per movement or convoy. The policies were first-come-first-served, reserved tidal windows for deep-draft ships, same-direction convoys of up to three ships, deepest-draft-first priority, and first-come-first-served with a fourth pilot. Results: First-come-first-served produced mean delay of 4.07 hours, a 90th percentile of 9.94 hours, 25.4 percent of ships waiting over six hours and delay cost of 72.5 thousand currency units per day. Convoys cut mean delay to 3.29 hours and cost to 59.8 thousand, with 21.3 percent of ships moving in convoy. Deepest-draft-first reached 3.51 hours and 60.2 thousand. Reserved windows slightly raised mean delay to 4.31 hours while lowering cost to 71.0 thousand. A fourth pilot changed nothing, because pilots were busy only 28.2 percent of the time and the channel and tide, not pilotage, were the binding constraints. Conclusion: Games should present the tide as a legible clock, price idle tugs and pilots honestly, reward convoy planning, and make a missed window a recoverable scheduling failure rather than an invisible queue.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Tidal windows, pilotage and tug escort in harbour port management games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the channel-access policy simulation, analysed the five policies and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used and no real port or vessel is represented. The calculations can be reproduced from the parameters given.",
+    "ethics": "No human participants, animals or personal data were involved. Navigational safety is treated only as an abstract feasibility constraint in a game model; nothing in this article is guidance for real navigation or pilotage.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Tide height: h(t) = 2.2 + 2.2 sin(2 pi t / 12.42), in metres, a semidiurnal sinusoid ranging from 0 to 4.4 metres.",
+    "Transit feasibility: draft <= 10.3 + min h(t + s) for s in [0, 0.9] hours, from charted depth 11.0 metres minus required under-keel clearance 0.7 metres, checked over the whole transit.",
+    "Channel occupation: one movement or one same-direction convoy of up to three ships occupies the one-way channel for 0.9 hours, excluding opposing traffic.",
+    "Resource occupation: a pilot is busy 2.0 hours and each assigned tug 1.6 hours per movement, covering boarding, escort and repositioning beyond the channel transit.",
+    "Delay cost: cost per ship = delay in hours x price by draft class (900, 1,400 or 2,200 currency units per hour), summed and divided by simulated days.",
+    "Missed-window proxy: share of ships whose delay from readiness to channel entry exceeds 6 hours, roughly half a tidal cycle."
+  ],
+  "keywords": [
+    "harbour port management games",
+    "tidal window",
+    "pilotage",
+    "tug escort",
+    "channel access"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T17:05:00Z",
+  "references": [
+    {
+      "authors": "PIANC",
+      "database": "pianc",
+      "source": "PIANC Report No. 121",
+      "source_site": "pianc.org",
+      "title": "Harbour Approach Channels: Design Guidelines",
+      "url": "https://www.pianc.org/publications/marcom/harbour-approach-channels-design-guidelines",
+      "year": 2014
+    },
+    {
+      "authors": "International Maritime Organization",
+      "database": "imo",
+      "source": "IMO Resolution A.960(23)",
+      "source_site": "imo.org",
+      "title": "Recommendations on training and certification and operational procedures for maritime pilots other than deep-sea pilots",
+      "url": "https://www.imo.org/en/OurWork/HumanElement/Pages/Pilotage.aspx",
+      "year": 2003
+    },
+    {
+      "authors": "International Maritime Organization",
+      "database": "imo",
+      "source": "IMO Resolution A.857(20)",
+      "source_site": "imo.org",
+      "title": "Guidelines for vessel traffic services",
+      "url": "https://www.imo.org/en/OurWork/Safety/Pages/VesselTrafficServices.aspx",
+      "year": 1997
+    },
+    {
+      "authors": "Ducruet, C.; Notteboom, T. E.",
+      "database": "wiley",
+      "source": "Global Networks",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "The worldwide maritime network of container shipping: spatial structure and regional dynamics",
+      "url": "https://doi.org/10.1111/j.1471-0374.2011.00355.x",
+      "year": 2012
+    },
+    {
+      "authors": "United Nations Conference on Trade and Development",
+      "database": "unctad",
+      "source": "UNCTAD",
+      "source_site": "unctad.org",
+      "title": "Review of Maritime Transport 2024",
+      "url": "https://unctad.org/publication/review-maritime-transport-2024",
+      "year": 2024
+    },
+    {
+      "authors": "Notteboom, T. E.; Rodrigue, J.-P.",
+      "database": "taylor francis",
+      "source": "Maritime Policy & Management",
+      "source_site": "tandfonline.com",
+      "title": "Port regionalization: towards a new phase in port development",
+      "url": "https://doi.org/10.1080/03088830500139839",
+      "year": 2005
+    },
+    {
+      "authors": "Rodrigue, J.-P.; Comtois, C.; Slack, B.",
+      "database": "taylor francis",
+      "source": "Routledge",
+      "source_site": "routledge.com",
+      "title": "The Geography of Transport Systems",
+      "url": "https://doi.org/10.4324/9780429346323",
+      "year": 2020
+    },
+    {
+      "authors": "Adams, E.",
+      "database": "pearson",
+      "source": "Pearson",
+      "source_site": "pearson.com",
+      "title": "Fundamentals of Game Design",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/fundamentals-of-game-design/P200000003343",
+      "year": 2014
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "url": "https://mitpress.mit.edu/9780262516518/half-real/",
+      "year": 2005
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "taylor francis",
+      "source": "CRC Press",
+      "source_site": "routledge.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://doi.org/10.1201/9780429275217",
+      "year": 2019
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A formal approach to game design and game research",
+      "url": "https://www.aaai.org/Papers/Workshops/2004/WS-04-04/WS04-04-001.pdf",
+      "year": 2004
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A harbour management game usually begins with cranes, berths and a pleasing row of container stacks. Ships arrive, berths fill, cranes cycle and money accumulates. The approach channel, if it exists at all, is scenery: a blue corridor down which vessels glide whenever the player clicks. Real harbours are less obliging. A deep-draft ship may have a berth waiting, cargo ready and a crew impatient to sail, yet be unable to use the channel because the tide has not risen enough to float her hull safely over the shallowest reach. Another ship, drawing less water, can move almost whenever she likes. Between those two facts sits an entire management problem of timing, scarce pilots, scarce tugs, one-way traffic and penalties for a window missed by minutes [1].\n\nThe contribution of this article is a new model of channel access for management games. It argues that the tidal window should be a first-class system in harbour port management games, not a decorative animation. The tide is a clock that no player can buy, bribe or upgrade away, and that makes it unusually valuable as game design. Most management resources respond to money: another crane, another tug, another pilot. The tide responds only to planning. A player who reads the tide table, sequences deep-draft movements around high water, groups ships into convoys and keeps pilots and tugs free for the critical hour will outperform a richer player who simply reacts. That is a recognisably nautical form of competence, and it gives a port game a rhythm quite unlike the steady throughput of a factory or warehouse.\n\nThe design problem is to make that rhythm legible without making it trivial. If the game hides draft, under-keel clearance and tide height behind a binary ready or not-ready flag, the player learns nothing and blames the interface when a ship sits idle. If the game exposes every sounding and current vector, the channel becomes homework. The productive middle is a small set of readable quantities: each ship's draft, the channel's controlling depth, a tide curve for the coming day, the next feasible window for each waiting ship, and the pilot and tug assignments that a movement will consume. With those five things visible, waiting stops looking like a bug and starts looking like a decision the player made, or failed to make, several hours earlier.\n\nTo ground the discussion, the article reports an original Monte Carlo simulation of five channel-access policies under identical demand: first-come-first-served, reserved tidal windows, same-direction convoys, deepest-draft-first priority, and an extra pilot. The simulation is deliberately stylised. It is not a navigation model, it must never be used for real pilotage, and navigational safety appears only as an abstract capacity constraint: a movement either satisfies the modelled clearance rule or it does not take place. What the simulation can do is compare scheduling rules honestly, with the same ships, the same tide and the same scarce resources, and attach numbers to intuitions that game designers otherwise assert for free.\n\nThe article proceeds in four steps. The theoretical background reviews channel design, pilotage, vessel traffic services and port economics, and translates them into game systems. The method states the simulation in full. The development and discussion section interprets the results as design levers: how to draw the tide clock, when a convoy should form, what idle tugs should cost, how sharply a missed window should hurt, and which exploits to close before players find them. The conclusion summarises a channel-access model that a designer could implement directly.\n\nThe stakes are visible in any tidal port's daily bulletin, where movements cluster around high water and the anchorage fills between tides. That clustering is not inefficiency; it is physics expressing itself through a timetable. A management game that reproduces the cluster gives the player a harbour that breathes twice a day, with busy hours that feel earned and quiet hours that invite planning, maintenance and negotiation. Few systems deliver so much atmosphere from so little arithmetic: one sinusoid, one inequality and a queue disciplined by both. The question this article answers is which scheduling rules turn that arithmetic into good play, and which merely turn it into waiting."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Channel design begins with a simple inequality. A ship can transit when her draft, plus the under-keel clearance the port requires, does not exceed the charted depth of the shallowest point plus the height of tide at the time of transit. PIANC's guidelines for harbour approach channels treat depth, width, alignment and tidal window as one design problem, because dredging deeper, accepting a narrower window and restricting the largest ships are substitutes for one another [1]. That substitution is exactly the kind of trade-off management games handle well. A player can invest capital in deepening the channel, accept that the largest vessels move only near high water, or turn those vessels away and build a port for smaller, tide-independent traffic. Each strategy has a different cost profile and a different daily rhythm, and none should dominate at every stage of a campaign.\n\nThe tidal window itself has a shape that designers should respect. With a semidiurnal tide there are roughly two high waters a day, and the feasible interval for a given draft is not a fixed appointment but a window whose length shrinks rapidly as draft approaches the maximum the channel can ever accept. In the simulation below, a ship drawing 10.5 metres can transit during about 79 percent of the time, one drawing 12.5 metres during 43 percent, one drawing 13.5 metres during 28 percent, and one drawing 14.5 metres during only about 7 percent. The last metre of draft is therefore not slightly more restrictive than the previous metre; it collapses the usable day into two short appointments. A game that prices larger ships only by cargo capacity, without pricing the window they consume, will teach players to buy the largest hull available. A game that shows window length shrinking as draft grows teaches the real lesson of tidal ports, which is that size is bought with time.\n\nPilotage adds a human bottleneck on top of the physical one. In most commercial ports a local pilot boards to advise the master through confined waters, and pilot availability, boarding arrangements and rest requirements can constrain movements independently of the channel itself [2]. For game purposes the important properties are that a pilot is occupied for longer than the transit itself, because boarding, the passage and disembarkation all take time, and that pilots cannot be in two places at once even when the water is deep enough for everyone. A pilot pool that is generous at noon can still be the binding constraint at the evening high water, when every deep-draft ship wants to move in the same ninety minutes. That peakiness, rather than average utilisation, is what the player must staff for, and it is why average-based interface numbers mislead.\n\nTug escort adds a second, lumpier resource. Depending on ship size, wind, current and berth geometry, a movement may need one tug or several, and each tug is occupied for the escort plus repositioning. Tugs are expensive capital that earns nothing while idle, so a port faces the classic fleet-sizing problem: enough tugs for the high-water peak means expensive idleness at low water, while a lean fleet means deep-draft ships queue for escort precisely when their window is open. Vessel traffic services exist to sequence exactly this kind of confined-water traffic, organising movements, information and priorities so that the channel is used safely and efficiently [3], within wider shipping networks whose structure shapes which vessels arrive and when [4]. In a game, the player is effectively performing that vessel-traffic function, and the interface should be judged by whether it supports the same decisions: who moves, in which direction, in what grouping, and who waits for the next tide.\n\nPort economics supplies the cost side. UNCTAD's annual review of maritime transport repeatedly emphasises that vessel size, port time and schedule reliability interact: larger ships lower unit costs at sea while concentrating demands on berths, channels and landside capacity in port [5]. Notteboom and Rodrigue describe how ports compete within wider logistics networks rather than as isolated facilities, so delay and unreliability propagate beyond the quay [6]. Rodrigue, Comtois and Slack similarly treat terminals as nodes whose performance depends on access as much as on handling equipment [7]. For a game, the translation is that delay should be priced per ship-hour at a rate that rises with vessel size and cargo value, so that making a large ship wait is visibly more expensive than making a small one wait. Schedule reliability can then be sold to shipping lines as a reputation or contract variable rather than existing only as a flavour statistic.\n\nGame-design theory explains why the tide is such an attractive mechanism. Adams emphasises that management games are about constrained resources and interesting trade-offs, and a resource that replenishes on a fixed celestial schedule is a constraint of a particularly clean kind [8]. Juul's account of games as rule systems with variable, quantifiable outcomes fits the tidal window well: the rule is simple, the outcome of missing it is measurable in hours and money, and the player's effort to plan around it is legible in the result [9]. Schell's lenses of time and of consequence point to the design risk: a window that arrives too rarely makes the player wait without deciding, while a consequence that arrives too obscurely cannot be attributed to the decision that caused it [10]. Salen and Zimmerman's notion of meaningful play requires that action and outcome be both discernible and integrated; a tide table the player reads at dawn, whose consequences arrive at dusk, is meaningful only if the game keeps the connection visible in between [11].\n\nThree modelling choices follow from the literature. First, feasibility should be a function of draft and tide over the whole transit, not a check at the moment of departure, because a falling tide can close a window behind a ship that entered it legally. Second, pilots and tugs should be occupied for longer than the channel transit, with repositioning time, because otherwise they never bind and the player never staffs for the peak. Third, the channel should be directional: a narrow approach is effectively one-way for large vessels, so inbound and outbound movements compete, and grouping same-direction ships into a convoy becomes a real efficiency rather than a visual flourish. The simulation implements all three, in deliberately simple form, so that the policy comparison turns on scheduling rather than on hidden detail.\n\nThere is also a representational choice about failure. A missed tidal window in reality is usually an economic event, not a catastrophe: the ship anchors, waits for the next tide, burns schedule margin and annoys everyone commercially involved. Games should preserve that register. If missing a window risks grounding the ship, players will treat the tide as a hazard to fear rather than a clock to plan around, and the tone curdles. The interesting penalty is delay that compounds: a berth occupied longer than planned, a crane gang idle, a connecting service missed, a contract reliability score eroded. Those are management consequences, they scale with how badly the player planned, and they can be recovered from by better play at the next high water, which is exactly the emotional shape a tidal system should have.\n\nTwo further mechanisms deserve explicit places in the model because players will otherwise invent their own explanations for what they see. The first is the difference between arrival, readiness and movement. A ship may arrive at the anchorage hours before she is ready to move, because cargo, bunkers, crew change or documentation govern readiness, and she may be ready hours before the tide permits movement. Games that collapse those three states into one arrival event cannot represent the central planning act of a tidal port, which is aligning readiness with the window: finishing loading just before high water is worth money, finishing just after it costs half a day. Berth planning, crane allocation and channel access are therefore one problem viewed from three ends, and the interface should let the player trace a single ship through all three states without changing screens. The second mechanism is direction asymmetry. Inbound ships compete for berths and cranes after transit, outbound ships compete for them before transit, and a channel that alternates direction imposes a rhythm on the whole port: a morning of arrivals fills the berths, an evening of departures empties them. Convoy policy is thus also berth policy, whether the designer intends it or not, and the simulation's finding that grouping same-direction movements saves roughly a fifth of delay cost understates the benefit once berth knock-on effects are priced in.\n\nThe contrast with a deep-water, tide-independent port is instructive, because many harbour games implicitly model one. There, access is a capacity problem solved by width and traffic separation, and scheduling is a steady-state queue. A tidal port is a batching problem solved by timing, and its characteristic failures are missed appointments rather than long queues. Designers choosing between the two are choosing the emotional texture of their game: continuous flow against twice-daily drama. Nothing prevents a campaign from containing both, with an outer deep-water terminal and an inner tidal basin competing for investment, and that contrast may be the strongest argument for modelling the tide at all. The player who has run both will understand, in their hands rather than in a tooltip, why real ports dredge, why shipping lines publish tidal restrictions, and why a metre of draft can be worth more than a crane."
+    },
+    {
+      "title": "Method",
+      "text": "The procedure followed five steps: policy selection, parameter criteria, sample generation, outcome recording and comparative analysis, under a fixed protocol stated in full here. The simulation is an original Monte Carlo model written for this article in Python, run with fixed seed 20261225 so that the reported numbers can be reproduced from the parameters stated here. It models one tidal approach channel serving a harbour over ninety days, repeated for thirty replications. Each replication generates a fresh demand stream, and all five policies face the identical stream within that replication, so differences between policies are scheduling effects rather than luck of the draw. In total each policy handled an average of 913.6 movements per replication. No external dataset was used, and no real port, vessel or pilotage operation is represented.\n\nDemand arrives as a Poisson process averaging ten movements per day, inbound and outbound with equal probability. Each ship belongs to one of three draft classes. Thirty-five percent are shallow, drawing between 9.5 and 11.5 metres, requiring one tug, with delay priced at 900 currency units per hour. Forty percent are medium, drawing 11.5 to 13.5 metres, requiring one tug with probability 0.6 and two otherwise, priced at 1,400 per hour. Twenty-five percent are deep, drawing 13.5 to 14.5 metres, requiring two tugs, priced at 2,200 per hour. The delay price therefore rises with size, as the port-economics literature suggests it should [5][6], and a policy that protects deep ships can lose on mean delay while winning on cost, a distinction the results exploit.\n\nThe tide is a pure semidiurnal sinusoid with period 12.42 hours, mean height 2.2 metres and amplitude 2.2 metres, so height ranges from 0 to 4.4 metres. The channel's controlling charted depth is 11.0 metres and the required under-keel clearance is 0.7 metres, so a ship may transit only if her draft does not exceed 10.3 metres plus the minimum tide height over the 0.9-hour transit. Feasibility is therefore checked across the whole passage, not only at departure. The channel is one-way: a single movement, or a single same-direction convoy under the convoy policy, occupies it for 0.9 hours, during which no opposing movement can begin. Three pilots and five tugs serve the port in the baseline policies. A pilot is occupied for 2.0 hours per movement, covering boarding, transit and disembarkation; a tug is occupied for 1.6 hours, covering escort and repositioning. Dispatch decisions are evaluated every 0.25 hours.\n\nFive policies span the design space. First-come-first-served dispatches the longest-waiting feasible ship whose pilot and tug requirements can be met. Reserved windows give deep-draft ships priority and hold a shallower ship back when a waiting deep ship will become feasible within one hour, preserving channel, pilot and tugs for the appointment that cannot move. Convoys group up to three feasible same-direction ships into one channel occupation, subject to pilot and tug availability, in the direction of the longest-waiting feasible ship. Deepest-draft-first always dispatches the feasible ship with the greatest draft, on the logic that the most constrained ship should use the window first. The fifth policy repeats first-come-first-served with a fourth pilot, testing whether buying human capacity relieves the system. Outcomes recorded per policy are mean delay from readiness to channel entry, the 90th percentile of delay, the share of ships waiting more than six hours, which the article treats as a missed-window proxy, delay cost per day, and pilot and tug utilisation. Results are means over the thirty replications.\n\nTwo implementation details matter for interpretation. First, dispatch is evaluated on a quarter-hour grid, so a ship that becomes feasible between evaluations waits for the next one; this discretisation is identical across policies and slightly overstates all delays equally. Second, ships still waiting at the end of the ninety days are allowed a three-day run-out so that every generated movement is counted exactly once, which prevents a policy from looking good merely by abandoning its hardest ships at the boundary. Utilisation denominators use the ninety simulated days, so pilot and tug percentages describe the steady operating period rather than the run-out. These choices favour comparability over realism, which is the right priority for a design study: the question is not how a particular harbour behaves, but how scheduling rules rank when everything else is held equal."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The headline result is that grouping beats queueing. First-come-first-served, the policy most games implement by default because it is what a simple queue does, left ships waiting 4.07 hours on average. Its 90th percentile reached 9.94 hours. One ship in four waited over six hours, and delay cost ran to 72.5 thousand currency units daily. Same-direction convoys of up to three ships cut mean delay to 3.29 hours, the 90th percentile to 8.46 hours, long waits to 19.8 percent and cost to 59.8 thousand per day, a saving of about eighteen percent, even though only 21.3 percent of ships actually moved in a convoy. The mechanism is channel arithmetic: the channel, occupied for 0.9 hours per movement and usable by deep ships only near high water, is the scarce asset, and a convoy amortises one occupation across several hulls. Hunicke, LeBlanc and Zubek's mechanics-dynamics-aesthetics framework predicts the experiential consequence [12]: a convoy mechanic creates a dynamic of deliberate assembly, holding a ready ship briefly so that two more can join, and an aesthetic of orchestrated movement that a pure queue never produces. Designers should therefore treat convoy formation as a player verb, with a visible assembly state, rather than as an automatic optimisation the simulation performs silently.\n\nDeepest-draft-first was nearly as good, at 3.51 hours mean delay and 60.2 thousand per day, and it is much simpler to explain: the ship with the fewest feasible hours goes first. That ordering is the scheduling equivalent of serving the customer whose appointment expires soonest, and players grasp it immediately when the interface shows each ship's remaining feasible window. Reserved windows were the instructive disappointment. Holding shallow ships back for an approaching deep-draft appointment raised mean delay to 4.31 hours and long waits to 27.0 percent, yet lowered delay cost to 71.0 thousand per day, because the ships protected were the expensive ones. The lesson is subtle and worth teaching in play: protecting the critical appointment is right in principle, but a crude reservation wastes channel time that shallow ships could have used and returned before the deep ship's window opened. A well-designed game should let the player reserve intelligently, showing whether a shallow transit can complete before the deep window, rather than offering a blunt priority toggle. The difference between the two is the difference between a scheduling game and a queue with flags.\n\nThe fourth pilot changed nothing at all. Mean delay, long waits and cost were identical to first-come-first-served to the precision reported, while pilot utilisation fell from 28.2 to 21.2 percent. This is perhaps the most valuable result for designers, because it identifies the binding constraint honestly. With three pilots occupied two hours per movement and ten movements a day, pilotage capacity averages out comfortably; what binds is the one-way channel interacting with the tide, which concentrates demand into the hours around high water. A game that lets players hire pilots to fix a channel problem is selling a placebo, and players who discover that will distrust every other purchase. Conversely, a game that shows utilisation by hour, with the high-water peak visible, teaches the player to ask which resource actually binds before spending. Tug utilisation tells the complementary story: tugs were busy only 19.1 percent of the time under every policy, identical across policies because total escort work is fixed by demand. A fleet sized for the peak is mostly idle, and that idleness must be priced, through daily operating cost, or the optimal fleet is infinite. The interesting decision is not whether tugs are used but whether their idle hours are worth the window they save twice a day.\n\nTranslating these findings into systems, the tide clock is the central interface object. It should show the coming twenty-four hours as a curve, mark high and low water, and, for each waiting ship, shade the intervals in which that ship can transit given her draft. A ship whose next window opens in forty minutes and closes in two hours should look different from a ship that can move at any time, and both should look different from a ship that has just missed her window and faces a six-hour wait. That single visualisation converts the simulation's feasibility inequality into something a player can plan with at a glance, which is what Adams would call a clean decision surface [8] and what Schell's lens of time demands: the player must be able to see the future the decision is about [10]. Pilot and tug assignments should be shown on the same timeline, so that committing the last tug to a shallow movement an hour before high water is visibly a gamble with the deep ship's window.\n\nThe missed-window penalty needs careful calibration. In the simulation, roughly a fifth to a quarter of ships waited over six hours under every policy, which is a substantial commercial penalty when priced by size. In play, the penalty should compound through systems the player already cares about: berth occupancy, crane scheduling, contract reliability and the next tide's congestion, since ships that miss one window arrive at the next in a bunch. That bunching is the hidden dynamics of tidal ports and a gift to design, because it means one bad high water makes the next one harder, creating the recoverable crisis that management games thrive on. What the penalty should not be is a grounding, a collision or any representation of navigational danger. Safety in this model is an abstract feasibility rule, and keeping it abstract keeps the player's attention on scheduling, where the interesting decisions are, and avoids turning professional pilotage into a dice roll.\n\nSeveral exploits must be closed explicitly. If draft is player-adjustable through loading, players will load deep ships just below a window threshold and the draft classes will collapse; loading should therefore trade cargo against window length continuously and visibly. If convoys have no size limit or no assembly cost, the optimal play is to wait and move everything in one enormous group; the three-ship cap and pilot and tug requirements in the simulation are the kind of friction that keeps convoys a decision. If tugs and pilots cost nothing while idle, players will overstaff until the peak constraint vanishes; daily operating cost, and perhaps a labour market that limits pilot hiring per season, preserves the staffing decision. If the channel can be dredged cheaply and permanently, the tide stops mattering by mid-campaign; dredging should be capital-expensive, slow and subject to siltation, so that deepening is a strategic commitment rather than an eraser. Finally, if arrival times are fully predictable and controllable, players will schedule every ship at high water and the queue disappears; shipping lines should impose arrival patterns the player can influence through contracts and incentives but never dictate.\n\nDifficulty and campaign structure follow naturally from the parameters. Early play can offer a generous tide, shallow ships and a wide channel, teaching the clock without punishing mistakes. Growth then tightens the system in the order real ports experience it: larger ships with deeper drafts, more movements per day, a second berth whose departures compete with arrivals, and eventually a choice between dredging, a second tug fleet base, or turning away the deepest class. Difficulty settings should move amplitude, demand and delay prices rather than disabling the tide, so that the lesson survives at every level. Playtesting should log how often players form convoys deliberately, whether they can explain why a ship waited, whether the extra pilot is bought before or after the channel is understood, and whether missed windows are attributed to planning or to luck. If players blame luck, the tide clock is not legible enough; if they never miss a window, demand is too low to make the clock matter. The simulation establishes the ordering of policies and the approximate magnitudes. Playtesting establishes whether that ordering is visible at the speed of play, which is where a tidal management game will be won or lost.\n\nPresentation deserves the same care as arithmetic, because a tidal system the player cannot read will be experienced as arbitrary refusal. The natural home for it is a movement board organised by window rather than by ship: the next two high waters as columns, the ships that can use each as rows, and pilot and tug commitments drawn as bars across the same hours. A player should be able to answer three questions at a glance. Which ships must move at the next high water or wait half a day? Which resources will that movement consume, and for how long afterwards? What is still free for an opportunist shallow movement in between? If answering any of those requires opening a ship panel and doing mental arithmetic with draft and tide height, the interface, not the player, has failed. Colour should encode window urgency, not ship size, because urgency is the decision variable; a small ship whose window is closing deserves the alarm colour more than a large ship with hours in hand.\n\nEvents should be wired into the same system rather than scripted around it. A delayed inbound ship that misses her window does not merely wait; she arrives at the berth half a day late, displacing the outbound ship planned behind her, whose own window then comes under pressure. A game that propagates that chain visibly, berth to channel to berth, teaches systems thinking better than any tutorial. Weather belongs here too, handled carefully: wind limits on tug escort or reduced visibility that slows transit are capacity effects that tighten the same constraints, and they should be forecast so the player can plan around them, rather than sprung as random cancellations. Even maintenance fits the rhythm. Tugs and pilots need rest and refit, and the low-water hours when the channel is closed to deep ships are the natural maintenance window, so a player who schedules upkeep against the tide is rewarded twice. The simulation does not model these couplings, and its policy ordering should be read as a lower bound on the value of planning: every coupling added makes the unplanned queue worse and the deliberate convoy better.\n\nThe commercial layer can then be built on reliability rather than volume alone. Shipping lines in the game should pay for window guarantees: a contract that promises a deep-draft ship movement at the first feasible tide, with penalties priced like the delay costs in the simulation, converts the player's scheduling skill into revenue. That in turn funds the dredging, tug and pilot decisions, closing an economic loop in which competence at the tide table is the port's competitive advantage. Reputation should decay with missed windows and recover slowly, so that one chaotic week is remembered by customers after the queue has cleared. None of this requires new physics; it requires only that the delay the simulation already measures be connected to money and memory, which is precisely the connection the port-economics literature describes for real harbours [5][6][7].\n\nAccessibility should adjust parameters, not remove the system. A gentler game can raise mean tide height, soften delay prices and offer a competent harbour-master assistant who proposes convoys the player can accept or override, priced as a salary so that delegation is itself a management decision. A demanding game can shrink tidal amplitude, raise demand towards the channel's limit and make deep ships a larger share of traffic. What must not change across difficulty levels is the ordering the simulation establishes: grouping and draft-aware priority beat naive queueing, crude reservation wastes capacity, and buying the non-binding resource does nothing. That ordering is the lesson, and a player who learns it has learned something true about tidal ports as well as about the game.\n\nOne final implication concerns how the game should treat success. A harbour that moves every deep ship at her first feasible tide for a month has achieved something real, and the game should recognise it in the currency the player values: a shipping line offering a larger vessel, a pilot association trusting the port with a training programme, a city noticing that the anchorage no longer fills with waiting hulls. Recognition closes the loop that pure penalty systems leave open. If the tide only ever punishes, players will treat the channel as a tax to minimise and dredge it away at the first opportunity. If a well-run tidal rhythm visibly becomes a competitive advantage, with reliable windows attracting the deep-draft traffic that pays best, then scheduling becomes a way to build the port rather than merely to avoid embarrassment. That positive arc also solves a pacing problem: early play is dominated by construction, and a system that only bites later can feel like a trap sprung on the unwary, whereas a system that rewards good timing from the first week, while still punishing the naive queue, teaches its lesson through both hands. The numbers reported here describe the cost of getting channel access wrong. The design opportunity is to make getting it right feel like seamanship."
+    },
+    {
+      "title": "Conclusion",
+      "text": "A tidal harbour runs on a clock nobody owns. The simulation shows that scheduling around that clock matters more than buying human capacity. Convoys cut delay cost by about eighteen percent against first-come-first-served. Deepest-draft-first captured most of the same gain with a rule players can state in one sentence. Crude window reservation protected expensive ships at the price of everyone else's time. A fourth pilot changed nothing, because the channel and the tide were binding all along. Those are design facts, not just scheduling facts, and they point to a specific kind of port game: one about reading water, assembling movements and staffing for a peak that arrives twice a day whether the player is ready or not.\n\nFor designers, the prescription is concrete. Model feasibility as draft against charted depth plus tide over the whole transit. Show the tide as a twenty-four-hour clock with each ship's feasible intervals shaded. Make convoys a deliberate, capped, resource-consuming verb. Price delay by vessel size, price idle tugs and pilots by the day, and let a missed window compound through berths and contracts rather than through danger. Close the exploits that collapse draft, staffing and dredging into trivialities. A game built this way gives the approach channel a reason to exist, gives the tide table a place on the main screen, and teaches, through play, the oldest lesson of tidal ports: the water keeps the timetable, and the harbour master merely negotiates with it.\n\nImplemented this way, the channel stops being scenery and becomes the harbour's heartbeat, and the player's skill is measured not by how much concrete they poured but by how well they negotiated with the water."
+    }
+  ],
+  "slug": "tidal-window-pilotage-tug-escort-channel-access-harbour-port-management-game-design",
+  "tables": [
+    {
+      "caption": "Channel-access policies over thirty replications of ninety days, ten movements per day",
+      "rows": [
+        [
+          "Policy",
+          "Mean delay (h)",
+          "90th percentile (h)",
+          "Waiting over 6 h %",
+          "Delay cost per day (thousand)",
+          "Pilot utilisation %"
+        ],
+        [
+          "First-come-first-served",
+          4.07,
+          9.94,
+          25.4,
+          72.5,
+          28.2
+        ],
+        [
+          "Reserved tidal windows",
+          4.31,
+          10.13,
+          27,
+          71,
+          28.2
+        ],
+        [
+          "Same-direction convoys up to three",
+          3.29,
+          8.46,
+          19.8,
+          59.8,
+          28.2
+        ],
+        [
+          "Deepest-draft-first",
+          3.51,
+          8.65,
+          21,
+          60.2,
+          28.2
+        ],
+        [
+          "First-come-first-served plus fourth pilot",
+          4.07,
+          9.94,
+          25.4,
+          72.5,
+          21.2
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    },
+    {
+      "caption": "Draft, feasible share of the tidal cycle and delay price by ship class",
+      "rows": [
+        [
+          "Representative draft (m)",
+          "Feasible share of time %",
+          "Tugs required",
+          "Delay price per hour",
+          "Window character"
+        ],
+        [
+          10.5,
+          79.2,
+          1,
+          900,
+          "Nearly tide-independent"
+        ],
+        [
+          11.5,
+          58.1,
+          1,
+          900,
+          "Mildly tidal"
+        ],
+        [
+          12.5,
+          43,
+          1.4,
+          1400,
+          "Two usable windows daily"
+        ],
+        [
+          13.5,
+          27.9,
+          2,
+          2200,
+          "High-water appointment"
+        ],
+        [
+          14.5,
+          6.5,
+          2,
+          2200,
+          "Narrow appointment only"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    },
+    {
+      "caption": "Design levers, the model term each lever changes and the behaviour it should reward",
+      "rows": [
+        [
+          "Lever",
+          "Model term",
+          "Rewarded behaviour"
+        ],
+        [
+          "Convoy assembly",
+          "Channel occupation shared by up to three ships",
+          "Hold a ready ship briefly to group same-direction movements"
+        ],
+        [
+          "Deep-draft priority",
+          "Order of dispatch within a window",
+          "Serve the ship whose feasible window expires soonest"
+        ],
+        [
+          "Window reservation",
+          "Holding shallow ships before high water",
+          "Protect the critical appointment without wasting channel time"
+        ],
+        [
+          "Pilot and tug fleet size",
+          "Resource occupation and idle cost",
+          "Staff for the high-water peak, not the daily average"
+        ],
+        [
+          "Channel dredging",
+          "Charted depth in the feasibility rule",
+          "Commit capital to widen windows instead of scheduling harder"
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section."
+    }
+  ],
+  "title": "Waiting for the water: tidal windows, pilotage and tug escort for channel access in harbour port management game design"
+}

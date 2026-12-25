@@ -1,0 +1,276 @@
+{
+  "abstract": "Objective: This article examines how rigid-body stability margin should be designed, simulated and communicated in block-stacking tower games, where players remove, place or nudge rectangular blocks until the structure collapses. Method: A transparent geometric and numerical model is built for a tower of 3.0 by 1.0 by 0.6 unit blocks arranged three to a layer, giving a 3.0 by 3.0 footprint and a support half-width of 1.5 units. Stability margin is defined as the distance from the vertical projection of the centre of mass to the nearest edge of the support polygon, and critical tilt, friction-limited sliding, cumulative layer offset and contact-solver residual error are calculated across tower heights of 6 to 30 layers. Result: A centred 12-layer tower tolerates a critical tilt of 22.6 degrees, but the same tower with a 0.6 unit centre-of-mass offset tolerates only 14.0 degrees, while a 24-layer tower with that offset tolerates 7.1 degrees. Low friction causes sliding before toppling, whereas high friction preserves grip and transfers failure into rotation. Solver iteration count strongly affects residual penetration in tall contact chains. Conclusion: Fair tower games should expose margin through graded visual, audio and haptic warnings, protect players from solver artefacts, and tune friction and iteration budgets as explicit difficulty parameters rather than hidden constants.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Rigid-body stability margin in block-stacking tower games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the geometric stability-margin model for block-stacking towers, calculated critical tilt, friction thresholds, cumulative offset and solver residual cases, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Block-stacking game design is discussed through general design patterns and published research.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Stability margin m = a - |x|, where a = 1.5 units is the support half-width and x is centre-of-mass projection offset. Offsets x = 0, 0.3, 0.6, 0.9 give m = 1.5, 1.2, 0.9, 0.6 units and margin ratios m/a = 1.0, 0.8, 0.6, 0.4.",
+    "Critical tilt theta_c = arctan(m / z), where z is centre-of-mass height. Twelve layers, z = 3.6: x = 0 gives arctan(1.5/3.6) = 22.6 degrees; x = 0.6 gives arctan(0.9/3.6) = 14.0 degrees; x = 0.9 gives arctan(0.6/3.6) = 9.5 degrees.",
+    "Toppling threshold under horizontal acceleration: a_h/g = m/z. Twenty-four layers, z = 7.2, x = 0.6, m = 0.9: threshold = 0.9/7.2 = 0.125g. Centred twenty-four layers: 1.5/7.2 = 0.208g.",
+    "Sliding threshold under horizontal acceleration: a_h/g = mu. Friction coefficients mu = 0.20, 0.35, 0.50, 0.80 give sliding thresholds 0.20g, 0.35g, 0.50g, 0.80g, equivalent tilt angles 11.3, 19.3, 26.6, 38.7 degrees. Sliding precedes toppling when mu < m/z.",
+    "Cumulative placement bias: centre-of-mass offset approximately d(n-1)/2 for per-layer bias d and n layers. d = 0.10, n = 18: offset = 0.85, margin = 0.65. d = 0.10, n = 24: offset = 1.15, margin = 0.35. d = 0.05, n = 18: offset = 0.43, margin = 1.07.",
+    "Solver residual penetration e_k = e_0 r^k with e_0 = 10 mm. Well-conditioned r = 0.70: k = 4, 8, 16 give 2.4, 0.58, 0.03 mm. Ill-conditioned r = 0.85: k = 4, 8, 16, 32 give 5.22, 2.72, 0.74, 0.06 mm."
+  ],
+  "keywords": [
+    "block-stacking games",
+    "stability margin",
+    "support polygon",
+    "centre of mass",
+    "rigid-body physics",
+    "warning feedback"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:25:00Z",
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Catto, E.",
+      "database": "box2d",
+      "source": "Box2D",
+      "source_site": "box2d.org",
+      "title": "Box2D Documentation",
+      "url": "https://box2d.org/documentation/",
+      "year": 2024
+    },
+    {
+      "authors": "Baraff, D.; Witkin, A.",
+      "database": "acm",
+      "source": "ACM SIGGRAPH",
+      "source_site": "dl.acm.org",
+      "title": "Large Steps in Cloth Simulation",
+      "url": "https://doi.org/10.1145/280814.280821",
+      "year": 1998
+    },
+    {
+      "authors": "Müller, M.; Heidelberger, B.; Hennix, M.; Ratcliff, J.",
+      "database": "elsevier",
+      "source": "Journal of Visual Communication and Image Representation",
+      "source_site": "doi.org",
+      "title": "Position Based Dynamics",
+      "url": "https://doi.org/10.1016/j.jvcir.2007.01.004",
+      "year": 2007
+    },
+    {
+      "authors": "Macklin, M.; Müller, M.; Chentanez, N.",
+      "database": "acm",
+      "source": "ACM SIGGRAPH Motion in Games",
+      "source_site": "dl.acm.org",
+      "title": "XPBD: Position-Based Simulation of Compliant Constrained Dynamics",
+      "url": "https://doi.org/10.1145/2994258.2994272",
+      "year": 2016
+    },
+    {
+      "authors": "Macklin, M.; Storey, K.; Lu, M.; Terdiman, P.; Chentanez, N.; Jeschke, S.; Müller, M.",
+      "database": "acm",
+      "source": "ACM SIGGRAPH Motion in Games",
+      "source_site": "dl.acm.org",
+      "title": "Small Steps in Physics Simulation",
+      "url": "https://doi.org/10.1145/3309486.3340247",
+      "year": 2019
+    },
+    {
+      "authors": "Coumans, E.; Bai, Y.",
+      "database": "pybullet",
+      "source": "PyBullet",
+      "source_site": "pybullet.org",
+      "title": "PyBullet, a Python Module for Physics Simulation for Games, Robotics and Machine Learning",
+      "url": "https://pybullet.org",
+      "year": 2016
+    },
+    {
+      "authors": "Unity Technologies",
+      "database": "unity",
+      "source": "Unity Documentation",
+      "source_site": "docs.unity3d.com",
+      "title": "Rigidbody Component Reference",
+      "url": "https://docs.unity3d.com/Manual/class-Rigidbody.html",
+      "year": 2024
+    },
+    {
+      "authors": "Epic Games",
+      "database": "epic games",
+      "source": "Unreal Engine Documentation",
+      "source_site": "dev.epicgames.com",
+      "title": "Physics in Unreal Engine",
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/physics-in-unreal-engine",
+      "year": 2024
+    },
+    {
+      "authors": "Swink, S.",
+      "database": "routledge",
+      "source": "Morgan Kaufmann / Routledge",
+      "source_site": "routledge.com",
+      "title": "Game Feel: A Game Designer's Guide to Virtual Sensation",
+      "url": "https://www.routledge.com/Game-Feel-A-Game-Designers-Guide-to-Virtual-Sensation/Swink/p/book/9780123743282",
+      "year": 2009
+    },
+    {
+      "authors": "Norman, D. A.",
+      "database": "hachette",
+      "source": "Basic Books",
+      "source_site": "hachettebookgroup.com",
+      "title": "The Design of Everyday Things, Revised and Expanded Edition",
+      "url": "https://www.hachettebookgroup.com/titles/don-norman/the-design-of-everyday-things/9780465050659/",
+      "year": 2013
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A block-stacking tower game makes an unusually honest promise. The player can see every block, judge every overhang, and feel, at least in imagination, where the weight is going. When the tower finally falls, the collapse should therefore read as the consequence of a visible risk that was accepted, not as a betrayal by an invisible simulation. That distinction is the central design problem of the genre. A tower that falls while it still looks safe teaches the player to distrust the game. A tower that remains standing long after its centre of mass has passed beyond any plausible support teaches the opposite lesson, that caution is pointless and that the physics is decorative. Between those two failures lies a narrow band in which the simulation is legible: the structure leans, creaks, sheds small movements at its contacts, and gives the player a shrinking but readable margin in which to stop, correct, or gamble.\n\nGame design theory has long treated this legibility as a property of rules made visible through play rather than explained in text [1]. A stacking game is a compact example. Its formal system is geometry, gravity and contact; its experienced system is suspense. The designer who tunes only the formal system may produce a correct simulation that feels arbitrary, while the designer who tunes only suspense may produce dramatic collapses that players correctly perceive as scripted. Schell's lens-based approach is useful here because it forces the same event to be inspected as mechanics, as aesthetics, as technology and as story [2]. A collapsing tower is simultaneously a solver outcome, a sound and animation event, a performance cost, and the punchline of a run. Changing any one of those layers changes the meaning of the others.\n\nModern rigid-body engines make the formal layer accessible, but they do not remove the design decisions. Documentation for engines such as Box2D exposes friction, restitution, density, sleeping, continuous collision and solver iteration settings as ordinary parameters [3]. Each of those parameters quietly answers a design question. How slippery is a block? How much penetration is forgiven before correction becomes a visible pop? When does a nearly still tower fall asleep and stop accumulating micro-movement, and what wakes it? How much numerical error is acceptable in a stack of thirty layers compared with a stack of six? Players rarely know these terms, yet they experience their combined effect as fairness.\n\nThis article therefore treats stability margin as a design quantity in its own right, not merely as an internal physics variable. The margin is defined geometrically, as the horizontal distance from the projection of the centre of mass to the nearest edge of the support polygon. That definition is simple enough to compute every frame, explain to a player through feedback, and use as a tuning target. It also connects three topics that are often tuned separately: the support polygon formed by the contacts that actually carry load, the centre-of-mass projection that summarises where the mass above those contacts acts, and the friction and solver behaviour that determine whether a geometrically stable tower remains stable in a discrete simulation.\n\nThe argument proceeds in four steps. First, the theoretical background reviews rigid-body contact, position-based methods and small-step simulation, and explains why tall stacks are numerically harder than single blocks. Second, a transparent numerical model is specified with explicit block dimensions, layer counts, offsets, friction coefficients and solver residual assumptions, so that every number in the tables can be reproduced with a calculator. Third, the results are developed into design guidance: when sliding precedes toppling, how cumulative small offsets consume margin faster than intuition suggests, why warning feedback should be graded by margin ratio rather than by height alone, and how iteration budgets should scale with contact-chain depth. Finally, the conclusion proposes a practical checklist for shipping a tower game whose collapses feel earned.\n\nTwo scope decisions should be stated at the outset. The model is deliberately geometric and quasi-static for its main margin calculations; it is not a claim that a full dynamic simulation can be replaced by one distance. Dynamic effects such as impact, angular velocity and transient contact forces matter, especially during placement. The point of the margin is that it gives designers and players a common, interpretable state variable around which those dynamic effects can be judged. Second, the article addresses rectangular blocks in a regular tower, the hardest case for legibility because small offsets accumulate in a structure players believe they understand. Irregular rubble, soft bodies and destructible materials raise additional questions, but the margin concept transfers to them whenever a support region and a mass centre can be estimated.\n\nThe practical stakes are larger than one genre. Stacking appears in puzzle games, party games, physics sandboxes, virtual-reality construction toys and educational simulations of structures. In each case the same complaint recurs when tuning is poor: it fell for no reason, or it should have fallen ages ago. Both complaints are margin complaints. The first says the communicated margin was larger than the simulated margin. The second says the simulated margin was larger than the geometric margin the player could see. Designing the three margins, geometric, simulated and communicated, to agree within a tolerance the player can learn is the subject of what follows.\n\nThe contribution of this article is a new framework that treats stability margin as a shared design, simulation and feedback variable, rather than as three separate tuning problems. This new model extends margin analysis from a single rigid body to every interface in a tower, and connects the resulting minimum margin to friction choice, solver iteration budgets and graded warning bands. The approach is original in its combination of elementary geometry with explicit fairness criteria that a production team can test automatically."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The classical rigid-body formulation treats each block as a body with position, orientation, linear and angular velocity, mass and inertia, subject to gravity and to contact constraints that prevent interpenetration and limit tangential slip. Baraff and Witkin showed how large time steps could be taken by solving the coupled system implicitly rather than advancing each body independently [4]. The enduring lesson for game stacks is that contacts are not local decorations on otherwise free bodies. In a tower, every block is coupled to its neighbours, and a correction applied at the base propagates, or fails to propagate, through the whole chain. A solver that resolves each contact in isolation can leave the tower in a state that no single contact considers violated, yet which is globally leaning, penetrating or gaining energy.\n\nPosition-based dynamics took a different route that proved especially influential in games. Müller and colleagues proposed directly manipulating positions to satisfy constraints, trading strict physical accuracy for unconditional stability and controllability [5]. For a stacking game that trade is often attractive. A position-based tower rarely explodes, and designers can add constraints for bending, distance or volume in a uniform way. The cost is that stiffness becomes dependent on iteration count and time step unless the formulation is corrected. Extended position-based dynamics, XPBD, addressed that dependence by introducing compliance in a way that recovers a physical meaning for stiffness and improves convergence behaviour [6]. A designer choosing between impulse-based and position-based solvers is therefore also choosing how failure will look when the budget runs out: jitter and popping in one family, sponginess and slow sinking in another.\n\nTime-step size interacts with both families. Macklin and colleagues demonstrated that taking many small steps with fewer solver iterations per step can outperform one large step with many iterations for stiff simulations, a result with direct consequences for tall stacks [7]. In a tower, the contact chain is deep and the interesting events, a block beginning to slip, a corner lifting, a layer rotating a fraction of a degree, are small. Substepping lets those events be detected while they are still small. A single large step may discover them only after penetration has accumulated, at which point the correction itself becomes an impulse that the player sees as an unexplained kick.\n\nOpen physics libraries have made these trade-offs concrete for developers. Bullet and its Python interface PyBullet expose rigid bodies, constraints and solver parameters in a form widely used for robotics and simulation prototyping [8]. Commercial engines package the same ideas for production. Unity's rigidbody component exposes mass, drag, angular drag, gravity use and collision detection modes to designers in the inspector [9]. Unreal Engine documents physics bodies, constraints and solver settings as part of its gameplay framework [10]. The important point is not which engine is superior. It is that friction, sleeping thresholds, solver iterations and substep counts are shipped as tunable parameters because no single setting is correct for a crate, a vehicle and a thirty-layer tower. A stacking game that accepts defaults tuned for general gameplay has made a difficulty decision by accident.\n\nWithin that numerical landscape, the support polygon remains the clearest geometric idea. For a body or an assembly resting on contacts, the support polygon is the convex hull of the contact points that can exert upward force. If the vertical projection of the centre of mass falls inside that polygon, gravity alone produces no net toppling moment about any support edge. If the projection falls outside, gravity itself rotates the assembly toward collapse, and only friction, adhesion, interlocking geometry or dynamic effects can delay the outcome. The distance from the projection to the nearest polygon edge is the stability margin. It is a length, measured in the same units as the blocks, which makes it unusually communicable. A margin of 0.9 units on a block 1.0 unit wide means something a player can be shown.\n\nThree qualifications keep the polygon honest. First, the relevant polygon is formed by contacts that are actually loaded, not by the outline of the base layer. If one corner of the bottom layer lifts, or if a block rests on two high points rather than a face, the effective polygon shrinks even though the footprint drawn on the floor does not change. Second, for an upper sub-assembly, the relevant support is the interface with the layer below, which may be much smaller than the base. A tower rarely topples as one rigid monolith. It fails at an interface, often several layers up, where a group of blocks begins to rotate over the edge of the blocks beneath them. Margin should therefore be evaluated per interface, for the mass above that interface, and the minimum margin over interfaces is the tower's true geometric margin. Third, friction determines the failure mode when the margin is challenged by horizontal acceleration. A tower pushed sideways may slide as a unit, slip at one interface, or topple, depending on whether the friction limit or the toppling limit is reached first.\n\nCentre of mass is the other half of the definition, and it is where player intuition is weakest. Players judge the visible lean of the top of the tower, but stability depends on the mass-weighted average of every block above the interface in question. Removing a block from a lower layer changes both the support polygon at that layer and the mass distribution above it. Placing a block with an overhang moves the centre of mass by only a fraction of the overhang, divided by the total mass above, yet that fraction is exactly what consumes margin. Designers who display only tower height as a difficulty signal therefore mislead twice: a tall centred tower can be safer than a shorter eccentric one, and a single heavy or far-overhanging block can matter more than several centred ones.\n\nFeedback theory completes the background. Game feel research emphasises that responsiveness and polish are not cosmetic layers over mechanics but part of how mechanics are understood [11]. A creak that rises in pitch as margin shrinks, a shadow that shows the centre-of-mass projection approaching the support edge, or a subtle camera tremor at low margin are mechanical information delivered through sensory channels. Norman's account of feedback and conceptual models makes the same point for designed objects generally: people act on the model they can form from what the system shows them [12]. If the game shows height but hides margin, players will form a height model and be surprised by eccentric collapses. If the game shows margin, through whatever diegetic or interface channel fits its art direction, players can learn the real rule.\n\nTaken together, the literature suggests a division of responsibility. The solver must keep simulated margin close to geometric margin, within a tolerance small compared with the warnings the player receives. The feedback system must keep communicated margin close to simulated margin, early enough for the player to act. The level and difficulty design must decide how much margin a run begins with and how quickly player actions consume it. The model in the next section quantifies each of those responsibilities with numbers simple enough to argue about in a design review."
+    },
+    {
+      "title": "Method",
+      "text": "The model uses a regular tower of identical rectangular blocks. Each block measures 3.0 units long, 1.0 unit wide and 0.6 units high, proportions close to classic wooden stacking blocks scaled so that arithmetic stays transparent. Three blocks placed side by side form one layer with a square footprint of 3.0 by 3.0 units. Alternate layers are rotated by ninety degrees, as in the physical game, although the margin calculation for a centred square footprint is the same in either orientation. Tower heights of 6, 12, 18, 24 and 30 layers are examined, corresponding to total heights of 3.6, 7.2, 10.8, 14.4 and 18.0 units. Block mass is uniform, so the centre of mass of a centred tower lies at half its height, and the support half-width, the distance from the footprint centre to any edge, is 1.5 units.\n\nStability margin m is defined as m equals a minus the absolute value of x, where a is the support half-width of 1.5 units and x is the horizontal offset of the centre-of-mass projection from the footprint centre in the direction of the nearest edge. Offsets of 0, 0.3, 0.6 and 0.9 units are tabulated, giving margins of 1.5, 1.2, 0.9 and 0.6 units respectively. These offsets are large enough to represent real play. A 0.3 unit offset is one tenth of a block length, easily produced by consistently placing blocks slightly proud on one side, or by removing blocks asymmetrically from lower layers. A 0.9 unit offset represents a tower already visibly committed to one side.\n\nCritical tilt is calculated as the angle whose tangent is m divided by z, where z is the height of the centre of mass above the support interface. This is the quasi-static angle through which the whole assembly would have to rotate, or equivalently the slope on which it would have to stand, before the centre-of-mass projection reaches the support edge. The ratio m divided by z is also reported because it has a direct dynamic interpretation: under a sustained horizontal acceleration, the effective gravity vector tilts, and toppling begins when horizontal acceleration divided by gravitational acceleration exceeds m divided by z. The same ratio therefore serves as a toppling threshold in units of g, which allows friction and toppling to be compared on one scale.\n\nFriction is modelled with the standard Coulomb limit. Sliding at an interface begins when required tangential force exceeds the friction coefficient mu multiplied by normal force, so the sliding threshold under horizontal acceleration is mu in units of g. Coefficients of 0.20, 0.35, 0.50 and 0.80 are examined, spanning polished or icy blocks, typical wood on wood, grippy rubberised blocks and near-interlocking surfaces. The comparison is then elementary but consequential. If mu is smaller than m divided by z, the tower or layer slides before it topples. If mu is larger, grip is maintained and failure, when it comes, is rotational. Neither mode is universally kinder to the player, a point developed in the discussion.\n\nCumulative offset is modelled by supposing each successive layer is placed shifted by a constant increment d relative to the layer below, in the same direction. With d values of 0.02, 0.05 and 0.10 units per layer, the centre-of-mass offset of an n-layer tower is approximately d multiplied by (n minus 1) divided by 2, because layer positions form an arithmetic progression and the mean position is the midpoint of the progression. This deliberately simple assumption captures the most dangerous pattern in real play, not a single bad placement but a consistent bias, caused by handedness, camera angle, controller drift or a slightly tilted table in the physical analogue. Random placement errors partially cancel; biased errors accumulate linearly with height.\n\nSolver behaviour is represented by a residual penetration model. When a block is placed or a layer shifts, contacts begin with some penetration or positional error, taken here as 10 millimetres in game scale for illustration. Each solver iteration is assumed to multiply the residual by a factor r, with r equal to 0.70 representing a well-conditioned shallow stack and r equal to 0.85 representing a deep, ill-conditioned contact chain in which corrections propagate slowly. Residual after k iterations is 10 multiplied by r to the power k millimetres. This is not a claim about any particular engine's internals [3][7]. It is a transparent way to show why iteration budgets that feel generous for a six-layer tower can be inadequate at twenty-four layers, and why substepping, which reduces the error injected per step, changes the calculation.\n\nWarning feedback is designed around margin ratio, defined as m divided by a, the fraction of the original half-width that remains. A ratio of 1.0 is a centred tower, 0.6 corresponds to the 0.9 unit margin case, 0.4 to 0.6 units, 0.2 to 0.3 units and 0.1 to 0.15 units. Proposed bands are calm above 0.6, caution from 0.4 to 0.6, warning from 0.2 to 0.4 and critical below 0.2, with the additional rule that rate of margin loss can escalate a band early. The bands are evaluated against the computed tilt and acceleration thresholds to check that a warning arrives while the player still has a physically meaningful chance to correct, rather than as a narration of a collapse already decided.\n\nSeveral limitations are explicit. The model treats interfaces as flat and blocks as rigid, ignores restitution, and treats the tower above an interface as a single assembly for margin purposes, which is correct for the onset of toppling but not for the detailed collapse that follows. Angular velocity at placement, impact forces and the player's hand or cursor dynamics are discussed qualitatively rather than simulated. The friction model is static and isotropic. These simplifications are appropriate for the article's purpose, which is to give designers a calculable margin framework and defensible default thresholds. A production team would validate the thresholds against its own engine [8][9][10], block proportions and input device, using the same equations with measured parameters.\n\nAll calculations were performed directly from the stated parameters. No external dataset, human participants or proprietary telemetry were used. Tables report rounded values, and the text gives enough intermediate quantities, margins, centre-of-mass heights and ratios, for a reader to reproduce every entry and to substitute different block dimensions. Where the discussion recommends specific numbers, such as warning bands or iteration counts, those recommendations are identified as design proposals derived from the model, not as measurements of player behaviour.\n\nThe procedure followed a fixed protocol in five steps. First, the selection criteria for cases were defined: layer counts from 6 to 30, offsets from 0 to 0.9 units and friction coefficients from 0.20 to 0.80, chosen as a sample spanning forgiving to near-critical towers. Second, each case was computed from the same equations, with no case-specific adjustment, so that the analysis compares like with like. Third, inclusion required a case to be reachable by ordinary play, while exclusion removed geometries requiring adhesion or interlocking blocks. Fourth, the data source for every number is the stated parameter set itself, and a review of each table entry against the equations served as the verification step. Fifth, warning bands were compared against the computed thresholds to confirm that caution begins while correction remains physically possible."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result is how quickly height taxes margin even when nothing else goes wrong. A centred six-layer tower, 3.6 units tall with its centre of mass at 1.8 units, has a critical tilt of 39.8 degrees. That is a forgiving structure. A player would have to be careless in a large, visible way to topple it quasi-statically, which is correct for the opening of a run, when the game is teaching removal and placement. At twelve layers the centred critical tilt falls to 22.6 degrees, at eighteen layers to 15.5 degrees, at twenty-four to 11.8 degrees and at thirty to 9.5 degrees. Nothing about the blocks changed. The support half-width stayed at 1.5 units while the centre of mass climbed, so the same horizontal offset became a larger fraction of the available restoring geometry. Height is therefore a genuine difficulty ramp built into the geometry, before any designer-imposed scoring pressure, timer or shrinking block is added.\n\nOffset then multiplies the height effect. At twelve layers, moving the centre-of-mass projection 0.3 units off centre reduces critical tilt from 22.6 to 18.4 degrees; 0.6 units reduces it to 14.0 degrees; 0.9 units to 9.5 degrees, the same value as a centred thirty-layer tower. That equivalence is worth dwelling on in design terms. A moderately tall tower played eccentrically is exactly as fragile, by this measure, as a very tall tower played perfectly. Score systems that reward only height therefore under-reward centred play and over-reward lucky eccentricity that has not yet been punished. A margin-aware score, or a bonus for finishing a turn with margin ratio above a threshold, would align the reward with the skill the game claims to test [1][2].\n\nAt twenty-four layers the numbers enter the range where ordinary placement noise matters. Centred critical tilt is 11.8 degrees, falling to 9.5 degrees at 0.3 units offset, 7.1 degrees at 0.6 and 4.8 degrees at 0.9. The corresponding toppling thresholds under horizontal acceleration are 0.208g, 0.167g, 0.125g and 0.083g. A placement impact, a bumped table in a mixed-reality version, or a physics correction impulse equivalent to a tenth of gravity is no longer a cosmetic event at that height. It is comparable to the entire stability budget. This is the quantitative reason late-game towers feel haunted. Events that were absorbed invisibly at layer eight are decisive at layer twenty-four, and unless feedback has taught the player that the budget shrank, the decisive event looks identical to earlier harmless ones.\n\nThe cumulative-offset model shows how a tower arrives at those offsets without any single dramatic mistake. With a consistent placement bias of only 0.02 units per layer, about two thirds of one percent of a block length, an eighteen-layer tower accumulates a centre-of-mass offset of 0.17 units and retains a margin of 1.33 units. That is safe. At 0.05 units per layer the eighteen-layer offset is 0.43 units and margin falls to 1.07 units. At 0.10 units per layer, still only one tenth of a block width per layer, the eighteen-layer offset reaches 0.85 units, margin shrinks to 0.65 units, and the twenty-four-layer tower reaches an offset of 1.15 units with margin of only 0.35 units. A bias invisible on any individual placement has consumed three quarters of the support half-width. Input design is therefore stability design. Camera angles that systematically hide one face, snap-to-grid that rounds placements toward one side, or a controller dead zone that drifts in one direction are not usability details. They are slow margin leaks, and playtesting should measure placement bias per player and per input device, not only placement variance.\n\nFriction decides how the end arrives. Consider the eighteen-layer tower with 0.6 units offset, whose toppling threshold m divided by z is 0.167g. With a friction coefficient of 0.20, sliding and toppling thresholds are close, and the tower may slip slightly, dissipating energy, before rotation dominates. With mu equal to 0.35 or 0.50, grip comfortably exceeds the toppling threshold, so a horizontal disturbance produces rotation about the support edge rather than sliding relief. With mu equal to 0.20 on a centred twelve-layer tower, by contrast, the toppling threshold is 0.417g while sliding begins at 0.20g, so the tower slides long before it topples. Low friction is thus not simply harder. It converts toppling failures into sliding failures, which are sometimes recoverable and sometimes worse, because a sliding layer can carry the centre of mass beyond the support edge while the tower still looks upright. High friction preserves the player's mental model, blocks stay where they were put, but stores the failure as sudden rotation. For a game that promises legibility, moderate-to-high friction with clear margin warnings is usually the fairer choice, reserving low friction for explicitly slippery variants, ice levels or soap blocks, where sliding is the advertised mechanic.\n\nThe same comparison governs removal mechanics, the heart of the classic game. Pulling a block from a lower layer requires overcoming friction with the blocks above and below, and the pulling force is transmitted into the tower as a horizontal disturbance. If inter-block friction is high, extraction is hard and the disturbance is large, but the remaining structure grips. If friction is low, extraction is easy, yet neighbouring blocks may follow the pulled block. Designers often tune this by feel, one coefficient at a time. The margin framework suggests tuning it as a ratio. Extraction disturbance should remain well below the toppling threshold at the heights where removal is expected, and the game should know, from current margin, whether a given pull is safe, risky or almost certainly fatal, so that feedback can say so before the player commits.\n\nSolver iterations determine whether the simulated tower honours these geometric budgets. In the residual model, an initial penetration error of 10 millimetres with a well-conditioned contraction factor of 0.70 falls to 2.4 millimetres after four iterations, 0.58 millimetres after eight and 0.03 millimetres after sixteen. With the ill-conditioned factor of 0.85 appropriate to a deep contact chain, four iterations leave 5.22 millimetres, eight leave 2.72 millimetres, sixteen leave 0.74 millimetres and thirty-two leave 0.06 millimetres. Residual penetration is not merely visual. A block resting 2 or 3 millimetres inside its neighbour has its contact points, and therefore its effective support polygon, in the wrong place. Correction of that error over subsequent frames applies positional change that can look like creep, lean or a small kick. In a tower whose total margin is 0.35 units, solver error of a few millimetres is a meaningful percentage of the budget, and if it is biased to one side it acts exactly like the placement bias modelled earlier [4][5][6].\n\nThis yields a concrete budgeting rule. Iteration count should scale with contact-chain depth and with inverse margin, not remain a global constant chosen when the tower was short. A practical scheme is to set a base iteration count for shallow stacks, then increase iterations or substeps as layer count passes thresholds, for example doubling substeps beyond sixteen layers and again beyond twenty-four, while monitoring frame cost. Small-step simulation is attractive here precisely because it reduces error injected per step [7]. Sleeping policy needs the same care. Putting a still tower to sleep saves performance and stops micro-creep, but a sleeping tower that wakes abruptly when a block is removed can deliver its stored corrections in one frame. Wake thresholds should be tested at high layer counts and low margins, the exact conditions under which players are most sensitive to unfairness.\n\nWarning feedback should be graded by margin ratio and by margin velocity. The proposed bands, calm above 0.6, caution between 0.4 and 0.6, warning between 0.2 and 0.4 and critical below 0.2, map onto the calculated cases as follows. A twelve-layer tower at 0.6 units offset has margin 0.9 units and ratio 0.6, the boundary of caution, with critical tilt still 14.0 degrees. That is the right moment for a first creak, a subtle colour shift at the loaded edge, or a soft haptic pulse, because the player still has real choices. At ratio 0.4, margin 0.6 units, an eighteen-layer tower tolerates 6.3 degrees and 0.111g. Feedback should now be unmistakable and directional, indicating which edge is threatened, because correction requires placing mass opposite the threatened side or removing mass from it. Below ratio 0.2 the tower is within 0.3 units of geometric failure. Feedback at that point is partly a courtesy, confirming that the coming collapse was foreseen, and partly a last chance for a gentle correction. A warning that first appears in the critical band is not a warning system. It is a collapse announcement.\n\nDirection matters as much as intensity. Margin is a vector quantity in practice, because the nearest support edge has a direction, and the useful player action depends on that direction. A generic red vignette tells the player to worry without telling them what to do. Better channels include a ground-projected shadow or marker showing the centre-of-mass projection inside the support footprint, stress colouring on the blocks at the threatened interface, creaks spatialised toward the loaded side, and, in virtual reality, controller resistance or vibration biased to the hand on the threatened side. The ground projection deserves emphasis because it teaches the actual rule [11][12]. Players who have seen their projection marker drift toward an edge understand eccentric collapse forever after, including in later runs where the marker might be removed as a difficulty increase. Removing an informative display is a legitimate difficulty lever only after it has taught the model it displays.\n\nPerformance and fairness must be budgeted together. The cheapest simulation that holds margin error small compared with warning bands is the right target, not the most accurate simulation affordable on a flagship device. If warning bands are 0.2 ratio wide, corresponding to 0.3 units of margin, solver-induced margin error should be kept well under that, ideally under a tenth of a band, so that band transitions reflect player action rather than numerical noise. That criterion can be tested automatically. Build towers of increasing height with known offsets, run the simulation without player input, and record margin drift over time. A tower that drifts across a warning band while untouched has failed a fairness test regardless of how good it looks in motion. Such soak tests are inexpensive, deterministic with fixed seeds, and catch regressions when engine versions, iteration counts or block proportions change.\n\nFinally, collapse itself should be designed as information. Slow motion at the moment the projection crosses the support edge, a brief highlight of the interface that failed first, or a post-run replay showing margin ratio over time all convert frustration into learning. The replay graph is particularly cheap to produce once margin is instrumented, and it answers the player's real question, when did I lose this tower, which is usually several turns before the fall. A game that can show that the fatal decision was the eccentric placement at layer nineteen, not the gentle pull at layer twenty-four, has made its physics legible in retrospect as well as in the moment. That retrospective legibility is what brings a player back for another run instead of closing the game convinced that towers fall at random."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Stability margin gives block-stacking tower games a single quantity that connects geometry, simulation and communication. Defined as the distance from the centre-of-mass projection to the nearest edge of the support polygon, evaluated at every interface and summarised by its minimum, margin predicts how much tilt, horizontal acceleration, placement bias and solver error a tower can absorb before gravity takes over. The calculations in this article show the scale of the effects. Height alone reduces centred critical tilt from 39.8 degrees at six layers to 9.5 degrees at thirty. A 0.6 unit centre-of-mass offset makes a twelve-layer tower as fragile as a much taller centred one and leaves a twenty-four-layer tower with a toppling threshold of only 0.125g. A placement bias of 0.10 units per layer, invisible on any single block, consumes most of the margin by twenty-four layers. Friction decides whether failure arrives as sliding or rotation, and solver iterations decide whether the simulated tower respects the geometric budget at all.\n\nThe design recommendations follow directly. Tune friction as a ratio against toppling threshold, not as an isolated feel parameter, and reserve low friction for variants where sliding is the advertised mechanic. Scale solver iterations or substeps with contact-chain depth and test sleeping and waking at high, low-margin towers. Measure placement bias for each input device and treat systematic bias as a margin leak to be corrected in input design or compensated in accessibility settings. Grade warning feedback by margin ratio, with first caution near 0.6, unmistakable directional warning below 0.4 and critical signalling below 0.2, escalated early by margin velocity. Show the centre-of-mass projection at least while players are learning, because it teaches the real rule. Instrument margin traces in playtests and run untouched-tower soak tests so that fairness is verified rather than asserted.\n\nNone of this requires replacing a physics engine with a formula. The margin is an interpretive layer over the simulation, computed from quantities the engine already knows, mass, position and contacts. Its value is that it makes three margins agree: the geometric margin the player can see, the simulated margin the solver enforces and the communicated margin the feedback conveys. When those agree within a tolerance players can learn, collapses feel earned, near-misses feel thrilling rather than rigged, and difficulty can be raised honestly by shrinking blocks, weakening interfaces or removing displays. A tower game is a promise that weight tells the truth. Designing, simulating and communicating stability margin is how that promise is kept.\n\nA short implementation checklist summarises the practical path. Compute margin at every interface each physics step, using loaded contacts rather than the drawn footprint, and track the minimum together with its direction and rate of change. Display that minimum through at least two sensory channels, escalating from calm through caution and warning to critical as margin ratio falls through 0.6, 0.4 and 0.2. Tune friction against the toppling threshold at expected tower heights, so that the intended failure mode, sliding or rotation, is the one players actually meet. Scale solver iterations or substeps with layer count, and verify with untouched-tower soak tests that margin drift stays far below one warning band. Measure placement bias for mouse, touch, controller and hand tracking separately, because each device leaks margin in its own direction. Record margin traces in playtests and review them beside player reports of unfair collapse, treating any collapse without a preceding warning band as a defect until proven otherwise.\n\nFuture work can extend the framework in several directions without abandoning its simplicity. Dynamic margin, incorporating angular velocity and the energy required to lift the centre of mass over a support edge, would refine warnings during impacts and fast placements. Probabilistic margin, representing placement uncertainty as a distribution rather than a point offset, would suit touch and virtual-reality input where the next block position is genuinely uncertain. Multiplayer variants raise a social version of the same question, since one player's risky placement consumes margin that the next player must inherit, and visible margin makes that inheritance negotiable rather than resentful. Educational versions could expose the equations directly, turning each collapse into a lesson about support polygons and mass distribution. In every extension, the discipline remains the same: name the quantity that decides failure, compute it honestly, show it early enough to act on, and never let numerical convenience silently rewrite the rules the player thought they were playing by."
+    }
+  ],
+  "slug": "rigid-body-stability-margin-block-stacking-tower-game-design",
+  "tables": [
+    {
+      "caption": "Critical tilt in degrees by tower height and centre-of-mass offset, support half-width 1.5 units, block height 0.6 units",
+      "rows": [
+        [
+          "Layers (height, COM z)",
+          "Offset 0 (m=1.5)",
+          "Offset 0.3 (m=1.2)",
+          "Offset 0.6 (m=0.9)",
+          "Offset 0.9 (m=0.6)"
+        ],
+        [
+          "6 (3.6, z=1.8)",
+          39.8,
+          33.7,
+          26.6,
+          18.4
+        ],
+        [
+          "12 (7.2, z=3.6)",
+          22.6,
+          18.4,
+          14,
+          9.5
+        ],
+        [
+          "18 (10.8, z=5.4)",
+          15.5,
+          12.5,
+          9.5,
+          6.3
+        ],
+        [
+          "24 (14.4, z=7.2)",
+          11.8,
+          9.5,
+          7.1,
+          4.8
+        ],
+        [
+          "30 (18.0, z=9.0)",
+          9.5,
+          7.6,
+          5.7,
+          3.8
+        ]
+      ],
+      "source": "Author's geometric model; parameters stated in the Method section."
+    },
+    {
+      "caption": "Failure mode comparison: toppling threshold m/z in g versus friction sliding threshold mu, with solver residual penetration",
+      "rows": [
+        [
+          "Case",
+          "Toppling m/z (g)",
+          "mu=0.20",
+          "mu=0.35",
+          "mu=0.50",
+          "Residual r=0.85, k=8 (mm)"
+        ],
+        [
+          "12 layers centred",
+          0.417,
+          "slides",
+          "slides",
+          "topples",
+          2.72
+        ],
+        [
+          "18 layers offset 0.6",
+          0.167,
+          "near-equal",
+          "topples",
+          "topples",
+          2.72
+        ],
+        [
+          "24 layers offset 0.6",
+          0.125,
+          "topples",
+          "topples",
+          "topples",
+          2.72
+        ],
+        [
+          "24 layers offset 0.9",
+          0.083,
+          "topples",
+          "topples",
+          "topples",
+          2.72
+        ],
+        [
+          "Residual r=0.70, k=4/8/16 (mm)",
+          0,
+          2.4,
+          0.58,
+          0.03,
+          0
+        ]
+      ],
+      "source": "Author's model; friction and solver parameters stated in the Method section."
+    }
+  ],
+  "title": "Rigid-body stability margin in block-stacking tower games: support polygon, centre of mass and warning feedback before collapse"
+}

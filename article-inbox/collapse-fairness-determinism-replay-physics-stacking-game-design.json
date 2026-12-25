@@ -1,0 +1,298 @@
+{
+  "abstract": "Objective: This article examines collapse fairness in physics stacking games, where a tower that stands on one device falls on another, or falls in its own replay. It asks which disagreements are engineering defects, which are sensitivity near a stability boundary, and which are failures of explanation. Method: A transparent scenario model follows a forty-block tower through fixed timesteps from 30 to 240 hertz, solver iteration counts, floating-point perturbations amplified over a six-second settling window, and stability margins measured in millimetres. Outcome-flip probability is computed from the margin relative to divergence, replay storage is costed for full state, input-only and checkpoint designs, and grace thresholds are evaluated against near-threshold towers. Result: Halving the timestep halves first-order integration divergence in the model, yet a one-tenth-of-a-micrometre perturbation can grow to about five millimetres in six seconds when contact chaos is strong, so cross-device equality cannot be promised for towers balanced within a few millimetres of failure. Input-only seeded replays are roughly one hundred and sixty times smaller than full-state capture, but only reproduce the original under the same solver build and arithmetic environment. Conclusion: Fair stacking games should fix the simulation clock, record seeds and solver settings with every replay, declare a visible grace band instead of pretending to infinite precision, and offer a slow-motion collapse review that shows the first block to cross the threshold. Determinism then becomes a stated contract with known limits, rather than a slogan that the first disputed tower destroys.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Collapse fairness, solver determinism and seeded replays in physics stacking games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the illustrative scenario model of solver determinism, fixed timesteps, seeded replays, floating-point divergence and grace thresholds in physics stacking games, analysed divergence, outcome-flip probability and replay cost, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Physics stacking game design is discussed through general design patterns and published research.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Integration divergence: E = C x dt with C = 0.12 m/s. At 30 Hz, E = 0.12 x 0.0333 = 0.004 m = 4.0 mm; at 60 Hz, 2.0 mm; at 120 Hz, 1.0 mm; at 240 Hz, 0.5 mm.",
+    "Perturbation growth: delta(t) = delta0 x exp(lambda t) with delta0 = 0.0001 mm and t = 6 s. Lambda 1.2 gives 0.0001 x exp(7.2) = 0.13 mm; lambda 1.8 gives 0.0001 x exp(10.8) = 4.9 mm; lambda 2.4 gives 0.0001 x exp(14.4) = 179 mm, meaning trajectory separation.",
+    "Outcome-flip probability: P(flip) = Phi(-m / sigma), where m is the stability margin and sigma the divergence scale. For m = 5 mm and sigma = 5 mm, P = Phi(-1) = 0.1587; for m = 10 mm and sigma = 5 mm, P = Phi(-2) = 0.0228.",
+    "Solver work: 40 blocks x 2.2 contacts = 88 contacts. At 8 iterations and 60 steps per second, 88 x 8 x 60 = 42,240 contact evaluations per second; at 120 steps per second, 84,480 per second.",
+    "Replay storage for 180 s at 60 Hz: 10,800 steps. Full state 10,800 x 2,560 bytes = 27.6 MB; input-only 10,800 x 16 bytes = 172.8 KB; checkpoints every 2 s give 90 x 2,560 = 230.4 KB plus inputs. Ratio full to input-only is about 160 to 1.",
+    "Grace-band coverage: P(margin < g) = 1 - exp(-g / 18) for margins with an 18 mm mean. g = 2 mm gives 10.5%; g = 5 mm gives 24.3%; g = 10 mm gives 42.6%; g = 15 mm gives 56.5%."
+  ],
+  "keywords": [
+    "collapse fairness",
+    "physics stacking games",
+    "solver determinism",
+    "fixed timestep",
+    "seeded replay",
+    "grace threshold"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:25:00Z",
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "url": "https://mitpress.mit.edu/9780262516518/half-real/",
+      "year": 2005
+    },
+    {
+      "authors": "Fiedler, G.",
+      "database": "gaffer on games",
+      "source": "Gaffer on Games",
+      "source_site": "gafferongames.com",
+      "title": "Fix Your Timestep!",
+      "url": "https://gafferongames.com/post/fix_your_timestep/",
+      "year": 2004
+    },
+    {
+      "authors": "Catto, E.",
+      "database": "box2d",
+      "source": "Box2D",
+      "source_site": "box2d.org",
+      "title": "Iterative Dynamics with Temporal Coherence",
+      "url": "https://box2d.org/files/ErinCatto_IterativeDynamics_GDC2005.pdf",
+      "year": 2005
+    },
+    {
+      "authors": "Goldberg, D.",
+      "database": "acm computing surveys",
+      "source": "ACM Computing Surveys",
+      "source_site": "dl.acm.org",
+      "title": "What every computer scientist should know about floating-point arithmetic",
+      "url": "https://doi.org/10.1145/103162.103163",
+      "year": 1991
+    },
+    {
+      "authors": "IEEE",
+      "database": "ieee standards association",
+      "source": "IEEE Standards Association",
+      "source_site": "standards.ieee.org",
+      "title": "IEEE Standard for Floating-Point Arithmetic",
+      "url": "https://doi.org/10.1109/IEEESTD.2019.8766229",
+      "year": 2019
+    },
+    {
+      "authors": "Fiedler, G.",
+      "database": "gaffer on games",
+      "source": "Gaffer on Games",
+      "source_site": "gafferongames.com",
+      "title": "Floating Point Determinism",
+      "url": "https://gafferongames.com/post/floating_point_determinism/",
+      "year": 2010
+    },
+    {
+      "authors": "Millington, I.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "Game Physics Engine Development: How to Build a Robust Commercial-Grade Physics Engine for Your Game",
+      "url": "https://www.crcpress.com/Game-Physics-Engine-Development-How-to-Build-a-Robust-Commercial-Grade-Physics/Millington/p/book/9780123694713",
+      "year": 2007
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "proceedings of the aaai workshop on challenges in game ai",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A formal approach to game design and game research",
+      "url": "https://www.aaai.org/Library/Workshops/2004/ws04-04-001.php",
+      "year": 2004
+    },
+    {
+      "authors": "Costikyan, G.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Uncertainty in Games",
+      "url": "https://mitpress.mit.edu/9780262018965/uncertainty-in-games/",
+      "year": 2013
+    },
+    {
+      "authors": "Egenfeldt-Nielsen, S.; Smith, J. H.; Tosca, S. P.",
+      "database": "taylor francis",
+      "source": "Routledge",
+      "source_site": "routledge.com",
+      "title": "Understanding Video Games: The Essential Introduction",
+      "url": "https://www.routledge.com/Understanding-Video-Games-The-Essential-Introduction/Egenfeldt-Nielsen-Smith-Tosca/p/book/9781138739178",
+      "year": 2020
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Every stacking game makes a quiet promise before the first block is placed. The tower may wobble, lean, shed a corner piece, or fold sideways under its own weight, but the player expects the collapse to belong to the structure they built. A block dropped two centimetres left of centre should matter; the refresh rate of the telephone in their hand should not. When the same placement survives on a tablet, collapses on a desktop, and collapses again inside the replay that was supposed to prove the original attempt, the complaint is rarely phrased as a numerical analysis problem. The player says the game cheated. That accusation deserves to be taken seriously as design information, because it identifies the exact point where simulation machinery becomes visible as broken rules.\n\nRules are not only the scoring conditions printed in a tutorial. In the account of Salen and Zimmerman, a game is a system of formal constraints whose behaviour emerges when players act inside it, and the credibility of that system depends on outcomes being traceable to permitted actions [1]. A physics stacker delegates part of its rulebook to a rigid-body solver. Contact generation decides whether two corners touch. Friction decides whether a block slides or grips. Sleeping thresholds decide when a trembling tower is declared at rest. Those decisions are rules in every practical sense, even though no designer wrote them as sentences. If they change silently between devices, the player is effectively playing a slightly different game while being shown identical artwork, identical block dimensions and an identical score target.\n\nJuul's distinction between real rules and fictional worlds is useful here because the fiction of a wooden tower invites expectations borrowed from physical objects [2]. Wooden blocks in the hand have mass, edges and friction, but they do not have a frame rate. A player who has stacked real objects knows that a tower near its limit can fall after a delay, sometimes for a reason too small to see. That knowledge buys the digital version some tolerance. It does not buy unlimited tolerance. A real tower does not fall differently because the room contains a faster clock, and a recording of a real tower does not rewrite the ending. The digital version is judged against both standards at once: physical plausibility while playing, and computational repeatability afterwards.\n\nThe fairness problem therefore has three layers that are often collapsed into one argument about determinism. The first layer is solver determinism in the narrow sense: given identical initial state, identical inputs at identical simulation times, and an identical sequence of arithmetic operations, does the program produce identical state at every later step? The second layer is portability: does that identity survive a different processor, compiler, maths library, graphics-driven frame pacing, or physics engine version? The third layer is perceived fairness: when identity cannot be guaranteed, does the game disclose the uncertainty, apply the same tolerance to every player, and show enough of the collapse for the player to understand which structural choice mattered? A studio can solve the first layer completely and still fail the third, because a perfectly repeatable solver can repeatedly produce a collapse that looks arbitrary at full speed.\n\nFixed timestep simulation is the usual foundation. Fiedler's widely used treatment of the game loop separates the rate at which the world is simulated from the rate at which frames are rendered, accumulating real elapsed time and consuming it in fixed increments [3]. Without that separation, a block integrated for 33 milliseconds on a slow device follows a different numerical path from the same block integrated twice for 16.7 milliseconds on a fast one, even before floating-point differences enter the discussion. The difference is not a rounding curiosity. Contact impulses are applied at different penetration depths, friction is sampled at different sliding velocities, and a corner that would have caught on an edge in one schedule may already have passed it in another. Variable timestep physics can be acceptable in a spectacle game where debris is decoration. In a stacking game, where the entire score is the difference between standing and falling, the timestep is part of the competitive rules.\n\nYet fixing the timestep does not make a tower insensitive. Stacked contacts form chains in which a tiny change in one block's angle alters the normal direction at the next contact, which alters a friction impulse, which changes whether a third block begins to rotate. Near the stability boundary, the system behaves less like a calculator accumulating small errors and more like a balance amplifying them. This is why disputes concentrate on the most interesting towers. A squat pyramid stands on every device. A hopeless overhang falls on every device. The tower that wins a leaderboard by one block, placed with its centre of mass a few millimetres inside the support polygon, is precisely the tower whose fate can flip when arithmetic diverges. Fairness engineering must therefore focus on the boundary, not on average behaviour across easy structures.\n\nThis article develops that argument through a deliberately simple numerical model. The model is not a substitute for profiling a particular engine, and its parameters are stated so that a team can replace them with measurements from its own solver. Its purpose is to make magnitudes visible: how large timestep divergence is compared with a block, how quickly a microscopic perturbation can become a millimetre-scale disagreement, how the probability of an outcome flip depends on the stability margin, and what different replay strategies cost for a three-minute attempt. Those magnitudes then support concrete design mechanisms: a declared grace threshold around the collapse boundary, a slow-motion review that begins before the first irreversible motion, solver settings recorded as part of a score, and validation rules for leaderboards that distinguish a verified reconstruction from an unverified claim. The central claim is modest but consequential. A stacking game cannot honestly promise that every near-threshold tower has one device-independent fate. It can promise that every player is judged by the same clock, the same solver contract, the same tolerance band and the same right to inspect the collapse. That is the fairness actually within the designer's gift.\n\nThe contribution of this article is a new framework that separates repeatability, portability and legibility, so that each can be measured, priced and governed on its own terms rather than traded against the others in the dark."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Rigid-body engines used in games rarely solve contact as an exact constraint problem. The sequential impulse approach popularised by Catto's Box2D work iterates over contacts, applying corrective impulses that reduce penetration and relative velocity, and accepts an approximate solution whose quality improves with iteration count [4]. Warm starting reuses impulses from the previous step, which improves stability for resting stacks but also makes the result depend on history in a way that must be reproduced exactly in a replay. Position correction, often applied as a fraction of penetration depth per step, deliberately trades physical purity for towers that do not sink or jitter. Each of these choices is defensible. Together they mean that the solver is an authored approximation with tunable behaviour, not a neutral window onto Newtonian mechanics. Changing iterations from four to eight does not merely make the same tower more accurate; it can change which contact yields first, and therefore which way the tower falls.\n\nThat approximation interacts with floating-point arithmetic. Goldberg's classic survey explains that binary floating-point represents most decimal and geometric quantities approximately, and that operations such as addition are not associative, so the order in which impulses are summed can change the last bits of a result [5]. The IEEE 754 standard defines formats and rounding behaviour for individual operations, which is a necessary foundation for reproducibility, but it does not by itself guarantee that two programs, or two builds of one program, perform the same operations in the same order with the same intermediate precision [6]. Fiedler's discussion of floating-point determinism makes the practical point for games: identical source code can diverge across platforms when compilers contract multiply-add operations differently, when extended precision registers are used, or when maths functions come from different libraries [7]. Determinism is therefore a property of a whole build and execution environment, not a property that a physics library possesses in isolation.\n\nMillington's treatment of game physics engines emphasises the engineering compromises behind collision detection, contact resolution and resting contact, including the need for thresholds below which motion is treated as settled [8]. Sleeping is a good example of a threshold with fairness consequences. A tower whose blocks fall asleep quickly is judged standing sooner, consumes less processor time, and is less likely to creep into collapse during a long scoring pause. A tower kept awake by a stricter velocity threshold may continue to settle, rotate by fractions of a degree, and eventually cross the boundary. Neither behaviour is uniquely correct. What matters for competition is that the threshold is fixed, disclosed in the solver contract, and identical for the attempt and its replay. A settings menu that lets one player reduce physics quality for battery life while another plays at full quality may be humane for casual play, but scores from those modes should not share a leaderboard without qualification.\n\nDesign theory explains why these technical details surface as moral language. Schell's lenses direct attention to the experience produced by a system, including whether players feel that outcomes respond to their decisions [9]. A collapse that begins with no visible cause, at a moment when the player has already released the block and is waiting for the verdict, breaks that feeling even if the solver behaved exactly as specified. The delay is part of the problem. In many stacking games the decisive motion is slow at first: a block rotates through a fraction of a degree, friction holds, then slips, then the centre of mass passes the support edge and gravity takes over quickly. At normal speed the player sees stillness followed by sudden ruin, and the missing middle is filled with suspicion. Slow-motion review is not cosmetic in this context. It restores the causal chain that the real-time presentation compressed.\n\nThe Mechanics-Dynamics-Aesthetics framework of Hunicke, LeBlanc and Zubek helps separate the layers a designer can actually adjust [10]. The mechanic is placement and release. The dynamics include leaning, sliding, settling and collapse. The aesthetic at stake is not only challenge but trust: the sense that the tower is an honest opponent. A grace threshold operates at the boundary between dynamics and aesthetics. Mechanically, it says that a block whose centre crosses a support edge by less than a stated distance, or a tower whose lean remains below a stated angle for a stated time, is not yet counted as fallen. Dynamically, it widens the basin of survival around the boundary. Aesthetically, it converts an invisible numerical coin-flip into a visible rule that players can learn, aim for and dispute on equal terms.\n\nUncertainty is not the enemy in this analysis. Costikyan argues that uncertainty is a central source of game value, arising from opponents, hidden information, randomness and the player's own execution [11]. A stacking tower should retain uncertainty about whether an ambitious overhang will hold; without it, placement becomes arithmetic. The objectionable uncertainty is of a different kind: uncertainty about which rules judged the attempt. Players accept that a block might slip. They do not accept that it slipped because their telephone rendered at 90 hertz while a rival's rendered at 60, or because the replay was reconstructed by a newer solver. Fairness design therefore does not aim to remove suspense from the boundary. It aims to move the boundary from inside the arithmetic, where it is invisible and device-dependent, to a declared threshold in the game rules, where it is visible and shared.\n\nA broader account of digital games as rule systems with audiovisual presentation also warns against treating the simulation as the whole game [12]. The camera angle during settling, the sound of a block beginning to scrape, the decision to freeze input while the tower decides, and the wording of the failure message all shape whether a collapse is read as consequence or as malfunction. A message that says only that the tower fell invites the player to supply a cause, and the cause supplied is often the machine. A review that highlights the first block whose support margin became negative, shows its margin shrinking over the preceding second, and names the threshold that was crossed gives the player a structural explanation. That explanation may still disappoint, but disappointment aimed at one's own overhang is the emotion the game was designed to produce. Disappointment aimed at the device is churn.\n\nThree distinctions organise the rest of the article. First, repeatability on one build is achievable and should be demanded: fixed timestep, seeded randomness, input stamped to simulation steps, and no dependence on render rate. Second, exact equality across all hardware is a stronger claim that must be tested, priced and sometimes refused, particularly when near-threshold sensitivity amplifies last-bit differences into visible divergence. Third, perceived fairness can be designed even where exact equality cannot be guaranteed, through grace bands, recorded solver contracts, honest replay labels and collapse review. Confusing these three claims leads to two opposite errors. One error is to promise perfect determinism and then treat every disputed tower as a player misunderstanding. The other is to shrug at divergence as inevitable physics and leave frame rate, solver quality and replay version to chance. The model that follows is intended to show where the boundary between those errors lies."
+    },
+    {
+      "title": "Method",
+      "text": "The scenario is a single-player stacking attempt with forty rectangular blocks, each 60 millimetres long, 20 millimetres wide and 15 millimetres thick in world units, built into a tower roughly 600 millimetres tall. The player places blocks one at a time, and after the final release the tower must remain standing for a six-second settling window before the score is banked. A collapse is counted when any scored block falls below its placement layer or when the tower's lean exceeds the declared threshold. These dimensions follow the fixed timestep discipline of Fiedler [3] and the iterative contact treatment of Catto [4]. They are ordinary rather than extreme. The block is large enough that millimetre margins matter to a player, and small enough that a five-millimetre disagreement is a visible fraction of its width.\n\nThe protocol compares four simulation rates, selected by the criteria of device coverage and solver cost, and the analysis procedure follows the same selection for every tower sample: 30, 60, 120 and 240 steps per second, corresponding to timesteps of 33.3, 16.7, 8.33 and 4.17 milliseconds. Integration divergence is modelled to first order as E = C times dt, with C set to 0.12 metres per second, a coefficient representing the combined effect of gravity integration, contact correction and friction sampling in a settling stack. This linear form is appropriate for the semi-implicit integration and per-step position correction used in typical game solvers, where global error over a fixed interval scales approximately with the step size. It yields divergence scales of 4.0 millimetres at 30 hertz, 2.0 millimetres at 60 hertz, 1.0 millimetre at 120 hertz and 0.5 millimetres at 240 hertz. The coefficient is illustrative, and a production team should measure it by running a reference tower at several rates and recording the spread of final block positions. The qualitative conclusion does not depend on the exact coefficient: every halving of the timestep halves this component of disagreement, and the cost of that halving is paid in solver work every second of play.\n\nSolver cost is estimated from contact count. A forty-block tower is assumed to maintain an average of 2.2 contacts per block during settling, or 88 contacts. At four, eight and sixteen solver iterations, that is 352, 704 and 1,408 contact-impulse evaluations per step. At 60 steps per second the figures become 21,120, 42,240 and 84,480 evaluations per second; at 120 steps per second they double again. These counts exclude broad-phase collision detection, integration and rendering, so they understate total cost, but they expose the trade-off that matters for fairness policy. Raising both rate and iterations multiplies work by four, and on a low-end telephone that cost appears as heat, battery drain or dropped frames. If dropped frames are allowed to change the simulation schedule, the attempt to buy fairness with a finer timestep destroys it through variable pacing. The accumulator must therefore cap catch-up steps and slow the game clock rather than silently enlarging the timestep, or the score must be marked as produced under degraded conditions.\n\nFloating-point divergence is modelled separately from timestep divergence, because it persists even when every device uses the same fixed step. An initial positional perturbation of one tenth of a micrometre, 0.0001 millimetres, represents a last-bit difference in a coordinate of order one metre stored in single precision. During settling, that perturbation is assumed to grow exponentially at a rate lambda, so divergence after t seconds is delta-zero multiplied by the exponential of lambda t. Three regimes are considered: lambda of 1.2 per second for a calm, well-supported stack; 1.8 per second for a leaning tower with active friction contacts; and 2.4 per second for a tower already creeping toward failure. Over the six-second window these give growth factors of about 1,339, 49,021 and 1.79 million respectively, turning the initial perturbation into roughly 0.13 millimetres, 4.9 millimetres and 179 millimetres. The last figure should not be read as a literal displacement prediction, because once divergence reaches the size of a block the trajectories have simply separated into different collapses. Its meaning is that in the creeping regime, last-bit differences are sufficient to choose the ending.\n\nOutcome-flip probability connects divergence to the stability margin. Let m be the distance, in millimetres, by which the decisive block's centre of mass remains inside its support edge at the end of settling, and let sigma be the standard deviation of cross-device positional divergence for that block. The flip probability is modelled as the probability that a normally distributed perturbation exceeds the margin, which is the standard normal cumulative function evaluated at negative m over sigma. Four divergence scales are tabulated: 0.5, 2, 5 and 12 millimetres, representing respectively a high-rate well-tested build, a typical 60-hertz build, a mixed-device population, and a variable-timestep or version-mismatched population. Margins from zero to twenty millimetres are considered. The normal form is a modelling convenience, not a claim that solver errors are truly Gaussian, but it captures the essential geometry: flip risk depends on the ratio of margin to divergence, not on either quantity alone.\n\nReplay cost is computed for attempts of sixty and one hundred and eighty seconds. Full-state capture stores, for each of forty bodies, position, orientation, linear velocity and angular velocity, padded to 64 bytes per body, or 2,560 bytes per step. Input-only capture stores a sixteen-byte record per step covering placement commands, release velocity and seed-stream position, with the understanding that most steps contain no new input and could be compressed further. Checkpoint capture stores full state every two seconds plus the input stream, allowing a reviewer to seek to a checkpoint and re-simulate at most two seconds. At 60 steps per second for 180 seconds there are 10,800 steps, so full state occupies about 27.6 megabytes, input-only about 172.8 kilobytes, and checkpoints about 230 kilobytes plus inputs. The ratio between full state and input-only is roughly one hundred and sixty to one, which is why the determinism contract matters commercially as well as competitively.\n\nGrace thresholds are evaluated against an assumed distribution of stability margins for towers that reach the settling window. Margins are modelled as exponentially distributed with a mean of eighteen millimetres, reflecting the common pattern that many towers are comfortably stable and progressively fewer are balanced near the edge. Under that distribution, the share of towers whose margin lies within a grace band of width g is one minus the exponential of negative g over eighteen. Bands of 2, 5, 10 and 15 millimetres therefore cover about 10.5, 24.3, 42.6 and 56.5 per cent of settling towers. Those percentages are not recommendations; they are a warning about scale. A grace band wide enough to absorb mixed-device divergence touches a large fraction of all serious attempts, so it changes game balance and scoring, not merely dispute handling. It must be designed, playtested and announced like any other rule.\n\nFinally, the method distinguishes three replay labels used in the discussion. A verified replay is re-simulated under the recorded solver contract and matches the recorded outcome and final-state hash within tolerance. A reconstructed replay uses the recorded inputs but a different solver version, rate or arithmetic environment, and is presented as an approximation. A visual replay plays back stored state and makes no claim that the current solver would produce that outcome. Much player anger comes from presenting the second or third kind with the authority of the first. The labels cost nothing to implement compared with the solver work, and they convert a hidden technical limitation into an honest statement about what the recording proves."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result is that timestep choice is a fairness setting before it is a performance setting. In the model, a device simulating at 30 hertz carries a four-millimetre divergence scale into the settling window, while a device at 120 hertz carries one millimetre. Against a block twenty millimetres wide, four millimetres is a fifth of the width, easily enough to decide whether a centre of mass remains inside a support edge. Two players who place identically but simulate at different rates are not receiving the same judgement with different smoothness; they are receiving different judgements. This is the strongest argument for a fixed simulation rate that is identical across devices, with rendering interpolation absorbing the difference between display refresh and simulation step [3]. A 120-hertz telephone may render interpolated motion more smoothly than a 60-hertz one, and that smoothness may help the player's hand, but the tower's fate should be computed on the same clock for both.\n\nChoosing that clock involves a genuine trade-off rather than a race to the finest step. Moving from 60 to 120 steps per second halves first-order divergence from 2.0 to 1.0 millimetres in the model, and moving to 240 halves it again to 0.5 millimetres. Each move doubles solver evaluations: the forty-block tower at eight iterations rises from 42,240 contact evaluations per second at 60 hertz to 84,480 at 120 hertz and about 169,000 at 240 hertz. On desktop hardware that cost is trivial. On the low-end telephones where many casual stacking games earn their audience, it competes with rendering, thermal limits and battery expectations. A team that mandates 240 hertz and then allows the accumulator to drop steps under load has not bought determinism; it has bought a variable timestep with extra steps. The honest options are to pick a rate the weakest supported device can sustain, to separate casual and ranked modes by solver contract, or to accept a wider grace band that absorbs the divergence of the cheaper rate. Pretending the rate does not matter is the one option the numbers rule out.\n\nSolver iterations deserve the same treatment. Four iterations leave more residual penetration and velocity error in a resting stack than eight, which shows up as creep, jitter and delayed collapse. Sixteen iterations produce a calmer tower but at twice the cost of eight, and with diminishing returns once contacts are nearly satisfied. The fairness requirement is not a particular number; it is that the number is fixed for a given mode, recorded with the score, and reproduced in replay. A quality setting that quietly reduces iterations when the battery is low is a rules change applied to one player. If such a setting exists for accessibility or device survival, its scores belong in a separate pool, exactly as a different block size would. This follows from treating the solver as part of the rule system rather than as presentation [1][4].\n\nThe floating-point results set the limit of what fixing the clock can achieve. In the calm regime, with lambda of 1.2 per second, a last-bit perturbation grows to only about 0.13 millimetres over six seconds, far below any margin a player could aim for, and cross-device agreement is a reasonable expectation. In the leaning regime, lambda of 1.8 per second, the same perturbation reaches about 4.9 millimetres, which is comparable to the entire divergence budget of a 30-hertz simulation and large enough to flip towers balanced within a few millimetres of the edge. In the creeping regime the trajectories separate completely. The important insight is that sensitivity is a property of the tower the player built, not only of the machine judging it. The most ambitious towers manufacture their own sensitivity. A designer cannot remove that sensitivity without removing the lean, the friction and the delayed slip that make stacking tense [11]. What the designer can do is refuse to let sensitivity masquerade as certainty.\n\nOutcome-flip probabilities make the boundary concrete. With a divergence scale of half a millimetre, a tower with a two-millimetre margin flips with probability below one in ten thousand, and even a one-millimetre margin flips only about 2.3 per cent of the time. With a two-millimetre divergence scale, typical of the model's 60-hertz build, a two-millimetre margin flips about 15.9 per cent of the time, a five-millimetre margin about 0.6 per cent, and a ten-millimetre margin almost never. With a five-millimetre divergence scale, representing a mixed-device population, a five-millimetre margin still flips about 15.9 per cent of the time and a ten-millimetre margin about 2.3 per cent. With a twelve-millimetre scale, the variable-timestep or version-mismatch case, even a twenty-millimetre margin, a full block width, flips about 4.8 per cent of the time. Two lessons follow. First, divergence scale is destiny: halving sigma does more for fairness than any amount of post-collapse explanation. Second, there will always be a margin small enough that the outcome is a coin toss across devices, because at zero margin the flip probability is one half under every regime. The design question is where that coin-toss zone sits relative to margins players can perceive and control.\n\nGrace thresholds move the coin-toss zone into the open. Suppose the game declares that a tower counts as standing if its decisive margin remains above negative five millimetres, that is, if the centre of mass crosses the support edge by no more than five millimetres during settling and then recovers or sleeps. Under the assumed margin distribution, about 24.3 per cent of settling towers fall inside a five-millimetre band, so the rule will visibly rescue a substantial minority of attempts. That visibility is a feature if the band is drawn in the review and taught in the tutorial, because players learn to aim for the band as they learn any other tolerance, like the width of a goal or the timing window of a jump. It is a defect if the band is hidden, because rescued towers look like favouritism and unrescued towers just outside the band look like theft. A two-millimetre band covers about 10.5 per cent of towers and suits a high-rate, single-build population. A ten-millimetre band covers about 42.6 per cent and would transform the game's difficulty; it should be considered only when divergence cannot otherwise be controlled, and then scoring should be rebalanced around it. The threshold is a difficulty dial with fairness side effects, and it should be tuned with both in view [9].\n\nSeeded replay design follows from the storage arithmetic. Input-only recording at about 172.8 kilobytes for a three-minute attempt is cheap enough to attach to every leaderboard entry, to upload over a mobile connection, and to keep for the life of a season. Full-state capture at about 27.6 megabytes is not prohibitive for a single shared clip, but it is heavy as a default for every attempt and wasteful when the deterministic contract holds. Checkpointing every two seconds, at roughly 230 kilobytes plus inputs, buys seekable review and bounds re-simulation after a solver update to short segments whose divergence can be detected against the next checkpoint. The recommended default is therefore input plus seed plus solver contract, with checkpoints at a few seconds' interval for ranked attempts, and full state reserved for exported video or for disputes. What must never be omitted is the contract itself: engine version, timestep, iteration count, sleeping thresholds, grace band, and the arithmetic mode if the build offers one. A replay file without its contract is a story without its rules.\n\nValidation then becomes a mechanical check with honest outcomes. The server, or the receiving client, re-simulates the inputs under the recorded contract and compares the outcome and a hash of final block positions quantised to, say, half a millimetre. A match earns the verified label. A mismatch under the same contract indicates tampering, corruption or a determinism bug, and the score should be quarantined rather than silently accepted. A mismatch under a different contract, because the engine has been updated since the attempt, earns the reconstructed label: the replay may still be shown, but it should not be used to strip a score that was valid under the rules of its day. This distinction protects players from retroactive rule changes, which are a fairness violation even when the new solver is better. Seasons, solver versions and leaderboard pools should advance together, with old pools frozen rather than re-judged [2].\n\nSlow-motion collapse review is the mechanism that converts these policies into felt fairness. The review should begin at least one second before the first block crosses the grace threshold, play at a tenth to a quarter of real speed, and highlight three things: the block whose margin crossed first, the support edge it crossed, and the margin value as it shrinks through zero into the grace band and beyond. Camera movement should be restrained, because a swooping camera during the review reintroduces the suspicion that presentation is hiding something. Sound can mark the first scrape or slip, which is often the true beginning of collapse and is inaudible at full speed under music. The review should be skippable, because forcing a player to watch every failure in slow motion would punish experimentation, but it should be one tap away from the failure screen and from any leaderboard replay. Its purpose is causal legibility: the player should leave knowing which placement to change [10][12].\n\nFinally, the design should decide in advance what happens when the contract cannot be honoured on a particular device. Thermal throttling, an operating system update that changes maths library behaviour, or a new telephone whose processor contracts operations differently can all widen divergence after launch. The graceful responses are to move affected scores to a reconstructed pool, to widen the grace band for everyone in a new season, or to lower the simulation rate to one the device can sustain and re-baseline the leaderboard. The ungraceful response is to let the divergence widen silently while continuing to present scores as comparable. Players forgive many technical limitations when they are named. What they do not forgive is discovering that the comparison they trusted was never valid. Collapse fairness, in the end, is less about making towers fall identically everywhere than about ensuring that when they fall differently, the difference is bounded, declared, equally applied and open to inspection. Reference towers balanced within one, two, five and ten millimetres of the edge should be run across the device matrix after every engine or compiler change, and any widening of the measured divergence scale should be announced as a balance change."
+    },
+    {
+      "title": "Conclusion",
+      "text": "A physics stacking game asks the player to trust an invisible judge. The solver decides whether contacts hold, whether friction grips, whether a trembling tower has settled and whether a lean has become a collapse. This article has argued that fairness in such a game rests on three separable commitments. The first is repeatability: a fixed timestep independent of render rate, inputs stamped to simulation steps, seeded randomness drawn in a fixed order, and solver settings that do not change quietly with battery level or device class. The second is honesty about portability: floating-point divergence amplified by a leaning tower can reach millimetre scale within a single settling window, so exact equality across all hardware is a claim to be measured and priced, not assumed. The third is legibility: a declared grace band, a recorded solver contract, labelled replays and a slow-motion review that shows the first margin to cross its threshold.\n\nThe numerical model gives those commitments scale. Halving the timestep halves first-order divergence, from four millimetres at 30 hertz to half a millimetre at 240 hertz in the scenario, at a solver cost that doubles with each step. A last-bit perturbation can grow to about five millimetres in six seconds in a leaning tower, which is why towers balanced within a few millimetres of the edge will sometimes flip outcome across devices no matter how carefully the clock is fixed. Flip probability depends on the ratio of stability margin to divergence scale, so reducing divergence and widening the declared grace band are two handles on the same quantity, with opposite effects on difficulty. Input-only seeded replays are roughly one hundred and sixty times smaller than full-state capture, which makes verification affordable for every ranked attempt, provided the replay carries the contract under which it was judged.\n\nFor a development team, the practical sequence is short. Fix the simulation rate for each mode and defend it under load by slowing the game clock rather than stretching the step. Freeze solver iterations, sleeping thresholds and grace values into a versioned contract, and store that contract with every score and replay. Measure divergence and flip rates on reference towers across the device matrix, and re-measure after every engine or compiler change. Label replays as verified, reconstructed or visual according to what they actually prove, and freeze old leaderboard pools instead of re-judging them under new physics. Build the collapse review around the first threshold crossing, with the grace band drawn where the player can see it. None of these steps requires exotic technology. All of them require deciding that the solver is part of the rules and governing it accordingly.\n\nThe reward is a particular kind of trust. Players will still build towers that fall, sometimes after a delay, sometimes by a margin too small to see unaided. That is the game they signed up for, and the uncertainty of an ambitious overhang is its pleasure [11]. What changes is the explanation available when the tower goes. Instead of a suspicion that the device, the frame rate or a silent update decided the outcome, the player gets a margin, a threshold and a review that shows the structure crossing from brave to impossible. A collapse that can be explained can be learned from, and a game whose failures teach is a game players return to. Determinism, pursued to the limit of what is affordable and declared where it ends, is how a stacking game earns that return.\n\nThat sequence is deliberately unglamorous, and its modesty is the point. Fairness in a stacking game is not a breakthrough waiting for a better engine; it is a set of ordinary engineering disciplines, applied consistently and described honestly, that together extend the player's trust from the visible tower to the invisible arithmetic beneath it. Studios that adopt them will still ship towers that fall by a millimetre. They will no longer ship towers that fall by a mystery."
+    }
+  ],
+  "slug": "collapse-fairness-determinism-replay-physics-stacking-game-design",
+  "tables": [
+    {
+      "caption": "Divergence, solver cost and outcome-flip risk by simulation rate and margin",
+      "rows": [
+        [
+          "Simulation rate",
+          "Timestep (ms)",
+          "Divergence scale (mm)",
+          "Contact evaluations per second at 8 iterations",
+          "Flip risk at 2 mm margin",
+          "Flip risk at 5 mm margin",
+          "Flip risk at 10 mm margin"
+        ],
+        [
+          "30 Hz",
+          33.3,
+          4,
+          21120,
+          "30.9% (sigma 4 mm approx.)",
+          "10.6%",
+          "0.6%"
+        ],
+        [
+          "60 Hz",
+          16.7,
+          2,
+          42240,
+          "15.9%",
+          "0.6%",
+          "below 0.01%"
+        ],
+        [
+          "120 Hz",
+          8.33,
+          1,
+          84480,
+          "2.3%",
+          "below 0.01%",
+          "below 0.01%"
+        ],
+        [
+          "240 Hz",
+          4.17,
+          0.5,
+          168960,
+          "below 0.01%",
+          "below 0.01%",
+          "below 0.01%"
+        ],
+        [
+          "Mixed devices (sigma 5 mm)",
+          "varies",
+          5,
+          "varies",
+          "34.5%",
+          "15.9%",
+          "2.3%"
+        ],
+        [
+          "Variable timestep (sigma 12 mm)",
+          "varies",
+          12,
+          "varies",
+          "43.4%",
+          "33.9%",
+          "20.2%"
+        ]
+      ],
+      "source": "Author's scenario model: E = 0.12 x dt metres, 88 contacts, flip risk Phi(-m/sigma). Parameters stated in the Method section."
+    },
+    {
+      "caption": "Replay storage and grace-band coverage for a forty-block tower",
+      "rows": [
+        [
+          "Design or band",
+          "60-second attempt",
+          "180-second attempt",
+          "What it proves",
+          "Grace coverage of settling towers"
+        ],
+        [
+          "Full state at 60 Hz",
+          "9.2 MB",
+          "27.6 MB",
+          "Visual reconstruction on any solver",
+          "not applicable"
+        ],
+        [
+          "Input plus seed at 60 Hz",
+          "57.6 KB",
+          "172.8 KB",
+          "Exact reconstruction only under the recorded solver contract",
+          "not applicable"
+        ],
+        [
+          "Checkpoints every 2 s plus inputs",
+          "76.8 KB plus inputs",
+          "230.4 KB plus inputs",
+          "Seekable review; divergence detectable at each checkpoint",
+          "not applicable"
+        ],
+        [
+          "Grace band 2 mm",
+          "not applicable",
+          "not applicable",
+          "Absorbs high-rate single-build divergence",
+          "10.5%"
+        ],
+        [
+          "Grace band 5 mm",
+          "not applicable",
+          "not applicable",
+          "Absorbs typical 60 Hz divergence",
+          "24.3%"
+        ],
+        [
+          "Grace band 10 mm",
+          "not applicable",
+          "not applicable",
+          "Absorbs mixed-device divergence; rebalances difficulty",
+          "42.6%"
+        ]
+      ],
+      "source": "Author's scenario model: 2,560 bytes full state per step, 16 bytes input per step, margins exponential with 18 mm mean."
+    }
+  ],
+  "title": "Collapse fairness in physics stacking games: solver determinism, fixed timesteps, seeded replays and the grace band"
+}

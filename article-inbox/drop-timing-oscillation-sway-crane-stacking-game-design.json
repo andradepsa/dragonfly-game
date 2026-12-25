@@ -1,0 +1,331 @@
+{
+  "abstract": "Objective: This article analyses drop timing in crane stacking games, where a block hangs from a swinging cable and the player chooses the single instant of release. Method: A transparent pendulum model treats horizontal sway as simple harmonic motion and the fall as projectile motion under gravity. Six scenarios vary cable length, sway amplitude and drop height for a two-metre block, computing period, peak speed, fall time, the release phase that lands on centre, and how many milliseconds of timing error a given landing tolerance allows. Timing scatter is then converted into landing-offset probabilities, and four aim assists are priced against the same baseline. Result: In the baseline case, a six-metre cable, two-and-a-half-metre amplitude and two-metre drop, the correct release occurs 0.54 seconds before the block crosses centre, while it is still 1.58 metres short of the target, because horizontal velocity carries it forward during the 0.64-second fall. A quarter-metre tolerance corresponds to only 61 milliseconds either side of that instant. Raising amplitude, shortening the cable or increasing drop height each compress the window further, and combining all three leaves 38 milliseconds. Conclusion: Difficulty in this genre is a timing-window budget, not a vague feeling of speed. Designers should ramp one variable at a time, show the predicted landing point or damp release velocity as assistance, and reserve snap-to-centre for small offsets so that skill remains visible in the stack.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Drop timing, pendulum sway and aim assistance in crane stacking games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, built the pendulum and projectile scenario model of crane stacking drop timing, computed release phase, landing sensitivity, timing windows and aim-assist effects, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs are stated in the Method section; no external dataset was used. The scenario calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Crane stacking game design is discussed through general design patterns and published research.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Sway: x(t) = A sin(omega t) and v(t) = A omega cos(omega t), with omega = sqrt(g / L) and period T = 2 pi / omega. Baseline L = 6 m gives omega = sqrt(9.81 / 6) = 1.28 rad/s and T = 4.91 s; amplitude A = 2.5 m gives peak speed A omega = 3.20 m/s at the centre crossing.",
+    "Fall: t_f = sqrt(2h / g) and landing offset x_land = x_r + v_r t_f. Baseline h = 2 m gives t_f = sqrt(4 / 9.81) = 0.64 s. Releasing above the centre (x_r = 0, v_r = 3.20 m/s) lands at 0 + 3.20 x 0.64 = 2.04 m past centre, a full block width away.",
+    "Centred release: tan(phi) = -omega t_f. Baseline omega t_f = 1.28 x 0.64 = 0.82, so phi = -39.2 degrees, lead time = 0.685 / 1.28 = 0.54 s before centre crossing, release position x_r = 2.5 sin(-39.2 degrees) = -1.58 m and release velocity v_r = 3.20 cos(-39.2 degrees) = 2.48 m/s, giving drift 2.48 x 0.64 = 1.58 m that exactly cancels the shortfall.",
+    "Sensitivity S = dx_land / dt_r at the centred release. Baseline S = 4.13 m of offset per second of timing error, so a 0.25 m tolerance allows 0.25 / 4.13 = 0.061 s, that is plus or minus 61 ms; 50 ms error gives 0.21 m offset and 100 ms gives 0.41 m, matching direct evaluation of the landing equation.",
+    "Scenario check, late game: L = 5 m, A = 3.0 m, h = 3.5 m gives omega = 1.40 rad/s, T = 4.49 s, peak speed 4.20 m/s, t_f = sqrt(7 / 9.81) = 0.85 s, phi = -49.8 degrees, lead time 0.62 s, release position -2.29 m and S = 6.51 m/s, so the 0.25 m window is 0.25 / 6.51 = 38 ms.",
+    "Assist check, velocity damping k: centred phase satisfies tan(phi) = -k omega t_f. Baseline with k = 0.5 gives phi = -22.2 degrees, lead time 0.30 s, release position -0.94 m, sensitivity 3.45 m/s and a 0.25 m window of 72 ms, against 61 ms undamped; k = 0 gives release above centre and a 78 ms window."
+  ],
+  "keywords": [
+    "crane stacking games",
+    "drop timing",
+    "pendulum sway",
+    "release phase",
+    "landing offset",
+    "aim assist"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T14:25:00Z",
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: a formal approach to game design and game research",
+      "url": "https://www.aaai.org/Library/Workshops/2004/ws04-04-001.php",
+      "year": 2004
+    },
+    {
+      "authors": "Ling, S. J.; Sanny, J.; Moebs, W.",
+      "database": "openstax",
+      "source": "OpenStax University Physics Volume 1",
+      "source_site": "openstax.org",
+      "title": "University Physics Volume 1",
+      "url": "https://openstax.org/details/books/university-physics-volume-1",
+      "year": 2016
+    },
+    {
+      "authors": "Fitts, P. M.",
+      "database": "apa psycnet",
+      "source": "Journal of Experimental Psychology",
+      "source_site": "doi.org",
+      "title": "The information capacity of the human motor system in controlling the amplitude of movement",
+      "url": "https://doi.org/10.1037/h0055392",
+      "year": 1954
+    },
+    {
+      "authors": "Cairns, P.; Power, C.; Barlet, M.; Haynes, G.",
+      "database": "sage journals",
+      "source": "Games and Culture",
+      "source_site": "journals.sagepub.com",
+      "title": "Enabled players: the value of accessible digital games",
+      "url": "https://doi.org/10.1177/1555412019893877",
+      "year": 2021
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "source": "Springer",
+      "source_site": "link.springer.com",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    },
+    {
+      "authors": "Fullerton, T.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "Game Design Workshop: A Playcentric Approach to Creating Innovative Games",
+      "url": "https://www.crcpress.com/Game-Design-Workshop-A-Playcentric-Approach-to-Creating-Innovative-Games/Fullerton/p/book/9781138098770",
+      "year": 2019
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "url": "https://mitpress.mit.edu/9780262516518/half-real/",
+      "year": 2005
+    },
+    {
+      "authors": "Costikyan, G.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Uncertainty in Games",
+      "url": "https://mitpress.mit.edu/9780262018962/uncertainty-in-games/",
+      "year": 2013
+    },
+    {
+      "authors": "Deterding, S.; Dixon, D.; Khaled, R.; Nacke, L.",
+      "database": "acm",
+      "source": "Proceedings of MindTrek 2011",
+      "source_site": "doi.org",
+      "title": "From game design elements to gamefulness: defining gamification",
+      "url": "https://doi.org/10.1145/2181037.2181040",
+      "year": 2011
+    },
+    {
+      "authors": "Ryan, R. M.; Rigby, C. S.; Przybylski, A.",
+      "database": "springer",
+      "source": "Motivation and Emotion",
+      "source_site": "link.springer.com",
+      "title": "The motivational pull of video games: a self-determination theory approach",
+      "url": "https://doi.org/10.1007/s11031-006-9051-8",
+      "year": 2006
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A crane stacking game asks for one decision repeated under worsening conditions. A block, crate, girder or container hangs from a cable, swings across the top of a growing tower, and the player taps, clicks or presses a button to let go. Everything before that instant is observation; everything after it is physics. If the block lands squarely, the tower grows and the next load arrives. If it lands offset, the overhanging part may be sliced away, the tower may lean, or the run may end outright. The whole genre therefore lives inside a fraction of a second: the moment of release, chosen while the load is moving.\n\nThat moment is harder to judge than it looks, because the place where the block is released is not the place where it lands. A swinging load carries horizontal velocity, and during its fall that velocity keeps acting. A player who releases when the block is visually above the target has usually released too late: the block drifts past the centre while falling, lands on the far edge, and teaches a lesson that feels unfair until the pattern is understood. Skilled play means releasing early, while the block is still approaching, trusting that momentum will finish the journey. This lead-the-target judgement is the core skill of the genre, and it is exactly what a designer can measure, tune and assist.\n\nGames are systems of rules whose outcomes players learn to anticipate, and the pleasure comes from reading a system well enough to act inside it [1]. In a crane game the system is unusually legible: a pendulum, a fall, a landing. Yet legibility does not mean easiness. Designers routinely describe later levels as faster or swingier without stating how much harder the timing judgement has actually become. A modest change in cable length or sway amplitude can halve the time window in which a good release must occur, while a dramatic-looking change in scenery may leave the window untouched. Without numbers, difficulty ramps are guesswork dressed as intuition.\n\nThis article puts numbers on the release instant. It builds a small, fully stated model of pendulum sway and projectile fall, then uses that model to answer practical design questions. How early, in seconds and in metres, must a player release for a centred landing? How much landing offset does a fifty or one hundred millisecond timing error create? Which difficulty lever, larger amplitude, higher frequency or greater drop height, compresses the player's timing window most, and what happens when levers are combined? Finally, what do common aim assists actually buy: a predicted-landing ghost, damping of horizontal velocity at release, slow motion near the target, and snap-to-centre within a small offset?\n\nThe argument developed below is that drop timing should be designed as a budget. Every scenario grants the player a timing window, measured in milliseconds, inside which a release produces an acceptable landing. Amplitude, frequency and drop height spend that budget; assists refund part of it; scoring bands such as perfect, good and clipped should be set from the same arithmetic rather than from round numbers in metres alone. A designer who knows the budget can make a level harder by a chosen amount, can explain why a tower fell, and can offer assistance that helps struggling players without quietly deleting the skill the game is about. The model is deliberately simple, and its limits are stated, but simplicity is the point: the arithmetic fits on one page and can be checked by any team before a single playtest session is booked.\n\nThe genre also shows why a single input can sustain a whole game. There is no steering after release, no correction in mid-air and no second button to rescue a poor judgement, so attention concentrates entirely on reading the swing. That concentration is fragile. Visual clutter behind the tower, a camera that drifts while the load crosses, or a cable rendered too thin to judge angle can all add effective timing error that has nothing to do with the player's understanding. Conversely, a clean silhouette, a shadow that tracks the block on the tower top, and a sound cue tied to swing phase can return milliseconds to the player without touching the physics. Designers sometimes treat presentation as decoration layered over mechanics, but in a timing game presentation is part of the timing system, because it determines how accurately the player can estimate phase. The contribution of this article is a new framework that denominates that budget in milliseconds. The budget view therefore extends beyond cable and amplitude to everything that helps or hinders the estimate, a point consistent with the systems view of play in [1] and with the feedback concerns raised by Schell [2]."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Three bodies of work meet in the swinging crane. The first is game design theory. Salen and Zimmerman treat a game as a system of rules that produces meaningful play when players can connect their actions to outcomes [1]. Schell's lenses similarly ask whether the core mechanic gives clear feedback and whether difficulty grows at a pace the player can absorb [2]. The MDA framework separates mechanics, the rules and components, from dynamics, the behaviour those rules produce at run time, and from aesthetics, the felt experience [3]. A crane game is a clean illustration: the mechanics are pendulum period, release and gravity; the dynamics are lead-the-target timing and accumulating overhang; the aesthetic is tension held and discharged in a single press. Changing a mechanic such as cable length is never only a physics change, because it propagates through dynamics into felt fairness.\n\nThe second body of work is classical mechanics. For small to moderate swing angles, a pendulum behaves as a harmonic oscillator whose period depends on cable length and gravity but, to first order, not on mass or amplitude [4]. Horizontal position varies sinusoidally, horizontal velocity is greatest at the centre of the swing and zero at the extremes, and acceleration always points back toward the centre. Once released, the block becomes a projectile: vertical motion accelerates downward while horizontal velocity, ignoring air resistance, stays constant [4]. These two facts together explain the genre's central surprise. The block is fastest exactly where a novice wants to release it, above the target, and that speed is precisely what carries it beyond the target during the fall. The correct release point is displaced toward the incoming side by an amount that grows with fall time.\n\nThe third body of work concerns human timing and motor control. Fitts's law relates movement time to target distance and width, and its long research tradition shows that narrower targets demand slower, more careful action [5]. A crane release is not a pointing movement, but the same trade-off appears in temporal form: the acceptable landing band, converted through sway speed, becomes an acceptable time band, and players must place a single discrete press inside it. Research on accessible games warns that timing demands are a common barrier and that assists should widen participation without removing agency [6]. Difficulty adjustment research adds that challenge can be adapted to player performance, but only if the underlying difficulty variable is measurable in the first place [7].\n\nPlaycentric design practice supplies the method for connecting these strands: build, play, observe where players misjudge, and retune [8]. In crane games the characteristic misjudgement is releasing over the target rather than before it. That error is informative. It shows the player is using position as the cue when the game actually rewards a phase cue: release at a particular point in the swing cycle, early enough for drift to complete the placement. Juul's account of games as half-real, rule systems wrapped in fiction, helps explain why the fiction matters here [9]. A crane, a cable and a heavy block invite real-world expectations about momentum, so a game that cancelled horizontal velocity at release would feel wrong even if it were easier; the fiction promises physics, and the rules are expected to honour the promise.\n\nUncertainty is the final ingredient. Costikyan argues that games thrive on uncertainty that players can gradually master rather than randomness they merely endure [10]. Pendulum sway is deterministic uncertainty of the best kind: perfectly predictable in principle, demanding in practice because the player must convert a moving visual signal into one timed press. Feedback design determines whether that mastery grows. If the game shows only where the block landed, players learn slowly. If it shows release point, drift path and landing offset together, the phase cue becomes visible and improvement accelerates. Deterding and colleagues caution that feedback and reward elements borrowed without understanding the underlying activity can distort it [11]; a perfect-landing bonus, for example, should reward centred placement, not encourage reckless early releases that happen to snap into place.\n\nMotivation research completes the picture. Self-determination theory links sustained engagement to feelings of competence, autonomy and relatedness [12]. A timing window that shrinks invisibly undermines competence, because failure arrives without an intelligible cause. A window that shrinks in announced steps, with assists the player can choose, protects competence while still raising challenge. The theoretical claim of this article follows directly: the milliseconds of timing window are the currency in which challenge, feedback and assistance should all be denominated, because that is the currency the player's nervous system actually spends.\n\nA further theoretical distinction separates anticipation from reaction. A player cannot wait to see the block reach the ideal release point and then press, because perception and motor delay would carry the press well past that point; instead the player predicts the crossing and schedules the press in advance, using the rhythm of previous swings as a clock. This is why a steady period is so valuable early in a game and why changing cable length mid-run is disruptive out of proportion to the window change alone. The player has built an internal oscillator matched to the crane, and a frequency change forces that oscillator to be rebuilt while the tower is already tall. Motor-control research on timed interception makes the same point in laboratory settings: performance depends on picking up lawful information about time-to-contact, not on raw reaction speed [5]. Accessibility guidance adds that players differ widely in timing capacity, so a single fixed window will be trivial for some and impossible for others unless assists or difficulty choices are offered [6]."
+    },
+    {
+      "title": "Method",
+      "text": "The model has two phases. During sway, the block's horizontal position relative to the target centre is x(t) = A sin(omega t), where A is sway amplitude in metres and omega is angular frequency. The pendulum relation omega = sqrt(g / L) connects frequency to cable length L, with g = 9.81 metres per second squared, and the period is T = 2 pi / omega. Horizontal velocity is v(t) = A omega cos(omega t), reaching its peak A omega at the centre crossing. At release, the block falls through height h. Neglecting the small vertical velocity at release and air resistance, fall time is t_f = sqrt(2h / g), horizontal velocity stays at its release value, and the landing offset relative to the centre is x_land = x_r + v_r t_f, where x_r and v_r are position and velocity at release.\n\nThe centred release satisfies x_land = 0, which gives tan(phi) = -omega t_f for the release phase phi = omega t_r. The negative sign means release happens before the centre crossing, on the incoming side. Two quantities follow: the lead time, how many seconds before centre crossing the player must press, and the release position, how far short of the target the block visibly is when the correct press occurs. The sensitivity of landing offset to timing error is the derivative S = dx_land / dt_r evaluated at the centred release. Sensitivity converts metres of tolerance into milliseconds of timing window: a tolerance of plus or minus 0.25 metres allows a timing error of 0.25 / S seconds either side of the ideal instant. Exact offsets for specific timing errors are also computed directly from the landing equation rather than from the linear approximation, as a check.\n\nSix scenarios span a plausible difficulty ramp for a block two metres wide. The early scenario uses a nine-metre cable, 1.5-metre amplitude and one-metre drop. The baseline uses six metres, 2.5 metres and two metres. Three single-lever variants then change one variable each: amplitude raised to 3.0 metres, cable shortened to four metres with amplitude 2.0 metres so the swing angle stays comparable, and drop height raised to four metres. A late scenario combines a five-metre cable, 3.0-metre amplitude and 3.5-metre drop. Swing angles, arcsine of A over L, range from about ten degrees early to about thirty-seven degrees late, so the harmonic approximation is reasonable early and increasingly stylised late, a point returned to in the discussion.\n\nLanding quality bands are defined in metres of offset: perfect within 0.15 metres, good within 0.25 metres, acceptable within 0.5 metres, and clipped or failed beyond that, with complete miss beyond one metre, half the block width. To translate windows into expected outcomes, player timing error is modelled as normally distributed around the ideal instant with standard deviation of 80 milliseconds, representing a practised but not expert player; 50 and 120 milliseconds are used as skilled and novice comparisons. The probability of landing inside a band is the normal probability that timing error, multiplied by sensitivity, stays within the band. This is an illustrative device, not a claim about any measured population, and its parameters are stated so readers can substitute their own playtest values.\n\nFour assists are priced against the baseline. A predicted-landing ghost shows where the block would land if released now, changing the player's cue from phase estimation to marker alignment. Velocity damping multiplies horizontal velocity at release by a factor k between zero and one, as if a magnet or brake steadied the load. Slow motion scales sway speed by 0.7 while the block crosses the target zone. Snap-to-centre moves any landing within a threshold offset to exactly zero. For damping and snap, exact window and probability changes are computed; for ghost and slow motion, the mechanism of benefit is analysed through the same sensitivity arithmetic. All calculations are deterministic and reproducible from the parameters above; no external dataset and no human participants were involved.\n\nTwo derived quantities are reported alongside the windows because they shape how a scenario feels. The first is the visual lead, the release position in metres short of centre, which tells the designer how counterintuitive the correct press will look. The second is the drift distance during the fall, equal and opposite to the visual lead for a centred landing, which tells the designer how far the block travels while the player is helpless. Scenarios with equal windows can feel very different if one has a small visual lead and short drift while the other demands releasing more than a block width early and watching a long fall. Reporting period, peak speed, fall time, lead time, release position and sensitivity together prevents any single number from being mistaken for difficulty itself. Sensitivity remains the summary measure for execution demand, while lead and drift describe the judgement and the suspense that surround the press. The procedure follows a fixed protocol at each step: scenario selection uses stated criteria for cable, amplitude and height, the analysis compares windows across scenarios, and every data value is derived from the pendulum and projectile relations in [4] rather than sampled from play."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The baseline scenario already contains the genre's lesson in full. A six-metre cable gives omega = 1.28 radians per second and a period of 4.91 seconds, so the block crosses the centre every two and a half seconds or so, alternating direction. Amplitude of 2.5 metres makes peak horizontal speed 3.20 metres per second. A two-metre drop takes 0.64 seconds. If the player releases exactly above the centre, the block drifts 3.20 multiplied by 0.64, about 2.04 metres, during the fall: it lands a full block width past the centre, missing the tower entirely despite a release that looked perfect. The centred release instead occurs at phase minus 39.2 degrees, which is 0.54 seconds before the centre crossing, when the block is still 1.58 metres short of the target and moving at 2.48 metres per second. Drift during the fall is then exactly 1.58 metres, cancelling the shortfall. To a spectator the correct press looks early; to the physics it is the only press that works.\n\nSensitivity at that instant is 4.13 metres of landing offset per second of timing error. The number deserves attention because it is larger than the block's speed at release, 2.48 metres per second. Two effects add: releasing later means releasing from a position closer to the centre, and it also means releasing with different velocity, and before the centre crossing the block is still accelerating, so later releases are faster as well as further along. Position and velocity errors compound rather than cancel. Consequently a 50-millisecond error, roughly three frames at sixty frames per second, moves the landing by 0.21 metres; a 100-millisecond error moves it by 0.41 metres, outside the good band and close to clipping; a 200-millisecond error moves it by 0.82 metres, leaving less than a fifth of the block supported. The good band of plus or minus 0.25 metres corresponds to a timing window of plus or minus 61 milliseconds. The perfect band of 0.15 metres allows only 36 milliseconds, which is close to the limit of reliable human timing under visual guidance, so perfect should be a celebration, not an expectation, at baseline difficulty.\n\nThe early scenario shows how generous a gentle opening can be. A nine-metre cable stretches the period to 6.02 seconds, amplitude of 1.5 metres caps peak speed at 1.57 metres per second, and a one-metre drop lasts 0.45 seconds. The centred release is 0.42 seconds before centre crossing and only 0.64 metres short of the target, a lead that new players can discover by experiment without feeling cheated. Sensitivity is 1.73 metres per second of timing error, so the good band allows plus or minus 144 milliseconds and even a 100-millisecond error lands within 0.17 metres. With timing scatter of 80 milliseconds standard deviation, about 93 percent of releases land in the good band and essentially all land acceptably. That is the right opening: success is common, the lead-the-target idea is visible in miniature, and failure is attributable to gross mistiming rather than noise.\n\nEach difficulty lever spends the budget differently, and the differences matter for feel. Raising amplitude from 2.5 to 3.0 metres on the same cable leaves period, fall time, lead time and release phase unchanged; everything simply scales. Peak speed rises to 3.84 metres per second, the correct release point moves out to 1.90 metres short of centre, sensitivity rises in proportion to 4.95, and the good window narrows from 61 to 50 milliseconds. Amplitude is therefore the purest difficulty lever: the rhythm the player learned still applies, the same phase cue still works, but execution must be sharper. It is the lever to pull when a designer wants the same game, harder.\n\nShortening the cable from six to four metres changes the rhythm itself. Period falls from 4.91 to 4.01 seconds and omega rises to 1.57 radians per second. With amplitude trimmed to 2.0 metres to keep swing angle near thirty degrees, peak speed is 3.13 metres per second, similar to baseline, yet sensitivity rises to 4.43 and the good window narrows to 56 milliseconds. The reason is phase: the centred release phase moves to minus 45 degrees, because a faster oscillator accumulates more phase during the same fall time, and the compounding of position and velocity errors strengthens. Lead time barely changes, 0.50 seconds against 0.54, which can mislead designers who watch only the clock. The player experiences a quicker swing and must re-learn the phase cue, so frequency increases difficulty through both window compression and cue invalidation. Used sparingly, it refreshes the challenge; used constantly, it prevents mastery from consolidating.\n\nRaising drop height from two to four metres is the subtlest lever. Sway is untouched: same cable, same amplitude, same period, same peak speed. But fall time grows from 0.64 to 0.90 seconds, the centred phase moves to minus 49.1 degrees, lead time stretches to 0.67 seconds, and the correct release point retreats to 1.89 metres short of centre. Sensitivity rises to 4.88 and the good window narrows to 51 milliseconds. Height therefore punishes players who judge by position, because the visual gap between release point and target grows, while rewarding players who have internalised the phase cue. It also lengthens the helpless interval after pressing, during which the player can only watch, which raises tension without any additional input demand. Designers should note the asymmetry: height looks like a camera or tower-growth variable, but in timing terms it is as potent as amplitude.\n\nCombining levers multiplies the squeeze. The late scenario, five-metre cable, 3.0-metre amplitude, 3.5-metre drop, has period 4.49 seconds, peak speed 4.20 metres per second, fall time 0.85 seconds, lead time 0.62 seconds and a release point 2.29 metres short of centre, further than a full block width from where it will land. Sensitivity reaches 6.51 metres per second of timing error. The good window is plus or minus 38 milliseconds, the perfect window 23 milliseconds, and a 100-millisecond error throws the landing 0.65 metres off centre. With 80-millisecond timing scatter, only about 37 percent of releases land in the good band, 66 percent land acceptably, and roughly 6 percent miss the block's support altogether. That may be a fine climax for expert players, but as a mid-game setting it would read as unfair, because most failures would come from ordinary human scatter rather than from misunderstanding. The budget framing makes the judgement precise: late settings should be reserved for players whose measured scatter is nearer 50 milliseconds, at which the same scenario returns about 56 percent good landings.\n\nPlayer skill, expressed as timing scatter, interacts with scenario choice in a way designers can plan around. At baseline sensitivity, a novice with 120-millisecond scatter lands in the good band about 39 percent of the time and acceptably about 69 percent; a practised player at 80 milliseconds reaches 55 and 87 percent; a skilled player at 50 milliseconds reaches 77 and 99 percent. The spread between novice and skilled is the game's skill gradient, and it is healthy: better timing visibly builds straighter towers, yet nobody is locked out entirely. In the early scenario the same three players all succeed almost always, which is correct for teaching. In the late scenario the novice lands acceptably only about 47 percent of the time, so towers collapse faster than they grow and learning stalls. A ramp that moves one lever per stage, checking the window at each step, keeps the gradient in the productive zone where effort converts into improvement.\n\nAim assists can now be priced rather than debated in the abstract. Velocity damping is the most surgical. If release velocity is multiplied by k = 0.5, as though a guide rail or magnet steadied the load, the centred phase moves from minus 39.2 to minus 22.2 degrees, lead time shortens from 0.54 to 0.30 seconds, the release point moves to 0.94 metres short of centre, and sensitivity falls from 4.13 to 3.45, widening the good window from 61 to 72 milliseconds. Full damping, k = 0, restores the novice's intuition completely: release above the centre, sensitivity equals peak speed 3.20, window 78 milliseconds. The cost is fictional and educational. Damped releases teach position judgement, not phase judgement, so a player carried by damping may collapse when it is withdrawn. Damping suits an accessibility mode or a special stabilised crane, clearly labelled, rather than a silent default.\n\nSnap-to-centre works on outcomes rather than physics. Snapping any landing within 0.25 metres to zero converts the good band into guaranteed perfection; at baseline with 80-millisecond scatter that perfects about 55 percent of drops, which flatters the tower and empties the perfect bonus of meaning. A tighter snap of 0.15 metres perfects about 35 percent and preserves a distinction between good and perfect. Snap also hides information: the player never sees the small offset that would have taught finer timing. A better variant snaps the block but still displays the pre-snap offset as a fading ghost, preserving feedback while granting the structural benefit. Snap thresholds should be set from the window arithmetic, so that the fraction of drops snapped is a deliberate choice, not an accident of a round number.\n\nThe predicted-landing ghost is the strongest teaching assist because it externalises exactly the computation the player must learn. A marker showing where the block would land if released now moves faster than the block itself, since its position is x + v t_f and its speed is the sensitivity-like quantity that reaches 4.13 metres per second near the ideal instant. Aligning marker with centre is still a timing task, but the cue is now spatial and unambiguous: press when the marker crosses. Players typically improve quickly with a ghost, and the design question is withdrawal: fade the ghost after consecutive good landings, show it only on the first drop of each stage, or offer it as a toggle whose use is recorded. Slow motion near the target is the gentlest assist. Scaling sway speed by 0.7 stretches every timing window by a factor of about 1.43, turning the baseline good window from 61 into roughly 87 milliseconds, while leaving geometry, lead position and fiction intact. Its cost is pace: used on every drop it makes the game feel syrupy, so it fits a limited resource, a calm-mode toggle, or a brief automatic ease-in during the first stages.\n\nSeveral refinements keep the model honest. Real crane games often add rotation, two-axis sway, wind, moving targets, or blocks of varying width; each adds a dimension but leaves the release-phase logic intact, and each can be budgeted the same way by asking how it changes sensitivity or tolerance. Block width is itself a lever: a three-metre block with the same bands in proportion widens every window by half, which is why wide foundation blocks feel forgiving and narrow capstones feel tense. Input latency must be counted in the budget too. A display and controller pipeline adding 50 milliseconds of delay shifts the effective release later by that amount unless the game compensates, which at baseline sensitivity is a systematic 0.21-metre offset, enough to turn good landings into clipped ones through no fault of the player. Compensating measured latency, or timestamping the press and evaluating the swing at press time rather than frame time, is therefore a fairness feature, not a technical nicety. Frame quantisation matters similarly: at thirty frames per second the release can only occur on 33-millisecond boundaries, comparable to the entire perfect window late in the game, so physics should be evaluated at the press timestamp with interpolation between frames.\n\nThe model's limits should be stated plainly. Harmonic sway approximates a real pendulum well at small angles and less well at the thirty-seven-degree late scenario, where true period lengthens slightly and horizontal motion distorts. Air resistance, cable elasticity, block rotation during fall and collision behaviour on landing are ignored. Timing scatter values are illustrative, not measured, and real players adapt their mean release point as they learn, so systematic bias and scatter shrink together with practice. None of these limits undermines the design use of the model, which is comparative: ranking levers, sizing windows, pricing assists and setting scoring bands before playtesting replaces illustrative scatter with measured values. A team that playtests should log release phase, landing offset and input latency for every drop, then refit sensitivity and scatter from its own data and adjust one lever at a time.\n\nScoring and structural consequences should be tuned with the same care as the swing. Many crane games slice away the overhanging portion of a misplaced block, so the tower narrows with every imperfect landing and later blocks have less support. Under slicing, an offset of 0.41 metres from a 100-millisecond baseline error does not merely look untidy; it removes about a fifth of the block width and shrinks the effective target for the next drop, compounding one timing error into harder future timing. That compounding can be modelled by letting block width shrink with cumulative offsets, and it argues for gentler early slicing, or for restoring width after consecutive good landings, so that a single lapse does not spiral. Alternatively, games that keep the full block but let the tower lean convert offset into instability, which is dramatic but harder for players to read. Either way, the consequence system spends or refunds future budget, and designers should simulate a whole run of drops at a given timing scatter rather than judging one drop in isolation. Playcentric iteration, watching complete runs rather than single placements, is how such spirals are caught [8]. The same run-level view protects the competence that keeps players returning after a collapse [12], and it gives difficulty adjustment a measurable variable to adapt [7].\n"
+    },
+    {
+      "title": "Conclusion",
+      "text": "Drop timing under oscillation is a measurable budget, and treating it that way turns crane stacking difficulty from folklore into arithmetic. The centred release happens before the block reaches the target, earlier and further away as amplitude, frequency or drop height grow, because horizontal velocity during the fall must be spent cancelling the remaining distance. Sensitivity, the metres of landing offset bought by each second of timing error, converts scoring bands into millisecond windows: about 144 milliseconds for a good landing in a gentle opening, 61 milliseconds at baseline, and 38 milliseconds when levers combine late. Those windows, set against plausible human timing scatter, predict who will succeed, how often, and whether failure will feel like a lesson or like noise.\n\nThe practical recommendations follow directly. Ramp one lever at a time, preferring amplitude for pure execution difficulty, frequency for rhythm change, and height for tension and phase judgement, and check the window after each step rather than trusting how fast the swing looks. Set perfect, good and clipped bands from sensitivity so that perfect stays rare but reachable. Price assists in the same currency: damping and snap refund window at some cost to learning, the predicted-landing ghost teaches the phase cue directly, and slow motion widens every window while preserving geometry. Compensate input latency and evaluate releases at press timestamps, because uncounted delay spends the player's budget without their knowledge. Finally, log release phase and landing offset in playtests and refit the model, so that the next ramp is tuned to measured players rather than to hope. A tower built one well-timed release at a time deserves design of the same precision.\n\nThe swinging crane will remain a small game with one button, and that is its strength. Precisely because there is so little to hide behind, every design choice shows up in the timing window the player is granted. Measuring that window, spending it deliberately and refunding it through well-chosen assistance respects both the physics the fiction promises and the human being holding the button. Towers fall for reasons; this article has tried to make those reasons countable, so that when a block lands squarely at the top of a tall tower, player and designer alike know exactly what was achieved, and in how many milliseconds.\n\nA compact checklist translates the framework into production practice. First, state the block width and the landing bands before tuning the crane, because tolerance in metres is meaningless until sensitivity converts it into time. Second, choose cable length for the rhythm the stage should have, amplitude for execution sharpness, and drop height for suspense, then compute the window and compare it with the scatter measured from the intended audience. Third, change one lever per stage and announce the change in the fiction, a longer cable, a heavier load, a higher crane, so players understand why their learned phase cue must move. Fourth, decide assists as explicit budget refunds with known sizes, and record their use so that leaderboards and achievements remain comparable. Fifth, verify the whole chain on real hardware, including display delay, controller polling and frame quantisation, because the window the player experiences is the window that remains after the pipeline has taken its share. None of these steps requires new technology; they require only that timing be treated as a designed quantity rather than as a by-product of animation choices.\n\nFuture work can extend the same arithmetic in several directions. Two-axis sway turns the timing window into a region in phase space, and the budget becomes an area that assists can enlarge. Rotating blocks add an orientation tolerance that trades against offset tolerance. Measured playtest data would replace illustrative scatter with distributions by experience level, letting ramps be fitted to the players a game actually has. Comparative studies across genres, from golf swings to rhythm actions to docking manoeuvres, could test whether millisecond windows predict perceived fairness as well in those settings as the present analysis suggests for cranes. What should not change is the discipline of stating parameters, showing calculations and checking that the challenge offered is the challenge intended. In a genre built on a single press, that discipline is the difference between a tower that falls because the player mistimed and a tower that falls because nobody counted. Counting, in the end, is a form of respect for the player: it says the challenge was chosen, the window was sized, and the next attempt can succeed for reasons the player can learn, practise and eventually master with confidence."
+    }
+  ],
+  "slug": "drop-timing-oscillation-sway-crane-stacking-game-design",
+  "tables": [
+    {
+      "caption": "Pendulum sway scenarios for a two-metre block: period, fall time, centred release phase and timing window for a plus or minus 0.25 m landing",
+      "rows": [
+        [
+          "Scenario",
+          "Cable L (m)",
+          "Amplitude A (m)",
+          "Drop h (m)",
+          "Period (s)",
+          "Peak speed (m/s)",
+          "Fall time (s)",
+          "Lead time (s)",
+          "Release position (m)",
+          "Sensitivity (m per s)",
+          "Good window (ms)"
+        ],
+        [
+          "Early",
+          "9",
+          "1.5",
+          "1.0",
+          "6.02",
+          "1.57",
+          "0.45",
+          "0.42",
+          "-0.64",
+          "1.73",
+          "+/-144"
+        ],
+        [
+          "Baseline",
+          "6",
+          "2.5",
+          "2.0",
+          "4.91",
+          "3.20",
+          "0.64",
+          "0.54",
+          "-1.58",
+          "4.13",
+          "+/-61"
+        ],
+        [
+          "Amplitude raised",
+          "6",
+          "3.0",
+          "2.0",
+          "4.91",
+          "3.84",
+          "0.64",
+          "0.54",
+          "-1.90",
+          "4.95",
+          "+/-50"
+        ],
+        [
+          "Frequency raised",
+          "4",
+          "2.0",
+          "2.0",
+          "4.01",
+          "3.13",
+          "0.64",
+          "0.50",
+          "-1.41",
+          "4.43",
+          "+/-56"
+        ],
+        [
+          "Drop height raised",
+          "6",
+          "2.5",
+          "4.0",
+          "4.91",
+          "3.20",
+          "0.90",
+          "0.67",
+          "-1.89",
+          "4.88",
+          "+/-51"
+        ],
+        [
+          "Late combined",
+          "5",
+          "3.0",
+          "3.5",
+          "4.49",
+          "4.20",
+          "0.85",
+          "0.62",
+          "-2.29",
+          "6.51",
+          "+/-38"
+        ]
+      ],
+      "source": "Author's pendulum and projectile model stated in the Method section; g = 9.81 m/s squared"
+    },
+    {
+      "caption": "Landing outcomes by timing scatter and aim assist at baseline sway, with late-scenario comparison",
+      "rows": [
+        [
+          "Case",
+          "Sensitivity (m per s)",
+          "Good window (ms)",
+          "Good landings, 50 ms scatter (%)",
+          "Good landings, 80 ms scatter (%)",
+          "Good landings, 120 ms scatter (%)",
+          "Acceptable within 0.5 m, 80 ms scatter (%)"
+        ],
+        [
+          "Early scenario",
+          "1.73",
+          "+/-144",
+          "100",
+          "93",
+          "77",
+          "100"
+        ],
+        [
+          "Baseline, no assist",
+          "4.13",
+          "+/-61",
+          "77",
+          "55",
+          "39",
+          "87"
+        ],
+        [
+          "Baseline, velocity damping k = 0.5",
+          "3.45",
+          "+/-72",
+          "85",
+          "63",
+          "45",
+          "93"
+        ],
+        [
+          "Baseline, slow motion x0.7",
+          "2.89 effective",
+          "+/-87",
+          "92",
+          "72",
+          "53",
+          "97"
+        ],
+        [
+          "Late combined scenario",
+          "6.51",
+          "+/-38",
+          "56",
+          "37",
+          "25",
+          "66"
+        ]
+      ],
+      "source": "Author's model; timing error normally distributed, landing offset equals sensitivity multiplied by timing error"
+    }
+  ],
+  "title": "Release before the centre: drop timing under oscillation and sway in crane stacking games"
+}

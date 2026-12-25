@@ -1,0 +1,220 @@
+{
+  "abstract": "The pause menu is usually treated as plumbing: a frozen frame, a short list of commands, and a door back into play. This paper argues that it is a consequential interface because it decides who controls time. The objective is to explain how pause systems distribute rest, reflection, and control among the player, the simulated world, and the household around the screen. The method is a comparative design analysis of contrasting regimes: the generous, information-rich pause of Hades; the deliberate absence of pause in the Souls games; the low-danger, real-time continuity of Animal Crossing; the split-second stakes of Tetris; and the inventory pauses of action role-playing games such as The Legend of Zelda: Breath of the Wild. The findings show that pausing is never merely the absence of play. It can protect a parent answering a child, give a disabled player time to plan an input, turn a build into an object of study, or quietly become the safest room in the game, where healing and re-equipping carry no risk. Refusing pause is equally expressive: it makes menus dangerous, privileges uninterrupted attention, and converts composure under pressure into a core skill. The contribution is a vocabulary of pause regimes and a simple interruption model showing that, over a long session, the need to stop is statistically normal rather than exceptional. Therefore designers should treat pause not as a courtesy added at the end of development, but as a primary statement about whose time the game respects.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Game design",
+    "Player experience",
+    "Interface and accessibility"
+  ],
+  "declarations": {
+    "author_contributions": "Paulo Sérgio de Andrade conceived, researched, and wrote the paper.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All analysed games and cited sources are publicly available; the worked interruption model is fully specified in the text.",
+    "ethics": "No human participants or private player data were used; the study analyses published games and design literature.",
+    "funding": "No external funding supported this work.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "P(\\text{at least one interruption})=1-e^{-\\lambda t}=1-e^{-0.5\\times1.5}=1-e^{-0.75}\\approx0.528",
+    "R=R_0+kD,\\quad R=5\\text{ s}+0.8\\times30\\text{ s}=29\\text{ s of context reconstruction}"
+  ],
+  "keywords": [
+    "pause menus",
+    "interface design",
+    "accessibility",
+    "player autonomy",
+    "interruption"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T06:43:00Z",
+  "references": [
+    {
+      "authors": "Hunicke, Robin; LeBlanc, Marc; Zubek, Robert",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "title": "MDA: A Formal Approach to Game Design and Game Research",
+      "url": "https://www.cs.northwestern.edu/~hunicke/MDA.pdf",
+      "year": 2004
+    },
+    {
+      "authors": "Chen, Jenova",
+      "source": "Master's thesis, University of Southern California",
+      "title": "Flow in Games",
+      "url": "https://www.jenovachen.com/flowingames/Flow_in_games_final.pdf",
+      "year": 2007
+    },
+    {
+      "authors": "Sweetser, Penelope; Wyeth, Peta",
+      "database": "acm digital library",
+      "doi": "10.1145/1077246.1077253",
+      "source": "Computers in Entertainment",
+      "title": "GameFlow: A Model for Evaluating Player Enjoyment in Games",
+      "year": 2005
+    },
+    {
+      "authors": "Ryan, Richard M.; Rigby, C. Scott; Przybylski, Andrew",
+      "database": "springer",
+      "doi": "10.1007/s11031-006-9051-8",
+      "source": "Motivation and Emotion",
+      "title": "The Motivational Pull of Video Games: A Self-Determination Theory Approach",
+      "year": 2006
+    },
+    {
+      "authors": "Przybylski, Andrew K.; Rigby, C. Scott; Ryan, Richard M.",
+      "doi": "10.1037/a0017350",
+      "source": "Review of General Psychology",
+      "title": "A Motivational Model of Video Game Engagement",
+      "year": 2010
+    },
+    {
+      "authors": "Csikszentmihalyi, Mihaly",
+      "source": "Harper & Row",
+      "title": "Flow: The Psychology of Optimal Experience",
+      "url": "https://books.google.com/books?id=epmhVuaaoK0C",
+      "year": 1990
+    },
+    {
+      "authors": "Sweller, John",
+      "doi": "10.1207/s15516709cog1202_4",
+      "source": "Cognitive Science",
+      "title": "Cognitive Load During Problem Solving: Effects on Learning",
+      "year": 1988
+    },
+    {
+      "authors": "Norman, Don",
+      "source": "Basic Books",
+      "title": "The Design of Everyday Things: Revised and Expanded Edition",
+      "url": "https://www.hachettebookgroup.com/titles/don-norman/the-design-of-everyday-things/9780465050659/?lens=basic-books",
+      "year": 2013
+    },
+    {
+      "authors": "Salen, Katie; Zimmerman, Eric",
+      "source": "MIT Press",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/books/rules-play",
+      "year": 2004
+    },
+    {
+      "authors": "Yee, Nick",
+      "doi": "10.1089/cpb.2006.9.772",
+      "source": "CyberPsychology and Behavior",
+      "title": "Motivations for Play in Online Games",
+      "year": 2006
+    },
+    {
+      "authors": "Deterding, Sebastian; Dixon, Dan; Khaled, Rilla; Nacke, Lennart",
+      "database": "acm digital library",
+      "doi": "10.1145/2181037.2181040",
+      "source": "Proceedings of MindTrek 2011, ACM",
+      "title": "From Game Design Elements to Gamefulness: Defining Gamification",
+      "year": 2011
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Every player knows the gesture. A doorbell rings, a child calls from the next room, a phone buzzes with a message that cannot wait, and the thumb moves almost without thought to a small button that earlier generations of controllers labelled Start. The world freezes. Music drops to a muffled loop or stops altogether. A translucent panel offers Resume, Settings, Save, and Quit, and for a moment the game, which a second ago demanded total attention, agrees to wait. Because this moment is so ordinary, design writing rarely lingers on it. Pause is documented in manuals, implemented in engine templates, and forgotten in criticism, which prefers combat systems, economies, and narrative structures. Yet few interfaces reveal a game's values as plainly. The pause menu answers a question that every single-player game must answer, explicitly or by default: when real life interrupts, whose side is the game on?\n\nThe question matters because interruption is not an edge case. Play happens in kitchens, bedrooms, buses, and shared living rooms, in the gaps of care work and employment. A session that looks continuous from inside the software is, from the household's point of view, a negotiated truce with everything else competing for attention. Parents describe playing in fragments, one ear always open. Players with chronic pain, tremor, low vision, or attention differences may need to stop, re-read, re-map a control, or simply breathe. Even the uninterrupted player benefits from a place to think: to compare two weapons, to re-read a quest objective, to remember why a character is standing in a flooded corridor holding a key. Pause is where the game permits deliberation at human speed rather than at the speed of its own simulation.\n\nConsider how differently games answer. In Hades, pausing opens a calm, legible chamber: the run's accumulated boons are listed, the current build can be inspected, and the frenzy of the underworld waits outside. The pause screen is a study desk placed, improbably, inside a roguelike built on momentum. In Dark Souls and its successors, by contrast, opening a menu does not stop the world at all. Enemies continue to advance while the player scrolls through consumables, so inventory management becomes an act performed under threat, and the only true exits are death, a bonfire's relative safety, or quitting to the title screen. Animal Crossing takes a third path: its world runs on the real clock, neighbours keep their schedules, and yet almost nothing can harm the player, so the absence of a hard freeze rarely feels like a punishment; closing the console and returning later is woven into the fiction of a village that lives without you. Tetris represents a fourth pole, a game of pure temporal pressure in which the pause button is both mercy and temptation, since stopping the falling pieces also grants free planning time that the game's challenge is designed to deny.\n\nThese are not cosmetic differences. They shape difficulty, accessibility, session length, and even the ethics of play. A game that cannot be paused asks for a kind of attention that not every life can supply on demand, and it should be honest that this demand is part of its design rather than an accident of implementation. A game whose pause menu allows unlimited healing, re-equipping, and map study has quietly built a second, safer game inside the first, and its combat balance must account for the fact that the most powerful room in the world is the one where time stops. Speedrunners, who measure games in frames, understand this intuitively: rulesets carefully distinguish real time from in-game time, and techniques such as pause buffering, where repeated pausing lets a player plan or buffer inputs, are classified, permitted, or banned depending on what a community believes the contest is about.\n\nThis paper develops an account of pause as an interface of rest, reflection, and control. Rest names the simplest function: the right to stop without penalty, to answer the door, stretch a hand, or let a racing heart settle. Reflection names the cognitive function: the pause menu as the place where systems become legible, where a build, a map, a journal, or a set of statistics can be studied without the simulation shouting over the page. Control names the political function: who may halt the world, under what conditions, at what cost, and who is refused. The three functions often cooperate, but they also conflict. A pause that maximises reflection may undermine tension; a design that protects tension by refusing pause may sacrifice rest for exactly the players who need it most.\n\nThe argument proceeds in four steps. First, the paper situates pause within established frameworks of game design and player experience, including the mechanics-dynamics-aesthetics model, flow theory, and self-determination theory, and shows that each framework predicts a different virtue for stopping. Second, it sets out a comparative method based on pause regimes rather than on genre labels. Third, it examines the contrasting cases in detail, from Hades and the Souls games to Animal Crossing, Tetris, and the healing pause of Breath of the Wild, and considers accessibility and speedrunning as stress tests that reveal what pause rules really protect. Finally, it offers design guidance: not a universal command to always allow pausing, but a demand that the choice be deliberate, legible, and priced into difficulty, accessibility options, and session structure. The pause button is small. The decision behind it is not.\n\nThere is also a historical reason pause deserves attention now. Early arcade games could not be paused, because the machine's economy depended on continuous play and rapid turnover; the home console imported pause as a domestic feature, an acknowledgement that the living room is not an arcade and that the player there has obligations the cabinet never recognised. Handhelds deepened the acknowledgement with sleep modes, and modern platforms completed it with system-level suspend, instant resume, and cloud saves that follow the player between rooms and devices. Each step transferred a little more control over time from the game to the person playing it. The transfer is easy to mistake for mere convenience, a quality-of-life improvement in the same category as faster loading. This paper treats it instead as one of the medium's quiet constitutional changes: a renegotiation, conducted in menus and firmware, of how much of a life a game is entitled to demand at a stretch."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Game design theory rarely names pause, but several of its central frameworks imply strong claims about it. The mechanics-dynamics-aesthetics (MDA) framework distinguishes the rules a designer writes, the runtime behaviour those rules produce, and the emotional responses they evoke [1]. Pause is a mechanic so basic that it is usually inherited from a template, yet its dynamics are far-reaching: a free, unlimited pause produces dynamics of planning, inventory optimisation, and risk-free recovery, while its absence produces dynamics of exposure, improvisation, and menu navigation as a combat skill. The aesthetics follow. The same boss fight feels like a puzzle when the player may freeze it to study a build, and like a trial of nerve when the inventory screen offers no shelter. MDA therefore warns against treating pause as neutral infrastructure: changing it changes the game that players actually experience, even if every enemy statistic remains untouched.\n\nFlow theory pulls in a more ambivalent direction. In Csikszentmihalyi's account, flow arises when challenge and skill are balanced, goals are clear, and feedback is immediate [6]; Chen's adaptation to games emphasises keeping the player within a channel between anxiety and boredom [2]. Pause appears, at first glance, to be flow's enemy, an exit from immersion that breaks concentration and reminds the player of the room around the screen. The GameFlow model similarly values concentration and immersion as components of enjoyment [3]. Yet this reading is incomplete. Flow is not only threatened by stopping; it is also threatened by the anxiety of being unable to stop. A player listening for a sleeping baby, or aware that a train stop is approaching, cannot surrender attention fully to a game that punishes interruption. Paradoxically, a trustworthy pause can deepen flow during play, because the player knows that leaving is safe. The freeze frame is then not the opposite of immersion but its insurance policy. Designers who remove pause in the name of immersion may achieve intensity for some players while quietly excluding everyone whose attention is legitimately divided.\n\nSelf-determination theory adds a motivational vocabulary. Ryan, Rigby, and Przybylski argue that games satisfy needs for autonomy, competence, and relatedness, and that need satisfaction predicts enjoyment and continued play [4]. Przybylski and colleagues extend this into a model in which the motivational pull of a game depends on how well it supports those needs [5]. Pause speaks directly to autonomy: it is the player's veto over the game's tempo, the assertion that the session proceeds at a pace compatible with a life. It also supports competence, because reflection in a menu is often where competence is built; comparing equipment, re-reading a tutorial card, or reviewing a map converts confusion into a plan. A design that denies pause trades autonomy for a particular flavour of competence, the competence of acting correctly while exposed. That trade can be artistically legitimate, as the Souls games demonstrate, but self-determination theory insists it be recognised as a trade, with predictable motivational costs for players whose autonomy needs are already strained by circumstance.\n\nCognitive load theory sharpens the reflection argument. Sweller's work on instructional design shows that working memory is easily overwhelmed when learners must process interacting elements simultaneously, and that performance improves when extraneous load is reduced [7]. A real-time menu in a dangerous world imposes exactly such extraneous load: the player must remember a goal, search a list, and monitor threats at once, so failures often reflect interface burden rather than misunderstanding of the game. A paused menu separates the tasks, allowing the player to think about the decision itself. This is why strategy games, with their dense information, so often permit pausing or turn-based deliberation, and why action games that move healing into a frozen inventory, as Breath of the Wild does, become dramatically more forgiving than their enemy damage numbers suggest. Conversely, when a designer wants panic to be part of the fiction, real-time menus are an efficient way to manufacture it, because they tax the same limited resource that fear already consumes.\n\nInterface design contributes a final lens. Norman's account of everyday things stresses affordances, signifiers, feedback, and the cost of error [8]. A pause menu is a signifier of safety: its appearance must communicate, instantly and unambiguously, whether the world has stopped, whether progress is saved, and how to return. Ambiguity here is cruel. Players have lost progress because a menu looked paused while a timer continued, or because a supposedly safe screen allowed an enemy to finish an attack. The reverse failure also exists: a pause screen so cluttered with statistics, advertisements for downloadable content, and social prompts that rest becomes impossible, the frozen world replaced by a shopping mall. Salen and Zimmerman's notion of meaningful play, in which player action and system outcome are discernibly connected [9], applies with special force to the decision to stop: pressing pause should produce exactly the state the player intends, no more and no less.\n\nTwo further literatures frame the social edges of pause. Yee's research on motivations for play shows that players pursue achievement, social connection, and immersion in different proportions [10]; a pause menu that displays completion percentages and achievement progress speaks to the achiever even while the game is stopped, turning rest into a scoreboard. Deterding and colleagues, defining gamification, note how game elements migrate into non-game contexts to steer behaviour [11]; the reverse migration also occurs, as pause screens import the retention machinery of platforms, with streaks, daily rewards, and expiring offers pressing on the one moment the player asked to be left alone. Together these frameworks suggest that pause is overdetermined: it is at once a difficulty lever, an accessibility feature, a cognitive scaffold, a motivational surface, and a statement about the player's right to leave. The comparative analysis that follows treats it as all five.\n\nA further theoretical distinction separates stopping the simulation from stopping the session. A player may pause to think and resume within seconds, pause to rest and resume within the hour, or suspend and resume next week, and each horizon makes different demands. Thinking pauses need information density and instant return. Resting pauses need safety and a screen that does not shout. Long suspensions need memory: an objective restated, a map annotated, a recap of recent events, because the returning player has forgotten what the departing player knew. Designs that serve only the first horizon, freezing the frame but offering no orientation, fail the third, and the failure is commonly misdiagnosed as the player having lost interest. Often the player has not lost interest at all; the game has simply declined to remind them why they cared. The pause menu, the save screen, and the resume flow are therefore one continuous interface of departure and return, and theory should treat them together."
+    },
+    {
+      "title": "Method",
+      "text": "This study uses comparative design analysis, a qualitative method suited to questions about how interface rules shape experience. Rather than measuring players, it examines published single-player games as designed artefacts, asking what each pause regime permits, forbids, and communicates. The cases were selected for contrast rather than representativeness. Hades represents the generous, information-rich pause inside a fast, run-based structure. The Souls games, principally Dark Souls and Elden Ring, represent the principled refusal of pause, in which menus remain live and the world continues. Animal Crossing: New Horizons represents low-danger real-time continuity, where stopping is easy because almost nothing punishes absence. Tetris, in its modern guideline forms and in Tetris Effect, represents pure temporal pressure, where pause grants the very resource, thinking time, that the challenge rations. The Legend of Zelda: Breath of the Wild represents the inventory pause as a tactical resource, since food and equipment can be changed in frozen time during combat. Together the five cases span the space from total player control over time to its near-total denial.\n\nEach case was analysed along six dimensions. First, availability: can the player stop the simulation at will, only in safe areas, or never? Second, scope: what exactly freezes, including enemies, timers, status effects, and the in-game clock? Third, content: what does the paused state contain, from a bare command list to maps, journals, statistics, and build inspection? Fourth, cost: does pausing consume a resource, forfeit a bonus, break a streak, or invite danger? Fifth, legibility: how clearly does the interface communicate the world's state and the safety of leaving? Sixth, exit: what happens on resume, including countdowns, input grace periods, and the risk of returning to an attack already in motion? These dimensions convert an intuitive sense that games pause differently into a comparable profile, summarised in the first table.\n\nTwo stress tests supplement the case analysis. Accessibility is treated as an analytical lens rather than a separate topic: for each regime, the paper asks what happens to a player who needs more time, fewer simultaneous inputs, or frequent breaks, and whether options such as remapping, hold-versus-toggle inputs, or difficulty modifiers compensate for a restrictive pause. Speedrunning provides the opposite lens: communities that optimise completion time have been forced to legislate pause precisely, distinguishing real time from in-game time and ruling on pause buffering, and their rules reveal what a design's pause actually does to a contest. A simple probabilistic model of interruption is also developed, not as an empirical claim about households, but as an illustration of scale: if interruptions arrive as a Poisson process, even a modest rate makes at least one interruption during a long session more likely than not, which reframes pause from convenience to necessity. The model's assumptions are stated explicitly and its numbers are illustrative.\n\nThe method has clear limits. It analyses design intent and interface structure, not measured player behaviour; claims about parents, disabled players, and speedrunners draw on published literature, community rules, and widely reported experience rather than new fieldwork. No human participants were involved and no private data were used. The cases are prominent, commercially successful games, which biases the sample toward designs that survived the market; obscure experiments with pause exist and would enrich the typology. Finally, pause interacts with save systems, difficulty options, and online features that this paper brackets in order to keep the comparison legible. Within those limits, the method supports the paper's central claim: that pause regimes differ systematically, that the differences carry experiential and ethical weight, and that designers choose them, whether or not they admit to choosing.\n\nTwo coding decisions deserve note. First, a regime was classified by what the ordinary player can do without exploits, so the Souls quit-to-title manoeuvre is recorded as an emergency exit rather than as pause, and Tetris is classified by its casual single-player rules rather than by tournament regulations, which are discussed separately as a stress test. Second, content was coded generously: a map, journal, or statistics screen reachable only through the pause menu counts as part of the pause regime, because from the player's seat the distinction between pausing and consulting is invisible; both happen in the frozen room. Where versions differ, as they do across Tetris releases and Souls successors, the analysis follows the most widely played form and flags variation when it affects the argument. These decisions favour ecological validity over taxonomic purity, which suits a study whose subject is the lived experience of stopping rather than the engineering of the stop itself."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "Begin with generosity. Hades is a game about dying repeatedly in a beautiful underworld, and its runs are dense with decisions: which boon to accept, which door to take, how a weapon's aspects combine. Pausing mid-run opens a composed screen listing the boons collected, their rarity, and their effects, and the simulation waits. This matters more than it might appear. A roguelike build is a small argument about synergy, and arguments deserve to be read. Without pause, the player would have to memorise a dozen interacting effects while dodging; with it, the run becomes legible, and learning accelerates. The pause screen is where Hades teaches. It also serves rest in the plainest sense: a run may last half an hour, but it can be suspended at any second, resumed after dinner, and finished without penalty. The game's fiction celebrates persistence through failure, and its pause quietly extends the same courtesy to persistence through interruption. Nothing about the challenge is trivialised, because the challenge was never supposed to be memory under fire; it is positioning, timing, and choice, all of which survive freezing intact.\n\nThe Souls games make the opposite wager, and make it brilliantly. There is no pause. Opening the inventory in Dark Souls leaves the character standing in the world, and an enemy's sword does not care that the player is choosing between moss clumps. Menus become a skill: experienced players arrange consumables in advance, swap equipment with rehearsed inputs, and treat the equipment screen as terrain. The aesthetic payoff is real. Dread saturates even administrative moments, and the bonfire's safety feels earned precisely because nowhere else offers it. Quitting to the title screen functions as an emergency exit, and knowledgeable players use it to escape doomed falls or invasions, which shows that the demand for an exit is so strong that players will repurpose the save system to obtain one. But the cost is equally real, and it is not distributed evenly. A player who cannot guarantee twenty uninterrupted minutes, a parent on call, a person whose hands need rest, or a worker snatching play between obligations experiences the refusal not as atmosphere but as a locked door. The design's defenders reply that this is the point, that the games are about commitment. The reply is coherent, yet it concedes the paper's argument: the absence of pause is a values statement, selecting for a particular kind of life as the price of admission.\n\nAnimal Crossing dissolves the problem from the other side. Its island runs on the real clock; shops close, villagers sleep, and events arrive on calendar dates. There is no dramatic freeze because there is rarely anything to freeze. Danger is nearly absent, progress is cumulative and forgiving, and putting the console to sleep mid-conversation costs nothing. Pause, in the traditional sense, is almost redundant, replaced by the ability to simply stop attending. This is a profound design lesson disguised as cosiness. The need that pause serves, protection from penalty while absent, can be met either by stopping the world or by making the world safe to leave running. Animal Crossing chooses the second, and in doing so accommodates fragmented play better than many games with exemplary pause menus. Its real-time clock even converts absence into content: the village has lived without you, and returning is a small homecoming. The limitation is the mirror image of its virtue. A world that cannot hurt you also cannot threaten you, and the design forfeits tension entirely. But as a demonstration that rest can be structural rather than interfacial, it remains unmatched.\n\nTetris exposes a subtler conflict, because there the resource pause grants, thinking time, is the substance of the challenge itself. At high speed, the player's skill is precisely the ability to decide placements under temporal pressure; a free pause lets a player study the stack, plan several pieces ahead, and return with a solved position. Casual play rightly treats this as mercy: the phone rings, the stack waits. Competitive and score-attack contexts treat it as a loophole, and modern versions negotiate the tension through modes, timers, and rules about what pausing does to a run's legitimacy. Tetris Effect, which wraps the game in music and imagery designed for absorption, illustrates the flow argument from the theory section: players surrender to its rhythm partly because leaving is safe. Speedrunning communities formalise the same negotiation across many games. Real-time attack timing counts every paused second, so pause is self-penalising; in-game time often excludes it, so pause becomes a free planning tool and categories must decide whether pause buffering, the rapid toggling of pause to buffer inputs or plan movement, is legitimate technique or exploitation. These rulings are not pedantry. They are a community deciding, in public, what kind of excellence it is measuring, and pause is where the decision bites.\n\nBreath of the Wild shows how a generous pause can quietly rewrite combat. Because the inventory freezes time, Link can eat a full meal mid-battle, change armour against a specific enemy, and swap weapons with no exposure. Critics have long noted that this makes healing effectively unlimited as long as food lasts, flattening encounters that the damage numbers intend to be dangerous. The point here is not that the choice was wrong; the game's cooking system is beloved, and its accessibility benefits are substantial, letting less dexterous players prepare their way through fights. The point is that the pause menu, not the sword, is the strongest defensive tool in Hyrule, and balance discussions that ignore it misdescribe the game. The same structure appears wherever inventory pauses exist, and designers who want preparation to matter without abolishing risk have developed compromises: healing animations that play in real time, quick-use slots chosen in advance, or pause menus that show information but forbid consumption. Each compromise is a negotiation among rest, reflection, and control, conducted in the grammar of menus.\n\nAccessibility brings the argument to its sharpest point. For many disabled players, pause is not a convenience but the difference between playing and not playing. A player with a motor impairment may need to reposition a hand, switch an input device, or rest fatigued muscles; a player with cognitive or visual processing differences may need unlimited time to read a prompt that the game flashes for three seconds; a player managing pain or anxiety may need to stop mid-encounter without losing twenty minutes of progress. Platform accessibility guidance increasingly treats pausability, remappable controls, and adjustable timing as baseline expectations, and the logic is the logic of this paper: control over time is control over participation. Restrictive designs can compensate in other ways, through generous checkpoints, assist modes, or difficulty options that reduce the cost of interruption, and some do. But a game that refuses pause, refuses assists, and punishes absence has made a triple decision about who its player is allowed to be, and it should expect to be judged on that decision rather than on its intentions.\n\nThe interruption model quantifies why this matters even for players who consider themselves uninterrupted. Suppose interruptions, a child, a delivery, a message, a bodily need, arrive at an average rate of one every two hours during evening play. Over a ninety-minute session, the probability of at least one interruption is already above one half, as the first equation shows. Raise the rate to one per hour, hardly unusual in a family home, and interruption during a long session approaches certainty. A design that treats stopping as failure is therefore not testing a rare virtue; it is taxing the statistical norm. The second equation adds the cost side: resuming is not free, because the player must reconstruct context, goal, position, threat, and controls, and that reconstruction cost grows with the complexity of the moment at which play stopped. Good pause design minimises both terms, protecting progress during absence and restoring context on return through clear objectives, recent-event summaries, camera stability, and a brief grace period before danger resumes. Bad pause design, or none, maximises them and calls the result hardcore.\n\nParental interruption deserves separate emphasis because it is so often treated as comic, the gamer parent hiding in a bathroom to finish a boss. Behind the joke is a serious design constituency: adults whose play is permanently interruptible, who nevertheless sustain the industry's revenue and much of its culture. For them, the hierarchy of virtues inverts. A game that can be paused instantly, saved anywhere, and resumed in thirty-second fragments is not a lesser version of a game demanding three-hour sittings; it is a different and often superior fit for a life. The success of handheld and hybrid consoles, with system-level suspend that freezes any game regardless of its own rules, is partly the market answering this constituency over the heads of individual designers. When the platform guarantees rest, the game's refusal matters less, which is precisely why platform holders, not studios, have become the most important pause designers of the last decade.\n\nThe settings menu, usually reached through pause, adds a further dimension that is easy to overlook: pause is where the game becomes adjustable. Subtitles are enlarged there, difficulty is lowered there, controls are remapped there, camera sensitivity and motion settings are tuned there. A restrictive pause regime therefore does not merely deny rest; it can lock the player out of the very options that would make the game playable, at the moment those options are most urgently needed. The player who discovers mid-boss that a flashing effect is causing pain, or that a hold input is impossible with their hand, needs the settings door to open immediately and safely. Designers who place accessibility options behind live menus, or who allow difficulty changes only at checkpoints, have made an accessibility decision whether they intended one or not. The generous pause is, among other things, the room where the game can be renegotiated, and keeping that room unlocked is a precondition for every other accommodation the options screen promises. This is one reason platform-level settings and system suspend have mattered so much: they guarantee a renegotiation space even when an individual game forgets to provide one."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The pause menu is where a game confesses what it thinks of the player's time. Hades confesses that builds deserve study and runs deserve suspension. The Souls games confess that commitment is the price of their particular dread, and accept the exclusion that follows. Animal Crossing confesses that a world can be safe to leave rather than frozen on command. Tetris confesses that thinking time is its currency and guards the mint. Breath of the Wild confesses, perhaps without fully intending to, that its inventory is its strongest shield. None of these confessions is automatically wrong. All of them are choices, and the central recommendation of this paper is simply that they be made as choices: deliberately, legibly, and with their costs counted.\n\nFour practical guidelines follow. First, decide the pause regime early, alongside difficulty and save structure, because it interacts with all of them; a pause added in the final month will either trivialise systems balanced without it or fail players who needed it designed in. Second, communicate the regime honestly. If the world continues behind the menu, say so, show it, and teach it before it kills the player; if progress is safe, make the safety visible, because untrusted pause does not deliver rest. Third, separate the functions where possible. Information, maps, journals, build inspection, can almost always be paused safely even in games that forbid pausing the action, and consumption, healing, re-equipping, can be priced, animated, or slotted in advance when designers fear the frozen inventory. Fourth, design the return as carefully as the exit: restore context, stabilise the camera, grant a breath of grace, and remember that the player who resumes after an hour is not the player who left.\n\nAccessibility should be treated as the floor of this discussion rather than its ceiling. Pausability, or a compensating structure of checkpoints and assists, is what allows players with divided attention, unreliable bodies, and interruptible lives to participate at all. Designers who restrict pause for artistic reasons owe those players either an alternative route or an honest acknowledgement that the work is not for them; what they should not do is mistake an inherited template, or an unexamined tradition, for an artistic necessity. The same honesty applies in reverse: generous pause is not a failure of nerve, and the history of the medium, from turn-based strategy to the suspend feature of modern handhelds, shows that deliberation and rest have always been part of play rather than interruptions of it.\n\nFuture work could measure what this paper has analysed structurally: how often players actually pause, for how long, at what moments, and with what effect on completion and enjoyment across different household circumstances. Telemetry, gathered with consent, could test the interruption model's assumptions and reveal whether pause-rich designs really do retain time-poor players. Comparative work on system-level suspend, cloud saves, and cross-device continuity would extend the analysis from the menu to the platform, where the most consequential pause decisions now occur. Studies of speedrunning rulesets, finally, offer a ready-made archive of communities legislating time, and their categories deserve reading as design criticism in their own right.\n\nIt is worth ending by refusing a false symmetry. The argument is not that every game must pause identically, nor that tension, dread, and commitment are illegitimate artistic materials. A short, intense work that asks for twenty unbroken minutes, and says so plainly, makes an honest contract; many players will sign it gladly, and some of the medium's finest experiences depend on exactly that signature. The dishonesty begins only when the demand is hidden, inherited, or imposed on players who were never told its terms, and when the resulting exclusion is then blamed on their insufficient dedication. Pause is a small interface with an outsized moral surface because time is the one resource players cannot earn back. Games may ask for it boldly, spend it beautifully, and return it with interest in the form of memory and meaning. What they should not do is pretend they are not asking.\n\nA game is a machine for spending attention, and every machine that spends something precious should have a stop button worthy of the name. The pause menu, that small frozen room between the world and the household, is where rest, reflection, and control are negotiated every time a thumb moves to a familiar button. Designers already know how to make that room beautiful, legible, and kind, or dangerous, austere, and proud. The argument of this paper is that they should know which one they are making, and why, and for whom. When the doorbell rings, the game will answer the question whether its makers considered it or not."
+    }
+  ],
+  "slug": "pause-menus-rest-reflection-control-interface-design",
+  "tables": [
+    {
+      "caption": "Pause regimes in the selected single-player games",
+      "rows": [
+        [
+          "Game",
+          "Availability",
+          "What freezes",
+          "Main function",
+          "Main cost"
+        ],
+        [
+          "Hades",
+          "Any time",
+          "World and enemies",
+          "Build reflection and rest",
+          "Little; momentum only"
+        ],
+        [
+          "Dark Souls / Elden Ring",
+          "Never in play",
+          "Nothing; menus are live",
+          "Exposure and commitment",
+          "Interruption is punished"
+        ],
+        [
+          "Animal Crossing: New Horizons",
+          "Unnecessary",
+          "Nothing, but little can harm",
+          "Structural rest",
+          "No tension or threat"
+        ],
+        [
+          "Tetris",
+          "Any time in casual play",
+          "Falling pieces and timer",
+          "Rest and free planning",
+          "Planning time the challenge rations"
+        ],
+        [
+          "Breath of the Wild",
+          "Any time",
+          "World during inventory use",
+          "Healing and re-equipping",
+          "Combat risk is flattened"
+        ]
+      ],
+      "source": "Author's comparative analysis of the selected games"
+    },
+    {
+      "caption": "Illustrative probability of at least one interruption, by session length and interruption rate",
+      "rows": [
+        [
+          "Session length",
+          "One interruption per 2 hours",
+          "One interruption per hour"
+        ],
+        [
+          "30 minutes",
+          "22.1%",
+          "39.3%"
+        ],
+        [
+          "60 minutes",
+          "39.3%",
+          "63.2%"
+        ],
+        [
+          "90 minutes",
+          "52.8%",
+          "77.7%"
+        ],
+        [
+          "120 minutes",
+          "63.2%",
+          "86.5%"
+        ]
+      ],
+      "source": "Author's worked Poisson interruption model"
+    }
+  ],
+  "title": "The Frozen Room: Pause Menus as Interfaces of Rest, Reflection, and Control"
+}

@@ -1,0 +1,344 @@
+{
+  "abstract": "Objective: This article examines draw weight, let-off, holding stability and archer fatigue as connected systems in archery game design, comparing recurve and compound bows. Method: A Monte Carlo simulation modelled six bow configurations over seventy-two arrows, with draw curves, relative holding load, tremor growth, stamina depletion, recovery between ends and three holding-time policies, using a fixed seed. Result: Holding weight, not peak weight, predicted stability and late-round decline. A sixty-pound compound bow with eighty percent let-off held only twelve pounds and scored about ninety-five points more than a forty-pound recurve across the simulated round, while long holds punished heavy recurves far more than compounds. Accessibility scaling that reduced tremor or raised virtual strength preserved the draw decision while narrowing score gaps. Conclusion: Archery games should simulate the full draw curve, separate peak effort from holding effort, let tremor grow with load, time and fatigue, and offer scaling that changes load rather than removing aim. Such systems make bow choice a readable trade-off between power, steadiness, endurance and inclusion.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Draw weight, let-off, holding stability and archer fatigue in archery games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the draw weight, let-off and fatigue simulation, analysed holding stability and accessibility scaling, and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given in the article.",
+    "ethics": "No human participants, animals or personal data were involved in this article. Archery game mechanics are discussed through general design patterns, published research and the author's simulation.",
+    "funding": "No external funding was received for this article.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Holding weight: W_hold = W_peak * (1 - L), where L is let-off as a fraction. A 60 lb compound bow at 80 percent let-off holds W_hold = 60 * 0.20 = 12 lb, while a 40 lb recurve with no let-off holds the full 40 lb.",
+    "Stored energy: E = integral of F(x) dx over draw length x. For a linear recurve curve E = 0.5 * F_peak * 0.71 m, giving 63.2 J at 40 lb; the compound profile averages about 0.71 of peak force, giving about 133 J at 60 lb and 80 percent let-off.",
+    "Relative load: r = W_hold / C, where C = 85 lb is archer strength capacity. The 40 lb recurve loads r = 0.47 of capacity, while the 12 lb compound hold loads r = 0.14, which is why steadiness follows holding weight rather than peak weight.",
+    "Tremor dispersion: sigma = 0.55 + 2.6 * r^1.7 + 0.10 * max(0, t_hold - 4) * (0.4 + r) + 1.5 * F * r milliradians, with fatigue F from 0 to 1; compound sigma is multiplied by 0.82 for magnified sight and mechanical release.",
+    "Fatigue update: F increases per arrow by 0.010 * (W_hold / 40)^2 * (t_hold / 6) + 0.0015 * (W_peak / 50), capped at 1, and decays by 18 percent between ends of six arrows, so heavy holds cost quadratically more stamina.",
+    "Accessibility scaling: sigma_scaled = k_tremor * sigma and r_scaled = W_hold / C_scaled. Raising virtual capacity C from 85 to 110 lb cuts the 40 lb recurve relative load from 0.47 to 0.36 and raised the simulated round score from 591 to 623 points."
+  ],
+  "keywords": [
+    "archery games",
+    "draw weight",
+    "let-off",
+    "holding stability",
+    "archer fatigue",
+    "accessibility scaling"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T15:55:00Z",
+  "references": [
+    {
+      "authors": "World Archery",
+      "database": "world archery",
+      "source": "World Archery Rulebook",
+      "source_site": "worldarchery.sport",
+      "title": "Constitution and Rules, Book 3: Target Archery",
+      "url": "https://www.worldarchery.sport/rulebook",
+      "year": 2025
+    },
+    {
+      "authors": "Leroyer, P.; Van Hoecke, J.; Helal, J. N.",
+      "database": "taylor francis",
+      "source": "Journal of Sports Sciences",
+      "source_site": "tandfonline.com",
+      "title": "Biomechanical Study of the Final Push-Pull in Archery",
+      "url": "https://doi.org/10.1080/02640419308729965",
+      "year": 1993
+    },
+    {
+      "authors": "Ji, X.; Al Tamimi, Z.; Gao, X.; Piovesan, D.",
+      "database": "mdpi",
+      "source": "Applied Sciences",
+      "source_site": "mdpi.com",
+      "title": "The Impact of Draw Weight on Archers' Posture and Injury Risk Through Motion Capture Analysis",
+      "url": "https://doi.org/10.3390/app15020879",
+      "year": 2025
+    },
+    {
+      "authors": "Shinohara, H.; Hosomi, R.; Sakamoto, R.; Urushihata, T.; Yamamoto, S.; Higa, C.; Oyama, S.",
+      "database": "plos one",
+      "source": "PLOS ONE",
+      "source_site": "journals.plos.org",
+      "title": "Effect of Exercise Devised to Reduce Arm Tremor in the Sighting Phase of Archery",
+      "url": "https://doi.org/10.1371/journal.pone.0285223",
+      "year": 2023
+    },
+    {
+      "authors": "Enoka, R. M.; Duchateau, J.",
+      "database": "wiley",
+      "source": "The Journal of Physiology",
+      "source_site": "onlinelibrary.wiley.com",
+      "title": "Muscle Fatigue: What, Why and How It Influences Muscle Function",
+      "url": "https://doi.org/10.1113/jphysiol.2008.161398",
+      "year": 2008
+    },
+    {
+      "authors": "Gandevia, S. C.",
+      "database": "physiological reviews",
+      "source": "Physiological Reviews",
+      "source_site": "journals.physiology.org",
+      "title": "Spinal and Supraspinal Factors in Human Muscle Fatigue",
+      "url": "https://doi.org/10.1152/physrev.2001.81.4.1725",
+      "year": 2001
+    },
+    {
+      "authors": "Fitts, P. M.",
+      "database": "apa",
+      "source": "Journal of Experimental Psychology",
+      "source_site": "psycnet.apa.org",
+      "title": "The Information Capacity of the Human Motor System in Controlling the Amplitude of Movement",
+      "url": "https://doi.org/10.1037/h0055392",
+      "year": 1954
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "crcpress.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.crcpress.com/The-Art-of-Game-Design-A-Book-of-Lenses-Third-Edition/Schell/p/book/9781138632059",
+      "year": 2019
+    },
+    {
+      "authors": "Sweetser, P.; Wyeth, P.",
+      "database": "acm",
+      "source": "ACM Computers in Entertainment",
+      "source_site": "dl.acm.org",
+      "title": "GameFlow: A Model for Evaluating Player Enjoyment in Games",
+      "url": "https://doi.org/10.1145/1077246.1077253",
+      "year": 2005
+    },
+    {
+      "authors": "Chen, J.",
+      "database": "acm",
+      "source": "Communications of the ACM",
+      "source_site": "dl.acm.org",
+      "title": "Flow in Games (and Everything Else)",
+      "url": "https://doi.org/10.1145/1232743.1232769",
+      "year": 2007
+    },
+    {
+      "authors": "Ryan, R. M.; Rigby, C. S.; Przybylski, A.",
+      "database": "springer",
+      "source": "Motivation and Emotion",
+      "source_site": "link.springer.com",
+      "title": "The Motivational Pull of Video Games: A Self-Determination Theory Approach",
+      "url": "https://doi.org/10.1007/s11031-006-9051-8",
+      "year": 2006
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A bow is not a gun with a slower bullet. Its central drama happens before the shot, while the archer pulls, settles, trembles and decides. Many archery games erase that drama. The player presses a button, a reticle shrinks, a stamina bar drains and the arrow leaves at full power. Draw weight becomes a single damage number. Let-off, the defining mechanical gift of the compound bow, rarely appears at all. The result is that a recurve and a compound bow feel like the same weapon wearing different skins, and fatigue becomes a generic timer rather than a consequence of load.\n\nReal archery separates two efforts that games usually merge. The first effort is drawing the bow, moving the string from brace height to full draw against a force that changes along the way. The second effort is holding at full draw while aiming. For a recurve bow those efforts peak together, because the limbs keep resisting until release and the archer holds essentially the full draw weight. For a compound bow, cams and cables reshape the force curve, so peak weight occurs partway through the draw and holding weight falls sharply at the end [1]. A powerful compound bow can therefore be harder to draw yet far easier to hold than a moderate recurve. That single mechanical fact creates distinct rhythms, distinct skills and distinct failure modes, and a game that ignores it throws away its best design material.\n\nHolding stability is where the difference becomes visible. An archer at full draw is a loaded structure of shoulder, back, arm and fingers, and small involuntary movements grow as load and time increase. Biomechanical work on the final push and pull in archery links steadiness during the last seconds before release with shot quality, and shows muscle fatigue signals travelling into bow movement during sustained holds [2]. Recent motion-capture research likewise finds that draw weight changes posture and joint angles, especially with heavier bows [3]. A game does not need laboratory fidelity, but it does need the causal shape: heavier holding load, longer aim and accumulated fatigue should widen the aim wander in a way the player can feel, predict and manage.\n\nFatigue extends that shape across a whole round. One arrow is a test of steadiness; seventy-two arrows are a test of repeatability under declining resources. Exercises aimed at reducing arm tremor during the sighting phase exist precisely because tremor is trainable and consequential in real archery [4]. In game terms, stamina should not be a blue bar that merely forbids shooting when empty. It should change the quality of each shot gradually, reward efficient routines, punish overbowing, and make rest between ends a meaningful recovery decision. The player who chooses a heavier bow buys flatter trajectory and wind resistance with currency paid on every hold, and the bill should arrive visibly in the final ends.\n\nAccessibility belongs inside this system rather than outside it. Players differ in motor control, reaction speed, input device and tolerance for timed pressure. Scaling options that simply remove sway or auto-aim can flatten the very decision that makes archery interesting. Better scaling changes the load relationship itself: virtual strength, tremor damping, hold-time grace or reduced fatigue cost. Those options preserve the loop of draw, settle, decide and release while changing how punishing each stage is. They also mirror real equipment choices, where lighter limbs, higher let-off and stabilisers already function as legitimate adjustments rather than cheats [1].\n\nThis article develops that argument through a small simulation. Six bow configurations, three recurve and three compound, shoot simulated rounds under quick, settled and prolonged holding policies. The model tracks peak weight, let-off, holding weight, stored energy, relative load, tremor dispersion, fatigue and score. Its purpose is not to predict elite competition scores. Its purpose is to give designers coherent numbers for tuning: how much steadiness let-off buys, how expensive a long hold becomes, where extra draw weight stops paying, and which accessibility levers narrow gaps without deleting skill. The sections that follow review the relevant mechanics and research, state the model plainly, then discuss design consequences for stamina, equipment progression, feedback and inclusive scaling.\n\nThe contribution of this article is a new framework that treats the hold, rather than the release, as the centre of archery game design. Most shooting mechanics ask how accurately the player can point at the moment of firing. Archery asks a longer question: how well can the player arrive at full draw, settle under load, recognise the brief window of steadiness and release before tremor and fatigue reclaim the shot. Framing the problem this way changes equipment design, stamina design, animation, audio, controller feedback and difficulty options at once. It also gives each bow family a defensible identity that survives contact with progression systems, because identity rests on force curves rather than on damage tiers [1][3].\n\nConsider three familiar game moments. A hunter draws on a deer that may bolt, and every extra second of aim trades certainty against exposure. A tournament archer shoots the last end with tired shoulders while a rival's score waits on the board. A beginner with a light bow discovers that calm, quick shots beat heroic struggles with heavy limbs. Each moment is already dramatic in real archery, and each becomes playable when holding load, tremor growth and fatigue are simulated honestly. The sections below turn those moments into numbers, then into tuning guidance that a design team can apply, test and refine with players [2][4]."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The draw curve is the foundation. Plotting string force against draw length shows how a bow stores energy, because the area under that curve is the work done by the archer. A recurve curve rises throughout the draw, often steepening near the end as the limbs stack, so the hardest moment coincides with aiming. A compound curve rises quickly to peak weight, stays high through the middle of the draw, then falls into the valley as the cams roll over, leaving a much smaller holding weight against a firm back wall [1]. Two bows can therefore share a peak weight and store very different energy, or share stored energy and demand very different holding effort. Games that expose only peak weight hide both distinctions. Showing the curve in an equipment screen, even as a simple silhouette, teaches players why bows feel different before they shoot.\n\nLet-off quantifies the valley. It is the percentage reduction from peak weight to holding weight at full draw. A sixty-pound compound bow with eighty percent let-off holds twelve pounds; the same bow at sixty-five percent let-off holds twenty-one pounds. World Archery equipment rules cap compound peak weight while permitting release aids and magnified sights, reflecting how different the compound holding problem is from the recurve problem [1]. For design, let-off is not a minor stat. It changes optimal aim duration, because waiting costs little when holding load is low. It changes fatigue economics, because each second at full draw is cheaper. It also changes the emotional texture of the shot, from the recurve urgency of a loaded spring to the compound patience of a settled platform that must still be triggered cleanly.\n\nRelative load matters more than absolute pounds. Forty pounds is moderate for a strong trained archer and excessive for a beginner, a smaller player character or a fatigued one. Ergonomic studies of archers show posture adapting as draw weight rises, with heavier bows producing larger changes in shoulder and trunk angles [3]. Muscle fatigue research explains the underlying pattern: sustained contractions reduce force capacity through peripheral and central mechanisms, and the same absolute load becomes a larger fraction of remaining capacity over time [5][6]. A game model should therefore divide holding weight by a strength capacity that itself declines with fatigue. That ratio, not the printed poundage, should drive tremor amplitude, sway speed and the rate at which stamina drains. Character progression then has a clear meaning: training raises capacity, so yesterday's heavy bow becomes today's manageable one.\n\nTremor is the visible output of load. Human steadiness is never perfect; physiological tremor, postural sway and corrective movements combine into a wandering aim point whose dispersion grows under load and fatigue. Leroyer and colleagues found that elite archers were steadier during the final draw and that high-scoring shots showed smaller deviations, while sustained holding produced fatigue signals coherent with bow oscillation [2]. Training studies targeting sighting-phase tremor confirm that this steadiness component responds to practice [4]. For a game, tremor should have structure rather than pure randomness. Slow drift invites correction, faster jitter resists it, and occasional larger excursions punish overholding. If sway is only white noise, players learn nothing. If sway has rhythm, direction and growth rules, players learn timing, breathing and release discipline.\n\nAim duration follows a speed and accuracy trade-off. Fitts's law captures the general principle that faster movements toward a target sacrifice precision [7]. Archery adds a twist, because waiting is not free. Early in the hold, settling improves alignment as the archer finds anchor, sight picture and back tension. Later, tremor growth and fatigue reverse the gain. Every bow therefore has an optimal release window whose position depends on holding load. Recurve windows arrive early and close quickly. Compound windows open later and stay usable longer. Designing that window, and teaching it through feedback, is more interesting than a simple accuracy meter that fills monotonically. A reticle that first contracts, breathes, then slowly blooms teaches the window without a tutorial paragraph.\n\nGame design theory supports treating these mechanics as a system of meaningful choices rather than isolated stats. Rules of Play frames play as emerging from interacting rules and player decisions [8], and Schell's lenses emphasise examining mechanics from the player's experienced perspective [9]. Flow research warns that challenge must track growing skill if engagement is to persist [10][11]. A bow that is simply better in every dimension breaks that balance, while a bow that trades trajectory against steadiness and endurance keeps choice alive. Self-determination research adds that competence and autonomy both matter for motivation [12]. Accessibility scaling serves autonomy when players can adjust load to their needs, and competence when the adjusted system still rewards learning. The theory therefore points one way: model the curve, the hold and the fatigue, then let players choose their trade-off.\n\nStabilisation deserves separate attention because it interacts with fatigue in opposite directions. Long rods, side rods and dampers increase rotational inertia, slowing the bow's response to small torques and calming the sight picture during the hold. The same mass, however, must be supported by the bow arm on every shot, so a setup that feels rock steady on arrow one may feel heavy by arrow sixty. Real equipment rules permit elaborate stabilisation in both recurve and compound divisions, which signals how central this trade-off is to competitive archery [1]. In game terms, stabilisers should reduce tremor amplitude or drift speed while adding a per-arrow fatigue cost tied to bow mass. That pairing prevents a single best configuration and lets players tune for short hunts, long rounds or windy days [4].\n\nBreathing and routine form the human counterpart to equipment. Archers build shot sequences that standardise stance, grip, draw, anchor, aim and release, reducing variation before strength is even tested. A game can honour routine by rewarding consistent hold durations: shots released inside the player's established window receive steadier tremor, while rushed or overlong shots wander more. Such a system teaches rhythm without mandating one correct tempo, because the window can be learned from the player's own recent behaviour. It also connects naturally to flow, since challenge grows as fatigue narrows the window late in a round [10][11]. Routine mechanics must stay forgiving, however, or accessibility gains from load scaling will be handed back through timing punishment [12]."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation compares six configurations. Three recurves draw thirty, forty and forty-eight pounds with no let-off, shooting at seventy metres on a one-hundred-and-twenty-two-centimetre face. Three compounds draw fifty pounds at seventy-five percent let-off, sixty pounds at eighty percent and sixty pounds at sixty-five percent, shooting at fifty metres on an eighty-centimetre face [1]. Distances and faces follow the broad competitive pattern for the two divisions, so scores are comparable as design outcomes rather than as identical tasks. Draw length is fixed at nought point seven one metres. Holding weight equals peak weight multiplied by one minus let-off, giving thirty, forty and forty-eight pounds for the recurves and twelve point five, twelve and twenty-one pounds for the compounds.\n\nStored energy comes from the draw curve. The recurve curve is modelled as rising linearly to peak weight, so its work is one half of peak force multiplied by draw length. The compound curve rises to peak by forty percent of draw, stays near peak through the middle, then falls to holding weight in the final fifteen percent. Integrating that profile gives average force fractions near nought point seven one of peak, far above the recurve triangle. This contrast is deliberate. It captures why compound bows launch arrows fast despite light holding weight, and why draw effort and holding effort must be priced separately in stamina systems [1][3]. Arrow speed itself is not simulated, because the study isolates stability and fatigue rather than ballistics.\n\nThe archer has a strength capacity of eighty-five pounds, interpreted as the maximum pull the character can produce briefly. Relative load is holding weight divided by capacity. A forty-pound recurve therefore loads the archer at forty-seven percent of capacity, while the twelve-pound compound hold loads only fourteen percent. Tremor dispersion, expressed as an angular standard deviation in milliradians, starts from a base of nought point five five, adds a load term proportional to relative load raised to the power one point seven, adds a penalty for holding beyond four seconds scaled by load, and adds a fatigue term proportional to accumulated fatigue and relative load. Compound dispersion is multiplied by nought point eight two to represent magnified sights and mechanical release [1]. Aim error on the target is drawn from a two-dimensional Gaussian distribution with that dispersion, converted through shooting distance into centimetres, then scored by ring width.\n\nFatigue accumulates arrow by arrow. Each shot adds a cost proportional to the square of holding weight relative to forty pounds, scaled by holding time, plus a small draw cost proportional to peak weight. Between ends of six arrows, fatigue decays by eighteen percent, representing walking, scoring and resting. Three holding policies are tested: a quick three-second release, a settled six-second routine and a prolonged twelve-second aim. Each configuration and policy shoots one thousand five hundred simulated rounds of seventy-two arrows, with random seed 20261225 fixed for reproducibility. A second run tests accessibility scaling on the forty-pound recurve: tremor multipliers, halved fatigue cost, raised virtual strength and combinations, each over nine hundred rounds with the same seed.\n\nThe model is intentionally transparent rather than exhaustive. It omits wind, arrow tuning, clicker timing, target panic, bow mass, stabiliser configuration and individual technique, all of which matter in real archery [2][4]. Its parameters are design assumptions informed by the direction of published findings, not measurements fitted to a named athlete. Scores should therefore be read comparatively: which configuration declines faster, which policy wastes points, which accessibility lever moves the total most. That comparative reading is exactly what a tuning team needs before playtesting replaces assumptions with observed player behaviour [8][9].\n\nThe procedure followed a fixed sequence of steps so that results can be checked and repeated. First, configuration selection fixed peak weight, let-off, distance and target face for each bow. Second, the draw-curve step converted those values into holding weight and stored energy. Third, the archer step set strength capacity and initial fatigue. Fourth, the shooting protocol simulated seventy-two arrows in ends of six, applying recovery between ends. Fifth, the analysis step compared mean score, mean tremor dispersion and final fatigue across configurations and holding policies. Inclusion criteria required every configuration to shoot the full round under every policy; no arrows were excluded after simulation, and no configuration received individual parameter tuning. The sample of one thousand five hundred rounds per cell keeps sampling variation in mean scores small relative to the differences discussed.\n\nSensitivity checks guard against overreading single parameters. Capacity was varied through the virtual-strength accessibility condition, tremor through explicit multipliers, and fatigue through halved cost, each as a separate comparison against the same baseline and seed. These checks show which conclusions depend on fragile assumptions and which survive broad parameter changes. The ordering of configurations by holding weight, for example, persists under every scaling tested, while exact point gaps move. Data tables report rounded means, and the text discusses differences only where they exceed plausible sampling noise by a wide margin. Readers who wish to extend the model can add wind, bow mass or technique variance as new terms, provided the load and fatigue structure remains intact for comparison [5][6]."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result is that holding weight dominates. The forty-pound recurve holds forty pounds and, under the settled six-second policy, averages five hundred and ninety-one points from seventy-two arrows. The sixty-pound compound at eighty percent let-off holds twelve pounds and averages six hundred and eighty-six. The compound is twenty pounds heavier at peak, stores roughly twice the energy, yet leaves the archer far steadier because the expensive moment is over before aiming begins. Even the sixty-five percent let-off compound, holding twenty-one pounds, averages six hundred and sixty-eight, well clear of every recurve. Designers should internalise the ordering: peak weight sells power, holding weight buys steadiness, and let-off is the exchange rate between them [1].\n\nDraw weight still matters inside each family. Among recurves under the settled policy, the thirty-pound bow scores six hundred and thirty-one, the forty-pound bow five hundred and ninety-one and the forty-eight-pound bow five hundred and fifty-one. Each step upward costs about forty points in this model, because relative load climbs from thirty-five to forty-seven to fifty-six percent of capacity and tremor follows. In a full game that cost must be repaid by flatter trajectory, better wind behaviour, heavier arrows or hunting penetration. If those benefits are absent or invisible, rational players will always choose the lightest bow and the equipment system collapses. Overbowing should feel tempting for a reason, then punish the player who ignores endurance. The simulation supplies the punishment side of that bargain with concrete magnitudes [3][5].\n\nHolding time separates the divisions even more sharply. Moving from a quick three-second release to a prolonged twelve-second aim costs the forty-eight-pound recurve one hundred and fourteen points, falling from five hundred and eighty-three to four hundred and sixty-nine. The forty-pound recurve loses ninety-two points and the thirty-pound bow loses seventy-one. Compounds lose far less: about forty-one points for the eighty percent let-off bow and fifty-one for the sixty-five percent version. Long aiming is therefore a recurve vice and a compound option. Games can teach this through reticle behaviour alone. The recurve sight picture should settle briefly, then bloom and wander with increasing urgency. The compound picture should settle deeper and stay usable, while introducing its own risks such as trigger anticipation or valley creep if the player relaxes against the back wall [2].\n\nFatigue converts those per-shot effects into round structure. Final fatigue under the settled policy reaches nought point two zero for the thirty-pound recurve, nought point three four for the forty-pound bow and nought point four eight for the forty-eight-pound bow. Under prolonged holds the heaviest recurve ends at nought point nine one, close to exhaustion, while compounds remain between nought point one zero and nought point two two. A stamina system built on these numbers creates natural pacing. Early ends feel controlled, later ends demand shorter holds or acceptance of wider groups, and rest between ends visibly restores some steadiness. Players begin managing routine the way real archers do, deciding when to let down, breathe and restart rather than forcing a decaying shot. Letting down should be a real verb in archery games, costing time but preserving fatigue and confidence [5][6].\n\nFeedback design determines whether players understand any of this. A stamina bar alone explains nothing, because it hides which action spent the resource. Better feedback layers several signals. Bow-arm shake amplitude communicates load. Breathing audio communicates time under tension. Reticle bloom communicates dispersion. A subtle change in draw sound or controller resistance communicates peak effort passing into the valley. After the shot, grouping analysis can show whether errors grew late in ends, pointing at fatigue rather than aim. Schell's insistence on viewing mechanics through the player's experience applies directly here [9]. Every number in the simulation deserves a sensory counterpart, and every sensory cue should map to a number the player can influence.\n\nEquipment progression should sell trade-offs, not straight upgrades. Lighter limbs raise steadiness and endurance while costing trajectory. Higher let-off modules calm the hold while making the valley feel softer or the draw cycle harsher. Stabilisers damp tremor while adding bow mass that tires the bow arm across a round, a tension real archers manage constantly [1][4]. Strength training raises capacity, shifting every relative load downward, which the accessibility results below show is powerful. A progression system built from such exchanges keeps early equipment viable and makes character builds distinct. The patient compound specialist, the quick recurve instinct shooter and the strong heavy-bow hunter become genuinely different ways to play rather than rungs on one ladder [8][12].\n\nAccessibility scaling works best when it adjusts load relationships. On the forty-pound recurve, multiplying tremor by nought point seven five raises the settled-policy score from five hundred and ninety-one to six hundred and thirty-two. A stronger multiplier of nought point five five reaches six hundred and sixty-five, close to compound territory, which may be appropriate for some players but erases division identity if applied silently. Halving fatigue cost alone gains only eight points, because dispersion during each hold matters more than accumulation at this weight. Raising virtual strength capacity from eighty-five to one hundred and ten pounds gains thirty-two points while preserving every decision in the loop. Combining tremor damping with halved fatigue cost reaches six hundred and thirty-eight. Notably, allowing twelve-second holds with damping and cheaper fatigue still scores five hundred and seventy-one, below the settled baseline, so time grace alone cannot rescue an overlong routine [7].\n\nThose results suggest a layered options menu. Offer virtual strength as the primary lever, because it mirrors real equipment fitting and keeps tremor structure intact. Offer tremor damping as a secondary lever with clear steps, acknowledging that it changes division feel at strong settings. Offer fatigue scaling for players who need longer sessions or slower routines. Offer hold-time grace that delays tremor growth rather than freezing it, so the release window widens without disappearing. Present these as archer setup choices with the same dignity as limb weight, not as a separate easy mode. Autonomy and competence both improve when players tune load to their bodies and devices while still learning timing, routine and equipment trade-offs [10][11][12].\n\nSeveral failure modes deserve explicit avoidance. Do not drain stamina during the draw only, because holding is where load lives. Do not make sway purely random, because unlearnable noise reads as unfairness. Do not let compound bows dominate every context, because let-off should be balanced by draw-cycle effort, valley discipline, equipment cost or division-specific events [1]. Do not punish accessibility settings with reduced rewards, because that taxes the players the settings exist to include. Finally, do not hide the draw curve. A simple force curve in the equipment screen, with peak and holding weight marked, teaches the whole system at a glance and turns shopping into strategy. Players who understand the curve will understand their misses, and players who understand their misses keep playing.\n\nAnimation and input mapping should expose the draw curve physically. Drawing a recurve should feel increasingly resistant toward anchor, with the final centimetres demanding visible effort from the character's back and bow arm. Drawing a compound should surge through peak weight, then drop into the valley with a distinct softening that players learn to anticipate. On a controller, trigger resistance or vibration can mark those phases; on mouse and keyboard, draw speed can slow as force rises. These cues are not decoration. They teach timing, because the player who feels the valley arrive knows aiming has begun, while the recurve player who feels stacking knows the clock is already running. Interface text can stay minimal when the hands understand the curve [1][9].\n\nTarget panic and release execution add a second skill layer, especially for compound bows. Because holding is cheap, compound accuracy is limited less by strength and more by the quality of the trigger process: squeezing, rotating a hinge, or pulling through a tension release without disturbing aim. Games often ignore this and make compound shooting a calm point-and-click exercise. A better model adds release disturbance that grows when the player fires abruptly after a long hold, or when fatigue makes the back wall feel uncertain. Recurve release has its own execution risk through finger string deflection. Modelling release quality separately from holding stability preserves challenge for low-load setups and explains why elite compound scores cluster so tightly yet still separate under pressure [2][7].\n\nHunting and action contexts change the optimum without changing the physics. A hunter may hold at full draw waiting for an animal to step clear, so let-off and hold endurance become survival traits rather than scoring conveniences. An action game may require drawing while moving, turning relative load into a mobility penalty. A stealth game may reward the quiet, quick recurve shot over the heavier compound setup that must be drawn earlier. Designers should therefore tune contexts, not just bows: encounter distance, waiting time, movement demands and recovery opportunities decide which point on the load curve shines. The simulation's prolonged-hold column is a proxy for the hunting wait, and its message is clear. Waiting is a resource that heavy recurves spend quickly and compounds spend slowly [1][3].\n\nMultiplayer and competitive fairness need explicit treatment. If accessibility scaling is available in ranked play, its settings should be visible, bounded and discussed openly, much as equipment divisions separate recurve from compound rather than pretending they are identical [1]. Divisions, handicaps and load classes are honest tools. A lightweight class with capped holding weight, a standard class and an open class could coexist without forcing every player into the same body. What fairness cannot survive is hidden assistance discovered later. Transparency protects both the players who use scaling and the players who do not, because results remain interpretable. The same logic applies to single-player achievements: record the setup used, celebrate completion, and avoid ranking unlike conditions as if they were alike [12].\n\nPlaytesting should measure behaviour, not only scores. Useful observations include chosen bow weight, hold duration distribution, let-down frequency, score by end, and the moment players first blame the game rather than their routine. If nobody lets down, fatigue feedback is too weak or letting down is too costly. If everyone chooses the lightest bow, trajectory benefits are too weak. If compound players hold indefinitely, release disturbance or valley creep is missing. If accessibility users still abandon long rounds, fatigue scaling needs strengthening. Each observation maps to a parameter in the model, which keeps iteration focused. Numbers propose, players dispose, and the design improves when both are heard [8][10].\n\nFinally, consider session length as a fatigue variable in its own right. A seventy-two-arrow round is a substantial commitment, and many players will prefer twelve or thirty-six arrows. Shorter formats reduce the value of endurance and raise the value of peak steadiness, so equipment balance shifts with format. Designers can embrace that shift by offering sprint, standard and endurance events with distinct leaderboards. The simulation scales naturally to those formats because fatigue accumulates per arrow. Reporting score by end, rather than only total score, helps players see whether they lost points to aim, routine or tired shoulders. That diagnostic habit, borrowed from real coaching, turns defeat into information and keeps the next round purposeful [4][11]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Draw weight, let-off, holding stability and fatigue form one system, and archery games become richer when they simulate it as one. Peak weight describes the hardest moment of the draw. Holding weight describes the moment of aim. Let-off connects them for compound bows, while recurve bows force the archer to aim at full load. Relative load against a fatiguing strength capacity turns those equipment numbers into tremor, and tremor growth over time creates a release window that differs by division. The simulation shows the consequences in points: let-off buys steadiness worth roughly ninety-five points across a round, prolonged holds cost heavy recurves more than one hundred points, and fatigue separates equipment choices more clearly with every end.\n\nFor designers, the practical recipe is compact. Model the draw curve and show it to players. Price stamina by holding load and time, not by shots fired. Let tremor grow with load, hold duration and accumulated fatigue, with structure players can learn. Reward letting down and resting. Build progression from trade-offs among trajectory, steadiness, endurance and mass. Offer accessibility scaling that raises virtual strength, damps tremor, cheapens fatigue or widens the release window, presented as legitimate archer setup. A bow treated this way stops being a slow gun. It becomes an instrument whose power must be held, whose steadiness must be earned, and whose character changes from the first arrow to the seventy-second. That is the experience real archery offers, and it is well within reach of game systems willing to respect the hold.\n\nThe contribution can be stated as a design rule: price the hold, not just the shot. Peak weight, let-off and stored energy describe the bow. Relative load, tremor growth and fatigue describe the archer holding it. Score emerges from the meeting of those two descriptions over time. This new framework extends familiar stamina systems by giving stamina a mechanical address inside the draw curve, and it fills the gap between equipment statistics and felt experience. Designers who adopt it gain tuning levers with clear meanings, players gain misses they can explain, and accessibility options gain a principled place inside the simulation rather than outside it.\n\nFuture work should replace assumed parameters with observed player data. Hold-duration distributions, tremor traces from motion controllers and score-by-end records would let teams fit capacity, dispersion and fatigue terms to real behaviour. Bow mass, stabiliser inertia, wind and release disturbance deserve explicit terms next, followed by hunting waits and moving draws. Each addition should be tested against the baseline reported here so that complexity earns its place. The goal is not maximal realism. The goal is a bow that feels honest: powerful when drawn well, steady when held within one's strength, and increasingly demanding as the round wears on. Games that achieve that honesty will have captured something true about archery, and players will feel it in every release.\n\nA last word belongs to the archer who lets down. In many games, cancelling a shot feels like failure, a wasted input before the real attempt. In archery, letting down is judgement: the hold has decayed, the window has closed, and discipline means starting again rather than donating points to stubbornness. Systems built on draw weight, let-off and fatigue can honour that judgement by making the let-down cheap, readable and sometimes optimal. When players learn to restart a shot on purpose, they have learned the deepest lesson the bow teaches. Strength draws the string, but patience decides when it is released. Designers who simulate that patience, through load, tremor and recovery, will give players a reason to practise routine rather than merely repeat shots. The bow then rewards judgement as richly as aim, which is exactly the balance this article recommends for every archery game."
+    }
+  ],
+  "slug": "draw-weight-let-off-holding-stability-archer-fatigue-archery-game-design",
+  "tables": [
+    {
+      "caption": "Bow configurations, holding weight, stored energy and mean tremor dispersion under the settled six-second policy",
+      "rows": [
+        [
+          "Configuration",
+          "Peak lb",
+          "Let-off %",
+          "Hold lb",
+          "Energy J",
+          "Sigma mrad"
+        ],
+        [
+          "Recurve 30",
+          30,
+          0,
+          30,
+          47.4,
+          1.21
+        ],
+        [
+          "Recurve 40",
+          40,
+          0,
+          40,
+          63.2,
+          1.59
+        ],
+        [
+          "Recurve 48",
+          48,
+          0,
+          48,
+          75.8,
+          1.97
+        ],
+        [
+          "Compound 50",
+          50,
+          75,
+          12.5,
+          111.8,
+          0.63
+        ],
+        [
+          "Compound 60 high let-off",
+          60,
+          80,
+          12,
+          133.4,
+          0.62
+        ],
+        [
+          "Compound 60 low let-off",
+          60,
+          65,
+          21,
+          135.5,
+          0.78
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Mean score from seventy-two arrows and final fatigue by holding-time policy (1,500 rounds each)",
+      "rows": [
+        [
+          "Configuration",
+          "Quick 3 s",
+          "Settled 6 s",
+          "Prolonged 12 s",
+          "Fatigue 6 s",
+          "Fatigue 12 s"
+        ],
+        [
+          "Recurve 30",
+          650,
+          631,
+          579,
+          0.2,
+          0.37
+        ],
+        [
+          "Recurve 40",
+          616,
+          591,
+          524,
+          0.34,
+          0.64
+        ],
+        [
+          "Recurve 48",
+          583,
+          551,
+          469,
+          0.48,
+          0.91
+        ],
+        [
+          "Compound 50, 75% let-off",
+          695,
+          685,
+          654,
+          0.07,
+          0.1
+        ],
+        [
+          "Compound 60, 80% let-off",
+          696,
+          686,
+          655,
+          0.08,
+          0.11
+        ],
+        [
+          "Compound 60, 65% let-off",
+          681,
+          668,
+          630,
+          0.14,
+          0.22
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Accessibility scaling effects on the forty-pound recurve under the settled policy (900 rounds each)",
+      "rows": [
+        [
+          "Scaling option",
+          "Mean score",
+          "Gain vs baseline"
+        ],
+        [
+          "Baseline, capacity 85 lb",
+          591,
+          0
+        ],
+        [
+          "Tremor multiplied by 0.75",
+          632,
+          41
+        ],
+        [
+          "Tremor multiplied by 0.55",
+          665,
+          74
+        ],
+        [
+          "Fatigue cost halved",
+          599,
+          8
+        ],
+        [
+          "Virtual strength capacity 110 lb",
+          623,
+          32
+        ],
+        [
+          "Tremor 0.75 plus fatigue cost halved",
+          638,
+          47
+        ],
+        [
+          "Twelve-second hold, tremor 0.85, fatigue halved",
+          571,
+          -20
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    }
+  ],
+  "title": "Holding the load: draw weight, let-off, stability and archer fatigue in archery game design"
+}

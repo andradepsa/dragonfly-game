@@ -1,0 +1,329 @@
+{
+  "abstract": "Objective: This article examines how a food-truck management game should model menu preparation, batch cooking, perishability, leftovers and stockouts, where cooked food ages quickly and demand is revealed during service. Method: An original Monte Carlo simulation with fixed seed 20261225 compared five policies over 4,000 trading days with mean potential demand of 179.9 customers: one big morning batch, a forecast-matched single batch, two batches with a midday top-up, small frequent batches, and mise en place finished to order. Results: Two batches earned 1333.2 currency units per day, served 175.2 portions, wasted 10.5 portions and lost 4.6 customers. Mise en place earned 1290.7 with freshness 89. The big morning batch wasted 22.9 portions and earned 1242.7, the lean single batch lost 18.2 customers and earned 1210.9, and small frequent batches reached freshness 93 but earned 1222.4. Conclusion: Games should separate raw, prepared and cooked food, stage commitment across the day, price salvage below prevention, and report waste and stockouts together so that balanced judgement beats both overproduction and excessive caution.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Batch preparation, perishability and waste in food-truck management games"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, designed and ran the batch-preparation simulation, analysed the five preparation policies and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All numerical inputs, model parameters and the fixed seed are stated in the Method section; no external dataset was used. The calculations can be reproduced from the parameters given.",
+    "ethics": "No human participants, animals or personal data were involved in this study.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "Demand: D is drawn from a normal distribution centred on 180 customers with standard deviation 35, clipped between 90 and 280; mean simulated demand is 179.9 per day.",
+    "Served and waste: served = min(effective demand, portions available); waste = portions cooked or prepared minus served, with mise en place waste counted at 65 percent of leftovers after salvage.",
+    "Stockout: lost customers = potential demand - served, including the five percent waiting loss under small frequent batches and the one percent finishing loss under mise en place.",
+    "Two-batch top-up: second batch = clamp(25, 105, 0.65 x (first-half sales / 0.56) + 0.35 x 180 - 105 + 8), so observation is shrunk toward the forecast mean.",
+    "Quality revenue: tip per served portion = 0.022 x max(0, freshness - 75); complaint refunds are 6.00 for six, two and a half, or 0.8 percent of served portions depending on freshness.",
+    "Contribution profit: profit = served x (12.00 + tip) - complaint refunds - ingredient, finishing and policy labour costs + salvage value, excluding fixed costs that do not differ between policies."
+  ],
+  "keywords": [
+    "food-truck management games",
+    "batch cooking",
+    "mise en place",
+    "perishable inventory",
+    "food waste and stockouts"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-25T16:50:00Z",
+  "references": [
+    {
+      "authors": "Arrow, K. J.; Harris, T.; Marschak, J.",
+      "database": "econometrica",
+      "source": "Econometrica",
+      "source_site": "econometricsociety.org",
+      "title": "Optimal inventory policy",
+      "url": "https://doi.org/10.2307/1906813",
+      "year": 1951
+    },
+    {
+      "authors": "Khouja, M.",
+      "database": "elsevier",
+      "source": "Omega",
+      "source_site": "sciencedirect.com",
+      "title": "The single-period (news-vendor) problem: literature review and suggestions for future research",
+      "url": "https://doi.org/10.1016/S0305-0483(98)00017-1",
+      "year": 1999
+    },
+    {
+      "authors": "Parfitt, J.; Barthel, M.; Macnaughton, S.",
+      "database": "royal society",
+      "source": "Philosophical Transactions of the Royal Society B",
+      "source_site": "royalsocietypublishing.org",
+      "title": "Food waste within food supply chains: quantification and potential for change to 2050",
+      "url": "https://doi.org/10.1098/rstb.2010.0126",
+      "year": 2010
+    },
+    {
+      "authors": "Gustavsson, J.; Cederberg, C.; Sonesson, U.; van Otterdijk, R.; Meybeck, A.",
+      "database": "fao",
+      "source": "Food and Agriculture Organization of the United Nations",
+      "source_site": "fao.org",
+      "title": "Global Food Losses and Food Waste: Extent, Causes and Prevention",
+      "url": "https://www.fao.org/4/mb060e/mb060e.pdf",
+      "year": 2011
+    },
+    {
+      "authors": "Buzby, J. C.; Wells, H. F.; Hyman, J.",
+      "database": "usda ers",
+      "source": "United States Department of Agriculture, Economic Research Service",
+      "source_site": "ers.usda.gov",
+      "title": "The Estimated Amount, Value, and Calories of Postharvest Food Losses at the Retail and Consumer Levels in the United States",
+      "url": "https://www.ers.usda.gov/publications/pub-details?pubid=43836",
+      "year": 2014
+    },
+    {
+      "authors": "Silver, E. A.; Pyke, D. F.; Peterson, R.",
+      "database": "wiley",
+      "source": "John Wiley and Sons",
+      "source_site": "wiley.com",
+      "title": "Inventory Management and Production Planning and Scheduling",
+      "url": "https://www.wiley.com/en-us/Inventory+Management+and+Production+Planning+and+Scheduling%2C+3rd+Edition-p-9780471119470",
+      "year": 1998
+    },
+    {
+      "authors": "Cachon, G.; Terwiesch, C.",
+      "database": "mcgraw hill",
+      "source": "McGraw Hill Education",
+      "source_site": "mheducation.com",
+      "title": "Matching Supply with Demand: An Introduction to Operations Management",
+      "url": "https://www.mheducation.com/highered/product/matching-supply-demand-cachon-terwiesch/M9781260231883.html",
+      "year": 2019
+    },
+    {
+      "authors": "Ishangulyyyev, R.; Kim, S.; Lee, S. H.",
+      "database": "mdpi",
+      "source": "Foods",
+      "source_site": "mdpi.com",
+      "title": "Understanding Food Loss and Waste: Why Are We Losing and Wasting Food?",
+      "url": "https://doi.org/10.3390/foods8080297",
+      "year": 2019
+    },
+    {
+      "authors": "Papargyropoulou, E.; Lozano, R.; Steinberger, J. K.; Wright, N.; Ujang, Z. B.",
+      "database": "elsevier",
+      "source": "Waste Management",
+      "source_site": "sciencedirect.com",
+      "title": "The food waste hierarchy as a framework for the management of food surplus and food waste",
+      "url": "https://doi.org/10.1016/j.wasman.2014.04.016",
+      "year": 2014
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "crc press",
+      "source": "CRC Press",
+      "source_site": "routledge.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://doi.org/10.1201/9780429275217",
+      "year": 2019
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A formal approach to game design and game research",
+      "url": "https://www.aaai.org/Papers/Workshops/2004/WS-04-04/WS04-04-001.pdf",
+      "year": 2004
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A food truck lives or dies before the first customer reaches the window. Long before the lunch queue forms, someone has chopped onions, marinated protein, portioned rice, mixed sauce, washed herbs and decided how much of each ingredient will be cooked in the first batch. That decision is made under a particular kind of uncertainty. The truck may park beside an office tower on a bright Tuesday and sell out by half past twelve, or rain may empty the pavement and leave trays of cooked food cooling in a vehicle with almost no storage. Unlike a restaurant with a walk-in refrigerator and a dinner service still to come, a truck has a short selling window, a tiny cold box and a menu that must travel. Cooked food that is not sold today is usually not an asset for tomorrow. It is waste, and it carries with it the ingredient cost, the labour of preparation and the disposal problem of a business that works from a kerb.\n\nThis article argues that menu preparation, batch cooking and waste should be the centre of a food-truck management game, not a background cost deducted at the end of the day. The novel contribution is a design framework that separates three decisions that games often merge into a single stock number: how much raw mise en place to prepare, how much of it to commit to cooked batches, and when to cook again as information about the day arrives. Those decisions have different economics. Raw prepared components may survive to the next service or be redirected into another dish. A cooked batch begins to lose quality immediately and, beyond a food-safety window, cannot be sold at all. Cooking in small batches protects freshness and limits leftovers, but it consumes the cook's attention, slows service and can produce the very stockout the player was trying to avoid. Cooking one large batch in the morning is efficient and calm, until the afternoon reveals that the forecast was wrong.\n\nThe tension is familiar from operations research. The classic single-period inventory problem asks how much to stock when leftover units lose value and unmet demand loses margin [1]. Surveys of that problem show that the answer depends on the balance between overage cost and underage cost, not on average demand alone [2]. A food truck is a vivid, playable version of the same structure, with two complications that make it more interesting than a textbook shelf. First, the product changes state: ingredients become prepared components, components become cooked portions, and cooked portions age. Second, the player receives information during the day. By late morning the queue, the weather and the first sales have already revealed something about whether the day will be quiet or frantic. A good game should therefore reward a player who stages commitment, preparing flexible components early and cooking decisively later, rather than a player who either gambles everything at dawn or waits until every order is certain and then cannot serve it in time.\n\nPerishability also gives waste a moral and sensory weight that a simple inventory number lacks. Food loss and waste occur at every stage of supply chains, and the reasons differ by stage [3]. Global assessments have long shown that large quantities of food are lost or wasted between production and consumption [4], while retail and consumer level estimates underline how much value disappears after food has already been prepared for sale [5]. In a truck, waste is visible in the most literal way: a tray scraped into a bin at closing time. Players understand that image immediately. If the game shows it honestly, connects it to earlier choices and distinguishes unavoidable spoilage from avoidable overproduction, waste becomes feedback rather than punishment. The same tray can teach forecasting, batch sizing and menu design in a way that a red number in a spreadsheet cannot.\n\nThe question addressed here is how a food-truck management game should model preparation, batch cooking, perishability, leftovers and stockouts so that the daily prep decision is strategic, legible and fair. The article compares five policies in an original Monte Carlo simulation: one large morning batch, a single forecast-matched batch, two batches with a midday top-up informed by morning sales, small frequent batches cooked through service, and a mise en place system in which components are prepared in quantity but finished to order. Each policy is judged on contribution profit, portions served, wasted portions, customers lost to stockout or waiting, freshness and complaints. The simulation is a design instrument. It identifies which trade-offs are large enough for a player to feel, which costs must be visible, and where thresholds and interface cues should sit.\n\nThree results organise the argument. First, the two-batch policy, which cooks again after observing the first half of service, earns the highest profit, 1333.2 currency units per day, while wasting only 10.5 portions and losing 4.6 customers. Second, mise en place with finishing to order is close behind at 1290.7, with much higher freshness, because uncooked components retain salvage value that cooked leftovers do not. Third, the apparently safe choices fail in opposite directions: the large morning batch wastes 22.9 portions and serves stale food, while the lean forecast-matched batch wastes little but turns away 18.2 customers. Small frequent batches produce the freshest food and still disappoint on profit, because labour, energy and waiting losses eat the quality gain. A game built on those mechanics would teach a real lesson of mobile food service: the skill is not guessing the day perfectly at dawn, but keeping options open until the day reveals itself, then committing without hesitation."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Menu preparation begins with mise en place, the disciplined arrangement of ingredients and tools before service. In a truck, mise en place is not a chef's aesthetic preference. It is a capacity strategy. Space is scarce, one or two people must cook, serve, take payment and clean, and every task left for the lunch rush competes with the queue. Washing, chopping, marinating, portioning and sauce-making are therefore moved into the quiet hours, when labour is available, so that service becomes assembly and finishing. The design implication is that preparation should consume time and storage before service in exchange for speed during service. A game that lets a player buy ingredients and instantly sell finished dishes removes the central scheduling problem of the business. A game that models prep as a morning phase, with limited bench space, limited cold storage and a menu whose dishes share components, immediately creates meaningful choices about menu breadth. A short menu with shared components is flexible; a long menu with unique perishable ingredients for every dish is a waste machine.\n\nBatch cooking sits between preparation and service. Many truck dishes contain an element that is cooked in batches for practical reasons: rice, braised meat, roasted vegetables, soup, fried items held briefly, or a sauce that must simmer. Batch size determines how much demand the truck can meet without delay and how much food is exposed to ageing. A large batch enjoys economies of scale. The pan is already hot, the cook's motions are repeated efficiently, and unit ingredient cost can fall when purchasing and preparation are organised around volume. But the batch also starts a clock. Texture softens, herbs darken, fried coatings lose crispness, and food-safety rules limit how long cooked food can be held. A small batch reverses the trade-off. It is fresher and, if demand disappoints, fewer portions are stranded, yet each batch repeats setup work and risks a gap in availability while the next batch cooks. Inventory theory captures part of this through setup costs and holding costs [6], and supply-chain teaching emphasises matching supply decisions to the pattern and uncertainty of demand [7]. The game version should make the cook's attention a resource, because that is what frequent small batches actually consume.\n\nPerishability is not one clock but several, and distinguishing them is essential. Raw ingredients may keep for days if refrigerated. Prepared components, such as chopped vegetables, marinated protein or an opened sauce, may keep for a day or less. Cooked portions may be at their best for less than an hour and unsellable after a holding limit. A single expiry date for stock flattens all of that into bookkeeping. Three clocks create strategy. The player can over-prepare components with modest risk, because some can be salvaged or redirected, while over-cooking is a hard commitment. Menu design can exploit the difference: a grain bowl, a wrap and a soup that share roasted vegetables and sauce let the player convert yesterday's components into today's special. Research on food waste distinguishes losses arising from production and handling from waste arising at retail and consumption [3], and reviews of the field stress that causes and remedies differ by context [8]. A truck game should likewise distinguish spoilage, overproduction, trimming and plate waste, because each has a different remedy and a different emotional meaning for the player.\n\nThe stockout is the mirror image of waste, and it is more than lost margin on one portion. A customer who reaches the window and finds the signature dish sold out may buy a substitute, may leave, and may not return next week. In a location-based business, reputation travels through an office, a market or a campus quickly. The underage cost in a newsvendor model is usually the lost contribution margin, but a game can legitimately add a reputation term, provided it is visible and proportionate [1][2]. Equally, a queue that moves too slowly because the cook is firing small batches produces a waiting stockout: food exists in principle, but not at the speed the lunch break allows. That distinction matters for policy design. Small frequent batches look virtuous if only waste and freshness are counted. Once waiting losses and extra labour are counted, their advantage narrows, as the simulation below shows. Good design should show both kinds of lost customer, the one turned away by an empty tray and the one who abandons a slow queue, because the remedies differ: cook more, or cook earlier and organise better.\n\nForecasting in this setting is humble work. Demand depends on location, day of week, weather, nearby events, price, menu and reputation. No forecast removes uncertainty; it only sets the centre of a distribution. The operational question is therefore not how to predict exactly, but how much flexibility to buy against being wrong in each direction. Flexibility has forms a game can price: components that keep, a second cooking slot at midday, a menu item that can absorb leftovers, a supplier who allows a small emergency purchase at a premium, or staff who can prep quickly without errors. The food waste hierarchy reminds designers that prevention is preferable to redistribution, recycling or disposal [9]. In game terms, the highest reward should go to not overproducing in the first place, with salvage and staff meals as partial recoveries rather than profitable exploits. If selling yesterday's leftovers at a discount is too lucrative, players will manufacture waste on purpose, and the mechanic will teach the opposite of its theme.\n\nGame design theory helps translate these operations into play. Rules-based accounts of games emphasise that meaningful choice requires consequences the player can perceive and connect to earlier decisions [10]. Lens-based design practice asks whether the experience produced by the rules matches the intended fantasy [11]. The fantasy of running a food truck is not spreadsheet optimisation. It is the morning judgement call, the smell of the first batch, the queue building faster than expected, the decision to fire another tray or to protect the margin and sell out gracefully. Mechanics, dynamics and aesthetics thinking clarifies the chain: mechanics of prep quantities, batch timing, ageing and stockouts create dynamics of staging, hedging and committing, which produce an aesthetic of resourceful craft under pressure [12]. If the mechanics are hidden, the dynamics collapse into guessing. If the feedback is immediate and concrete, trays, timers, queue length, waste bin and sold-out sign, the player learns the system by running the truck.\n\nInterface design therefore carries much of the teaching. Before service, the player should see the forecast as a range, not a point, with the drivers named: office day, market day, rain risk, event nearby. During prep, components should show quantity, age and what dishes they can become. During service, cooked batches should show portions remaining and minutes of quality left, with colour used carefully so that ageing is visible before it becomes a complaint. At closing, the report should separate portions cooked, served, salvaged and wasted, customers lost to stockout and to waiting, and the profit consequence of each. That report is where learning consolidates. A player who sees that waste fell but stockouts rose has not simply done better or worse; they have moved along a trade-off, and the next day's decision can move back deliberately. The simulation that follows is designed to size that trade-off so the report can be honest.\n\nStorage geometry deserves a paragraph of its own, because a truck is a hard container. Cold space, dry space, bench space and the pass compete for the same cubic metres, and every tray of prepared components displaces something else. A game that models storage as a single capacity number misses the real constraint, which is that components differ in volume, temperature need and fragility. Herbs crush, sauces spill, marinated protein must stay cold and separate, and cooked rice held warm cannot share space with salad. Representing three storage zones, cold, ambient and hot holding, each with its own capacity, would make menu design physical. The player would feel why a menu of five dishes that share a cold box of components is feasible while a menu of nine dishes, each demanding its own tray, collapses before service begins. Upgrades then become spatial as well as temporal: a better cold box, a second hot holder, or a layout that shortens the path from bench to window. None of this requires simulating every container. It requires only that preparation choices consume visible space, so that ambition has a shape the player can see and rearrange."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation is an original Monte Carlo model written for this article and run in Python with a fixed seed, 20261225. It follows a clear procedure: define the sample of simulated trading days, state the selection criteria for the policies compared, generate demand and outcomes step by step, and compare every policy on common measures. The model is informed by single-period inventory theory [1][2] and by the distinction between prepared components and cooked portions developed above. It is a game-design model, not an audit of any real truck, and every parameter needed to reproduce the reported means is stated in this section.\n\nFour thousand independent trading days were generated once and then reused for all five policies, so that differences between policies are not caused by different demand draws. Mean potential demand was 179.9 customers per day, drawn from a normal distribution centred on 180 with a standard deviation of 35 and clipped between 90 and 280. Each day was divided into four service blocks with expected demand shares of 18, 38, 28 and 16 percent, perturbed by small normal noise and renormalised. The block structure matters mainly for the two-batch policy, which observes the first two blocks before deciding its midday top-up. The signature dish sells for 12.00 currency units. Fixed costs such as pitch fees, fuel, insurance and base wages are excluded from contribution profit because they do not differ between policies; the comparison isolates preparation and batching decisions, which is the design question.\n\nThe first policy, big morning batch, cooks 195 portions before opening at a unit cost of 3.90, reflecting bulk purchasing and one efficient cooking run. Its freshness score is 68 on a zero to one hundred scale, representing food held for much of the day. The second policy, forecast-matched single batch, cooks 172 portions at 4.10 per portion with freshness 74; it aims near the centre of the demand distribution and accepts stockouts on busy days. The third policy, two batches with midday top-up, cooks 105 portions in the morning at 4.05 and then, after observing morning and lunch demand, cooks a second batch between 25 and 105 portions at 4.35. Its forecast of total demand shrinks the observed first-half sales toward the mean of 180, using a weight of 0.65 on the observation, and adds eight portions of safety stock. Its freshness is the quantity-weighted average of 72 for the morning batch and 88 for the midday batch, giving a mean of 78.8. The fourth policy, small frequent batches, cooks in batches of 30 through service at 4.65 per portion, pays an extra 18 currency units per day in labour and energy, achieves freshness 93, but loses five percent of potential demand to waiting while batches cook, and is capped at 210 portions. The fifth policy, mise en place finished to order, prepares components for 192 portions at 3.55 per portion, pays 0.75 per served portion in finishing cost and 12 per day in extra preparation labour, achieves freshness 89, serves at most 99 percent of demand because finishing takes time, and salvages 35 percent of the component value of unserved portions, so effective waste is 65 percent of leftovers.\n\nServed portions are the smaller of effective demand and portions available. Waste is cooked or effectively unrecoverable portions left at closing. Stockout customers are potential demand minus served portions, including waiting losses where a policy creates them. Revenue includes a freshness tip of 0.022 currency units per freshness point above 75, per served portion, and a complaint refund of 6.00 for a fraction of served portions that depends on freshness: six percent below freshness 70, two and a half percent below 76, and 0.8 percent at or above 76. Contribution profit is revenue minus ingredient, finishing and policy-specific labour costs, plus salvage value where the policy earns it. These quality links are deliberately modest. Freshness should matter to tips, complaints and reputation, but it should not overwhelm the basic arithmetic of cooking the right amount.\n\nThe five policies were selected to span the design space a player would actually explore: commit early and large, commit early and lean, stage the commitment with information, chase freshness with frequent small batches, and move commitment from cooking to component preparation. They are not optimised versions of themselves. A tuned version of any policy would do better, and a hybrid combining mise en place with a midday review would probably do better still. That is appropriate for design evidence. The question is which behaviours the rules reward before optimisation, because that is what a new player learns in the first week of play. Demand is for one signature dish, so menu substitution, price elasticity and location choice are held constant. Those systems would interact with batching in a full game, and the discussion notes where they would change the balance.\n\nTwo modelling choices deserve explicit defence. The first is the use of common demand draws across policies. Because the same four thousand days are replayed under each policy, the comparison is paired in effect, and the ranking reflects policy rather than sampling luck. With four thousand days, the standard error of mean profit is small relative to the gaps reported between the staged policies and the single-batch policies, so the ordering is not a knife-edge artefact. The second choice is the modest size of the freshness links. Tips rise by only a few cents per portion across the freshness range, and complaint refunds remain a minority cost even for the stalest policy. A designer who made freshness dominate revenue would produce a different ranking, one in which small frequent batches win by construction. The parameters here deliberately let served portions, waste and unit cost carry the result, with quality as a genuine but secondary force. That balance can be retuned for a game that wants a stronger quality fantasy, but the retuning should be conscious, because it changes which behaviour the rules teach."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The two-batch policy wins the comparison, and the reason is information. It serves 175.2 portions per day, the most of any policy, wastes 10.5 portions, loses only 4.6 customers to stockout, and earns 1333.2 currency units of contribution profit. Its freshness score of 78.8 is unremarkable, well below the small-batch and mise en place policies, yet it avoids both failure modes that destroy the single-batch policies. By cooking 105 portions first and deciding the second batch after seeing the morning and lunch blocks, it converts an uncertain forecast into a partially observed day. The second batch is smaller when rain has emptied the street and larger when the queue has already proved itself. That is exactly the behaviour a food-truck game should reward, because it mirrors the real craft of the business: prepare thoroughly, commit partially, watch the street, then commit again. In inventory terms, the policy buys a second decision point, and the simulation prices that decision point at roughly ninety currency units a day against the big morning batch and more than one hundred and twenty against the lean single batch [1][7].\n\nMise en place finished to order finishes second on profit at 1290.7, serves 170.0 portions, wastes an effective 14.3 portions and loses 9.8 customers, with freshness 89 and only 1.4 complaints a day. Its strength is the salvage value of uncooked components. Preparing components for 192 portions looks like overproduction until the accounting recognises that unserved components are not equivalent to unsold cooked food: some can be used tomorrow, redirected into a special, or turned into staff meals, recovering 35 percent of component value in the model. The policy still loses customers because finishing to order takes time and because the component cap binds on very busy days. For game design, this is a rich result. It justifies a prep phase in which components are flexible assets, a menu built from shared components, and upgrades such as better cold storage that raise salvage value or slower ageing. It also warns against making salvage too generous. If unserved components recovered most of their value, the rational player would prepare for the busiest imaginable day every day, and waste would disappear as a decision. The hierarchy of prevention over recovery should be preserved in the numbers [9].\n\nThe big morning batch is the cautionary tale about efficiency. It serves 172.1 portions, more than three of the other policies, and its unit cost is the lowest at 3.90. Yet it wastes 22.9 portions a day, 11.7 percent of everything cooked, serves food at freshness 68, generates 10.3 complaints a day and earns 1242.7, well below the staged policies. Bulk efficiency is real, but it is spent on portions nobody eats and on quality nobody praises. A game should let players discover this rather than forbidding large batches. Large batches should remain correct in some situations: a festival with predictable crowds, a catering order confirmed in advance, a dish that holds well such as a braise. The design task is to make the holding clock and the waste bin visible enough that the player understands why the same choice fails on an uncertain office day. Food waste research makes the same point at supply-chain scale: losses concentrate where production is committed before demand is known [3][8].\n\nThe forecast-matched single batch fails in the opposite direction. It wastes only 10.3 portions, the least in absolute terms alongside the two-batch policy, but serves just 161.7 portions and turns away 18.2 customers a day, earning the lowest profit, 1210.9. This row of the table may be the most important for teaching, because many players and many managers treat waste as the only sin. A closing report that celebrates low waste without showing lost customers would push players toward this policy and call it virtue. The underage cost of a stockout, lost margin plus reputation, is larger than the overage cost of a wasted portion in this model, because a served portion contributes roughly eight currency units of margin while a wasted portion loses roughly four of cost. The optimal service level is therefore well above the median forecast, which is the central insight of the single-period inventory problem [1][2]. A game interface should show the two errors side by side, portions wasted and customers lost, with their money values attached, so that balance rather than abstinence becomes the goal.\n\nSmall frequent batches produce the freshest food, freshness 93, and only 1.4 complaints a day, but earn 1222.4, serve 168.9 portions, waste 12.8 portions and lose 11.0 customers, mostly to waiting. The result should not be read as an argument against freshness. It is an argument that freshness has a production cost that must be organised, not merely desired. Frequent batches repeat setup work, fragment the cook's attention and create gaps exactly when the queue is longest. In a fuller game, staffing would change this row: a second cook, a better layout or a dish designed for fast finishing could make small batches viable, and that gives the player a meaningful upgrade path. Without those investments, the policy is a quality trap. Designers should be careful with quality systems in general. If freshness bonuses are too large, players will chase them regardless of cost; if too small, quality becomes decoration. Here the tip and complaint links are modest, and the ranking is driven mainly by served portions, waste and unit cost, which feels right for a management game.\n\nSeveral tuning levers follow directly. Demand variability is the master lever: with a standard deviation of 35 around a mean of 180, staging and flexibility are valuable, whereas a predictable pitch would reward the big batch. The ratio of margin to portion cost sets the service level the player should target. Salvage value controls how aggressively components can be prepared. The freshness decay rate controls batch size, because food that holds well can be cooked larger and earlier. Waiting loss controls how small batches can be before service speed suffers. A designer can build difficulty and progression from these parameters without scripting outcomes: a quiet suburb pitch with stable demand for learning, a market pitch with volatile demand for mastery, a menu of hold-friendly dishes early and fragile fried items later, cold storage and staffing upgrades that move specific parameters the player has already felt. That is the mechanics-dynamics-aesthetics chain working as intended [12], and it respects the player's intelligence in the way rules-based design demands [10].\n\nEdge cases need explicit rules. A confirmed catering order should remove uncertainty and make a large batch correct, teaching that context changes policy. A sudden event, road closure or downpour should be signalled as early as the fiction allows, because punishing a player for information they could not have had teaches helplessness rather than judgement. Leftovers that breach holding limits must be discarded, not sold at a discount, both for food-safety realism and to prevent waste-farming exploits; salvage belongs to components within their safe window and to staff meals or specials designed in advance. A sold-out sign should not be pure failure. Selling out late, after serving most demand with little waste, is good management, and the game can say so, while selling out before the lunch peak is a forecasting error with a queue of witnesses. Finally, menu breadth should interact with prep: every additional dish that needs unique perishable components raises waste risk, while dishes sharing components raise flexibility. That single rule would make menu design, the most expressive part of a food-truck game, also its deepest operational decision, which is where the simulation suggests the depth truly lies [7][6].\n\nSensitivity thinking clarifies when each policy should win, and a game can use those regimes as levels or locations. If demand variability fell sharply, for example at a pitch with a fixed factory lunch break, the big morning batch would improve because its waste would shrink while its unit-cost advantage remained. If portion margin rose, through higher prices or cheaper ingredients, stockouts would become more expensive relative to waste, and every policy should cook more, with the lean single batch suffering most. If ingredient cost rose while price stayed fixed, waste would hurt more, service levels should fall, and salvage value would become decisive. If holding quality decayed faster, as with fried food, batch sizes should shrink and finishing to order should gain. If a second cook removed waiting losses, small frequent batches would close much of their gap. None of these regimes requires new mechanics. They are the same parameters moved to different values, which is precisely how a management game can offer variety without multiplying systems. The player who has learned the trade-off at one pitch can read a new pitch, recognise which regime it belongs to, and adapt the prep sheet accordingly. That transfer of judgement is the deepest progression a management game can offer, deeper than unlocking a larger truck.\n\nThe closing report is where these regimes become legible, so its design should be treated as a mechanic rather than a summary screen. It should show portions prepared, cooked, served, salvaged and wasted, customers lost to stockout and to waiting, freshness and complaints, and the money attached to each line. It should also show the counterfactual in a restrained way: what one more batch, or one fewer, would roughly have done on that day. Counterfactuals must be handled carefully, because a game that always reveals the perfect hindsight quantity teaches regret rather than judgement under uncertainty. A better report compares the player's service level and waste rate with their own recent average at similar pitches, rewarding improvement in process rather than luck in outcome. Over a season, the player should see their waste rate fall without their stockout rate rising, which is the signature of genuinely better staging rather than simple caution."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Preparation, batch cooking and waste form a complete management game inside the food truck. The player forecasts a distribution rather than a number, prepares components that keep some flexibility, commits to cooked batches that age by the minute, watches the street reveal the day, and decides whether to cook again, hold back or sell out gracefully. The Monte Carlo comparison of four thousand days shows that staging commitment is worth more than guessing well once. Two batches with a midday top-up earn 1333.2 currency units a day with low waste and few lost customers. Mise en place finished to order earns 1290.7 with far fresher food, because uncooked components retain salvage value that cooked leftovers lose. The big morning batch wastes 22.9 portions and serves stale food, the lean single batch turns away 18.2 customers, and small frequent batches buy freshness 93 at a cost in labour and waiting that their quality cannot repay.\n\nThe design recommendation is to model three states of food, raw, prepared and cooked, each with its own clock, and to give the player at least two commitment points in a day. Show the forecast as a range with named drivers. Show batches ageing and components waiting. Report waste and stockouts together, in portions and in money, so that balance is the visible goal. Price flexibility honestly through salvage value, storage, staffing and menu sharing, and keep prevention more rewarding than recovery. Let difficulty move demand variability, margins and holding quality rather than hiding information. Built that way, the morning prep decision becomes neither a guess nor a chore. It becomes the judgement on which the whole trading day turns, which is true to the work of feeding people from a truck.\n\nThere is a broader lesson about respect for ordinary operations. Food-truck games often celebrate the visible moment of service, the queue, the sizzle and the till, while treating preparation as a cost line. The simulation suggests the opposite emphasis is more truthful and more interesting. The decisive choices happen earlier and quieter: how much to chop, how much to cook, what can wait, what must be committed, and what evidence would justify cooking again at midday. A player who learns to stage commitment, to fear the stockout as much as the waste bin, and to build a menu from components that forgive a wrong forecast has learned something real about feeding a city under uncertainty. That is a worthwhile ambition for a game about a truck, a tray and a queue forming in the sun.\n\nFor implementation, the smallest useful version needs only a handful of state variables: component quantities with ages, cooked batch quantities with holding timers, a demand forecast expressed as a range, and counters for waste, salvage, stockouts and waiting losses. Everything else, tips, complaints, reputation and the closing report, can be derived from those pieces and presented at different levels of detail. A casual player can read trays, timers and the queue. An analytical player can open the prep sheet, compare service level against waste rate across pitches, and tune the midday top-up rule. Both are playing the same system, which is the mark of a mechanic with real depth rather than two games stitched together. The framework also travels beyond food trucks, to bakeries deciding morning bake quantities, market stalls preparing perishable stock, and festival caterers staging batches against uncertain crowds. In each case the interesting decision is how much to commit before demand is known, and how much flexibility to preserve until it is."
+    }
+  ],
+  "slug": "batch-prep-perishable-waste-stockout-food-truck-management-game-design",
+  "tables": [
+    {
+      "caption": "Batch preparation policies over 4,000 simulated trading days with mean potential demand of 179.9 customers",
+      "rows": [
+        [
+          "Policy",
+          "Profit per day",
+          "Served portions",
+          "Waste portions",
+          "Lost customers",
+          "Freshness score"
+        ],
+        [
+          "Big morning batch",
+          1242.7,
+          172.1,
+          22.9,
+          7.8,
+          68
+        ],
+        [
+          "Forecast-matched single batch",
+          1210.9,
+          161.7,
+          10.3,
+          18.2,
+          74
+        ],
+        [
+          "Two batches with midday top-up",
+          1333.2,
+          175.2,
+          10.5,
+          4.6,
+          78.8
+        ],
+        [
+          "Small frequent batches",
+          1222.4,
+          168.9,
+          12.8,
+          11,
+          93
+        ],
+        [
+          "Mise en place finished to order",
+          1290.7,
+          170,
+          14.3,
+          9.8,
+          89
+        ]
+      ],
+      "source": "Author's simulation stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Policy parameters: commitment, unit cost and quality assumptions in the simulation",
+      "rows": [
+        [
+          "Policy",
+          "Portions committed",
+          "Unit cost",
+          "Extra daily cost",
+          "Freshness",
+          "Complaints per day"
+        ],
+        [
+          "Big morning batch",
+          195,
+          3.9,
+          0,
+          68,
+          10.3
+        ],
+        [
+          "Forecast-matched single batch",
+          172,
+          4.1,
+          0,
+          74,
+          4
+        ],
+        [
+          "Two batches with midday top-up",
+          105,
+          4.05,
+          0,
+          78.8,
+          1.4
+        ],
+        [
+          "Small frequent batches",
+          30,
+          4.65,
+          18,
+          93,
+          1.4
+        ],
+        [
+          "Mise en place finished to order",
+          192,
+          3.55,
+          12,
+          89,
+          1.4
+        ]
+      ],
+      "source": "Author's simulation parameters stated in the Method section (seed 20261225)."
+    },
+    {
+      "caption": "Suggested in-game thresholds for batch decisions during service",
+      "rows": [
+        [
+          "Signal",
+          "Threshold portions",
+          "Suggested response",
+          "Waste risk",
+          "Stockout risk"
+        ],
+        [
+          "First-half sales above forecast",
+          120,
+          "Cook a full midday top-up batch",
+          2,
+          1
+        ],
+        [
+          "First-half sales near forecast",
+          100,
+          "Cook a medium top-up batch",
+          3,
+          3
+        ],
+        [
+          "First-half sales below forecast",
+          75,
+          "Cook the minimum top-up batch",
+          4,
+          1
+        ],
+        [
+          "Cooked batch age in minutes",
+          45,
+          "Stop holding, discount or discard safely",
+          5,
+          2
+        ],
+        [
+          "Queue waiting loss percent",
+          5,
+          "Add staff or enlarge batches",
+          2,
+          5
+        ]
+      ],
+      "source": "Author's thresholds derived from the simulation parameters in the Method section."
+    }
+  ],
+  "title": "Cook once, cook twice, or finish to order: batch preparation, perishable waste and stockouts in food-truck management game design"
+}

@@ -1,0 +1,323 @@
+{
+  "title": "One Share of the Gap: Auditing the Running Average Scoreboard Game",
+  "slug": "running-average-match-scores-online-mean-update-audit-game",
+  "discipline": "Game",
+  "bncc": "EM13MAT405",
+  "journal": "Dragonfly Journal of Game",
+  "author": "Paulo Sérgio de Andrade",
+  "orcid": "0009-0007-6299-2008",
+  "language": "en",
+  "published_at": "2026-12-26T16:58:45Z",
+  "article_type": "theoretical",
+  "abstract": "A game scoreboard can update a season average without storing every score. It keeps only the match count and the current average. The objective of this article is to audit that running average update as a prediction game. The method follows eight declared scores, 40, 55, 50, 70, 65, 80, 60 and 75, through exact checkpoints. It compares the running value with the ordinary mean after every match. It then tests rounding, integer truncation, a wrong divisor, score removal and group merging. The results show exact agreement at all eight checkpoints, ending at 61.875 points. The proof is that the old average carries the weight of its count. A new score therefore moves the average by its gap divided by the new count. Rounding the stored value, truncating it or merging without counts each breaks the result in a measurable way. The conclusion is that the formula is exactly correct, while display, storage and naming choices decide whether players experience it as fair.",
+  "keywords": [
+    "running average",
+    "online mean update",
+    "scoreboard game",
+    "prediction game",
+    "programming education",
+    "weighted average"
+  ],
+  "classification": [
+    "Game Studies",
+    "Programming and Mathematical Play"
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A season scoreboard rarely waits for the season to end. After every match, players ask what the average score is now. The program could store every score in a list. It could then add the whole list again after each match. That approach is simple, transparent and easy to check. Yet many small games keep only two numbers instead. They keep how many matches have been played. They also keep the current average score. When a new score arrives, one short update moves the average. No list grows, and no long sum is repeated.\n\nThat economy creates a prediction game worth auditing. Before the next score is revealed, a player can predict the new average. The player knows the old average and the match count. The player also knows the score that is about to be added. A common first guess adds the old average and the new score. That guess then divides the result by two. It feels natural, because averaging two numbers is familiar. It is also wrong whenever more than one match came before. The old average already represents several matches, not one.\n\nThe objective of this article is to audit that running average update. The audit asks when the short update equals the ordinary mean. It asks how strongly each new score can move the average. It also asks what breaks when the stored average is rounded. Further questions concern removing a score and merging two groups. A final question concerns restarting the count for a new season. Each question has an exact answer under declared assumptions. Each answer also has a failure mode that players can test.\n\nThe running example uses eight declared match scores. The scores are 40, 55, 50, 70, 65, 80, 60 and 75 points. Their total is 495 points across eight matches. Their ordinary mean is therefore 61.875 points per match. The running update must reach exactly that value. It must do so without storing the eight scores. If it reaches another value, some assumption has been broken. The break may be rounding, truncation or a wrong count. Naming the break is more useful than blaming the formula.\n\nThis article is theoretical, and its numbers are declared models. No real players, matches or personal records are reported here. The scores were chosen so that every step can be checked by hand. Some steps give whole numbers, and others give repeating decimals. That mixture is deliberate rather than accidental. A formula that only works on tidy numbers proves very little. The audit therefore keeps the untidy steps visible. It shows the gap, the divisor and the resulting movement each time.\n\nThe central claim is narrow enough to be proved. In exact arithmetic, the running update always equals the ordinary mean. The proof needs only the definition of an average. It also needs the count to increase by exactly one. Outside exact arithmetic, the claim needs careful qualification. A displayed average rounded to one decimal place is not exact. Feeding that rounded display back into the next update changes the result. The difference may be tiny, but tiny is not identical.\n\nGames make this distinction visible in a friendly way. A scoreboard that shows 61.9 points looks harmless. Players may copy that shown value into their own prediction. Their prediction then starts from a value the program never stored. If the program stored the exact average internally, predictions drift. If the program stored only the rounded value, the average itself drifts. Either way, the display and the state must not be confused. Much of this audit is about keeping those two apart [1].\n\nThe article proceeds from rules to consequences. The theoretical background places the update inside game design and programming education. The approach then states the model, the notation and the checks. The development works through the eight scores step by step. It tests early matches, late matches, equal scores and extreme scores. It then examines rounding, truncation, removal and merging. The conclusion separates what is proved from what is merely convenient. That separation is the real prize of the prediction game."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "A game is a system of rules that produces meaningful choices. Salen and Zimmerman describe play as movement within a designed structure. A scoreboard belongs to that structure, even when it looks like bookkeeping. It tells players whether they are improving or slipping. It also tells them how much one match can still change. A running average that barely moves late in a season sends a message. Early mistakes remain present in every later average. That persistence is a rule consequence, not a mood [1].\n\nJuul distinguishes the formal rules of a game from its fictional surface. Points, counts and averages belong to the formal side. A trophy animation belongs to the fictional side. Confusing the two sides causes a common design error. The animation may celebrate a personal best score. The average may still fall, because the best came after stronger matches. Both statements can be true at the same time. The audit keeps formal quantities separate from celebration [2].\n\nProgramming education has long used small games as thinking tools. Papert argued that children learn by building and debugging microworlds. A scoreboard update is a small microworld with visible behaviour. The learner predicts, runs, compares and revises. The surprise is instructive when the prediction was stated first. Without a stated prediction, the output is only watched. With one, the output becomes evidence about a mental model [3].\n\nAbelson and diSessa showed how simple procedures generate rich behaviour. Their turtle geometry turned repetition into visible mathematical structure. A running average turns repetition into invisible numerical structure. The structure is the shrinking influence of each new score. The first match decides the whole average. The eighth match moves it by only one eighth of its gap. Making that shrinking influence visible is a design task. Tables and gap displays can do what a lone number cannot [4].\n\nComputational thinking includes recognising patterns and choosing representations. Wing presented it as a way of solving problems across domains. Choosing to store a count and a mean is a representation choice. It discards the order and identity of past scores. That discard is safe for one question and unsafe for others. The mean can be updated from the pair alone. The median cannot, because the middle score was thrown away. Representation choices decide which future questions remain answerable [5].\n\nNumerical computing has studied online mean updates for decades. Welford proposed a one-pass method for variance in 1962. The mean update used here is the companion step of that method. Knuth later presented the recurrence in The Art of Computer Programming. The recurrence avoids storing all observations. It also avoids summing very large totals before dividing. Those virtues mattered when memory and precision were scarce. They still matter in small games and embedded scoreboards [6][7].\n\nResearch on game-based learning stresses feedback that supports revision. Clark, Tanner-Smith and Killingsworth reviewed digital games and learning outcomes. Plass, Homer and Kinzer described foundations for game-based learning design. Both lines of work warn against feedback that only judges. A scoreboard that says only the new average judges the past. A scoreboard that shows the gap and the divisor teaches the rule. The player can then predict the next movement before it happens [8][9].\n\nGamification research adds a caution about points themselves. Sailer and Homner meta-analysed gamification effects on learning. Points can motivate, but they can also narrow attention. An average that resists late improvement may discourage beginners. Their early low scores keep pulling the average down. Designers may therefore prefer a recent-form average instead. That is a legitimate design choice, but it is a different quantity. It must not be sold under the name of the season average [10].\n\nMayer reviewed computer games in education and their instructional features. A recurring theme is that guidance shapes what players notice. The running average needs one piece of guidance above all. Players must notice that the old average carries weight. Its weight equals the number of matches already played. Once that weight is seen, the update formula feels inevitable. Before that, dividing the gap by the new count looks arbitrary [11].\n\nResnick and Kafai with Burke both defend making as a route to understanding. Building the scoreboard is better than merely reading its formula. A learner who implements the update meets the count question directly. Should the divisor be the old count or the new count? Testing one match, then two, settles the question empirically. The proof then explains why the empirical answer had to hold. Making and proving reinforce each other in that order [12][13].\n\nThe Brazilian national curriculum frames programming through algorithms and data. Skill EM13MAT405 concerns programming language use in problem solving. A running average is a compact problem for that skill. It uses a variable, a counter, a conditional restart and a formula. It also connects mathematics with honest display of results. The curriculum reference aligns the activity, but it proves nothing. The proof comes from algebra, and the caution comes from arithmetic [14]."
+    },
+    {
+      "title": "Approach",
+      "text": "The model has exactly two state variables. The first variable, n, counts matches already included. The second variable, M, stores their exact average score. A new score x arrives, and the count becomes n plus one. The updated average is M plus the gap divided by the new count. The gap is x minus M, so its sign carries direction. A score above the average pulls the average upward. A score below it pulls the average downward. A score equal to it leaves the average unchanged.\n\nThe starting state needs one explicit convention. Before any match, the count is zero. The stored average is set to zero only as a starting value. That starting value is not the average of zero matches. No such average exists, because division by zero is undefined. The first update repairs the starting value completely. With x equal to 40 and a new count of one, the result is 40. The starting value contributes nothing, because the gap is divided by one.\n\nThe audit uses exact rational arithmetic as its reference. Every running value is compared with the total divided by the count. Equality must hold after every match, not only at the end. Checking only the end could hide two cancelling errors. Checking every step localises the first failure precisely. The eight declared scores provide eight such checkpoints. Their running totals are 40, 95, 145, 215, 280, 360, 420 and 495. Dividing each total by its count gives the reference means.\n\nThree perturbed variants are then compared with the reference. The first variant rounds the stored average after every match. Rounding is to one decimal place, matching a typical display. The second variant truncates the stored average to a whole number. That mimics integer variables in beginner programs. The third variant uses the old count as the divisor. That mimics the most common off-by-one error. Each variant is run on the same eight scores. Differences are reported in points, not hidden behind percentages.\n\nTwo further operations test whether information was really discarded. Removal asks for the average after deleting one past score. Merging asks for the average of two separate groups. Both operations turn out to be possible from counts and means. Removal needs the deleted score value to be known. Merging needs both group counts, not just both averages. Those needs reveal exactly what the pair of variables remembers. They also reveal what it forgets, such as order and spread.\n\nPrediction is treated as part of the method, not decoration. Before each update, the player states the expected new average. The player also states whether the movement will be large or small. Large and small are judged against the gap itself. Early in the season, the movement is a large share of the gap. Late in the season, it is a small share. This judgement is the transferable skill. Exact decimal calculation can be left to the program [8][9].\n\nSeveral edge cases are declared in advance. A zero score is allowed and pulls the average down. A negative score is allowed as a penalty, if the rules permit it. A missing match is not a zero score. It must not increase the count at all. Confusing absence with zero is a data error, not arithmetic. The formula cannot detect that confusion by itself. The game rules must decide what counts as a played match [1][2].\n\nThe audit does not measure real learning or motivation. It makes no claim about any actual classroom or player group. Its claims are mathematical and design-oriented only. Where learning research is cited, it supports design guidance. It does not convert this model into an experiment. Keeping that boundary explicit protects the stronger claims. The equality proof stands without any empirical support. The design suggestions stand as reasoned proposals, not findings.\n\nNumerical values are reported with enough decimals to audit them. Repeating decimals are shown to three decimal places in tables. The text states exact fractions or totals wherever they matter. A reader with pencil and paper can reproduce every checkpoint. No hidden spreadsheet step stands between the reader and the result. That reproducibility is a deliberate part of the method. An audit that cannot be repeated is only an opinion. This one invites repetition at every single step.\n\nThe comparison variants share the same starting state and scores. Only one choice changes at a time in each variant. Rounding changes storage, truncation changes storage more coarsely. The wrong divisor changes the update rule itself. Merging without counts changes how groups combine. Holding everything else fixed isolates each cause. The reported errors can then be blamed precisely. Precision about blame is what makes the repairs trustworthy."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first match is the simplest possible checkpoint. The starting value average is zero, and the new score is 40. The gap is therefore 40 points. Dividing by the new count of one gives a movement of 40. The updated average is exactly 40 points. That equals the total of 40 divided by one match. It also shows why the starting value is harmless. With a divisor of one, the old value is fully replaced. Any starting value would have been replaced in the same way.\n\nThe second match exposes the naive averaging error. The old average is 40, and the new score is 55. The gap is 15 points above the average. The new count is two, so the movement is 7.5 points. The updated average is 47.5 points. The reference total is 95 over two matches, giving 47.5. Here the naive method coincidentally agrees. Averaging 40 and 55 also gives 47.5, because the old average represented one match. Coincidence at step two hides the general rule.\n\nThe third match breaks that coincidence clearly. The old average is 47.5, and the new score is 50. The gap is only 2.5 points. The new count is three, so the movement is about 0.833 points. The updated average is about 48.333 points. The reference total is 145 over three matches. That quotient is also about 48.333 points. The naive method would average 47.5 and 50, giving 48.75. It overstates the improvement by about 0.417 points.\n\nThe reason is weight, and weight deserves emphasis. The old average of 47.5 represents two matches. The new score of 50 represents one match. A fair combination must weight them two to one. The gap formula performs that weighting automatically. Dividing the gap by three moves only one third of the way. The remaining two thirds of the distance stays uncrossed. That uncrossed distance is the memory of the earlier matches. A scoreboard with memory should behave exactly like that.\n\nThe fourth match shows a large score with reduced power. The old average is about 48.333, and the new score is 70. The gap is about 21.667 points. Dividing by the new count of four gives about 5.417 points. The updated average becomes 53.75 points exactly. The reference total is 215 over four matches. That quotient is also 53.75 points. A score 21.667 points above average raised it by only 5.417. One quarter of the gap was enough, and no more was earned.\n\nThe fifth match returns to a tidy landing point. The old average is 53.75, and the new score is 65. The gap is 11.25 points. Dividing by five gives a movement of 2.25 points. The updated average is exactly 56 points. The reference total is 280 over five matches, giving 56. Tidy landings like this make good classroom checkpoints. Learners can verify them without a calculator. The untidy steps before them remain part of the record.\n\nThe sixth match is the strongest score in the example. The old average is 56, and the new score is 80. The gap is 24 points, the largest gap so far. Dividing by six gives a movement of exactly 4 points. The updated average becomes 60 points. The reference total is 360 over six matches, giving 60. Even the best score moved the average by only 4 points. Late excellence is diluted by earlier ordinary matches. That dilution is fairness to the whole season, not ingratitude.\n\nThe seventh match tests the equal-score case. The old average is 60, and the new score is also 60. The gap is zero, so the movement is zero. The updated average stays at 60 points. The reference total is 420 over seven matches, giving 60. Nothing changed in value, but something changed in state. The count rose from six to seven. Future scores now face a larger divisor. An equal score quietly makes the average harder to move.\n\nThe eighth match completes the declared season. The old average is 60, and the new score is 75. The gap is 15 points. Dividing by eight gives a movement of 1.875 points. The updated average is 61.875 points. The reference total is 495 over eight matches, giving 61.875. The running method and the list method agree exactly. They agreed at every earlier checkpoint as well. The central claim survives all eight tests in exact arithmetic.\n\nThe proof explains why those agreements were necessary. Suppose the old average M summarises n matches. Then the old total equals n multiplied by M. Adding a new score x gives a total of nM plus x. Dividing by n plus one gives the new ordinary mean. Rearranging that quotient gives M plus the gap over n plus one. The two expressions are algebraically identical. No approximation hides anywhere in the rearrangement. The running update is the ordinary mean in disguise [6][7].\n\nOrder independence follows from the same algebra. The final mean depends only on the total and the count. Addition does not care about the order of scores. Reversing the eight scores would give the same final average. The path, however, would look completely different. Early averages would start at 75 instead of 40. Players experience the path, not only the destination. Designers should therefore not call order irrelevant. It is irrelevant to the final value and central to the story.\n\nEarly matches carry disproportionate narrative power. The first score becomes the average outright. The second score moves it by half its gap. By the eighth match, movement is one eighth of the gap. A beginner who starts badly faces a stubborn average. A beginner who starts brilliantly enjoys a protected average. Neither effect is a bug in the arithmetic. Both are consequences of treating every match equally. If a game wants forgiveness, it must change the rule openly.\n\nOne honest alternative is a recent-form average. It might average only the last five matches. Another alternative weights recent matches more heavily. Both alternatives answer a different question from the season mean. They ask how the player is performing now. The season mean asks how the player performed overall. Trouble begins when one quantity wears the other's name. Players then feel cheated by behaviour they were never told about. Naming the quantity correctly is part of fair design [1][10].\n\nRounding the stored value breaks exactness measurably. Rounding to one decimal after each match gives a final 61.9. The exact final average is 61.875 points. The error is only 0.025 points, which looks negligible. Yet the stored value no longer equals any true mean. It is the mean of a slightly different, invented history. Later updates inherit that invention silently. Small errors also need not cancel over a long season. They can accumulate in one direction for many matches.\n\nThe rounding path shows where the invention enters. After three matches, the exact average is about 48.333. Rounding stores 48.3 instead, discarding about 0.033. After four matches, the rounded path stores 53.7. The exact value at that point is 53.75. Later steps happen to land back on tidy values. That recovery is luck, not a guarantee of the method. A different score sequence might never recover. The display may round freely, but storage must not.\n\nTruncation to whole numbers is far more damaging. Storing only integers gives a final average of 61 points. The exact value is 61.875, so the error is 0.875 points. Almost a whole point vanishes through repeated discarding. Each step throws away a fractional part forever. The discarded parts never return to later calculations. Beginner programs often store averages in integer variables. The resulting scoreboard looks calm and authoritative. Its calmness is precisely what makes the error dangerous.\n\nThe off-by-one divisor error is worse still. Dividing the gap by the old count fails immediately. At the first match, the old count is zero. Division by zero stops the program or corrupts the state. Guarding that case but keeping the error also fails. Every later movement becomes too large. The average then chases the newest score too eagerly. Players would notice that the scoreboard feels unstable. The instability is diagnostic evidence of the wrong divisor.\n\nRemoving a score is possible, with one condition. The value of the removed score must be known. Suppose the 80-point match is annulled after eight matches. The total falls from 495 to 415 points. The count falls from eight to seven matches. The corrected average is 415 divided by 7, about 59.286. The running state can compute this without the full list. It needs only the count, the mean and the annulled score. Annulment is therefore an algebraic operation, not a replay.\n\nRemoval becomes impossible when the score is forgotten. The pair of count and mean does not remember individual scores. Many different histories share the same count and mean. Removing an unknown score from them is underdetermined. This is the price of the compact representation. It answers mean questions and refuses history questions. A game that needs audit trails must store the list. A game that needs only the average may store the pair. The choice should be made before the first match, not after a dispute [5].\n\nMerging two groups is also possible from pairs alone. Suppose one group played five matches averaging 56 points. Suppose another group played three matches averaging about 71.667. The combined total is 280 plus 215, which is 495. The combined count is eight matches. The merged average is again 61.875 points. Averaging the two group averages directly would give about 63.833. That naive merge is wrong because the groups differ in size. Counts are the weights, and weights cannot be skipped.\n\nThe merge rule generalises the single-score update. A new score is just a group of size one. Its average is itself, and its count is one. Merging it with the season group gives the update formula. Seeing the update as a merge clarifies the weighting. It also suggests a clean implementation for tournaments. Each table or classroom keeps its own count and mean. The organiser merges pairs instead of collecting every score. Privacy improves, because individual scores never travel.\n\nSpread is the quantity the pair cannot recover. Two seasons can share a count and a mean exactly. One season may be steady, and the other may swing wildly. The running pair cannot distinguish them. Welford's companion recurrence tracks variance in one pass. It stores a third variable for squared deviations. A thoughtful scoreboard might store that third variable too. It could then show consistency beside the average. Players would learn that equal averages can hide different stories [6][7].\n\nExtreme scores test the formula without breaking it. Imagine a ninth score of zero after the eight matches. The gap would be minus 61.875 points. Dividing by nine gives a movement of about minus 6.875. The average would fall to exactly 55 points. The reference total stays 495 over nine matches, giving 55. A single zero hurts, but it does not erase the season. That bounded damage is another face of equal weighting. Every match matters, and none matters absolutely.\n\nA penalty score below zero behaves the same way. The formula places no floor on the new score. Whether penalties exist is a rule decision for the game. Arithmetic merely implements the decision faithfully. This separation between rules and arithmetic is healthy. Designers argue about fairness at the rule level. Programmers then implement the agreed rule exactly. Confusing the levels produces scoreboards nobody chose deliberately [1][2].\n\nRestarting for a new season must reset both variables. Resetting the average but not the count corrupts everything. The first new score would face an old, large divisor. It would barely move the starting value average. Resetting the count but not the average is subtler. The first update divides by one and replaces the average. That accident actually repairs the state completely. Relying on the accident is still poor practice. Explicit reset of both variables documents the intention.\n\nDisplay design can teach the rule while showing the result. Show the count beside the average at all times. Show the gap when a new score arrives. Show the divisor as the new match count. Then the movement stops looking like magic. Players can predict the next average before it appears. Prediction turns a passive scoreboard into an active game. That transformation is the educational heart of this audit [8][9][11].\n\nAccessibility belongs in that display design as well. Colour alone must not signal improvement or decline. A plus or minus sign should accompany the movement. Text should state the count in words or clear numerals. Screen readers should announce the new average and count. These are not decorative extras on a finished product. They decide who gets to play the prediction game at all. A formula everyone can verify deserves a display everyone can read.\n\nPerformance is the least interesting virtue here, yet it is real. The update uses constant memory and constant time. The list method uses memory growing with the season. For eight matches, the difference is trivial. For a million simulated matches, it is decisive. Simulation studies of game balance run such volumes routinely. The running pair makes those studies cheap and simple. Cheap simulation invites more thorough balance testing. Better testing produces fairer games for everyone [5][7].\n\nFloating point arithmetic adds one final qualification. Computers store most decimals as binary approximations. The exact rational equality becomes approximate equality in practice. For scoreboard magnitudes, the error is far below display precision. It will not change a one-decimal display except near boundaries. Boundary cases deserve a declared rounding rule. Round half up and round half to even can differ. Declaring the rule prevents disputes over a displayed tenth. The stored value should still remain unrounded internally.\n\nThe audit therefore ends with a layered verdict. The update formula is exactly correct in exact arithmetic. It is practically correct in floating point for ordinary scores. It becomes incorrect when rounded or truncated values are stored. It becomes misleading when its quantity is misnamed. It becomes unfair-feeling when early matches dominate silently. None of those failures indicts the algebra. Each failure indicts a surrounding choice that can be fixed. Fixing surrounding choices is the designer's real work."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The running average update passed every exact checkpoint. Eight declared scores produced a final average of 61.875 points. The running method matched the list method at each step. The proof shows that this agreement was unavoidable. The old average carries the weight of its match count. The new score moves it by one share of the gap. That single sentence contains the whole mechanism. Players who grasp it can predict any future update.\n\nThe failures were equally instructive. Rounding storage invented a slightly different history. Integer truncation discarded almost a full point. The wrong divisor made the scoreboard chase new scores. Merging without counts overstated the combined average. Each failure has a named cause and a simple repair. Store exact values, divide by the new count, and keep counts. Those three habits protect the average completely.\n\nDesign lessons follow from the mathematics. Show the count, the gap and the divisor together. Name the quantity honestly, especially against recent-form alternatives. Reset both variables when a new season begins. Decide annulment and penalty rules before disputes arise. Make the display readable by every player. A scoreboard built this way teaches while it reports. It turns bookkeeping into a prediction game worth playing.\n\nFuture work could extend the audit in three directions. A variance companion would let scoreboards show consistency. Weighted updates would formalise recent-form alternatives honestly. Classroom studies could test whether gap displays improve prediction. Those studies would need real participants and proper consent. This article deliberately made no such empirical claim. Its contribution is the exact audit and its design consequences. The next score, whenever it arrives, will move the average by its fair share.\n\nFor a teacher, the audit offers a ready sequence of predictions. Ask for the average after the second match first. Most learners will answer correctly there, for the coincidental reason shown earlier. Then ask after the third match, where coincidence ends. The gap between prediction and result creates the teaching moment. Learners must explain why 48.75 was too high. Their explanation will mention that two matches stood behind 47.5. That sentence, in their own words, is the concept itself. The formula can be introduced afterwards as its shorthand.\n\nFor a game designer, the audit offers a fairness checklist. Decide whether early matches should bind the whole season. Decide whether absence counts as zero or as nothing. Decide whether annulled matches can be removed, and by whom. Decide whether groups merge by counts or restart separately. Each decision changes player experience more than visual polish does. Writing the decisions into the rules prevents later disputes. Players accept strict rules they were told about in advance. They resent gentle rules that change without announcement.\n\nFor a programmer, the audit offers three implementation habits. Keep the count and the exact mean as separate state. Update with the new count, never the old count. Round only at the moment of display, never in storage. A fourth habit protects the future: log scores if audits may come. Compact state is elegant until someone asks for history. Choosing between elegance and auditability is a product decision. Making it consciously is the professional move. Making it accidentally is how disputes become unresolvable.\n\nThe prediction game itself deserves a final word. It costs nothing, needs no equipment and fits any scoreboard. Before each match, players predict the new average. They must reason about weight, gap and divisor together. Wrong predictions are safe, because the stakes are only curiosity. Right predictions feel earned, because the mechanism was understood. Few mathematical ideas offer so much insight for so little machinery. Two variables and one division carry the entire lesson.\n\nThat economy is why the running average endures. It survived from hand calculation to embedded scoreboards unchanged. Its algebra is exact, its memory is tiny and its behaviour is explainable. The surrounding choices remain human responsibilities. Storage precision, honest naming, fair rules and readable display decide its reputation. Audited carefully, the little update deserves trust. Trusted blindly, it can still mislead through its surroundings. The difference between those outcomes is exactly the work done here."
+    }
+  ],
+  "tables": [
+    {
+      "caption": "Running average checkpoints for the eight declared match scores.",
+      "source": "Exact update stated in this article: new average equals old average plus gap divided by new count; reference is the running total divided by the count.",
+      "rows": [
+        [
+          "Match",
+          "New score",
+          "Gap from old average",
+          "Movement",
+          "Running average",
+          "Reference total / count"
+        ],
+        [
+          "1",
+          "40",
+          "40.000",
+          "40.000",
+          "40.000",
+          "40 / 1 = 40.000"
+        ],
+        [
+          "2",
+          "55",
+          "15.000",
+          "7.500",
+          "47.500",
+          "95 / 2 = 47.500"
+        ],
+        [
+          "3",
+          "50",
+          "2.500",
+          "0.833",
+          "48.333",
+          "145 / 3 = 48.333"
+        ],
+        [
+          "4",
+          "70",
+          "21.667",
+          "5.417",
+          "53.750",
+          "215 / 4 = 53.750"
+        ],
+        [
+          "5",
+          "65",
+          "11.250",
+          "2.250",
+          "56.000",
+          "280 / 5 = 56.000"
+        ],
+        [
+          "6",
+          "80",
+          "24.000",
+          "4.000",
+          "60.000",
+          "360 / 6 = 60.000"
+        ],
+        [
+          "7",
+          "60",
+          "0.000",
+          "0.000",
+          "60.000",
+          "420 / 7 = 60.000"
+        ],
+        [
+          "8",
+          "75",
+          "15.000",
+          "1.875",
+          "61.875",
+          "495 / 8 = 61.875"
+        ]
+      ]
+    },
+    {
+      "caption": "How storage and merging choices change the final average for the same eight scores.",
+      "source": "Variants computed in this article from the declared scores 40, 55, 50, 70, 65, 80, 60 and 75.",
+      "rows": [
+        [
+          "Variant",
+          "Final average (points)",
+          "Error against 61.875",
+          "Verdict"
+        ],
+        [
+          "Exact running update",
+          "61.875",
+          "0",
+          "Correct at every checkpoint"
+        ],
+        [
+          "Rounded to one decimal after each match",
+          "61.9",
+          "0.025",
+          "Slightly invented history"
+        ],
+        [
+          "Truncated to whole numbers after each match",
+          "61",
+          "0.875",
+          "Almost one point discarded"
+        ],
+        [
+          "Merging group averages without counts",
+          "63.833",
+          "1.958",
+          "Wrong weights for unequal groups"
+        ],
+        [
+          "Merging with counts as weights",
+          "61.875",
+          "0",
+          "Correct merge"
+        ],
+        [
+          "Removing the annulled 80-point match",
+          "59.286",
+          "Not comparable",
+          "Correct for seven matches, 415 / 7"
+        ]
+      ]
+    }
+  ],
+  "equations": [
+    "Running update: M_new = M_old + (x - M_old) / (n + 1), where n is the old match count",
+    "Proof form: (n x M_old + x) / (n + 1) = M_old + (x - M_old) / (n + 1)",
+    "Third match: 47.5 + (50 - 47.5) / 3 = 47.5 + 0.833 = 48.333, and 145 / 3 = 48.333",
+    "Eighth match: 60 + (75 - 60) / 8 = 60 + 1.875 = 61.875, and 495 / 8 = 61.875",
+    "Movement share: a new score moves the average by 1 / (n + 1) of its gap",
+    "Removal: M_without = (n x M - x_removed) / (n - 1); here (495 - 80) / 7 = 59.286",
+    "Merge: M = (n1 x M1 + n2 x M2) / (n1 + n2); here (280 + 215) / 8 = 61.875",
+    "Equal score: x = M_old gives gap 0, so M_new = M_old while the count still rises"
+  ],
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "year": 2004,
+      "title": "Rules of Play: Game Design Fundamentals",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/",
+      "database": "digra",
+      "source_site": "https://dl.digra.org/"
+    },
+    {
+      "authors": "Juul, J.",
+      "year": 2005,
+      "title": "Half-Real: Video Games Between Real Rules and Fictional Worlds",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/",
+      "database": "digra",
+      "source_site": "https://dl.digra.org/"
+    },
+    {
+      "authors": "Papert, S.",
+      "year": 1980,
+      "title": "Mindstorms: Children, Computers, and Powerful Ideas",
+      "source": "Basic Books",
+      "url": "https://www.basicbooks.com/",
+      "database": "digra",
+      "source_site": "https://dl.digra.org/"
+    },
+    {
+      "authors": "Abelson, H.; diSessa, A.",
+      "year": 1981,
+      "title": "Turtle Geometry: The Computer as a Medium for Exploring Mathematics",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/",
+      "database": "digra",
+      "source_site": "https://dl.digra.org/"
+    },
+    {
+      "authors": "Wing, J. M.",
+      "year": 2006,
+      "title": "Computational Thinking",
+      "source": "Communications of the ACM",
+      "url": "https://dl.acm.org/",
+      "database": "acm",
+      "source_site": "https://dl.acm.org/"
+    },
+    {
+      "authors": "Welford, B. P.",
+      "year": 1962,
+      "title": "Note on a Method for Calculating Corrected Sums of Squares and Products",
+      "source": "Technometrics",
+      "url": "https://www.tandfonline.com/",
+      "database": "taylor francis",
+      "source_site": "https://www.tandfonline.com/"
+    },
+    {
+      "authors": "Knuth, D. E.",
+      "year": 1998,
+      "title": "The Art of Computer Programming, Volume 2: Seminumerical Algorithms",
+      "source": "Addison-Wesley",
+      "url": "https://www.pearson.com/",
+      "database": "acm",
+      "source_site": "https://dl.acm.org/"
+    },
+    {
+      "authors": "Clark, D. B.; Tanner-Smith, E. E.; Killingsworth, S. S.",
+      "year": 2016,
+      "title": "Digital Games, Design, and Learning: A Systematic Review and Meta-Analysis",
+      "source": "Review of Educational Research",
+      "url": "https://journals.sagepub.com/",
+      "database": "sage journals",
+      "source_site": "https://journals.sagepub.com/"
+    },
+    {
+      "authors": "Plass, J. L.; Homer, B. D.; Kinzer, C. K.",
+      "year": 2015,
+      "title": "Foundations of Game-Based Learning",
+      "source": "Educational Psychologist",
+      "url": "https://www.tandfonline.com/",
+      "database": "taylor francis",
+      "source_site": "https://www.tandfonline.com/"
+    },
+    {
+      "authors": "Sailer, M.; Homner, L.",
+      "year": 2020,
+      "title": "The Gamification of Learning: A Meta-Analysis",
+      "source": "Educational Psychology Review",
+      "url": "https://link.springer.com/",
+      "database": "springer",
+      "source_site": "https://link.springer.com/",
+      "doi": "10.1007/s10648-019-09498-w"
+    },
+    {
+      "authors": "Mayer, R. E.",
+      "year": 2019,
+      "title": "Computer Games in Education",
+      "source": "Annual Review of Psychology",
+      "url": "https://www.annualreviews.org/",
+      "database": "annual reviews",
+      "source_site": "https://www.annualreviews.org/"
+    },
+    {
+      "authors": "Resnick, M.",
+      "year": 2017,
+      "title": "Lifelong Kindergarten: Cultivating Creativity through Projects, Passion, Peers, and Play",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/",
+      "database": "digra",
+      "source_site": "https://dl.digra.org/"
+    },
+    {
+      "authors": "Kafai, Y. B.; Burke, Q.",
+      "year": 2014,
+      "title": "Connected Code: Why Children Need to Learn Programming",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/",
+      "database": "digra",
+      "source_site": "https://dl.digra.org/"
+    },
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "year": 2018,
+      "title": "Base Nacional Comum Curricular",
+      "source": "Ministério da Educação",
+      "url": "http://basenacionalcomum.mec.gov.br/",
+      "database": "mec",
+      "source_site": "http://basenacionalcomum.mec.gov.br/"
+    }
+  ],
+  "declarations": {
+    "ethics": "No human participants, animals or personal data were involved in this article; the match scores are declared mathematical models stated as such in the text.",
+    "funding": "No external funding was received for this article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All sources used are cited in the reference list and are publicly available; every average, gap and movement is fully derived in the text, tables and equations.",
+    "author_contributions": "The author conceived, wrote and revised the article.",
+    "ai_use": "AI assistance was used in drafting, structuring and checking this article, including running the journal verification programs; the author reviewed the final text and remains responsible for its content.",
+    "license": "CC BY 4.0"
+  }
+}

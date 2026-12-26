@@ -1,0 +1,278 @@
+{
+  "title": "Waiting That Earns Its Turn: Auditing Priority Aging in the Canteen Queue Game",
+  "slug": "canteen-queue-priority-aging-starvation-wait-audit-game",
+  "discipline": "Game",
+  "bncc": "EM13MAT315",
+  "journal": "Dragonfly Journal of Game",
+  "author": "Paulo Sérgio de Andrade",
+  "orcid": "0009-0007-6299-2008",
+  "language": "en",
+  "published_at": "2026-12-26T17:10:02Z",
+  "article_type": "theoretical",
+  "abstract": "A canteen queue game can let urgent players jump ahead of regular players. Without a safeguard, a steady stream of urgent arrivals can postpone one regular player forever. The objective of this article is to audit priority aging, where waiting itself earns points toward a turn. The method follows a declared model with one counter, two-minute service, a ten-point priority advantage and exact selection times. It compares no aging with several aging rates, tie rules, paired regular players, unequal service times and overload. The results show that one point per minute bounds the regular wait at ten minutes in the main scenario. Half that rate doubles the bound to twenty minutes, while faster aging meets the two-minute service spacing floor. Aging changes the order of service, not the amount of work, so it cannot repair an overloaded counter. The conclusion is that waiting that earns its turn makes priority temporary, auditable and fairer, provided the tie rule, token supply and capacity limits are declared before play begins.",
+  "keywords": [
+    "priority aging",
+    "canteen queue game",
+    "starvation bound",
+    "flowchart algorithm",
+    "queue fairness",
+    "programming education"
+  ],
+  "classification": [
+    "Game Studies",
+    "Programming and Mathematical Play"
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A school canteen queue looks simple until somebody is allowed to jump it. One player carries an urgent token, perhaps because a class starts soon. Another player arrived earlier and holds an ordinary ticket. The flowchart must decide who reaches the counter first. That decision is a rule, and rules are the material from which games are built [1]. A queue game therefore teaches more than patience. It makes an invisible allocation policy visible, testable and open to argument [2].\n\nThe problem studied here is starvation inside a priority queue. Starvation means that a waiting player is postponed again and again. Each single postponement can look reasonable on its own. A newly arrived urgent player really may need faster service. Yet the repeated choice can leave the regular player waiting without any finite limit. The question is whether waiting itself should slowly earn priority. If it should, how fast must that earning happen?\n\nPriority aging is the proposed answer. A regular player starts with a lower base priority than an urgent player. While the regular player waits, an aging bonus grows with elapsed time. Effective priority is the base value plus the accumulated bonus. Eventually the bonus can close the original gap. At that moment, a fresh urgent arrival no longer automatically wins. The regular player has earned a turn by waiting.\n\nThis article audits that mechanism in a deliberately small canteen game. The counter serves one player at a time. Every service takes exactly two minutes in the main scenario. Selection moments occur at minutes 0, 2, 4 and so on. A regular player arrives at minute 0 with base priority 0. At each selection, a fresh priority player arrives with base priority 10. The fresh arrival has waited zero minutes, so its bonus is zero.\n\nThe objective is to find exact waits, not to gesture at fairness. Computational thinking begins by turning a vague hope into variables, rules and testable cases [3]. Here the variables are arrival time, base priority, aging rate and tie-breaking order. The contribution is a complete audit of one queue rule. It includes a proof of the waiting bound, counterexamples for tempting claims and implementation tests. It also separates what aging can fix from what it cannot fix.\n\nThree claims are examined throughout the analysis. First, any positive aging rate should give a finite bound against later arrivals. Second, faster aging should shorten the regular wait, but only down to a floor. Third, aging should redistribute waiting rather than create new service capacity. Each claim sounds plausible before calculation. Each one needs qualification once discrete service times enter the model. The qualifications are where the game design becomes honest.\n\nFairness also needs a precise meaning before it can be praised. This article does not claim that every player should wait equally. An urgent token exists precisely to create unequal waits. The narrower promise is that inequality remains temporary. A regular player may be passed, but not passed forever. That promise can be checked with a clock, a table and a stated tie rule. A promise that cannot be checked is only decoration on the flowchart.\n\nThe canteen setting matters because players can see the queue. They notice who arrived first and who was called forward. A hidden formula that contradicts visible order feels like cheating. A declared aging rule gives the waiting player a legible path forward. Each minute waited visibly adds a point on the scoreboard. The player can predict the minute when fresh urgent arrivals stop winning. Predictability turns frustration into a strategy and a countdown.\n\nThe analysis proceeds from rules to arithmetic to design judgement. Theoretical background connects game rules, algorithms and queueing ideas. The approach then declares the model, its criteria and its edge cases. Development and discussion compute the scenarios and test the claims. The conclusion restates the bound and the limits together. Keeping those two halves together is the central discipline of this audit. Readers can test every number against the declared rules before accepting any recommendation offered here today in class."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Games are systems of rules that produce meaningful choices and readable outcomes [1]. A queue rule is meaningful because it distributes a scarce good, namely counter time. Players read the outcome as fair, urgent or rigged. Salen and Zimmerman treat such rule systems as designed structures for play. The canteen counter is therefore a small game board. Its pieces are tickets, tokens, minutes and positions in line.\n\nJuul distinguishes real rules from fictional worlds in games [2]. The canteen fiction may involve snacks, classes and a lunch bell. The real rule is the selection function at each service moment. Changing the fiction does not change who waits. Changing the aging rate changes everything that matters. This separation helps students locate the actual mechanism. They can repaint the canteen without touching the mathematics underneath.\n\nComputational thinking supplies the habit of formalising that mechanism [3]. Wing describes abstraction, decomposition and algorithmic reasoning as core practices. The queue decomposes into arrival, waiting, selection and service. Abstraction keeps only the variables that affect selection. Algorithmic reasoning states exactly what happens at each selection. A flowchart of the canteen queue is that algorithm drawn for inspection.\n\nPapert argued that children learn powerfully by building and debugging systems [4]. A queue game is debuggable because its failures are visible. If the regular player never advances, learners can inspect the rule. They can change one parameter and rerun the same arrivals. The contrast between starvation and a bounded wait is immediate. Few programming examples make a parameter feel so consequential.\n\nOperating systems face the same problem when scheduling processes [5]. A high-priority process can monopolise the processor if nothing intervenes. Aging is a standard remedy in that setting. The waiting process gradually raises its effective priority. Eventually it competes with newly arriving urgent work. Stallings presents scheduling as a balance among responsiveness, fairness and throughput. The canteen game inherits exactly that three-way tension.\n\nQueueing theory adds a warning that scheduling cannot repeal arithmetic [6]. Kleinrock treats queues through arrival rates, service rates and waiting measures. If arrivals persistently exceed service capacity, the backlog grows. Reordering the backlog does not shrink it. Priority rules decide who suffers the growth first. Aging decides how long any one player can be made to suffer. Those are different powers, and confusing them misleads designers.\n\nResearch on digital games and learning supports this kind of model play [7]. Clark and colleagues reviewed evidence that games can support learning outcomes. The design of feedback and goals shapes what players notice. In the queue game, the scoreboard should show effective priority. Showing only position hides the reason for each selection. Showing points, bonus and tie status teaches the rule itself.\n\nGame-based learning design likewise stresses alignment between mechanics and concepts [8]. Plass, Homer and Kinzer connect game features with learning processes. Here the mechanic is waiting that accumulates value. The concept is a bounded delay under repeated preemption by newcomers. Alignment is strong because the mechanic literally performs the concept. A player who watches points rise is watching the proof unfold.\n\nTwo queue disciplines frame the design space. First-come, first-served honours arrival order and ignores urgency. Strict priority honours urgency and can starve regular players. Aging interpolates between those extremes over time. At arrival, urgency dominates the comparison. After enough waiting, arrival seniority reasserts itself through points. The aging rate controls how quickly the balance tips.\n\nA useful distinction separates later arrivals from earlier arrivals. Aging helps a waiting player against people who arrive afterwards. It does not help against urgent players already waiting ahead. Those players accumulate bonuses at the same rate. Their original advantage therefore persists while both wait together. This distinction is elementary, yet many informal claims about aging omit it. The audit returns to it with exact numbers later.\n\nTie-breaking is the second easily omitted detail. Effective priorities can become exactly equal at a selection moment. The flowchart must say whether earlier arrival wins that tie. That single branch can move the wait by a full service time. It also expresses a value judgement about seniority. Designers should choose it deliberately and print it on the board. Hidden tie rules make correct arithmetic look like favouritism.\n\nFinally, tokens themselves are part of the rule system. If urgent tokens are unlimited, every player can claim urgency. The priority gap then collapses and the queue becomes first-come again. If tokens are sold repeatedly, advantage may track wealth instead of need. Aging bounds delay, but it does not legitimise the token supply. A complete audit must therefore inspect both the formula and the economy around it."
+    },
+    {
+      "title": "Approach",
+      "text": "The method is an exact audit of a declared mathematical model. No real canteen was observed and no player data were collected. Every arrival, service time and priority value is stated in advance. That declaration makes each result reproducible by hand. A reader with pencil and paper can rebuild every table. Reproducibility is the first criterion for accepting a claim here.\n\nThe model has one counter and one server. Service takes exactly two minutes for every player in the main scenario. Selection moments are minutes 0, 2, 4, 6 and every two minutes thereafter. At each selection, the waiting player with highest effective priority is chosen. The chosen player leaves the waiting set immediately. The next selection occurs when that service ends.\n\nEffective priority has a simple two-part definition. It equals base priority plus aging rate multiplied by minutes waited. The regular player has base priority 0. Each fresh priority player has base priority 10. The gap to close is therefore exactly ten points. Minutes waited are measured from arrival until the selection moment. A fresh arrival at the selection moment has waited zero minutes.\n\nThe main scenario places one regular player at minute 0. A fresh priority player also arrives at minute 0. Another fresh priority player arrives at every later selection. This stream is the hardest test for the regular player. Each newcomer presents the full ten-point advantage anew. If aging bounds the wait here, it bounds it against any sparser stream. Sparser arrivals only remove competitors from some selections.\n\nThe default tie rule favours the earlier arrival. If effective priorities are equal, the player who arrived first is selected. This rule rewards seniority once points have equalised. An alternative tie rule favouring priority players is also computed. Comparing the two rules isolates the value of that flowchart branch. No other parameter changes between those two runs.\n\nThe analysis compares five aging rates in the main scenario. The rates are 0, 0.5, 1, 2 and 5 points per minute. Rate 0 represents strict priority without any aging safeguard. Rate 1 is the proposed classroom default. The other rates show sensitivity below and above that default. Each run records selection minute, effective priorities and number passed.\n\nGamification research warns that points change behaviour, not only arithmetic [9]. Sailer and Homner found varied effects for game elements in learning. Here points are not a reward badge but a scheduling currency. Players may still chase them, hoard tokens or dispute ties. The approach therefore includes behavioural edge cases alongside calculations. A rule that is correct but easily gamed is not finished.\n\nMayer reviews how computer games can support education when designed carefully [10]. One lesson is that feedback should reveal the underlying system. The queue scoreboard should display base points and aging bonus separately. It should also display arrival order for tie situations. Those displays let players verify each selection in real time. Verification is part of the educational design, not an extra.\n\nResnick emphasises projects, passion, peers and play in creative learning [11]. A class can rebuild this queue with its own token rules. Learners can propose a rate, predict the bound and test it. Peer argument then focuses on evidence from the shared model. The audit supplies the reference calculations for that argument. It does not freeze one rate as morally mandatory for every canteen.\n\nKafai and Burke connect programming with participation and design agency [12]. Students who code the flowchart own the fairness decision. They must encode the tie branch explicitly in their program. They must also decide what happens when a player abandons the queue. Those decisions turn abstract fairness into inspectable code. The edge-case list below is written for that classroom implementation.\n\nThe curricular anchor is the Brazilian national common core [13]. Skill EM13MAT315 concerns algorithms and flowcharts for solving problems. This article uses a flowchart decision as its mathematical object. The BNCC reference supplies curricular alignment only. It does not supply evidence for the queueing claims. Evidence comes from the declared model and its exact derivations.\n\nSelection criteria for scenarios follow a simple protocol. Each scenario changes one feature from the main model. Rate changes, tie changes and player-count changes stay separate. Unequal service times form their own comparison. Overload forms another, with arrival rate above service capacity. This one-change discipline prevents tangled explanations of any difference.\n\nEdge cases are specified before results are interpreted. An empty queue must select nobody and wait for an arrival. A single waiting player must be selected regardless of base priority. Equal base priorities must reduce the rule to arrival order. A negative computed wait, from clock error, must be clamped to zero. Duplicate ticket identifiers must be rejected before selection begins. A player who leaves must be removed without disturbing other bonuses.\n\nTwo further choices need explicit declaration in any implementation. First, aging during a counter pause must either continue or freeze. Continuing honours real waiting; freezing honours game time. Second, any cap on effective priority must exceed the largest base priority. A lower cap would silently restore starvation. These choices are design decisions, but silence about them is a defect. The audit flags them rather than hiding them inside code."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The main result appears at a single selection moment. With aging at one point per minute, the regular player waits ten minutes. At minute 0, effective priority is 0 against the newcomer value 10. The priority player is selected, and the regular player keeps waiting. At minute 2, the regular value has risen to 2. A fresh priority player again presents 10 and wins. The same pattern repeats at minutes 4, 6 and 8. Regular values there are 4, 6 and 8 respectively. Five priority players are served during those first five selections.\n\nAt minute 10, the arithmetic changes its verdict. The regular player has waited ten minutes and earned ten bonus points. Effective priority is therefore 0 plus 10, which equals 10. The fresh priority player also presents exactly 10. Points alone cannot separate the two players at that moment. The declared tie rule now decides the selection. Earlier arrival wins, so the regular player is finally chosen. The wait is ten minutes, after being passed five times.\n\nThis checkpoint table is the heart of the audit evidence [1]. Each row can be verified from the definition alone. No simulation software is needed to trust the sequence. The pattern also shows why the bound is exact, not approximate. One minute earlier, at minute 8, the gap was still two points. One selection later would already be past the earning moment. Discrete service times turn a continuous earning process into steps.\n\nRemoving aging destroys the bound completely. With rate 0, the regular effective priority stays at 0 forever. Every fresh priority player presents 10 and wins every selection. After ten selections, at minutes 0 through 18, ten priority players have been served. The regular player is still waiting at minute 20. If the priority stream stops before minute 20, selection finally occurs then. The wait in that finite version is twenty minutes. If the stream never stops, no finite wait can be promised. That is starvation in its exact, unadorned form.\n\nHalving the aging rate doubles the earning time. At 0.5 points per minute, ten points require twenty minutes. Selections at minutes 0 through 18 all favour fresh priority players. That is ten priority players passing the regular player. At minute 20, effective priority reaches 10 and the tie rule applies. The regular player is selected with a twenty-minute wait. The relationship between rate and bound is inverse and clean. Half the rate means twice the wait in this scenario.\n\nDoubling the rate does not quite halve the wait. At 2 points per minute, minute 4 gives effective priority 8. That still loses to the fresh value of 10. Minute 6 gives effective priority 12, which wins outright. The wait is six minutes, with three priority players served first. A naive inverse prediction would suggest five minutes. No selection exists at minute 5, because service takes two minutes. The discrete calendar rounds the earning moment up to minute 6.\n\nFaster aging quickly meets that calendar floor. At 5 points per minute, minute 2 already gives effective priority 10. The tie rule selects the regular player after a two-minute wait. Only the first priority player, at minute 0, was served ahead. Even an enormous aging rate cannot beat that first selection. At minute 0, the regular player has waited zero minutes. The bonus is zero whatever the rate may be. One service interval is therefore the minimum possible wait here.\n\nThese results support a general bound with a spacing correction. Let the priority gap be ten points and the aging rate be positive. The regular player needs waiting time at least gap divided by rate. Selection then occurs at the first service moment reaching that threshold. The wait is therefore less than gap over rate plus one service time. For rate 1, that bound is below twelve minutes, with actual wait ten. For rate 2, the bound is below seven minutes, with actual wait six. For rate 0.5, the bound is below twenty-two minutes, with actual wait twenty.\n\nThe bound proof is short enough for a classroom board [3]. Against a fresh arrival, only the regular bonus grows with time. Once the bonus reaches the gap, the newcomer cannot win on points. The tie rule or an outright point lead then selects the regular player. Earlier selections may pass the regular player, but only finitely many. Their count is bounded by the selections before the earning moment. Starvation against later arrivals is therefore impossible for any positive rate.\n\nChanging the tie rule moves the result by one service. Suppose equal points favour the priority player instead of earlier arrival. At minute 10, both values equal 10, but the newcomer wins the tie. At minute 12, the regular value reaches 12 and wins outright. The wait becomes twelve minutes, with six priority players served first. One flowchart branch costs exactly two extra minutes here. Designers who hide that branch hide a real allocation decision.\n\nTwo regular players reveal how the bound extends to a group. Both arrive at minute 0, with the first ahead in arrival order. Aging at one point per minute applies to both equally. At minute 10, the first regular ties the newcomer at 10 and wins. At minute 12, the second regular has effective priority 12. That beats the fresh value of 10 outright. Their waits are ten and twelve minutes respectively. Five priority players precede the first regular, and none intervenes between the pair.\n\nThe pattern generalises without new machinery. Each additional regular player ahead adds roughly one service interval. The first regular earns protection against newcomers at the threshold moment. Companions behind must wait for their own selections afterwards. Their bonuses keep growing during that extra waiting. They therefore remain protected against fresh priority arrivals. A group bound exists, but it grows with group size. Promising every regular player the same ten minutes would be false.\n\nA crucial limitation concerns urgent players already waiting ahead. Suppose a priority player arrives at minute 2 and somehow keeps waiting. At minute 12, that player has waited ten minutes. Effective priority is 10 plus 10, equalling 20. The regular player, waiting since minute 0, has value 12. The gap is still eight points at that moment. Both bonuses grew together, so only the arrival difference mattered. The regular player never catches an earlier or simultaneous priority player.\n\nThe exact condition follows from subtracting the two formulas. The priority advantage equals the base gap minus rate times arrival difference. Arrival difference means priority arrival minute minus regular arrival minute. With gap 10 and rate 1, arrivals after minute 10 start behind. An arrival exactly at minute 10 ties and loses on seniority. Arrivals before minute 10 retain some advantage while both wait. Aging is thus protection against the future, not revenge on the past. That sentence belongs on the classroom poster beside the flowchart.\n\nEqual service times produce a conservation result that surprises many players. Consider the six players in the main aging run. Arrivals are minute 0 for the regular player and minutes 0, 2, 4, 6, 8 for priority players. Selection starts are minutes 0, 2, 4, 6, 8 and 10. The sum of starts is thirty minutes. The sum of arrivals is twenty minutes. Total waiting across all six players is therefore ten minutes. Mean waiting time is ten divided by six, about 1.67 minutes.\n\nThat total does not depend on the selection order. Any work-conserving order uses the same six start moments. Permuting who receives each start only permutes individual waits. The sum of starts and the sum of arrivals stay fixed. Aging therefore redistributes the ten waiting minutes among players. In the aging run, the regular player bears all ten minutes. Each priority player waits zero minutes in this idealised stream. In a first-come order, the burden would be spread differently. The total would remain ten minutes either way [6].\n\nUnequal service times break that conservation of total waiting. Suppose a long priority job takes six minutes. Suppose a short regular job takes one minute, both arriving at minute 0. Serving priority first gives waits of 0 and 6 minutes. Total waiting is six minutes and mean waiting is three minutes. Serving the short job first gives waits of 0 and 1 minute. Total waiting falls to one minute, while total work stays seven minutes. Order now changes the mean, not only its distribution. A canteen with very unequal orders must audit service times too.\n\nThis counterexample guards against an overbroad fairness claim. Aging protects the regular player from endless postponement. It does not guarantee the smallest possible average wait. Shortest-job-first rules pursue average efficiency instead. Strict priority pursues urgency instead. Aging pursues a bounded maximum delay for regular players. Naming the pursued objective prevents false advertising of the rule. Different objectives legitimately produce different flowcharts.\n\nOverload is the second hard limit on what aging can promise. Suppose players arrive at 0.6 per minute on average. Suppose the counter completes service at 0.5 players per minute. The backlog then grows by 0.1 players per minute. After sixty minutes, about six extra players are waiting. No selection rule removes that accumulated work. Aging still bounds postponement by later priority arrivals. It cannot bound the queue created by insufficient capacity. More counters, faster service or fewer arrivals must solve overload [6].\n\nToken inflation is the third limit, and it is behavioural. If every player holds an urgent token, all base priorities equal 10. Effective priority becomes 10 plus rate times minutes waited. The largest value then belongs to the earliest arrival. The rule collapses exactly into first-come, first-served. That outcome is orderly, but the urgency signal has vanished. Token scarcity is what gives the priority gap meaning. Issuing tokens freely while praising priority is incoherent design [9].\n\nThe opposite abuse is a permanent privileged minority. If the same players always hold tokens, regular players always start behind. Aging still bounds each regular wait against later arrivals. Yet the lived experience is repeated, predictable disadvantage. A bound is a floor of decency, not a certificate of justice. Rotation of tokens, expiry dates or need-based issue may also be required. The formula cannot settle who deserves urgency. It can only stop urgency from becoming endless exclusion.\n\nImplementation tests translate these findings into checks for student code [12]. Test one runs the main scenario and expects selection at minute 10. Test two sets rate 0 and expects no selection during ten priority arrivals. Test three flips the tie rule and expects minute 12. Test four adds the second regular player and expects minutes 10 and 12. Test five sets all base priorities equal and expects arrival order. Test six feeds a negative wait and expects clamping to zero. Each test has an exact expected minute, not a vague impression.\n\nDisplay design should expose the quantities used in those tests [8]. The scoreboard can show base points, bonus points and total points. It can also show arrival minute beside each ticket. Players can then verify ties without trusting the program. A countdown to the earning moment makes waiting legible. That legibility is a game feature, not merely an audit feature. It converts passive delay into visible progress toward a turn [7].\n\nChoosing the rate is therefore a values decision with arithmetic consequences. Rate 1 gives a ten-minute bound against a ten-point gap. Rate 0.5 doubles that bound and weakens the protection. Rate 2 shortens the wait to six minutes in this calendar. Rate 5 reaches the two-minute floor and nearly erases priority. A designer must say how much urgency should be worth. The formula then converts that judgement into minutes honestly. Hidden rates smuggle the judgement past the players.\n\nThe evidence supports the three opening claims with qualifications. Positive aging bounds delay against later arrivals, as the proof shows. Faster aging shortens the wait until the service calendar floor. Aging redistributes waiting under equal service and cannot cure overload. The qualifications are not footnotes to the result. They are the result, stated at the precision the model allows. A queue game that teaches those qualifications teaches real systems thinking [10]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The audit conclusion is that waiting can earn its turn. In the canteen queue game, priority aging bounds the regular player delay. One point per minute closes a ten-point priority gap in ten minutes. Five urgent players pass first, and then seniority wins the tie. That exact sequence is the main result of the method. It turns an abstract fairness hope into a checkable promise.\n\nThe objective was never to abolish urgent priority. Urgent players still receive faster service at the start. The objective was to make that advantage temporary rather than endless. Without aging, a continuing urgent stream starves the regular player. With any positive aging rate, later arrivals eventually stop winning. The bound is gap divided by rate, rounded up to a selection moment. One extra service interval covers the discrete calendar correction.\n\nRate choice remains a declared design judgement for players. Half a point per minute doubles the bound to twenty minutes. Two points per minute shorten the wait to six minutes. Five points per minute reach the two-minute service floor. Faster earning cannot defeat the first selection at minute zero. Designers should publish the rate, the gap and the tie rule together. Publishing only one of the three hides the real allocation policy.\n\nThe tie rule deserves the same public status as the rate. Earlier arrival winning ties gives the ten-minute result here. Priority winning ties pushes selection to minute twelve instead. Two regular players wait ten and twelve minutes under the default rule. Group bounds grow with the number of companions ahead. Honest promises must mention group size, not only individual earning. Precision about these cases protects trust in the game.\n\nAging also has limits that no rate can remove. Against urgent players already waiting ahead, it offers no rescue. Their bonuses grow at the same rate while both players wait. It does not create capacity when arrivals exceed service rate. Overload grows the backlog by arithmetic, whatever the order. It does not legitimise unlimited or permanently privileged tokens. Token supply and rotation remain separate fairness decisions for designers.\n\nUnder equal service times, aging redistributes a fixed total wait. Six players shared ten waiting minutes in the main scenario. The regular player bore all ten, and priority players bore none. A different order would move those minutes between players. Unequal service times change even the total and the mean. The rule therefore pursues bounded delay, not minimum average waiting. Naming that objective keeps the fairness claim honest and testable.\n\nFor classroom play, the scoreboard should show the earning process. Base points, bonus points, arrival minute and tie status belong on display. Students can predict the selection minute before running the flowchart. They can then change one parameter and defend the new bound. That cycle of prediction, test and argument is the learning contribution. It aligns the queue mechanic with algorithmic thinking and evidence [11].\n\nThe final recommendation is modest and firm. Adopt aging whenever priority tokens can repeatedly preempt regular players. Choose the rate from the longest delay the community accepts. Declare the tie rule before the first ticket is issued. Cap effective priority only above the largest base value, if at all. Audit overload and token supply separately from the formula. Then waiting that earns its turn becomes a kept promise, not a slogan.\n\nOne final check keeps the whole design accountable after launch. Record the longest regular wait during each week of play. Compare that record with the published bound for the chosen rate. Investigate every breach as a rule, clock or token failure. Also record how many urgent tokens were issued each day. A rising token count warns that urgency is inflating quietly. Review whether the same players receive tokens repeatedly. Rotation may matter as much as the aging formula itself. Publish those counts where players can inspect them without asking. Transparency turns the queue from a mystery into a shared system. The mathematics gives the bound, and the records prove it holds. Together they let priority serve urgency without abandoning the regular player. That balance is the contribution this canteen game offers its players."
+    }
+  ],
+  "tables": [
+    {
+      "caption": "Selection checkpoints for the regular player when aging adds one point per minute.",
+      "source": "Exact model stated in this article: base priorities 0 and 10, two-minute service, earlier arrival wins ties.",
+      "rows": [
+        [
+          "Selection minute",
+          "Regular effective priority",
+          "Fresh priority value",
+          "Selected player"
+        ],
+        [
+          "0",
+          "0",
+          "10",
+          "Priority"
+        ],
+        [
+          "2",
+          "2",
+          "10",
+          "Priority"
+        ],
+        [
+          "4",
+          "4",
+          "10",
+          "Priority"
+        ],
+        [
+          "6",
+          "6",
+          "10",
+          "Priority"
+        ],
+        [
+          "8",
+          "8",
+          "10",
+          "Priority"
+        ],
+        [
+          "10",
+          "10",
+          "10",
+          "Regular, by earlier arrival"
+        ]
+      ]
+    },
+    {
+      "caption": "Regular waiting time by aging rate in the same declared scenario.",
+      "source": "Computed in this article from the ten-point gap and selections every two minutes.",
+      "rows": [
+        [
+          "Aging rate (points per minute)",
+          "Regular wait (minutes)",
+          "Priority players served first",
+          "Verdict"
+        ],
+        [
+          "0",
+          "No finite bound",
+          "Unbounded while stream continues",
+          "Starvation"
+        ],
+        [
+          "0.5",
+          "20",
+          "10",
+          "Bounded, slow"
+        ],
+        [
+          "1",
+          "10",
+          "5",
+          "Bounded, proposed default"
+        ],
+        [
+          "2",
+          "6",
+          "3",
+          "Bounded, calendar rounding"
+        ],
+        [
+          "5",
+          "2",
+          "1",
+          "Bounded, service floor"
+        ]
+      ]
+    }
+  ],
+  "equations": [
+    "Effective priority: E = base priority + aging rate x minutes waited",
+    "Main scenario at minute 10: E_regular = 0 + 1 x 10 = 10, tying E_priority = 10 + 1 x 0 = 10",
+    "Waiting bound: wait is the first selection time at or after gap / rate, so wait < gap / rate + service time",
+    "Rate check: gap / rate = 10 / 0.5 = 20 minutes; 10 / 1 = 10 minutes; 10 / 2 = 5 minutes, rounded up to the minute 6 selection",
+    "Earlier priority player: advantage = 10 - rate x (priority arrival minute - regular arrival minute)",
+    "Equal service conservation: total wait = sum of start minutes - sum of arrival minutes = 30 - 20 = 10 minutes",
+    "Unequal service check: priority first total wait = 0 + 6 = 6 minutes; short job first total wait = 0 + 1 = 1 minute",
+    "Overload check: backlog growth = (0.6 - 0.5) players per minute = 0.1 per minute, about 6 players in 60 minutes"
+  ],
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "year": 2004,
+      "title": "Rules of Play: Game Design Fundamentals",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/",
+      "database": "digra",
+      "source_site": "https://dl.digra.org/"
+    },
+    {
+      "authors": "Juul, J.",
+      "year": 2005,
+      "title": "Half-Real: Video Games Between Real Rules and Fictional Worlds",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/",
+      "database": "digra",
+      "source_site": "https://dl.digra.org/"
+    },
+    {
+      "authors": "Wing, J. M.",
+      "year": 2006,
+      "title": "Computational Thinking",
+      "source": "Communications of the ACM",
+      "url": "https://dl.acm.org/",
+      "database": "acm",
+      "source_site": "https://dl.acm.org/"
+    },
+    {
+      "authors": "Papert, S.",
+      "year": 1980,
+      "title": "Mindstorms: Children, Computers, and Powerful Ideas",
+      "source": "Basic Books",
+      "url": "https://www.basicbooks.com/",
+      "database": "digra",
+      "source_site": "https://dl.digra.org/"
+    },
+    {
+      "authors": "Stallings, W.",
+      "year": 2018,
+      "title": "Operating Systems: Internals and Design Principles",
+      "source": "Pearson",
+      "url": "https://www.pearson.com/",
+      "database": "acm",
+      "source_site": "https://dl.acm.org/"
+    },
+    {
+      "authors": "Kleinrock, L.",
+      "year": 1975,
+      "title": "Queueing Systems, Volume 1: Theory",
+      "source": "Wiley",
+      "url": "https://www.wiley.com/",
+      "database": "wiley",
+      "source_site": "https://www.wiley.com/"
+    },
+    {
+      "authors": "Clark, D. B.; Tanner-Smith, E. E.; Killingsworth, S. S.",
+      "year": 2016,
+      "title": "Digital Games, Design, and Learning: A Systematic Review and Meta-Analysis",
+      "source": "Review of Educational Research",
+      "url": "https://journals.sagepub.com/",
+      "database": "sage journals",
+      "source_site": "https://journals.sagepub.com/"
+    },
+    {
+      "authors": "Plass, J. L.; Homer, B. D.; Kinzer, C. K.",
+      "year": 2015,
+      "title": "Foundations of Game-Based Learning",
+      "source": "Educational Psychologist",
+      "url": "https://www.tandfonline.com/",
+      "database": "taylor francis",
+      "source_site": "https://www.tandfonline.com/"
+    },
+    {
+      "authors": "Sailer, M.; Homner, L.",
+      "year": 2020,
+      "title": "The Gamification of Learning: A Meta-Analysis",
+      "source": "Educational Psychology Review",
+      "url": "https://link.springer.com/",
+      "database": "springer",
+      "source_site": "https://link.springer.com/",
+      "doi": "10.1007/s10648-019-09498-w"
+    },
+    {
+      "authors": "Mayer, R. E.",
+      "year": 2019,
+      "title": "Computer Games in Education",
+      "source": "Annual Review of Psychology",
+      "url": "https://www.annualreviews.org/",
+      "database": "annual reviews",
+      "source_site": "https://www.annualreviews.org/"
+    },
+    {
+      "authors": "Resnick, M.",
+      "year": 2017,
+      "title": "Lifelong Kindergarten: Cultivating Creativity through Projects, Passion, Peers, and Play",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/",
+      "database": "digra",
+      "source_site": "https://dl.digra.org/"
+    },
+    {
+      "authors": "Kafai, Y. B.; Burke, Q.",
+      "year": 2014,
+      "title": "Connected Code: Why Children Need to Learn Programming",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/",
+      "database": "digra",
+      "source_site": "https://dl.digra.org/"
+    },
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "year": 2018,
+      "title": "Base Nacional Comum Curricular",
+      "source": "Ministério da Educação",
+      "url": "http://basenacionalcomum.mec.gov.br/",
+      "database": "mec",
+      "source_site": "http://basenacionalcomum.mec.gov.br/"
+    }
+  ],
+  "declarations": {
+    "ethics": "No human participants, animals or personal data were involved in this article; the queue players are declared mathematical models stated as such in the text.",
+    "funding": "No external funding was received for this article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All sources used are cited in the reference list and are publicly available; every wait, bound and total is fully derived in the text, tables and equations.",
+    "author_contributions": "The author conceived, wrote and revised the article.",
+    "ai_use": "AI assistance was used in drafting, structuring and checking this article, including running the journal verification programs; the author reviewed the final text and remains responsible for its content.",
+    "license": "CC BY 4.0"
+  }
+}

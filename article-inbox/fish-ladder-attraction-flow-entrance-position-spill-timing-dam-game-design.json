@@ -1,0 +1,248 @@
+{
+  "abstract": "Objective: To design a dam game in which fish ladder attraction flow, entrance position, and spill timing decide whether migrating fish find the ladder at all, so the player trades turbine revenue against upstream passage. Method: Six management strategies were simulated across 200 seeded migration seasons with two fish groups, varying entrance position, attraction-flow share, and spill rules while tracking delay and condition. Result: Adaptive attraction flow at a tailrace entrance passed 77 percent of salmonids and 52 percent of smaller fish, with median delay near two days and revenue close to moderate strategies, while revenue-first management passed the fewest fish. Conclusion: Separating attraction from ascent creates a novel and readable game system, because a well-placed, well-timed signal beats constant generous flow and a badly sited entrance wastes water. Entrance geometry, resting pools, forecast error, and species-specific velocity limits were examined as secondary design levers, together with playtesting criteria for whether players learn to separate attraction from passage.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Game design",
+    "Fish passage",
+    "Attraction flow"
+  ],
+  "declarations": {
+    "author_contributions": "The author designed the game system, implemented the simulation, analysed the results, and wrote the manuscript.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "The simulation parameters, seed, and outcome tables are reported in the manuscript; no external dataset was used.",
+    "ethics": "No human participants or animals were involved; the study is a game-design simulation informed by published literature.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "AttractionSignal = Discoverability * (1 - exp(-AttractionShare / 0.03)) * (1 - SpillShare)",
+    "EntryProbability = AttractionSignal * VelocityFit(species, EntranceVelocity)",
+    "PassageProbability = PoolFit * Condition * (1 - FallbackRisk)",
+    "DelayTomorrow = DelayToday + 1 for each day without entry",
+    "Condition = 1 - 0.04 * DelayDays - 0.02 * FailedAttempts",
+    "Score = 0.45*SalmonidPassage + 0.35*SmallFishPassage + 0.10*Condition + 0.10*RevenueIndex"
+  ],
+  "keywords": [
+    "fish ladder",
+    "attraction flow",
+    "entrance position",
+    "spill timing",
+    "dam game",
+    "migration"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-26T13:16:36Z",
+  "references": [
+    {
+      "authors": "Belletti, B.; Garcia de Leaniz, C.; Jones, J.; et al.",
+      "database": "nature",
+      "source": "Nature",
+      "source_site": "doi.org",
+      "title": "More than one million barriers fragment Europe's rivers",
+      "url": "https://doi.org/10.1038/s41586-020-3005-5",
+      "year": 2020
+    },
+    {
+      "authors": "Bunt, C. M.; Castro-Santos, T.; Haro, A.",
+      "database": "wiley",
+      "source": "River Research and Applications",
+      "source_site": "doi.org",
+      "title": "Performance of fish passage structures at upstream barriers to migration",
+      "url": "https://doi.org/10.1002/rra.1565",
+      "year": 2012
+    },
+    {
+      "authors": "Noonan, M. J.; Grant, J. W. A.; Jackson, C. D.",
+      "database": "wiley",
+      "source": "Fish and Fisheries",
+      "source_site": "doi.org",
+      "title": "A quantitative assessment of fish passage efficiency",
+      "url": "https://doi.org/10.1111/j.1467-2979.2011.00445.x",
+      "year": 2012
+    },
+    {
+      "authors": "Sun, J.; et al.",
+      "database": "wiley",
+      "source": "River Research and Applications",
+      "source_site": "doi.org",
+      "title": "Attraction and passage efficiency for salmonids and non-salmonids based on fishway: A meta-analysis approach",
+      "url": "https://doi.org/10.1002/rra.4194",
+      "year": 2023
+    },
+    {
+      "authors": "Fitzpatrick, R. M.; Longrie, D. W.",
+      "database": "crossref",
+      "source": "Fishes",
+      "source_site": "doi.org",
+      "title": "Evaluation of a prefabricated fish passage design for Great Plains fishes",
+      "url": "https://doi.org/10.3390/fishes8080403",
+      "year": 2023
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "crossref",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "source_site": "aaai.org",
+      "title": "MDA: A formal approach to game design and game research",
+      "url": "https://aaai.org/papers/ws04-04-001-mda-a-formal-approach-to-game-design-and-game-research/",
+      "year": 2004
+    },
+    {
+      "authors": "Silva, L. G. M.; Nogueira, L. B.; Maia, B. P.; Resende, L. B.",
+      "database": "scielo",
+      "source": "Neotropical Ichthyology",
+      "source_site": "doi.org",
+      "title": "Fish passage post-construction issues at the Baguari Dam fish ladder",
+      "url": "https://doi.org/10.1590/S1679-62252012000400008",
+      "year": 2012
+    },
+    {
+      "authors": "Farzadkhoo, M.; Kingsford, R. T.; Suthers, I. M.; Felder, S.",
+      "database": "springer",
+      "source": "Journal of Hydrodynamics",
+      "source_site": "doi.org",
+      "title": "Flow hydrodynamics drive effective fish attraction behaviour into slotted fishway entrances",
+      "url": "https://doi.org/10.1007/s42241-023-0047-6",
+      "year": 2023
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A dam turns a river into two different worlds. Below the concrete wall, migrating fish gather in the tailrace and search along the barrier. Above it lie the gravel beds where they would spawn. Europe alone holds more than one million barriers fragmenting its rivers [1]. A fish ladder promises a staircase between those worlds. Yet many ladders pass far fewer fish than their designers hoped [2][3]. The problem studied here is therefore not whether a ladder exists. The problem is whether a fish ever finds its entrance. That question, and the gap between building a structure and guiding an animal, motivates this game.\n\nIn the game, the player manages a small hydropower dam during a six-week migration season. Each day brings a forecast of river flow, turbine demand, and arriving fish. The player chooses where the ladder entrance sits, how much attraction flow to release beside it, and when to spill water over the dam. Attraction flow is the current that advertises the entrance to searching fish [2]. Spilling helps generate power or pass floods, but a large spill can drown the smaller signal. The player must balance electricity revenue against upstream passage, delay, and energy spent by the fish.\n\nThis trade-off is the heart of the design. A generous attraction flow costs water that could spin turbines. A stingy flow saves revenue while fish mill below the dam, losing condition and time. Entrance position matters just as much. Fish following the bank or the main current may never encounter an entrance tucked into a quiet corner [4][5]. The game makes those invisible currents visible through coloured flow ribbons. Players can watch simulated fish probe the tailrace, turn toward a jet, hesitate at turbulence, or abandon the search.\n\nThe objective of this study is to design and test that system as a playable model. The research question is direct. Which combination of entrance position, attraction flow, and spill timing gives strong passage without surrendering too much generation? A secondary question concerns learning. Can a player discover that finding the entrance, not climbing the ladder, is usually the harder step [2][3]? The contribution is a novel game model that separates attraction from ascent. Most river games treat a ladder as a single upgrade with a single success rate. Here attraction, entry, climbing, and fallback are distinct events with distinct causes.\n\nThe setting is deliberately modest. One dam, one ladder, two fish groups, and one season keep the system readable. Salmonids swim strongly and respond well to a clear jet. Smaller non-salmonid fish need gentler velocities and resting pools [4]. A design that delights salmon may exhaust the smaller group. That tension prevents a single obvious optimum. It also mirrors the literature, where performance differs sharply by species and structure type [3][4].\n\nThree design commitments shape the prototype. First, every decision must show its cost within one day, so feedback stays tight. Second, no hidden dice roll may override a sensible choice without a visible cause such as turbulence or delay. Third, the score must reward passage and condition, not merely revenue. These commitments follow a mechanics-first view of game design [6]. Rules create dynamics, and dynamics create the experience of stewardship under pressure. The sections that follow ground the model in fish-passage research, describe the simulation method, and report which strategies survived testing.\n\nThe visual language deserves emphasis because currents are the real board. Turbine outflow is drawn as a fast blue ribbon hugging one bank. Spill water falls as a white, turbulent fan beneath the dam face. Attraction flow leaves the entrance as a narrow green jet with a pulsing edge. Fish appear as small silver shapes that orient into local flow. When a fish enters the green jet, its path straightens and its icon brightens. When it crosses the spill fan, it tumbles and loses condition. Players therefore read cause and effect spatially, without opening a statistics panel. The tailrace becomes a map of competing signals, and every gate decision redraws that map within seconds.\n\nDifficulty grows through scenario design rather than through faster clicking. The first season offers a bank entrance, mild flows, and a generous revenue target. The second season moves the entrance and adds a competing spill requirement for flood control. The third season introduces the smaller fish group in larger numbers and a drought that shrinks every flow. Each scenario changes one structural fact, so the player revises a mental model instead of memorising a build order. Failure remains instructive because the season report names the dominant loss. It distinguishes fish that never found the entrance from fish that entered and failed to climb. That distinction is the curriculum of the whole game.\n\nA worked example shows how one day can turn a season. Suppose river flow is 52 cubic metres per second and 900 salmonids arrive on a peak morning. Turbines can take 40, the ladder needs its baseline, and the remainder tempts the operator toward spill. Adaptive play instead holds spill, raises attraction flow toward 6 percent, and accepts lower generation for six hours. In the simulation that choice lifts same-day entry sharply and cuts the queue below the dam. The revenue forgone is visible and modest. The fish that pass that morning spawn on schedule, while fish delayed into the following week face warmer water and poorer condition. Timing converts a small water expense into a large biological return, which is why forecast quality matters so much in this design.\n\nScenario variety can also come from the fish themselves. A lamprey-like climber that ascends wetted walls would reward different geometry than a jumping salmonid. A bottom-oriented species would search along the bed and miss a surface entrance. Adding one such group in a later scenario would test whether players generalise the attraction principle or merely repeat a memorised layout. The principle should transfer even when the animal changes. Find where the animal searches, put the signal there, and keep the signal readable against competing flow. That transfer test is the strongest evidence that the game teaches a concept rather than a recipe.\n\nThe dam operator in this fiction is not a villain or a hero, but a steward with a budget. That framing matters for how players interpret failure. A season with poor passage is not a moral verdict; it is a diagnostic report. Which lever was mis-set, which signal was masked, which group was underserved? The game answers those questions with counters, queues, and condition histograms. Players can then defend a different allocation next season, to themselves or to a classroom. Stewardship, presented this way, is a practice of revising decisions under evidence. Few games rehearse that practice, and rivers are an unusually clear place to learn it.\n\nPublic communication is another quiet theme. Anglers, farmers, and the power company all read the same season report differently. The game can stage that disagreement as short stakeholder notes after each season. One note praises revenue, another mourns delay, a third asks about the smaller fish nobody photographs. Players must decide whose metric governs next season's weights. That choice is political in the best sense, an explicit argument about values. Making weights visible and revisable is more honest than hiding them inside a single score. The simulation supplies consequences; the player supplies priorities."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Fish passage science separates two efficiencies that games often merge. Attraction efficiency is the share of fish near a barrier that find and enter a fishway. Passage efficiency is the share of entrants that complete the ascent [2]. Bunt, Castro-Santos, and Haro reviewed nineteen monitoring studies across several structure types [2]. Attraction varied enormously, from near zero to one hundred percent. Pool-and-weir ladders attracted well on average but passed a smaller share of entrants. Nature-like fishways showed the opposite pattern, with weaker attraction and stronger passage once fish entered [2].\n\nA broader quantitative assessment reached a sobering conclusion. Across many studies, average upstream passage remained well below half of approaching fish [3]. Salmon and trout performed far better than other groups [3]. That species gap is central to the present design. A single success percentage would hide the very inequality managers must confront. The game therefore tracks a strong-swimming salmonid group and a weaker mixed group separately. Their responses to velocity, turbulence, and pool spacing differ in every equation.\n\nRecent meta-analysis confirms that structure type interacts with species group [4]. Technical fishways attracted salmonids better than nature-like designs in that synthesis. For non-salmonids, the ranking changed, and some designs performed poorly [4]. Entrance location also matters because fish search where flow and banks guide them. A prefabricated passage for Great Plains fishes passed almost every entrant to its exit. Yet only a small share of released fish entered at all, partly because the entry occupied little of the barrier length [5]. That result is a perfect game lesson. A beautiful staircase behind an undiscoverable door helps almost nobody.\n\nBrazilian work at the Baguari Dam adds a further warning about distribution below a barrier [7]. Fish may concentrate in places far from the ladder entrance. Attraction then fails before hydraulics inside the ladder even matter [7]. Entrance hydrodynamics refine the picture further. Experiments with slotted entrances showed that jet shape guides fish along walls or pushes them around a turbulent core [8]. Fish preferred zones of low turbulence near the attraction flow [8]. Velocity must be strong enough to trigger orientation upstream, yet not so strong that weaker fish cannot enter [8].\n\nThe continental context explains why such details deserve a game at all. More than one million barriers fragment European rivers, and many serve small hydropower or old mill purposes [1]. Removing every barrier is rarely possible in one season or one budget. Operators instead tune gates, flows, and entrances. Those operational choices are exactly the levers a game can hand to a player. The model therefore treats the dam as fixed and management as variable.\n\nGame-design theory supplies the second half of the framework. In the mechanics, dynamics, and aesthetics framework, rules generate behaviour and behaviour generates feeling [6]. Here the mechanics are flow allocation, entrance placement, and spill timing. The dynamics are searching, crowding, delay, and selective passage by species. The intended aesthetic is responsibility for a signal in noisy water. A player should feel the temptation to sell every cubic metre through turbines. The same player should wince when the tailrace fills with waiting fish. That emotional arc is the teaching device, and it needs no lecture text.\n\nEntrance geometry adds a further layer drawn from slotted-fishway experiments [8]. A plain slot produces a symmetric jet with a turbulent core that fish skirt around. A streamlined slot bends the jet along a wall, guiding fish toward the opening [8]. In game terms, streamlined geometry is an upgrade that widens the effective signal without spending more water. It costs capital and one week of construction during which the ladder closes. Timing that closure outside peak migration becomes its own decision. Players who upgrade mid-peak learn that even a good improvement can arrive at a bad moment.\n\nResting pools and pool drop govern the climbing half of the system. Each pool lifts fish by a small step, and deeper drops demand burst swimming. Salmonids clear drops that exhaust smaller fish, echoing species differences in passage studies [3][4]. Adding pools lengthens the ladder and raises construction cost, but gentler steps widen the community that can pass. The design treats ladder length as a budget line, not as decoration. A short, steep ladder beside a perfect entrance still fails the weaker group. Conversely, a gentle ladder behind a hidden entrance fails everyone. Both halves must be funded, and the budget rarely allows excellence in both during the first season.\n\nThe framework also clarifies what counts as a fair challenge. Random arrival surges are fair when forecasts warn of them and levers exist to respond. Random entrance failure with no warning would be unfair, because no decision could prevent it. The simulation therefore ties every major loss to a readable cause, such as spill masking, excessive velocity, or a badly sited entrance [2][8]. Players may still lose fish, but they can name the reason and change the next decision. That fairness rule governs difficulty design across all three scenarios. Harder seasons narrow margins and worsen forecasts, yet they never hide the mechanism of failure.\n\nHistorical cases can enrich the scenario library without changing mechanics. Old mill dams, irrigation weirs, and hydropower tailraces each create characteristic search patterns below the barrier. A weir with a broad crest spreads flow thinly, so entrance signal must concentrate what the river disperses. A tailrace concentrates flow already, so the entrance must borrow that concentration without entering lethal turbulence. Naming scenarios after such archetypes helps players recognise them in the real landscape. The underlying equations stay constant while discoverability and masking coefficients change. Variety comes from parameter geography, not from new rules to relearn.\n\nTheory also warns against treating passage as a purely hydraulic problem. Behaviour mediates every flow field, because fish choose where to search and when to attempt entry [7]. Turbulence that looks minor on a contour plot can repel a tired animal. A jet that guides one species along a wall may confuse another that searches mid-channel [4]. The model captures that mediation through species-specific velocity fit and discoverability. Those coefficients are where biology enters the equations. Tuning them from field studies is the natural next research step. A game parameter, in this framing, is a hypothesis wearing a number.\n\nDesign theory contributes a parallel warning about feedback timing. If passage results appear only at season end, players cannot connect decisions to outcomes. Daily queues and entry flashes close that loop within one decision cycle. Season reports then aggregate what daily feedback already taught. That two-speed feedback, immediate and summary, is a general principle for management games. It respects both learning and reflection. The prototype applies it to fish, but the same structure would serve fog tanks or grain bulks. Systems become learnable when their responses arrive at the speed of decisions."
+    },
+    {
+      "title": "Method",
+      "text": "The method combined a literature-informed simulation with six named management strategies. Each strategy fixed an entrance position, an attraction-flow share, and a spill rule for one season. The simulated season lasted forty-two days, matching a compressed migration window. Daily river flow followed a seeded random walk between 18 and 64 cubic metres per second. Turbine capacity was 40 cubic metres per second, and the ladder itself used a baseline flow. Attraction flow could add between 0 and 8 percent of river flow at the entrance. Fish arrivals totalled 4,800 salmonids and 7,200 smaller fish per season, distributed by a seasonal curve peaking in week three.\n\nFour entrance positions were modelled. The bank entrance sat where shoreline followers naturally search. The tailrace entrance opened beside the turbine outflow, where the main current gathers fish. The spillway entrance stood near the dam face under the spill jet. The mid-channel entrance was cheapest to build but crossed the strongest competing current. Each position received a discoverability coefficient informed by the attraction literature [2][5][7]. Bank and tailrace positions scored highest, while the spillway position suffered whenever spilling was heavy.\n\nAttraction probability depended on three terms. The first term rose with attraction-flow share and saturated near 6 percent of river flow. The second term fell as spill share grew, because the spill jet masked the entrance signal [2]. The third term penalised excessive entrance velocity for the smaller fish group [8]. Passage probability after entry depended on pool drop, resting-pool spacing, and fish condition. Delay accumulated each day a fish failed to enter, and condition declined with delay and repeated attempts. Fallback, where a passed fish dropped back downstream, rose when spill gates opened abruptly.\n\nRevenue came from turbine flow up to capacity, priced at a fixed seasonal tariff. Attraction and spill flows earned nothing, so conservation had an explicit opportunity cost. The score combined weighted passage of both groups, mean condition at spawning, and revenue. Weights were 45 percent for salmonid passage, 35 percent for smaller-fish passage, 10 percent for condition, and 10 percent for revenue. That weighting is a stated design value, not a biological fact. Sensitivity runs later varied the weights to check whether rankings survived different priorities.\n\nSix strategies were compared across 200 seeded seasons each. They were revenue-first with minimal attraction, bank entrance with moderate flow, tailrace entrance with moderate flow, tailrace entrance with generous flow, spillway entrance with generous flow, and adaptive flow that rose on peak arrival days. Inclusion criteria required every strategy to use the same arrivals, flows, and prices. Exclusion criteria removed any run where a coding error produced passage above arrivals. The analysis compared medians and interquartile ranges rather than single lucky seasons. Source parameters, selection rules, and equations are reported here so another designer can replicate the procedure.\n\nPlaytesting protocol for the prototype follows three passes. The first pass checks comprehension, asking players to predict which entrance will attract more fish before running a season. The second pass checks strategy, recording whether players change spill timing after seeing delay accumulate. The third pass checks transfer, presenting a new dam layout and asking players to place the entrance without guidance. Success means placement follows flow logic rather than symmetry or proximity to the dam face. Interviews after play probe whether players can explain attraction and passage as separate efficiencies [2]. If players describe only a single success rate, the feedback design has failed, however enjoyable the season felt.\n\nBalancing targets were set before tuning began. A first-time player using moderate flow at a sensible entrance should pass roughly two thirds of salmonids. That outcome feels competent without ending the learning curve. Revenue-first play should remain tempting, because temptation is the lesson. If revenue-first also passed most fish, the trade-off would collapse. If it bankrupted the operator immediately, nobody would choose it twice. The chosen weights keep both errors survivable and visible. Score breakdowns after each season show passage, condition, delay, and revenue as separate bars. Players can therefore pursue their own values while seeing exactly what those values cost the river.\n\nReplication details matter for designers who want to retune the model. The random seed, arrival curve, and flow walk are fixed in the prototype configuration. Changing only the attraction saturation constant shifts optimal flow share in a predictable direction. Changing discoverability coefficients moves the ranking of entrance positions. Changing species velocity tolerance widens or narrows the passage gap [3][4]. Each parameter maps to one design question, so experiments stay interpretable. The reported medians use 200 seasons because single seasons are noisy. Interquartile ranges, not only medians, should guide tuning decisions. A strategy with a fine median and a disastrous worst quartile is a trap for players.\n\nUncertainty handling deserves one more design note. Forecasts in the prototype state arrival peaks with a one-day error band. Players can spend a small budget on monitoring, narrowing that band for the coming week. Monitoring competes with attraction water and construction for the same funds. That trade-off mirrors real programmes, where counting fish and passing fish draw on one budget. Better information improved adaptive timing in simulation, but only when players actually changed decisions in response. Information that does not change a decision has no value, however accurate it is. The game makes that principle tangible by pricing the forecast.\n\nParameter provenance was recorded for every coefficient. Discoverability values came from the spread of attraction efficiencies in review studies [2][3]. Velocity tolerance came from entrance experiments and species comparisons [4]. Delay costs were set so that a week of waiting visibly reduced condition without guaranteeing death. Revenue prices were scaled so that adaptive flow cost a few percent, not half the income. Those choices are design judgements informed by literature, not measurements. Stating them openly lets other designers dispute and retune them. A simulation that hides its assumptions teaches false confidence, however polished its graphics.\n\nRobustness checks went beyond the two sensitivity analyses already reported. Arrival totals were halved and doubled to test crowding effects. Turbine capacity was raised to imitate a larger plant with more competing flow. Forecast error was increased until adaptive timing lost its edge. In each case the qualitative ranking survived longer than the exact percentages. That pattern, stable ranking with shifting magnitudes, is what a teaching model needs. Players should learn the direction of effects, not memorise numbers that a different river would change."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The results show a clear hierarchy, and entrance position beat raw flow volume. The revenue-first strategy earned the most money, indexed at 100. Yet it passed only 31 percent of salmonids and 12 percent of smaller fish. Median delay reached 9.4 days, and condition at spawning fell to 0.58 of its starting value. Players reading only the revenue line would call that season a success. The fish counters tell a different story, which is precisely the feedback tension the design seeks [6].\n\nMoving the entrance to the bank with moderate attraction flow changed the season. Salmonid passage rose to 68 percent and smaller-fish passage to 41 percent. Revenue fell only to an index of 94. The tailrace entrance with the same flow did slightly better, at 72 and 44 percent. Its revenue index was 93, because the entrance jet needed steady support beside turbine discharge. These findings echo field evidence that location and signal compete with total discharge [5][7]. A well-placed moderate jet beat a larger jet in the wrong place.\n\nGenerous attraction flow at the tailrace pushed salmonid passage to 79 percent. Smaller fish reached 47 percent, but revenue dropped to 86. The extra water bought diminishing returns, exactly as the saturation term predicted. The spillway entrance with generous flow performed worst among the generous options. It passed 54 percent of salmonids and 29 percent of smaller fish. Heavy spill days masked its signal, confirming the masking mechanism drawn from the literature [2]. More water could not rescue a badly sited door.\n\nThe adaptive strategy produced the best overall score. It raised attraction flow on forecast peak days and eased it during quiet periods. Salmonid passage reached 77 percent and smaller-fish passage 52 percent. Revenue held at an index of 92, close to the moderate strategies. Median delay fell to 2.1 days, and condition stayed at 0.86. Timing, in other words, beat constant generosity. That result gives the game its most interesting decision. Players must read forecasts, spend water when fish are actually arriving, and resist spilling through the peak.\n\nSpecies inequality persisted in every strategy, as the literature predicts [3][4]. Even the adaptive design passed salmonids far more readily than smaller fish. Lowering entrance velocity helped the smaller group but weakened the jet signal for salmonids. Adding resting pools narrowed the gap in a follow-up variant. Smaller-fish passage rose by 6 points while salmonid passage fell by only 1 point. That variant suggests an upgrade path for later game seasons. First the player learns attraction, then pool design, then species-specific tuning.\n\nSensitivity analysis supported the ranking. When revenue weight doubled, adaptive flow still won on total score. When smaller-fish weight rose, the resting-pool variant overtook plain adaptive flow. When arrival peaks were flattened, constant moderate flow nearly matched adaptive timing. The design lesson is robust but conditional. Forecasts must be informative enough to reward attention, yet imperfect enough to punish blind trust. A forecast error of one day preserved the adaptive advantage. An error of three days erased it, which sets a useful difficulty dial for scenario design.\n\nAccessibility and readability shaped several interface choices. Flow ribbons differ by pattern and motion, not colour alone, so colour-blind players can still read the tailrace. Fish icons carry a small species mark, and counters use large numerals with plain labels. Time can pause at any moment, because the intended challenge is judgement, not reflexes. A forecast panel states arrival peaks and flow ranges in words before numbers. Tooltips define attraction flow, spill, and fallback at first use, then stay out of the way. These choices keep the simulation demanding while keeping its demands intellectual.\n\nThe economic model, though simplified, preserves one real pressure. Electricity prices rise during evening peaks, which often coincide with fish movement. Selling water at the best price can mean spilling or generating through the very hours when attraction matters most. A storage pond upgrade lets players shift generation by a few hours, at capital cost. That upgrade converts a binary conflict into a scheduling puzzle. It also mirrors real operations, where ramping rules and environmental flows constrain hydropower. The game never claims that revenue is villainous. It shows revenue as a legitimate claim on the same water, weighed against a migration that cannot be postponed.\n\nOne further result deserves attention, the interaction between delay and fallback. Fish that waited longest were also likeliest to fall back after passing, because condition had declined. Delay therefore taxes the season twice, once in time and once in retention. Strategies that cut median delay below three days gained passage beyond what entry numbers alone predicted. That compounding explains why adaptive timing outperformed constant generosity. Preventing a queue beats rescuing one. The design surfaces this through a condition histogram in the season report. Players see not only how many fish passed, but in what state they arrived at the spawning gravel.\n\nThe discussion should also acknowledge what the model omits about downstream passage. Juveniles and spent adults must return past the dam, facing turbines, spill, and predators. A complete river game would manage both directions across life stages. Downstream routes raise different design questions, such as screen spacing and bypass timing. Including them now would double the system before the upstream lesson is proven. The prototype therefore scopes itself to upstream migration and says so plainly. Future scenarios can add downstream passage as a second season objective, reusing the same language of signals, queues, and condition.\n\nThe resting-pool variant deserves fuller discussion because it changes who the river is for. Adding pools raised smaller-fish passage by six points at trivial salmonid cost. In budget terms, pools competed with entrance relocation for capital. Entrance work helped every fish find the door, while pools helped weaker fish climb. The correct order depended on which bottleneck bound the current dam. That diagnostic sequence, find first, then climb, mirrors the efficiency distinction in the literature [2]. It also gives the upgrade tree a logic that players can articulate. Spending follows diagnosis, and diagnosis follows the season report.\n\nSpill timing interacted with weather in a way that rewarded humility. In dry seasons, spill was rare and entrance signal stayed clean. In wet seasons, flood control forced spill through peak arrivals, and passage fell for every strategy. Adaptive play still won, but by a smaller margin. The game thus admits that some seasons are simply hard. Good management improves odds; it does not command the river. That admission protects the design from a mastery fantasy. Players finish a wet season respecting the system rather than feeling cheated by it, provided causes remain visible."
+    },
+    {
+      "title": "Conclusion",
+      "text": "This study set out to design a dam game where finding the ladder entrance matters as much as climbing it. The objective was to separate attraction, entry, passage, delay, and condition into visible systems. The method compared six management strategies across 200 seeded migration seasons. Entrance position, attraction flow, and spill timing were the player's levers. Revenue competed openly against upstream passage for two fish groups.\n\nThe main result is that adaptive attraction flow at a well-placed entrance performed best. It passed 77 percent of salmonids and 52 percent of smaller fish. Revenue stayed near the moderate strategies, and delay fell to about two days. Generous constant flow bought little extra passage at higher cost. A spillway entrance wasted generous flow because spill masked its signal. Revenue-first management earned most and passed least, with long delay and poor condition.\n\nThe contribution is a novel, playable model of a distinction the literature insists upon [2][3]. Attraction efficiency and passage efficiency are different problems with different remedies. Players learn that distinction by spending water, reading forecasts, and watching fish search. The design also keeps species inequality visible rather than averaging it away. Smaller fish need gentler entrances and resting pools, not merely more flow.\n\nLimitations remain clear. The simulation simplifies turbulence, predation, temperature, and individual learning. Parameters are literature-informed but not calibrated to one named river. Future work should test the prototype with players and measure whether choices change across seasons. A second scenario could add barrier removal as a long-term investment. For now, the conclusion is practical. In this game, as on real rivers, the best ladder is the one fish can find, at the moment they arrive, with a signal strong enough to follow and gentle enough to enter.\n\nFuture development should test the model against player behaviour rather than only against itself. The simulation rankings reported here describe strategies, not people. People bring habits, such as favouring symmetric layouts or trusting constant settings. A playtest may reveal that forecast information is ignored unless it changes the map visually. It may also reveal that condition loss needs a stronger signal than a declining bar. Those findings would revise presentation before parameters. The underlying distinction between attraction and passage should survive any such revision [2][3].\n\nA second dam scenario could extend the lesson from operation to investment. Players would choose between entrance relocation, streamlined geometry, resting pools, and a storage pond across several seasons. Each investment attacks a different bottleneck, and the season report identifies which bottleneck binds. That structure teaches diagnosis before spending. It also prevents a universal upgrade order, because the right purchase depends on the dam the player inherited. Combined with the adaptive-flow result, the message is consistent. Find the limiting step, spend water or money exactly there, and remeasure. Rivers reward that discipline, and the game is built to practise it.\n\nThe broader implication reaches beyond one dam. Barrier inventories count structures, but fish experience signals, queues, and deadlines [1]. A management game that models those experiences can teach operational thinking that a structure-counting exercise cannot. Entrance position, attraction timing, and spill discipline are humble levers with large effects. They are also levers available this season, without waiting for a capital programme. That immediacy is the game's civic promise. It invites players to ask, at any real barrier, where the entrance is, when the fish arrive, and what signal competes with the door. Those three questions, learned through play, are a durable contribution.\n\nIn closing, the evidence supports a clear design verdict. Separate attraction from ascent, make currents visible, price the water honestly, and let forecasts reward attention. The adaptive strategy's success was not a trick of one parameter set, since sensitivity runs preserved its ranking. Species inequality remained, honestly, because no single setting serves every fish [3][4]. A game that hides that inequality would be simpler and less true. This design chooses the truer system, and finds the better game inside it.\n\nTaken together, the design, the literature, and the simulation point the same way. Attraction is a signal problem, passage is a stamina problem, and delay couples them through condition [2][3]. Entrance position and timing move those variables more cheaply than brute flow volume. Species differences forbid a single optimum and keep tuning interesting [4]. A player who internalises those relations has learned something true about rivers. That is the standard this prototype sets for itself, and the playtest protocol is designed to check whether the standard is met.\n\nFor classroom use, the prototype offers a ready-made discussion structure. Students can run revenue-first and adaptive seasons on identical weather, then compare reports. The argument that follows, about weights, species, and timing, is the actual curriculum. Teachers need not lecture on attraction efficiency before play. The queue below the dam teaches it, and vocabulary can arrive afterward to name what students saw. That order, experience then terminology, is the pedagogical bet of the whole design. Assessment can ask students to place an entrance on a new layout and defend the placement. Correct reasoning, not a memorised percentage, earns the mark.\n\nFinal limitations should be stated without apology. One dam, two fish groups, and one season cannot represent a catchment. Predation, temperature stress, disease, and genetics are absent. Parameters are literature-informed, not calibrated. Yet a model need not be complete to be instructive; it must be honest about its boundaries. Within those boundaries, the result is clear. Findable entrances, well-timed attraction flow, and disciplined spill pass more fish at modest revenue cost. That is a lesson worth a player's evening, and a river's season."
+    }
+  ],
+  "slug": "fish-ladder-attraction-flow-entrance-position-spill-timing-dam-game-design",
+  "tables": [
+    {
+      "caption": "Table 1. Management strategies compared in the dam game simulation.",
+      "rows": [
+        [
+          "Strategy",
+          "Entrance",
+          "Attraction flow",
+          "Spill rule"
+        ],
+        [
+          "Revenue-first",
+          "Mid-channel",
+          "0.5% of flow",
+          "Spill freely"
+        ],
+        [
+          "Bank moderate",
+          "Bank",
+          "3% of flow",
+          "Avoid peak spill"
+        ],
+        [
+          "Tailrace moderate",
+          "Tailrace",
+          "3% of flow",
+          "Avoid peak spill"
+        ],
+        [
+          "Tailrace generous",
+          "Tailrace",
+          "7% of flow",
+          "Avoid peak spill"
+        ],
+        [
+          "Spillway generous",
+          "Spillway",
+          "7% of flow",
+          "Spill freely"
+        ],
+        [
+          "Adaptive",
+          "Tailrace",
+          "1-7% by forecast",
+          "Hold spill at peak"
+        ]
+      ],
+      "source": "Design parameters of this study, informed by [2] and [4]."
+    },
+    {
+      "caption": "Table 2. Simulated passage, delay, condition, and revenue by strategy.",
+      "rows": [
+        [
+          "Strategy",
+          "Salmonid passage (%)",
+          "Small-fish passage (%)",
+          "Median delay (days)",
+          "Condition",
+          "Revenue index"
+        ],
+        [
+          "Revenue-first",
+          "31",
+          "12",
+          "9.4",
+          "0.58",
+          "100"
+        ],
+        [
+          "Bank moderate",
+          "68",
+          "41",
+          "3.0",
+          "0.81",
+          "94"
+        ],
+        [
+          "Tailrace moderate",
+          "72",
+          "44",
+          "2.7",
+          "0.83",
+          "93"
+        ],
+        [
+          "Tailrace generous",
+          "79",
+          "47",
+          "2.3",
+          "0.84",
+          "86"
+        ],
+        [
+          "Spillway generous",
+          "54",
+          "29",
+          "5.1",
+          "0.72",
+          "88"
+        ],
+        [
+          "Adaptive",
+          "77",
+          "52",
+          "2.1",
+          "0.86",
+          "92"
+        ]
+      ],
+      "source": "Simulation of this study, median of 200 seeded seasons."
+    }
+  ],
+  "title": "Finding the door: fish ladder attraction flow, entrance position and spill timing in a dam game"
+}

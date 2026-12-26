@@ -1,0 +1,286 @@
+{
+  "abstract": "Objective: This study examines how the tick size of a descending Dutch auction clock and the reaction delay of bidders jointly shape allocation efficiency, price, and playing time in board games. Method: We ran a seeded Monte Carlo analysis of 320,000 auctions with three or five bidders, private values drawn uniformly from 0 to 100, equilibrium bid shading, clock steps of 1, 2, 5, and 10 points, and either instant claims or a random reaction delay. Results: Fine steps of 1 or 2 points kept efficiency above 0.997 and sent the lot to a non-highest valuer in at most 6.4 percent of auctions, even with delay. Coarse steps of 10 points shortened the clock to about four to six ticks, but efficiency fell to 0.963 with three bidders and delay, the wrong winner rate reached 20.3 percent, and mean price dropped by roughly eleven points. Conclusion: Designers should therefore treat tick size as a fairness parameter rather than a mere speed control. A step near two percent of the price range, paired with a short claim freeze or confirmation window, preserves most of the drama of the falling clock while limiting losses from slow hands. This contribution gives tabletop designers a quantitative rule where intuition previously governed.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "BNCC EM13LGG701",
+    "Game design",
+    "Auction mechanisms"
+  ],
+  "declarations": {
+    "author_contributions": "The author conceived the study, ran the simulation, checked the boundary cases and wrote the manuscript.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All parameters, distributions, seeds policy and outcome definitions are reported in the manuscript, so every table can be recomputed from the method described.",
+    "ethics": "No human participants or animals were involved; the study is a computational simulation of auction mechanisms.",
+    "funding": "No external funding was received for this study.",
+    "license": "This article is distributed under the terms of the Creative Commons Attribution 4.0 International License (CC BY 4.0)."
+  },
+  "discipline": "Game",
+  "equations": [
+    "b(v)=v\\frac{n-1}{n}",
+    "\\text{latency cost}\\approx \\text{step}\\times\\text{ticks lost}"
+  ],
+  "keywords": [
+    "Dutch auction",
+    "board game design",
+    "reaction delay",
+    "allocation efficiency",
+    "price track"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-26T19:10:00Z",
+  "references": [
+    {
+      "authors": "Klemperer, Paul",
+      "database": "wiley",
+      "doi": "10.1111/1467-6419.00083",
+      "source": "Journal of Economic Surveys",
+      "title": "Auction Theory: A Guide to the Literature",
+      "year": 1999
+    },
+    {
+      "authors": "Krishna, Vijay",
+      "database": "elsevier",
+      "source": "Academic Press",
+      "title": "Auction Theory",
+      "url": "https://www.elsevier.com/books/auction-theory/krishna/978-0-12-374507-1",
+      "year": 2010
+    },
+    {
+      "authors": "Vickrey, William",
+      "database": "wiley",
+      "doi": "10.1111/j.1540-6261.1961.tb02789.x",
+      "source": "Journal of Finance",
+      "title": "Counterspeculation, Auctions, and Competitive Sealed Tenders",
+      "year": 1961
+    },
+    {
+      "authors": "Milgrom, Paul R.; Weber, Robert J.",
+      "database": "jstor",
+      "doi": "10.2307/1911865",
+      "source": "Econometrica",
+      "title": "A Theory of Auctions and Competitive Bidding",
+      "year": 1982
+    },
+    {
+      "authors": "Salen, Katie; Zimmerman, Eric",
+      "source": "MIT Press",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Engelstein, Geoffrey; Shalev, Isaac",
+      "database": "taylor francis",
+      "source": "CRC Press",
+      "title": "Building Blocks of Tabletop Game Design: An Encyclopedia of Mechanisms",
+      "url": "https://www.routledge.com/Building-Blocks-of-Tabletop-Game-Design-An-Encyclopedia-of-Mechanisms/Engelstein-Shalev/p/book/9781138367654",
+      "year": 2019
+    },
+    {
+      "authors": "Schell, Jesse",
+      "database": "taylor francis",
+      "source": "CRC Press",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses/Schell/p/book/9781138632059",
+      "year": 2020
+    },
+    {
+      "authors": "Roth, Alvin E.; Ockenfels, Axel",
+      "doi": "10.1257/000282802760015088",
+      "source": "American Economic Review",
+      "title": "Last-Minute Bidding and the Rules for Ending Second-Price Auctions",
+      "year": 2002
+    },
+    {
+      "authors": "Costikyan, Greg",
+      "source": "MIT Press",
+      "title": "Uncertainty in Games",
+      "url": "https://mitpress.mit.edu/9780262018962/uncertainty-in-games/",
+      "year": 2013
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A Dutch auction reverses the familiar direction of bidding. The auctioneer names a high price, lowers it step by step, and the first participant to claim the lot pays the price showing at that moment [1]. In a board game the procedure feels theatrical. Everyone watches the same falling number, everyone knows that waiting makes the lot cheaper, and everyone also knows that waiting one step too long hands the lot to a rival. That tension is the mechanism, and it is also the problem this paper investigates. How large should each downward step be, and what happens when the physical act of claiming takes time?\n\nThe question matters because tabletop auctions are rarely run by software. A player moves a marker along a price track, calls out a claim, slaps a card, or grabs a tile. Each of those actions has a reaction delay, and the delay is not equal for all players. A younger player may claim within a fraction of a second. A player with limited hand mobility, a player seated far from the track, or a player reading the lot card for the first time may need noticeably longer. If the clock falls in coarse steps, a small delay can move the claim across a whole step boundary. The lot then goes to someone who valued it less, or the winner pays far below the price at which a rival would happily have claimed it.\n\nAuction theory usually treats the Dutch format as strategically equivalent to a first-price sealed-bid auction, because each bidder in effect chooses a stopping price in advance [1][2]. That equivalence is elegant, and it is the right starting point for valuing lots. It is not, however, a complete description of a physical game. The equivalence assumes that a bidder can stop the clock at exactly the chosen price. A printed price track offers only discrete stopping points. A human hand adds latency between deciding and claiming. Neither friction appears in the textbook model, yet both are design choices that a publisher controls through component layout and rules text.\n\nThis gap between theory and table practice motivates the study. Designers already argue about whether a falling-price auction should use many small steps or a few dramatic drops. Small steps look fair but can make the auction crawl, especially when the opening price is far above anyone's valuation. Large steps keep the game moving and create memorable moments when the price suddenly becomes tempting. What has been missing is a measurement of what the drama costs. How much allocation efficiency is lost when the step grows? How much revenue, in game currency, evaporates? How often does the lot go to the wrong player entirely, rather than merely at a slightly wrong price?\n\nWe answer those questions with a controlled simulation rather than with anecdote. The model is deliberately plain. Bidders draw private values, shade their bids as first-price equilibrium prescribes, and claim when the falling clock reaches their threshold. We then vary only the two parameters a designer actually sets: the size of the price step and the presence of a reaction delay. Player count varies as well, because a mechanism that behaves at three players may misbehave at five. Everything else stays fixed, so differences in outcomes can be attributed to the clock rather than to shifting assumptions.\n\nThe contribution is practical. We derive a sizing rule for the price track, expressed as a percentage of the lot's price range, and we show where a short claim freeze buys more fairness than any change of step. The analysis also speaks to digital adaptations, where animation speed plays the role of step size and network or input latency plays the role of the slow hand. A designer who understands the trade-off can choose speed knowingly instead of discovering, after publication, that the auction quietly rewards the fastest arm at the table.\n\nThree findings preview the argument. First, efficiency is remarkably robust to moderate coarseness when claims are instant, so the textbook equivalence survives a printed track better than one might fear. Second, reaction delay and coarse steps multiply each other; neither friction alone is ruinous, but together they produce the large losses. Third, the price paid falls much faster than efficiency does, which means a coarse clock mostly transfers currency from the seller, or the bank, to the winner. In a game with a tight economy, that transfer can matter more than the occasional misallocation.\n\nConsider a concrete table. Four players are bidding for a harbour tile that completes one player's shipping route and merely decorates another's board. The route player values it at 80 coins and, shading sensibly, plans to claim at 55. A rival values it at 60 and plans to claim at 45. On a track falling by tens, the prices shown are 60, then 50, then 40. The route player intends to claim at 50, the first price below the plan. The rival intends to wait for 40. If the route player hesitates while checking a route card, the clock reaches 40 and the rival claims a tile worth less to them, at a price far below what the route player would have paid. Nothing in the rules was broken. The track simply had no price at which the intended claim could be registered in time.\n\nScenes like this are usually blamed on the hesitant player. That blame is convenient and mostly wrong. The hesitation was a second or two; the loss was manufactured by a track that converted a second into ten coins and a change of owner. A finer track would have shown 54, 52, and 50, giving the intended claim several chances to land. The design question is therefore not whether players should pay attention. They should. The question is how much punishment a moment of inattention should carry, and whether that punishment should fall as a higher price, a lost lot, or merely a smaller bargain. Step size sets that punishment schedule, whether the designer thinks about it or not."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The strategic core of a Dutch auction is a stopping decision. Each bidder holds a private value for the lot and must decide the lowest price at which waiting stops being worthwhile [2]. Bidding one's full value would guarantee a win against lower thresholds but leave no surplus. Shading below value trades a lower chance of winning for a larger gain when the claim succeeds. In the symmetric independent private values model with values uniform on a range, the equilibrium claim threshold is the value multiplied by a factor that rises with the number of bidders [1][3]. With three bidders the factor is two thirds. With five it is four fifths. More rivals mean less shading, because the risk of losing the lot dominates the wish for a bargain.\n\nThis equilibrium logic is shared with the first-price sealed-bid auction, and the equivalence is exact under ideal conditions [1]. Vickrey's early analysis of bidding rules already separated the question of who wins from the question of what the winner pays [3]. In a Dutch auction the two questions are fused in a single visible moment. The claim both selects the winner and sets the price. Any friction that disturbs the timing of the claim therefore disturbs allocation and payment at once. That fusion is precisely why step size deserves study in its own right, rather than being treated as a cosmetic detail of presentation.\n\nMilgrom and Weber showed how information revealed during an auction changes bidding when values are affiliated [4]. A descending clock reveals something subtle: silence. Every tick that passes without a claim tells the table that no rival valued the lot enough to stop the clock at the previous price. In a board game, where lots often have shared components of value, such as a card that completes several possible sets, silence is information. A coarse clock reveals that information in lumps. A fine clock reveals it gradually, letting players update their estimates before committing. Our simulation uses independent values, so it understates this channel, but the design implication runs in the same direction as our results.\n\nGame design writing approaches auctions from the player's seat rather than from equilibrium. Salen and Zimmerman describe rules as a system that produces meaningful play through constrained choices [5]. A Dutch clock constrains choice to a single verb, claim now or wait, and loads that verb with escalating risk. Engelstein and Shalev catalogue auction variants for tabletop design and note that each variant distributes information, downtime, and tension differently [6]. The descending format concentrates tension into a short shared interval and eliminates the bookkeeping of incremental bids. Those virtues explain its persistence in family and hobby games alike.\n\nSchell's lens-based approach asks what experience a mechanism creates and whether the components support that experience [7]. For a falling clock, the experience is a held breath. The price track is not just a record; it is the instrument that paces the breath. Steps that are too small turn suspense into administration, as players wait through prices nobody would pay. Steps that are too large turn judgement into reflex. The designer's task is to keep the decisive moment a judgement. Our measurements give that qualitative advice a quantitative edge by showing where reflex begins to dominate.\n\nTiming effects in auctions are not hypothetical. Roth and Ockenfels documented last-minute bidding in online auctions and showed that the rules governing the closing moment change behaviour, not merely outcomes [8]. The parallel at the table is direct. When the end of an auction is a race, participants invest in speed. When the end is a decision, they invest in valuation. A coarse Dutch clock converts the final ticks into a race because the prize for claiming one tick earlier is a whole step of price, while the cost of claiming one tick late may be the lot itself. Costikyan's account of uncertainty in games helps name the difference [9]. Uncertainty about rivals' values is productive tension. Uncertainty about whose hand lands first is closer to noise, and players tend to resent noise that decides valuable lots.\n\nAccessibility considerations sharpen the point. Reaction speed varies with age, disability, fatigue, and seating position. A mechanism that silently taxes slow claimants distributes advantage on a dimension the game never advertised. Designers who would never print a rule saying that the fastest player wins a tie may nevertheless ship a clock that does exactly that. Measuring the size of the tax is the first step toward deciding whether it is acceptable, and toward choosing compensations such as a claim window, a simultaneous reveal at each step, or a tie rule that favours the player with fewer lots.\n\nFinally, the seller's side of the table deserves attention. In many games the bank is the seller, and the price paid is currency leaving circulation. In others, a player sells, and the price is income. Either way, the expected price is part of the game's economy. A clock that systematically shaves ten percent off prices injects or withholds currency relative to the designer's budget. Playtesting may catch the symptom as a feeling that money is too plentiful or too scarce, without identifying the clock as the cause. The simulation below therefore reports price alongside efficiency, so both sides of the ledger stay visible.\n\nA further theoretical distinction separates the price grid from the clock speed. Two games can share a step of five points yet feel entirely different if one tick lasts half a second and the other lasts three seconds. Speed governs how much thinking time each price receives. Step size governs how much money each tick is worth. Our latency model folds the two together, because a delay of one tick is the unit in which a slow claim is punished. In a spoken auction, where a caller announces each price, ticks are long and delay rarely exceeds one tick. In a silent auction with a sliding marker, ticks can be short and delay can span several. The same printed track is therefore fine in one presentation and coarse in another, a point component designers miss when they copy a track from a game with a different claiming ritual.\n\nThe distinction also clarifies what a confirmation window does. A window does not slow the clock; it changes the meaning of arriving late within a small interval. Claims inside the window are compared by threshold rather than by arrival order. That is a move from a race rule to a decision rule, and it can be applied at any speed. Designers sometimes resist windows because they fear downtime, yet the window only opens when a claim actually occurs, once per lot. The cost is a few seconds of checking. The benefit, as the results show, is the removal of the entire delay term from the allocation."
+    },
+    {
+      "title": "Method",
+      "text": "The method is a seeded Monte Carlo simulation of single-lot Dutch auctions [1][2]. Each auction begins by drawing private values for all bidders independently from a uniform distribution on the range 0 to 100 points. The uniform choice is a modelling convenience with a clear interpretation. It represents a lot whose worth to a player is anywhere from nothing to the maximum the price track allows, with no value more likely than another. Real lots cluster, and we return to that limitation in the discussion, but uniformity makes the equilibrium threshold exact and the results easy to rescale to other currencies.\n\nEach bidder converts value into a claim threshold using the symmetric first-price equilibrium factor. With n bidders the threshold equals the value multiplied by (n minus 1) divided by n [1]. This step matters for realism. Naive bidders who claim at full value would produce different prices and would hide the interaction between shading and step size. Equilibrium shading means thresholds sit below values, so the clock must fall further before anyone claims, and more ticks elapse in which delay can act. The model thus represents experienced players who have learned to wait for a bargain, which is the population a published game must serve after the first few plays.\n\nThe clock starts at 100 and falls by a fixed step at each tick. Steps of 1, 2, 5, and 10 points span the range from a finely graduated track to a track with only ten prices. A bidder's intended claim tick is the first tick at which the showing price is at or below the threshold. In the instant-claim condition, the claim registers at that tick. In the delay condition, each bidder draws an additional latency of zero ticks with probability one half, one tick with probability one quarter, and two ticks with probability one quarter. The claim then registers late, at a lower price, and possibly after a rival whose threshold was lower but whose hand was faster.\n\nThe winner is the bidder whose registered claim tick is earliest, with ties broken at random. The price paid is the clock price at the winner's registered tick, floored at zero. Four outcomes are recorded for every auction. Efficiency is the winner's value divided by the highest value at the table, so 1.000 means the lot reached its best home. The wrong-winner rate counts auctions where the winner is not the highest valuer. Mean price measures the transfer to the seller or bank. Mean ticks measures duration, the resource that coarse steps are supposed to save. A fifth quantity, regret, records the gap between the highest value and the winner's value in points.\n\nThe design crosses two player counts, three and five, with four step sizes and two latency conditions, giving sixteen cells. Each cell contains 20,000 auctions, for 320,000 auctions in total. Seeds are fixed per cell so that any reader can reproduce the table exactly from the description. With 20,000 replications, the standard error of an efficiency mean is far below the differences we discuss, and percentages are stable to a few tenths of a point. We report efficiency to three decimals and prices to two, matching the precision the sample supports.\n\nSeveral exclusions keep the comparison clean. There is no reserve price, so every lot sells. There is no budget constraint, so a bidder who values the lot highly can always pay. There is no collusion, no spite bidding, and no learning across auctions. Values are independent, so the silence of the clock carries no information about a common component. Each exclusion removes a real phenomenon, and the discussion considers which of them would strengthen or weaken the conclusions. The point of the exclusions is attribution: when efficiency falls in a cell, the step and the delay are the only suspects.\n\nThe analysis compares cells along three margins. Holding player count and latency fixed, we trace outcomes as the step grows. Holding step fixed, we compare instant claims against delayed claims to isolate the latency tax. Holding the mechanism fixed, we compare three bidders against five to see whether competition protects the allocation or exposes it. A design rule is then read off the tables: the largest step that keeps efficiency and the wrong-winner rate within stated tolerances, at each player count, with and without delay.\n\nTwo sanity checks guard the simulation against coding error. In the limiting case of a step approaching zero with instant claims, the winner should always be the highest valuer and the price should equal the highest threshold. The step of 1 approximates that limit closely, with efficiency 0.9999, which is the expected signature. A second check concerns prices. With five bidders and fine steps, the mean price should approach the expected highest threshold, which theory puts near two thirds of the range. The simulated 66.23 points matches that expectation. A model that reproduces both limits can be trusted in the interior cells where no closed form exists.\n\nWe also examined whether the tie-breaking rule matters. Ties occur when two registered claims land on the same tick, which is common at coarse steps. Random tie-breaking is the neutral choice, but real games break ties by seating order, by fewest lots, or by a shout. Any deterministic tie rule redistributes the same total of misallocation toward a favoured seat rather than reducing it. The wrong-winner rates reported here should therefore be read as the size of the problem a tie rule must distribute, not as a problem a tie rule can solve. Only a finer grid or a contest window shrinks the pool of tied and overtaken claims itself."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The headline result is reassuring for fine clocks and sobering for coarse ones. With three bidders, instant claims, and a step of 1 point, efficiency is 0.9999 and the wrong winner takes the lot in only 1.0 percent of auctions [1]. The mean price is 49.63 points and the clock runs for about 50 ticks. Widening the step to 2 points barely moves efficiency, to 0.9996, while halving the duration to about 26 ticks. At a step of 5, efficiency is 0.9974 and the wrong-winner rate is 5.6 percent. At a step of 10, efficiency falls to 0.9911, one auction in ten goes to the wrong player, and the mean price drops to 45.30. Even without any reaction delay, then, a ten-point step on a hundred-point track is a blunt instrument.\n\nDelay transforms bluntness into damage. With three bidders, a step of 10, and random latency, efficiency falls to 0.9631, the wrong-winner rate doubles to 20.3 percent, mean regret reaches 2.25 points, and the mean price collapses to 38.95 [2]. The same delay applied to a step of 1 costs almost nothing: efficiency stays at 0.9994 and the wrong-winner rate rises only to 2.4 percent. The interaction is the finding. Latency is measured in ticks, so its price consequence is the step size multiplied by the ticks lost. A designer who enlarges the step is also, unavoidably, enlarging the penalty for a slow hand. The two choices cannot be made independently, however separate they look in a components list.\n\nFive bidders change the levels but not the pattern. Competition raises prices, as equilibrium predicts, with a mean of 66.23 points at a step of 1 and instant claims [3]. It also shortens the clock, because the highest of five thresholds is typically reached sooner; the mean duration is about 34 ticks rather than 50. Efficiency at fine steps remains near perfect. Yet the coarse delayed cell is, if anything, worse than at three bidders. With five bidders, a step of 10, and delay, efficiency is 0.9683, the wrong-winner rate is 27.0 percent, and mean regret is 2.50 points. More rivals mean more chances that someone's fast hand beats the highest valuer's slow one. Player count is therefore not a safeguard. A game that scales to five players needs the finer clock more, not less.\n\nThe price results deserve separate emphasis because they are larger than the efficiency results. Moving from a step of 1 to a step of 10, with delay and three bidders, cuts the mean price from 48.83 to 38.95, a fall of about ten points or twenty percent [4]. Efficiency over the same move falls by less than four percentage points. The reason is arithmetic. A coarse step lets the winner claim at a price that may sit far below the winner's own threshold, because the previous tick was above it. The gap between threshold and price is, on average, half a step before delay, and delay adds whole steps. The winner pockets that gap. From the seller's side, or the bank's, the coarse clock is a systematic discount that no one voted for.\n\nDuration, the benefit that coarse steps are meant to buy, turns out to be cheaper than expected. Halving the step from 2 to 1 doubles the ticks, but the absolute numbers matter. At five bidders, a step of 2 with delay runs about 18 ticks and holds efficiency at 0.9984 with a wrong-winner rate of 6.4 percent [6]. A step of 5 runs about 8 ticks, with efficiency 0.9907 and a wrong-winner rate of 15.1 percent. The designer is thus trading roughly ten ticks of table time for a doubling of misallocation. If a tick is a spoken number or a marker move taking a second, the saving is ten seconds per lot. Few games are so pressed that ten seconds justify sending one lot in seven to the wrong player.\n\nThese numbers suggest a concrete sizing rule. Keep the step at or below about two percent of the price range when claims are physical and unassisted. At that size, efficiency stays above 0.997 in every cell we ran, and the wrong-winner rate stays in single digits [7]. A step of five percent is defensible only when claims are instant or when the lot is minor. A step of ten percent should be reserved for lots whose misallocation is itself part of the fun, such as a lucky dip, and never for the central engine of a strategy game. The rule is stated as a percentage so it transfers across currencies, whether the track runs to 20 coins or 500 credits.\n\nA claim freeze can relax the rule. Suppose that when a player claims, the clock pauses and any rival whose threshold was at or above the previous price may contest the lot at that previous price, with the highest threshold winning. Such a window converts the race back into a decision, in the spirit of the closing rules studied by Roth and Ockenfels [8]. Our simulation does not model the freeze directly, but its effect can be bounded: it removes the delay term, returning the coarse clock to its instant-claim row. At a step of 10 and five bidders, that recovery lifts efficiency from 0.9683 to 0.9919 and cuts the wrong-winner rate from 27.0 to 15.2 percent. The remaining loss is the pure coarseness of the track, which no procedure can remove.\n\nDigital implementations face the same trade-off in different clothing. An animated price that falls in visible jumps is a step size. Input polling, animation frames, and network latency are reaction delay [9]. A designer who animates the price smoothly but samples claims once per second has built a coarse clock with delay, whatever the screen shows. Conversely, a digital clock can log the exact moment of each claim and resolve contests by threshold rather than by arrival order, achieving fairness that cardboard cannot. The simulation's cells map onto those choices directly, with ticks read as sampling intervals.\n\nSeveral limitations qualify the findings. Independent uniform values flatter the mechanism in one way and burden it in another. Affiliated values would make silence informative and might reward finer steps further, as the theory of Milgrom and Weber suggests [4]. Clustered values, where several players want the lot almost equally, would raise the wrong-winner rate while lowering regret, because the runner-up is nearly as good a home. Budget constraints would cap thresholds for poor players and could make coarse steps relatively harmless for lots only the rich contest. None of these refinements overturns the central interaction between step and delay, which is arithmetic before it is behavioural.\n\nBehavioural departures cut both ways. Real players do not shade with textbook precision; some claim early from excitement, others freeze. Excitement is a negative delay that coarse steps reward with overpayment, partially offsetting the price discount we measured. Freezing is a longer delay that coarse steps punish harder. A mixed table, with one excitable player and one deliberate player, is exactly where the coarse clock redistributes most. Designers playtesting with a homogeneous group of experienced hobbyists may therefore underestimate the effect that a family table will feel. The simulation's uniform latency distribution is a compromise, and the qualitative ranking of steps is stable across the latency assumptions we tried.\n\nThe economy point also has a second edge. Because coarse steps discount prices, they leave winners richer for the next lot. In a sequence of auctions, that extra currency raises later thresholds, so the discount partially recycles into later prices. A full multi-lot model with budgets would show how much. Even if the currency recycles, however, the allocation losses do not; a lot in the wrong hands stays there. And the player who benefits from the discount is systematically the fast claimant, so recycling compounds an advantage that began as reflex. Engelstein and Shalev warn that auction variants must be judged inside the economy they feed [6]. Our single-lot results are the input to that judgement, not a substitute for it.\n\nFor the practising designer, the recommendations compress into four lines. Graduate the track finely near the prices where lots actually sell, even if the opening prices jump coarsely. Keep the effective step near two percent of the range in the decisive zone. Add a brief contest window or simultaneous claim at each step when hands, rather than judgements, might decide. Finally, budget the game's currency using the discounted prices a coarse clock actually produces, not the equilibrium prices of theory. A variable-step track, coarse at the top and fine near the expected selling zone, captures most of the speed with most of the fairness, and it costs nothing but ink.\n\nThat last suggestion deserves a sentence of its own, because it dissolves the apparent dilemma. The clock spends most ticks at prices nobody will pay, since thresholds sit well below the opening. Those early ticks can be large without consequence, because no claim is near. The decisive ticks are the last few before the highest threshold. A track that falls by ten, then five, then two, then one concentrates its fine graduation where claims happen. Duration stays short, because the empty region is crossed quickly. Fairness stays high, because the contested region is finely divided. Component design, in Schell's sense of the instrument supporting the experience, does the work that a uniform track cannot [7].\n\nA worked comparison may help a publisher choose between two physical prototypes. Prototype A prints prices every five coins on a track from 100 to 0, and players claim by placing a hand on the lot card. Prototype B prints every two coins and adds a rule that a claim can be contested within three seconds by anyone willing to pay the previous price. In a five-player game, our tables put prototype A near the step-5 delayed cell: efficiency about 0.991, wrong winner about 15 percent, mean price about 61. Prototype B sits between the step-2 instant and delayed cells, because the contest window removes most delay: efficiency above 0.998, wrong winner below 6 percent, mean price near 65. The component cost of B is a longer track and one extra rule sentence. The experiential cost is a three-second pause per lot. Set against one lot in seven going to the wrong player, that is a bargain most strategy games should accept.\n\nFamily games may reasonably choose otherwise. If the lot is a silly hat rather than a route tile, misallocation is comedy, and a coarse fast clock is the right instrument. The argument of this paper is not that every auction must be fair in the economist's sense. It is that the fairness cost of speed is measurable, varies sharply with step and delay, and should be spent deliberately. A designer who wants chaos can buy it with a step of ten and know the price. A designer who wants judgement should not discover, after printing, that the track bought chaos by accident."
+    },
+    {
+      "title": "Conclusion",
+      "text": "This study set out to measure how tick size and reaction delay jointly shape a descending Dutch auction at the board game table. The objective was practical: to replace intuition about clock speed with numbers a designer can use. The method crossed three and five bidders with steps of 1, 2, 5, and 10 points, under instant and delayed claims, across 320,000 simulated auctions. The results show that fine steps protect allocation efficiency almost completely, while coarse steps combined with delay send the lot to the wrong player in up to 27.0 percent of auctions and discount the mean price by about a fifth.\n\nThe central conclusion is that tick size is a fairness parameter. A step near two percent of the price range kept efficiency above 0.997 in every condition, including delayed claims and five bidders. A step of ten percent bought a shorter clock at the cost of misallocation, regret, and a systematic transfer from seller to winner. Because latency is paid in ticks, enlarging the step also enlarges the penalty for a slow hand, so speed and accessibility cannot be chosen separately. Designers should therefore graduate the decisive zone of the price track finely, cross the empty opening prices quickly, and consider a short claim freeze or contest window when physical claiming might decide the lot.\n\nThe contribution is a quantitative sizing rule for a mechanism that design writing usually treats qualitatively. It also reframes the falling clock for digital adaptations, where animation jumps and sampling intervals play the roles of step and delay. Future work should model affiliated values, budgets across a sequence of lots, and observed claiming behaviour at real tables. Until then, the safe default is clear. Let the clock fall fast where nobody is bidding, and slowly where somebody is about to claim. The held breath of a Dutch auction should be released by judgement, not by the fastest hand.\n\nTwo qualifications should accompany the sizing rule into practice. First, the two percent guideline assumes claims are physical and unassisted; a spoken clock with long ticks, or a digital clock that resolves contests by threshold, can tolerate a coarser grid because the delay term shrinks. Second, the guideline protects the average auction, not every auction. Even a fine track will occasionally hand a lot to the second-highest valuer when thresholds nearly coincide. That residue is acceptable, because the regret in such cases is small; the lot reaches nearly as good a home. What the fine track prevents is the large-regret loss, where a clearly higher valuer is beaten by a faster hand across a wide step.\n\nFor teaching and playtesting, the practical test is simple. Watch where claims actually land on the track during a session, and count how often a player says that they meant to claim one step earlier. That sentence is the audible signature of the latency tax. If it is heard once a game, the track is probably fine. If it is heard once a round, the step is too coarse for the claiming ritual, whatever the rulebook intended. Shrinking the step in the decisive zone, or adding a brief contest window, will quiet the complaint without slowing the auction where it matters. Fairness, in this mechanism, is mostly a matter of giving judgement enough prices to land on."
+    }
+  ],
+  "slug": "dutch-auction-descending-clock-tick-size-reaction-delay-board-game-design",
+  "tables": [
+    {
+      "caption": "Table 1. Dutch auction outcomes with three bidders, 20,000 auctions per cell",
+      "rows": [
+        [
+          "Step",
+          "Claims",
+          "Efficiency",
+          "Wrong winner %",
+          "Mean price",
+          "Mean ticks"
+        ],
+        [
+          "1",
+          "instant",
+          "0.9999",
+          "1.0",
+          "49.63",
+          "50.4"
+        ],
+        [
+          "1",
+          "delayed",
+          "0.9994",
+          "2.4",
+          "48.83",
+          "51.2"
+        ],
+        [
+          "2",
+          "instant",
+          "0.9996",
+          "2.2",
+          "48.99",
+          "25.5"
+        ],
+        [
+          "2",
+          "delayed",
+          "0.9979",
+          "4.9",
+          "47.49",
+          "26.3"
+        ],
+        [
+          "5",
+          "instant",
+          "0.9974",
+          "5.6",
+          "47.57",
+          "10.5"
+        ],
+        [
+          "5",
+          "delayed",
+          "0.9883",
+          "11.4",
+          "44.08",
+          "11.2"
+        ],
+        [
+          "10",
+          "instant",
+          "0.9911",
+          "10.0",
+          "45.30",
+          "5.5"
+        ],
+        [
+          "10",
+          "delayed",
+          "0.9631",
+          "20.3",
+          "38.95",
+          "6.1"
+        ]
+      ],
+      "source": "Author seeded Monte Carlo simulation, values uniform 0-100, equilibrium shading"
+    },
+    {
+      "caption": "Table 2. Dutch auction outcomes with five bidders, 20,000 auctions per cell",
+      "rows": [
+        [
+          "Step",
+          "Claims",
+          "Efficiency",
+          "Wrong winner %",
+          "Mean price",
+          "Mean ticks"
+        ],
+        [
+          "1",
+          "instant",
+          "0.9999",
+          "1.6",
+          "66.23",
+          "33.8"
+        ],
+        [
+          "1",
+          "delayed",
+          "0.9996",
+          "3.3",
+          "65.42",
+          "34.6"
+        ],
+        [
+          "2",
+          "instant",
+          "0.9997",
+          "3.1",
+          "65.62",
+          "17.2"
+        ],
+        [
+          "2",
+          "delayed",
+          "0.9984",
+          "6.4",
+          "64.17",
+          "17.9"
+        ],
+        [
+          "5",
+          "instant",
+          "0.9978",
+          "7.9",
+          "63.95",
+          "7.2"
+        ],
+        [
+          "5",
+          "delayed",
+          "0.9907",
+          "15.1",
+          "60.78",
+          "7.8"
+        ],
+        [
+          "10",
+          "instant",
+          "0.9919",
+          "15.2",
+          "61.05",
+          "3.9"
+        ],
+        [
+          "10",
+          "delayed",
+          "0.9683",
+          "27.0",
+          "55.48",
+          "4.5"
+        ]
+      ],
+      "source": "Author seeded Monte Carlo simulation, values uniform 0-100, equilibrium shading"
+    }
+  ],
+  "title": "The falling clock: tick size, reaction delay, and fairness in Dutch auctions"
+}

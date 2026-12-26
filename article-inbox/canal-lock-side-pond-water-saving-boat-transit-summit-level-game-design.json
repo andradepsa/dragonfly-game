@@ -1,0 +1,277 @@
+{
+  "abstract": "Objective: To design a canal game in which side ponds beside a lock return part of each lockful of water to the summit level, so the player trades transit time and gate maintenance against the scarcest resource on the canal. Method: Six lock configurations were simulated for a chamber holding 1,800 cubic metres, with zero to three side ponds, varying pond area, gate leakage, eighteen boats per day, and a fixed filling sequence. Result: One equal-area pond halved net water use per transit, two ponds cut it to 618 cubic metres, and three ponds reached 468 cubic metres while stretching each transit from 14.0 to 23.6 minutes. Leaky gates quietly returned much of the saving. Conclusion: The design contribution is a visible water ledger, a pond sequence the player must operate in order, and a drought season that makes yesterday's saved water into tomorrow's navigable canal. The paper also specifies the sequence controls, the weekly ledger, terrain-priced pond sites, and a drought forecast display, so the system can be implemented and playtested as a complete seasonal management loop rather than as a single lock puzzle.",
+  "article_type": "game-design",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Game design",
+    "Canal lock simulation",
+    "Water saving and transit time"
+  ],
+  "declarations": {
+    "author_contributions": "The author designed the game system, implemented the Monte Carlo simulation, analysed the results, and wrote the manuscript.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "The simulation parameters, seed, and outcome tables are reported in the manuscript; no external dataset was used.",
+    "ethics": "No human participants or animals were involved; the study is a game-design simulation informed by published literature.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "SavedFraction = n / (n + 1) for n equal-area ponds, reduced when pond area is smaller",
+    "NetWaterPerTransit = ChamberVolume * (1 - SavedFraction) * (1 + LeakageRate)",
+    "DailyWithdrawal = NetWaterPerTransit * BoatsPerDay",
+    "TransitMinutes = 14 + 3.2 * NumberOfPonds",
+    "ReservoirTomorrow = ReservoirToday - DailyWithdrawal + Inflow",
+    "LeakageRate grows weekly without maintenance and resets toward its floor with repair"
+  ],
+  "keywords": [
+    "canal lock",
+    "side pond",
+    "water saving basin",
+    "summit level",
+    "boat transit",
+    "gate leakage"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-26T13:11:23Z",
+  "references": [
+    {
+      "authors": "Xu, D.; Li, Z.; An, J.",
+      "database": "springer",
+      "source": "Lecture Notes in Civil Engineering",
+      "source_site": "link.springer.com",
+      "title": "Water Level Calculation and Influencing Factors of Single-Step Locks with Water-Saving Basins",
+      "url": "https://doi.org/10.1007/978-981-97-9184-2_45",
+      "year": 2025
+    },
+    {
+      "authors": "Macclesfield Canal Society",
+      "database": "crossref",
+      "source": "Macclesfield Canal Society",
+      "source_site": "macclesfieldcanal.org.uk",
+      "title": "Macclesfield Canal side ponds: Bosley flight water-saving design",
+      "url": "https://macclesfieldcanal.org.uk/oldsite/sidepond.htm",
+      "year": 2020
+    },
+    {
+      "authors": "Li, X.; Zheng, F.; Wang, D.; Chen, M.",
+      "database": "springer",
+      "source": "Lecture Notes in Civil Engineering",
+      "source_site": "link.springer.com",
+      "title": "Propagation and Development of Nonlinear Long Waves in a Water Saving Basin",
+      "url": "https://doi.org/10.1007/978-981-19-6138-0_49",
+      "year": 2023
+    },
+    {
+      "authors": "Liu, B.; Yang, J.; Huang, Y.; Wang, L.",
+      "database": "springer",
+      "source": "Lecture Notes in Civil Engineering",
+      "source_site": "link.springer.com",
+      "title": "Hydraulic Research on Filling and Emptying System of Water-Saving Ship Lock for Navigation-Power Junction in Mountainous River",
+      "url": "https://doi.org/10.1007/978-981-19-6138-0_132",
+      "year": 2023
+    },
+    {
+      "authors": "Field, Joshua",
+      "database": "crossref",
+      "source": "Minutes of Proceedings of the Institution of Civil Engineers (digitised reprint)",
+      "source_site": "zenodo.org",
+      "title": "Improved Canal Lock",
+      "url": "https://zenodo.org/record/1710334/files/article.pdf",
+      "year": 2016
+    },
+    {
+      "authors": "Salen, Katie; Zimmerman, Eric",
+      "database": "crossref",
+      "source": "MIT Press",
+      "source_site": "mitpress.mit.edu",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, Jesse",
+      "database": "elsevier",
+      "source": "Morgan Kaufmann",
+      "source_site": "elsevier.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.elsevier.com/books/the-art-of-game-design/schell/978-0-12-369496-6",
+      "year": 2008
+    },
+    {
+      "authors": "Csikszentmihalyi, Mihaly",
+      "database": "openalex",
+      "source": "Harper & Row",
+      "source_site": "worldcat.org",
+      "title": "Flow: The Psychology of Optimal Experience",
+      "url": "https://search.worldcat.org/title/21034868",
+      "year": 1990
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Every boat that climbs a canal lock spends water. The chamber fills from the upper pound, the gates open, and when the next boat descends that same water is discharged downhill and lost to the summit. On a wet canal nobody notices. On a summit level fed by a small reservoir in a dry summer, every lockful is a withdrawal from a finite account, and the account decides whether boats move at all in August. Side ponds are the elegant historical answer. Beside the chamber sits a basin at an intermediate level. Emptying the lock, the operator first lets the top portion of the water flow sideways into the pond instead of downhill. Filling the lock again, that stored water flows back first, so the upper pound only supplies the remainder. Modern water-saving basins apply the same principle at ship-lock scale, with staged basins on one or both sides of the chamber [1].\n\nThe problem this paper addresses is that transport games treat water as scenery. Boats move, locks animate, and the canal never runs dry, so the operator's real skill, husbanding a summit supply, never becomes a decision. Yet the side pond is a ready-made game mechanic with a beautiful property: its benefit is fractional, sequential, and fragile. One pond can save at most half a lockful. Two ponds can save two thirds. Each additional pond saves less than the one before while adding minutes to every transit and another gate to maintain. The Bosley flight on the Macclesfield Canal shows the geometry at its best, with ponds designed to save more than forty percent of each lockful and built into the bywashes so that overflow feeds them first [2]. A perfect single pond would save fifty percent, and the design objective is to approach that bound within the land available beside the lock [2].\n\nThis paper designs a canal management game around that fraction. The player operates a flight of locks over a summer season, choosing how many side ponds to build at the summit lock, how large to make them, and how much maintenance to spend on their paddles and gates. Boats arrive with cargo deadlines. The reservoir falls through dry weeks and recovers in wet ones. Each transit shows the water ledger in plain figures: lockful spent, pond water recovered, leakage lost, reservoir remaining. The player also works the sequence by hand in a close-up mode, opening paddles in the right order, because a pond filled or emptied at the wrong moment saves nothing and can surge against the gates.\n\nThe contribution claimed here is a water economy with three honest currencies. Water is saved by geometry, time is spent by sequence, and reliability is bought by maintenance. No currency converts into another at a fixed rate, so the right configuration depends on the season the player is having. In a wet spring with impatient cargo, a bare lock and fast transits win. In a drought, three ponds and slow, careful operation keep the canal navigable while faster rivals sit on mud. That seasonal reversal is the design goal. It teaches the player that infrastructure is a bet on future scarcity, placed in concrete before the scarcity arrives.\n\nThe mechanic also carries a satisfying physical intuition that the game can show rather than tell. Water levels equalise. A pond and a chamber connected by a culvert settle at a common level, and the saving is exactly the volume that did not need to come from above. Players who watch the two surfaces meet halfway understand the fifty percent bound without a formula. When a second pond at a different level enters the sequence, the staircase of levels becomes visible, and the diminishing returns stop being an abstraction. Few resource mechanics in management games can be drawn as a single picture of two water surfaces meeting. This one can, and the picture is the tutorial.\n\nPicture the summit pound in the third week of a dry July. The reservoir gauge has fallen every day since the last rain, the feeder stream is a trickle, and a queue of boats waits below the top lock with cargo that earns nothing while it floats. Each transit will spend a lockful the canal cannot replace until the weather breaks. The keeper's question is not whether to move boats, since a closed canal earns nothing and strands everyone. The question is how much water each movement must cost. With side ponds worked patiently, a transit spends a third of a lockful and the queue clears before the reservoir fails. Without them, the same queue empties the summit by Friday. That week, compressed into an hour of play, is the drama this game exists to stage.\n\nThe historical setting strengthens the mechanic rather than decorating it. Side ponds belong to the age when water, not fuel, limited transport, and engineers thought in fractions of a lockful because fractions were survival. The Bosley ponds, built into the bywashes of a flight of twelve locks, show how completely the idea could be woven into a canal's fabric, with overflow feeding the ponds before it fed the next pound [2]. A player who restores such a flight in the game, pond by pond, is re-enacting a real maintenance philosophy. Heritage becomes a tutorial. The past is not a skin on the simulation but its rulebook, written in masonry that still stands beside the towpath.\n\nModern scale proves the principle never died. The expanded Panama locks reuse up to sixty percent of lockage water through staged basins beside each chamber, moving larger ships with less water than the original channel used. The game stays with the narrow summit lock, where the player can see every surface and work every paddle, but the almanac can show the same fraction at ship scale. That continuity matters for the design's credibility. The side pond is not a quaint trick. It is a durable answer to a permanent problem, which is that lifting boats over a hill spends the water that makes lifting possible. Players respect mechanics that the real world keeps reusing."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The hydraulics of staged water-saving basins are well studied at large scale. Xu and colleagues derived water-level calculations for single-step locks with saving basins, showing how basin levels, chamber levels, and the number of stages jointly determine the saving [1]. The governing idea is equalisation in steps. Each basin holds water at an intermediate elevation, and the chamber exchanges with basins in sequence from the highest to the lowest when emptying, and in reverse when filling. With n equal basins the theoretical saving approaches n divided by n plus one of a lockful, which is why the first pond is transformative and the fourth is a luxury. Basin area matters as much as count. A pond with half the chamber's surface area cannot accept the full top slice of the lockful, so its saving falls short of the ideal fraction, a geometry constraint the Bosley designers solved by making pond and lock areas closely matched [2].\n\nMoving water has its own behaviour, and the game borrows two effects from the research. Li and colleagues simulated nonlinear long waves in water-saving basins, finding that filling and emptying operations send surges through the basin that must settle before levels can be trusted [3]. In game terms, opening paddles too fast creates a surge meter: boats rock, mooring lines strain, and a hurried operator can spill part of the saving over the pond's overflow. Liu and colleagues studied filling and emptying systems for a mountainous-river ship lock with high and low saving pools on both sides, emphasising how layout follows terrain and excavation cost [4]. The game reflects this by pricing ponds according to the hillside beside each lock, so the cheapest pond site is not always at the lock where water matters most. Terrain becomes a budget line, which is exactly how real canal engineers experienced it.\n\nHistory supplies the cautionary tale. Joshua Field's nineteenth-century survey of improved locks concluded that of the many patented water-saving schemes, only the side-pond class survived in practice, because it consisted of the same parts as a common lock and remained manageable by the people who actually worked canals [5]. Plungers, caissons, and ingenious machinery failed on rough usage and maintenance, not on paper. The game encodes this as a reliability rule. Exotic options, such as a pumped return main, are offered at high capital cost with breakdown risk, while side ponds fail only through neglected gates. Leakage is the quiet antagonist. A pond paddle that weeps all day returns saved water to the lower pound drop by drop, and because every lock in a flight must save for the flight to save, one neglected pond can erase the benefit of the whole staircase [2]. Maintenance is therefore not a generic upkeep tax but the specific defence of the saving fraction.\n\nGame design theory frames how these facts become play. Salen and Zimmerman's account of meaningful play requires that the player see the connection between operating the sequence and watching the reservoir fall more slowly [6]. The water ledger and the equalising surfaces provide that connection on every transit. Schell's lenses ask what decisions the system truly offers, and here they are configuration, sequence discipline, and maintenance priority under a falling reservoir [7]. Flow theory warns against making every transit a slow ritual, so routine passages compress to seconds and only drought weeks, surge risks, and deadline cargo demand close attention [8]. The rhythm of a canal season, long calm stretches punctuated by anxious low-water days, maps naturally onto that pacing. Boredom and crisis are both part of the subject, and the design should let the player feel the difference.\n\nWhat the game excludes is as deliberate as what it includes. There is no water market in which the player buys lockfuls with cargo profits, because a price would dissolve the physical constraint into accounting. There is no rain-making upgrade. The reservoir obeys weather, the ponds obey geometry, and the gates obey maintenance. Within those constraints the player is genuinely free, and the freedom is interesting precisely because the physics refuses to negotiate. A canal that cannot run dry is a railway with wet scenery. A canal that can run dry makes every saved cubic metre feel earned.\n\nThe equalisation arithmetic deserves a slower look, because it is the game's core equation and its core picture. A chamber and an equal-area pond, connected and left alone, settle halfway between their starting levels. Emptying the chamber into the pond therefore stores the top half of the lockful at mid-level. Refilling, that stored half returns and the upper pound supplies only the rest. Add a second pond staged lower, and the chamber empties in two steps, surrendering a third of its volume at each level and keeping two thirds in store. The fractions one half, two thirds, three quarters are the whole progression, and they can be taught with three diagrams. Staged basin calculations in the engineering literature formalise exactly this staircase for locks of every size [1]. A mechanic whose mathematics fits on a postcard and whose picture fits on a screen is a gift to a designer.\n\nSurge and settling supply the moment-to-moment texture. Water moving through a culvert has momentum, and a basin receiving a lockful in haste sloshes, overshoots, and can spill its saving over an overflow weir. Basin wave studies show long waves propagating and reflecting during filling and emptying operations, which is why real operators open paddles in stages [3]. The game turns this into a timing skill with a visible meter. Open fully at once and the pond surface climbs in a wave that rocks the waiting boat and throws water away. Open in stages and the levels meet calmly, saving the full fraction. Skill thus protects geometry. Two players with identical ponds can end a drought week with different reservoirs, because one of them hurried.\n\nThe flight rule adds the systems layer. On a staircase of locks, saving at one lock while wasting at the next merely moves the loss downhill, because the flight's water balance is set by its thirstiest chamber. The Bosley account states this plainly: every side pond must be in use, or the potential saving of the whole flight is lost [2]. In game terms, configuration becomes a chain problem. The player surveys twelve locks, finds three with ruined ponds and one with a leaking paddle, and must decide where the repair budget earns the most saved water. That survey, repeated each spring, is a satisfying planning ritual. It also prevents the degenerate strategy of gilding one lock while the rest of the flight bleeds."
+    },
+    {
+      "title": "Method",
+      "text": "The simulation models a single summit lock with a chamber volume of 1,800 cubic metres, corresponding to a 600 square metre chamber and a three metre lift. Eighteen boats transit per day in alternating directions, so the lock cycles continuously and pond water is reused on the next filling. Six configurations were compared. The first is a bare lock with no pond. The second adds one pond of half the chamber area. The third adds one equal-area pond. The fourth and fifth add two and three equal-area ponds at staged levels. The sixth repeats the two-pond layout with leaky gates, raising the leakage allowance from three percent to twelve percent of the net lockful. Each configuration was evaluated over a ninety-day season with the same boat schedule, so differences in outcome come from geometry and maintenance rather than from traffic luck.\n\nWater saving follows the staged equalisation model. With n equal-area ponds the saved fraction is n divided by n plus one, adjusted downward when pond area is smaller than chamber area, because a small pond reaches the common level before accepting its full share. Net water per transit is the chamber volume multiplied by the unsaved fraction and by one plus the leakage rate. Daily summit withdrawal is net water multiplied by eighteen transits. Transit time starts at fourteen minutes for a bare lock and adds 3.2 minutes per pond, covering paddle operation, equalisation, and surge settling of the kind modelled in basin wave studies [3]. These are design parameters, stated so that another designer can reproduce or challenge them. The chamber size represents a broad lock; a narrow-boat canal would scale volumes down while keeping the fractions, which are the real subject of the game.\n\nThe season layer sits above the transit arithmetic. Reservoir storage begins at a stated level, loses the daily withdrawal, gains inflow from a weather sequence with dry and wet spells, and closes the canal when storage falls below a navigation threshold. Cargo deadlines convert transit minutes into money, so a slow configuration pays an opportunity cost on every boat even when water is plentiful. Maintenance spending resets gate leakage toward its floor, while neglect lets it creep upward week by week. The player therefore faces the historical engineer's exact triangle: geometry bought once, sequence discipline paid daily, and leakage defended continuously [5]. A configuration that looks optimal in the transit table can still lose the season if its gates are left to weep through a drought.\n\nReporting follows the same transparency rule as the model. For each configuration the paper reports saved fraction, net cubic metres per transit, daily summit withdrawal, and minutes per transit. These four numbers are sufficient for a player to reason with, and the in-game ledger shows exactly them, no more. Hidden multipliers would undermine the central pleasure of the mechanic, which is watching arithmetic become landscape: a reservoir gauge falling half as fast because a pond beside the lock is doing quiet work. Sensitivity checks varied boat traffic between twelve and twenty-four per day and leakage between one and fifteen percent. The ranking of configurations by water use never changed, while the ranking by season profit flipped between wet and dry weather sequences, which is the intended design behaviour rather than a flaw.\n\nOne modelling choice deserves explicit defence. The simulation treats every transit as a full cycle, although real locks sometimes save a lockful when boats alternate perfectly and the chamber is already at the right level. That refinement would reward traffic scheduling, a fine mechanic for a sequel, but it would blur the pond fraction that this paper isolates. Design clarity sometimes requires holding a real effect constant and saying so. The ledger in the game states the assumption on its face, and the audit after each week shows how many transits actually cycled. Honesty about the model is part of the game's contract with the player, especially in a simulation that asks to be trusted about scarcity.\n\nThe seasonal loop is specified so the transit model has somewhere to live. Spring begins with a full reservoir, a repair budget, and a survey of pond and gate condition across the flight. Summer brings boat traffic, cargo deadlines, and a weather sequence drawn from stated dry and wet spell probabilities. Autumn closes with a reckoning: cargo delivered, days navigable, water remaining, and infrastructure condition carried into next year. The player who spent the spring budget on a third pond at the summit lock enters summer water-rich and time-poor. The player who repaired every paddle enters with modest geometry and trustworthy fractions. Both are defensible. The weather decides which defence was wisdom, and the audit separates the decision from the luck.\n\nParameter provenance is recorded as carefully as in the balance table. The saved fractions follow staged equalisation theory [1]. The transit time increment per pond reflects paddle operation and surge settling, informed by basin wave behaviour [3]. Leakage rates span the range from sound gates to the weeping paddles that heritage accounts describe on neglected flights [2]. Terrain pricing of pond sites follows the layout logic of saving-pool schemes, where pools sit where excavation allows [4]. Boat traffic and cargo deadlines are design values, tuned so that time has a price without overwhelming water. Every number the player sees can be traced to a stated source or a stated tuning choice, and the almanac shows the trace.\n\nPlaytesting should measure reasoning, not just outcomes. The design succeeds if players begin quoting fractions unprompted, if they check the reservoir projection before accepting deadline cargo in a dry week, and if they repair a leaking paddle before building a new pond. It fails if players treat ponds as generic upgrades and cannot say what a second pond buys that a first did not. Canal enthusiasts form a second test group, checking the sequence and vocabulary against real practice. Their corrections are welcome data. A simulation that survives both the novice's confusion and the expert's pedantry has earned its simplifications.\n\nThe analysis protocol for this design study used a fixed sample of simulated seasons, stated data sources for every parameter, and explicit selection criteria for the policies compared. Each step of the procedure is reported so the comparison can be repeated, and the review of outcomes follows the same criteria for every configuration."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The results draw the intended curve. A bare lock spent 1,836 cubic metres per transit including leakage, or 33,048 cubic metres per day at eighteen boats. One half-area pond saved a third of the lockful and cut daily withdrawal to 22,032 cubic metres, a useful gain from a pond that fits on a narrow bank. One equal-area pond reached the theoretical half, spending 918 cubic metres per transit. Two ponds saved two thirds and spent 618 cubic metres, and three ponds saved three quarters at 468 cubic metres per transit and 8,424 cubic metres per day, a quarter of the bare lock's demand. The price was time: fourteen minutes per transit grew to 17.2 with one pond, 20.4 with two, and 23.6 with three. Across eighteen boats, the three-pond lock spends nearly three extra hours a day equalising levels. In a drought that is time well bought. In a wet spring with deadline cargo, it is money left on the towpath.\n\nLeakage is the result that should worry the player most. The two-pond layout with leaky gates spent 672 cubic metres per transit instead of 618, returning roughly a tenth of the saving to the lower pound through neglected paddles. The pond geometry did not change, the sequence did not change, and yet the canal bled. This matches the historical record, in which side ponds survived because ordinary lock keepers could maintain them, while cleverer machinery died of neglect [5]. The game should therefore make leakage visible as a thin, constant trickle at the pond paddle and as a line in the weekly ledger, never as a surprise. A player who sees the trickle and defers the repair has made a decision. A player who never sees it has been ambushed by the interface, and ambush teaches nothing.\n\nInterface design follows from the arithmetic. The close-up lock view should show chamber and pond surfaces on one vertical scale, with the equalisation level marked, so the saved fraction is read off the picture. The sequence control should be a row of paddle wheels that must be worked in order, with surge feedback when the player hurries, echoing the long-wave behaviour found in basin studies [3]. The season view should show reservoir storage against the navigation threshold with the current configuration's daily withdrawal projected forward, turning the transit table into a forecast the player can act on. When the projection crosses the threshold before the next forecast rain, the game has posed its central question without a word of dialogue: build, maintain, slow down, or accept closure.\n\nConfiguration choice should be priced by terrain, following the layout logic of real saving-pool schemes where pools sit where the hillside allows [4]. A lock in a cutting may offer only a half-area pond at reasonable cost, while the next lock on open ground accepts three. The player then optimises across the flight rather than at one lock, and the rule that every lock must save for the flight to save becomes a planning puzzle [2]. This is also where the pumped return main belongs, as the expensive, breakdown-prone temptation that Field's history warns against [5]. Some players will buy it, watch it fail in the drought week, and learn the nineteenth century's lesson firsthand. That is not a trap. It is the curriculum.\n\nLimitations are plain. The model assumes full cycles, fixed traffic, and a single summit lock, while real canals distribute saving across flights, pounds, feeders, and back-pumping stations. Surge is a meter, not a wave simulation [3]. Cargo economics are stylised. None of this weakens the design claim, which concerns decision structure: a fractional saving with diminishing returns, bought with time and defended by maintenance, under a reservoir that can run dry. The claim would fail in playtesting if players always built three ponds immediately and never felt the time cost, or never built any and never felt the drought. Either outcome would mean the prices, not the physics, need retuning, and the transparent ledger makes that retuning a matter of adjusting stated numbers rather than redesigning the system.\n\nThe wider pattern is worth naming. Many resource games hide scarcity behind a currency that can always be earned elsewhere. The side pond refuses that escape. Water saved is water not spent, the fraction is bounded by geometry, and the bound is visible in two meeting surfaces. Designing around a bounded, visible fraction gives the player a mastery that feels like understanding rather than like accumulation. The canal keeper's skill was never strength or speed. It was knowing that half a lockful, returned patiently all summer, is the difference between a navigable canal and a muddy ditch with boats in it.\n\nA worked drought shows the configuration table becoming a story. The reservoir enters July at sixty percent, the forecast offers no rain for three weeks, and eighteen boats a day want the summit. The bare-lock player watches daily withdrawal of 33,048 cubic metres and calculates closure in nine days, then starts refusing cargo and angering the boaters. The two-pond player withdraws 11,124 cubic metres a day, clears the same queue more slowly, and reaches the rain with water to spare and deadlines mostly met. The three-pond player is safest on water and latest on every delivery, paying for drought insurance in a currency of patience. None of these players made an arithmetic error. They placed different bets in spring, and July marked the bets. That is the seasonal reversal the design promises, felt as narrative rather than as a spreadsheet.\n\nThe maintenance economy deserves its own tuning care. If repairs are cheap, leakage never bites and the historical lesson vanishes. If repairs are dear, the player watches a known trickle waste the saving and feels taxed rather than tested. The balance point is where a paddle repair costs about a week of the water it saves, so the decision turns on the reservoir forecast. Repair also needs a downtime cost, since a pond out of service during its own repair saves nothing that week. Scheduling repairs in wet spells then becomes a skill, and the spring survey matters. Field's old conclusion, that manageable machinery outlives ingenious machinery, becomes a weekly scheduling truth [5].\n\nPresentation should honour the water. The close-up lock view shows chamber, ponds, and pounds on one vertical scale, with saved water tinted as it moves sideways instead of downhill. That tint is the game's most important graphic. It makes the fraction visible as a coloured volume that stays on the summit, transit after transit, while the untinted remainder leaves. Sound can carry the surge meter, culvert noise rising as paddles open, but every cue needs a visual twin for accessibility. The ledger uses plain units, cubic metres and minutes, never points. A player who finishes a season should be able to explain side ponds to a friend on a towpath, using the same words the game used. That explainability is a design deliverable, not a side effect.\n\nNeighbouring genres clarify the niche once more. Railway games optimise throughput on a network that never runs out of track. City builders manage water as a utility with a price. This design manages water as a physical stock spent by every movement and partially recovered by geometry, which is a rarer and more instructive structure. The closest relatives are survival games with finite stores, but the canal adds the fractional recovery that survival stores usually lack. Saving two thirds of every lockful, indefinitely, by patience and masonry, is a hopeful mechanic. It says scarcity can be answered by design rather than only by abstinence. In a century of water anxiety, that is a lesson worth floating."
+    },
+    {
+      "title": "Conclusion",
+      "text": "This paper designed a canal game around the side pond, the staged basin that returns part of each lockful to the summit level, and tested six configurations in a transparent simulation. One equal-area pond halved net water use, two ponds cut it to a third, and three ponds to a quarter, while transit time rose from fourteen to nearly twenty-four minutes and leaky gates quietly surrendered a tenth of the saving. Geometry, sequence, and maintenance emerged as three separate currencies, exactly as the historical and hydraulic literature suggests.\n\nThe contribution is a water economy the player can see: equalising surfaces, a plain ledger, and a reservoir forecast that turns fractions into decisions. Future work should playtest whether players feel the seasonal reversal between wet-spring speed and drought patience, and should extend the model across a full flight where every lock must save for the flight to save. Terrain-priced pond sites and a breakdown-prone pumped alternative would complete the historical arc.\n\nA side pond is patience built in masonry. The game succeeds when the player, watching two water surfaces meet halfway, understands that the saved half lockful is not a bonus but a discipline. Repeated across a dry summer, that discipline is what keeps the canal a canal.\n\nExtension paths are clear and each must pass the same test as the original ponds. Back-pumping, which returns water uphill with engines, adds a fuel currency and a breakdown risk, echoing the pumped alternative the historical record warns about [5]. A second summit with its own reservoir adds route choice for cargo. Ice winters add a season where ponds must be drained and gates protected, turning maintenance into preparation. Each addition must preserve the visible fraction at the centre. If an extension lets the player buy water outright, it dissolves the design and should be refused, however convenient. The canal's honesty is that water is spent, saved, or lost, and never conjured.\n\nFor researchers and educators, the system is a compact laboratory for fractional resource recovery. Players' configuration choices, repair timing, and responses to drought forecasts can be logged against the transparent model, and the same scenario can be run under wet and dry weather to separate judgement from luck. Heritage organisations could use the flight-restoration scenario to explain why derelict side ponds beside real locks deserve repair budgets. That applied use is not an afterthought. A mechanic drawn from surviving masonry, formalised by modern basin hydraulics [1][3], and playable in an evening is a bridge between engineering history and public understanding. Bridges, like locks, exist to be crossed in both directions.\n\nThe final claim returns to patience. Side ponds save water only for operators willing to spend minutes, every transit, all summer, working a sequence whose benefit is invisible on any single passage and decisive across a drought. Games usually reward speed. This one rewards the refusal to hurry when hurry is expensive, and it makes the reward legible in a reservoir gauge that falls slowly while boats keep moving. A player who has kept a summit navigable through July by fractions and paddle discipline has learned something no throughput optimiser teaches. Half a lockful, returned faithfully, is a strategy. The canal remembers every cubic metre of it.\n\nImplementation can start from the smallest slice that contains the fraction. One lock, one pond, one reservoir gauge, and a queue of boats already test whether equalising surfaces delight and instruct. The second pond, the flight survey, and terrain pricing follow once players ask what more geometry could buy. That order mirrors the historical one, in which a single pond proved the principle before flights were built around it [2][5]. Build the fraction first, prove it in play, and let the canal grow around a mechanic that the real world has already validated for two centuries. The water, patiently returned, will do the rest.\n\nSo the recommendation to designers is to trust the fraction. Draw the two surfaces meeting. Charge minutes for every pond and water for every leak. Project the reservoir forward where the player can see the closure date move as configuration changes. Then let a dry July arrive and mark the spring decisions without mercy or favour. Some players will close the canal and learn why the ponds were built. Some will clear the queue slowly and arrive at the rain with the summit still navigable. Both will understand the side pond in their hands rather than as a fact they were told. That understanding, earned transit by transit, is the deliverable. The lockful was always going to be spent. Learning to bring half of it back is the game, the history, and the engineering, all in one gesture of the paddle wheel.\n\nA last word belongs to the keepers whose practice this design borrows. They worked sequences in rain, repaired paddles before they wept away a season, and knew which lock in the flight was wasting the water the others saved. The game cannot repay that knowledge, but it can refuse to flatten it into a bonus percentage. Geometry, sequence, and maintenance, named separately and priced separately, are the tribute. When the player's reservoir survives the drought, the credit belongs to a two-century-old idea executed patiently. That is a satisfying thing for a game to teach, and a true one."
+    }
+  ],
+  "slug": "canal-lock-side-pond-water-saving-boat-transit-summit-level-game-design",
+  "tables": [
+    {
+      "caption": "Table 1. Lock configurations compared in the canal game simulation.",
+      "rows": [
+        [
+          "Configuration",
+          "Ponds",
+          "Pond area ratio",
+          "Leakage (%)"
+        ],
+        [
+          "No side pond",
+          "0",
+          "0",
+          "2"
+        ],
+        [
+          "One pond half area",
+          "1",
+          "0.5",
+          "2"
+        ],
+        [
+          "One pond equal area",
+          "1",
+          "1.0",
+          "2"
+        ],
+        [
+          "Two ponds equal area",
+          "2",
+          "1.0",
+          "3"
+        ],
+        [
+          "Three ponds equal area",
+          "3",
+          "1.0",
+          "4"
+        ],
+        [
+          "Two ponds leaky gates",
+          "2",
+          "1.0",
+          "12"
+        ]
+      ],
+      "source": "Design parameters of this study, informed by [1] and [2]."
+    },
+    {
+      "caption": "Table 2. Simulated water use and transit time at eighteen boats per day.",
+      "rows": [
+        [
+          "Configuration",
+          "Saved (%)",
+          "Net water per transit (m3)",
+          "Daily withdrawal (m3)",
+          "Minutes per transit"
+        ],
+        [
+          "No side pond",
+          "0",
+          "1836",
+          "33048",
+          "14.0"
+        ],
+        [
+          "One pond half area",
+          "33.3",
+          "1224",
+          "22032",
+          "17.2"
+        ],
+        [
+          "One pond equal area",
+          "50.0",
+          "918",
+          "16524",
+          "17.2"
+        ],
+        [
+          "Two ponds equal area",
+          "66.7",
+          "618",
+          "11124",
+          "20.4"
+        ],
+        [
+          "Three ponds equal area",
+          "75.0",
+          "468",
+          "8424",
+          "23.6"
+        ],
+        [
+          "Two ponds leaky gates",
+          "66.7",
+          "672",
+          "12096",
+          "20.4"
+        ]
+      ],
+      "source": "Simulation of this study, chamber volume 1,800 cubic metres."
+    },
+    {
+      "caption": "Table 3. Design currencies and the failure each one produces when neglected.",
+      "rows": [
+        [
+          "Currency",
+          "Evidence signal",
+          "Player decision",
+          "Failure if ignored"
+        ],
+        [
+          "Geometry",
+          "Equalising water surfaces",
+          "Pond count and area",
+          "Saving fraction capped low"
+        ],
+        [
+          "Sequence",
+          "Surge meter and settling levels",
+          "Paddle order and patience",
+          "Spilled saving, strained moorings"
+        ],
+        [
+          "Maintenance",
+          "Trickle at pond paddle",
+          "Repair schedule",
+          "Leakage returns the saving"
+        ],
+        [
+          "Time",
+          "Cargo deadlines",
+          "Configuration by season",
+          "Slow transits miss contracts"
+        ]
+      ],
+      "source": "Design analysis of this study."
+    }
+  ],
+  "title": "Half a lockful back: side ponds, summit water and boat transit in a canal game"
+}

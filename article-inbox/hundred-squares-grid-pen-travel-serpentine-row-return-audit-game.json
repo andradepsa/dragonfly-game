@@ -1,0 +1,260 @@
+{
+  "slug": "hundred-squares-grid-pen-travel-serpentine-row-return-audit-game",
+  "title": "One Hundred Squares, One Pen: Serpentine Travel, Row Returns and Overdrawn Edges in a Loop Game",
+  "abstract": "A loop that draws one hundred squares looks like a simple repetition exercise. The visible ink, however, is only part of the pen's journey. Between squares, the pen must also travel without drawing. The objective of this article is to audit that hidden travel in a ten-by-ten grid game. The method declares one exact model, with unit squares, pitch p between neighbouring starts, and two visiting orders. It compares serpentine rows against left-to-right rows with a return jump. It also examines the touching case, where neighbouring squares share edges. The results show that serpentine travel costs 99p and cannot be beaten. Row-return travel costs 180p under axis-aligned movement. The saving is therefore 81p, exactly forty-five percent of the return cost. When squares touch, full outlines draw 400 units although the grid has only 220 distinct edges. A single trail can cover those edges in 237 units by retracing seventeen of them. The conclusion is that visiting order is a genuine design choice, not a cosmetic detail. Predicting travel before running the loop turns repetition into a measurable game of planning.",
+  "discipline": "Game",
+  "author": "Paulo Sérgio de Andrade",
+  "orcid": "0009-0007-6299-2008",
+  "language": "en",
+  "article_type": "theoretical",
+  "journal": "Dragonfly Journal of Game",
+  "bncc": "EM13MAT405",
+  "classification": [
+    "Game Studies",
+    "Programming and Mathematical Play"
+  ],
+  "keywords": [
+    "loop drawing game",
+    "serpentine order",
+    "pen-up travel",
+    "turtle geometry",
+    "overdrawn edges",
+    "prediction scoring"
+  ],
+  "published_at": "2026-12-26T17:22:29Z",
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Draw one square. Then draw ninety-nine more, in ten neat rows. A short loop does the work, and the finished grid looks calm and obvious. Yet the pen has travelled much farther than the ink suggests. Between one square and the next, it moved without leaving a mark. That invisible journey depends entirely on the order in which squares are visited. This article treats that order as the real game.\n\nThe starting point is a familiar programming image. A learner writes a loop, and the machine repeats a square-drawing command one hundred times. Papert argued that such turtle-like activity lets learners think with a responsive mathematical object [1]. The grid is therefore not only a picture. It is feedback about repetition, position and control. A small change in the loop changes the whole drawing at once.\n\nComputational thinking gives a second frame for the same activity. Wing described it as a way of formulating problems so that their solutions can be carried out effectively [2]. Here the formulation matters before any code runs. Should the pen restart every row at the left edge? Or should it turn around and draw the next row backwards? Both orders produce exactly the same hundred squares. They do not produce the same journey, the same waiting time or the same score.\n\nThat contrast is easy to miss in a classroom demonstration. Students usually watch the ink appear and count the squares. The pen-up moves happen quickly, and nobody records them. If the activity becomes a game, however, hidden travel can become the contested quantity. Players predict the cheaper order, commit to a number, and then watch the machine settle the argument. The rules stay simple, while the reasoning becomes surprisingly sharp.\n\nThree questions organise the audit. First, how much pen-up travel does each visiting order require? Second, can any order beat the serpentine route that snakes back and forth? Third, what changes when squares touch and neighbouring outlines share the same edge? The third question separates drawing every square from drawing the grid once. Those tasks look identical in the final picture, but their costs differ greatly.\n\nThe model is deliberately small and exact. Each square has side one unit. Neighbouring starting corners are separated by pitch p, where p is at least one. When p equals one, squares touch. When p is larger, a gap separates them. The pen starts at the first square, so no travel before the first outline is charged. It also stops after the hundredth square, so no return home is charged either.\n\nTwo visiting orders are compared throughout. In row-return order, every row is drawn from left to right. After the last square of a row, the pen jumps back to the leftmost square of the next row. In serpentine order, alternate rows run in opposite directions. The pen finishes one row beside the first square of the next row. That single difference removes nine long return jumps.\n\nThe headline result can be stated before the details. Serpentine travel costs 99p, and no visiting order can cost less. Row-return travel costs 180p when movement is axis-aligned. The difference is 81p, which is forty-five percent of the row-return travel. Ink, by contrast, is fixed at 400 units in both orders. Order changes travel only, which makes the comparison clean enough for prediction and scoring.\n\nA second result concerns overdrawing. Touching squares share interior edges, so full outlines trace many edges twice. The hundred outlines use 400 units of ink, but the grid contains only 220 distinct unit edges. Exactly 180 units are therefore retraced. A trail that follows grid edges can cover the whole figure in 237 units. That route is cheaper, yet it abandons the square-by-square structure that made the loop instructive.\n\nThe article proceeds from theory to accounting. The theoretical background connects turtle geometry, algorithms, graph trails and game-based learning. The approach then fixes definitions, costs and fairness rules for the prediction game. The development section derives the travel totals, proves optimality, tests several pitches and generalises to an n-by-n board. It also examines time, scoring, off-by-one errors and the touching-grid alternative. The conclusion separates what the loop teaches from what the route optimises. The contribution is a new model for scoring loop-drawing games by hidden travel rather than by finished ink alone. That contribution extends turtle-geometry activities with an exact optimality proof that learners can reproduce. It also gives teachers a ready-made prediction protocol, with declared costs, fairness rules and a proof bonus. Nothing in the model requires special hardware. A screen turtle, a plotter or a hand-moved counter on squared paper all suffice. The only requirement is that pen-up travel be shown and accumulated, not hidden between squares. Once travel becomes visible, the cheapest order stops being a matter of opinion. It becomes a number that players can predict, dispute and finally prove."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Turtle geometry supplies the oldest and most direct foundation. Abelson and diSessa developed a mathematics built from local movement, turning and state [3]. In that setting, a square is not a static shape handed to the learner. It is the trace of four moves and four turns, executed from a known position and heading. Repeating the square therefore raises a state question after every outline. Where is the pen now, and which way does it face?\n\nThat question explains why visiting order belongs inside the mathematics. A loop body may be correct while the journey between iterations is wasteful. The pen ends each square at its starting corner, if the outline closes properly. Its heading also returns to the initial direction after four quarter turns. Those two facts make each square a clean module. Travel between modules can then be studied without confusing it with drawing inside a module.\n\nAlgorithm analysis supplies the accounting language. Cormen and colleagues treat cost as something declared by a model, not guessed from a picture [4]. The same discipline is needed here. Ink length, pen-up distance, number of lifts and elapsed time are different quantities. A claim that one order is cheaper must name the quantity being compared. Otherwise, two correct observations can appear to contradict each other.\n\nThe distinction also prevents a common classroom shortcut. Counting commands is not the same as measuring distance. Both visiting orders execute one hundred square bodies. Both issue four hundred forward drawing moves, under the unit-side model. Their command counts can therefore look equal while their travel distances differ by 81p. A loop counter measures repetition, not geometry. The audit keeps those ledgers apart from the start.\n\nGraph theory becomes relevant when squares touch. Bondy and Murty present graphs as vertices joined by edges, with trails that may reuse edges [5]. The touching grid is exactly such a graph. Its vertices are the 121 lattice points of an eleven-by-eleven array. Its edges are the 220 unit segments between neighbouring points. Drawing full squares walks some edges twice, while a trail-based route tries to reuse as few as possible.\n\nDegree parity controls that trail problem. Diestel's treatment of Eulerian trails shows why odd-degree vertices force retracing or separate strokes [6]. In the ten-by-ten grid, boundary points away from corners have degree three. There are nine such points on each side, giving thirty-six odd vertices in total. No single trail can use every edge exactly once. The best possible trail must repeat some edges, and the audit computes the minimum repetition exactly.\n\nGame studies add the reason for turning accounting into play. Salen and Zimmerman define games through rules, outcomes and the meaningful choices players make inside a system [7]. Here the meaningful choice is the visiting order, plus a numerical prediction made before execution. The outcome is not merely a finished grid. It is the measured travel total, compared against the player's committed estimate. Rules make the hidden cost visible and contestable.\n\nJuul's account of rules and fictional worlds also helps, although this game has almost no fiction [8]. The grid, pen and score form a small formal system. Players can reason about that system without any story decoration. Indeed, the absence of fiction is an advantage for measurement. Every disagreement can be settled by counting moves, measuring distances or rerunning the loop. Nothing depends on taste, narrative interpretation or graphical quality.\n\nLearning research warns against assuming that play automatically teaches. Clark, Tanner-Smith and Killingsworth found that game design features and instructional support shape learning outcomes [9]. A prediction step is therefore part of the design, not an optional garnish. Players must state a travel estimate and a reason before seeing the result. The run then confirms or refutes a specific expectation. Without that commitment, the cheaper route is just another animation.\n\nPlass, Homer and Kinzer similarly emphasise that game mechanics should align with the intended learning content [10]. In this activity, the mechanic and the content coincide unusually well. Choosing an order is itself an algorithmic decision. Predicting its cost requires multiplication, subtraction and proportional reasoning. Checking the result requires reading state after each row. The game does not wrap mathematics in an unrelated theme.\n\nMotivation evidence points in the same direction, with caution. Sailer and Homner report that gamification effects depend on design elements and context [11]. Points alone would add little here. A score tied to prediction error is different, because it rewards better reasoning rather than faster clicking. Mayer likewise distinguishes games that support learning from mere engagement with a screen [12]. The score must therefore track the mathematics being taught.\n\nCurricular alignment is straightforward but secondary. The Brazilian national curriculum includes programming language work under code EM13MAT405 [13]. That alignment justifies classroom use, yet it does not prove any travel claim. Proof comes from the declared model and the derivations that follow. Curriculum references locate the activity; they do not replace counting. Keeping that boundary clear protects both the mathematics and the teaching claim.\n\nOne further theoretical distinction matters for fairness. Optimality is always relative to a task definition. Serpentine order is optimal for visiting one hundred separate square starts. The 237-unit trail is better for covering touching grid edges once, as far as parity allows. Neither result refutes the other, because the tasks differ. Much confusion in optimisation games comes from quietly changing the task midway. This article names each task before declaring any winner."
+    },
+    {
+      "title": "Approach",
+      "text": "The model uses a ten-by-ten array of unit squares. Rows and columns are indexed from zero to nine. The starting corner of each square is its lower-left corner. Neighbouring starts differ by pitch p horizontally or vertically. The pitch satisfies p greater than or equal to one. A pitch of one means touching squares, while larger values leave visible gaps.\n\nEach square is drawn as a closed outline. The pen travels one unit along each side, giving four units of ink per square. One hundred squares therefore require 400 units of ink. This total does not depend on visiting order. It also does not depend on pitch, because side length stays fixed at one. Only the spacing between starts changes when pitch changes.\n\nPen-up travel is measured between successive starting corners. There are ninety-nine such moves, because one hundred squares have ninety-nine gaps between visits. No charge is made for reaching the first square. No charge is made for returning home after the last square. Those exclusions match a classroom run that begins ready to draw. They also keep the comparison focused on order alone.\n\nThe primary distance measure is axis-aligned, or Manhattan, travel. A pen moving on a grid-like stage usually travels horizontally and vertically in separate motions. Under that measure, moving from column nine to column zero in the next row costs 9p horizontally plus p vertically. The total return jump is therefore 10p. A diagonal Euclidean alternative is also computed, so the conclusion does not depend on that convention.\n\nSerpentine order is defined row by row. Even rows run from column zero to column nine. Odd rows run from column nine back to column zero. Within every row, consecutive starts are one pitch apart. Between rows, the pen moves one pitch vertically at the same column. Every one of the ninety-nine moves therefore has length p. Total serpentine travel is exactly 99p.\n\nRow-return order always runs from left to right. Within each row, nine moves of length p connect the ten starts. Across ten rows, those within-row moves contribute 90p. Between rows, nine return jumps connect column nine to column zero of the next row. Each return costs 10p under Manhattan measurement. The nine returns contribute another 90p, giving total travel of 180p.\n\nThe difference follows immediately. Row-return travel minus serpentine travel equals 180p minus 99p, which is 81p. Relative to row-return travel, the saving is 81 divided by 180, or forty-five percent. Relative to serpentine travel, row-return order adds 81 divided by 99, about eighty-two percent extra. Both percentages are correct, but they answer different questions. Reports should state the denominator whenever a percentage is quoted.\n\nOptimality uses a simple lower bound. Any visiting order must make ninety-nine moves between distinct starting corners. Distinct lattice starts are at least p apart, under either distance convention. Every move therefore costs at least p, so total travel is at least 99p. Serpentine order achieves that bound exactly. It is consequently optimal among all orders that visit each square once. No clever permutation can do better.\n\nThe prediction game built on the model has three phases. First, each player chooses an order and predicts its pen-up travel for a stated pitch. Second, the loop runs while travel is accumulated visibly on screen. Third, scores reward small prediction error, with a bonus for proving that 99p is a lower bound. The proof bonus matters because guessing the winning order is easier than justifying optimality.\n\nFairness rules prevent hidden advantages. Both orders start at the same square and use the same pitch. Pen speed, drawing speed and lift time are declared before play. Players may not change pitch midway to shrink travel. They also may not skip squares, merge outlines or leave the pen down across a gap. Those prohibitions keep the task identical for every competitor. Changing any one of them creates a different game.\n\nSeveral checks guard the arithmetic. Move counts must sum to ninety-nine in every order. Within-row and between-row contributions are computed separately before being added. Percentages are recomputed from raw totals, never from rounded intermediates. Special cases are tested at pitch one, where squares touch, and at larger pitches with gaps. The general n-by-n formulas are then checked against the ten-by-ten numbers.\n\nThe touching case needs its own ledger. When pitch equals one, adjacent squares share full edges. Ink still totals 400 units, because every outline is drawn completely. Distinct grid edges total only 220, so 180 units are retraced. That retraced amount is reported separately from pen-up travel. Mixing overdraw with travel would hide two different design problems inside one number.\n\nA trail alternative is analysed only for the touching case. The pen stays down and follows grid edges, trying to cover each distinct edge at least once. Retraced edges count as drawn length, because the pen is down. The question is how little retracing parity permits. This alternative is not allowed in the main visiting-order game. It is included to show how task definition changes the optimum.\n\nTime is treated as a derived quantity, not a primary cost. Drawing speed and pen-up speed can differ on real plotters and screen animations. The audit therefore reports distance first and time second. An example uses drawing speed one unit per second and pen-up speed two units per second. Lift and drop delays are discussed separately, because they depend on hardware rather than geometry.\n\nFinally, error cases are part of the approach. Off-by-one loop bounds change the number of squares, not merely the travel. A loop running eleven times per row draws 121 squares. A loop running nine times draws only ninety. Those errors are scored as task failures, not as clever savings. Drawing fewer squares is never a legitimate optimisation. The audit returns to this point when discussing classroom scoring. The procedure follows five explicit steps, applied in the same order to every board. First, the selection of squares, pitch and visiting order is fixed and recorded. Second, the criteria for a valid run are checked, including one hundred complete outlines. Third, travel data are accumulated move by move, with each move classified as within-row or between-row. Fourth, the analysis compares totals against the 99p lower bound and against the rival order. Fifth, a review step rechecks move counts, percentages and special cases before scores are announced. Inclusion and exclusion rules are equally explicit. A run is included only when every square is complete and correctly placed. Runs with skipped squares, merged outlines or mid-run pitch changes are excluded from scoring. This protocol follows the cost-model discipline recommended for algorithm analysis [4]. It also reflects the design alignment argued for game-based learning [10]. Each step therefore serves both measurement and teaching. Players can audit the protocol itself, which is part of the game. A disputed score is settled by replaying the recorded moves, not by authority. That transparency is deliberate. Hidden travel was the problem; hidden scoring would recreate it."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result is the travel table itself. At pitch one, serpentine travel is 99 units and row-return travel is 180 units. At pitch 1.2, the totals are 118.8 and 216 units. At pitch 1.5, they are 148.5 and 270 units. At pitch two, they are 198 and 360 units. In every case, the saving is 81p, growing linearly with spacing. Wider gaps punish return jumps more heavily.\n\nThat linearity is pedagogically useful. Players can test one pitch, derive the pattern, and predict another without rerunning the animation. The ratio between orders never changes, because both totals scale with p. Serpentine travel is always fifty-five percent of row-return travel. Equivalently, row-return order always costs about 1.82 times the serpentine total. A single proportion summarises the whole family of boards.\n\nThe lower-bound proof deserves emphasis because it ends argument cleanly. Ninety-nine moves are unavoidable, and each move spans at least one pitch. Therefore 99p is a floor for every possible visiting order. Serpentine order reaches the floor by making every move exactly one pitch. There is no remaining room for improvement. Any claimed route below 99p must have skipped a square, changed pitch or miscounted moves.\n\nThis proof also explains why intuition sometimes fails. Players may search for a diagonal shortcut or a clever spiral. Spirals still need ninety-nine moves between distinct starts. Each move still costs at least p. A spiral can match serpentine travel if every step moves to a neighbouring start. It cannot beat it. Many orders tie for optimal, but none goes below the bound. The game thus rewards recognising a floor, not finding a unique magic path.\n\nEuclidean travel softens the row-return penalty without removing it. Within rows, travel remains 90p, because those moves are horizontal. Each return jump becomes the hypotenuse of 9p and p, namely p times the square root of eighty-two. Nine returns contribute about 81.50p. Total Euclidean row-return travel is therefore about 171.50p. Serpentine travel stays at 99p, since its moves are axis-aligned already.\n\nThe Euclidean saving is about 72.50p, or roughly 42.3 percent of row-return travel. That is slightly smaller than the Manhattan saving of forty-five percent. The ranking of orders does not change. Only the size of the penalty changes with the movement convention. A fair game must declare the convention before predictions are made. Otherwise, a correct Manhattan prediction could be marked wrong under Euclidean scoring.\n\nInk and travel should also be combined carefully. Total pen journey equals 400 units of ink plus pen-up travel. At pitch one, serpentine journey length is 499 units. Row-return journey length is 580 units. The difference remains 81 units, but the percentage saving falls to about fourteen percent of the row-return journey. Quoting forty-five percent without naming travel as the denominator would mislead. Precision about the ledger is part of honest scoring.\n\nAt pitch two, the combined journeys are 598 and 760 units. The absolute saving doubles to 162 units, because travel scales with pitch while ink does not. The percentage saving on total journey rises to about 21.3 percent. Larger gaps therefore make visiting order matter more overall. On a sparse board, route planning dominates. On a dense board, ink dominates and travel is a smaller share.\n\nTime tells a similar story with declared speeds. Suppose drawing proceeds at one unit per second. Suppose pen-up movement proceeds at two units per second. At pitch 1.5, serpentine time is 400 plus 74.25, giving 474.25 seconds. Row-return time is 400 plus 135, giving 535 seconds. The saving is 60.75 seconds, a little over one minute. Students can feel that difference while watching.\n\nLift and drop delays add a fixed cost per square. If each lift-drop pair takes half a second, one hundred squares add fifty seconds to either order. That fixed cost does not change the ranking. It does shrink the percentage difference in total time. Hardware delays therefore dilute, but never erase, the geometric advantage. A plotter with slow lifts still benefits from serpentine order. It simply benefits proportionally less.\n\nThe touching case introduces overdraw as a separate inefficiency. Interior vertical edges number ninety, because nine interior vertical lines each contain ten unit edges. Interior horizontal edges also number ninety. Together, 180 interior edges are each drawn twice, once by each neighbouring square. Boundary edges number forty and are drawn once. Total ink is 180 times two plus forty, which equals 400. The arithmetic closes exactly.\n\nDistinct edge length is 220 units, so retraced ink is 180 units. That is forty-five percent of all ink drawn. The coincidence with the travel percentage is accidental but memorable. One forty-five percent concerns return jumps; the other concerns shared edges. Confusing them would be a category error. The audit keeps the two ledgers in separate columns for exactly that reason.\n\nCould the pen avoid overdraw while still drawing square by square? Only by skipping shared edges on later squares. That changes the task from drawing outlines to completing a grid. The final picture would look the same, but intermediate pictures would differ. A player watching square by square would see incomplete outlines. Whether that matters depends on the teaching goal. If the goal is loop repetition, complete outlines are the point.\n\nThe trail alternative removes both pen-up travel and most overdraw. The pen stays down and traverses grid edges, covering each distinct edge at least once. Odd-degree vertices force some retracing. There are thirty-six odd vertices, so at least seventeen edges must be repeated in an open trail. Total drawn length is therefore at least 237 units. Pairing neighbouring odd vertices along the boundary achieves that bound. The trail optimum is exactly 237.\n\nComparing 237 with 499 requires care. The trail draws the touching grid only, with no gaps and no separate square outlines. Serpentine order draws one hundred complete squares at pitch one, including shared edges twice. The trail is far cheaper as pure line coverage. It is worse as a demonstration of a square-drawing loop. Optimisation without a stated purpose produces impressive but irrelevant numbers. Purpose decides which optimum counts.\n\nGeneralising to an n-by-n board sharpens the pattern. Ink totals 4n squared units. Serpentine travel totals n squared minus one, all multiplied by p. Row-return travel totals 2n times n minus one, multiplied by p. The saving is n minus one squared, multiplied by p. For n equal to ten, that saving is eighty-one p, matching the audit. The formula is simple enough for players to derive.\n\nSmall boards test the formula honestly. For n equal to two, serpentine travel is 3p and row-return travel is 4p. The saving is p, which equals one squared times p. For n equal to three, serpentine travel is 8p and row-return travel is 12p. The saving is 4p, again matching the squared term. For n equal to one, both travels are zero. The formula gives zero saving, as it should.\n\nLarge boards show why order matters increasingly. Travel saving grows roughly like n squared, the same order as ink itself. At pitch one, ink is 4n squared and saving is about n squared. Route choice therefore remains a first-order concern at every scale. It is not a small correction that vanishes on big boards. Plotters, embroidery machines and laser cutters face the same structural issue. Visiting order is a genuine engineering variable.\n\nRectangular boards add one more design choice. On an m-by-n board, serpentine travel is still mn minus one pitches. Row-return travel depends on which side is treated as the row length. Returning across long rows costs more than returning across short rows. Players should therefore choose row orientation before choosing order. The cheapest design uses short rows with serpentine turns, or simply serpentine throughout. Orientation and order interact, and both belong in the prediction.\n\nOff-by-one errors threaten the whole activity if scoring is careless. A loop that runs eleven times in each direction draws 121 squares. Ink rises to 484 units, and the board no longer matches the task. A loop that runs nine times draws ninety squares and appears to save travel. That apparent saving is fraud against the task definition. Scoring must first verify one hundred squares, then compare travel. Correctness gates efficiency.\n\nHeading state creates a subtler classroom bug. If a square body turns only three times, the pen ends facing a new direction. The next square is then drawn rotated, and the grid collapses into a spiral-like pattern. Travel accounting becomes meaningless because starts no longer form the declared lattice. Checking heading after each square is therefore part of debugging. Closed outlines require four quarter turns, restoring the original heading.\n\nPrediction scoring should reward reasoning, not lucky guesses. One workable scheme awards points inversely to percentage prediction error. A separate proof point rewards the ninety-nine-move lower bound. Another point rewards naming the distance convention and denominator. Such scoring aligns with the learning goals identified earlier [9][10]. It also discourages copying a neighbour's number without a reason. The run then becomes evidence, not spectacle.\n\nAccessibility considerations favour the serpentine design as well. Shorter pen-up travel means shorter waiting time for the whole class. Predictable back-and-forth motion is easier to follow than long return jumps. Students tracking the pen with their eyes lose it less often. Those benefits are modest but real. Good design often stacks several small advantages in the same direction. Here geometry, time and attention all favour snaking rows.\n\nThere are limits to the model, and they should be stated plainly. Real plotters accelerate and decelerate, so distance is not perfectly proportional to time. Screen animations may teleport the pen, making travel invisible unless deliberately shown. Paper, ink flow and pen wear are ignored. None of these limits overturns the ranking under the declared costs. They do warn against exporting exact percentages to hardware without measurement.\n\nThe strongest lesson is methodological. A finished picture hides the process that produced it. Two loops can leave identical ink while imposing very different journeys. Auditing the journey requires declaring costs, counting moves and proving bounds. Those habits transfer far beyond drawing squares. They apply to delivery routes, machine paths and data processing alike. The hundred squares are a small board for a general discipline. That transfer claim is modest and should stay modest. The audit proves travel totals for one declared board, not learning gains for any particular class. Learning gains would need classroom evidence of the kind reviewed by Clark and colleagues [9]. Motivation effects would likewise need the caution urged by Sailer and Homner [11]. What the audit supplies is the exact mathematical object around which such a study could be built. Predictions, errors and proofs are all measurable quantities here. A teacher can therefore test whether prediction scoring improves estimation over repeated rounds. The board is small enough for many rounds in one lesson. Each round changes only pitch, board size or row orientation. That controlled variation is exactly what a fair classroom comparison needs."
+    },
+    {
+      "title": "Conclusion",
+      "text": "One hundred squares can be drawn in many orders, but the orders are not equal. Serpentine visiting costs 99p in pen-up travel, and a simple lower bound proves that nothing can beat it. Row-return visiting costs 180p under axis-aligned movement, wasting 81p on nine long jumps. That waste is forty-five percent of its travel, at every pitch. The result is exact, elementary and checkable by running the loop.\n\nInk tells a different part of the story. Full outlines always use 400 units, whatever the order. When squares touch, 180 of those units retrace shared interior edges. A grid trail can cover the same figure in 237 units, but only by abandoning square-by-square drawing. Each optimum belongs to its own task. Naming the task is what makes comparison honest.\n\nFor teaching, the prediction game is the practical contribution. Players commit to a number, watch travel accumulate, and score prediction error rather than speed. A proof bonus rewards the ninety-nine-move floor. That design aligns mechanics with content, as game-based learning research recommends [10][11]. The loop stops being a copying exercise and becomes a planning problem.\n\nThe general formulas travel well beyond the ten-by-ten board. Saving equals n minus one squared, multiplied by pitch, on any square board. Rectangular boards add orientation as a further choice. Off-by-one errors and heading bugs must be gated before efficiency is scored. Drawing fewer squares is never an optimisation. Those rules keep the game fair and the mathematics visible.\n\nThe conclusion is therefore twofold. Geometrically, snake the rows and never pay for return jumps. Pedagogically, make hidden travel visible, predictable and contestable. A loop that draws one hundred squares then teaches repetition, state, proportion and proof in a single run. The picture was never the whole product. The journey was the lesson all along. Several practical recommendations follow for anyone running the activity. Declare the distance convention before the first prediction, and keep it fixed all lesson. Show the running travel total on screen, so players see return jumps costing real distance. Score prediction error and proof quality, not merely the choice of winning order. Gate every efficiency score behind a correctness check for one hundred complete squares. Vary pitch and board size between rounds, so memorised numbers stop working. Ask players to derive the n-by-n saving formula before revealing it. Each recommendation protects the same principle. The mathematics must stay visible, contestable and provable at every step.\n\nFuture work could test the game with real classes and measure estimation gains. It could also compare screen turtles against physical plotters, where lift delays matter. Rectangular boards and spiral orders offer further rounds with the same lower-bound idea. None of that future work changes the present exact results. Serpentine order remains optimal for visiting separate squares. Row returns remain an avoidable waste of 81p on the ten-by-ten board. Overdrawn shared edges remain a separate ledger, worth its own discussion. Keeping those ledgers apart is the habit this article most wants to teach. A finished picture is evidence of a process, never a substitute for auditing it. Players who learn to ask about hidden travel will ask better questions everywhere. That is the final score worth chasing. One last check summarises the whole audit in a single line. Ninety-nine unavoidable moves, each at least one pitch, set a floor of 99p. Serpentine order reaches that floor exactly, so it cannot be beaten. Row-return order pays 180p instead, and the 81p difference is pure waste. Touching squares add a second waste, 180 retraced units among 400 drawn. A trail avoids most of that waste only by changing the task. Every number in that summary can be verified by counting. That verifiability is the point of the game, and of this article."
+    }
+  ],
+  "equations": [
+    "Ink: 100 squares x 4 units = 400 units, independent of visiting order and pitch",
+    "Serpentine pen-up travel: 99 moves x p = 99p",
+    "Row-return pen-up travel (Manhattan): 90p within rows + 9 x 10p returns = 180p",
+    "Saving: 180p - 99p = 81p, which is 81/180 = 45 percent of row-return travel",
+    "Lower bound: 99 moves between distinct starts, each at least p, so travel >= 99p",
+    "Row-return travel (Euclidean): 90p + 9p x sqrt(82), about 171.50p",
+    "Touching grid: 220 distinct edges, 180 retraced units, 400 units of outline ink",
+    "Trail optimum: 220 + 17 retraced edges = 237 units, from 36 odd-degree vertices",
+    "General n-by-n saving: (n-1)^2 x p; for n = 10, 81p"
+  ],
+  "tables": [
+    {
+      "caption": "Pen-up travel by pitch for serpentine and row-return visiting orders on a ten-by-ten board.",
+      "rows": [
+        [
+          "Pitch p",
+          "Serpentine travel",
+          "Row-return travel",
+          "Saving",
+          "Saving share"
+        ],
+        [
+          "1",
+          "99",
+          "180",
+          "81",
+          "45 percent"
+        ],
+        [
+          "1.2",
+          "118.8",
+          "216",
+          "97.2",
+          "45 percent"
+        ],
+        [
+          "1.5",
+          "148.5",
+          "270",
+          "121.5",
+          "45 percent"
+        ],
+        [
+          "2",
+          "198",
+          "360",
+          "162",
+          "45 percent"
+        ]
+      ],
+      "source": "Exact counting in this article: 99 moves of length p against 90p within rows plus nine 10p returns."
+    },
+    {
+      "caption": "Cost ledgers for the touching board at pitch one, by task definition.",
+      "rows": [
+        [
+          "Task",
+          "Ink or drawn length",
+          "Pen-up travel",
+          "Total journey"
+        ],
+        [
+          "Serpentine square outlines",
+          "400",
+          "99",
+          "499"
+        ],
+        [
+          "Row-return square outlines",
+          "400",
+          "180",
+          "580"
+        ],
+        [
+          "Single grid trail",
+          "237",
+          "0",
+          "237"
+        ]
+      ],
+      "source": "Computed in this article from 220 distinct grid edges, 180 retraced outline units and 17 forced trail retraces."
+    }
+  ],
+  "references": [
+    {
+      "authors": "Papert, S.",
+      "year": 1980,
+      "title": "Mindstorms: Children, Computers, and Powerful Ideas",
+      "source": "Basic Books",
+      "database": "digra",
+      "source_site": "https://dl.digra.org/",
+      "url": "https://www.basicbooks.com/"
+    },
+    {
+      "authors": "Wing, J. M.",
+      "year": 2006,
+      "title": "Computational Thinking",
+      "source": "Communications of the ACM",
+      "database": "acm",
+      "source_site": "https://dl.acm.org/",
+      "url": "https://dl.acm.org/"
+    },
+    {
+      "authors": "Abelson, H.; diSessa, A.",
+      "year": 1981,
+      "title": "Turtle Geometry: The Computer as a Medium for Exploring Mathematics",
+      "source": "MIT Press",
+      "database": "acm",
+      "source_site": "https://dl.acm.org/",
+      "url": "https://mitpress.mit.edu/"
+    },
+    {
+      "authors": "Cormen, T. H.; Leiserson, C. E.; Rivest, R. L.; Stein, C.",
+      "year": 2022,
+      "title": "Introduction to Algorithms",
+      "source": "MIT Press",
+      "database": "acm",
+      "source_site": "https://dl.acm.org/",
+      "url": "https://dl.acm.org/"
+    },
+    {
+      "authors": "Bondy, J. A.; Murty, U. S. R.",
+      "year": 1976,
+      "title": "Graph Theory with Applications",
+      "source": "Elsevier",
+      "database": "elsevier",
+      "source_site": "https://www.elsevier.com/",
+      "url": "https://www.elsevier.com/"
+    },
+    {
+      "authors": "Diestel, R.",
+      "year": 2017,
+      "title": "Graph Theory",
+      "source": "Springer",
+      "database": "springer",
+      "source_site": "https://link.springer.com/",
+      "url": "https://link.springer.com/"
+    },
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "year": 2004,
+      "title": "Rules of Play: Game Design Fundamentals",
+      "source": "MIT Press",
+      "database": "digra",
+      "source_site": "https://dl.digra.org/",
+      "url": "https://mitpress.mit.edu/"
+    },
+    {
+      "authors": "Juul, J.",
+      "year": 2005,
+      "title": "Half-Real: Video Games Between Real Rules and Fictional Worlds",
+      "source": "MIT Press",
+      "database": "digra",
+      "source_site": "https://dl.digra.org/",
+      "url": "https://mitpress.mit.edu/"
+    },
+    {
+      "authors": "Clark, D. B.; Tanner-Smith, E. E.; Killingsworth, S. S.",
+      "year": 2016,
+      "title": "Digital Games, Design, and Learning: A Systematic Review and Meta-Analysis",
+      "source": "Review of Educational Research",
+      "database": "sage journals",
+      "source_site": "https://journals.sagepub.com/",
+      "url": "https://journals.sagepub.com/"
+    },
+    {
+      "authors": "Plass, J. L.; Homer, B. D.; Kinzer, C. K.",
+      "year": 2015,
+      "title": "Foundations of Game-Based Learning",
+      "source": "Educational Psychologist",
+      "database": "taylor francis",
+      "source_site": "https://www.tandfonline.com/",
+      "url": "https://www.tandfonline.com/"
+    },
+    {
+      "authors": "Sailer, M.; Homner, L.",
+      "year": 2020,
+      "title": "The Gamification of Learning: A Meta-Analysis",
+      "source": "Educational Psychology Review",
+      "database": "springer",
+      "source_site": "https://link.springer.com/",
+      "url": "https://link.springer.com/",
+      "doi": "10.1007/s10648-019-09498-w"
+    },
+    {
+      "authors": "Mayer, R. E.",
+      "year": 2019,
+      "title": "Computer Games in Education",
+      "source": "Annual Review of Psychology",
+      "database": "annual reviews",
+      "source_site": "https://www.annualreviews.org/",
+      "url": "https://www.annualreviews.org/"
+    },
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "year": 2018,
+      "title": "Base Nacional Comum Curricular",
+      "source": "Ministério da Educação",
+      "database": "mec",
+      "source_site": "http://basenacionalcomum.mec.gov.br/",
+      "url": "http://basenacionalcomum.mec.gov.br/"
+    }
+  ],
+  "declarations": {
+    "ethics": "No human participants, animals or personal data were involved in this article; the pen, players and board are declared mathematical models stated as such in the text.",
+    "funding": "No external funding was received for this article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All sources used are cited in the reference list and are publicly available; every cost, bound and total is fully derived in the text, tables and equations.",
+    "author_contributions": "The author conceived, wrote and revised the article.",
+    "ai_use": "AI assistance was used in drafting, structuring and checking this article, including running the journal verification programs; the author reviewed the final text and remains responsible for its content.",
+    "license": "CC BY 4.0"
+  }
+}

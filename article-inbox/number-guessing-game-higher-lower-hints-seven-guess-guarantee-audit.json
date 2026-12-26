@@ -1,0 +1,282 @@
+{
+  "title": "Higher or Lower in Seven Guesses: An Audit of the Number Guessing Game",
+  "slug": "number-guessing-game-higher-lower-hints-seven-guess-guarantee-audit",
+  "discipline": "Game",
+  "bncc": "EM13MAT315",
+  "journal": "Dragonfly Journal of Game",
+  "author": "Paulo Sérgio de Andrade",
+  "orcid": "0009-0007-6299-2008",
+  "language": "en",
+  "published_at": "2026-12-26T16:45:10Z",
+  "article_type": "theoretical",
+  "abstract": "A secret integer between 1 and 100, answered only by higher, lower or correct, looks like a parlour diversion. The objective of this article is to audit the number guessing game and its seven guess guarantee. The method models every strategy as a decision tree, counts the leaves available at each depth, and compares midpoint play with sequential, random and adversarial alternatives. It also tests smaller and larger ranges, a skewed secret distribution, and the effect of one false hint. The results show that six guesses can cover at most 63 secrets, while seven can cover 127. Midpoint play therefore always finishes within seven guesses on the 1 to 100 range. Its average cost is exactly 5.8 guesses when every secret is equally likely. Sequential play averages 50.5 guesses and can require 100. An adversarial host who fixes no secret in advance can force the seventh guess, but cannot force an eighth against midpoint play. In conclusion, the contribution is a new model that separates worst case, average case and host power. Teachers and designers should state the range, the hint rules and the success criterion before calling any strategy optimal.",
+  "keywords": [
+    "number guessing game",
+    "higher or lower",
+    "binary search",
+    "decision tree",
+    "worst case",
+    "adversarial host"
+  ],
+  "classification": [
+    "Game Studies",
+    "Search Games and Algorithms"
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Few games fit into a single spoken sentence. One player chooses a secret integer between 1 and 100. The other player names a number. The answer is higher, lower or correct. Nothing else is needed: no board, no cards, no dice and no screen. Yet this bare exchange contains a complete problem about information, strategy and proof. The problem is that familiar advice, such as always guessing the middle, is usually repeated without its conditions. When does the middle actually guarantee success? How many guesses should a good player expect? What changes if the host never fixed a secret at all?\n\nThose questions matter because the same structure appears far beyond the parlour. A thermostat search, a fault isolated by yes or no tests, and a database lookup all narrow a candidate set by comparisons. The guessing game strips those settings down to their logical skeleton. Rules define which answers are legal and when play ends [1]. The fiction is almost absent, so the rule system itself becomes the object of attention [2]. That makes the game an unusually honest teaching device. Every claim about good play can be checked by counting.\n\nThe central claim audited here is the seven guess guarantee. Many players know that halving the interval finds a number from 1 to 100 within seven tries. Fewer can explain why six tries cannot promise the same result. The explanation is not that six guesses feel too few. It is a counting argument about decision trees. Each guess can be the final answer for only one secret, and each wrong answer splits the remaining candidates into two groups. Six levels of such splitting hold at most 63 final positions. Seven levels hold 127. The range of 100 therefore sits strictly between two capacities.\n\nThis article treats that counting argument as the start, not the finish. A guarantee about the worst case says nothing by itself about the average case. Midpoint play averages 5.8 guesses under a uniform secret, a figure derived exactly below. Sequential play, naming 1, then 2, then 3, averages 50.5 guesses. Random play without repetition has the same average, although its worst case is also 100. These contrasts show that a strategy must be judged against a stated criterion. Worst case, average case and probability of success within a fixed budget are three different contests.\n\nTwo further twists expose hidden assumptions. First, a host may answer adaptively, keeping whichever side of the guess is larger, without committing to a secret in advance. Such a host can force seven guesses against midpoint play. The host still cannot force an eighth, provided every answer stays consistent with at least one candidate. Second, a single false hint destroys the ordinary interval argument. The candidate set is then no longer a simple interval, because candidates must be tagged by whether the lie has already been spent. Both twists are playable variants, and both change what optimal means.\n\nThe objective is therefore threefold. The article proves the seven guess guarantee and its sharpness. It computes exact average costs for the main strategies on declared ranges. It also maps the boundary where the guarantee breaks: larger ranges, skewed secrets, adaptive hosts and false hints. The contribution is a new model that keeps those boundaries visible in one audit. Readers should finish able to design a fair version of the game, not merely to win the standard one.\n\nA concrete transcript shows why the audit is needed. Suppose the secret is 73 and the guesses are 50, 75, 62, 68, 71 and 73. The game ends in six guesses, and the player feels skilled. Suppose instead that the secret is 100 and midpoint play runs 50, 75, 88, 94, 97, 99 and 100. The same strategy now takes seven guesses, and the player may feel that something went wrong. Nothing went wrong in either case. The first secret sat at depth six in the tree. The second sat at depth seven. Judging a strategy by one transcript confuses the position of the secret with the quality of the play [2]. The audit therefore evaluates whole trees, never single games.\n\nThe stakes are modest, and that is the point. Because nothing rides on the outcome, players can afford to examine their own reasoning. A wrong guess costs only a turn. A flawed strategy reveals itself within minutes. The game is a laboratory with the safety equipment built in."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Game studies begins with the distinction between rules and the meanings players attach to them. Salen and Zimmerman describe a game as a system in which players engage in artificial conflict, defined by rules, with a quantifiable outcome [1]. The guessing game fits that description with unusual purity. The conflict is between the guesser and an unknown state. The outcome is a count of guesses. Even the drama of the final answer comes from the rule that only three replies are allowed. Remove the higher and lower replies, and the same secret becomes a lottery. Keep them, and each reply carries usable information.\n\nJuul's account of games as rule-bound systems with variable outcomes clarifies a second point [2]. The secret is fixed, but the path to it is not. Two guessers facing the same secret can produce very different transcripts. One transcript may reveal careful interval control. Another may reveal lucky jumps. Evaluating play from a single transcript is therefore unsafe. A strategy is a rule for choosing the next guess after every possible history. It must be judged across all secrets it might face, not across the one secret that happened to occur. This distinction between a transcript and a strategy runs through the whole audit.\n\nComputer science gives the strategy a precise shape: a decision tree. Each internal node is a guess. Its correct branch ends the game. Its higher and lower branches continue to smaller candidate intervals. Binary search is the classical algorithm built on exactly this structure [3]. Knuth's treatment of searching emphasises both the comparison count and the shape of the tree that comparisons generate [4]. A balanced tree keeps every secret near the root. A degenerate tree, produced by sequential guessing, pushes most secrets deep into one long chain. The visual difference between those trees is the whole difference between 5.8 and 50.5 average guesses.\n\nInformation theory supplies the lower bound that no tree can escape. Shannon showed how uncertainty can be measured and how answers reduce it [5]. A uniform secret from 1 to 100 carries log2(100), about 6.64 bits, of uncertainty. Cover and Thomas develop the entropy machinery that makes such statements rigorous [6]. A higher or lower answer looks like one bit, but the correct answer also ends play, so the accounting needs care. The clean bound here is combinatorial rather than entropic. A tree of depth six has at most 63 guess nodes, so it can name at most 63 distinct secrets. No cleverness in choosing guesses can create a sixty-fourth node.\n\nGame theory adds the adversarial reading. Osborne and Rubinstein formalise strategic interaction in which each side anticipates the other's choices [7]. In the adaptive variant, the host is not a passive keeper of a secret. The host is an opponent who answers so as to prolong the game, subject to consistency. That change turns a search problem into a genuine two-player contest. The value of that contest, under optimal play on both sides, is exactly seven guesses for the 1 to 100 range. The guesser can guarantee no more than seven. The host can guarantee at least seven. Neither side can improve on that value.\n\nLearning research explains why such a small game deserves classroom time. Clark, Tanner-Smith and Killingsworth found that digital games can support learning when their mechanics align with the target ideas [8]. Plass, Homer and Kinzer argue that game-based learning works through designed features, not through play alone [9]. Here the mechanic is interval halving, and the target idea is exponential capacity. The alignment is direct: each guess visibly discards about half the candidates. Sailer and Homner report that gamification effects depend on design elements rather than on points and badges alone [10]. A scoreboard added to guessing would teach little. The feedback rule itself is the lesson.\n\nMayer's review of computer games in education stresses that claims for games must specify what is learned and how it is measured [11]. That caution shapes the present audit. The article does not claim that guessing numbers makes students generally better at mathematics. It claims something narrower and checkable. A player who can state the capacity bound, compute the average and name the host assumptions understands this game. The Brazilian curricular reference used for alignment concerns algorithms and flowcharts in problem solving [12]. Writing the midpoint strategy as a loop with a stopping condition is exactly that kind of formalisation. Theory thus converges from four directions: rules, trees, information and learning design.\n\nA further theoretical lens is the distinction between a bound and a construction. The capacity count proves that six guesses cannot guarantee success on 100 candidates. That is a bound: it limits every possible strategy. Midpoint play proves that seven guesses always suffice. That is a construction: it exhibits one strategy meeting the bound. When a bound and a construction meet, the value is settled exactly, and no further search for a better strategy can succeed. Knuth's searching analysis repeatedly uses this pattern of matching lower and upper bounds [4]. The guessing game is small enough for students to see both halves in one sitting. Many larger problems in computing are hard precisely because the two halves do not meet.\n\nEntropy also explains why the average sits below the guarantee. The uncertainty is about 6.64 bits, while the guarantee allows seven answers. Most secrets are resolved before the budget runs out, because the tree has spare capacity at depth seven. Spare capacity is what early finishes are made of."
+    },
+    {
+      "title": "Approach",
+      "text": "The method is exact enumeration on declared models, not sampling. No players were observed and no transcripts were collected. Every number reported below is derived by counting nodes in a decision tree or by averaging depths over a stated distribution. This choice follows the structure of the game itself. Because the candidate set is finite and small, exact answers are available. Simulation would add noise where proof is possible. Where a distribution is invented for illustration, the text says so explicitly and gives its parameters.\n\nThe base model has five declared elements. The secret is an integer from 1 to 100 inclusive. The host answers higher, lower or correct, always truthfully. The guesser may name any integer, although guesses outside the current interval are shown to be wasteful. Play ends on a correct answer, and the score is the number of guesses used. The base distribution is uniform, so each secret has probability 0.01. Variants then change one element at a time: the range, the distribution, the host commitment, or the truthfulness of hints. Changing one element at a time keeps each effect attributable.\n\nThe first step of the analysis is the capacity count. A strategy using at most k guesses is a decision tree of depth at most k. Level one holds one guess node. Each node has at most two continuing branches, so level i holds at most 2 raised to the power i minus 1 nodes. Summing the levels gives the capacity 2 to the power k, minus 1. For k equal to six, the capacity is 63. For k equal to seven, it is 127. Comparing those capacities with the range size settles which guarantees are possible. This step uses the tree language of binary search [3] and the comparison counting tradition behind it [4].\n\nThe second step computes average cost. For a uniform secret, the average is the sum of depths of all secret nodes divided by the number of secrets. The optimal tree fills the shallowest levels first. On the 1 to 100 range, the level counts are 1, 2, 4, 8, 16, 32 and 37. Multiplying each count by its depth and summing gives 580. Dividing by 100 gives exactly 5.8 guesses. The same procedure is applied to ranges of 10, 31, 32, 63, 64, 127, 128 and 1000. Those ranges were selected because they straddle capacity thresholds. A range just above a threshold is where intuition most often fails.\n\nThe third step compares named strategies under identical criteria. Midpoint play guesses the lower middle of the current interval. Sequential play guesses upward from the bottom. Random play without repetition guesses a random permutation. Each strategy is scored by worst case, uniform average, and success probability within six guesses. Keeping the criteria fixed prevents a common rhetorical trick. A strategy can look brilliant under one criterion and poor under another. The audit reports all three so that the reader can see the trade-off rather than inherit a verdict.\n\nThe fourth step stress-tests the assumptions. An adaptive host keeps the larger side after every guess. A skewed distribution gives the secret 50 probability 0.20 and spreads the remaining 0.80 evenly over the other 99 values. A lying variant allows exactly one false higher or lower answer. Each stress test asks the same question: which part of the base guarantee survives? The inclusion criteria for a variant were that it remain playable by hand and that its effect be computable exactly or bounded rigorously. Variants requiring software to evaluate were excluded. This protocol keeps the audit reproducible with pencil, paper and the tables provided.\n\nReproducibility was treated as part of the method. Every table entry can be recomputed from the capacity formula and the level counts given in the text. A reader with a spreadsheet can verify the depth sum of 580 in under a minute. A reader with only paper can draw the first three levels of the tree and extrapolate the pattern. The adversarial transcript is given as explicit interval sizes, so the host's forcing strategy can be replayed by hand. The skewed distribution is stated with exact probabilities rather than described loosely. These choices follow the learning literature's insistence on specified, checkable claims [11]. Nothing in the audit depends on software, sampling or trust in the author's arithmetic.\n\nOne exclusion deserves explicit mention. Guesses outside the current interval were treated as legal but dominated, since they cannot be correct and their answer is already known. No optimal strategy uses them. Recording that exclusion matters, because beginners often guess outside the interval after a confusing answer. The method counts such guesses as errors of play, not as features of the game."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The capacity result is the spine of the audit. Six guesses can name at most 63 distinct secrets, because the levels of a depth six tree hold 1, 2, 4, 8, 16, 32 and those six levels sum to 63 exactly. A seventh level adds up to 64 further nodes, raising capacity to 127. The results show that the 1 to 100 range cannot be guaranteed in six guesses by any strategy whatsoever. This is not a limitation of midpoint play. It is a limitation of arithmetic. Any teacher who promises a six guess guarantee on this range is promising the impossible [3].\n\nMidpoint play achieves the bound that capacity permits. Guessing 50 first leaves 49 candidates below and 50 above. The larger side has 50 candidates, and 50 fits within the six guess capacity of 63. Each subsequent guess again keeps the larger surviving side within the capacity of the remaining budget. The interval sizes along the worst path are 100, 50, 25, 12, 6, 3 and 1. Seven guesses therefore always suffice. The finding demonstrates the classic binary search guarantee in its smallest playable form [4]. It also shows why the first guess need not be exactly central. Any first guess from 37 to 64 leaves both sides at most 63, so any of those openings still guarantees seven.\n\nThat slack in the opening is pedagogically valuable. Students often believe that 50 is magic and that 49 or 51 ruins the strategy. The capacity argument shows otherwise. What matters is not the exact centre but the size of the larger side relative to the remaining capacity. A first guess of 37 leaves 63 candidates above, which exactly fills a six level tree. A first guess of 36 leaves 64 above, and 64 exceeds the capacity of 63, so the guarantee dies. The boundary between a safe opening and a reckless one is sharp and computable. Few classroom games offer a boundary that clean.\n\nThe average case tells a different, complementary story. Under a uniform secret, midpoint play averages exactly 5.8 guesses. The depth distribution is 1 secret found in one guess, 2 in two, 4 in three, 8 in four, 16 in five, 32 in six and 37 in seven. Only 37 percent of secrets need the full seven guesses. Sixty-three percent are found within six. A player who budgets six guesses and plays midpoint therefore succeeds with probability 0.63. The evidence indicates that the worst case, although famous, is not the typical case. Reporting only the guarantee hides how often the game ends early.\n\nSequential play exposes the cost of ignoring hints. Guessing 1, 2, 3 and so on uses the higher answer only to confirm what the player already intended to do next. Its worst case is 100 guesses. Its uniform average is 50.5 guesses, the mean of the depths 1 through 100. Its probability of success within six guesses is only 0.06. Random play without repetition matches those figures exactly in expectation, because a random permutation places the secret uniformly among positions 1 to 100. The comparison reveals that randomness is not a strategy for using information. It is a way of declining to use it [5].\n\nRange size changes the guarantee in steps, not smoothly. A range of 63 is guaranteed in six guesses, and its optimal average is about 5.10. A range of 64 needs seven guesses in the worst case, although its average rises only to 5.125. Adding one candidate crosses a capacity threshold and moves the guarantee, while barely moving the average. The same step appears between 127 and 128, where the guarantee moves from seven to eight. Designers who choose a range for a classroom activity should know which side of a threshold they are on. A range of 100 feels round, but a range of 63 is the largest that fits a six guess budget.\n\nThe 1 to 1000 range shows the power of halving at a larger scale. Ten guesses guarantee success, because capacity at depth ten is 1023. The optimal uniform average is 8.987 guesses. Sequential play on that range averages 500.5 guesses. The ratio between informed and uninformed play grows with the range, while the informed cost grows only logarithmically. This is the same phenomenon that makes binary search indispensable in computing [3]. The guessing game lets a student feel logarithmic growth as a sequence of answers, long before the notation arrives. Each extra guess doubles the range that can be handled.\n\nThe adaptive host variant changes who holds the power. Suppose the host fixes no secret and always keeps the larger side. Against midpoint openings, the surviving intervals can be 100, 50, 25, 12, 6, 3 and 1 candidates. The host forces the seventh guess. Yet the host cannot force an eighth, because the interval still shrinks within capacity at every step. The value of this adversarial game is therefore exactly seven [7]. The result shows that the guarantee never depended on the host's honesty about a pre-chosen secret. It depended only on consistency. A host who answers consistently, even maliciously, cannot beat the tree.\n\nThat insight has a practical corollary for digital versions of the game. A program that answers adaptively is not cheating, provided its answers remain consistent with some secret. It is simply playing the host side optimally. Players who feel cheated when every game lasts seven guesses are detecting optimal host play, not fraud. Designers should decide which experience they want. A fixed random secret gives varied game lengths averaging 5.8. An adaptive host gives a constant seven, which feels rigged even though it is fair. The rules, as Salen and Zimmerman insist, produce the experience [1].\n\nSkewed secrets break the symmetry that makes midpoint play optimal on average. Consider the invented distribution in which the secret is 50 with probability 0.20, and each other value shares the remaining 0.80 equally. Guessing 50 first now wins immediately one time in five. The midpoint tree's expected cost under this distribution falls to about 4.88 guesses. More importantly, a tree designed for the skewed distribution would place other likely values shallower than midpoint play does. Human hosts who choose secrets freely are rarely uniform. Favourite numbers, round numbers and numbers near the middle are chosen more often. Against a human host, guessing a psychologically likely value early can beat the midpoint on average, while surrendering the worst case guarantee.\n\nThe trade-off between average and worst case is therefore a design choice, not a defect. A tournament that rewards the fastest average should allow exploitative openings. A puzzle that promises a solution within seven should demand capacity-safe play. Juul's distinction between the rule system and the player's goals is exactly at stake here [2]. The same rules support different objectives. Confusion arises only when the objective is left unstated. The audit's recommendation is to print the objective on the score sheet: fewest guesses on average, or guaranteed within seven, or most successes inside six.\n\nOne false hint is the most destructive variant. With truthful hints, the candidate set is always an interval. After one possible lie, each candidate carries a state: the lie is still available, or the lie has been spent. Candidates outside the apparent interval may still be alive if the answer that excluded them was the lie. The state space roughly doubles, and the simple halving argument collapses. A counting bound for yes or no searching with one lie shows that seven questions cannot cover 100 candidates, since 100 times 8 exceeds 128. The exact optimum for the higher or lower version requires more care, but the direction is clear. Trust is a resource in this game, and spending it costs guesses [6].\n\nFeedback richness is the mirror image of the lying variant. If the host also reports distance, or warmer and colder, each answer carries more information and the tree can be shallower. If the host reports only correct or wrong, each guess eliminates one candidate and the game becomes sequential search. The higher or lower hint sits at a sweet spot. It carries enough information for logarithmic play, yet little enough that the counting argument remains visible. Plass and colleagues argue that such alignment between mechanic and concept is what makes a game instructive [9]. Richer feedback would finish the game faster and teach less about capacity.\n\nClassroom use follows naturally from the audit structure. Students can first play as guessers against a fixed secret and record their transcripts. They can then play as adaptive hosts and discover that seven guesses can always be forced. Finally, they can attempt the impossible task of guaranteeing six, and fail informatively. Clark and colleagues' review suggests that such active manipulation beats passive demonstration [8]. The failure at six is the lesson, because it motivates the capacity proof. Sailer and Homner's caution applies as well: adding points for fast wins would reward lucky openings and obscure the proof [10]. The score that matters is the guarantee, not the trophy.\n\nSeveral limitations bound these conclusions. The analysis assumes integer secrets, truthful or consistently adaptive hosts, and guesses that may repeat only wastefully. It does not model players who mishear hints, hosts who make arithmetic slips, or secrets drawn from a known human distribution. The skewed example is invented and declared, not measured. Mayer's standard for game claims requires that scope to be stated plainly [11]. Within that scope, however, every number is exact. The capacity bound, the 5.8 average, the threshold ranges and the adversarial value of seven are proved, not estimated. That exactness is the article's main evidence.\n\nA final design question is which range a designer should choose. For a first encounter, 1 to 31 fits a five guess guarantee and ends quickly. For the classic experience, 1 to 100 with seven guesses balances tension and fairness. For a demonstration of logarithmic power, 1 to 1000 with ten guesses astonishes players who expected a hundred tries. Each choice is a capacity decision disguised as a round number. The Brazilian curricular alignment with algorithms and flowcharts supports writing the strategy as a loop before playing the largest version [12]. Once the loop is written, the guarantee is a property of the program, and the game becomes a test of the student's own code.\n\nThe opening slack deserves one more examination, because it separates two notions of optimal. For the worst case criterion, every first guess from 37 to 64 is equally optimal, since each guarantees seven. For the average criterion, only the central openings are optimal, because an opening at 37 pushes many secrets deeper on the heavy side. A player who opens at 40 for psychological reasons sacrifices a little average performance. That player sacrifices nothing in guarantee. Conversely, a player who opens at 20 to hunt a favourite number sacrifices the guarantee itself. The audit thus gives players a priced menu of deviations. Small deviations from the centre are cheap. Large deviations are expensive in a currency that only appears in the worst case.\n\nScore design can either reveal or hide this structure. A score of guesses used, averaged over many fixed secrets, rewards central play and punishes lucky hunting only slowly. A score of worst result over a set of secrets rewards capacity-safe play immediately. A pass or fail score inside six guesses rewards a different tree again, one that maximises covered secrets rather than minimising depth. Each scoring rule quietly defines a different game on the same rules [1]. Designers who copy a scoring rule without this analysis may reward exactly the behaviour they hoped to discourage. The remedy is to choose the criterion first and derive the score from it."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this article was to audit the number guessing game and its seven guess guarantee. The method modelled strategies as decision trees and counted capacity, depths and adversarial replies exactly. The results show that six guesses cover at most 63 secrets, while seven cover 127. Midpoint play on the 1 to 100 range therefore guarantees success within seven guesses. Its uniform average is exactly 5.8 guesses, against 50.5 for sequential or random play. An adaptive host can force the seventh guess but never an eighth. Threshold ranges such as 63 and 64 show that guarantees move in steps. A skewed secret distribution and one false hint each break a different part of the base model.\n\nThe contribution, stated plainly, is a new model separating worst case, average case and host power. That separation is the practical lesson for teachers and designers. State the range, the hint rules, the host commitment and the success criterion before calling a strategy optimal. A fair game is not one where the host is kind. It is one where the capacity arithmetic has been done in advance. The humble higher or lower exchange, audited carefully, teaches that arithmetic better than many larger games. Its seven guesses contain a complete story about information, proof and design.\n\nThree recommendations follow for anyone running the game. First, announce the range and the guess budget together, because fairness lives in their relationship. A budget of seven on 1 to 100 is generous in average terms and exact in worst case terms. A budget of six on the same range is a probability contest that midpoint play wins 63 percent of the time. Neither budget is wrong, but they are different promises. Second, decide whether the host fixes a secret or answers adaptively, and say so. Adaptive answering is legitimate optimal host play, yet it feels like cheating when undisclosed. Disclosure converts suspicion into a second lesson about consistency. Third, record transcripts and compare them with tree depths, not with feelings. A seven guess game against a deep secret is good play meeting a hard position. A three guess game may be luck meeting a shallow one. Teaching players to tell those apart is teaching them to evaluate strategies rather than outcomes.\n\nFuture variants can extend the audit without changing its method. A range with a known human distribution invites optimal tree design for weighted secrets. A host who may lie once invites state tagging and a new capacity count. Feedback that reports distance invites a richer information calculation. Each variant begins with the same questions asked here. What is the candidate set after each answer? How many secrets can a tree of this depth name? Which criterion defines good play? The number guessing game endures because those questions are deep enough to reward proof and small enough to fit in a conversation. Seven guesses, counted honestly, are plenty.\n\nThe audit also leaves a compact checklist for evaluating any similar game. Count the candidates. Count the capacity of the answer tree. Compare the two counts before discussing skill. Then compute the average under a declared distribution, and name the host's powers. Finally, test the assumptions one at a time: range, distribution, adaptivity and truthfulness. A game that survives that checklist with its promise intact is fair. A game that fails it was never fair, however friendly its presentation. The higher or lower game passes the checklist exactly at seven guesses, fails it at six, and shows its workings at every step. That transparency is why it remains worth auditing, teaching and playing.\n\nReaders who want one sentence to carry away can take this one. Halving works not because the middle is lucky, but because each answer discards half the remaining candidates, and seven halvings outrun a hundred possibilities. The counting proof turns a habit into knowledge. Once that proof is understood, the same reasoning transfers to searching a sorted list, isolating a fault with yes or no tests, and choosing how many questions a fair quiz may ask. Small games earn their keep by teaching transferable structure. This one teaches the structure of search itself, with no equipment beyond a secret, three answers and the discipline to count."
+    }
+  ],
+  "tables": [
+    {
+      "caption": "Capacity and optimal average cost by range size for higher or lower guessing.",
+      "source": "Exact decision-tree counting stated in this article: capacity at depth k is 2^k - 1 and the optimal tree fills shallowest levels first.",
+      "rows": [
+        [
+          "Range size",
+          "Guaranteed guesses",
+          "Optimal average",
+          "Capacity at guarantee"
+        ],
+        [
+          "10",
+          "4",
+          "2.900",
+          "15"
+        ],
+        [
+          "31",
+          "5",
+          "4.161",
+          "31"
+        ],
+        [
+          "32",
+          "6",
+          "4.219",
+          "63"
+        ],
+        [
+          "63",
+          "6",
+          "5.095",
+          "63"
+        ],
+        [
+          "64",
+          "7",
+          "5.125",
+          "127"
+        ],
+        [
+          "100",
+          "7",
+          "5.800",
+          "127"
+        ],
+        [
+          "127",
+          "7",
+          "6.055",
+          "127"
+        ],
+        [
+          "128",
+          "8",
+          "6.070",
+          "255"
+        ],
+        [
+          "1000",
+          "10",
+          "8.987",
+          "1023"
+        ]
+      ]
+    },
+    {
+      "caption": "Strategy comparison on the 1 to 100 range under a uniform secret.",
+      "source": "Exact arithmetic from the depth distributions stated in this article; sequential and random play place the secret uniformly in positions 1 to 100.",
+      "rows": [
+        [
+          "Strategy",
+          "Worst case",
+          "Uniform average",
+          "Success within six"
+        ],
+        [
+          "Midpoint",
+          "7",
+          "5.8",
+          "0.63"
+        ],
+        [
+          "Sequential upward",
+          "100",
+          "50.5",
+          "0.06"
+        ],
+        [
+          "Random without repetition",
+          "100",
+          "50.5",
+          "0.06"
+        ],
+        [
+          "Adaptive host against midpoint",
+          "7",
+          "7.0",
+          "0.00"
+        ]
+      ]
+    }
+  ],
+  "equations": [
+    "Capacity with k guesses: C(k) = 1 + 2 + 4 + ... + 2^(k-1) = 2^k - 1",
+    "Six guesses: C(6) = 63 < 100, so no six-guess guarantee exists on 1 to 100",
+    "Seven guesses: C(7) = 127 >= 100, so a seven-guess guarantee is possible",
+    "Midpoint depth sum: 1x1 + 2x2 + 4x3 + 8x4 + 16x5 + 32x6 + 37x7 = 580",
+    "Uniform average: 580 / 100 = 5.8 guesses",
+    "Sequential average: (1 + 2 + ... + 100) / 100 = 5050 / 100 = 50.5 guesses",
+    "Entropy of a uniform secret: log2(100) = 6.64 bits, approximately",
+    "Safe first guesses on 1 to 100: 37 to 64, leaving both sides at most 63",
+    "Range 1 to 1000: C(10) = 1023 >= 1000 and optimal average = 8987 / 1000 = 8.987"
+  ],
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "year": 2004,
+      "title": "Rules of Play: Game Design Fundamentals",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/",
+      "database": "digra",
+      "source_site": "https://dl.digra.org/"
+    },
+    {
+      "authors": "Juul, J.",
+      "year": 2005,
+      "title": "Half-Real: Video Games Between Real Rules and Fictional Worlds",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/",
+      "database": "digra",
+      "source_site": "https://dl.digra.org/"
+    },
+    {
+      "authors": "Cormen, T. H.; Leiserson, C. E.; Rivest, R. L.; Stein, C.",
+      "year": 2022,
+      "title": "Introduction to Algorithms",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/",
+      "database": "acm",
+      "source_site": "https://dl.acm.org/"
+    },
+    {
+      "authors": "Knuth, D. E.",
+      "year": 1998,
+      "title": "The Art of Computer Programming, Volume 3: Sorting and Searching",
+      "source": "Addison-Wesley",
+      "url": "https://www.pearson.com/",
+      "database": "acm",
+      "source_site": "https://dl.acm.org/"
+    },
+    {
+      "authors": "Shannon, C. E.",
+      "year": 1948,
+      "title": "A Mathematical Theory of Communication",
+      "source": "Bell System Technical Journal",
+      "url": "https://ieeexplore.ieee.org/",
+      "database": "ieee",
+      "source_site": "https://ieeexplore.ieee.org/"
+    },
+    {
+      "authors": "Cover, T. M.; Thomas, J. A.",
+      "year": 2006,
+      "title": "Elements of Information Theory",
+      "source": "Wiley",
+      "url": "https://onlinelibrary.wiley.com/",
+      "database": "wiley",
+      "source_site": "https://onlinelibrary.wiley.com/"
+    },
+    {
+      "authors": "Osborne, M. J.; Rubinstein, A.",
+      "year": 1994,
+      "title": "A Course in Game Theory",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/",
+      "database": "digra",
+      "source_site": "https://dl.digra.org/"
+    },
+    {
+      "authors": "Clark, D. B.; Tanner-Smith, E. E.; Killingsworth, S. S.",
+      "year": 2016,
+      "title": "Digital Games, Design, and Learning: A Systematic Review and Meta-Analysis",
+      "source": "Review of Educational Research",
+      "url": "https://journals.sagepub.com/",
+      "database": "sage journals",
+      "source_site": "https://journals.sagepub.com/"
+    },
+    {
+      "authors": "Plass, J. L.; Homer, B. D.; Kinzer, C. K.",
+      "year": 2015,
+      "title": "Foundations of Game-Based Learning",
+      "source": "Educational Psychologist",
+      "url": "https://www.tandfonline.com/",
+      "database": "taylor francis",
+      "source_site": "https://www.tandfonline.com/"
+    },
+    {
+      "authors": "Sailer, M.; Homner, L.",
+      "year": 2020,
+      "title": "The Gamification of Learning: A Meta-Analysis",
+      "source": "Educational Psychology Review",
+      "url": "https://link.springer.com/",
+      "database": "springer",
+      "source_site": "https://link.springer.com/",
+      "doi": "10.1007/s10648-019-09498-w"
+    },
+    {
+      "authors": "Mayer, R. E.",
+      "year": 2019,
+      "title": "Computer Games in Education",
+      "source": "Annual Review of Psychology",
+      "url": "https://www.annualreviews.org/",
+      "database": "annual reviews",
+      "source_site": "https://www.annualreviews.org/"
+    },
+    {
+      "authors": "Brasil. Ministério da Educação",
+      "year": 2018,
+      "title": "Base Nacional Comum Curricular",
+      "source": "Ministério da Educação",
+      "url": "http://basenacionalcomum.mec.gov.br/",
+      "database": "mec",
+      "source_site": "http://basenacionalcomum.mec.gov.br/"
+    }
+  ],
+  "declarations": {
+    "ethics": "No human participants, animals or personal data were involved in this article; the ranges, distributions and host variants are declared mathematical models stated as such in the text.",
+    "funding": "No external funding was received for this article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All sources used are cited in the reference list and are publicly available; every count, average and bound is fully derived in the text, tables and equations.",
+    "author_contributions": "The author conceived, wrote and revised the article.",
+    "ai_use": "AI assistance was used in drafting, structuring and checking this article, including running the journal verification programs; the author reviewed the final text and remains responsible for its content.",
+    "license": "CC BY 4.0"
+  }
+}

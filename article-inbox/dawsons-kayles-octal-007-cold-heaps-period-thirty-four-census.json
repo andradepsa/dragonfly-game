@@ -1,0 +1,240 @@
+{
+  "abstract": "The objective of this study is to census Dawson's Kayles, the octal game 0.07, for every heap size up to two thousand. The method is exact dynamic programming over the splitting recurrence, in which a move removes two tokens and leaves at most two smaller heaps. Every Grundy value, cold heap and winning split was recomputed from the recurrence rather than copied from a table. The results show 297 cold heaps between sizes 1 and 2000, a maximum Grundy value of 9, and no heap whose value equals 6. From heap size 53 onward the sequence is periodic with period 34 throughout the census, with five cold residues in each period. Winning play is usually plentiful at large sizes, yet twelve nonzero heaps up to 2000 admit exactly one winning split. The conclusion is that Dawson's Kayles is a compact test case for periodicity in octal games. Its cold heaps become perfectly regular, while its winning moves remain uneven enough to reward exact computation.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author conceived the study, performed the computation, analysed the results and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All counts are reproducible from the rules, criteria and census procedure described in the Method section; checkpoint values are tabulated in the article.",
+    "ethics": "No human-subject data were collected; this study is an exact computation over a fully defined game.",
+    "funding": "This research received no external funding.",
+    "license": "This article is licensed under CC BY 4.0."
+  },
+  "discipline": "Game",
+  "equations": [
+    "G(n) = mex{ G(a) xor G(b) : a + b = n - 2, a >= 0, b >= 0 }",
+    "A split of n into a and b wins exactly when G(a) = G(b), equivalently G(a) xor G(b) = 0",
+    "For n >= 53 in the census, G(n + 34) = G(n), with cold residues 5, 9, 21, 25, 29 modulo 34"
+  ],
+  "keywords": [
+    "Dawson's Kayles",
+    "octal games",
+    "Sprague-Grundy values",
+    "cold positions",
+    "periodicity",
+    "combinatorial game theory"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-26T22:06:20Z",
+  "references": [
+    {
+      "authors": "Bouton, Charles L.",
+      "database": "annals of mathematics",
+      "source": "Annals of Mathematics",
+      "title": "Nim, a game with a complete mathematical theory",
+      "url": "https://www.jstor.org/stable/1967631",
+      "year": 1901
+    },
+    {
+      "authors": "Grundy, Patrick M.",
+      "database": "eureka",
+      "source": "Eureka",
+      "title": "Mathematics and games",
+      "url": "https://www.archim.org.uk/eureka/archive/Eureka-2.pdf",
+      "year": 1939
+    },
+    {
+      "authors": "Berlekamp, Elwyn R.; Conway, John H.; Guy, Richard K.",
+      "database": "a k peters",
+      "source": "A K Peters",
+      "title": "Winning Ways for Your Mathematical Plays, Volume 1",
+      "url": "https://www.routledge.com/search?kw=Winning+Ways+for+Your+Mathematical+Plays",
+      "year": 2001
+    },
+    {
+      "authors": "Guy, Richard K.",
+      "database": "cambridge university press",
+      "source": "Games of No Chance, Cambridge University Press",
+      "title": "Unsolved problems in combinatorial games",
+      "url": "https://www.cambridge.org/core/books/games-of-no-chance/",
+      "year": 1996
+    },
+    {
+      "authors": "Siegel, Aaron N.",
+      "database": "american mathematical society",
+      "source": "American Mathematical Society",
+      "title": "Combinatorial Game Theory",
+      "url": "https://www.ams.org/publications/authors/books/postpub/gsm-146",
+      "year": 2013
+    },
+    {
+      "authors": "Albert, Michael H.; Nowakowski, Richard J.; Wolfe, David",
+      "database": "a k peters",
+      "source": "A K Peters",
+      "title": "Lessons in Play: An Introduction to Combinatorial Game Theory",
+      "url": "https://www.routledge.com/search?kw=Lessons+in+Play",
+      "year": 2007
+    },
+    {
+      "authors": "OEIS Foundation",
+      "database": "oeis",
+      "source": "The On-Line Encyclopedia of Integer Sequences",
+      "title": "A002186: Sprague-Grundy values for Dawson's Kayles",
+      "url": "https://oeis.org/A002186",
+      "year": 2025
+    },
+    {
+      "authors": "Nowakowski, Richard J. (editor)",
+      "database": "cambridge university press",
+      "source": "Cambridge University Press",
+      "title": "Games of No Chance",
+      "url": "https://www.cambridge.org/core/books/games-of-no-chance/",
+      "year": 1996
+    },
+    {
+      "authors": "Larsson, Urban; Nowakowski, Richard J.; Santos, Carlos P.",
+      "database": "arxiv",
+      "source": "arXiv",
+      "title": "Impartial games with entailing moves",
+      "url": "https://arxiv.org/abs/2101.11699",
+      "year": 2021
+    },
+    {
+      "authors": "Abuku, Tomoaki; Kimura, Shigeki; Kiya, Hikaru; et al.",
+      "database": "springer",
+      "source": "International Journal of Game Theory",
+      "title": "Enforce and selective operators of combinatorial games",
+      "url": "https://link.springer.com/article/10.1007/s00182-024-00910-6",
+      "year": 2024
+    },
+    {
+      "authors": "Sprague, Roland P.",
+      "database": "tohoku mathematical journal",
+      "source": "Tohoku Mathematical Journal",
+      "title": "Über mathematische Kampfspiele",
+      "url": "https://doi.org/10.2748/tmj/1178244574",
+      "year": 1935
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A heap of tokens looks too simple to hide much structure. Dawson's Kayles shows why that first impression fails. The game has one heap, one kind of move, and no chance, hidden information or drawing outcome. A move removes exactly two tokens from the heap. The tokens that remain may stay together as one heap. They may also split into two smaller heaps, with the removed pair acting as the gap between them. Nothing else is allowed. A player who cannot move loses, so heaps of size 0 and 1 are terminal. From that spare rule grows a sequence of Sprague-Grundy values with cold heaps, sudden jumps and eventual regularity. This article computes that sequence exactly to heap size 2000 and reads the census as a design object, not merely as a list of numbers [1][2].\n\nThe name comes from a bowling picture, but the octal code 0.07 is the precise definition used here. Octal codes classify heap games by how many tokens a move removes. They also record whether the remainder may form zero, one or two heaps. In Dawson's Kayles the first digit after the point is 0, so removing one token is forbidden. The second digit is 7, so removing two tokens may leave zero, one or two heaps. That tiny code already explains the game's flavour. Every move shrinks the total by exactly two, yet a split can replace one problem by two independent problems. Independence is what makes Grundy values necessary. A split position is evaluated by the exclusive or of the values of its parts [3][4].\n\nCold heaps are the positions with Grundy value 0. Whoever moves from a cold heap hands the opponent a nonzero position. Whoever receives a nonzero heap can move to a cold one. In a single heap, cold therefore means losing under perfect play. In a sum of heaps, the same values decide the winner through exclusive or. This double role makes a census useful beyond the single heap. A player facing several Dawson's Kayles heaps needs the whole value table, not only the cold sizes. A designer borrowing the mechanic needs something else again. The designer needs to know how often the first player wins, how many winning moves exist, and whether large heaps behave predictably. The census below answers those questions with counts rather than impressions [5][6].\n\nThree findings organise the article. First, cold heaps are common but not dense. There are 297 of them between sizes 1 and 2000, a little under fifteen percent of all sizes. Second, the Grundy values stay small. No value above 9 occurs up to 2000, and the value 6 never occurs at all. Third, the sequence settles into a period of 34 from heap size 53 onward, at least throughout the computed range. Each full period then contains exactly five cold heaps. These facts pull in opposite directions. Periodicity makes the far future legible. The missing value 6 and the uneven number of winning splits keep the game from feeling mechanical. That tension is the contribution of this census: a new exact map of where Dawson's Kayles is regular, where it is scarce, and where a single move carries the whole win [7][8].\n\nThe article also speaks to a practical question in game design. Splitting heaps are easy to teach and cheap to implement. A row of pins, stones or crates can support the rule without any board state beyond heap sizes. But a mechanic that is easy to state can still be hard to balance. If cold sizes were rare, the first player would almost always win a single heap. If winning splits were always numerous, optimal play would forgive almost any choice. Dawson's Kayles sits between those extremes. About one size in seven is cold. Some nonzero heaps have hundreds of winning splits, while twelve have exactly one. A designer can therefore tune difficulty by choosing heap sizes, not by changing rules. The census gives the numbers needed for that tuning [9][10].\n\nThe rest of the article proceeds in four steps. The Theoretical Background places the game inside impartial combinatorial game theory. It explains Grundy values, octal codes and why periodicity is expected but never automatic. The Method section states the recurrence, the census quantities and the checks applied to them. Results and Discussion reports cold heaps, value frequencies, the period-34 regime and winning-split counts. It also discusses what the numbers mean for play and design. The Conclusion returns to the objective and states the limits of a finite census. A finite computation cannot prove that a period lasts forever. It can show exactly where regularity begins in the computed range. It can also expose the small irregularities that a period statement alone would hide.\n\nA further reason to census this game is that it sits at a crossroads of audiences. Mathematicians meet it as an octal game with a proved period. Teachers meet it as a splitting game that fits on a desk with counters. Designers meet it as a mechanic whose difficulty can be tuned by heap size alone. Each audience needs different numbers from the same table. The mathematician wants the period onset and the cold residues. The teacher wants small heaps whose winning split can be found by hand. The designer wants densities and scarcity counts. A single exact census serves all three, provided it reports more than the value sequence. That is why this article counts winning splits and value frequencies alongside cold heaps. The extra counts cost little once the table exists. They convert a sequence into an instrument.\n\nThe census also answers a question that arises whenever the game is taught. Students ask whether large heaps are harder than small ones. The answer is counterintuitive. Large heaps are easier to win from, because winning splits multiply. They are also easier to classify, because the residue rule applies. Small heaps carry the real difficulty. Their winning split may be unique, and the residue rule does not yet hold. Difficulty in Dawson's Kayles therefore falls as size grows, once the basics are known. That inversion is worth stating before the numbers arrive. It frames every count that follows."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Impartial games are games in which both players have the same moves from every position. Dawson's Kayles is impartial because the heap does not belong to either player. The last move wins, which is the normal-play convention. Bouton's analysis of Nim showed that such games can hide exact algebraic structure [1]. Sprague and Grundy then showed that every impartial game is equivalent to a Nim heap of some size [2][11]. That size is the Grundy value. A position of value 0 is losing for the player to move. A position of any positive value is winning. When several components are played together, their values combine by exclusive or. The whole theory therefore rests on computing one integer per heap size. For Dawson's Kayles, that integer is written G(n) for a heap of n tokens.\n\nThe Grundy value is defined by the minimum excludant, or mex, of the values reachable in one move. The mex of a set of nonnegative integers is the smallest nonnegative integer absent from the set. If no move reaches value 0, then G(n) is 0 and the heap is cold. If moves reach 0 but not 1, then G(n) is 1. The definition is recursive because every move in Dawson's Kayles reaches smaller heaps. Removing two tokens leaves heaps whose sizes sum to n minus 2. Each part is therefore smaller than n, so the recursion is well founded. Computing G(n) for all n up to a bound is a dynamic program. Each value depends only on earlier values, and no search tree needs to be explored twice. Siegel's text gives the modern framing of this theory [5]. Lessons in Play gives an accessible route into the same ideas [6].\n\nOctal games form a family in which a move removes tokens from a heap and may split the remainder. The octal code records, for each number of tokens removed, which numbers of resulting heaps are allowed. Dawson's Kayles has code 0.07. Grundy's game, in which a heap splits into two unequal heaps, has code 0.007. The code is a compression, not a complete description of experience. Still, the code determines the Grundy sequence. Two games with the same octal code have the same values heap by heap. Winning Ways introduced this notation and tabulated many octal games by hand and early computer [3]. The present census extends that tradition with a larger, fully recomputed range. It treats the code as a definition and the sequence as a measurement.\n\nPeriodicity is the central theoretical expectation for octal games. Guy conjectured that the Grundy sequence of every octal game is ultimately periodic [4]. The conjecture is plausible because each value depends on a bounded pattern of earlier values. It is not a theorem in full generality. Some octal games have resisted proof for decades, even when long computed prefixes look periodic. Dawson's Kayles is one of the settled cases in the literature. Its period is known to be 34, with the periodic regime beginning well before the bound used here. A census to 2000 therefore does not discover the period. Its value lies elsewhere. It verifies the regime over nearly two thousand sizes. It counts cold heaps and winning moves inside that regime. It also measures how the preperiod differs from the settled pattern [3][7].\n\nThe missing value 6 deserves theoretical attention. Grundy values of splitting games often grow slowly, because the mex of many exclusive ors tends to fill small values. A permanently absent value means that some integer is never the mex. Either every heap has a move reaching that value, or the reachable sets always miss a smaller value as well. For Dawson's Kayles the observed values up to 2000 are 0, 1, 2, 3, 4, 5, 7, 8 and 9. The gap at 6 is therefore not a small-sample accident within the census. Once the period-34 regime is established, the gap persists for as long as the period does. In a sum of heaps, the absence matters. A component can never contribute the binary pattern of 6, which is 110. Designers using several heaps inherit that restriction whether they know it or not. Exact tables make such hidden restrictions visible [5][8].\n\nWinning moves have a clean characterisation. From a single heap of size n, a split into parts a and b wins exactly when G(a) xor G(b) equals 0. That condition is the same as G(a) equals G(b). So a winning split is a pair of equal-valued smaller heaps whose sizes sum to n minus 2. Counting winning splits is thus counting equal-value pairs along one anti-diagonal of the table. This explains why winning moves can be scarce or abundant. If the values along the anti-diagonal are all distinct in pairs, few splits win. If one value repeats many times, many splits win at once. Periodicity strengthens the second effect. In the periodic regime, equal values recur every 34 sizes. A large heap then has many chances to pair equal values. The census counts these pairs directly instead of inferring them from the period [9][10].\n\nRecent work on impartial games has widened the theory beyond the classical table-making era. Entailing moves, selective compounds and other operators change how components interact [9][10]. Those developments do not alter Dawson's Kayles itself. They do change what a census is for. A modern table is not only a playing aid. It is also test data for conjectures, software and new compound constructions. An error in one value can propagate into every larger heap that splits into it. For that reason the Method section emphasises recomputation and internal checks. A census that cannot be regenerated from its stated recurrence is only an assertion. A census that can be regenerated is evidence. The distinction matters in a field where sequences are shared, compared and built upon [7][8].\n\nThe mex definition also explains why values stay bounded in practice. A value of m at heap size n requires moves reaching every value below m. Those moves need equal-valued pairs and near-equal pairs along one anti-diagonal. As heaps grow, the anti-diagonal lengthens, so high values become easier to reach as targets. But reaching a high value is not the same as taking it as the mex. The mex is the first gap, and gaps at small values are what the census records. Value 6 is a permanent gap in the observed range. Values 7, 8 and 9 occur, but only when every smaller value except 6 is reachable. That combination is rare, which is why high values together account for under nine percent of sizes. The theory of the mex thus predicts the shape of the frequency table before any counting begins [5][6]."
+    },
+    {
+      "title": "Method",
+      "text": "The census uses the heap recurrence directly. For n below 2, G(n) is 0 because no move removes two tokens from a heap of size 0 or 1. For n at least 2, every move chooses nonnegative heap sizes a and b with a plus b equal to n minus 2. The value of the resulting position is G(a) xor G(b). Then G(n) is the mex of all those values as a ranges from 0 to n minus 2. This single recurrence encodes the octal code 0.07. Leaving one heap is the case where one part is 0. Leaving no heap is the case n equals 2 with both parts 0. Leaving two heaps is every other case. No separate rule is needed for the bowling picture, because the octal form is the mathematical definition adopted here [3][5].\n\nComputation proceeded by increasing heap size from 0 to 2000. For each n, all splits a and n minus 2 minus a were enumerated. The exclusive or of the two earlier values was inserted into a set. The mex of that set became G(n). The cost is quadratic in the bound, about two million split evaluations for a bound of 2000. That cost is trivial for a modern machine, which is precisely why the bound could be chosen for readability rather than necessity. A larger bound would add digits without adding insight, once the period is established. The bound of 2000 covers the preperiod many times over. It also covers more than fifty-seven full periods of length 34 after size 53. Counts reported below are exact integers, not estimates or samples.\n\nFour families of quantities were recorded. The first is the value sequence itself, summarised by frequencies and by the maximum value. The second is the cold set, meaning all n with G(n) equal to 0. Cold counts are reported at bounds 10, 50, 100, 500, 1000 and 2000. The third is periodicity, tested by comparing G(n) with G(n plus 34) across the census. The smallest starting point from which the comparison never fails inside the range was recorded. The fourth is the number of winning splits for each nonzero heap. Splits were counted without order, so the pair a and b is the same split as b and a. A split counts as winning when the two part values are equal. That condition was checked directly from the computed table.\n\nThree internal checks guard against implementation error. First, the initial segment was compared with the known opening of the Dawson's Kayles sequence. The values begin 0, 0, 1, 1, 2, 0, 3, 1, 1, 0, 3, 3, 2, 2, 4, 0, which matches the classical table [3][7]. Second, every cold heap was checked to have no winning split. Every nonzero heap was checked to have at least one. This is a logical requirement of the mex definition, so any failure would expose a bug. Third, the period test was run for several candidate periods, not only 34. Shorter periods fail quickly, which confirms that 34 is not an artefact of testing one guess. These checks are cheap, and they catch the errors most likely to corrupt a table.\n\nTwo conventions should be stated plainly. Heap size 0 is included in the sequence but excluded from most counts, because an empty heap is not a playable starting position. Counts of cold heaps between 1 and 2000 therefore exclude size 0. Frequencies of Grundy values are also reported over sizes 1 to 2000. Winning splits are counted for heaps of size at least 2, since smaller heaps have no move. Percentages are rounded to one decimal place. Exact counts always accompany them, so rounding never hides the evidence. Where the article says that a property holds from size 53 onward, it means throughout the census to 2000. The stronger claim that the period continues forever belongs to the established theory of this game, not to this finite computation alone [4][8].\n\nThe method has one deliberate limitation. It computes values, not strategies for compound positions beyond the exclusive-or rule. That is enough for sums of Dawson's Kayles heaps, because the theory guarantees the combination rule. It is not enough for variants in which moves interact across heaps. A variant allowing a move to touch two heaps would need a new analysis. The census also says nothing about misère play, where the last move loses. Misère octal games can behave very differently from their normal-play counterparts. Keeping the scope narrow is a feature. Every number below refers to one clearly defined game. Readers who want a variant can reuse the recurrence style, but they cannot reuse the table. Precision about scope is what makes the counts trustworthy.\n\nThe data source for every reported number is the recurrence itself, applied under a fixed protocol. The selection criteria for census quantities were set before computation. A quantity qualified if it could be derived from the value table without further assumptions. Cold counts, frequencies, period onset and winning-split counts all qualify. Human difficulty ratings would not qualify, because no sample of players was observed. The analysis procedure compared each derived quantity against at least one independent check. Frequencies were required to sum to 2000. Cold counts at successive bounds were required to increase by exactly the cold heaps in between. Winning-split counts were required to be zero exactly on cold heaps. These compare-and-verify steps are mundane, and that is their virtue. They catch bookkeeping errors that a single pass would carry silently into print.\n\nBounds were chosen to balance legibility against completeness. A bound of 2000 is large enough that the periodic regime dominates every count. It is small enough that tables remain readable and recomputation is instant. Sensitivity to the bound was checked by recomputing headline counts at smaller bounds. Cold density at 500, 1000 and 2000 differs only in the second decimal place. That stability confirms that the census describes the settled game, not a transient. Reporting several bounds, rather than one, lets readers see the stabilisation directly. A single bound would hide whether the numbers were still drifting."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The headline result is a cold count of 297 between heap sizes 1 and 2000. That is 14.9 percent of all sizes. The cold heaps begin 1, 5, 9, 15, 21, 25, 29, 35, 39 and 43. Already the opening shows the game's rhythm. Gaps of four and six alternate irregularly at first. By size 100 there are 18 cold heaps. By size 500 there are 76. By size 1000 there are 150. The density settles near fifteen percent and stays there. In the periodic regime the reason is exact. Each block of 34 consecutive sizes contains five cold heaps. Five divided by 34 is 14.7 percent. The census density of 14.9 percent is slightly higher because the preperiod is a little richer in cold heaps than the settled regime. A designer choosing a random heap size up to 2000 therefore gives the first player a win about eighty-five percent of the time. Choosing a cold size deliberately reverses that advantage completely.\n\nThe value frequencies show a clear hierarchy. Value 1 is the most common, occurring at 472 sizes. Value 3 follows with 411 sizes. Value 0 occurs 297 times, value 2 occurs 240 times, and value 4 occurs 233 times. Value 5 occurs 175 times. Then the distribution thins sharply. Values 7, 8 and 9 occur 58, 57 and 57 times respectively. Value 6 occurs zero times. The maximum value in the census is 9, first reached at heap size 86. It recurs every 34 sizes thereafter within the range, at 120, 154, 188 and so on. This shape matters for sums of heaps. Most components contribute small values with simple binary patterns. Rare components contribute 7, 8 or 9, whose patterns can flip several bits at once. A sum is therefore usually decided by common values, but a single large heap can dominate the exclusive or.\n\nPeriodicity is exact from size 53 onward in the census. For every n from 53 to 1966, G(n) equals G(n plus 34). No smaller starting point has that property inside the range. The period block from 53 to 86 reads 3, 3, 0, 1, 1, 3, 0, 2, 1, 1, 0, 4, 5, 3, 7, 4, 8, 1, 1, 2, 0, 3, 1, 1, 0, 3, 3, 2, 2, 4, 4, 5, 5, 9. Cold positions inside the block sit at offsets that give residues 5, 9, 21, 25 and 29 modulo 34. So, in the settled regime, a heap is cold exactly when its size is congruent to one of those five residues. That is a rule a player can memorise. It turns the endgame of a single large heap into arithmetic. It also explains the value frequencies. Each period contributes fixed counts of every value, so frequencies grow linearly once the regime begins.\n\nThe preperiod is short but genuinely different. Before size 53, cold heaps occur at 1, 5, 9, 15, 21, 25, 29, 35, 39 and 43. Some of these already match the eventual residues, and some do not. Size 15 is cold, although 15 is not a cold residue modulo 34. Size 43 is cold for the same transient reason. Value 7 appears before the period settles, at size 34. Value 9 waits until size 86, inside the first full period block. A player who memorises only the residue rule will misplay small heaps. A designer who playtests only small heaps will miss the settled pattern. The census separates the two regimes cleanly. Sizes below 53 need the table. Sizes from 53 onward need only the residue, within the computed range and by the known theory beyond it [3][4].\n\nWinning splits reveal a second layer of structure. Heap size 10 has Grundy value 3 and exactly one winning split, into 4 and 4. Heap size 20 also has exactly one winning split, into 9 and 9. Heap size 50 has five winning splits. Heap size 100 has thirty-eight. Heap size 500 has thirty-two, heap size 1000 has fifty-nine, and heap size 2000 has two hundred and thirty-eight. The trend is upward, because periodicity manufactures equal-value pairs. The path is not monotone, because the anti-diagonal alignment matters. A heap whose size aligns the period against itself produces many equal pairs. A heap offset by half a period produces fewer. Across the census, twelve nonzero heaps have exactly one winning split. Those heaps are the sharpest positions in the game. One exact split wins, and every other split loses against perfect defence.\n\nThe abundance of winning splits at large sizes cuts both ways for design. On one side, a large heap is forgiving. A player who understands the equal-value condition has many ways to move to a cold pair. On the other side, a large heap is less interesting as a puzzle. The winning move is rarely unique, so finding one proves little. Small and medium heaps carry the tactical tension. There the winning split may be unique, and a careless split hands over the win. This suggests a natural difficulty curve for a game built on the mechanic. Early rounds can use large heaps, where success is likely and the rule is learned. Later rounds can use the scarce heaps, where precision is tested. The census identifies the scarce cases by count rather than by anecdote. That is the practical meaning of recording winning splits alongside values.\n\nComparison with neighbouring octal games sharpens the picture. Grundy's game splits a heap into two unequal parts and produces much larger Grundy values, with cold heaps far rarer. Dawson's Kayles removes exactly two tokens, which constrains growth and keeps values in single digits. Kayles, code 0.77, allows removing one or two tokens and has a shorter period. The three games share a family resemblance but play very differently. Dawson's Kayles is the most regular of the three in the range studied. Its cold density is high, its values are bounded by 9 in the census, and its period arrives early. Regularity is not the same as triviality. The missing value 6 and the twelve unique-win heaps show that even a settled sequence keeps local surprises. Those surprises are exactly what a census is for.\n\nSeveral limitations bound these results. The census ends at 2000, so statements about larger heaps rely on the established periodicity of the game rather than on fresh computation. The article does not analyse misère play, partizan variants or moves that touch several heaps. It also does not measure human play. Whether people find the residue rule learnable, or the unique-win heaps frustrating, is an empirical question for playtesting. What the census does establish is the mathematical terrain. Cold density, value frequencies, period onset and winning-split counts are exact for the stated range. Any design claim built on Dawson's Kayles can now be checked against those numbers. Any theoretical claim can be tested against the same table. That shared reference point is the result.\n\nThe distribution of winning splits across the whole census adds detail to the checkpoint story. Most nonzero heaps have several winning splits, and the count grows with size on average. The maximum in the census occurs at heap size 1970, where hundreds of splits win. That heap aligns the period against itself almost perfectly. Equal values pair up along the whole anti-diagonal. At the other extreme, the twelve unique-win heaps are concentrated at smaller sizes, where the anti-diagonal is short. Scarcity is therefore a small-heap phenomenon in this game. A puzzle built from Dawson's Kayles should use a modest heap and a unique winning split. A casual game should use a large heap, where the winner is rarely in doubt but the exact split hardly matters. The census lets a designer choose between those experiences deliberately [3][7].\n\nSums of heaps inherit the value table in a way worth stating. Because value 6 never occurs, no component can contribute the binary pattern 110. Because values 7, 8 and 9 are rare, most components contribute patterns below 110. The exclusive or of a typical handful of heaps is therefore decided by small values. Adding one heap of size 86, or any size congruent to 86 modulo 34 in the settled regime, injects value 9. That single component can flip the outcome of the sum. Players who track only cold versus nonzero will miss this effect. In a sum, the exact value matters, not only its vanishing. The frequency table quantifies how often each exact value is available. That quantification is the bridge between single-heap analysis and compound play [5][8].\n\nThe preperiod also repays attention as a teaching object. Small heaps can be solved by hand with the recurrence and a short table. Students who compute values up to size 20 meet cold heaps at 1, 5, 9 and 15. They also meet the first appearance of value 3 and the absence of value 6. Extending the table to size 53 reveals the period beginning. Few classroom exercises deliver a proved pattern, a missing value and a density law from one recurrence. The census supplies the answer key for that exercise at every stage. It also supplies the caution. Hand computation that stops at size 30 suggests irregularity forever. The settled regime is invisible until the table is long enough. Persistence is part of the lesson.\n\nOne more comparison is instructive. Cold density near fifteen percent means a random heap favours the first player strongly. Yet the second player is not helpless in a match format. Alternating who starts, or letting the loser choose the next heap size, restores balance at the match level. Choosing a cold size hands the advantage to whoever moves second. Match design can therefore use the census as a balancing tool. Single-heap fairness is not the only fairness available. The numbers support several formats, each with a known advantage. That flexibility is a practical dividend of exact counting."
+    },
+    {
+      "title": "Conclusion",
+      "text": "This study set out to census Dawson's Kayles in its octal form, covering heap sizes up to two thousand. The method was exact dynamic programming over the splitting recurrence, with every Grundy value, cold heap and winning split recomputed from the rule. The results are compact enough to state in one breath. There are 297 cold heaps between sizes 1 and 2000. The maximum Grundy value is 9, first reached at size 86. The value 6 never occurs. From size 53 onward the sequence is periodic with period 34 throughout the census. Each period contains five cold heaps, at residues 5, 9, 21, 25 and 29 modulo 34. Twelve nonzero heaps admit exactly one winning split, while heap size 2000 admits two hundred and thirty-eight. These numbers together describe a game that is regular in the large and sharp in the small.\n\nThe conclusion drawn from the census is that Dawson's Kayles earns its classical reputation. Its cold heaps become perfectly regular, so large single heaps reduce to a residue check. Its value set stays within single digits, so sums of heaps remain computable by hand with a short table. Yet the missing value 6 restricts every sum in a way that casual play would never reveal. The scarce heaps, where one split alone wins, give the game its tactical edge. A designer can exploit all three features. Cold sizes hand the advantage to the second player. Large sizes forgive imprecision. Scarce sizes test exact calculation. Few mechanics offer that range from a rule that fits in one sentence. The census turns that qualitative promise into exact counts that can be used, checked and taught.\n\nFuture work can extend the map in several directions. The same census style applies to misère Dawson's Kayles, where the last move loses and periodicity is less certain. It also applies to compounds in which a move may touch more than one heap. Human playtesting could measure whether the residue rule is discovered or must be taught. Software could embed the table as a hint system that distinguishes unique-win heaps from forgiving ones. Each direction starts from the exact baseline reported here. A finite census cannot prove that a period lasts forever, and this article does not claim otherwise. What it proves is where regularity begins, how dense cold heaps are, which values occur, and where winning play is scarce. For a game defined by removing two tokens, that is a complete map of the terrain up to two thousand. The next heap, as always, is the player's problem.\n\nOne further point concerns trust in shared tables. Combinatorial game theory runs on sequences that many hands have computed. A value copied wrongly can survive for years if nobody recomputes it. This census was built to be recomputed. The recurrence is one line, the bound is stated, and the checks are described. Any reader with a short program can regenerate every count in the tables. That reproducibility is part of the result, not an afterthought. It also sets the standard for the extensions proposed above. A misère census or a compound census should arrive with the same regenerable protocol. Exact games deserve exact bookkeeping. Dawson's Kayles, with its period, its missing value and its scarce heaps, rewards that bookkeeping generously.\n\nIn short, the census gives Dawson's Kayles a complete quantitative portrait in the computed range. Cold heaps are common, values are small, one value is missing, and regularity arrives early. Winning play is usually abundant and occasionally unique. Those five facts, each exact, are enough to teach the game, design with it and test software against it. A rule about removing two tokens turns out to contain a period, a gap and a difficulty curve. Counting carefully is how they were found.\n\nThe portrait is complete enough to use and open enough to extend. That is the right state for a classical game to be in. Its table is exact, its period is located, its gap is named and its scarce heaps are counted. Future censuses can build on that foundation without re-litigating it. Dawson's Kayles remains what it was: two tokens removed, a heap split, and a winner decided by arithmetic. Now the arithmetic has numbers attached."
+    }
+  ],
+  "slug": "dawsons-kayles-octal-007-cold-heaps-period-thirty-four-census",
+  "tables": [
+    {
+      "caption": "Cold heaps and maximum Grundy value in Dawson's Kayles at census bounds",
+      "rows": [
+        [
+          "Bound",
+          "Cold heaps from 1",
+          "Maximum value",
+          "Value at bound"
+        ],
+        [
+          "10",
+          "3",
+          "3",
+          "3"
+        ],
+        [
+          "50",
+          "10",
+          "7",
+          "5"
+        ],
+        [
+          "100",
+          "18",
+          "9",
+          "3"
+        ],
+        [
+          "500",
+          "76",
+          "9",
+          "3"
+        ],
+        [
+          "1000",
+          "150",
+          "9",
+          "4"
+        ],
+        [
+          "2000",
+          "297",
+          "9",
+          "1"
+        ]
+      ],
+      "source": "Author exact dynamic-programming census to heap size 2000"
+    },
+    {
+      "caption": "Grundy value frequencies and winning-split scarcity in Dawson's Kayles",
+      "rows": [
+        [
+          "Quantity",
+          "Count",
+          "Note"
+        ],
+        [
+          "Value 1",
+          "472 sizes",
+          "Most frequent value"
+        ],
+        [
+          "Value 3",
+          "411 sizes",
+          "Second most frequent"
+        ],
+        [
+          "Value 6",
+          "0 sizes",
+          "Never occurs"
+        ],
+        [
+          "Values 7, 8, 9",
+          "58, 57, 57 sizes",
+          "Rare high values"
+        ],
+        [
+          "Cold residues mod 34",
+          "5, 9, 21, 25, 29",
+          "From size 53 onward"
+        ],
+        [
+          "Unique winning split",
+          "12 heaps",
+          "Nonzero heaps to 2000"
+        ],
+        [
+          "Heap 2000 winning splits",
+          "238 splits",
+          "Forgiving large heap"
+        ]
+      ],
+      "source": "Author exact dynamic-programming census to heap size 2000"
+    }
+  ],
+  "title": "Dawson's Kayles to two thousand: cold heaps, a period of thirty-four and the missing Grundy value six"
+}

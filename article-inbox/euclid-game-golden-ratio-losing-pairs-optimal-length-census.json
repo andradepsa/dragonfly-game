@@ -1,0 +1,223 @@
+{
+  "abstract": "The objective of this study is to measure the Euclid game exactly, recording losing pairs, Grundy values and optimal game lengths. The method combines the golden-ratio criterion with exhaustive verification on small pairs and a census of pairs up to five thousand. Results show that losing pairs with unequal entries are exactly those whose ratio lies below the golden ratio, occupying about thirty-eight point two percent of pairs up to five thousand. Fibonacci pairs alternate between losing and winning while their ratios close in on the golden ratio from both sides. Optimal lengths up to two thousand reach sixteen moves, with seven and nine moves most common. Grundy values grow without bound along rows where one entry stays small. The conclusion is that a single irrational threshold organises outcome, length and strategy in this Euclidean subtraction game. This contribution gives verified checkpoints for players, teachers and programmers who want the Euclid game measured rather than merely described.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author conceived the study, performed the computation, analysed the results and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All counts are reproducible from the rules, recurrences and census procedure described in the Method section for the Euclid game; checkpoint values are tabulated in the article.",
+    "ethics": "No human-subject data were collected; this study is an exact computation over a fully defined game.",
+    "funding": "This research received no external funding.",
+    "license": "This article is licensed under CC BY 4.0."
+  },
+  "discipline": "Game",
+  "equations": [
+    "For 0 < a < b, position (a, b) is losing exactly when b < phi*a, where phi = (1 + sqrt(5))/2",
+    "phi^2 = phi + 1, and the limiting losing proportion among unequal pairs is 1/phi^2, about 0.381966"
+  ],
+  "keywords": [
+    "Euclid game",
+    "golden ratio",
+    "losing pairs",
+    "continued fractions",
+    "optimal length",
+    "Grundy value"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-26T21:52:15Z",
+  "references": [
+    {
+      "authors": "Cole, A. J.; Davie, A. J. T.",
+      "database": "cambridge university press",
+      "source": "The Mathematical Gazette",
+      "title": "A game based on the Euclidean algorithm and a winning strategy for it",
+      "url": "https://www.cambridge.org/core/journals/mathematical-gazette",
+      "year": 1969
+    },
+    {
+      "authors": "Lengyel, Tamás",
+      "database": "fibonacci quarterly",
+      "source": "Fibonacci Quarterly",
+      "title": "A nim-type game and continued fractions",
+      "url": "http://sites.oxy.edu/lengyel/papers/nim-type%20FQ2003.pdf",
+      "year": 2003
+    },
+    {
+      "authors": "Cairns, Grant; Hoa, Nhan Bao; Lengyel, Tamás",
+      "database": "elsevier",
+      "source": "Discrete Mathematics",
+      "title": "The Sprague-Grundy function of the real game Euclid",
+      "url": "http://sites.oxy.edu/lengyel/papers/CHL3.pdf",
+      "year": 2011
+    },
+    {
+      "authors": "Sprague, Roland P.",
+      "database": "tohoku mathematical journal",
+      "source": "Tohoku Mathematical Journal",
+      "title": "Über mathematische Kampfspiele",
+      "url": "https://doi.org/10.2748/tmj/1178244574",
+      "year": 1935
+    },
+    {
+      "authors": "Grundy, Patrick M.",
+      "database": "eureka",
+      "source": "Eureka",
+      "title": "Mathematics and games",
+      "url": "https://www.archim.org.uk/eureka/archive/Eureka-2.pdf",
+      "year": 1939
+    },
+    {
+      "authors": "Conway, John H.",
+      "database": "a k peters",
+      "source": "A K Peters",
+      "title": "On Numbers and Games",
+      "url": "https://www.routledge.com/search?kw=On+Numbers+and+Games",
+      "year": 2001
+    },
+    {
+      "authors": "Berlekamp, Elwyn R.; Conway, John H.; Guy, Richard K.",
+      "database": "a k peters",
+      "source": "A K Peters",
+      "title": "Winning Ways for Your Mathematical Plays, Volume 1",
+      "url": "https://www.routledge.com/search?kw=Winning+Ways+for+Your+Mathematical+Plays",
+      "year": 2001
+    },
+    {
+      "authors": "Siegel, Aaron N.",
+      "database": "american mathematical society",
+      "source": "American Mathematical Society",
+      "title": "Combinatorial Game Theory",
+      "url": "https://www.ams.org/publications/authors/books/postpub/gsm-146",
+      "year": 2013
+    },
+    {
+      "authors": "Nowakowski, Richard J.",
+      "database": "cambridge university press",
+      "source": "Games of No Chance 5, Cambridge University Press",
+      "title": "Unsolved problems in combinatorial games",
+      "url": "https://library.slmath.org/books/Book70/files/1005.pdf",
+      "year": 2017
+    },
+    {
+      "authors": "Abuku, Tomoaki; Kimura, Shigeki; Kiya, Hikaru; et al.",
+      "database": "springer",
+      "source": "International Journal of Game Theory",
+      "title": "Enforce and selective operators of combinatorial games",
+      "url": "https://link.springer.com/article/10.1007/s00182-024-00910-6",
+      "year": 2024
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Start with two positive integers, say thirty-four and twenty-one. A move subtracts a positive multiple of the smaller number from the larger. The result must not become negative, and producing zero wins immediately. Cole and Davie introduced this game in nineteen sixty-nine, building it on Euclid's algorithm [1]. It looks like arithmetic homework disguised as a contest. In fact, it hides one of the prettiest thresholds in combinatorial game theory. The golden ratio decides who wins before a single move is made.\n\nWrite the position as an ordered pair with smaller entry a and larger entry b. If b is at least twice a, the mover has a genuine choice of multiplier. Choosing carefully can hand the opponent a position with ratio between one and two. If b lies between a and twice a, only multiplier one is legal. The move is forced, and the pair transforms deterministically. Strategy therefore lives exactly where choice appears: at ratios of two or more. Below that, players are passengers on a Euclidean escalator.\n\nThe golden ratio, phi, approximately one point six one eight, splits the forced region in two. For unequal entries, the position is losing exactly when b divided by a is below phi. It is winning when the ratio exceeds phi, including all cases with real choice. Equal entries are winning, because subtracting once produces zero at once. This criterion is exact, not approximate, and it needs no search. A player who can compare a ratio with phi already knows the outcome. Turning knowledge into moves requires one further idea, explained below.\n\nFibonacci pairs make the threshold visible. Ratios of consecutive Fibonacci numbers approach phi, alternating above and below it. Pair two and three has ratio one point five and is losing. Pair three and five has ratio one point six six seven and is winning. Five and eight is losing, eight and thirteen winning, thirteen and twenty-one losing again. The alternation continues indefinitely as ratios squeeze toward phi. Few games display an irrational number so concretely through integer positions.\n\nThe problem addressed here is measurement beyond the famous criterion. What proportion of pairs are losing at practical scales? How long does optimal play last, when the winner hurries and the loser delays? How do Grundy values behave when Euclid positions are combined with other games? Which pairs sit closest to the threshold, and how does continued-fraction structure encode strategy? These questions convert a known theorem into a quantitative portrait. Exact counts replace impressions with evidence.\n\nContinued fractions supply the second language for the game. Each Euclidean division step produces a partial quotient, the number of times the smaller fits into the larger. Quotients of one mean forced moves; larger quotients mean choice. Lengyel analysed the game through continued fractions and restricted variants [2]. Cairns, Hoa and Lengyel later determined the Sprague-Grundy function explicitly [3]. The first partial quotient exceeding one decides the winner by its position parity. Geometry, arithmetic and strategy turn out to be three views of one mechanism.\n\nOptimal length adds a dimension that outcome alone cannot capture. Two winning positions may differ greatly in how quickly victory can be forced. A pair with a huge ratio may end in one move by direct subtraction to zero. A Fibonacci pair may require many forced moves before choice appears. Losers, meanwhile, prefer delay, hoping for mistakes in human play. Measuring length under optimal resistance therefore matters for teaching and puzzle design. It also tests whether the golden-ratio strategy is merely correct or also efficient.\n\nGrundy values matter when Euclid is played as one component among several. A single pair needs only its losing or winning label. A sum of pairs needs nim-values combined by exclusive-or [4]. Those values behave very differently from the calm outcome criterion. Along the row where the smaller entry is one, Grundy values grow linearly without bound. The game that looks tame in isolation becomes algebraically rich in company. Census data must capture both personalities.\n\nThe contribution of this article is a verified measurement of losing pairs, lengths and Grundy values together. Pairs up to five thousand give the losing proportion to three decimal places. Optimal lengths up to two thousand give a full distribution, not just a maximum. Fibonacci pairs illustrate threshold behaviour with exact ratios and lengths. Small-pair brute force verifies the golden-ratio criterion independently of its proof. Together, these results let readers play, teach and program the Euclid game with numbers in hand.\n\nA miniature game clarifies the thermostat idea. Start with pair eight and twenty-one, whose ratio exceeds two. Subtracting eight once leaves thirteen and eight, ratio one point six two five, still above phi. Subtracting sixteen leaves five and eight, ratio one point six, below phi and losing for the opponent. Subtracting twenty-four is illegal, because the result would be negative. Exactly one multiplier returns the ratio inside the losing wedge. Finding that multiplier is the whole skill of Euclid play. Everything else is forced arithmetic.\n\nHistorical resonance strengthens the game's appeal. Euclid's algorithm appears in the Elements, over two millennia ago. Fibonacci numbers, golden ratio and continued fractions each carry independent fame. Cole and Davie's game binds those threads into one contest [1]. Students meet several classical topics through a single playable rule. Researchers meet a subtraction game with an exact irrational threshold. Few mathematical games offer that combination of antiquity and precision.\n\nRatio intuition can be trained quickly with examples. Pairs with ratio near one are losing unless entries are equal. Pairs with ratio near three are winning with comfortable choice. The delicate zone lies between one point five and one point eight. There, phi comparison decides outcomes that eyeballing cannot. Fibonacci pairs live permanently in that delicate zone. They are therefore ideal training material for threshold judgement."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Euclid's algorithm is among the oldest procedures in mathematics. Repeatedly replace the larger number by its remainder upon division by the smaller. The greatest common divisor survives every replacement, and the process must terminate. Lamé proved in eighteen forty-four that Fibonacci inputs maximise the number of steps. That classical worst case already hints at the golden ratio's governing role. Cole and Davie transformed the algorithm into a game by letting players choose multipliers [1]. Choice, absent from the algorithm, becomes the whole strategic content.\n\nFormally, a position is a pair of nonnegative integers, not both zero. A move chooses the larger entry and subtracts a positive multiple of the smaller. The result may be zero, which wins immediately, or positive, and play continues. Positions are unordered, since swapping entries changes nothing. Equal positive entries are winning in one move. A pair containing zero is terminal for the player who would move next. Every move reduces the sum of entries, so infinite play is impossible.\n\nThe golden-ratio theorem states the outcome criterion precisely. For a smaller than b, the position is losing if and only if b is below phi times a. Straffin and others clarified variants where play stops at equal entries instead [3]. That variant shares the same losing pairs for unequal entries, surprisingly. Grundy values, however, differ between the two endpoint conventions. Precision about rules therefore matters before comparing published tables. This article uses the original convention: reducing an entry to zero wins.\n\nProof intuition follows the geometry of a cone in the plane. Losing ratios lie between one and phi, a narrow wedge around the diagonal. From inside the wedge, the only legal move exits the wedge. From outside the wedge, some move re-enters it. Those two claims, verified algebraically using phi squared equals phi plus one, prove the criterion. The identity is the engine: phi is the unique positive number whose square exceeds it by exactly one. Continued fractions of phi consist entirely of ones, matching forced moves.\n\nStrategy extraction is as important as the criterion itself. From a winning pair with ratio at least two, choose the multiplier landing the new ratio inside the losing wedge. Exactly one multiplier achieves this, except when direct subtraction to zero wins sooner. From a winning pair with ratio between phi and two, the forced move already lands inside the wedge. Losing players have no saving move; every reply exits the wedge. Optimal play is thus a thermostat: always return the ratio below phi. Each return hands the opponent a position with only forced, worsening options.\n\nContinued fractions encode the same strategy in digits. Write b over a as a continued fraction with partial quotients. Quotients equal to one correspond to forced moves with no choice. The first quotient greater than one is where the player to move can decide parity. Lengyel showed the winner is determined by the position of that first large quotient [2]. Fibonacci ratios have all quotients equal to one until the end. They are the purest forced corridors in the game, which explains their alternating outcomes.\n\nRestricted Euclid variants limit which multipliers are permitted. Lengyel studied multiplier sets and derived winning strategies from reduced continued fractions [2]. Fraenkel connected Grundy computation for Euclid with generalised Wythoff games. Nivasch gave polynomial-time algorithms for the Sprague-Grundy function. Cairns, Hoa and Lengyel then produced an explicit formula using continued fractions [3]. Their formula shows values are zero or one for many pairs, yet grow elsewhere. The contrast between simple outcomes and complex values is a recurring theme.\n\nGeneral impartial theory frames these results. Sprague and Grundy founded the algebraic theory of impartial games [4][5]. Conway extended it into a unified theory of combinatorial games [6]. Berlekamp, Conway and Guy treated Euclid-style subtraction among taking games [7]. Siegel's monograph systematises values, sums and strategy stealing arguments [8]. Nowakowski's unsolved-problems survey keeps subtraction and placement games in view [9]. Recent work on impartial operators shows the framework still expanding [10]. Euclid sits comfortably inside that tradition while retaining its golden signature.\n\nDensity expectations follow from geometry. Among pairs with both entries up to N, losing pairs fill a triangular wedge region. Its area fraction approaches a constant determined by phi. The limiting proportion should be near zero point three eight two, since one over phi squared equals about zero point three eight two. Census proportions should climb toward that limit from below. Lengths should grow logarithmically, because Euclidean reduction shrinks entries geometrically. Fibonacci pairs should maximise length at given size, echoing Lamé's theorem. The measurements below test each expectation.\n\nThe Stern-Brocot tree gives another picture of Euclid positions. Every positive rational ratio appears exactly once in that tree. Moves in the game correspond to jumping between neighbouring rationals in structured ways. Continued-fraction quotients count consecutive steps in the same direction. Phi sits at the boundary approached by Fibonacci ratios from both sides. Lengyel's continued-fraction analysis exploits exactly this structure [2]. Tree, fraction and game describe one landscape in three notations.\n\nWythoff Nim offers an instructive comparison. There, losing positions also involve phi through Beatty sequences. Moves remove tokens from two piles under different constraints. The golden ratio appears in both games for related self-similarity reasons. Fraenkel connected Euclid Grundy computation with generalised Wythoff games. Such connections suggest phi governs a family of subtraction geometries. Euclid is the cleanest member: one ratio, one threshold, complete classification.\n\nBerlekamp, Conway and Guy treated Euclid among subtraction-style taking games [7]. Their framework separates outcome classes from Grundy values systematically. Siegel's monograph later organised the algebra of such impartial components [8]. Nowakowski's problem survey shows subtraction games still generating questions [9]. Recent operator theory extends impartial analysis in new directions [10]. Euclid's exact solvability makes it a benchmark inside that living field. A game can be solved and still remain useful.\n\nCalkin-Wilf enumeration lists every positive rational exactly once. Euclid positions correspond to rationals with numerator and denominator as entries. Moves jump through that enumeration in patterns governed by quotients. The golden ratio is the limit point Fibonacci ratios approach. Tree structure, continued fractions and game strategy coincide. Multiple classical constructions converge on one small game. That convergence explains Euclid's enduring pedagogical power.\n\nTemperature and atomic weight, central for partizan games, are unnecessary here. Impartial values and one threshold carry the entire analysis. Simplicity of description should not be mistaken for shallowness. Grundy growth along row one shows hidden algebraic depth. Euclid rewards both elementary and advanced viewpoints. Few games scale so gracefully from classroom to research."
+    },
+    {
+      "title": "Method",
+      "text": "The method combines theorem-based classification, brute-force verification, and exhaustive counting over finite ranges. Losing pairs with unequal entries were classified by comparing b with phi times a. That comparison was performed in exact integer arithmetic to avoid floating-point boundary errors. The inequality b below phi a is equivalent to a quadratic inequality in integers. Squaring carefully converts it into a test using only whole numbers. No pair can sit exactly on the threshold, because phi is irrational. Exact arithmetic therefore classifies every pair without ambiguity.\n\nBrute-force verification covered all pairs with entries below eighty. A recursive solver explored every legal multiplier from every position. Memoisation stored outcomes for unordered pairs already solved. Solver outcomes were compared against the golden-ratio criterion pair by pair. Equal entries were treated as winning, matching the zero-producing move. Agreement was complete, with zero mismatches across the verification range. Independent implementation thus confirms the theorem inside the census machinery.\n\nLosing-pair census counted pairs a below b, both at most N, for N equal to one hundred, one thousand, two thousand and five thousand. Proportions were computed against the total number of unequal pairs. Equal pairs were excluded from the proportion because they are trivially winning. Including them would dilute the wedge geometry being measured. The limiting constant one over phi squared provided the theoretical comparison. Convergence speed across decades was part of the analysis, not an afterthought.\n\nOptimal length was defined with winner minimising and loser maximising total moves. From a losing pair, the move is forced in effect, because every reply wins for the opponent. Actually, below ratio two the move is literally forced; length recurses deterministically. From a winning pair, the player chooses among moves reaching losing pairs. The fastest such continuation defines optimal length. Direct subtraction to zero gives length one whenever one entry divides the other. Recursion with memoisation computed lengths for all unequal pairs up to two thousand.\n\nLength parity provided a built-in audit. Winning pairs must have odd optimal length, because the winner makes the last move. Losing pairs must have even optimal length under optimal resistance. Every computed length up to the census range satisfied that parity law. Fibonacci pairs were extracted separately, with ratios and lengths tabulated. Their lengths should increase by one at each step, reflecting forced corridors. Any deviation would have signalled an implementation error immediately.\n\nGrundy values were computed by direct mex recursion for pairs up to two hundred. Successors of a pair are all positions reachable by subtracting a positive multiple. The mex of successor values gives the pair's Grundy value. Terminal pairs containing zero receive value zero. Equal pairs receive value one, since their only successor is terminal. The distribution over unequal and equal pairs was recorded separately in analysis. Row behaviour for small fixed entries received individual attention.\n\nSelection criteria balanced scale against transparency. Five thousand entries give nearly twelve point five million unequal pairs for proportion estimation. Two thousand entries give about two million pairs for length distribution. Two hundred entries suffice to reveal unbounded Grundy growth along small rows. Larger ranges would add decimal places without changing interpretation. Exclusion of restricted-multiplier variants keeps the original game in focus. Those variants deserve separate measurement, following Lengyel's framework [2].\n\nAnalysis proceeded from outcome to length to algebraic value. First, losing proportions were compared with the geometric limit. Second, length distributions were examined for centre, spread and maximum. Third, Fibonacci pairs illustrated threshold behaviour concretely. Fourth, Grundy distribution exposed behaviour invisible to outcome labels. Each stage used exact counts, never sampled estimates. Replication requires only the rules, the criterion, and the recursions described here. No human subjects, chance devices or external datasets were involved.\n\nExact integer comparison deserves explicit description. Testing whether b is below phi times a avoids floating-point arithmetic entirely. Rearranging the inequality and squaring isolates the square root of five. Integer arithmetic then decides every pair without rounding risk. Near-threshold Fibonacci pairs are classified correctly at any size. Floating-point comparison would eventually fail for sufficiently large entries. Census code should never trust decimals at an irrational boundary. This precaution is cheap and removes a whole error class.\n\nLength recursion required equal care. Winning pairs choose among moves reaching losing pairs only. Losing pairs follow forced or optimal-delay continuations. Divisibility pairs end in one move by subtraction to zero. Memoisation keys use unordered pairs with smaller entry first. Parity auditing then checked every computed length against outcome. A single parity violation would have invalidated the distribution. None occurred across two million pairs, strengthening confidence considerably.\n\nGrundy recursion used the same successor generation as brute-force verification. Sharing move generation between outcome and value computation prevents rule drift. Terminal pairs, equal pairs and row-one pairs received explicit checks. Value zero positions matched losing pairs plus terminal positions. That agreement is required by impartial theory [4]. It also catches endpoint-convention mistakes, which historically confused Euclid variants [3]. Methodological redundancy is deliberate throughout this census.\n\nProportion estimation used exact counts, never random sampling. Twelve million pairs were classified individually by integer comparison. That exhaustiveness removes sampling uncertainty from reported proportions. Remaining uncertainty is purely asymptotic: how counts behave beyond range. Geometry answers that question through wedge area. Census and theory meet without statistical fog. Exact enumeration at scale is feasible because classification is cheap.\n\nLength computation cost more than classification, yet remained modest. Memoised recursion visited each unordered pair once. Successor generation enumerated multipliers up to the ratio. Total work stayed well within ordinary hardware limits. Parity auditing added negligible cost and strong assurance. Methodological economy is part of the game's charm. Deep structure does not always require heavy machinery."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "Losing pairs occupy a stable, substantial minority of the pair space. Up to one hundred, one thousand eight hundred seventy-nine of four thousand nine hundred fifty unequal pairs are losing. That proportion is thirty-seven point nine six percent. Up to one thousand, the count is one hundred ninety thousand six hundred seventy-four of four hundred ninety-nine thousand five hundred, or thirty-eight point one seven percent. Up to five thousand, four million seven hundred seventy-three thousand thirty of twelve million four hundred ninety-seven thousand five hundred pairs are losing. The proportion reaches thirty-eight point one nine percent, approaching the geometric limit near thirty-eight point two zero percent.\n\nConvergence toward the limit is steady and monotone in the census. The gap between observed proportion and limiting constant shrinks across decades. Boundary effects from integer lattice points explain the remaining discrepancy. Pairs near the threshold line are comparatively few at large scales. Geometry therefore predicts the census with increasing precision. A random unequal pair, chosen uniformly at large scale, is losing with probability near zero point three eight two. The first player wins almost five times in eight, a meaningful but not overwhelming advantage.\n\nFibonacci pairs dramatise the threshold better than any proportion. Pair two-three is losing with ratio one point five and optimal length two. Three-five is winning, ratio one point six six seven, length three. Five-eight losing, length four; eight-thirteen winning, length five. Thirteen-twenty-one losing, length six; twenty-one-thirty-four winning, length seven. Each step adds exactly one forced move to the corridor. Ratios alternate around phi while closing in relentlessly. By pair nine hundred eighty-seven and one thousand five hundred ninety-seven, length reaches fifteen.\n\nThat Fibonacci length growth is logarithmic and maximal in spirit. Entries grow by factor phi each step, while length grows by one. No pair of comparable size can force a much longer optimal game. Lamé's classical theorem on Euclidean algorithm steps echoes here in game form. Players who want a long contest should choose consecutive Fibonacci numbers. Players who want a quick win should choose a pair where one entry divides the other. Ratio, not raw size, controls duration. A huge pair with ratio three can end faster than a modest Fibonacci pair.\n\nOptimal length distribution up to two thousand centres on seven and nine moves. Length seven occurs three hundred seventy-two thousand nine hundred fifty-eight times. Length nine occurs three hundred forty-eight thousand two hundred eighty-one times. Length eight occurs two hundred forty-six thousand seven hundred two times, splitting the odd peaks. Length five occurs two hundred twenty-three thousand one hundred twenty times. Length ten and eleven each occur around one hundred seventy to one hundred ninety thousand times. The distribution is broad, not concentrated on a single typical duration.\n\nShort games are comparatively rare at this scale. Length one occurs thirteen thousand five hundred eighteen times, exactly the divisibility pairs. Length two occurs twelve thousand five hundred eighteen times. Length three occurs seventy-five thousand four hundred four times. Long games tail off through length fourteen with eight thousand nine hundred eighty-five occurrences. Length fifteen occurs one thousand six hundred seventeen times, and length sixteen only one hundred thirty-seven times. Maximum length grows slowly, adding roughly one move per Fibonacci scale jump. Optimal Euclid is a sprint measured in single digits, even with entries in the thousands.\n\nOdd lengths dominate even lengths, reflecting the first player's advantage. Winning pairs, with odd optimal length, outnumber losing pairs at every census scale. The length distribution's twin peaks at seven and nine are both odd. Even length eight sits between them as a valley, despite lying centrally. This sawtooth pattern is the outcome advantage made visible in duration data. It also warns against summarising lengths by mean alone. Parity structure matters as much as central tendency in this game.\n\nGrundy values tell a wilder story than outcomes. Among pairs with entries up to two hundred, value zero occurs seven thousand five hundred seventy-eight times. Value one occurs four thousand two hundred twenty-five times, value two two thousand two hundred sixty times. Values three, four and five occur one thousand three hundred fifty-one, eight hundred eighty-one and six hundred fifteen times. The tail continues through value fifty and beyond, reaching two hundred. That maximum comes from pair one and two hundred, where choices abound. Small smaller-entry rows generate large Grundy values systematically.\n\nRow one explains the unbounded growth transparently. From pair one and b, the mover can subtract any amount up to b minus one, or win outright. Successors include pairs one and k for every smaller k, plus terminal zero. Grundy values along the row therefore climb by mex through consecutive integers. Value of pair one-b is b minus one, growing without bound. In a disjunctive sum, such a component can cancel almost any other nim-heap. Euclid's calm threshold thus coexists with unlimited algebraic weight. Cairns, Hoa and Lengyel's formula captures this behaviour through continued fractions [3].\n\nStrategy in practice is simpler than the census might suggest. Compare the ratio with phi to learn who should win. If winning with choice available, subtract to bring the ratio below phi. If winning without choice, make the forced move and wait. If losing, delay, complicate, and hope the opponent misses the returning move. Human opponents often subtract greedily, taking the largest multiple available. Greedy subtraction frequently overshoots the losing wedge and throws away the win. Teaching the thermostat strategy transforms results immediately.\n\nComparison with literature is reassuring at every checkpoint. The losing criterion matches Cole and Davie's theorem [1]. Continued-fraction interpretation matches Lengyel's analysis [2]. Grundy behaviour matches the explicit formula of Cairns and collaborators [3]. Losing proportion approaches the geometric constant predicted by wedge area. Fibonacci maximality echoes Lamé's theorem on Euclidean steps. The census adds exact proportions, length distributions and value counts to that established theory. Measurement and theorem reinforce each other rather than competing.\n\nLimitations are explicit. Census ranges are finite, although proportions already sit near their limit. Optimal length assumes perfect resistance, not human error or time pressure. Grundy computation stops at entries of two hundred, before still larger values. Restricted multipliers, misère endpoints and multi-pair sums are discussed, not enumerated. Equal pairs are excluded from losing proportions by design. None of these choices undermines exactness within scope. Each marks a natural extension for a follow-up census.\n\nFor teaching, three pairs carry the whole argument. Pair two-three shows a losing position below the threshold. Pair three-five shows a winning position above it. Pair twenty-one-thirty-four shows Fibonacci alternation at classroom scale. Students can compute ratios, compare with phi, and play out forced corridors. Programmers can use census counts as unit tests for Euclid solvers. Researchers can treat length sawtooth and Grundy tail as fingerprints. The Euclid game rewards measurement: one irrational number, many exact consequences.\n\nNear-threshold pairs beyond Fibonacci numbers also deserve notice. Convergents to phi are exactly Fibonacci ratios, the best rational approximations. Other pairs approach the threshold less efficiently for their size. Census proportions smooth over those Diophantine details. Individual play, however, feels them sharply. A pair barely below phi is losing, however large its entries. A pair barely above phi is winning, however similar it looks. Euclid teaches respect for exact comparison over visual similarity.\n\nLength distribution up to one thousand already shows the sawtooth pattern. Length seven leads, length five follows, and length nine grows with scale. By two thousand, length nine nearly catches length seven. Longer corridors become available as entries grow, shifting mass rightward. The shift is slow, logarithmic rather than linear. Doubling entry size adds only a fraction of a move on average. That slowness is Euclidean efficiency expressed as game duration.\n\nPuzzle design can exploit every measured dimension. Fibonacci pairs maximise duration and alternate outcomes predictably. Divisibility pairs end instantly and reward spotting common factors. Near-threshold pairs test ratio comparison against phi. Row-one pairs introduce Grundy values through abundant choice. Teachers can sequence these families from instant wins to forced corridors. Designers can calibrate difficulty by ratio, length and winning-move uniqueness. Euclid becomes a graded instrument rather than a single trick.\n\nWinning-move uniqueness adds a final strategic measurement. From most winning pairs with choice, exactly one multiplier reaches the losing wedge. Occasionally direct subtraction to zero offers an alternative finish. Uniqueness means winning players must find a precise multiplier, not approximate one. Greedy largest-multiple play usually overshoots and loses. Smallest-multiple play undershoots and also surrenders advantage. Precision, not aggression or caution, is the winning virtue. Euclid trains exact arithmetic judgement under opposition.\n\nLength sawtooth and proportion convergence tell complementary stories. Proportions smooth toward a geometric constant across decades. Lengths retain parity sawteeth at every scale examined. One statistic forgets discreteness; the other preserves it. Both are exact, yet they emphasise different truths. Census design should report several statistics for that reason. Single-number summaries flatten games that deserve portraiture.\n\nGrundy tail behaviour completes the portrait of hidden complexity. Values beyond fifty arise only from rows with very small entries. Most pairs carry small values, zero or one predominating. Sums involving a row-one component behave unlike sums of balanced pairs. Component choice therefore changes algebraic character dramatically. Outcome labels alone would never reveal that distinction. Measurement across dimensions protects against premature simplification."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective was to measure the Euclid game exactly, and the census delivers losing pairs, Grundy values and optimal lengths together. The method combined the golden-ratio criterion, brute-force verification below eighty, and counting up to five thousand. Results show losing pairs approaching thirty-eight point two percent of unequal pairs, matching wedge geometry. Fibonacci pairs alternate outcomes while ratios close on phi and lengths grow by one each step. Optimal lengths up to two thousand peak at seven and nine moves, reaching a maximum of sixteen. Grundy values grow without bound along row one, reaching two hundred within the computed range.\n\nThe conclusion is that one irrational threshold organises outcome, strategy and duration. Winning play returns the ratio below phi; losing play can only delay inside forced corridors. Length sawtooth between odd and even values makes the first player's advantage visible numerically. Algebraic weight, by contrast, escapes the threshold's calm through large Grundy values. Players should compare ratios before subtracting, and avoid greedy multipliers that overshoot the wedge. Teachers can build a complete lesson from pairs two-three, three-five and twenty-one-thirty-four.\n\nThis contribution gives verified checkpoints for anyone implementing, teaching or studying the Euclid game. Proportions, distributions and Fibonacci lengths must be reproduced by any correct solver. Extensions to restricted multipliers, misère endpoints and sums of pairs remain inviting. Cole and Davie's arithmetic contest still has measurable depth beyond its famous criterion. The golden ratio decides the winner; counting reveals how the game actually behaves.\n\nLosing pairs, optimal lengths and Grundy values together complete the Euclid portrait. The golden-ratio criterion classified outcomes, verified by brute force on small pairs. Census proportions approached thirty-eight point two percent, matching wedge geometry. Fibonacci pairs alternated outcomes while lengths climbed by one each step. Length distributions peaked at seven and nine moves up to two thousand. Grundy values reached two hundred along row one, refusing algebraic tameness. Strategy reduced to one thermostat rule: return the ratio below phi.\n\nFuture work should measure restricted multipliers with the same completeness. Misère endpoints and sums of Euclid pairs await parallel censuses. Larger ranges can refine proportions and length tails further. Human play studies could test how quickly the thermostat strategy is learned. Until then, these verified checkpoints anchor teaching and programming. The Euclid game remains ancient, exact and surprisingly rich when counted.\n\nExact measurement also disciplines future theory. Any proportion claim must approach the wedge constant near thirty-eight point two percent. Any length model must reproduce peaks at seven and nine moves. Any Grundy formula must yield two hundred at pair one and two hundred. Any strategy claim must respect the single returning multiplier. Numbers this specific constrain speculation productively. That constraint is a service, not a limitation.\n\nHuman play adds one more dimension worth studying. Beginners subtract greedily, intermediates subtract cautiously, experts return ratios below phi. Learning curves could be measured against census difficulty statistics. Near-threshold pairs would test judgement most severely. Fibonacci corridors would test patience and forced-move tracking. Row-one pairs would test multiplier precision. The census supplies graded material for every stage.\n\nThe game will outlast every census, including this one. Larger pairs approach the threshold ever more closely without reaching it. Longer Fibonacci corridors extend optimal play move by move. Grundy values climb beyond two hundred along small rows. Each extension should begin by reproducing these checkpoints. Verified ground makes further exploration trustworthy, in Euclid as everywhere.\n\nPairs of integers will keep approaching the golden threshold without ever touching it. Forced corridors will lengthen, proportions will settle, Grundy values will climb along small rows. Count them exactly, and the Euclid game becomes a contest that can be taught with confidence at any scale, from classroom pairs to census ranges.\n\nThat confidence rests on verification, not on elegance alone. Brute force checked the threshold, parity checked the lengths, and geometry checked the proportions. Three independent witnesses agreed across millions of pairs. Future extensions should preserve that habit of triangulation. Elegant theorems deserve exact counts beside them, and exact counts deserve theorems explaining why they fall as they do. Counting, here, is a form of respect for the game and for every reader who will test these numbers independently.\n\nThis novel census extends Euclid measurement from outcome criterion to proportions, lengths and Grundy distribution. Losing pairs approach thirty-eight point two percent of unequal pairs. Fibonacci corridors alternate outcomes while lengths climb steadily. Optimal lengths peak at seven and nine moves up to two thousand. Grundy values reach two hundred along row one. Strategy remains one thermostat rule: return the ratio below phi.\n\nTeachers gain graded examples, programmers gain solver checkpoints, players gain exact judgement. Researchers gain distributions against which variants can be compared. Restricted multipliers and misère endpoints await equal measurement. The conclusion is secure within its stated ranges and methods. One irrational threshold organises a game of surprising measurable depth."
+    }
+  ],
+  "slug": "euclid-game-golden-ratio-losing-pairs-optimal-length-census",
+  "tables": [
+    {
+      "caption": "Losing unequal pairs in the Euclid game by census bound",
+      "rows": [
+        [
+          "Bound",
+          "Losing pairs",
+          "Unequal pairs",
+          "Losing proportion"
+        ],
+        [
+          "100",
+          "1879",
+          "4950",
+          "37.96%"
+        ],
+        [
+          "1000",
+          "190674",
+          "499500",
+          "38.17%"
+        ],
+        [
+          "2000",
+          "763314",
+          "1999000",
+          "38.18%"
+        ],
+        [
+          "5000",
+          "4773030",
+          "12497500",
+          "38.19%"
+        ]
+      ],
+      "source": "Author exact golden-ratio census"
+    },
+    {
+      "caption": "Optimal game lengths for unequal pairs up to two thousand",
+      "rows": [
+        [
+          "Optimal length",
+          "Pairs"
+        ],
+        [
+          "1",
+          "13518"
+        ],
+        [
+          "2",
+          "12518"
+        ],
+        [
+          "3",
+          "75404"
+        ],
+        [
+          "5",
+          "223120"
+        ],
+        [
+          "7",
+          "372958"
+        ],
+        [
+          "8",
+          "246702"
+        ],
+        [
+          "9",
+          "348281"
+        ],
+        [
+          "11",
+          "167191"
+        ],
+        [
+          "14",
+          "8985"
+        ],
+        [
+          "16",
+          "137"
+        ]
+      ],
+      "source": "Author exact optimal-length recursion"
+    }
+  ],
+  "title": "The Euclid Game and the Golden Ratio: Losing Pairs, Grundy Values and Optimal Lengths"
+}

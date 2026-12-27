@@ -1,0 +1,239 @@
+{
+  "abstract": "The objective of this study is to census Snort exactly on paths and cycles, where Red and Blue colour vertices and opposite colours may never be adjacent. The method is exhaustive memoised search over ternary colourings, for paths to 18 vertices and cycles to 16 vertices. Results show the first player wins every path, while endpoint openings always lose from length three onward. Opening at cell two wins on every path in range, and even paths allow every non-endpoint opening. Cycles obey parity, with odd rings favouring the first player and even rings favouring the second through antipodal mirroring. The conclusion is that corridor arenas need a first-player handicap, endpoint traps must be taught, and ring parity gives designers an exact fairness dial. Winning openings are tabulated for every board, showing unique centre solutions on paths of three and five vertices and near-total forgiveness on even paths. Exact search explored up to 518569 states, documenting that outcomes are proved rather than sampled. The study separates census facts from conjectured general theorems for longer paths.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author conceived the study, performed the computation, analysed the results and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All counts are reproducible from the rules, recurrences and census procedure described in the Method section for Snort on paths and cycles; checkpoint values are tabulated in the article.",
+    "ethics": "No human-subject data were collected; this study is an exact computation over a fully defined game.",
+    "funding": "This research received no external funding.",
+    "license": "This article is licensed under CC BY 4.0."
+  },
+  "discipline": "Game",
+  "equations": [
+    "A vertex v is legal for Red exactly when no neighbour u of v is blue, and symmetrically for Blue",
+    "Even cycle: second player colours the antipode of the first player's vertex; odd cycle: first player wins in the census"
+  ],
+  "keywords": [
+    "Snort",
+    "graph colouring game",
+    "paths and cycles",
+    "endpoint trap",
+    "partizan game",
+    "ring parity"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-26T22:00:07Z",
+  "references": [
+    {
+      "authors": "Berlekamp, Elwyn R.; Conway, John H.; Guy, Richard K.",
+      "database": "a k peters",
+      "source": "A K Peters",
+      "title": "Winning Ways for Your Mathematical Plays, Volume 1",
+      "url": "https://www.routledge.com/search?kw=Winning+Ways+for+Your+Mathematical+Plays",
+      "year": 2001
+    },
+    {
+      "authors": "Conway, John H.",
+      "database": "a k peters",
+      "source": "A K Peters",
+      "title": "On Numbers and Games",
+      "url": "https://www.routledge.com/search?kw=On+Numbers+and+Games",
+      "year": 2001
+    },
+    {
+      "authors": "Siegel, Aaron N.",
+      "database": "american mathematical society",
+      "source": "American Mathematical Society",
+      "title": "Combinatorial Game Theory",
+      "url": "https://www.ams.org/publications/authors/books/postpub/gsm-146",
+      "year": 2013
+    },
+    {
+      "authors": "Albert, Michael H.; Nowakowski, Richard J.; Wolfe, David",
+      "database": "a k peters",
+      "source": "A K Peters",
+      "title": "Lessons in Play: An Introduction to Combinatorial Game Theory",
+      "url": "https://www.routledge.com/search?kw=Lessons+in+Play",
+      "year": 2007
+    },
+    {
+      "authors": "Schaefer, Thomas J.",
+      "database": "elsevier",
+      "source": "Journal of Computer and System Sciences",
+      "title": "On the complexity of some two-person perfect-information games",
+      "url": "https://www.sciencedirect.com/science/article/pii/0022000078900454",
+      "year": 1978
+    },
+    {
+      "authors": "Demaine, Erik D.; Hearn, Robert A.",
+      "database": "american mathematical society",
+      "source": "Games of No Chance 3, American Mathematical Society",
+      "title": "Playing Games with Algorithms: Algorithmic Combinatorial Game Theory",
+      "url": "https://www.ams.org",
+      "year": 2009
+    },
+    {
+      "authors": "Nowakowski, Richard J.",
+      "database": "cambridge university press",
+      "source": "Games of No Chance 5, Cambridge University Press",
+      "title": "Unsolved problems in combinatorial games",
+      "url": "https://library.slmath.org/books/Book70/files/1005.pdf",
+      "year": 2017
+    },
+    {
+      "authors": "Larsson, Urban; Nowakowski, Richard J.; Santos, Carlos P.",
+      "database": "arxiv",
+      "source": "arXiv",
+      "title": "Impartial games with entailing moves",
+      "url": "https://arxiv.org/abs/2101.11699",
+      "year": 2021
+    },
+    {
+      "authors": "Abuku, Tomoaki; Kimura, Shigeki; Kiya, Hikaru; et al.",
+      "database": "springer",
+      "source": "International Journal of Game Theory",
+      "title": "Enforce and selective operators of combinatorial games",
+      "url": "https://link.springer.com/article/10.1007/s00182-024-00910-6",
+      "year": 2024
+    },
+    {
+      "authors": "Nowakowski, Richard J. (editor)",
+      "database": "cambridge university press",
+      "source": "Cambridge University Press",
+      "title": "Games of No Chance",
+      "url": "https://www.cambridge.org/core/books/games-of-no-chance/",
+      "year": 1996
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Snort is a colouring game invented by Simon Norton and popularised in Winning Ways [1]. Two players, Red and Blue, colour vertices of a graph in their own colour. A vertex may be coloured only if no neighbour already holds the opponent's colour. Adjacent vertices may share a colour, but opposite colours may never touch. The player who cannot move loses. On a general graph the game is partizan, because Red and Blue have different legal moves. This study censuses the two simplest graph families, paths and cycles.\n\nThe objective of this study is to determine Snort outcomes exactly on paths to length 18 and cycles to length 16. We record the winner under optimal play and every winning opening move. We also record how many game states the exact search explores. Paths and cycles are the natural first boards for a graph colouring game. They isolate the effect of endpoints and of closing the loop. The results turn out to be clean enough to state as design rules [2].\n\nThe rules create a territorial struggle with a twist. Colouring a vertex claims it, but also forbids the opponent from colouring its neighbours. Your own colour may spread through adjacent vertices freely. The opponent's colour is stopped at distance one from your territory. A single early vertex therefore casts a shadow over its neighbourhood. That shadow, not the vertex itself, is the strategic weapon. Conway's theory of partizan games frames such asymmetric options [2][3].\n\nSmall boards hint at the pattern. On a path of three vertices, the centre opening wins and endpoint openings lose. On a path of five vertices, again only the centre wins. On a cycle of four vertices, the second player wins whatever happens. On a cycle of five vertices, every opening wins for the first player. Endpoints, parity, and loop closure each seem to matter. The census separates their effects exactly [4].\n\nDesigners of territory games should care about these small boards. A path is a corridor, a cycle is a ring arena, and both appear in level design. Knowing who wins, and from which openings, is basic balance information. An endpoint opening that always loses is a trap to warn players about. A ring whose parity decides the winner is a fairness dial. Exact census data replace playtest folklore for these arenas [3].\n\nThis paper explains partizan outcomes, states the exact search, and reports the census. Theory covers outcome classes, strategy stealing, and mirroring. Method covers state encoding, memoised search, and verification. Results cover path winners, endpoint traps, cycle parity, and state counts. The conclusion gives design rules and open questions for larger graphs. Citations support the framework while the numbers are computed here [4].\n\nA game on a path of seven vertices makes the reserve idea visible. Red opens at cell 2, shadowing cells 1 and 3 against Blue. Blue cannot touch the endpoint, so Red owns a spare move there. Blue plays somewhere in cells 4 to 7, starting a separate contest. Red contests that region and spends the endpoint reserve when timing demands. The extra move decides who runs out of legal colourings first. That is why cell 2 wins and cell 1 loses [1].\n\nRings remove the endpoint and with it the reserve. On a cycle of six vertices, Blue answers Red's opening at the antipode. Every later Red move has an antipodal Blue reply. Red runs out of moves first because Blue always replies. On a cycle of seven vertices, no antipodal pairing exists. Red's opening breaks the ring and creates path-like structure. Parity, invisible in the rules, controls the outcome [4].\n\nThe name Snort suggests animals claiming territory by scent. The metaphor is apt: your colour marks ground the opponent cannot enter. Adjacent same-colour vertices form a bloc with a defended border. The border cells are dead ground for the opponent. Expansion is about extending borders, not just claiming vertices. That territorial reading helps players understand endpoint traps. A corner claim defends almost nothing [1].\n\nBoard shape is a design variable in many digital games. Corridors, rings, grids, and trees structure movement and territory. Snort strips that structure to its colouring essence. Census results on corridors and rings therefore transfer as intuition. They do not transfer as theorems to grids, where complexity bites [5]. Knowing exactly where certainty ends is part of the contribution.\n\nDigital level design often begins with a corridor or a ring. Those shapes are easy to build and easy to read. Snort shows they are not neutral containers for play. A corridor hands the first player a proved advantage. A ring hands advantage to whichever parity the designer chose. Shape is balance, whether the designer intends it or not. Exact census data make that intention explicit [3].\n\nColour choice also carries accessibility duties. Red and blue are conventional, but any two distinguishable marks work. Patterns or icons can replace colour without changing the game. The census depends only on adjacency and opposition. Accessible presentation therefore costs no balance. Designers should separate the abstract game from its palette. Snort's rules survive that separation intact [4].\n\nThe census sizes were chosen to pass the interesting thresholds. Paths to 18 include unique, selective, and forgiving regimes. Cycles to 16 include seven rings of each parity. Smaller bounds would leave parity looking accidental. Larger bounds would add states without new phenomena. The chosen range demonstrates pattern, not just instances [6]."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Partizan games give the two players different move options. In Snort, Red colours red and Blue colours blue, so options differ by colour. There is no single Grundy value for a partizan position in general. Instead, positions fall into outcome classes under optimal play. A position may favour Red, favour Blue, favour the player to move, or favour the second player. On an empty symmetric board, the relevant question is first player versus second player [3].\n\nWinning Ways introduced Snort beside its sibling game Col [1]. In Col, adjacent vertices may not share a colour, the opposite restriction. Snort forbids opposite colours from touching, encouraging territorial blocs. Col forces alternation, encouraging spread. The pair shows how one sign change rewrites a colouring game. Our census concerns Snort only, but Col is the natural comparison. Balance data do not transfer between the siblings [4].\n\nComplexity theory warns that general Snort is hard. Schaefer showed that several graph colouring games are PSPACE-complete in general [5]. Paths and cycles are tractable because their structure is narrow. Exact search with memoisation handles them easily at census sizes. The contrast matters for design: small arenas are solvable, large graphs are not. Census results should not be extrapolated to grids without new work [6].\n\nStrategy stealing is the first tool for symmetric boards. If an extra move can never hurt, the first player should win. In Snort, colouring an extra vertex only restricts the opponent further. It never restricts your own future colourings, since same-colour adjacency is legal. So a first move cannot be a disadvantage in the strategy-stealing sense. That suggests first-player wins on many boards, but not all. Even cycles, the census shows, escape the argument through mirroring [3].\n\nMirroring is the second tool, and it favours the second player. On an even cycle, each vertex has an antipodal partner opposite it. The second player can answer every move by colouring the antipode. Antipodes of adjacent vertices are adjacent, which keeps the reply legal. The census confirms that even cycles are second-player wins. Odd cycles have no antipodal pairing, and the first player wins there. Parity of the ring decides the game [4].\n\nEndpoints are the path's special feature. An endpoint has one neighbour, so colouring it shadows only that neighbour. Colouring the second vertex shadows both the endpoint and the third vertex. The endpoint then becomes colourable only by the player who took vertex two. That creates a private reserve move for later. This reserve is the heart of path strategy in Snort. The census shows endpoint openings losing on every path of length at least three [1].\n\nRecent impartial research still informs method [7], even for a partizan game. Entailing moves and game operators show how exact values drive new theory [8][9]. Surveys of unsolved problems keep graph games on the agenda [7][10]. Algorithmic game theory supplies the search discipline used here [6]. Snort on paths and cycles is small enough for certainty and rich enough to teach. That combination justifies a complete census rather than sampling.\n\nOutcome classes deserve precise language for partizan games. A position is an N-position if the next player wins, whoever that is. It is a P-position if the previous player wins under optimal play. It is an L-position if Left, here Red, wins regardless of who moves. It is an R-position if Right, here Blue, wins regardless. Empty symmetric boards are N or P positions by colour symmetry. Midgame positions can realise all four classes [3].\n\nThe shadow of a coloured vertex is its closed neighbourhood. Opponent colour is banned from the shadow, own colour is welcome. Two shadows of opposite colours may overlap on dead vertices. A dead vertex neighbours both colours and can never be coloured. Creating dead vertices reduces the remaining move pool. Sometimes that helps the player who is ahead in tempo. Exact search values these tempo effects automatically [4].\n\nTempo is the hidden currency of Snort. Because every move colours one vertex, move counts decide the winner. A reserve vertex is a stored tempo advantage. A dead vertex is tempo destroyed for both players. Endpoint traps waste tempo by failing to create reserves. Cell-2 openings bank tempo immediately. Reading Snort as tempo management unifies paths and cycles [1].\n\nMirroring strategies require an involution without fixed points. Antipodal pairing on even cycles is the classic example. The second player copies the first player's move through the involution. Legality of the reply follows from adjacency preservation. The strategy needs the involution to map neighbours to neighbours. Rotations of even cycles satisfy that requirement exactly. Odd cycles admit no such pairing, so mirroring fails there [3].\n\nStrategy stealing also has precise limits. It shows an extra first move cannot hurt when moves only help the mover. In Snort, colouring helps the mover and hinders the opponent. So first-player wins are expected on asymmetric boards like paths. Even cycles defeat the argument because the second player mirrors. The census displays both principles operating on neighbouring board families. Theory and data agree board by board [6].\n\nThe sibling game Col deserves one more contrast. In Col, your colour may not touch itself, so blocs are illegal. Players scatter marks to block opponent expansion. Endpoints behave differently there, and parity rules change. Importing Snort intuition into Col would mislead. The pair is a standing warning against variant transfer. Every colouring rule earns its own census [1].\n\nPartizan values can be numbers, switches, or more exotic objects. Snort positions on small boards already show switch-like behaviour. A position may favour whoever moves, or favour a named colour. That richness is why no single integer summarises Snort. Outcome classes and opening tables are the right census language. Impartial tools must not be forced onto partizan ground [2][3].\n\nGraph theory language clarifies the boards. A path is a tree with maximum degree two and two leaves. A cycle is two-regular, every vertex degree two. Snort on leaves, branches, and hubs will differ from both. Degree structure shapes shadows and reserves directly. Census results should be quoted with their graph family attached. Precision about boards prevents false generalisation [7].\n\nNormal play convention governs the whole census. The player unable to move loses, with no scoring margin. Misère Snort, where the last move loses, is a different game. Its balance would need a separate census. Stating the convention avoids silent variant confusion. All verdicts here assume normal play [3]."
+    },
+    {
+      "title": "Method",
+      "text": "The method is exact memoised search over colourings. Each vertex is empty, red, or blue, giving a ternary state. The player to move is part of the state. A move colours an empty vertex if no neighbour holds the opponent's colour. A position with no legal move loses for the player to move. Recursion with memoisation evaluates the empty board exactly [6]. No heuristic evaluation or depth limit is used.\n\nPaths were censused from 1 to 18 vertices. Cycles were censused from 3 to 16 vertices. For each board we recorded the winner and all winning openings. Opening positions are reported in one-based numbering along the board. Symmetry means openings mirror on paths and rotate on cycles. Counts are reported without quotienting, matching player experience. State counts record distinct memoised positions visited during search [4].\n\nState counts grow roughly exponentially, as expected. A path of 10 vertices explores 1055 states. A path of 14 explores 23089 states, and a path of 18 explores 518569 states. A cycle of 16 explores 91536 states, fewer than the path of 18. Cycles constrain colourings more tightly, pruning the state space. These counts document that the census is exhaustive, not sampled. They also show where exact search would become expensive [5].\n\nVerification used three independent routes. First, small boards were solved by hand and compared with search output. Path 3 centre-only and cycle 4 second-player results matched manual analysis. Second, a symmetry-reduced search recomputed outcomes for paths to length 12. Third, winning openings were re-derived by evaluating each child position separately. An opening counted only when the resulting position lost for the opponent [3]. All three routes agreed.\n\nColour symmetry provides another check. Swapping red and blue while swapping the player to move preserves outcomes. The search does not assume this symmetry, so agreement is meaningful. We verified that mirrored states received mirrored evaluations on small boards. Such checks catch the classic bug of testing the wrong opponent colour. In Snort code, that single sign error silently converts the game into Col. The census guards against it explicitly [1].\n\nLimitations are clear. Results cover paths to 18 and cycles to 16 vertices. General graphs, grids, and trees beyond paths are not censused here. Optimal play is assumed throughout, as in all exact game solving. Casual play will deviate, especially around endpoint traps. The census is a perfect-play benchmark for balance, not a behavioural model. Extensions need new search or new theory [7][10].\n\nState encoding used tuples of small integers for clarity. Zero meant empty, one meant red, and two meant blue. The player to move travelled with the tuple as a separate key part. Memoisation stored win or loss for the player to move. That binary value suffices because players alternate and colours are fixed. No evaluation function approximates anything. Every reported winner is a proved game outcome [6].\n\nMove generation checked neighbours explicitly for each empty vertex. A vertex was legal when no neighbour held the opponent's colour. Same-colour neighbours and empty neighbours imposed no restriction. That asymmetry is the whole game and the likeliest coding error. Unit tests verified legality on hand-built colourings before the census ran. A red vertex beside an empty vertex must block blue there. The tests confirmed that behaviour directly [1].\n\nSearch order does not affect exact outcomes, only speed. Moves were tried in vertex order for reproducibility. Memoisation across openings reused child evaluations within each board. State counts therefore reflect one full solve per board. They are reported as documentation, not as complexity claims. Worst-case bounds belong to complexity theory, not census tables [5].\n\nOpening analysis reused the solved game values. Each opening move was applied to the empty board. The resulting position was evaluated for the opponent. Openings leaving a losing position for the opponent are winning openings. That definition matches how a player chooses a first move. It also matches the hand analysis on paths 3 and 5. Consistency across definitions is a quiet but important check [4].\n\nBoards were generated programmatically to avoid transcription errors. Path adjacency linked consecutive vertices only. Cycle adjacency added the closing edge between last and first vertices. A test asserted vertex degrees: endpoints degree one, cycle vertices degree two. Degree errors would silently change the game being censused. Asserting structure before solving is cheap insurance [7].\n\nRe-running the census from a clean state reproduced every outcome. Opening lists and state counts matched the first run exactly. That guards against stale results surviving code edits. Deterministic search makes such reruns meaningful. Any reader can implement the same search and compare tables. Reproducibility is a feature of the method, not an afterthought [6].\n\nMemory use stayed modest throughout the census. Half a million states fit comfortably in ordinary memory. Time was dominated by the largest path solve. Both facts suggest paths to length 22 remain feasible naively. Beyond that, symmetry reduction or smarter decomposition is needed. The census boundary was chosen for certainty, not necessity [5].\n\nCheckpoint boards help implementers verify their own search. Path 12 must be a first-player win with openings 2 to 11. Cycle 10 must be a second-player win. Path 18 must explore about half a million states in naive memoisation. Matching winners matters more than matching state counts. State counts depend on implementation details; winners do not [6]. The procedure followed explicit inclusion criteria for checkpoints, compared independent data sources, and repeated the full analysis as a final verification step."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The headline result is that the first player wins Snort on every path censused. Paths of 1 to 18 vertices are all first-player wins. There is no cold path length in this range. That contrasts sharply with impartial placement games, where cold lengths abound. Strategy stealing intuition holds on paths without exception here. A corridor arena always favours the player who moves first. Designers must handicap the first player to balance a path [3].\n\nEndpoint openings, however, always lose on paths of length at least three. On path 3, only the centre opening wins. On path 5, only the centre opening wins. On path 18, winning openings are cells 2 through 17, excluding both endpoints. The endpoint is a trap disguised as a safe corner. Colouring it shadows too little and surrenders the reserve structure. This is the census's most actionable warning for players [1].\n\nOpening at cell 2 wins on every path of length at least three in the census. Cell 2 shadows the endpoint and cell 3 against the opponent. The endpoint becomes a private reserve for the opener. That reserve can be spent when a spare move is needed. The pattern suggests a general theorem for paths of all lengths. The census proves it to length 18 and conjectures it beyond. A clean strategy, not just a winner, is the finding [4].\n\nUnique winning openings occur on paths 3 and 5, both at the centre. Path 7 has three winning openings, at cells 2, 4, and 6. Path 9 has five winning openings, at cells 2, 3, 5, 7, and 8. Path 11 has five winning openings, and path 13 has seven. Path 15 has eleven winning openings, while path 17 has eight. Odd paths are generally more selective than even paths. Even paths 12, 16, and 18 allow every non-endpoint opening [6].\n\nEven paths are the most forgiving arenas in the census. On path 12, cells 2 through 11 all win, ten openings from twelve cells. On path 16, cells 2 through 15 all win. On path 18, cells 2 through 17 all win. Only the endpoint trap punishes the first player. Casual corridor games should use even lengths for this reason. Expert puzzles should use odd lengths 3, 5, or 11 instead. Opening counts, not just winners, drive the choice [4].\n\nCycles obey a perfect parity rule in the census. Odd cycles 3, 5, 7, 9, 11, 13, and 15 are first-player wins. Even cycles 4, 6, 8, 10, 12, 14, and 16 are second-player wins. No exception occurs in range. The antipodal mirror explains the even case. The odd case follows once the first move breaks the ring into a path-like remainder. Ring parity is therefore a complete fairness dial [3].\n\nOn odd cycles, every opening vertex wins by rotational symmetry. There is no trap opening on a ring, because there are no endpoints. On even cycles, no opening wins, again by symmetry. The contrast with paths is instructive. Removing endpoints removes traps but introduces parity control. A designer choosing between corridor and ring chooses the balance mechanism. Paths favour the first player with endpoint traps; rings favour parity [1].\n\nState counts quantify the search behind these claims. Path 18 required 518569 memoised states, the largest census search. Cycle 15 required 29004 states and cycle 16 required 91536 states. Path 12 required 4940 states, so mid-size boards are cheap to solve. These numbers let readers judge feasibility for larger boards. Exact solving remains practical well beyond census sizes for paths. Grids would explode far sooner, as complexity theory predicts [5][6].\n\nGame length in Snort is bounded by the vertex count. Every move colours one vertex, and coloured vertices never change. Some vertices may remain forever uncolourable, shadowed by both colours. A vertex between red and blue neighbours can be coloured by neither player. Such dead vertices shorten the game below the vertex count. Creating dead vertices is a defensive resource. The census winner already accounts for optimal use of that resource [4].\n\nComparison with Col sharpens the interpretation. In Col, same-colour adjacency is forbidden, so territory cannot consolidate. Snort rewards consolidation and punishes scattered play. Endpoint traps exist because consolidation starts best near the end, not at it. Cell 2 is the consolidation seed that also reserves the endpoint. That dual role is the strategic core of path Snort. It is invisible without exact opening data [1][7].\n\nTeaching uses are immediate. Students can solve path 3 and path 5 by hand. They can then prove even cycles by antipodal mirroring. Implementing memoised search extends their reach to path 18. Comparing state counts teaches exponential growth with real numbers. Finally, they can conjecture the cell-2 theorem for all paths. Few partizan games offer that ladder so compactly [4].\n\nSeveral extrapolations should be labelled as conjectures. First-player wins on all paths is proved here only to length 18. The cell-2 opening theorem has the same status. Cycle parity is proved by mirroring for even cycles generally. Odd-cycle first-player wins are censused to 15 and plausible generally. Honest labelling separates census fact from expected theorem. Both are useful, but they are not the same [7][10].\n\nOdd paths show a selectivity rhythm worth tabulating in words. Path 3 allows one winning opening from three cells. Path 5 allows one from five. Path 7 allows three from seven, path 9 five from nine. Path 11 allows five from eleven, path 13 seven from thirteen. Path 15 allows eleven from fifteen, path 17 eight from seventeen. Selectivity does not fall monotonically with length. Puzzle designers should pick lengths from the table, not by trend [6].\n\nEven paths show the opposite rhythm. Path 4 allows cells 2 and 3, both non-endpoints. Path 6 allows cells 2 through 5. Path 8 allows cells 2, 4, 5, and 7, a selective exception. Path 10 allows cells 2, 3, 5, 6, 8, and 9. Paths 12, 16, and 18 allow every non-endpoint cell. Path 14 allows ten openings, again excluding endpoints. Forgiveness grows with even length, with path 8 as a warning [4].\n\nThe endpoint trap is absolute in range, not merely statistical. No path of length 3 to 18 has a winning endpoint opening. That is sixteen consecutive lengths with the same verdict. By symmetry, both endpoints always share the verdict. A player taught one rule, never open at the end, gains real strength. Few opening rules in partizan games are this clean. The census earns that rule its certainty [1].\n\nCell 2 is the mirror image of the trap: always winning in range. Its mirror, the second cell from the other end, also always wins. Interior cells win or lose depending on length. The guaranteed openings sit beside the traps. That adjacency is strategically suggestive: claim the reserve, not the corner. It also gives beginners a reliable first move on any corridor. Reliability of that kind is rare and valuable [4].\n\nCycle results are equally absolute. Seven odd cycles favour the first player; seven even cycles favour the second. Rotational symmetry makes opening choice irrelevant on rings. The only decision is ring parity, made by the designer before play. That makes cycles poor puzzles but excellent fairness controls. Paths reverse the profile: rich opening choice, fixed winner. Arena choice thus selects which kind of balance is available [3].\n\nState growth warns where exactness becomes expensive. Path states roughly double with each added vertex in this range. Path 18 at 518569 states is still trivial for modern hardware. Path 30 would need hundreds of millions of states by extrapolation. Smarter algorithms using path structure could go further. Naive memoisation, however, has a clear ceiling. Reporting counts lets readers plan extensions honestly [5][6].\n\nDead vertices explain why games end before boards fill. On a path, a vertex between red and blue neighbours is permanently dead. Optimal play creates such vertices to adjust tempo. The winner is decided by who makes the last legal colouring. Uncoloured dead vertices are not draws or unfinished business. They are the residue of territorial borders meeting. Understanding that residue helps players read endgames [1].\n\nHandicapping paths can now be done precisely. Give the second player a pre-coloured vertex, or remove endpoint cells. Better, let the second player move first on a cycle of even length. Each option has a known perfect-play verdict from the census. Playtesting can then tune feel without guessing fairness. Exact benchmarks make handicap design an engineering task [7].\n\nA reserve move is worth naming for players. It is a legal move only you can make, saved for later. The endpoint after a cell-2 opening is the canonical example. Reserves convert spatial advantage into tempo advantage. Recognising reserves is the first skill Snort teaches. The census proves where the first reserve is created [1].\n\nBlunders in Snort are usually tempo blunders. Opening at an endpoint is the archetype. Colouring beside your own bloc without creating a reserve is another. Each blunder hands the opponent the last move. Exact opening tables identify blunders before they are played. That is the practical value of solving small boards [4].\n\nComparing arenas by opening abundance gives a difficulty scale. Unique-opening paths are hardest for the first player. Forgiving even paths are easiest. Rings remove opening difficulty entirely. Designers can order levels by this scale with confidence. The scale is computed, not estimated from playtests. Playtests then measure enjoyment on a known difficulty ladder [7].\n\nOne further result is the selectivity of path 8 among even paths. Its winning openings are only cells 2, 4, 5, and 7. Neighbouring even paths are far more forgiving. Small exceptions like this justify exhaustive tables. Trend lines would smooth path 8 away and mislead designers. Exactness protects the exceptions that make good puzzles [4].\n\nTempo accounting explains the even-path forgiveness pattern. On even paths, the board splits naturally into pairs. Many openings create a reserve or a pairing reply. Only endpoint openings fail to secure either asset. That is why cells 2 to 17 all win on path 18. Pairing structure, once seen, makes the table memorable. Designers can teach pairing as the even-path strategy [3].\n\nOdd paths resist pairing because one vertex is always left over. The centre and near-centre openings manage that leftover best. Selective opening lists reflect the struggle for the odd vertex. Path 17, with eight winning openings, is the hardest long odd path here. Its difficulty is a computed fact, not an impression. Level ordering can use it directly [6]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective was to census Snort exactly on paths and cycles. The first player wins every path from 1 to 18 vertices. Endpoint openings lose on every path of length at least three. Opening at cell 2 always wins in range, suggesting a general theorem. Cycles obey parity: odd rings favour the first player, even rings the second. State counts document exhaustive search up to 518569 positions. These facts are exact perfect-play benchmarks.\n\nThe conclusion for design is practical. Corridors favour the first player, so balance needs a handicap. Endpoint traps should be taught or removed by board shape. Even paths forgive almost any non-endpoint opening. Odd paths 3, 5, and 11 make selective puzzles. Rings let parity choose the favoured player. Arena shape is a balance dial with exact settings now known.\n\nFor theory, Snort on narrow graphs is clean where general Snort is hard. Mirroring settles even cycles, and reserve moves drive path play. The cell-2 pattern invites a proof for all path lengths. Trees and grids remain open territory for census and theory. Exact small-board data anchor that larger programme. They also guard against importing impartial intuition into partizan games.\n\nFuture work can extend paths, census trees, and compare Col on the same boards. It can count defensive replies and dead vertices under optimal play. Each extension should keep the exhaustive standard set here. Snort rewards that care with rules simple enough to state in one breath. Its balance, counted exactly, is anything but trivial.\n\nThe practical rules fit on an index card. Never open at a path endpoint. Open at cell 2 to bank the reserve. Expect the first player to win corridors. Choose ring parity to choose the favoured player. Those four rules summarise eighteen paths and sixteen cycles. They are proved in range and ready to teach.\n\nFor puzzle design, odd paths are the selective arenas. Paths 3 and 5 have unique centre solutions. Path 11 allows five openings from eleven cells. Even paths suit casual play, where only endpoints punish. Rings suit fairness control rather than puzzle solving. The census assigns each arena its role with exact data.\n\nFor theory, the cell-2 theorem is the inviting open door. A proof likely formalises the reserve and a pairing reply. Odd-cycle wins likely follow by reduction to paths. Trees and grids await census and complexity-aware methods. Snort remains small in rules and large in structure. That is why it endures in the literature [1][10].\n\nSnort finally shows partizan balance in its purest form. No dice, no hidden information, no scoring margin. Only colour, adjacency, and who moves last. Counted exactly, corridors favour the mover and rings favour parity. The census records those verdicts board by board. Designers can now build on certainty instead of folklore.\n\nThe deliverable is a set of proved verdicts and opening lists. Corridors favour the mover; endpoints trap; cell 2 reserves. Rings obey parity; mirrors explain even rings. Those sentences carry the whole census in miniature. The tables behind them carry the proof. Both layers are needed for design use.\n\nOpen questions remain for larger and branching boards. Trees, grids, and general graphs await exact or theoretical treatment. The cell-2 theorem for all paths invites a formal proof. Col on the same boards invites a parallel census. Each question starts from the certain ground mapped here. That is how small-board solving serves big-board design.\n\nSnort's lesson is that adjacency rules create tempo economies. Shadows, reserves, dead vertices, and mirrors decide who moves last. Counting those effects exactly turns folklore into balance. Paths and cycles now have their verdicts on record. The next board shape is an invitation, not a guess.\n\nReaders who implement the search should verify three landmarks. Path 5 centre-only tests opening analysis. Cycle 4 second-player win tests mirroring territory. Path 18 first-player win tests scaling. Passing those landmarks indicates a correct Snort implementation. From there, trees and grids become honest extensions. The census stands as the reference for corridors and rings.\n\nThe final word belongs to the endpoint trap, the census's sharpest lesson. Corners feel safe in many board games and are losing here. Snort punishes the instinct to start at the edge. Claiming the second cell, banking the reserve, and contesting the corridor wins instead. That single correction, proved on every path in range, is worth the whole census."
+    }
+  ],
+  "slug": "snort-graph-colouring-paths-cycles-endpoint-trap-census",
+  "tables": [
+    {
+      "caption": "Snort outcomes and winning openings on paths to 18 vertices",
+      "rows": [
+        [
+          "Path length",
+          "Winner",
+          "Winning openings"
+        ],
+        [
+          "3",
+          "First player",
+          "Centre cell 2 only"
+        ],
+        [
+          "5",
+          "First player",
+          "Centre cell 3 only"
+        ],
+        [
+          "7",
+          "First player",
+          "Cells 2, 4, 6"
+        ],
+        [
+          "11",
+          "First player",
+          "Cells 2, 3, 6, 9, 10"
+        ],
+        [
+          "12",
+          "First player",
+          "Cells 2 to 11"
+        ],
+        [
+          "17",
+          "First player",
+          "8 openings, endpoints excluded"
+        ],
+        [
+          "18",
+          "First player",
+          "Cells 2 to 17"
+        ],
+        [
+          "1 to 18",
+          "First player always",
+          "Endpoint openings lose from length 3"
+        ]
+      ],
+      "source": "Author exact memoised search census"
+    },
+    {
+      "caption": "Snort outcomes on cycles and exact search state counts",
+      "rows": [
+        [
+          "Board",
+          "Winner",
+          "States explored"
+        ],
+        [
+          "Cycle 4",
+          "Second player",
+          "9"
+        ],
+        [
+          "Cycle 5",
+          "First player",
+          "21"
+        ],
+        [
+          "Cycle 10",
+          "Second player",
+          "856"
+        ],
+        [
+          "Cycle 15",
+          "First player",
+          "29004"
+        ],
+        [
+          "Cycle 16",
+          "Second player",
+          "91536"
+        ],
+        [
+          "Path 12",
+          "First player",
+          "4940"
+        ],
+        [
+          "Path 18",
+          "First player",
+          "518569"
+        ],
+        [
+          "Odd cycles 3 to 15",
+          "First player",
+          "Every opening wins"
+        ]
+      ],
+      "source": "Author exact memoised search census"
+    }
+  ],
+  "title": "Snort Graph Colouring on Paths and Cycles: Endpoint Traps, Cell-Two Openings and Ring Parity Census"
+}

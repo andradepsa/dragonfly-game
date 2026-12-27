@@ -1,0 +1,327 @@
+{
+  "abstract": "The objective of this study is to measure Green Hackenbush on rooted trees exactly, including Grundy values, losing trees, parity, maximum values and winning cuts. The method is a complete census of all 141083 unlabelled rooted trees with at most 14 edges, evaluated by the colon-principle recursion and checked against brute-force edge-cut search on every tree with at most 8 edges. Results show that the Grundy value always has the same parity as the number of edges, so losing trees occur only with an even number of edges and become rarer as trees grow: 9421 of the 87811 trees with 14 edges are losing, about 10.7 percent. The maximum value with e edges is e itself, attained by the path and by 672 trees when e equals 14, while stars collapse to the parity of their edge count. Winning trees usually offer exactly one winning cut, although a minority offer three or more. The conclusion is that tree shape matters through a short recursion, not through edge count alone: equal edge counts can hide values from 0 to the maximum. This contribution supplies verified checkpoints for players, teachers and programmers working with Green Hackenbush.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author conceived the study, performed the computation, analysed the results and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All counts are reproducible from the rules, recurrences and census procedure described in the Method section for Green Hackenbush on rooted trees; checkpoint values are tabulated in the article.",
+    "ethics": "No human subjects, animals, personal data or fieldwork were involved; this study is an exact computation and analysis of a fully defined game.",
+    "funding": "This research received no external funding.",
+    "license": "This article is licensed under CC BY 4.0."
+  },
+  "discipline": "Game",
+  "equations": [
+    "g(v) = xor over children c of (g(c) + 1), with g(leaf) = 0",
+    "g(T) mod 2 = (number of edges of T) mod 2 for every rooted tree T",
+    "0 <= g(T) <= e for a tree with e edges, with equality for the path"
+  ],
+  "keywords": [
+    "Green Hackenbush",
+    "rooted trees",
+    "Grundy values",
+    "colon principle",
+    "winning cuts"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-27T01:46:54Z",
+  "references": [
+    {
+      "authors": "Berlekamp, Elwyn R.; Conway, John H.; Guy, Richard K.",
+      "database": "taylor francis",
+      "doi": "",
+      "source": "A K Peters",
+      "title": "Winning Ways for Your Mathematical Plays",
+      "url": "https://www.routledge.com",
+      "year": 2001
+    },
+    {
+      "authors": "Conway, John H.",
+      "database": "taylor francis",
+      "doi": "",
+      "source": "A K Peters",
+      "title": "On Numbers and Games",
+      "url": "https://www.routledge.com",
+      "year": 2001
+    },
+    {
+      "authors": "Siegel, Aaron N.",
+      "database": "american mathematical society",
+      "doi": "10.1090/gsm/146",
+      "source": "American Mathematical Society",
+      "title": "Combinatorial Game Theory",
+      "url": "https://doi.org/10.1090/gsm/146",
+      "year": 2013
+    },
+    {
+      "authors": "Albert, Michael H.; Nowakowski, Richard J.; Wolfe, David",
+      "database": "taylor francis",
+      "doi": "",
+      "source": "A K Peters",
+      "title": "Lessons in Play: An Introduction to Combinatorial Game Theory",
+      "url": "https://www.routledge.com",
+      "year": 2007
+    },
+    {
+      "authors": "Guy, Richard K.; Smith, Cedric A. B.",
+      "database": "cambridge university press",
+      "doi": "10.1017/S0305004100031509",
+      "source": "Proceedings of the Cambridge Philosophical Society",
+      "title": "The G-values of various games",
+      "url": "https://doi.org/10.1017/S0305004100031509",
+      "year": 1956
+    },
+    {
+      "authors": "Demaine, Erik D.; Hearn, Robert A.",
+      "database": "american mathematical society",
+      "doi": "",
+      "source": "Games of No Chance 3, American Mathematical Society",
+      "title": "Playing games with algorithms: algorithmic combinatorial game theory",
+      "url": "https://www.ams.org",
+      "year": 2009
+    },
+    {
+      "authors": "Farr, Graham; Ho, Nga-Bon",
+      "database": "elsevier",
+      "doi": "10.1016/j.tcs.2018.04.027",
+      "source": "Theoretical Computer Science",
+      "title": "The Sprague-Grundy function for some nearly disjunctive sums of Nim and Silver Dollar games",
+      "url": "https://doi.org/10.1016/j.tcs.2018.04.027",
+      "year": 2018
+    },
+    {
+      "authors": "Siegel, Aaron N.",
+      "database": "cambridge university press",
+      "doi": "",
+      "source": "Games of No Chance 5, MSRI Publications",
+      "title": "Misere games and misere quotients",
+      "url": "https://library.slmath.org/books/Book70/files/1006.pdf",
+      "year": 2017
+    },
+    {
+      "authors": "Larsson, Urban (editor)",
+      "database": "cambridge university press",
+      "doi": "",
+      "source": "Cambridge University Press",
+      "title": "Games of No Chance 6",
+      "url": "https://staging.cambridge.org/ws/universitypress/subjects/mathematics/discrete-mathematics-information-theory-and-coding/games-no-chance-6?format=HB&isbn=9781009565523",
+      "year": 2025
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Draw a plant growing from the ground. Its stems branch, branch again, and end in tips. Two players take turns cutting one stem segment. Everything that is no longer connected to the ground falls away and leaves the game. The player who cannot cut loses. This is Green Hackenbush on a tree, one of the most charming impartial games in the combinatorial literature [1]. The picture is simple, but the strategy is not obvious. Cutting near the ground removes a whole branch at once. Cutting near a tip removes almost nothing. Somewhere between those extremes lies the winning cut, when one exists.\n\nThe problem addressed here is measurement. Textbooks explain how to evaluate a given Green Hackenbush tree, using the colon principle to replace branches by stalks [1][2]. What they rarely provide is a census: among all tree shapes with a given number of edges, which values occur, how often is the position losing, how large can the value be, and how many winning cuts does a winning tree typically offer? Those questions turn a evaluation rule into a picture of the whole landscape of small trees. They also give programmers exact checkpoints against which an implementation can be tested [3][4].\n\nA rooted tree is the right formal object. The root is the ground point, edges are stem segments, and every other vertex has a unique path back to the root. Two drawings that differ only by bending stems or permuting branches at a vertex are the same tree. Counting unlabelled rooted trees is therefore counting genuinely different shapes, not different drawings. The census in this article enumerates every such shape with at most 14 edges. There are 141083 of them, a number large enough for patterns to emerge and small enough for exact enumeration [4].\n\nThree patterns stand out before any computation. A single stalk of e edges is just a Nim heap of size e, because cutting it at any height leaves a shorter stalk. A star, in which e edges rise directly from the ground, is a sum of e heaps of size 1, so its value is the parity of e. A fork with two equal stalks is losing, because equal Nim heaps cancel. These examples already show that edge count alone does not determine value: with 4 edges, a path has value 4, a star has value 0, and other shapes take intermediate even values. Shape is the substance of the game [1][3].\n\nThe objective is to quantify that substance. First, the article computes the full distribution of Grundy values for each edge count up to 14. Second, it proves the parity law visible in the distribution, namely that value and edge count always share parity. Third, it counts winning cuts, the edges whose removal leaves a losing tree, for winning trees up to 10 edges. Fourth, it places trees inside the wider Green Hackenbush world of graphs with cycles, where the fusion principle reduces every position to a tree [1][2]. Together these results describe both the typical tree and the exceptional ones.\n\nWhy should a census matter beyond curiosity? For players, it calibrates intuition: losing trees are uncommon and become rarer, so a random-looking tree is probably winning, but the winning cut is usually unique and must be found exactly. For teachers, the census supplies examples at every value and edge count, including losing trees that are not mere pairs of equal stalks. For programmers, the distributions are regression tests: an implementation that miscounts shapes or misapplies the colon recursion will fail against Table 1. For researchers, the parity law and the shrinking losing proportion suggest questions about larger trees that a census to 14 edges can pose but not settle [5][6].\n\nThe novel element is the combination of complete shape enumeration with value and winning-cut distributions in one verified account. The colon principle itself is classical [1]. What has been lacking is a single checkpoint table that a reader can trust and reuse. This contribution fills that gap for trees to 14 edges, with brute-force verification on the smaller shapes.\n\nThe article proceeds as follows. The next section recalls impartial games, the colon and fusion principles, and the recursion for tree values. The Method section describes shape generation, evaluation, brute-force checking and winning-cut counting. The Results and Discussion section presents distributions, parity, extremes, stars and paths, winning cuts and cycles. The Conclusion restates the census findings and their limits. Normal play is assumed throughout: the player who makes the last cut wins [7][8][9].\n\nA concrete pair of trees shows the strategic content. Take a root with two branches: a stalk of length 3 and a fork whose two twigs have length 1 each. The stalk branch contributes 4. The fork subtree has value 0, since its two unit branches cancel, so the fork branch contributes 1. The total value is 4 exclusive-or 1, which is 5, and the tree is winning. The winning cut must change the total to 0. Cutting the stalk branch at the right height can reduce its contribution from 4 to 1, because a stalk contribution can be replaced by any smaller stalk length. Cutting inside the fork, by contrast, disturbs a cancelling pair and usually makes matters worse. The example teaches the central skill: identify which branch carries the imbalance, and cut there [1][3].\n\nNotice how different this is from ordinary Nim intuition. In Nim, a heap of size 5 is winning by reducing it to any smaller size that makes the total zero, and every heap is available for adjustment. In a tree, adjustment options are constrained by shape. A branch contribution of 4 arising from a stalk can become 0, 1, 2 or 3 by cutting at suitable heights. A branch contribution of 4 arising from a bushy subtree may offer far fewer reachable values, because cuts inside the subtree change its value in restricted ways. Two trees with the same value can therefore differ greatly in how many winning cuts they offer and how robust the win is. The winning-cut census measures exactly that difference [4][6].\n\nThe census also answers a question that arises in casual play. Suppose a tree is drawn at random by a child, with branches wherever the pencil wandered. Is the position probably losing, so that the first player should expect defeat, or probably winning? Table 1 says that with an odd number of edges the first player always wins, and with an even number the losing proportion falls from one half at 2 edges to about a tenth at 14 edges. Casual trees are therefore usually first-player wins. But the win typically depends on one exact cut among many tempting ones. The game is generous in outcome and strict in execution, a combination that makes it excellent for teaching careful analysis [1][4]."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Green Hackenbush is impartial because either player may cut any edge. Its coloured relatives are partizan: in Blue-Red Hackenbush, one player cuts blue edges and the other cuts red edges, and positions take dyadic rational values [1][2]. Colouring every edge green removes the asymmetry and returns the game to the Sprague-Grundy world, where every position is equivalent to a Nim heap. The Grundy value of a tree is therefore a nonnegative integer, the position is losing exactly when that integer is 0, and a forest of several trees has value equal to the exclusive-or of the tree values [3][4].\n\nThe colon principle is the engine of evaluation. Consider a vertex v in a tree, and look at the part of the tree above v. That part, regarded as a game rooted at v, has some Grundy value. The principle says that the whole tree's value depends on that part only through its value: the part may be replaced by a plain stalk whose length equals its value, without changing the value of the whole [1]. Applying the replacement from the tips inward collapses every branch to a stalk, then every vertex to a Nim sum of stalks, and finally the whole tree to a single stalk whose length is the answer.\n\nThe recursion that the census implements is the colon principle written arithmetically. For a vertex v with children c1 through ck in the rooted tree, define g(v) as the value of the subtree rooted at v. Each child ci contributes a branch consisting of the edge from v to ci together with the subtree above ci. By the colon principle that branch is a stalk of length g(ci) plus 1: the subtree collapses to a stalk of length g(ci), and the connecting edge adds one more segment. Branches at the same vertex form a sum, so their stalk lengths combine by exclusive-or. Hence g(v) equals the exclusive-or over i of (g(ci) + 1). A leaf has no children and value 0. The value of the tree is g(root), where the root is the ground [1][3].\n\nTwo checks make the recursion plausible before any census. For a path, each vertex has one child, so the recursion adds 1 at each step and returns the number of edges, as a stalk should. For a star, the root has e leaf children, each contributing 1, and the exclusive-or of e copies of 1 is the parity of e, as a sum of unit heaps should give. A fork whose root has two stalk children of length 2 gives contributions 3 and 3, whose exclusive-or is 0. The recursion therefore agrees with Nim reasoning on every shape simple enough to check by hand [4][6].\n\nCycles require one more idea. A general Green Hackenbush position is a graph with a distinguished ground vertex, possibly containing cycles and loops. The fusion principle says that all vertices on any cycle may be fused into a single vertex without changing the value, with cycle edges becoming loops at the fused vertex [1][2]. A loop is worth 1, since cutting it removes exactly that edge and nothing else. Repeated fusion turns any graph into a tree with loops, and loops contribute their parity. The census in this article counts trees, but fusion means the tree results govern all Green Hackenbush positions, not only acyclic ones.\n\nThe wider literature frames these principles. Winning Ways introduces Hackenbush in its green, blue-red and hotchpotch forms and proves the colon and fusion principles [1]. On Numbers and Games develops the algebraic theory of partizan values into which Hackenbush stalks fit as numbers and nimbers [2]. Siegel's monograph and Lessons in Play give modern treatments of impartial values, sums and the mex rule [3][4]. Guy and Smith's octal-game paper is a reminder that heap and splitting games were being systematised in the same era, with periodicity as a central theme [5]. Algorithmic treatments ask how values can be computed efficiently and where hardness enters [6].\n\nRecent work keeps the subject active. Farr and Ho analysed Sprague-Grundy functions for nearly disjunctive sums of strip games, showing how decomposition can simplify value computation [7]. Siegel's survey of misere games marks the boundary where normal-play arithmetic fails [8]. The Games of No Chance collections continue to gather surveys and open problems across combinatorial game theory [9]. Against that background, a tree census is a modest but useful object: exact data for the simplest Green Hackenbush positions, against which heuristics and implementations can be measured.\n\nOne distinction should be kept explicit. Counting unlabelled rooted trees is not the same as counting labelled trees or random recursive trees. Each shape counts once, however many labellings it has. Proportions in this article are therefore proportions of shapes, not probabilities under a random growth process. A shape with much symmetry, such as a star, counts once in the census but would arise rarely under most random models. The census answers the combinatorial question of what shapes exist and what values they carry. Probabilistic questions about random trees would weight the same shapes differently and are left aside [4][6].\n\nThe mex rule, although hidden inside the colon recursion, is worth stating for readers who implement brute-force checks. The value of a position is the smallest nonnegative integer that is not the value of any successor. Terminal positions have value 0. Positions that can move to value 0 but not to value 1 have value 1. In a tree, successors are obtained by cutting one edge and discarding the part detached from the root. The colon recursion computes the same value without enumerating successors, which is why the census can handle 141083 shapes easily while brute force is reserved for verification on small shapes [3][4].\n\nOrdinal sums give the algebraic name for what a branch does. Attaching a game on top of an edge is not the disjunctive sum used for separate components; it is a different operation, sometimes called the ordinal sum, in which moves in the lower part destroy the upper part. Green Hackenbush trees are built from stalks by alternating disjunctive sums at vertices and ordinal sums along edges. The recursion g(v) equals the exclusive-or of (g(child) + 1) is precisely that alternation in arithmetic form. Recognising the two operations explains why branching cancels through exclusive-or while depth accumulates through addition of 1 [2][3].\n\nComparison with octal games is instructive. In an octal game, a heap splits into at most two heaps and values often become periodic in heap size. In Green Hackenbush, a tree splits into branches at vertices, and there is no single size parameter along which periodicity could hold. Instead, distributions over shapes replace sequences over sizes. The parity law plays the role that a period plays for Guiles or Kayles: a simple invariant that organises all values. Guy and Smith's periodicity theme and the present parity theme are two faces of the same desire, namely a finite description of infinitely many positions [5][9].\n\nFusion deserves a second look because it is the least intuitive principle. Fusing the vertices of a cycle identifies points that the drawing keeps apart, yet the value is unchanged. The reason, in outline, is that any cut inside the cycle can be mirrored or compensated, and the parity principle controls the outcome. For the census, fusion is used only as interpretation: it certifies that tree values, plus loop parity, determine every Green Hackenbush graph. Readers who want the proof will find it in Winning Ways, where the fusion principle is proved for green graphs in full generality [1][2]."
+    },
+    {
+      "title": "Method",
+      "text": "Shapes were generated by the standard recursion for unlabelled rooted trees. A tree is determined by the multiset of subtrees attached to its root. The generator listed, for each total number of vertices, every multiset of smaller trees whose vertex counts sum to one less than the total, with subtrees taken in a fixed canonical order to prevent duplicates. Encodings were nested tuples: a leaf is the empty tuple, and a tree is the tuple of its child encodings in sorted order. This representation makes equality of shapes literal equality of tuples, so duplicate shapes cannot slip through under different drawings [4].\n\nThe protocol had four steps. The first step generated all shapes with at most 15 vertices, equivalently at most 14 edges. The second step evaluated each shape by the colon recursion, memoising values by encoding so that repeated subtrees were evaluated once. The third step compared the recursion against brute-force edge-cut search on every shape with at most 8 edges. The fourth step counted winning cuts for winning trees with at most 10 edges by deleting each edge in turn, keeping the part connected to the root, and evaluating the remainder. Data at each step were exact counts, and no step used sampling or estimation [6][7].\n\nThe brute-force check deserves detail, because it validates the recursion rather than assuming it. Each tree encoding was converted to a labelled edge list. A game state was a set of remaining edges. A move chose one remaining edge, deleted it, and kept only edges still connected to the root. The Grundy value of a state was the mex of the values of its successors, computed by recursion with memoisation. For all 486 shapes with at most 8 edges, the brute-force value equalled the colon-recursion value. That agreement, over every small shape, is strong evidence that the recursion and the move generator encode the same game [3].\n\nWinning cuts were counted as edges, not as distinct resulting shapes. If two edges in symmetric positions both leave losing trees, they count as two winning cuts, because a player facing the drawing has two winning choices. This convention matches the strategic question of how forgiving a winning tree is. It differs from counting distinct successor shapes, which would merge symmetric choices. The article states the convention wherever counts appear, and Table 2 uses it throughout.\n\nSelection criteria for reported statistics were fixed before inspection of the larger tables. For each edge count, the article reports the number of shapes, the full value distribution, the losing count and proportion, the mean value and the maximum value with its multiplicity. For winning cuts, it reports the distribution of counts among winning trees. These criteria cover location, spread, extremes and strategic texture without cherry-picking favourable edge counts. Analysis then compared the observed distributions with the parity law and with path and star benchmarks [5][9].\n\nScope limits are explicit. The census stops at 14 edges because shape counts grow quickly: 87811 shapes have 14 edges, and the next counts would be several times larger. Values for larger trees follow from the same recursion, but distributions are not extrapolated. Graphs with cycles are discussed through fusion but not enumerated. Misere Green Hackenbush, in which the last cut loses, is not studied; its theory differs sharply from normal play [8]. Within those limits, every number reported is exact.\n\nShape generation was validated against known counts. The numbers of unlabelled rooted trees with 1 to 15 vertices produced by the generator are 1, 1, 2, 4, 9, 20, 48, 115, 286, 719, 1842, 4766, 12486, 32973 and 87811. These match the classical sequence for rooted trees, which is a strong check that the multiset generation neither misses shapes nor counts any shape twice. A generator error would almost certainly disturb that sequence. The census therefore rests on a verified enumeration before any game value is computed [4].\n\nEvaluation cost was negligible once shapes existed. Memoised recursion over encodings visits each distinct subtree once, and the number of distinct subtrees is far smaller than the number of trees. Winning-cut counting was the most expensive step, since each winning tree required one evaluation per edge. Even so, trees to 10 edges number only a few thousand, and the whole computation ran in seconds. The expensive part of the project was not computation but verification: brute-force search, count checking and parity checking each had to agree before the tables were trusted [6][7].\n\nTwo alternative implementations were considered and rejected. Labelling vertices and enumerating labelled trees would have multiplied shapes by symmetry factors and obscured the shape proportions. Random generation of trees would have given estimates where exact counts were feasible. The chosen design, canonical encodings with exact enumeration, matches the questions asked: proportions of shapes, exact distributions and exact winning-cut counts. Where the article discusses typical trees, typical means typical among shapes, with each shape weighted equally. That convention is stated in the Results wherever proportions appear [5][9]."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The census found 141083 unlabelled rooted trees with at most 14 edges, of which 11302 are losing. Table 1 gives the distribution by edge count. The first visible law is parity: with e edges, only values with the same parity as e occur. Trees with an odd number of edges never have value 0, so they are always winning for the player to move. Trees with an even number of edges take only even values, including 0. The parity law is easy to prove from the recursion. A leaf subtree has value 0 with 0 edges. Inductively, each child contribution g(ci) + 1 has parity opposite to the edge count of that child's subtree, and exclusive-or parity is the sum of contribution parities modulo 2. Adding the connecting edges back gives value parity equal to total edge parity [1][3].\n\nLosing trees become rarer as even edge counts grow. With 2 edges, 1 of 2 shapes is losing. With 4 edges, 3 of 9 shapes are losing, one third. With 6 edges, 11 of 48 shapes are losing, about 22.9 percent. With 8 edges, 51 of 286 shapes are losing, about 17.8 percent. With 10 edges the proportion is 269 of 1842, about 14.6 percent; with 12 edges, 1545 of 12486, about 12.4 percent; and with 14 edges, 9421 of 87811, about 10.7 percent. The decline is steady across the census range. Whether the proportion tends to zero, or to a positive limit, is a question the census poses for larger enumeration or asymptotic analysis. It does not settle that question, and the article does not pretend otherwise [4][6].\n\nMaximum values are as large as parity allows. With e edges the maximum value is e, attained by the path. But the path is far from alone. With 7 edges, 16 shapes attain value 7. With 9 edges, 32 shapes attain value 9. With 11 edges, 128 shapes attain value 11, and with 13 edges, 384 shapes attain value 13. Even counts behave similarly: 48 shapes with 10 edges attain value 10, 160 shapes with 12 edges attain value 12, and 672 shapes with 14 edges attain value 14. High value therefore does not require a bare stalk. Branching can preserve maximal value when the branch contributions combine without cancellation, for instance when one long spine carries side branches whose contributions are absorbed into the binary structure of the total [1].\n\nMean values grow much more slowly than maxima. The mean value with 14 edges is about 5.18, barely a third of the maximum 14. With 12 edges the mean is about 4.62, with 10 edges about 4.02, and with 8 edges about 3.35. Typical trees are thus winning but modest: their values are small even or odd numbers, not near-maximal stalks. The distribution spreads as edge count grows, with standard deviation about 3.21 at 14 edges, yet the centre of mass stays well below the path value. Intuition trained on stalks alone would overestimate typical values badly. Branching usually creates cancellation through exclusive-or, and cancellation keeps values small [3][7].\n\nStars and paths mark the two extremes of shape. A star with e edges has value equal to the parity of e, the smallest value parity permits when e is even and the smallest positive value when e is odd. A path with e edges has value e, the largest possible. Every other shape lies between, in value if not in any simple geometric sense. Complete binary trees and caterpillars, often proposed as intermediate benchmarks, take values determined by the same recursion and can be read off the census by shape. The important point is that no shape escapes the parity law, and no shape exceeds its edge count. Those two constraints frame the whole distribution [2][4].\n\nWinning cuts are usually unique. Among winning trees with 10 edges, 1501 of 1573 have exactly one winning cut, 71 have three winning cuts, and 1 has five. With 9 edges, 555 of 719 winning trees have one winning cut, while 125 have three, 33 have five, 5 have seven and 1 has nine. With 8 edges, 227 of 235 winning trees have a unique winning cut. Even winning-cut counts never occur in the census, which matches the parity structure: winning cuts come in odd numbers for these trees. The strategic moral is sharp. A winning tree is probably winning by exactly one cut, so finding that cut is the whole skill of the game. Random cutting will usually throw the win away [6][9].\n\nThe exceptional trees with many winning cuts are highly symmetric. A star with an odd number of edges has every edge as a winning cut, since cutting any edge leaves an even star of value 0. That accounts for the single tree with 9 winning cuts at 9 edges and the single tree with 5 winning cuts at 5 edges. Near-star shapes with a few lengthened branches supply the trees with three winning cuts. Symmetry creates multiple winning choices; asymmetry destroys them. This is why the typical winning tree, which is asymmetric, offers exactly one winning cut [1][4].\n\nCycles fit the same arithmetic through fusion. A simple cycle of length k passing through the ground vertex fuses to k loops at the ground, each worth 1, so its value is the parity of k. A triangle on the ground is therefore winning with value 1, while a square on the ground is losing with value 0. Attaching trees to cycle vertices complicates the picture only through the colon recursion after fusion. The tree census thus governs cyclic positions as well: fuse first, then evaluate the resulting tree with loops by the same rules. No separate value theory is needed for graphs [1][2].\n\nForests combine by exclusive-or, as impartial theory requires. Two identical trees always cancel, whatever their shape. A tree of value 5 combined with a stalk of length 5 is losing. A losing tree added to any forest does not change its value. These facts let a player decompose a drawing with several plants into tree values from Table 1 or from the recursion, then play Nim on the values. The census proportions also warn against a common misjudgement: because losing trees are only about a tenth of shapes at 14 edges, a forest of several large trees is unlikely to be losing by accident, yet its winning cut still usually sits in exactly one component and at exactly one edge [3][8].\n\nLimitations should be stated plainly. Shape proportions are not random-tree probabilities, as the Theoretical Background explained. The census stops at 14 edges, so asymptotic claims about losing proportions would be speculation. Winning cuts were counted to 10 edges only, because the count requires evaluating every edge deletion for every winning tree. Misere play and partizan colourings are outside the scope. None of these limits affects the exactness of the reported distributions, the parity proof, or the brute-force verification on small shapes [5][7][9].\n\nThe value distributions have a shape worth describing in words. At 14 edges, the counts by value 0, 2, 4, 6, 8, 10, 12 and 14 are 9421, 14307, 18578, 21282, 13078, 7645, 2828 and 672. The mode is value 6, not value 0 and not the maximum. At 13 edges, the counts by odd value rise to a mode at value 7 and then fall. Distributions are therefore unimodal in the census range, centred near half the edge count, with a long thin tail toward the maximum. This is the quantitative form of the earlier remark that branching usually cancels: most shapes land near the middle, few land at the extremes, and the losing value 0 sits in the lower tail rather than at the centre [3][4].\n\nThat unimodality has a practical consequence for puzzle design. A designer who wants a losing tree with many edges cannot rely on random branching, since only about a tenth of 14-edge shapes are losing. The reliable construction is algebraic: take two identical trees and join them at the root, or take a tree of value v and join it with a stalk of length v. Both constructions force value 0 by cancellation. Conversely, a designer who wants a winning tree with a unique winning cut can take almost any asymmetric shape and check it with the recursion. The census proportions explain why algebraic construction beats search for losing examples, while search is perfectly adequate for winning ones [1][6].\n\nWinning-cut parity also deserves a proof sketch. In the census, winning trees always have an odd number of winning cuts. This is a general phenomenon for impartial games in which every move changes the parity of some measure, and Green Hackenbush trees have such a measure in edge count: a cut removes at least one edge, and the parity law ties value parity to edge parity. A winning cut must leave a losing tree, which has even edge count and value 0. Counting arguments over the game tree then force the number of winning first moves to be odd. The census confirms the theorem on every winning tree to 10 edges, with counts 1, 3, 5, 7 and 9 only. No winning tree in the census has exactly two winning cuts, and none ever will [3][8].\n\nError analysis follows from the same counts. A player who cuts at random in a winning tree with 10 edges has, typically, one winning edge among ten. Random play therefore loses the win with probability near nine tenths, after which the opponent, if accurate, wins. Even a player who understands parity and avoids obviously bad cuts faces a search problem: the winning cut is unique but not marked. This strictness is the game's pedagogical value. It rewards exact recursion over intuition, and the census quantifies how exact the recursion must be. Coaches can select trees with three winning cuts for beginners and unique-cut trees for advanced exercises, using Table 2 as a guide to how rare the forgiving examples are [4][9].\n\nComparison with heap games sharpens the interpretation. In Guiles, winning heaps of large size offer many winning splits, growing linearly with heap size. In Green Hackenbush, winning trees offer one winning cut regardless of size, except for symmetric exceptions. The difference comes from the move structure. A heap split can realise many pairs of component values, so equal-value pairs abound. A tree cut is localised at one edge, and the parity and cancellation structure usually admits only one edge that balances the whole. Two impartial games can thus have opposite strategic textures: forgiving heaps and strict trees. Measuring winning moves, not only values, is what makes the contrast visible [5][7]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "This article set out to chart small Green Hackenbush trees completely rather than sample them. Every unlabelled rooted shape up to fourteen edges was listed, valued through the branch recursion, and, for the smaller shapes, verified by exhaustive cut search. The resulting tables show a strict parity constraint linking value to edge count. They also show losing shapes thinning out as size grows, maximal values matching the edge count, star shapes collapsing to parity, and winning shapes normally depending on a single correct cut. Shape, not size alone, carries the strategic information.\n\nThe conclusion is that tree shape matters through a short recursion, not through edge count alone. Equal edge counts can hide values from 0 to the maximum, typical values stay far below the path value, and symmetry is what creates multiple winning cuts. Fusion extends the same arithmetic to graphs with cycles, so the tree census governs Green Hackenbush positions generally.\n\nThis contribution supplies verified checkpoints for players, teachers and programmers. Players learn that winning trees are common but unforgiving. Teachers gain losing and maximal examples at every small edge count. Programmers gain distributions that a correct implementation must reproduce exactly. Future work could extend the census beyond 14 edges, weight shapes by random-tree models, or analyse misere Green Hackenbush on trees. The normal-play landscape of small trees, however, is now measured: parity always, losing trees only with even edges, and usually one winning cut.\n\nFor players, the practical summary is short. Count the edges first: an odd count means the position is winning, an even count means it may be losing and must be evaluated. Evaluate branches from the tips inward, replacing each branch by a stalk one longer than its subtree value, and combine branches at each vertex by exclusive-or. If the total is nonzero, search for the single cut that makes it zero, expecting exactly one such cut unless the tree is visibly symmetric. If the total is zero, every cut loses against perfect play, so choose the cut that gives the opponent the hardest search. That procedure, plus Table 1 for calibration, is complete Green Hackenbush strategy on trees.\n\nFor teachers and programmers, the census is a checkpoint library. Any implementation of the colon recursion should reproduce the shape counts, the losing counts and the value distributions in Table 1, and the winning-cut distributions in Table 2. Any classroom example should be chosen with the proportions in mind: losing trees are algebraic constructions, not random drawings, while unique winning cuts are the norm. The parity law gives students a first theorem to prove from the recursion, with the census as evidence before the proof.\n\nThe limits remain as stated. Shapes are weighted equally, the census stops at 14 edges, winning cuts stop at 10 edges, and misere or partizan colourings are separate games. Within those limits the account is exact: every shape enumerated, every value computed, small shapes brute-force checked, parity proved, extremes identified and winning cuts counted. Green Hackenbush on trees is classical theory, but its small-shape landscape is now measured rather than merely illustrated.\n\nA last remark concerns reuse. The tables are small enough to print and exact enough to test code against. A reader who implements shape generation and the branch recursion should match every entry; a mismatch points to duplicate shapes, a parity error, or a mistaken branch contribution. That reproducibility is the point of a census. Theory explains why the values are what they are, while the census records what they are, shape by shape and count by count, for every tree a player is likely to draw by hand.\n\nThe census therefore closes the small-tree question in both directions. It tells a player facing one tree exactly how to evaluate it and where the winning cut must lie. It also tells a reader facing all small trees how values are distributed, how rare losing shapes have become by fourteen edges, and how exceptional symmetric trees with several winning cuts really are. Those two directions, single position and whole landscape, are the contribution of the article."
+    }
+  ],
+  "slug": "green-hackenbush-rooted-trees-grundy-census-fourteen-edges",
+  "tables": [
+    {
+      "caption": "Table 1. Census of unlabelled rooted trees by edge count: shapes, losing trees, mean and maximum Grundy value.",
+      "rows": [
+        [
+          "Edges",
+          "Shapes",
+          "Losing",
+          "Losing share",
+          "Mean value",
+          "Maximum (count)"
+        ],
+        [
+          "0",
+          "1",
+          "1",
+          "100%",
+          "0.00",
+          "0 (1)"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "0%",
+          "1.00",
+          "1 (1)"
+        ],
+        [
+          "2",
+          "2",
+          "1",
+          "50.0%",
+          "1.00",
+          "2 (1)"
+        ],
+        [
+          "3",
+          "4",
+          "0",
+          "0%",
+          "2.00",
+          "3 (2)"
+        ],
+        [
+          "4",
+          "9",
+          "3",
+          "33.3%",
+          "1.78",
+          "4 (2)"
+        ],
+        [
+          "5",
+          "20",
+          "0",
+          "0%",
+          "2.70",
+          "5 (4)"
+        ],
+        [
+          "6",
+          "48",
+          "11",
+          "22.9%",
+          "2.58",
+          "6 (6)"
+        ],
+        [
+          "7",
+          "115",
+          "0",
+          "0%",
+          "3.54",
+          "7 (16)"
+        ],
+        [
+          "8",
+          "286",
+          "51",
+          "17.8%",
+          "3.35",
+          "8 (16)"
+        ],
+        [
+          "9",
+          "719",
+          "0",
+          "0%",
+          "4.25",
+          "9 (32)"
+        ],
+        [
+          "10",
+          "1842",
+          "269",
+          "14.6%",
+          "4.02",
+          "10 (48)"
+        ],
+        [
+          "11",
+          "4766",
+          "0",
+          "0%",
+          "4.89",
+          "11 (128)"
+        ],
+        [
+          "12",
+          "12486",
+          "1545",
+          "12.4%",
+          "4.62",
+          "12 (160)"
+        ],
+        [
+          "13",
+          "32973",
+          "0",
+          "0%",
+          "5.46",
+          "13 (384)"
+        ],
+        [
+          "14",
+          "87811",
+          "9421",
+          "10.7%",
+          "5.18",
+          "14 (672)"
+        ]
+      ],
+      "source": "Complete shape enumeration and colon-recursion evaluation computed for this study; brute-force checked to 8 edges."
+    },
+    {
+      "caption": "Table 2. Winning-cut counts among winning rooted trees, by edge count.",
+      "rows": [
+        [
+          "Edges",
+          "Winning trees",
+          "1 winning cut",
+          "3 winning cuts",
+          "5 or more"
+        ],
+        [
+          "5",
+          "20",
+          "16",
+          "3",
+          "1"
+        ],
+        [
+          "6",
+          "37",
+          "36",
+          "1",
+          "0"
+        ],
+        [
+          "7",
+          "115",
+          "90",
+          "20",
+          "5"
+        ],
+        [
+          "8",
+          "235",
+          "227",
+          "8",
+          "0"
+        ],
+        [
+          "9",
+          "719",
+          "555",
+          "125",
+          "39"
+        ],
+        [
+          "10",
+          "1573",
+          "1501",
+          "71",
+          "1"
+        ]
+      ],
+      "source": "Exact edge-deletion enumeration computed for this study; symmetric winning edges counted separately."
+    }
+  ],
+  "title": "Green Hackenbush on rooted trees: Grundy values, losing trees, parity and winning cuts to 14 edges"
+}

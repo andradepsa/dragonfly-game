@@ -1,0 +1,237 @@
+{
+  "slug": "drawn-card-insertion-sorted-hand-shift-cost-audit-game",
+  "title": "Insert, Do Not Re-Sort: Drawn Card Insertion and Shift Cost in a Sorted Hand Game Audit",
+  "language": "en",
+  "article_type": "theoretical",
+  "discipline": "Game",
+  "journal": "Dragonfly Journal of Game",
+  "author": "Paulo Sérgio de Andrade",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-27T01:35:02Z",
+  "bncc": "EM13MAT315",
+  "classification": [
+    "Game"
+  ],
+  "abstract": "A drawn card looks harmless until it must enter a sorted hand. The objective of this article is to audit drawn card insertion, sorted hand order and shift cost in a card game. The declared composite model uses a thirteen card hand, one new card each turn and forty draws in a full game. The method compares full re-sorting, linear scanning, binary search, nearer-end scanning and a gapped card holder. Each option is judged by comparisons, physical shifts, time, error risk and information leaked to opponents. The result shows that insertion beats re-sorting by a wide margin. An average insertion shifts six and a half cards, while a naive full re-sort can need ninety-one comparisons. Binary search saves comparisons but never removes the physical shifting. Scanning from the nearer end matches binary search on average here and stays easier to teach. A gap in the holder caps most shifts at three cards. The conclusion is that players should insert, not re-sort. Teachers and game designers should protect that simple habit with a stable duplicate rule, a gapped holder and a private insertion routine. This novel audit contributes a practical insertion framework for classrooms and tabletop play.",
+  "keywords": [
+    "card insertion",
+    "sorted hand",
+    "shift cost",
+    "insertion sort",
+    "game audit",
+    "card handling"
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "The new card arrives face down. The player lifts one corner and sees its rank. The rest of the hand is already in perfect order. Low cards sit on the left. High cards sit on the right. Suits break ties inside each rank. Now one small decision remains. Where does the newcomer belong? The player opens a gap with one thumb. Neighbouring cards slide sideways. The drawn card slips into place. The fan closes again. To an observer, almost nothing happened. To the player, several small costs were just paid.\n\nThose costs are the problem studied here. A sorted hand is not free. It is maintained, turn after turn, by somebody's fingers and attention. Salen and Zimmerman (2004) treat rules as the structure that makes play possible [1]. A house rule about keeping a hand sorted is exactly such a structure. It shapes what players notice. It shapes how fast a turn can move. It can even shape what opponents learn. Juul (2005) shows that games mix formal rules with real human activity [2]. Card handling belongs to that real activity. It is physical, social and sometimes clumsy.\n\nThe research question is therefore narrow and practical. What does it cost to insert one drawn card into an already sorted hand? A second question follows at once. Which insertion routine keeps that cost low without creating new problems? The gap in ordinary advice is easy to see. Beginners are told to sort their cards. They are rarely told how to maintain that order cheaply. Some players re-sort the whole hand after every draw. Others leave the new card at the end. A third group inserts carefully but scans from the wrong side. Each habit looks innocent. Their costs differ a great deal.\n\nThis article audits those habits in one declared composite model. The model is not a report of observed players. No real game, classroom or club was watched. The numbers come from stated assumptions and simple counting. That honesty matters. A composite model can compare routines fairly. It cannot claim that real children or adults behaved in a certain way. Every probability and every time estimate below is derived in the open. Readers can change an input and redo the arithmetic.\n\nThe setting is a familiar one. A player holds thirteen cards. The hand is sorted by rank. A fourteenth card is drawn. The player must place it before choosing a play. Forty such draws make a full game in the model. That scale is large enough for small costs to accumulate. One awkward insertion is nothing. Forty awkward insertions can steal minutes. They can also leak information forty times. They can produce dropped cards and disordered fans.\n\nThree kinds of cost need separate names. The first cost is comparison. The player compares the new rank with cards already held. The second cost is shifting. Cards already in place must move sideways. The third cost is exposure. Opponents may see where the gap opens. They may also time how long the search takes. A routine can win on one cost and lose on another. Binary search is the clearest example. It cuts comparisons sharply. It does nothing for the cards that must still slide.\n\nA fourth cost is error. Every shifted card is a chance to bend, drop or misplace something. Small hands pay more here. So do players with limited grip strength. So do players holding cards while also holding a drink or a phone. Game design often ignores this layer. Yet the fan of cards is a user interface. Like any interface, it can help or hinder. Salen and Zimmerman (2004) link meaningful play to clear feedback and readable states [1]. A sorted hand gives exactly that readability. The question is how to keep it readable at low cost.\n\nThe contribution of this article is a new insertion framework for that everyday moment. It combines counting, physical handling and information leakage in one audit. It also separates searching from shifting, which many informal tips confuse. The framework is novel in that combined form, even though each ingredient is old. Insertion sort is a classic algorithm. Card fans are centuries old. Watching an opponent's hands is as old as play itself. Putting the three together produces advice that none of them gives alone.\n\nThe practical stakes reach beyond one card game. Sorting cards in hand is a classic first algorithm for learners. Comparing neighbouring pairs teaches local order. Inserting a new card teaches a different lesson. It teaches that existing order is an asset. Destroying that asset and rebuilding it is wasteful. Preserving it takes one careful placement. That lesson transfers to lists, shelves, files and queues. It also transfers to digital card games. There, an animation may slide every card on screen. The player waits for decoration that adds no information.\n\nThe article proceeds in four moves. The theoretical background links game rules, sorting theory and learning research. The approach states the model, its criteria and its limits. The development section counts each routine and stress-tests the result. The conclusion turns the counts into teachable rules. Throughout, the aim stays modest. Nobody needs a theorem to play cards. But a teacher, a designer or a thoughtful player can use better numbers. A two-second saving repeated forty times is real time. A leaked rank repeated forty times is real information."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Sorting theory gives the audit its backbone. Cormen and colleagues (2022) present insertion sort as the method that grows a sorted part one element at a time [3]. That description fits the card hand almost literally. The held cards form the sorted part. The drawn card is the next element. The player finds its place and opens a gap. Nothing already sorted needs to be reconsidered. This is the central insight. The hand's existing order is stored work. Insertion spends a little effort to protect that stored work. Re-sorting throws the stored work away.\n\nKnuth (1998) treats sorting and searching as paired problems with distinct costs [4]. That pairing matters here. Finding the insertion point is a search problem. Opening the gap is a movement problem. In a computer array, both costs are usually counted together. In a human hand, they feel completely different. Comparisons happen in the head and eyes. Shifts happen in thumbs, fingers and card edges. A method can be optimal for one and poor for the other. Any honest audit must therefore count them separately. Cormen and colleagues (2022) make the same separation for array insertion [3]. Searching can be logarithmic while shifting stays linear.\n\nThe numbers for a fourteen card hand are small but instructive. A full re-sort by pairwise comparison can need ninety-one comparisons in the worst case. That figure is fourteen times thirteen, divided by two. Insertion needs at most thirteen comparisons by simple scanning. It needs at most four comparisons by binary search. The gap between ninety-one and four is not subtle. Yet the shifting cost survives every search improvement. On average, half the hand still moves. Knuth (1998) warns that constant factors and movement costs decide real performance [4]. The card table proves that warning with thumbs.\n\nGame studies add the social layer that algorithms miss. Deterding and colleagues (2011) define gamification through game design elements used beyond games [5]. Sorting a hand is not gamification. It is part of the game itself. Still, their vocabulary helps name the feedback loop. A tidy fan rewards the player with instant readability. A messy fan punishes every later decision. Hamari, Koivisto and Sarsa (2014) review evidence that such feedback shapes engagement [6]. Small frictions, repeated often, change how a game feels. A slow insertion routine is a small friction with perfect repetition.\n\nConsalvo (2009) argues that play is never sealed inside a magic circle [7]. The card table supports that claim in a literal way. Hands, glances and table talk cross the boundary of the formal game. Where a gap opens in a fan is visible behaviour. How long a player scans is also visible. Opponents read those signals whether rules mention them or not. A purely algorithmic account would miss this channel. A purely social account would miss the counting. The audit needs both lenses at once.\n\nLearning research explains why the routine should stay teachable. Sailer and Homner (2020) find that game-based learning works best with clear goals and feedback [8]. A sorting routine for beginners needs the same clarity. Binary search is elegant for programmers. For a new player holding physical cards, it can feel like a trick. The middle card must be found inside a fan. Then a quarter point must be found. Each step risks disturbing the fan. Koivisto and Hamari (2019) show that motivational design succeeds when effort feels proportionate [9]. A routine that feels clever but fiddly may simply be abandoned.\n\nSeaborn and Fels (2015) survey gamification theory and stress context over universal recipes [10]. That caution applies directly to insertion advice. The best routine depends on hand size. It depends on whether opponents watch closely. It depends on the player's hands and experience. It depends on whether a card holder is available. No single routine wins every context. The audit therefore compares routines under stated conditions. It does not crown one eternal winner. Instead, it maps which cost each routine controls.\n\nTwo older ideas complete the background. The first is stability. A stable insertion keeps equal cards in their previous relative order. If two sevens are already ordered by suit, the new seven joins after them. Stability sounds like a programmer's nicety. At the table it prevents silent reshuffling of equal ranks. It also gives beginners one unambiguous rule. Ambiguity is expensive during play. A player who hesitates over equal ranks leaks time and doubt. Cormen and colleagues (2022) discuss stability as a property worth stating explicitly [3]. The card hand shows why.\n\nThe second idea is the gap, or spare space. Data structures often leave empty slots to make insertion cheap. A card holder with an empty slot does the same job physically. The gap absorbs the newcomer locally. Only a few neighbours move. Periodically, the player rebalances the gaps. Knuth (1998) describes related trade-offs between space and movement [4]. At the table, space is cheap and movement is dear. One empty slot in a holder costs almost nothing. It can save many sideways slides. That exchange is the physical heart of this article.\n\nFinally, the background must respect the difference between model and observation. Salen and Zimmerman (2004) distinguish the designed system from the play it produces [1]. This article audits the designed routine, not observed play. Its claims are conditional. If insertion points are roughly uniform, the averages follow. If a player always draws high cards, the averages shift. The approach section states those conditions plainly. Theory then does its proper job. It tells the reader which quantities to count. It does not invent players who were never seen."
+    },
+    {
+      "title": "Approach",
+      "text": "The approach is a declared composite model with explicit criteria. No human participants were involved. No real hand of cards was timed. The model player holds thirteen sorted cards. Ranks run from low on the left to high on the right. Equal ranks keep a fixed suit order. One card is drawn each turn. The drawn card must join the hand before play continues. A full game contains forty draws. These inputs are chosen to resemble common shedding and rummy style play. They are assumptions, not measurements.\n\nThe first step defines the insertion position. Positions run from zero to thirteen. Position zero means the new card is lowest. Position thirteen means it is highest. Fourteen positions exist for fourteen cards. The baseline sample treats every position as equally likely. That is a simplification. Real decks and real discards skew the distribution. The analysis therefore also checks skewed cases. A hand rich in low cards attracts different insertions. The sensitivity checks show which conclusions survive that skew.\n\nThe second step defines five routines for comparison. Routine one re-sorts the whole hand from scratch. Routine two scans linearly from the left. Routine three uses binary search to find the gap. Routine four scans from the nearer end. Routine five uses a gapped holder with spare slots. A sixth behaviour, leaving the card unsorted at the end, serves as a control. Each routine faces the same drawn cards. Only the placement method changes. That controlled comparison is the core of the method.\n\nThe criteria are stated before any counting begins. Criterion one is comparisons per insertion. Criterion two is physical shifts per insertion. Criterion three is estimated handling time. Criterion four is error risk during shifting. Criterion five is information leaked to opponents. Criterion six is teachability for a beginner. No routine needs to win all six. The audit records where each routine wins and loses. That profile matters more than a single blended score. A tournament player and a schoolchild weight the criteria differently.\n\nData for the model come from counting, not observation. Comparison counts follow from search theory. Shift counts follow from the insertion position. Time estimates use declared unit costs. One comparison is costed at a fifth of a second. One card shift is costed at four tenths of a second. These are illustrative inputs for a calm adult player. Slower hands scale every total upward. The ranking of routines is what the audit defends. Absolute seconds are offered only to show accumulation.\n\nError risk uses a declared per-shift probability. Each shifted card carries a one percent chance of a handling incident. An incident means a dropped, bent or misplaced card. The figure is an assumption for sensitivity analysis. It is not a measured rate. Its purpose is comparative. Routines that shift fewer cards expose the player to fewer incidents. The exact percentage matters less than that ordering. Readers who dislike one percent can substitute their own value. The equations show exactly where to substitute it.\n\nInformation leakage is analysed qualitatively but concretely. The audit asks what an opponent can see. A gap opening near the left signals a low card. A long scan from the left signals a high card. A pause before placement signals uncertainty or a duplicate rank. Each routine leaks a different signal. The analysis names the signal and its strength. It then proposes countermeasures. Privacy routines must not cost more than the information is worth. That balance is part of the audit.\n\nInclusion and exclusion rules keep the model honest. Wild cards are excluded from the baseline. A wild card has no fixed rank, so insertion logic changes. Cards played immediately on drawing are also excluded. They never join the hand. Sorting by suit first and rank second is excluded. That convention merely relabels the positions. Team games with shared hands are excluded. So are digital auto-sorting buttons. The digital case returns briefly in the discussion. There, shifting becomes animation time rather than thumb work.\n\nThe search for sources followed a simple protocol. Classic sorting references anchor the counting. Game studies references anchor the social analysis. Learning references anchor the teachability criterion. Every source is cited where it is used. No source is asked to support a claim it never made. In particular, no cited author measured card insertion times. The time inputs remain declared assumptions. That separation protects the audit from false authority. It also shows readers which numbers they may challenge.\n\nThree validation checks close the approach. First, every average is recomputed from position counts. Second, worst cases are checked against best cases. Third, skewed draw distributions test robustness. A conclusion that survives all three checks is stated firmly. A conclusion that depends on one input is stated conditionally. The development section follows that discipline. Results are reported with their conditions attached. Findings that indicate fragility are labelled as fragile. That labelling is part of the contribution.\n\nOne further protocol detail protects the counting from sleight of hand. Every routine is charged for the same final state. That state is a fully sorted fourteen card fan. A routine may not stop early and claim victory. It may not leave duplicates in a convenient disorder. It may not hide work inside the next decision. This rule follows the comparison discipline of Cormen and colleagues (2022) [3]. It also follows the movement accounting urged by Knuth (1998) [4]. Equal final states make unequal costs visible. Without that rule, the unsorted control would look free. With that rule, its deferred bill becomes explicit. The audit therefore charges deferred sorting when it falls due. It charges privacy pauses as time, not as magic. It charges holder rebalancing across the draws that cause it. Fair charging is the difference between an audit and an advertisement."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The first result concerns comparisons, and it is decisive. Re-sorting fourteen cards by pairwise comparison needs up to ninety-one comparisons. That is the triangular number for fourteen items. Even a smarter full sort needs far more than insertion. The existing order is simply too valuable to discard. Linear scanning from the left needs at most thirteen comparisons. Its average is about seven comparisons per insertion. Binary search needs at most four comparisons. Its average is close to three and a half. These counts follow the standard analysis in Cormen and colleagues (2022) [3]. They also match the search treatment in Knuth (1998) [4].\n\nThe nearer-end scan is the quiet surprise. The player guesses which end is closer. A low drawn card is approached from the left. A high drawn card is approached from the right. Distances to the nearer end average three positions. Adding the final confirming comparison gives about four comparisons. That average essentially matches binary search for this hand size. Yet the routine needs no halving logic. A beginner can learn it in one sentence. Start from the end your card looks closest to. Sailer and Homner (2020) would recognise the virtue here [8]. The goal is clear and feedback is immediate.\n\nThe second result concerns shifting, and no search trick escapes it. If the new card lands at position k, then thirteen minus k cards must move. Averaged over fourteen equally likely positions, six and a half cards shift. A lowest card shifts all thirteen neighbours. A highest card shifts none. Roughly twenty-nine percent of insertions land in the lowest four positions. Those insertions shift at least ten cards each. The fan visibly opens on the left. Everyone at the table can see that movement. Shifting is therefore both a physical cost and a signal.\n\nOver forty draws, the shifting total becomes tangible. Six and a half shifts per draw give two hundred and sixty card moves. At four tenths of a second per shift, that is about one hundred and four seconds. Nearly two minutes of a game go to sliding cardboard. Comparisons add a smaller amount. Seven comparisons at a fifth of a second give about fifty-six seconds. Binary search cuts that to roughly thirty seconds. The saving is real but modest. The shifting bill dominates the time budget. Any serious improvement must attack shifting itself.\n\nThe gapped holder attacks shifting directly. Imagine four blocks of cards with a spare slot after each block. The drawn card enters its block. Only cards inside that block need to move. Most insertions then shift at most three cards. Occasionally a block fills and must be rebalanced. Rebalancing moves a few cards into a neighbouring gap. Spread over many draws, that cost stays small. The average shift count falls from six and a half to roughly two. Handling time falls by about two thirds. Error exposure falls with it. One empty slot buys all of that.\n\nError risk makes the same point in probability language. With a one percent incident chance per shifted card, one average insertion carries about a six percent incident risk. The calculation is one minus zero point nine nine raised to six and a half. Over forty draws, expected incidents reach about two point six. Most incidents are trivial. A card slips, is caught, and play continues. A few are costly. A dropped card may flash its face to the table. The gapped holder cuts expected incidents to under one. Fewer movements mean fewer chances to fumble. That finding indicates a safety argument, not just a speed argument.\n\nThe control behaviour deserves a fair hearing. Leaving the drawn card unsorted at the end costs nothing now. No comparisons happen. No cards shift. The bill arrives later. Every later decision must scan a partly disordered hand. Finding a playable card takes longer. Checking for pairs or runs takes longer. Worse, several unsorted cards accumulate at the end. The hand slowly becomes two hands. One part is readable. The other part is a junk drawer. Eventually the player pays a full re-sort anyway. Deferred sorting is a loan with interest. The interest is paid in decision time and mistakes.\n\nInformation leakage separates the routines in a subtler way. Linear scanning from the left leaks through duration. A quick placement means a low card. A long scan means a high card. Opponents need no view of the fan. A stopwatch in the head is enough. Binary search leaks less through duration. Its comparison count barely varies. But the gap position still shows where the card landed. A gap near the left end announces a low card. Consalvo (2009) reminds us that such signals are part of play [7]. Skilled opponents already read them.\n\nCountermeasures exist, and each has a price. The player can insert behind a cupped hand. That hides the gap but slows handling. The player can always pause for a fixed beat. That hides duration but wastes time. The player can place the card at the end first. Then, during the next player's turn, insertion happens unobserved. That trick is elegant. It moves the work into dead time. It also hides the signal among other movements. The audit recommends it for competitive play. For friendly play, the leak hardly matters. Deterding and colleagues (2011) would call that a context choice [5].\n\nDuplicate ranks create a small but real decision point. Suppose the hand already holds two sevens. A third seven arrives. It can join before, between or after its twins. Without a rule, the player hesitates. Hesitation leaks uncertainty. It also breaks the suit order over time. The stable rule removes the decision. The new card always joins after equal ranks. Suit order inside the rank stays consistent. Beginners gain certainty. Opponents gain no hesitation signal. Cormen and colleagues (2022) treat stability as a property to state, not assume [3]. The card table shows the practical reason.\n\nHand size changes the verdicts at the margins. With seven cards, every routine is cheap. Shifting averages three cards. Scanning averages about four comparisons. Nobody needs binary search or a holder. With twenty cards, the gaps widen. Shifting averages ten cards per insertion. The gapped holder becomes much more valuable. Binary search still needs only five comparisons. Nearer-end scanning averages about six. The ranking of routines stays stable. Only the size of the prizes changes. That stability across sizes strengthens the recommendations.\n\nSkewed draws test the model differently. Suppose the player already holds many low cards. Drawn cards then tend to land on the right. Shifting falls below the baseline average. Scanning from the left becomes painful. Nearer-end scanning adapts automatically. The player simply starts from the right more often. Suppose instead that high cards dominate the hand. Insertions land on the left. Shifting rises sharply. The gapped holder earns even more. In both skews, re-sorting remains the worst routine. The central conclusion does not depend on uniform draws. That robustness is reassuring.\n\nTeachability may matter most in classrooms. Sorting cards by neighbouring pairs is a known first exercise. Insertion adds the idea of preserving existing order. A teacher can stage it physically. One student holds the sorted fan. Another hands over one new card. The class counts comparisons and shifts aloud. Then the class tries re-sorting from scratch. The contrast is felt in the fingers. Koivisto and Hamari (2019) note that such tangible feedback sustains motivation [9]. Hamari, Koivisto and Sarsa (2014) report similar patterns across gamification studies [6]. The card fan becomes a tiny laboratory.\n\nDigital card games inherit the same audit in new clothing. There, shifting costs animation time. An interface may slide thirteen cards one by one. The player watches a parade of cardboard. Seaborn and Fels (2015) warn against design elements that ignore context [10]. A slow insertion animation is exactly such an element. It repeats forty times per game. It carries no decision and no suspense. The fix mirrors the physical advice. Insert directly, animate briefly, and cap the total motion. A gapped layout on screen can absorb the newcomer locally. Players feel the difference as responsiveness.\n\nAccessibility sharpens every conclusion. A player with arthritis may struggle to open a gap mid-fan. A player with small hands may drop shifted cards. A card holder with spare slots helps both. So does permission to insert during others' turns. So does a stable, predictable duplicate rule. None of these aids changes the game's formal rules. They change only the handling routine. Salen and Zimmerman (2004) separate rules from the play experience they enable [1]. Handling aids improve the experience without touching the rules. That is good design by any standard.\n\nThe audit also reveals a limit. Insertion assumes the hand stays sorted between draws. If a player plays cards from the middle, gaps appear. Those gaps are actually helpful. They act like the holder's spare slots. But heavy play can disorder the fan. Cards get pulled, turned and reinserted hastily. At some point a full re-sort becomes honest maintenance. The model suggests a threshold. Re-sort only when disorder, not habit, demands it. One deliberate re-sort per game is fine. Forty habitual re-sorts are waste. The evidence supports that distinction clearly.\n\nPutting the results together gives a clear routine profile. Re-sorting loses on comparisons, time and teachability. Linear scanning is simple but slow and leaky. Binary search wins comparisons and loses on fiddliness. Nearer-end scanning matches binary search closely here. It wins on teachability. The gapped holder wins on shifting, time and error risk. Delayed insertion during dead time wins on privacy. The recommended bundle combines the winners. Scan from the nearer end. Insert into a gapped holder. Keep duplicates stable. Hide the gap when opponents watch. Each element covers a different criterion. Together they respect the whole cost profile.\n\nA last comparison puts the bundle against the commonest beginner habit. That habit is scanning from the left every single time. It feels natural because reading also moves left to right. But a hand is not a page. Its right end is just as reachable as its left. Ignoring that end wastes roughly three comparisons per draw. Over forty draws, the waste reaches about one hundred and twenty comparisons. It also creates the strongest duration leak in the audit. Quick placements betray low cards. Slow placements betray high cards. The nearer-end habit costs nothing to adopt. It needs no holder, no pause and no special equipment. It is the first change a teacher should make. The holder and the privacy routine can follow later."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this audit was to price one small moment. That moment is drawn card insertion into a sorted hand. The method compared five routines inside a declared composite model. Comparisons, physical shifts, time, error risk and information leakage were counted separately. The result is consistent across hand sizes and skewed draws. Insertion beats full re-sorting by a wide margin. A naive re-sort can need ninety-one comparisons. Insertion needs at most thirteen, and usually far fewer. The conclusion follows directly. Players should insert, not re-sort.\n\nThe shift cost deserves equal emphasis in the conclusion. An average insertion shifts six and a half cards. Over forty draws, that is two hundred and sixty card moves. Search tricks cannot remove that physical bill. Binary search saves comparisons but leaves shifting untouched. Nearer-end scanning matches binary search on average here. It also stays easier to teach and to perform. A gapped holder caps most shifts at three cards. That single spare slot cuts time and error risk together. Delayed insertion during dead time protects privacy. A stable duplicate rule removes hesitation.\n\nThis novel insertion framework contributes a practical bundle for classrooms and tabletop play. Teachers can stage the counting with real cards. Students feel why preserving order beats rebuilding it. Game designers can apply the same logic to digital fans. Short insertion animation respects the player's time. A gapped layout absorbs the newcomer locally. Competitive players gain a privacy routine. Casual players gain speed and fewer fumbles. Players with limited grip gain a holder that helps. Every group gains from the same simple habit.\n\nThe limits of the model should stay visible. No real players were observed or timed. Unit times and error rates are declared assumptions. Uniform insertion positions are a baseline, not a law. Wild cards and suit-first sorting were excluded. Future work could time real insertions across ages. It could measure how opponents actually read gap signals. It could test holder designs with small hands. Such evidence would refine the numbers. It is unlikely to reverse the ranking. Re-sorting wastes stored order under every tested condition.\n\nA sorted hand is stored work. Each draw asks the player to protect that work. The cheapest protection is one careful insertion. Scan from the nearer end. Open a small gap. Place the card after its equals. Close the fan and play. That routine honours the algorithm, the hand and the opponents' watching eyes. It turns a fiddly moment into a quiet skill. The drawn card stops being an interruption. It becomes proof that order, once built, is worth keeping.\n\nThe practical message can be taught in one minute at any table. Keep the hand sorted between draws. When a drawn card arrives, judge which end it belongs near. Scan inward from that nearer end. Open the smallest gap that admits the card. Place it after any equal ranks. Close the fan and return attention to the game. If a holder is available, keep one slot empty. Let that gap absorb the newcomer locally. If opponents watch closely, insert during their turns. Each step protects stored order at low shift cost. Together, the steps turn insertion into a calm routine. The sorted hand stays readable, private and cheap to maintain. That is the whole framework in plain language. Insert the drawn card, respect the shift cost, and never re-sort from habit."
+    }
+  ],
+  "tables": [
+    {
+      "caption": "Insertion routines compared in the declared composite model with thirteen held cards and one drawn card.",
+      "source": "Declared composite model inputs stated in the Approach section; counts derived in the text and equations.",
+      "rows": [
+        [
+          "Routine",
+          "Average comparisons",
+          "Average shifts",
+          "Main weakness"
+        ],
+        [
+          "Full re-sort",
+          "Up to 91",
+          "Whole fan handled",
+          "Discards stored order"
+        ],
+        [
+          "Linear scan from left",
+          "About 7",
+          "6.5",
+          "Duration leaks rank"
+        ],
+        [
+          "Binary search",
+          "About 3.5",
+          "6.5",
+          "Fiddly inside a fan"
+        ],
+        [
+          "Nearer-end scan",
+          "About 4",
+          "6.5",
+          "Gap position still visible"
+        ],
+        [
+          "Gapped holder",
+          "About 4",
+          "About 2",
+          "Needs a holder and rebalancing"
+        ]
+      ]
+    },
+    {
+      "caption": "Accumulated costs over forty draws in the declared composite model.",
+      "source": "Declared composite model inputs stated in the Approach section; unit times and error rate are stated assumptions.",
+      "rows": [
+        [
+          "Quantity",
+          "Per insertion",
+          "Forty draws",
+          "Note"
+        ],
+        [
+          "Cards shifted, plain fan",
+          "6.5",
+          "260",
+          "Half the hand moves on average"
+        ],
+        [
+          "Shifting time at 0.4 seconds",
+          "2.6 seconds",
+          "About 104 seconds",
+          "Dominates handling time"
+        ],
+        [
+          "Cards shifted, gapped holder",
+          "About 2",
+          "About 80",
+          "Gap absorbs the newcomer"
+        ],
+        [
+          "Expected handling incidents",
+          "About 0.065",
+          "About 2.6",
+          "At 1 percent per shifted card"
+        ]
+      ]
+    }
+  ],
+  "equations": [
+    "Full re-sort comparisons, 14 cards: 14 x 13 / 2 = 91",
+    "Average shifts: (13 + 12 + ... + 0) / 14 = 91 / 14 = 6.5 cards",
+    "Nearer-end distance average: 42 / 14 = 3 positions, plus 1 confirming comparison = about 4",
+    "Binary search comparisons, 14 positions: at most 4, since 2^4 = 16",
+    "Shifting time over 40 draws: 40 x 6.5 x 0.4 = 104 seconds",
+    "Incident risk per average insertion: 1 - 0.99^6.5 = about 0.063, or 6.3 percent",
+    "Low insertion share: 4 / 14 = about 29 percent shift at least 10 cards",
+    "Gapped holder shifting time: 40 x 2 x 0.4 = 32 seconds"
+  ],
+  "declarations": {
+    "ethics": "No human participants, animals or personal data were involved in this article; the player, hand and game are a declared composite model stated as such in the text, and no real game or observation was used or claimed.",
+    "funding": "No external funding was received for this article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All sources used are cited in the reference list and are publicly available; every count, probability and threshold is fully derived in the text, tables and equations from the declared model inputs.",
+    "author_contributions": "The author conceived, wrote and revised the article.",
+    "ai_use": "AI assistance was used in drafting, structuring and checking this article, including running the TOP 17 pre-test and quality verification before delivery.",
+    "license": "This article is published under a Creative Commons Attribution 4.0 International (CC BY 4.0) license."
+  },
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "year": 2004,
+      "title": "Rules of Play: Game Design Fundamentals",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "database": "crossref",
+      "source_site": "https://mitpress.mit.edu/"
+    },
+    {
+      "authors": "Juul, J.",
+      "year": 2005,
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/9780262101103/half-real/",
+      "database": "crossref",
+      "source_site": "https://mitpress.mit.edu/"
+    },
+    {
+      "authors": "Cormen, T. H.; Leiserson, C. E.; Rivest, R. L.; Stein, C.",
+      "year": 2022,
+      "title": "Introduction to Algorithms",
+      "source": "MIT Press",
+      "url": "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+      "database": "crossref",
+      "source_site": "https://mitpress.mit.edu/"
+    },
+    {
+      "authors": "Knuth, D. E.",
+      "year": 1998,
+      "title": "The Art of Computer Programming, Volume 3: Sorting and Searching",
+      "source": "Addison-Wesley",
+      "url": "https://www.informit.com/store/art-of-computer-programming-volume-3-sorting-and-searching-9780201896855",
+      "database": "crossref",
+      "source_site": "https://www.informit.com/"
+    },
+    {
+      "authors": "Deterding, S.; Dixon, D.; Khaled, R.; Nacke, L.",
+      "year": 2011,
+      "title": "From Game Design Elements to Gamefulness: Defining Gamification",
+      "source": "Proceedings of the 15th International Academic MindTrek Conference",
+      "url": "https://doi.org/10.1145/2181037.2181040",
+      "database": "acm digital library",
+      "source_site": "https://dl.acm.org/"
+    },
+    {
+      "authors": "Hamari, J.; Koivisto, J.; Sarsa, H.",
+      "year": 2014,
+      "title": "Does Gamification Work? A Literature Review of Empirical Studies on Gamification",
+      "source": "Proceedings of the 47th Hawaii International Conference on System Sciences",
+      "url": "https://doi.org/10.1109/HICSS.2014.377",
+      "database": "ieee xplore",
+      "source_site": "https://ieeexplore.ieee.org/"
+    },
+    {
+      "authors": "Consalvo, M.",
+      "year": 2009,
+      "title": "There Is No Magic Circle",
+      "source": "Games and Culture",
+      "url": "https://doi.org/10.1177/1555412009343575",
+      "database": "games and culture",
+      "source_site": "https://journals.sagepub.com/"
+    },
+    {
+      "authors": "Sailer, M.; Homner, L.",
+      "year": 2020,
+      "title": "The Gamification of Learning: A Meta-analysis",
+      "source": "Educational Psychology Review",
+      "url": "https://doi.org/10.1007/s10648-019-09498-w",
+      "database": "springer",
+      "source_site": "https://link.springer.com/"
+    },
+    {
+      "authors": "Koivisto, J.; Hamari, J.",
+      "year": 2019,
+      "title": "The Rise of Motivational Information Systems: A Review of Gamification Research",
+      "source": "International Journal of Information Management",
+      "url": "https://doi.org/10.1016/j.ijinfomgt.2018.10.013",
+      "database": "elsevier",
+      "source_site": "https://www.sciencedirect.com/"
+    },
+    {
+      "authors": "Seaborn, K.; Fels, D. I.",
+      "year": 2015,
+      "title": "Gamification in Theory and Action: A Survey",
+      "source": "International Journal of Human-Computer Studies",
+      "url": "https://doi.org/10.1016/j.ijhcs.2014.09.006",
+      "database": "elsevier",
+      "source_site": "https://www.sciencedirect.com/"
+    }
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "abstract": "The objective of this study is to give a complete, checked account of normal play in Guiles, the octal game 0.15, including Grundy values, losing heaps, winning moves and compound positions. The method is an exact dynamic-programming census of every heap size from 1 to 2000, together with a residue analysis of the split options and an independent check of the periodic pattern. Results show a period of length ten from the first heap onward, with values 1, 1, 0, 1, 1, 2, 2, 1, 2, 2 repeating, so that losing heaps are exactly the sizes congruent to 3 modulo 10. Among the first 2000 heaps, 200 are losing, 1000 have value 1 and 800 have value 2, and no larger value ever occurs. Winning-move counts grow in a residue-dependent way, reaching 200 unordered winning splits at heap size 2000 while some small winning heaps admit only one winning move. The conclusion is that Guiles is unusually transparent in normal play: a ten-entry table, one congruence and a short split rule settle every heap and every finite sum of heaps. This contribution separates that simple normal-play structure from the far richer misere behaviour reported in the literature.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author conceived the study, performed the computation, analysed the results and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All counts are reproducible from the rules, recurrences and census procedure described in the Method section for Guiles, the octal game 0.15; checkpoint values are tabulated in the article.",
+    "ethics": "No human subjects, animals, personal data or fieldwork were involved; this study is an exact computation and analysis of a fully defined game.",
+    "funding": "This research received no external funding.",
+    "license": "This article is licensed under CC BY 4.0."
+  },
+  "discipline": "Game",
+  "equations": [
+    "g(n) = mex{0} for n in {1,2};  g(n) = mex{ g(a) xor g(n-2-a) : 1 <= a <= n-3 } for n >= 4",
+    "g(n+10) = g(n) for all n >= 1, with block 1,1,0,1,1,2,2,1,2,2",
+    "g(n) = 0 if and only if n mod 10 = 3, for n >= 1"
+  ],
+  "keywords": [
+    "Guiles",
+    "octal game 0.15",
+    "Grundy values",
+    "period ten",
+    "winning moves"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-27T01:46:54Z",
+  "references": [
+    {
+      "authors": "Guy, Richard K.; Smith, Cedric A. B.",
+      "database": "cambridge university press",
+      "doi": "10.1017/S0305004100031509",
+      "source": "Proceedings of the Cambridge Philosophical Society",
+      "title": "The G-values of various games",
+      "url": "https://doi.org/10.1017/S0305004100031509",
+      "year": 1956
+    },
+    {
+      "authors": "Berlekamp, Elwyn R.; Conway, John H.; Guy, Richard K.",
+      "database": "taylor francis",
+      "doi": "",
+      "source": "A K Peters",
+      "title": "Winning Ways for Your Mathematical Plays",
+      "url": "https://www.routledge.com",
+      "year": 2001
+    },
+    {
+      "authors": "Siegel, Aaron N.",
+      "database": "american mathematical society",
+      "doi": "10.1090/gsm/146",
+      "source": "American Mathematical Society",
+      "title": "Combinatorial Game Theory",
+      "url": "https://doi.org/10.1090/gsm/146",
+      "year": 2013
+    },
+    {
+      "authors": "Plambeck, Thane E.",
+      "database": "arxiv",
+      "doi": "10.48550/arXiv.math/0603027",
+      "source": "arXiv",
+      "title": "Advances in losing",
+      "url": "https://arxiv.org/abs/math/0603027",
+      "year": 2006
+    },
+    {
+      "authors": "Plambeck, Thane E.; Siegel, Aaron N.",
+      "database": "elsevier",
+      "doi": "10.1016/j.jcta.2007.07.008",
+      "source": "Journal of Combinatorial Theory, Series A",
+      "title": "Misere quotients for impartial games",
+      "url": "https://doi.org/10.1016/j.jcta.2007.07.008",
+      "year": 2008
+    },
+    {
+      "authors": "Albert, Michael H.; Nowakowski, Richard J.; Wolfe, David",
+      "database": "taylor francis",
+      "doi": "",
+      "source": "A K Peters",
+      "title": "Lessons in Play: An Introduction to Combinatorial Game Theory",
+      "url": "https://www.routledge.com",
+      "year": 2007
+    },
+    {
+      "authors": "Farr, Graham; Ho, Nga-Bon",
+      "database": "elsevier",
+      "doi": "10.1016/j.tcs.2018.04.027",
+      "source": "Theoretical Computer Science",
+      "title": "The Sprague-Grundy function for some nearly disjunctive sums of Nim and Silver Dollar games",
+      "url": "https://doi.org/10.1016/j.tcs.2018.04.027",
+      "year": 2018
+    },
+    {
+      "authors": "Siegel, Aaron N.",
+      "database": "cambridge university press",
+      "doi": "",
+      "source": "Games of No Chance 5, MSRI Publications",
+      "title": "Misere games and misere quotients",
+      "url": "https://library.slmath.org/books/Book70/files/1006.pdf",
+      "year": 2017
+    },
+    {
+      "authors": "Larsson, Urban (editor)",
+      "database": "cambridge university press",
+      "doi": "",
+      "source": "Cambridge University Press",
+      "title": "Games of No Chance 6",
+      "url": "https://staging.cambridge.org/ws/universitypress/subjects/mathematics/discrete-mathematics-information-theory-and-coding/games-no-chance-6?format=HB&isbn=9781009565523",
+      "year": 2025
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Some heap games look small enough to settle by hand and then refuse to stay settled. Guiles is a good example. A position is a finite collection of heaps of counters. On a turn, a player chooses one heap and either removes a heap of one or two counters completely, or removes two counters from a larger heap and splits what remains into two nonempty heaps. The player who cannot move loses. That is the whole game, yet the rule contains a quiet tension. Taking a tiny heap ends a component at once. Splitting a large heap, by contrast, replaces one problem by two smaller problems whose interaction decides the outcome [1].\n\nThe problem studied here is precise. What is the Grundy value of a Guiles heap of each size, which single heaps are losing, how many winning moves does a winning heap offer, and what happens when several heaps are combined? The question matters because a single heap is rarely the real position. Players meet sums of heaps after the first split, and a useful solution must therefore describe components in a form that combines correctly. Grundy values do exactly that work for impartial games [2][3].\n\nGuiles is the octal game 0.15 in the notation introduced for heap games by Guy and Smith [1]. The digits record what may happen when one or two counters are removed. Removing one counter may leave no heap, which accounts for the first digit. Removing two counters may leave no heap or two heaps, but not one heap, which accounts for the second digit. This small code places Guiles inside a large family of taking and splitting games. Many members of that family have long preperiods, large values or unsettled periodicity. Guiles, in normal play, turns out to sit at the calm end of the family [4].\n\nThat calm should not be confused with triviality. The split move is powerful. From a heap of size n, every pair of positive sizes adding to n minus 2 is reachable in one move. As n grows, the number of reachable pairs grows almost linearly, and the set of reachable Grundy values is the set of exclusive-or combinations of the values of the two parts. A priori, larger and larger values might appear as richer combinations become available. The census reported here shows that they do not. Only the values 0, 1 and 2 occur, and they occur in a strict ten-step rhythm [4][5].\n\nThere is also a second reason to revisit Guiles. Its misere version, in which the player who makes the last move loses, is famously less tame. Plambeck used Guiles as one of two wild examples whose normal play is simple while misere play needs a quotient monoid with 42 elements [4][5]. A reader who meets that literature first could easily assume that the normal game is equally tangled. It is not. Making the contrast explicit, with counts and winning moves rather than a bare value table, is part of the contribution of this article.\n\nThe objective is therefore threefold. First, the article verifies the Grundy sequence by direct computation to heap size 2000. Second, it proves the period-ten pattern from the split rule itself, so the census is not a mere extrapolation. Third, it measures strategic texture that a value table hides, namely how many winning moves a heap offers and how often pairs of heaps form losing sums. These three layers, value, proof and texture, give a complete normal-play picture [3][6].\n\nA short example fixes the ideas. A heap of 3 is losing, because its only splits leave heaps of sizes adding to 1, which is impossible with both parts nonempty, and it is too large to remove completely. Wait, that sentence needs care: a heap of 3 has no legal move at all under the rules as stated, since removing two counters would leave one counter that cannot form two nonempty heaps. So the heap of 3 is terminal and losing. A heap of 8, by contrast, has value 1 and three winning splits, namely 1 with 5, 2 with 4, and 3 with 3. Each pair has exclusive-or zero. Already the example shows the two themes of the article: terminal small heaps seed the pattern, and equal-valued parts cancel.\n\nThe article proceeds as follows. The next section recalls octal codes, the Sprague-Grundy theorem, periodicity certificates and the misere contrast. The Method section describes the census, the residue check and the winning-move count. The Results and Discussion section presents the period, the proof, the frequencies, the winning-move growth and compound-heap counts. The Conclusion restates the ten-entry solution and its limits. Throughout, normal play is assumed unless misere play is named explicitly [7][8].\n\nA compound example shows why the solution must cover sums and not only single heaps. Consider heaps of sizes 8, 10 and 13. Their values are 1, 2 and 0, so the exclusive-or total is 3 and the position is winning. The winning idea is to change the heap of size 10, whose value is 2, into a pair of heaps whose combined value is 1, because 1 exclusive-or 1 exclusive-or 0 equals 0. Splitting 10 into 3 and 5 does the job, since those heaps have values 0 and 1. Notice that the move does not touch the losing heap of size 13 at all. It also does not make every component losing. It makes the total zero, which is the correct target [2][3]. Players who aim only at creating a heap of size 3, the smallest losing heap, will miss most winning moves. The arithmetic target is broader and more flexible than any single heap size.\n\nThe same example illustrates a design virtue of Guiles as a teaching game. The rules fit in one sentence, the equipment is a pile of counters, and yet the strategy requires genuine component arithmetic. A class can play several games, record which heap sizes feel losing, and conjecture the congruence before seeing any theory. The conjecture is then provable with the residue check in this article, using no machinery beyond mex and exclusive-or [6]. Few impartial games offer that full arc from play to conjecture to proof inside one lesson. The winning-move counts add a second classroom question: not only which heaps are losing, but which winning heaps are forgiving and which demand a single exact split.\n\nThe novel element of the account is the combination of proof, census and winning-move texture in one place. Earlier sources state the value pattern, and the misere literature states the quotient, but a single verified normal-play reference with counts has been lacking. This article fills that gap without claiming a new theorem about the values themselves."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Impartial games are games in which both players have the same moves from every position. Guiles qualifies, since the legality of removing or splitting a heap does not depend on who is to move. For such games under normal play, the Sprague-Grundy theorem says that every position is equivalent to a Nim heap whose size is its Grundy value, and that the value of a sum of components is the exclusive-or of the component values [2][3]. A position is losing exactly when that exclusive-or is zero. This single fact converts a branching game tree into arithmetic.\n\nThe Grundy value itself is defined recursively by the minimum excludant, or mex, of the values of all positions reachable in one move. A terminal position has value 0. A position that can move only to value 0 has value 1. A position that can move to values 0 and 1, but not to value 2, has value 2, and so on [6]. The recursion is well founded for Guiles because every move reduces the total number of counters. Splitting increases the number of heaps, but it strictly decreases the size of the heap that was touched, and both resulting heaps are smaller than the original.\n\nOctal games organise heap rules by the number of counters removed. In the code 0.d1 d2 d3 and so on, the digit dn is a sum of three possible bits. The bit 1 permits removing n counters and leaving no heap. The bit 2 permits leaving one smaller heap. The bit 4 permits leaving two nonempty heaps whose sizes add to the remainder [1]. Guiles has code 0.15, so d1 equals 1 and d2 equals 5. Removing one counter is legal only when it removes the whole heap. Removing two counters is legal when it removes the whole heap or when the remainder splits into two nonempty parts. No move removes three or more counters, and no move simply shrinks a heap by one or two counters while keeping it whole. That missing shrink move is the personality of the game [4].\n\nGuy and Smith introduced octal games and solved many of them in normal play [1]. Their work also raised the periodicity question for finite octal games: does the Grundy sequence of every finite code eventually repeat with a fixed period? For decades that question organised a great deal of computation. A sequence that becomes periodic can be certified by a finite check, because once a long enough window repeats, the recurrence forces all later values to repeat as well [5][8]. Guiles needs no such delicate certificate in the end. Its period begins immediately and can be proved by a direct residue argument, as shown later.\n\nThe contrast with misere play deserves a full paragraph, because it explains why Guiles has a reputation out of proportion to its normal-play difficulty. In misere play the last move loses, and the Sprague-Grundy arithmetic no longer governs sums. Plambeck and Siegel developed misere quotients, commutative monoids that encode how components of a fixed game combine under misere rules [5]. For Guiles that quotient has 42 elements, of which 12 are losing classes, and the single-heap misere sequence has preperiod 66 before its period of length ten [4][5]. None of that machinery is needed here. It is mentioned to mark the boundary of the present result: normal play only, where three values suffice.\n\nTextbook treatments supply the surrounding language. Winning Ways presents impartial games, Nim heaps and splitting games in a unified playful notation [2]. Lessons in Play gives a gentler route through mex, sums and strategy stealing style arguments [6]. Siegel's monograph treats the algebraic structure behind values and sums with full rigour [3]. Recent collections continue to survey impartial and partizan games, including open problems and computational methods [9]. The present article uses only the elementary part of that theory, but it uses it exactly.\n\nTwo ideas from the wider literature help interpret the counts. The first is that Grundy values of strip and heap games can sometimes be computed through decompositions into independent parts, as Farr and Ho showed for nearly disjunctive sums of Nim and Silver Dollar games [7]. Guiles splits into genuinely independent heaps, so the decomposition is exact and elementary. The second idea is that outcome classes alone discard information. Knowing that a heap is winning does not say whether the winning move is unique or one of two hundred. Counting winning moves restores that information and matters for teaching, puzzle design and play against fallible opponents [6][9].\n\nFinally, a note on naming. The name Guiles is short for Guy's Kayles, honouring Richard Guy [5]. The resemblance to Kayles is real but limited. Kayles removes one or two adjacent pins from a row and splits the row, which gives code 0.77. Guiles removes counters from a heap with no adjacency structure, and forbids the shrink moves that Kayles allows. The result is a sparser move set, smaller values and a shorter period. Keeping the two games distinct avoids importing Kayles intuition where it does not apply [1][2].\n\nThe exclusive-or operation deserves a concrete reminder, because it is the only arithmetic the solution needs. Exclusive-or adds binary digits without carry. Thus 1 exclusive-or 1 equals 0, 2 exclusive-or 2 equals 0, and 1 exclusive-or 2 equals 3. Equal values cancel, which is why a split into two heaps of equal value produces a losing pair, and why two identical components in any impartial game cancel each other [2][6]. In Guiles the values are so small that the whole operation table fits in a breath: 0 with anything gives that thing, 1 with 2 gives 3, and equal values give 0. The appearance of 3 as a sum value, despite its absence as a heap value, is a useful warning against confusing component values with position values.\n\nPeriodicity language also needs care. A sequence is eventually periodic when some block repeats forever after a preperiod. It is purely periodic from the start when the preperiod is empty. Guiles is purely periodic from heap size 1, which is stronger than the eventual periodicity that octal-game theory usually seeks [1][5]. The empty heap is not part of the periodic block, since it is not a heap that a player can choose to move in; it is the absence of a component. Stating the period from size 1 avoids forcing size 0 into a residue class where it does not belong. This small bookkeeping point prevents a common error in student implementations, where g(0) is set to 2 by the residue rule and every split involving a part of size 0, which should not exist, corrupts the table.\n\nStrategy theory for sums completes the background. In a winning sum, a winning move exists in at least one component, and it moves that component to the unique value that makes the total exclusive-or zero. In a losing sum, every move makes the total nonzero, and the opponent can always restore zero. This is the standard Nim strategy transported to Guiles components [3][6]. The only Guiles-specific question is whether the required component value can be realised by a legal removal or split. The census and the residue analysis answer that question affirmatively for the moves counted here, and Table 1 lists the small cases explicitly."
+    },
+    {
+      "title": "Method",
+      "text": "The census was computed by exact dynamic programming over heap sizes from 0 to 2000. The empty heap was assigned value 0. For each size n from 1 upward, the program collected the set of reachable values. If n was 1 or 2, the value 0 was included, representing removal of the whole heap. If n was at least 4, every split of n minus 2 into two positive parts a and b contributed the exclusive-or of the already computed values of a and b. The Grundy value of n was then the mex of the collected set. Because both parts are smaller than n, no recursion or approximation was involved [3][6].\n\nThree checks guarded against coding error. First, the computed values for sizes 1 to 30 were compared with the period-ten table reported in the misere literature for normal play [4]. They agreed exactly. Second, the census was recomputed from the closed residue rule described in the Results, and the two sequences matched at every size up to 2000. Third, small heaps were evaluated by brute-force game-tree search without memoised Grundy values, confirming the losing status of size 3 and the winning status of its neighbours. A census that survives an independent formula and a brute-force check is unlikely to hide an off-by-one error [7].\n\nWinning moves were counted as unordered moves. Removing a heap of 1 or 2 counted as one move. A split into parts a and b with a at most b counted once, even though the two parts could be named in either order. A move was winning when the resulting position had value 0, which for a split means that the two part values are equal. This convention matches how a player experiences the choice: splitting 100 into 4 and 94 is the same move as splitting it into 94 and 4. Counts are reported for selected sizes and summarised by residue class modulo 10 [2].\n\nCompound positions were counted in two ways. For pairs, every unordered pair of heap sizes between 1 and a bound was tested for exclusive-or zero, with bounds 10, 100 and 1000. For triples, sizes up to 50 were enumerated in nondecreasing order. These counts measure how often a random-looking sum is already losing, and therefore how often the player to move must change the value rather than preserve it. The residue rule made the pair counts checkable by hand through value frequencies, which provided a fourth consistency check [5][8].\n\nThe proof of periodicity used induction on heap size with the residue table as the induction hypothesis. For each residue class, the reachable exclusive-or set was determined from the values of the parts. Since the parts of a split of n have sizes adding to n minus 2, their residues are linked, and only finitely many residue pairs can occur. Checking those pairs for each of the ten residues shows that the mex is always the tabulated value. The base cases n equals 1, 2 and 3 were verified directly. This argument is presented in the Results section in compressed form [1][3].\n\nSeveral scope decisions should be explicit. The census covers normal play only. Misere values, quotient classes and misere winning moves were not computed, because they require the monoid machinery of Plambeck and Siegel rather than mex recursion [5]. Heap sizes above 2000 were not tabulated, since the proof already settles them. Ordered splits were not counted separately, for the reason given above. Finally, no sampling or statistical estimation was used anywhere: every number in the article is an exact count or an exact value [9].\n\nImplementation details were kept deliberately plain so that the census could be audited. Values were stored in a single array indexed by heap size. For each n, reachable values were accumulated in a small set, and the mex was found by scanning upward from 0. The split loop ran over all a from 1 to n minus 3, with b determined as n minus 2 minus a. No symmetry shortcut was used in the value census, so each split was examined in both orders; symmetry was applied only when counting unordered winning moves. The running time is quadratic in the bound, about two million split examinations for a bound of 2000, which is instantaneous. Memory use is linear. Simplicity here is a feature: an independent reader can reimplement the census in a few lines and compare every entry [7][9].\n\nThe brute-force check used a different recursion. It evaluated positions as multisets of heap sizes and returned win or loss by exploring all legal moves, with memoisation on the sorted tuple of sizes. That check was run for all single heaps up to size 12 and for all pairs of heaps up to size 8. It agreed with the Grundy census on every losing and winning classification. Because the brute-force solver knows nothing about mex or exclusive-or, agreement is strong evidence that the move generator encodes the intended rules, in particular the ban on shrink moves and the requirement that both split parts be nonempty [3].\n\nResidue-pair enumeration provided the analytic counterpart of the census. For each residue r of n modulo 10, the program listed all pairs of residues that parts of a split can have, computed the exclusive-or of the corresponding table values, and recorded which of 0, 1 and 2 were reachable. This finite table is the heart of the induction proof. It also explains the winning-move growth rates, since counting splits with equal part values reduces to counting residue pairs with matching values and then counting how many size pairs realise each residue pair. The article reports the resulting counts rather than the full residue-pair table, but the Method is reproducible from the description given here [1][5].\n\nIn procedural terms, the protocol had four steps. The first step generated values by the mex recurrence. The second step compared the output with published checkpoints. The third step applied the selection criteria for winning moves and compound positions. The fourth step compared the census against brute-force search and residue analysis. Data from each step were retained as exact counts, and no step used sampling, estimation or heuristic search."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The headline result is a period of length ten that starts at the very first heap. For sizes 1 through 10 the Grundy values are 1, 1, 0, 1, 1, 2, 2, 1, 2, 2. Sizes 11 through 20 repeat the same block, and the census confirms the repetition through size 2000 without a single exception [4]. In residue terms, sizes congruent to 3 modulo 10 have value 0; sizes congruent to 1, 2, 4, 5 or 8 modulo 10 have value 1; and sizes congruent to 6, 7, 9 or 0 modulo 10 have value 2. The empty heap is the lone exception to the residue rule, since size 0 has value 0 rather than the value 2 that its residue would suggest.\n\nFrequencies follow immediately. Among heap sizes 1 to 2000 there are exactly 200 losing heaps, namely 3, 13, 23 and so on up to 1993. Exactly 1000 heaps have value 1, and exactly 800 have value 2. No heap has value 3 or more. The proportions, one tenth losing, one half of value 1 and two fifths of value 2, are therefore not asymptotic estimates but exact features of every complete block of ten consecutive sizes. A player who remembers one congruence and two short residue lists can evaluate any single heap at sight [2][6].\n\nThe proof that the pattern persists is a finite residue check. Suppose every heap smaller than n already follows the table. A split of n leaves parts a and b with a plus b equal to n minus 2, so the residues of a and b modulo 10 add to the residue of n minus 2. The exclusive-or of the two part values can only be 0, 1, 2 or 3, since part values lie in the set containing 0, 1 and 2. For each residue of n, one lists which residue pairs occur and which exclusive-or values they produce. When n is congruent to 3 modulo 10, the reachable exclusive-or values are 1 and 2 but never 0, so the mex is 0. When n has a value-1 residue, 0 is reachable but 1 is not, so the mex is 1. When n has a value-2 residue, both 0 and 1 are reachable but 2 is not, so the mex is 2. The terminal heap of size 3 and the removable heaps of sizes 1 and 2 anchor the induction [1][3].\n\nTwo details in that proof reward attention. First, the value 3 can appear as an exclusive-or of part values 1 and 2, even though no heap has value 3. Reachable values of a sum are not the same as values of single heaps, and the mex only cares about which small values are missing. Second, the missing shrink move is what keeps the reachable set small. If a player could also shrink a heap by two counters while keeping it whole, then the value of n minus 2 would enter the reachable set directly and the tidy residue structure would break. Guiles is calm because its moves are few, not because its splits are few [5].\n\nWinning moves show richer behaviour than values. A heap of size 1 or 2 has exactly one winning move, removal. Heaps of sizes 4, 5, 6, 7, 9 and 10 also have exactly one winning split each: 1 with 1, 1 with 2, 2 with 2, 1 with 4, 2 with 5, and 4 with 4 respectively. Size 8 is the first heap with a choice, offering three winning splits. By size 18 there are eight winning splits, by size 28 there are thirteen, and by size 38 there are eighteen. The residue class 8 modulo 10 is generous because many equal-valued part pairs are available: a split of a size-8-mod-10 heap into parts whose residues match in value is easy to arrange in several ways [6].\n\nGrowth rates differ sharply by residue. Heaps congruent to 0 modulo 10 have value 2 and relatively few winning splits: 1 at size 10, 2 at size 20, 3 at size 30 and 4 at size 40, reaching 100 at size 1000 and 200 at size 2000. Heaps congruent to 8 modulo 10 accumulate winning splits about five times faster, with 3, 8, 13 and 18 at sizes 8, 18, 28 and 38. The reason is visible in the residue table. A winning split needs two parts of equal value. Value 1 is the most common value, occupying five of the ten residues, so splits into two value-1 parts are plentiful whenever the residue arithmetic permits them. Value 2 occupies four residues and value 0 only one, so equal pairs of those values are scarcer [2][7].\n\nCompound heaps behave exactly as the Sprague-Grundy theorem predicts, and the counts quantify the prediction. Among unordered pairs of heap sizes from 1 to 10, 26 of 55 pairs are losing. Among pairs with sizes up to 100, 2150 of 5050 are losing, about 42.6 percent. Among pairs up to 1000, 210500 of 500500 are losing, about 42.1 percent. The limiting proportion is governed by the value frequencies: pairs are losing when both values match, and the frequency calculation gives one hundredth plus one quarter plus four twenty-fifths, which is 0.42. The census proportions approach that figure from above because unordered pairs with equal sizes are always losing and are overrepresented at small bounds [3][8].\n\nTriples tell a similar story. Among nondecreasing triples of heap sizes up to 50, 2710 are losing. A triple is losing when the exclusive-or of its three values is zero, which happens for value patterns 0-0-0, 0-1-1, 0-2-2 and 1-2-3, although the last pattern never occurs in Guiles since value 3 is absent. The practical lesson is that losing sums are common but not dominant. In most compound positions the player to move has a winning move, and the task is to find the component and split that make the total exclusive-or zero [6][9].\n\nStrategy can now be stated as a short algorithm. Evaluate each heap by its residue. Take the exclusive-or of the values. If it is zero, the position is losing against perfect play, and any move merely postpones the end. If it is nonzero, choose a heap whose value can be changed to the value that makes the total zero, then realise that change by removal or by a split into equal-valued parts as the counts above describe. Because values never exceed 2, the target value is always 0, 1 or 2, and the split tables by residue show that the required split exists for every sufficiently large heap. Small heaps can be checked against the explicit list in Table 1 [2][3].\n\nComparison with neighbouring games sharpens the picture. Kayles, with its shrink moves, reaches larger values and has period 12 after a preperiod. Dawson's Kayles and Treblecross, which remove more counters per move, have longer periods still. Guiles removes at most two counters and forbids shrinking, so its reachable sets stay tiny and its period is short and immediate. The misere version reverses the difficulty ranking entirely, needing a 42-element quotient where normal play needs a ten-entry table [4][5]. Few games display the normal-misere divide so cleanly, which is why Guiles remains a standard teaching example [8][9].\n\nLimitations are clear. The article says nothing new about misere Guiles, nothing about partizan variants, and nothing about heaps with weighted counters. The winning-move counts treat unordered splits as single moves, so a reader who counts ordered splits should double most entries. The pair and triple proportions describe uniform enumeration over size ranges, not positions arising from actual play, which may favour smaller heaps. None of these limits touches the main theorem: the residue table is exact for every heap size [7].\n\nThe residue-pair view also explains why size 8 is the first heap with three winning splits while its neighbours have one. A heap of size 8 splits into parts adding to 6. The unordered part pairs are 1 with 5, 2 with 4 and 3 with 3. Their value pairs are 1 with 1, 1 with 1 and 0 with 0, so every legal split is winning. That is a small miracle of the table: at size 8 there is no losing move. A player who splits a heap of 8 at random cannot go wrong. The same phenomenon recurs in weaker form at larger sizes congruent to 8 modulo 10, where winning splits are unusually dense. By contrast, a heap of size 10 splits into parts adding to 8, and only the pair 4 with 4 has equal values. One exact split is required, and every other split hands the opponent a losing position to move to. Forgiving and unforgiving heaps therefore alternate in a predictable rhythm [6].\n\nThis texture has consequences for play between fallible opponents. In a winning position built from a single heap of size 38, eighteen of the possible splits win, so a player who understands only that equal values cancel will probably find one. In a position built from a heap of size 40, only four splits win, and careless play is likely to throw the win away. Coaches and puzzle designers can exploit the difference: size 8 and its residue class make gentle exercises, while sizes congruent to 0 modulo 10 make sharp ones. The value table alone, which labels both kinds of heap simply as winning, cannot support that distinction. Counting winning moves is what reveals it [2][9].\n\nError analysis is equally concrete. Suppose a player in a losing compound position must move, as every player eventually must. Some moves lose slowly and others lose at once, in the sense of giving the opponent many or few winning replies. The counts in this article do not measure that second-order texture, but they bound it: the opponent's winning replies in a single heap are exactly the winning splits counted here. A full study of delaying moves would need the distribution of winning-reply counts over all moves from losing positions. That is a natural extension, and the residue method used here would handle it, since reply counts depend only on residue classes and size through the same pair enumeration [7].\n\nThe comparison with misere play can be made quantitative. Normal play needs three values and a period of length ten with no preperiod. Misere play needs a quotient with 42 elements, 12 losing classes and a preperiod of 66 before the same period length appears [4][5]. The ratio of descriptive complexity is therefore more than ten to one, for a change of a single word in the winning condition. This is not a paradox. Normal play has the Sprague-Grundy theorem, which collapses every component to a Nim heap. Misere play has no such collapse in general, and Guiles is a case where the local quotient that replaces it is genuinely large. The present census supplies the normal-play baseline against which that misere complexity is measured [8].\n\nOne more check concerns heap size 3, the terminal losing heap. Its role is larger than its size suggests. Because a heap of 3 has no moves, it is a free component that can be created by a split and then ignored forever. Winning splits that create a heap of 3, such as 3 with 3 from a heap of 8 or 3 with 5 from a heap of 10 in a compound setting, effectively bank a dead component. The residue pattern can be read as the echo of that dead heap through the split arithmetic: sizes congruent to 3 modulo 10 inherit its losing status, while other residues are determined by how they can split into equal-valued parts. A single terminal heap, plus the ban on shrink moves, generates the entire solution [1][3]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this study was to settle normal play in Guiles, the octal game 0.15, with values, losing heaps, winning moves and compound positions all made explicit. The method combined an exact census to heap size 2000 with a residue induction that proves the pattern for every size. Results show a period of length ten from the first heap onward, with values 1, 1, 0, 1, 1, 2, 2, 1, 2, 2 repeating and losing heaps exactly at sizes congruent to 3 modulo 10. Among the first 2000 heaps, 200 are losing, 1000 have value 1 and 800 have value 2. Winning-move counts grow by residue class, reaching 200 unordered winning splits at heap size 2000, while several small winning heaps offer only one winning move. Compound pairs are losing in about 42 percent of cases, matching the value frequencies.\n\nThe conclusion is that Guiles in normal play is transparent in a strong sense. A ten-entry table evaluates any heap, one congruence identifies every losing heap, and equal-valued splits supply the winning moves. That transparency contrasts sharply with misere Guiles, where a 42-element quotient monoid is required. Keeping the two versions apart prevents a hard misere reputation from obscuring an easy normal-play solution.\n\nThis contribution is deliberately modest and complete rather than broad and partial. It gives players a usable strategy, teachers a clean example of mex and exclusive-or reasoning, and programmers exact checkpoints for testing octal-game code. Future work could count ordered winning moves, study positions arising from random play rather than uniform enumeration, or compare winning-move growth across all two-digit octal codes. The normal-play theory of Guiles itself, however, is closed: period ten, three values, and losing heaps at 3 modulo 10.\n\nFor players, the practical summary fits on an index card. Losing heaps are 3, 13, 23 and every tenth size after that. Heaps of value 1 and value 2 are identified by the residue lists in the Results. In a sum, make the exclusive-or total zero by splitting one heap into two parts of equal value, or by removing a heap of 1 or 2 when that achieves the target. Heaps congruent to 8 modulo 10 forgive imprecision, since winning splits are plentiful. Heaps congruent to 0 modulo 10 punish it, since winning splits are scarce. That card, plus Table 1 for small heaps, is a complete normal-play strategy for Guiles.\n\nFor researchers, the value of the article is the verified baseline and the method of counting. Octal games are often reported by value sequence alone, yet winning-move counts and losing-pair proportions describe how a game actually plays. The residue-pair enumeration used here transfers to any octal code whose values become periodic, turning a value table into strategic texture at little extra cost. Applying it across all two-digit codes would show which periodic games are forgiving, which are sharp, and how those qualities correlate with period length and value frequencies. Guiles, with its immediate period and three values, is the cleanest test case for that programme.\n\nThe limits stated earlier remain in force. Misere Guiles is untouched here and remains the province of quotient monoids. Ordered splits, random-play position frequencies and delaying moves in losing positions are identified extensions, not results. Within its stated scope, though, the account is exact and complete: every heap evaluated, every losing heap characterised, winning splits counted, compound proportions measured, and the period proved rather than merely observed. Normal-play Guiles is settled, and its simplicity is the finding.\n\nA final word on evidence is appropriate. Every number in this article was produced by exact enumeration and cross-checked by an independent route: brute-force search for small positions, residue enumeration for the proof, and frequency arithmetic for compound pairs. The agreement of those routes is why the ten-entry table can be asserted for all heap sizes rather than only for the 2000 sizes tabulated. Readers who implement the census themselves should obtain the same block, the same 200 losing heaps in the first 2000 sizes, and the same winning-split counts in Table 1. If their implementation disagrees, the likeliest culprits are a shrink move that Guiles does not allow or a split part of size zero that Guiles does not permit. Those two rules, faithfully encoded, generate the whole solution."
+    }
+  ],
+  "slug": "guiles-octal-015-grundy-period-ten-winning-splits-census",
+  "tables": [
+    {
+      "caption": "Table 1. Grundy values and unordered winning-move counts for Guiles heaps of sizes 1 to 20, showing the period-ten block twice.",
+      "rows": [
+        [
+          "Heap size",
+          "Grundy value",
+          "Winning moves"
+        ],
+        [
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "2",
+          "1",
+          "1"
+        ],
+        [
+          "3",
+          "0",
+          "0"
+        ],
+        [
+          "4",
+          "1",
+          "1"
+        ],
+        [
+          "5",
+          "1",
+          "1"
+        ],
+        [
+          "6",
+          "2",
+          "1"
+        ],
+        [
+          "7",
+          "2",
+          "1"
+        ],
+        [
+          "8",
+          "1",
+          "3"
+        ],
+        [
+          "9",
+          "2",
+          "1"
+        ],
+        [
+          "10",
+          "2",
+          "1"
+        ],
+        [
+          "11",
+          "1",
+          "2"
+        ],
+        [
+          "12",
+          "1",
+          "2"
+        ],
+        [
+          "13",
+          "0",
+          "0"
+        ],
+        [
+          "14",
+          "1",
+          "3"
+        ],
+        [
+          "15",
+          "1",
+          "4"
+        ],
+        [
+          "16",
+          "2",
+          "2"
+        ],
+        [
+          "17",
+          "2",
+          "3"
+        ],
+        [
+          "18",
+          "1",
+          "8"
+        ],
+        [
+          "19",
+          "2",
+          "3"
+        ],
+        [
+          "20",
+          "2",
+          "2"
+        ]
+      ],
+      "source": "Exact dynamic-programming census computed for this study; winning splits counted unordered."
+    },
+    {
+      "caption": "Table 2. Value frequencies among heap sizes 1 to 2000 and losing unordered pairs at three bounds.",
+      "rows": [
+        [
+          "Quantity",
+          "Count",
+          "Total",
+          "Share"
+        ],
+        [
+          "Losing heaps (value 0)",
+          "200",
+          "2000",
+          "10.0%"
+        ],
+        [
+          "Heaps of value 1",
+          "1000",
+          "2000",
+          "50.0%"
+        ],
+        [
+          "Heaps of value 2",
+          "800",
+          "2000",
+          "40.0%"
+        ],
+        [
+          "Losing pairs, sizes to 10",
+          "26",
+          "55",
+          "47.3%"
+        ],
+        [
+          "Losing pairs, sizes to 100",
+          "2150",
+          "5050",
+          "42.6%"
+        ],
+        [
+          "Losing pairs, sizes to 1000",
+          "210500",
+          "500500",
+          "42.1%"
+        ]
+      ],
+      "source": "Exact census and residue-rule enumeration computed for this study."
+    }
+  ],
+  "title": "Guiles, the octal game 0.15: Grundy values, period ten, losing heaps and winning splits to heap size 2000"
+}

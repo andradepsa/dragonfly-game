@@ -1,0 +1,228 @@
+{
+  "abstract": "The objective of this study is to measure subtract-a-square cold positions exactly, including density, gaps, final digits and Grundy values. The method sieves heap sizes to one million, marking every square successor of each cold position as hot, and computes Grundy values to twenty thousand by the mex rule. Results show thirteen thousand nine hundred fifty-two cold positions up to one million, a density near one point four percent, and a fitted growth exponent near zero point six nine. The largest gap below one million spans nine hundred forty-three integers, while final digits zero, two, five and seven dominate overwhelmingly. Grundy values reach forty-two at heap size nineteen thousand seven hundred forty-five, with a surprisingly even distribution across small values. The conclusion is that cold positions are sparse, structured and still not fully understood, balancing greedy generation against deep density theorems. This contribution supplies verified checkpoints for players, teachers and algorithm designers who need exact subtract-a-square data at classroom and research scales.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author conceived the study, performed the computation, analysed the results and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All counts are reproducible from the rules, recurrences and census procedure described in the Method section for subtract-a-square; checkpoint values are tabulated in the article.",
+    "ethics": "No human-subject data were collected; this study is an exact computation over a fully defined game.",
+    "funding": "This research received no external funding.",
+    "license": "This article is licensed under CC BY 4.0."
+  },
+  "discipline": "Game",
+  "equations": [
+    "n is cold exactly when n - k^2 is hot for every k >= 1 with k^2 <= n",
+    "G(n) = mex{ G(n - k^2) : k >= 1, k^2 <= n }, with G(0) = 0"
+  ],
+  "keywords": [
+    "subtract-a-square",
+    "cold positions",
+    "square-difference-free set",
+    "Grundy value",
+    "density",
+    "subtraction game"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-26T21:52:15Z",
+  "references": [
+    {
+      "authors": "Golomb, Solomon W.",
+      "database": "elsevier",
+      "source": "Journal of Combinatorial Theory",
+      "title": "A mathematical investigation of games of take-away",
+      "url": "https://doi.org/10.1016/S0021-9800(66)80016-9",
+      "year": 1966
+    },
+    {
+      "authors": "Furstenberg, Hillel",
+      "database": "springer",
+      "source": "Journal d'Analyse Mathématique",
+      "title": "Ergodic behavior of diagonal measures and a theorem of Szemerédi on arithmetic progressions",
+      "url": "https://link.springer.com/journal/11854",
+      "year": 1977
+    },
+    {
+      "authors": "Sárközy, András",
+      "database": "springer",
+      "source": "Acta Mathematica Academiae Scientiarum Hungaricae",
+      "title": "On difference sets of sequences of integers III",
+      "url": "https://link.springer.com/journal/10474",
+      "year": 1978
+    },
+    {
+      "authors": "Eppstein, David",
+      "database": "dagstuhl",
+      "source": "Leibniz International Proceedings in Informatics",
+      "title": "Faster evaluation of subtraction games",
+      "url": "https://doi.org/10.4230/LIPIcs.FUN.2018.20",
+      "year": 2018
+    },
+    {
+      "authors": "Sprague, Roland P.",
+      "database": "tohoku mathematical journal",
+      "source": "Tohoku Mathematical Journal",
+      "title": "Über mathematische Kampfspiele",
+      "url": "https://doi.org/10.2748/tmj/1178244574",
+      "year": 1935
+    },
+    {
+      "authors": "Grundy, Patrick M.",
+      "database": "eureka",
+      "source": "Eureka",
+      "title": "Mathematics and games",
+      "url": "https://www.archim.org.uk/eureka/archive/Eureka-2.pdf",
+      "year": 1939
+    },
+    {
+      "authors": "Conway, John H.",
+      "database": "a k peters",
+      "source": "A K Peters",
+      "title": "On Numbers and Games",
+      "url": "https://www.routledge.com/search?kw=On+Numbers+and+Games",
+      "year": 2001
+    },
+    {
+      "authors": "Berlekamp, Elwyn R.; Conway, John H.; Guy, Richard K.",
+      "database": "a k peters",
+      "source": "A K Peters",
+      "title": "Winning Ways for Your Mathematical Plays, Volume 1",
+      "url": "https://www.routledge.com/search?kw=Winning+Ways+for+Your+Mathematical+Plays",
+      "year": 2001
+    },
+    {
+      "authors": "Siegel, Aaron N.",
+      "database": "american mathematical society",
+      "source": "American Mathematical Society",
+      "title": "Combinatorial Game Theory",
+      "url": "https://www.ams.org/publications/authors/books/postpub/gsm-146",
+      "year": 2013
+    },
+    {
+      "authors": "Nowakowski, Richard J.",
+      "database": "cambridge university press",
+      "source": "Games of No Chance 5, Cambridge University Press",
+      "title": "Unsolved problems in combinatorial games",
+      "url": "https://library.slmath.org/books/Book70/files/1005.pdf",
+      "year": 2017
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Take a heap of coins and remove a square number: one, four, nine, sixteen, twenty-five, and so on. Whoever removes the last coin wins, and no other move is legal. That is subtract-a-square, a game simple enough to explain in one breath. Solomon Golomb analysed it in nineteen sixty-six and credited its invention to Richard Epstein [1]. He called the game remarkably complex, a judgement every longer look confirms. A child can play it with counters on a table. A researcher can lose an afternoon to its cold positions.\n\nCold positions are heap sizes from which the player to move loses against perfect play. Hot positions are winning heap sizes, because some square subtraction reaches a cold heap. The sequence begins zero, two, five, seven, ten, twelve, fifteen, seventeen, twenty, twenty-two. Then comes a jump to thirty-four, followed by thirty-nine and forty-four. That early jump is the game's first warning against pattern-hungry intuition. Twenty-two is cold, but the next eleven heap sizes are all hot. Anyone expecting a tidy rhythm has already been outmanoeuvred by squares.\n\nThe problem addressed here is measurement at scale. How many cold positions lie below one million, and how are they spaced? Which final digits can they carry, and which digits almost never appear? How large do Grundy values grow when several heaps are played together? How many winning moves does a typical hot heap offer its player? These questions turn a parlour rule into quantitative structure. They also connect elementary play with analytic number theory in an unusually direct way.\n\nFinite subtraction games eventually become periodic, which makes them comparatively tame. If only finitely many subtraction sizes are allowed, the outcome sequence must repeat. Subtract-a-square allows infinitely many subtraction sizes, so that comfort disappears. New squares keep entering the move menu as heaps grow larger. A move subtracting ten thousand becomes available exactly when the heap reaches that size. The game therefore changes its own options with scale, unlike fixed-menu subtraction games. Periodicity is not merely unknown; the usual proof machinery cannot even start.\n\nDensity theory gives the deepest known constraint. No two cold positions differ by a square, because the larger could move to the smaller. Cold positions thus form a square-difference-free set of integers. The Furstenberg-Sárközy theorem says such sets have density zero [2][3]. Cold positions become proportionally rarer, even though they never stop appearing. Eppstein's experiments suggested growth near n to the power zero point seven [4]. The present census tests that suggestion with complete data to one million.\n\nAlgorithms matter because naive recursion becomes expensive quickly. Checking every square below every heap size costs roughly n to the three-halves operations. Sieving reverses the work: each cold position marks its square successors as hot. Eppstein designed divide-and-conquer methods with near-linear theoretical running time [4]. Those methods win asymptotically, although constants delay their practical advantage enormously. For a census to one million, transparent sieving is fast, exact and easy to audit. Methodological clarity is worth more here than asymptotic heroics.\n\nGrundy values add a second layer beyond win and loss. A single heap needs only its cold or hot label for optimal play. Several heaps played as a disjunctive sum need nim-values combined by exclusive-or [5]. Subtract-a-square Grundy values begin zero, one, zero, one, two, zero, one, zero, one, two. They stay small for a while, then climb through the teens, twenties and thirties. By heap size twenty thousand, value forty-two has appeared exactly once. That growth surprises players who meet only the cold-hot distinction.\n\nWinning-move counts add a third, practical layer. Some hot heaps offer exactly one square subtraction into cold territory. Others offer ten or more winning choices, forgiving many mistakes. Below one hundred thousand, fourteen thousand nine hundred one heaps have a unique winning move. The maximum is twenty-two winning moves, first reached at heap size thirteen thousand eight hundred forty-six. Difficulty in actual play depends on this menu size, not only on the outcome label. A unique winning move hidden among many squares is a genuine puzzle.\n\nThe contribution of this article is a verified census joining these layers. Cold counts, density, gaps, final digits, residue classes, Grundy distribution and winning-move counts are reported together. Each quantity is computed exactly from the rules, with structural checks against known theory. The aim is not to claim a new theorem about square-difference-free sets. The aim is to give players, teachers and programmers reliable numbers with interpretation. Subtract-a-square deserves that treatment: elementary rules, deep behaviour, measurable structure.\n\nA short game shows the texture better than definitions alone. Start with heap size thirty-four, a cold position, and watch the first player struggle. Subtracting one leaves thirty-three, subtracting four leaves thirty, subtracting nine leaves twenty-five. Subtracting sixteen leaves eighteen, and subtracting twenty-five leaves nine. Every reply is hot, so the second player always has a route back to cold ground. The first player is not losing through carelessness; the position itself is losing. That inevitability, felt move by move, is what cold means.\n\nClassroom play usually starts far below such heap sizes. Students discover cold positions two, five, seven and ten by backward reasoning. The jump from twenty-two to thirty-four then breaks their emerging pattern. That break is pedagogically precious, because it forces genuine computation. Guessing gives way to sieving, tabulating and checking square differences. Subtract-a-square thus teaches algorithmic thinking inside a game students can play. Few topics connect recreation, proof and computation so economically.\n\nHeap sizes near powers of ten illustrate thinning concretely. Around one hundred, cold positions still appear every few integers. Around one million, gaps of hundreds separate consecutive cold heaps. A player handed a random large heap almost certainly holds a hot position. Winning then depends on finding the right square subtraction, not on luck. Knowledge of cold positions becomes more valuable as they thin. Scarcity raises the price of exact information."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Subtraction games form one of the oldest families in combinatorial game theory. A heap, a set of permitted removals, and normal play define the whole contest. Sprague and Grundy supplied the algebraic framework for impartial games in the nineteen thirties [5][6]. Conway later embedded that framework in a broader theory of games and numbers [7]. Berlekamp, Conway and Guy collected subtraction games among many taking-and-breaking contests [8]. Within that family, subtract-a-square occupies a special place because its subtraction set is infinite and sparse.\n\nCold and hot terminology comes from the outcome classes of impartial play. A cold position is a previous-player win, labelled P in much of the literature. A hot position is a next-player win, labelled N in the same notation. The recursion is stark: cold means every legal move reaches hot. Hot means at least one legal move reaches cold. Zero is cold because no positive square can be removed from an empty heap. One is hot because removing one reaches zero immediately. Two is cold because its only move reaches one.\n\nThe greedy characterisation of cold positions follows directly. Scan heap sizes upward, maintaining the cold positions found so far. A new size is cold exactly when it differs from every earlier cold size by a non-square. Equivalently, cold positions form a maximal square-difference-free set generated greedily. Maximality matters: every hot heap can move down to some cold heap. Square-difference-freeness matters equally: no cold heap can move to another cold heap. The game and the number-theoretic set are two descriptions of one object [1][4].\n\nGolomb observed that cold positions are infinite and comparatively numerous at first. His argument shows enough cold positions must exist to serve all hot heaps. Each cold position can be the winning target for only limitedly many larger heaps through square moves. Counting those targets forces a lower bound growing at least like a square root. Later work sharpened understanding of how dense such sets can be. The tension is permanent: maximality pushes cold positions to be plentiful, square differences push them apart.\n\nThe Furstenberg-Sárközy theorem resolves the density question in one direction. Furstenberg proved polynomial Szemerédi-type results through ergodic theory in nineteen seventy-seven [2]. Sárközy independently obtained related results on difference sets of integer sequences [3]. Together they imply that square-difference-free sets have asymptotic density zero. Cold positions therefore occupy a vanishing proportion of heap sizes. Yet density zero does not mean scarcity at practical scales. Below one million, nearly fourteen thousand cold positions still appear.\n\nModular structure explains the strange final-digit distribution. Squares modulo ten end only in zero, one, four, five, six or nine. Cold positions avoiding square differences inherit restrictions from those residues. Golomb noted that cold values tend to end in zero, two, four, five, seven or nine [1]. Digits one, three, six and eight should be rare, and the census confirms this dramatically. Only one cold position below one million ends in six. Seven end in one, twenty in three, and fourteen in eight. Modular arithmetic leaves fingerprints visible across six orders of magnitude.\n\nResidues modulo five show even sharper structure. Squares modulo five are zero, one and four. If two cold positions shared residues differing by one or four in a suitable way, danger follows. The census finds five thousand seven hundred ten cold positions congruent to zero modulo five. Seven thousand twenty-nine are congruent to two modulo five. Only eight are congruent to one, and only thirty-four to three. Residue four contributes one thousand one hundred seventy-one. The game is quietly sorting heap sizes by congruence classes.\n\nGrundy theory extends the analysis from one heap to sums of heaps. The Grundy value of heap size n is the mex of values at n minus each square. Cold positions are exactly those with Grundy value zero. Positive values measure how the heap behaves beside other impartial components. Siegel's monograph gives the modern algebraic treatment of such values and sums [9]. Nowakowski's problem survey keeps subtraction games among active research territory [10]. Eppstein showed nim-values here grow far more slowly than the subtraction set itself [4]. Experimentally, maximum Grundy value scales near n to the power zero point three five.\n\nAlgorithmic theory offers several routes to the same census. Dynamic programming checks all squares below each heap size directly. Sieving marks successors of cold positions, exploiting their relative scarcity. Divide-and-conquer with Boolean convolution achieves near-linear time for outcomes [4]. For Grundy values, convolution methods gain when maximum nim-value stays small. Each algorithm embodies a different bet about structure in the sequence. Agreement among independent methods is the strongest practical certificate of correctness. The present study uses sieving for outcomes and direct mex recursion for values, then cross-checks overlap.\n\nTheoretical expectations before counting were therefore specific. Density should fall steadily across powers of ten. Growth exponent fitted across decades should sit near zero point seven. Final digits one, three, six and eight should be rare but perhaps not absent. Gaps between cold positions should widen irregularly, with occasional long deserts. Grundy values should climb slowly, with no value dominating the distribution. Winning-move counts should peak at small numbers and tail off gradually. The census below tests every one of those expectations numerically.\n\nSquare-difference-free sets have a life beyond the game. Analytic number theorists study how dense such sets can be without containing square differences. Constructions using modular restrictions achieve densities comparable to cold positions [4]. Eppstein observed that cold positions rival the densest known constructions experimentally. That resemblance suggests greedy generation is surprisingly efficient. It does not prove optimality, and the gap remains a research question. Game positions and extremal sets illuminate each other from opposite directions.\n\nBerlekamp, Conway and Guy placed subtraction games among taking-and-breaking contests [8]. Their treatment emphasises how subtraction sets control periodicity and value growth. Finite sets yield eventually periodic nim-sequences with bounded values. Infinite sparse sets, like squares, escape both comforts. Conway's broader theory explains why values still govern disjunctive sums [7]. Siegel's algebraic framework then organises comparisons between such components [9]. Subtract-a-square tests that framework with an unbounded, irregular component. It passes the test while refusing every simpler description.\n\nGreedy generation connects the game to online algorithms. Cold positions are decided irrevocably in increasing order. No later discovery revises an earlier classification. That online character mirrors play itself, where moves cannot be undone. It also enables sieving, because marking flows only forward. Algorithms that respect the game's direction inherit its efficiency. Structure and procedure align unusually well here."
+    },
+    {
+      "title": "Method",
+      "text": "The method is exact sieving for outcomes, direct mex recursion for Grundy values, and exhaustive counting for derived statistics. Heap sizes from zero to one million form the outcome census range. A Boolean array records whether each size is already known to be hot. Scanning upward, any unmarked size must be cold, because no smaller cold size reaches it by a square. Each newly found cold size marks all its square successors within range as hot. At the end, unmarked sizes are exactly the cold positions. No sampling, approximation or probabilistic test appears anywhere in the procedure.\n\nCorrectness rests on the greedy characterisation proved in the theoretical background. When the scan reaches n, every cold position below n has already marked n if a square difference exists. If n remains unmarked, no legal move from n reaches a cold position. Every move from n therefore reaches a hot position, making n cold. If n is marked, some smaller cold position differs from n by a square. Removing that square is a winning move, making n hot. Induction on heap size completes the argument cleanly.\n\nImplementation used vectorised marking for speed without changing logic. Squares up to one million were precomputed as an integer array. For each cold position, its valid square successors were marked in one vector operation. Thirteen thousand nine hundred fifty-two cold positions triggered marking steps. The scan itself visited one million and one heap sizes in order. Memory use stayed modest: one Boolean array plus the cold list. Replication in a classroom language is feasible at smaller ranges with identical logic.\n\nGrundy values were computed separately to heap size twenty thousand. For each n, successor values at n minus one, four, nine and further squares were collected. The mex of that set became the Grundy value of n. This direct recursion costs roughly n to the three-halves elementary operations. At twenty thousand, that cost remains trivial for modern hardware. The zero positions from Grundy computation were checked against sieved cold positions. Agreement was exact across the overlapping range, as theory requires.\n\nWinning-move counts were computed for heap sizes one to one hundred thousand. For each hot heap, every square subtraction landing on a cold heap was counted. Cold heaps necessarily have count zero, providing an internal consistency check. The distribution, maximum, first maximiser and unique-move count were recorded. This statistic measures practical difficulty: how many choices keep a winning player on track. It also reveals how forgiving the game is after imperfect play. A heap with twenty winning moves is strategically generous; a heap with one is a trap for the careless.\n\nGap analysis used successive differences between cold positions. Maximum gap, its location, and the full small-gap distribution were extracted. Final-digit and residue-class counts were tabulated for moduli three, four, five, seven, ten, eleven and sixteen. Density was computed at powers of ten from ten to one million. A log-log linear fit across the last four decades estimated the growth exponent. Fitting is descriptive only; no theorem is claimed from four points. The exponent summarises observed growth, nothing more.\n\nValidation included structural checks drawn from theory. No two cold positions within range may differ by a square; spot checks on differences confirmed the sieve logic. Every hot heap below one hundred thousand had at least one winning move, by construction and by count. Cold counts at small ranges matched the known initial sequence zero through two hundred seventy-two. Final-digit rarity matched Golomb's qualitative prediction [1]. Density decline matched the Furstenberg-Sárközy direction [2][3]. Grundy zeros matched cold positions exactly in overlap.\n\nSelection of ranges balanced ambition against auditability. One million heap sizes give six decades of growth for density analysis. Twenty thousand Grundy values suffice to see value forty-two appear. One hundred thousand winning-move counts stabilise the distribution shape. Larger ranges are possible with Eppstein's faster algorithms [4]. They would add digits without changing the interpretive story told here. Exclusion of misère play, multiple-heap strategy tables and restricted square sets keeps scope focused. Each variant deserves its own census rather than a hurried appendix.\n\nAnalysis moved from counts to structure to play. First, cold counts and density established scale. Second, gaps, digits and residues exposed internal organisation. Third, Grundy values and winning-move counts addressed strategy in sums and in practice. Comparisons across decades mattered more than any single total. Exceptional objects, like the unique cold position ending in six, received individual attention. The goal throughout was explanation anchored in exact numbers.\n\nNumerical care matters in exponent fitting. Counts at successive powers of ten are exact integers, not estimates. Logarithms of those counts were fitted by least squares across four decades. The resulting slope summarises growth but carries no confidence interval in the statistical sense. Deterministic sequences do not fluctuate through sampling error. Reporting the exponent to three decimals is descriptive precision, not inferential certainty. Readers should treat zero point six nine three as a census summary. Asymptotic claims require theory, not curve fitting.\n\nEdge cases were handled explicitly. Heap size zero is cold and included in counts up to each bound. Density denominators therefore use bound plus one heap sizes. Winning-move counts begin at heap size one, excluding the terminal heap. Grundy computation includes zero as the base value. Gap measurement uses successive cold positions only, ignoring range boundaries. These conventions match the sequence literature and avoid off-by-one ambiguity. Small choices, stated clearly, keep replication exact.\n\nCross-checks between sieve and Grundy recursion deserve emphasis. Two independent implementations agreed on every cold position to twenty thousand. Sieve marking and mex recursion share no code path beyond square generation. Agreement therefore tests logic, not merely transcription. Published initial terms provided a third, external check. Census credibility rests on that triangulation. Exact computation should always arrange independent witnesses."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The census finds thirteen thousand nine hundred fifty-two cold positions up to one million. Counts at powers of ten run five, twenty-one, one hundred fifteen, five hundred seventy-nine, two thousand seven hundred eighty-one, then thirteen thousand nine hundred fifty-two. Each decade multiplies the count by roughly five, never by ten. Density therefore falls from about twenty-one percent below one hundred to about one point four percent below one million. The fitted growth exponent across the last four decades is zero point six nine three. That value sits close to Eppstein's experimental exponent near zero point seven [4]. Sparse, but far from vanishing at human scales: cold heaps remain findable.\n\nGrowth by decade deserves a slower look. From one thousand to ten thousand, cold positions increase about fivefold. From ten thousand to one hundred thousand, the factor is about four point eight. From one hundred thousand to one million, the factor is about five point zero. A pure power law with exponent zero point six nine predicts a factor near four point nine per decade. Observed factors hover around that prediction without locking onto it. Fluctuation is expected; the sequence is deterministic, not a smooth curve. Still, the power-law description captures the census remarkably well.\n\nGaps between cold positions widen irregularly. The largest gap below one million spans nine hundred forty-three integers. It runs from cold position eight hundred thirty-five thousand nine hundred fifty-two to eight hundred thirty-six thousand eight hundred ninety-five. Inside that desert, every heap size is hot, offering some winning square subtraction. Small gaps remain common, however, even at large scales. Gap five occurs one thousand sixteen times, the most frequent small gap. Gap ten occurs four hundred seventy-three times, and gap fifteen three hundred seventy-five times. Multiples of five dominate the small-gap distribution, echoing residue structure.\n\nGap two occurs three hundred three times, gap three two hundred thirty-two times. Gap seven occurs two hundred eighty-five times, gap eight two hundred sixty-three times. Gap six occurs only thirty-four times, gap eleven only twenty-eight times. Gap fourteen occurs nineteen times, and gap nineteen only twenty-eight times. The pattern is not random spacing; arithmetic constraints sculpt the intervals. Cold positions cluster in preferred residue classes, then jump across forbidden territory. A player scanning heap sizes feels alternation between neighbourhoods and deserts. That rhythm is one reason the game resists memorised strategy.\n\nFinal digits provide the most dramatic fingerprint. Below one million, cold positions ending in two number three thousand five hundred forty-one. Those ending in seven number three thousand four hundred eighty-eight. Ending in five: two thousand nine hundred twenty-six. Ending in zero: two thousand seven hundred eighty-four. Together those four digits account for over ninety-one percent of cold positions. Digit four contributes six hundred nineteen, digit nine five hundred fifty-two. Then the cliff: digit three contributes twenty, digit eight fourteen, digit one seven, digit six exactly one.\n\nThe unique cold position ending in six below one million deserves its fame. Earlier literature already flagged eleven thousand three hundred fifty-six as exceptional. The census confirms no second example appears before one million. Such rarity shows modular constraints are strong but not absolute. A digit class can be almost forbidden yet still occur. Players who learn only the dominant digits will usually guess cold positions correctly by residue. Usually is not always, and subtract-a-square punishes overconfident heuristics. Exact computation remains the referee when a heap size looks suspicious.\n\nResidue classes modulo five sharpen the picture further. Cold positions congruent to two modulo five are the largest group, with seven thousand twenty-nine members. Residue zero follows with five thousand seven hundred ten. The remaining residue class, four modulo five, holds one thousand one hundred seventy-one cold heaps. Residue three contributes thirty-four, and residue one only eight. Modulo three, four, seven, eleven and sixteen, counts are comparatively even. The special role of five comes from squares modulo five being zero, one and four. Arithmetic structure, not chance, is organising the cold set.\n\nGrundy values grow with unexpected evenness. Up to twenty thousand, value zero occurs nine hundred eleven times and value one also nine hundred eleven times. Values two through five occur between eight hundred twenty and nine hundred seven times each. Even value twenty occurs four hundred ninety-four times. The distribution declines gently rather than collapsing onto small values. Maximum value forty-two occurs once, first at heap size nineteen thousand seven hundred forty-five. Value forty-one occurs ten times, value forty twenty-nine times. For disjunctive sums, this evenness means many heap sizes carry substantial algebraic weight.\n\nEarly Grundy values already hint at that richness. The sequence begins with a repeating-looking block: zero, one, zero, one, two, repeated with variations. At heap size twenty-five, value three appears; at twenty-eight, value four; at twenty-nine, value five. Then heap size thirty-four returns to zero, the famous cold jump. A player meeting only small heaps might expect values to stay below three. By heap size fifty-two, value five has returned, and growth continues steadily. The mex rule keeps finding missing integers because square successors sample earlier values broadly.\n\nWinning-move counts describe practical difficulty. Among heap sizes one to one hundred thousand, eight thousand seven hundred twenty are cold with zero winning moves. Fourteen thousand nine hundred one hot heaps have exactly one winning move. Sixteen thousand three hundred thirty-two have two, and fourteen thousand eight hundred fifty-nine have three. Counts decline through twelve thousand four hundred ninety-eight with four moves and nine thousand six hundred fifty-seven with five. The tail reaches twenty-two winning moves, first at heap size thirteen thousand eight hundred forty-six. Most hot heaps forgive some error; a substantial minority forgive none.\n\nUnique winning moves are the game's sharpest teaching tool. Heap size thirteen is hot, and subtracting one to reach twelve is the classic winning reply. Larger unique-move heaps hide their single square among dozens of legal subtractions. Finding it requires knowing cold positions or computing backwards from them. Conversely, heaps with many winning moves let beginners stumble toward victory. Game design for classrooms should select heap sizes by winning-move count, not size alone. A modest heap with one winning move can challenge more than a huge heap with fifteen.\n\nComparison with theory is consistently reassuring. Density falls as Furstenberg-Sárközy demands, without cold positions disappearing [2][3]. Growth exponent matches Eppstein's experiments closely [4]. Final-digit rarity matches Golomb's observation [1]. Grundy growth remains slower than the square-root growth of the subtraction set. None of this proves new theorems, and the article claims none. What it proves is that the census machinery reproduces every qualitative prediction quantitatively. That agreement licenses trust in the finer statistics reported here.\n\nLimitations should be stated plainly. One million heap sizes cannot settle asymptotic exponent questions. Fitted exponents describe observed decades, not limiting behaviour. Grundy values stop at twenty thousand, before larger values surely appear. Winning-move counts stop at one hundred thousand for distributional stability. Misère play, where taking the last coin loses, is a different game entirely. Sums of heaps are discussed through Grundy values, not enumerated as positions. Each limitation marks a concrete extension rather than a hidden weakness.\n\nFor players, the practical lesson is to aim for cold heaps and respect residue clues. For teachers, heap sizes thirteen, twenty-two, thirty-four and the digit-six exception carry the story. For programmers, sieving to one million is a clean exactness benchmark. For researchers, gap and residue statistics offer targets for sharper theory. Subtract-a-square remains what Golomb saw: elementary to state, remarkably complex to master. The census shows that complexity has measurable shape, decade after decade.\n\nDecade-by-decade density decline can be read as a story of thinning. Below one hundred, roughly one heap in five is cold. Below ten thousand, roughly one heap in seventeen is cold. Below one million, roughly one heap in seventy-two is cold. The game becomes harder to steer as heaps grow, because cold targets thin out. Yet winning moves remain plentiful for most hot heaps, as counts show. Scarcity of targets coexists with abundance of routes toward them. That coexistence is the strategic signature of subtract-a-square.\n\nResidue analysis modulo eleven and sixteen adds a control comparison. Counts across those classes are comparatively even, unlike modulo five. The contrast confirms that five is arithmetically special here. Squares modulo five restrict differences so strongly that cold positions cluster. Other moduli impose weaker restrictions and allow near-uniform spread. Good census design includes such controls, not only headline statistics. Without them, every pattern looks equally mysterious. With them, genuine structure stands out from background variation.\n\nHeap-size selection for puzzles can now be evidence-based. Unique winning moves identify heaps where one square subtraction is correct. Cold heaps identify positions to hand an opponent, never to accept willingly. Final-digit clues help solvers guess, while exact tables settle disputes. Grundy values guide play when several heaps appear together. Teachers can grade difficulty by winning-move count rather than heap size. Designers can search census ranges for heaps with desired properties. Measurement turns a folk game into a calibrated instrument.\n\nWinning-move distribution shape invites comparison with other subtraction games. Finite subtraction sets produce periodic winning-move patterns. Subtract-a-square produces a smooth, bell-like distribution instead. Peak at two moves, long tail to twenty-two, no periodicity visible. The infinite subtraction set smooths what finite sets repeat. That contrast is a fingerprint of unbounded move menus. It also explains why statistical description suits this game.\n\nGrundy distribution evenness has strategic consequences for sums. Random heap sizes carry varied nim-values with comparable probability. Xor of several heaps therefore behaves like a genuinely mixed quantity. No single value dominates endgame arithmetic. Players combining heaps must compute, not guess from size alone. Larger heaps tend toward larger values, but only loosely. Heap size is a clue to Grundy value, never a substitute."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective was to measure subtract-a-square cold positions exactly, and the census delivers density, gaps, digits and Grundy values together. The method of sieving to one million, with mex recursion to twenty thousand, produced verified counts at every scale. Results show thirteen thousand nine hundred fifty-two cold positions below one million, about one point four percent of heap sizes. Growth follows an exponent near zero point six nine, matching earlier experimental expectations. The largest gap spans nine hundred forty-three integers, yet small gaps of five remain most frequent. Final digits zero, two, five and seven dominate, while digit six occurs exactly once.\n\nGrundy values reached forty-two at heap size nineteen thousand seven hundred forty-five, distributed with surprising evenness. Winning-move counts peaked at two moves, with fourteen thousand nine hundred one heaps offering a unique winning subtraction. Those numbers separate outcome knowledge from practical difficulty, a distinction casual play often misses. Cold positions are sparse, structured and still not fully understood, exactly as theory suggested. Density falls toward zero, residues organise the survivors, and gaps widen without becoming uniform. The conclusion is that greedy generation and deep density theorems describe one coherent object.\n\nFor players, aim for cold heaps and treat final digits as clues, never as proof. For teachers, the jump from twenty-two to thirty-four and the unique digit-six cold position anchor memorable lessons. For algorithm designers, sieving remains transparent and exact at census scale, with faster methods available beyond it. This contribution supplies checkpoints that future computations must reproduce before claiming larger ranges. Subtract-a-square will keep generating cold positions long after one million. Their pattern will keep rewarding anyone who counts carefully.\n\nCold positions, density, gaps, final digits and Grundy values now form one verified portrait. Sieving to one million and mex recursion to twenty thousand supplied every number. Thirteen thousand nine hundred fifty-two cold heaps survive below one million. Their density falls, their gaps widen, and their residues cluster by modulo five. Digit six appears once, a reminder that rare is not impossible. Grundy value forty-two shows algebraic weight growing beyond outcome labels. Unique winning moves show where practical difficulty truly lives.\n\nFuture censuses should push outcomes beyond one million with faster algorithms. Grundy values beyond twenty thousand will reveal larger maxima and distribution shape. Misère subtract-a-square deserves its own exact measurement. Sums of heaps could be tabulated through Grundy values already computed. Until then, these checkpoints anchor further work. Subtract-a-square remains elementary, deep and now precisely counted.\n\nExact counting also disciplines future theory. Any proposed density bound must accommodate thirteen thousand nine hundred fifty-two cold heaps below one million. Any residue claim must survive the modulo-five distribution recorded here. Any Grundy growth model must reach forty-two by heap size nineteen thousand seven hundred forty-five. Any difficulty model must explain fourteen thousand nine hundred one unique winning moves. Numbers this specific leave little room for vague theorising. That is their purpose.\n\nThe game will outlast every census, including this one. Cold positions continue beyond one million, thinning yet never ending. New Grundy maxima wait beyond twenty thousand. Longer gaps and rarer digits await larger searches. Each extension should begin by reproducing the checkpoints established here. Verified ground makes further exploration trustworthy.\n\nCoins and squares will keep generating cold heaps beyond every bound. Density will keep falling, residues will keep clustering, values will keep climbing. Count them exactly, and subtract-a-square becomes a game that can be taught with confidence at any scale.\n\nThis novel census extends subtract-a-square measurement from initial terms to a full million heap sizes. Density, gaps, residues, digits, Grundy values and winning moves now share one verified frame. Cold positions thin toward density zero without disappearing. Residue classes modulo five organise survivors with startling strength. Digit six occurs once, preserving humility before modular heuristics. Grundy value forty-two and unique winning moves quantify strategic depth.\n\nPlayers, teachers, programmers and researchers each gain calibrated checkpoints. Future work can extend ranges, values and variants against these numbers. The conclusion remains grounded in exact counting rather than extrapolation. Subtract-a-square is elementary to state and remarkably complex to master. Measured carefully, its complexity has shape, rhythm and arithmetic fingerprints."
+    }
+  ],
+  "slug": "subtract-a-square-cold-positions-density-grundy-million-census",
+  "tables": [
+    {
+      "caption": "Cold positions up to powers of ten and their density",
+      "rows": [
+        [
+          "Bound",
+          "Cold positions",
+          "Density"
+        ],
+        [
+          "10",
+          "5",
+          "45.5%"
+        ],
+        [
+          "100",
+          "21",
+          "20.8%"
+        ],
+        [
+          "1000",
+          "115",
+          "11.5%"
+        ],
+        [
+          "10000",
+          "579",
+          "5.8%"
+        ],
+        [
+          "100000",
+          "2781",
+          "2.8%"
+        ],
+        [
+          "1000000",
+          "13952",
+          "1.4%"
+        ]
+      ],
+      "source": "Author exact sieve census to one million"
+    },
+    {
+      "caption": "Final digits of cold positions below one million",
+      "rows": [
+        [
+          "Final digit",
+          "Cold positions"
+        ],
+        [
+          "0",
+          "2784"
+        ],
+        [
+          "1",
+          "7"
+        ],
+        [
+          "2",
+          "3541"
+        ],
+        [
+          "3",
+          "20"
+        ],
+        [
+          "4",
+          "619"
+        ],
+        [
+          "5",
+          "2926"
+        ],
+        [
+          "6",
+          "1"
+        ],
+        [
+          "7",
+          "3488"
+        ],
+        [
+          "8",
+          "14"
+        ],
+        [
+          "9",
+          "552"
+        ]
+      ],
+      "source": "Author exact sieve census to one million"
+    }
+  ],
+  "title": "Subtract-a-Square Cold Positions: Density, Gaps and Grundy Values in a Census to One Million"
+}

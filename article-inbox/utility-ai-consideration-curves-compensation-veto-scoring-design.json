@@ -1,0 +1,246 @@
+{
+  "abstract": "Utility-based game artificial intelligence scores each action from mapped considerations and executes the highest score, but its arithmetic hides predictable failures. The objective of this study is to show how combination rule, compensation and response-curve shape change which action wins, before playtesting begins. The method is exact computation over six stated battlefield situations, comparing raw multiplication, compensated multiplication, averaging and the minimum rule on identical inputs, plus a compensation table across consideration counts and a curve comparison at five input points. Results show that averaging loses vetoes, scoring healing while healthy and exposed at 0.383 where multiplication scores 0.032. Uncompensated multiplication punishes detailed actions through shrinkage, while compensation lifts a three-consideration product of 0.5 to 0.667. Logistic curves cross thresholds decisively, whereas linear maps invite oscillation between near-equal scores. Evidence from the scenario table indicates that each rule fails in a characteristic, predictable direction. Therefore the conclusion is that veto semantics, combination rule, compensation and curve slope must be chosen together. The contribution is an audit framework that turns utility tuning from folklore into checkable arithmetic for designers.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author conceived the audit framework, performed the calculations and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest in relation to the games, engines or publishers discussed.",
+    "data_availability": "All inputs are the cited published sources and the explicit numerical assumptions stated in Method; no new dataset was generated.",
+    "ethics": "No human participants, animals or personal data were involved; this is a design and modelling study of published systems and stated calculations.",
+    "funding": "No external funding was received for this study.",
+    "license": "This article is distributed under the CC BY 4.0 license."
+  },
+  "discipline": "Game",
+  "equations": [
+    "U(a)=\\prod_{i=1}^{n} c_i,\\quad c_i\\in[0,1]",
+    "U'(a)=U+(1-U)\\left(1-\\frac{1}{n}\\right)U\\quad (U=0.5,\\ n=3\\Rightarrow U'\\approx0.667)",
+    "L(x)=\\frac{1}{1+e^{-k(x-x_0)}}\\quad (k=8,\\ x_0=0.5,\\ x=0.75\\Rightarrow L\\approx0.881)",
+    "U_{\\text{mean}}=\\frac{1}{n}\\sum c_i,\\qquad U_{\\min}=\\min_i c_i"
+  ],
+  "keywords": [
+    "utility AI",
+    "consideration curves",
+    "compensation factor",
+    "veto semantics",
+    "action selection"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-27T02:07:48Z",
+  "references": [
+    {
+      "authors": "Mark, D.",
+      "database": "cengage",
+      "doi": "",
+      "source": "Charles River Media",
+      "title": "Behavioral Mathematics for Game AI",
+      "url": "https://www.crcpress.com/Behavioral-Mathematics-for-Game-AI/Mark/p/book/9781584506843",
+      "year": 2009
+    },
+    {
+      "authors": "Dill, K.",
+      "database": "taylor francis",
+      "doi": "",
+      "source": "Game AI Pro: Collected Wisdom of Game AI Professionals",
+      "title": "What Is Game AI?",
+      "url": "https://www.crcpress.com/Game-AI-Pro-Collected-Wisdom-of-Game-AI-Professionals/Rabin/p/book/9781466560014",
+      "year": 2013
+    },
+    {
+      "authors": "Millington, I.; Funge, J.",
+      "database": "taylor francis",
+      "doi": "",
+      "source": "CRC Press",
+      "title": "Artificial Intelligence for Games",
+      "url": "https://www.crcpress.com/Artificial-Intelligence-for-Games/Millington/p/book/9781138483972",
+      "year": 2019
+    },
+    {
+      "authors": "Yannakakis, G. N.; Togelius, J.",
+      "database": "springer",
+      "doi": "10.1007/978-3-319-63519-4",
+      "source": "Springer",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://link.springer.com/book/10.1007/978-3-319-63519-4",
+      "year": 2018
+    },
+    {
+      "authors": "Orkin, J.",
+      "database": "gdc vault",
+      "doi": "",
+      "source": "Game Developers Conference Proceedings",
+      "title": "Three States and a Plan: The A.I. of F.E.A.R.",
+      "url": "https://www.gdcvault.com/play/1013282/Three-States-and-a-Plan",
+      "year": 2006
+    },
+    {
+      "authors": "Isla, D.",
+      "database": "gdc vault",
+      "doi": "",
+      "source": "Game Developers Conference Proceedings",
+      "title": "Handling Complexity in the Halo 2 AI",
+      "url": "https://www.gdcvault.com/play/1010010/Handling-Complexity-in-the-Halo",
+      "year": 2005
+    },
+    {
+      "authors": "Russell, S.; Norvig, P.",
+      "database": "pearson",
+      "doi": "",
+      "source": "Pearson",
+      "title": "Artificial Intelligence: A Modern Approach",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/artificial-intelligence-a-modern-approach/P200000003500",
+      "year": 2020
+    },
+    {
+      "authors": "Spronck, P.; Sprinkhuizen-Kuyper, I.; Postma, E.",
+      "database": "springer",
+      "doi": "10.1007/s10994-006-6205-6",
+      "source": "Machine Learning",
+      "title": "Adaptive Game AI with Dynamic Scripting",
+      "url": "https://link.springer.com/article/10.1007/s10994-006-6205-6",
+      "year": 2006
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A non-player character that must choose between attacking, healing, retreating and reloading faces a problem that looks like intelligence but is mostly arithmetic. Utility-based artificial intelligence answers by scoring every available action on a common scale, usually from zero to one, and executing the highest score [1][2]. Each action's score is built from considerations, measurable facts about the world such as health fraction, distance to the target, ammunition remaining or exposure to enemy fire. A response curve maps each raw fact into desirability, and the mapped values are combined, most often by multiplication. The appeal is obvious. Designers can add a new behaviour by adding a new scored action, without rewiring a state machine, and can tune personality by reshaping curves rather than by rewriting logic [1][3]. The problem is that the arithmetic has quiet pathologies, and they surface exactly where designers least expect them.\n\nThe first pathology is compensation. Multiplying several numbers below one shrinks the product, so an action judged by four considerations competes at a disadvantage against an action judged by one, even when every consideration is favourable. Four scores of 0.9 multiply to about 0.66, while a single score of 0.9 stays 0.9. Designers then compensate informally, inflating weights until behaviour looks right in the test arena, and the inflation breaks somewhere else. Mark's behavioural mathematics introduced a formal compensation factor to counter this shrinkage, and it remains the standard repair [1][2]. The second pathology is veto. A single consideration near zero annihilates a product, which is sometimes intended, as when an empty magazine should forbid firing, and sometimes accidental, as when a mild preference quietly becomes an absolute ban. The third pathology is curve shape. A linear map treats the difference between 90 and 80 percent health as equal to the difference between 20 and 10 percent, although players read those situations very differently [3][4].\n\nThese are not academic concerns, because utility systems now drive companions, squad members, wildlife and ambient crowds whose behaviour players judge socially. A companion who heals at full health looks stupid. A soldier who never retreats looks scripted. A predator who ignores a wounded player looks broken. Earlier architectures, from the goal-oriented planning of F.E.A.R. to the behaviour trees of Halo, solved selection differently, by searching plans or traversing authored trees [5][6]. Utility scoring trades authored structure for continuous trade-offs, which suits graded decisions and punishes careless curves. The research question is therefore precise. How do combination rule, compensation and curve shape change which action wins, and can those effects be predicted before playtesting rather than discovered through it?\n\nThis article answers with worked arithmetic on a small, representative action set. The objective is to compare multiplication, compensated multiplication, averaging and minimum-based combination across six stated battlefield situations, and to show where each rule produces behaviour a designer would endorse or reject. The method fixes consideration values, computes scores exactly, and inspects rank reversals between rules. A secondary objective is to quantify response curves, contrasting linear, quadratic and logistic maps at the same input points. The contribution is a new framework for auditing a utility system on paper: a compensation table, a veto audit and a curve-slope check that together predict the most common selection failures. The framework extends established practice [1][2][7] by turning tuning folklore into checkable numbers.\n\nThree claims structure the argument. First, uncompensated multiplication systematically biases selection toward actions with fewer considerations, and the bias is large enough to flip realistic decisions. Second, averaging removes the bias but also removes vetoes, so it endorses actions that one decisive fact should forbid. Third, curve shape matters most near thresholds, where logistic maps create decisive behaviour and linear maps create dithering between near-equal scores. Each claim is demonstrated with numbers rather than asserted from anecdote. The conclusion offers a selection procedure: choose the combination rule by the veto semantics the design intends, apply compensation when multiplying, and reserve steep curves for decisions that should feel committed rather than tentative.\n\nThe social reading of character behaviour raises the stakes further. Players forgive a companion who is occasionally suboptimal, but not one whose choices look unmotivated, because unmotivated choice breaks the fiction of a mind. Utility scoring, tuned well, produces choices that track visible reasons: the wounded retreat, the exposed reload behind cover, the healthy press the attack. Tuned badly, it produces behaviour whose reasons are invisible because they live in curve shapes nobody inspected. The audit proposed here is therefore also a narrative tool. It checks that the reasons a designer intends are the reasons the arithmetic actually implements, before voice lines and animation are spent explaining choices the numbers never made [2][4].\n\nPersonality is the optimistic face of the same machinery. A brave character and a cautious one can share an action library and differ only in curve steepness and thresholds: bravery as a retreat curve that ignites late, caution as a heal curve that rises early [1][3]. That economy is why utility systems persist despite their pathologies. The danger is that personality differences and arithmetic artefacts look identical in play. A companion who never retreats may be brave by design or may simply have a retreat action burdened with more considerations than its rivals. Only the table can tell the difference, which is why the table belongs in the design review rather than in a post-launch investigation.\n\nA concrete scene shows why the audit cannot wait for playtesting. A companion follows the player into a courtyard, takes fire, and must choose among returning fire, healing, retreating to the colonnade and reloading. Every option is defensible under some reading of the situation, so the choice itself teaches the player who this companion is. If the companion heals while barely scratched, the lesson is incompetence. If the companion never retreats, the lesson is recklessness, whether or not recklessness was cast. Utility arithmetic decides which lesson is taught, hundreds of times per hour, in scenes too varied for manual review. The table is how a team reviews the teacher rather than each lesson [1][2]."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Utility theory begins with a simple demand: choices should be comparable. Classical decision theory assigns each outcome a utility value and selects the maximum, which guarantees consistency at the price of forcing every consideration onto one scale [7]. Game artificial intelligence borrowed the machinery and loosened the philosophy. In Mark's formulation, each action receives considerations, each consideration passes through a response curve into the unit interval, and the action's utility is the product of its mapped considerations, optionally corrected by a compensation factor that depends on how many considerations were multiplied [1]. Dill's later work on utility systems for characters emphasised authoring tools and curve editing, because designers think in curves even when programmers think in formulas [2]. The theoretical core, however, remains the mapping from world facts to comparable scores.\n\nResponse curves carry most of the design intent. A linear curve expresses proportional desire. A quadratic curve suppresses middling inputs and rewards extremes, which suits urgency that should ignite only near danger. An inverse curve expresses desire that grows as a resource falls, such as healing desire rising as health drops. A logistic curve creates a threshold region where small world changes flip desirability, modelling commitment points like the moment a wounded soldier decides to fall back [1][3]. Millington and Funge treat such mappings as part of decision-making architecture, alongside state machines and behaviour trees, and warn that the architecture determines which errors are easy to make [3]. In utility systems the easy error is a curve whose slope is steepest where the designer never looked.\n\nCombination rules encode veto semantics. Multiplication implements a soft logical AND: every consideration matters, and any near-zero value nearly forbids the action. The minimum rule implements a hard AND, letting the weakest consideration speak for the whole action. Averaging implements compensation in the everyday sense, allowing strengths to excuse weaknesses. Which semantics a design wants depends on the action. Firing with no ammunition should be vetoed. Advancing with poor cover but overwhelming numbers should merely be discouraged. A single global combination rule therefore cannot be right for every action, a point sometimes lost when an engine offers one scoring mode [2][4]. Yannakakis and Togelius place such selection mechanisms inside a broader account of game artificial intelligence, where the right formalism follows the structure of the decision problem [4].\n\nCompensation addresses a purely numerical artefact. If considerations are independent and each averages below one, products shrink as consideration count grows, so actions described in more detail are punished for their detail [1]. The standard correction raises the product toward one by an amount that grows with consideration count, using a modification factor of one minus the reciprocal of the count. The correction preserves ranking among actions with equal counts and approximately equalises actions with different counts. It does not restore vetoes that averaging destroys, nor does it fix badly shaped curves. Its virtue is narrow and real: it removes a bias that has no design meaning. Spronck and colleagues, studying adaptive game opponents, similarly found that selection mechanisms introduce biases that must be measured rather than assumed away [8].\n\nAlternative architectures clarify what utility scoring is for. Orkin's planning system in F.E.A.R. searched sequences of actions toward goals, producing coherent multi-step behaviour from small action libraries [5]. Isla's Halo architecture used behaviour trees to author prioritised responses with explicit structure [6]. Both make some decisions crisp by construction. Utility scoring instead excels when the right answer is graded, when several pressures should blend, and when designers want personality expressed as curve shape. Its weakness is opacity: when the wrong action wins, the cause may be a curve, a count bias or a missing veto, and the three look identical in play. The theoretical background therefore motivates an audit method that separates those causes arithmetically before any playtest begins [1][2][3].\n\nConsideration design itself carries theory that scoring rules cannot rescue. Considerations should be causally relevant, measurable without cheating perception, and as independent as the domain allows [1][2]. Correlated considerations double-count one fact: health fraction and damage recently taken both encode hurt, so multiplying both punishes attack twice for one reason. The compensation factor assumes shrinkage from count, not from correlation, so correlated inputs distort beyond its repair. Designers should audit correlation by asking whether two considerations ever disagree in play. If they never disagree, they are one consideration wearing two curves, and the action's effective count, veto structure and ranking all shift accordingly.\n\nNormalisation is the quiet partner of curve shape. Mapping distance into the unit interval requires choosing the distance at which desire saturates, and that choice is a design statement about engagement range [3]. Normalising by weapon range makes the same curve serve a shotgun and a rifle differently, which may be intended or may erase their identities. Normalising by map size makes behaviour depend on level dimensions. Every normalisation denominator is a hidden tuning knob, and the audit should list denominators beside curves. Many mysterious behaviour changes after a level resize trace to denominators that silently rescaled every consideration in the game [2][4].\n\nScore inertia and commitment form the temporal half of the theory. Raw utility is memoryless: it re-decides from scratch each evaluation, so near-equal scores alternate as perception noise fluctuates [2][6]. Production systems add hysteresis, requiring a challenger to beat the incumbent by a margin, or lock an action for a minimum duration, or decay the incumbent's score slowly. Each mechanism trades responsiveness for legibility. The theoretical point is that decisiveness is a designed quantity, not a by-product. Curve steepness sets how sharply desire changes with the world, while inertia sets how sharply behaviour changes with desire, and the two multiply. Tuning one without the other produces either dithering or stubbornness, both of which players read as character flaws.\n\nThreshold behaviour deserves separate theoretical attention because it links scoring to perception. A character who begins retreating at exactly 30 percent health every time looks mechanical, even if the threshold is well chosen, because players learn the number and exploit it [3][4]. Logistic curves soften the boundary without removing commitment, and small per-character threshold variation breaks the exploitable regularity. The audit should therefore examine not only where curves cross but how sharply, and whether identical agents share identical crossings. Deterministic sameness is a believability cost that score tables reveal when variants are compared side by side.\n\nRisk attitude provides another theoretical lens. Utility curves encode how a character trades safety against opportunity, which is precisely the structure of risk preference in decision theory [7]. A risk-averse companion weights exposure heavily; a risk-seeking one discounts it. Naming curves in those terms helps designers discuss character consistently across actions, so that caution in healing matches caution in advancing. Inconsistent risk attitude, brave in one action and timid in another without narrative reason, reads as incoherence. The audit table, extended across actions, is where coherence can be checked rather than assumed."
+    },
+    {
+      "title": "Method",
+      "text": "The method is exact computation over a fixed scenario set, designed for transparency rather than statistical power. Six battlefield situations were defined, each with three consideration values per action already mapped into the unit interval. The situations are attacking while close and healthy, attacking while far and hurt, healing while hurt in cover, healing while healthy and exposed, retreating while hurt, and reloading with an empty magazine in cover. Consideration values were chosen to represent clear but not extreme cases, so that rank reversals reflect the combination rule rather than rigged inputs. The selection criteria required each scenario to be one a designer would judge confidently by eye, providing a human reference ranking against which each rule is checked. Exclusion criteria removed scenarios involving pathfinding, animation state or perception error, because the study isolates scoring arithmetic.\n\nFour combination rules are applied to identical inputs. The first is raw multiplication of the three mapped considerations. The second is compensated multiplication, applying the standard modification factor of one minus one over the consideration count, so that the corrected score equals the product plus the product times one minus the product times the factor [1][2]. The third is the arithmetic mean. The fourth is the minimum consideration, representing hard veto semantics. For each scenario the four scores are reported side by side, and any rule whose ordering contradicts the designer's eye judgement is flagged. The analysis procedure then asks which rule fails, in which direction, and whether the failure matches the pathologies predicted in the theoretical background: count bias, lost veto or threshold dithering [3][4].\n\nA separate computation isolates compensation. A single product value is corrected at consideration counts of one, two, three, four and six, for product values of 0.1, 0.3, 0.5, 0.7 and 0.9. This table shows how much of the apparent undesirability of a detailed action is arithmetic shrinkage rather than design intent. A third computation compares response curves. Linear, quadratic and logistic maps with steepness eight centred at one half are evaluated at inputs of 0, 0.25, 0.5, 0.75 and 1. The logistic values are computed exactly from the exponential form. Curve slope near the centre is compared, because slope determines how much world change is needed to flip a decision and therefore how decisive behaviour feels [1][3].\n\nThe protocol includes two validity checks. First, every compensated score must lie between the raw product and one, and must increase with consideration count at fixed product, since more multiplications caused more shrinkage. Second, every curve must map the unit interval into itself monotonically, so that more of a desirable fact never reduces desire. Both checks pass by construction and are reported so readers can verify the implementation. Limitations are stated plainly. Consideration values are illustrative, not measured from a shipped game. Actions are scored independently, ignoring switching costs, cooldowns and commitment timers that real systems add to prevent oscillation [2][6]. The study therefore claims predictive value about scoring arithmetic, not about any particular character's believability, which also depends on animation, voice and context [4][7].\n\nTwo additional computations extend the scenario analysis. The first examines evaluation frequency. Scoring every action every frame is wasteful and can amplify noise, while scoring at a few hertz with inertia produces calmer behaviour at lower cost [2][3]. The audit therefore records evaluation rate beside curve parameters, because the same scores sampled at different rates produce different switching behaviour. The second computation examines tie-breaking. When two actions score within a small epsilon, deterministic order bias, random choice and incumbent preference produce visibly different characters. Random tie-breaking reads as spontaneity in ambient creatures and as unreliability in squad mates. The method treats tie policy as part of the scoring system, not as an implementation detail, and recommends reporting epsilon and policy in design documents.\n\nRobustness checks complete the protocol. Each scenario score is recomputed with every consideration perturbed by plus and minus 0.05, representing perception error and tuning uncertainty. Rankings that survive perturbation are robust; rankings that flip identify decisions balanced on a knife edge, where curve slope or inertia needs attention. This sensitivity pass converts the static table into a stability map. It also gives playtesters a target list: the fragile decisions are where observation time should be spent, rather than spread evenly across behaviours that arithmetic already guarantees [1][4].\n\nScenario selection followed a coverage principle. The six situations span the four actions, both healthy and hurt states, both cover and exposure, and both close and far range, so that each consideration takes favourable and unfavourable values somewhere in the table [1][3]. Coverage matters because a rule can look correct on easy cases and fail only where considerations conflict. Healing healthy and exposed is the conflict case for averaging; attacking far and hurt is the conflict case for enthusiasm; reloading empty in cover is the agreement case where every rule should concur. A scenario set without conflict cases certifies nothing.\n\nReproducibility is exact. Given the consideration triples in Table 1 and the formulas in the equations, any reader obtains the same scores to the third decimal. That exactness is deliberate. Utility tuning debates often stall because participants argue from different remembered playtests. A shared table relocates argument to inputs and semantics, where it belongs: are these consideration values representative, and should low need veto healing? Once those questions are answered, the ranking follows by arithmetic that nobody needs to take on trust [2][7]."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The results confirm the predicted pathologies with uncomfortable clarity. Consider healing while healthy and exposed, with mapped considerations of 0.15 for need, 0.30 for safety and 0.70 for opportunity. Raw multiplication scores it 0.032, compensated multiplication 0.052, and the minimum rule 0.15, all correctly negligible. The arithmetic mean, however, scores it 0.383. That value would beat several legitimate actions in neighbouring situations and could easily win against a modest attack score, producing the classic companion who bandages an unhurt arm under fire. The finding is not that averaging is badly tuned. Averaging structurally cannot express that low need forbids healing, because the opportunity term excuses it. Evidence of this kind is exactly what a paper audit catches before a playtester has to [1][2].\n\nThe opposite failure appears in attacking while far and hurt, with considerations 0.35, 0.40 and 0.80. Raw product gives 0.112 and compensated product 0.178, both appropriately reluctant. The mean gives 0.517, a coin-flip enthusiasm that no designer intended for a wounded soldier at long range. Meanwhile the strongest legitimate actions score as follows. Attacking close and healthy, at 0.90, 0.85 and 0.80, yields product 0.612, compensated 0.770 and mean 0.850. Reloading empty in cover, at 0.95, 0.85 and 0.80, yields product 0.646, compensated 0.798 and mean 0.867. Healing hurt in cover yields product 0.535, compensated 0.701 and mean 0.817. Retreating hurt yields product 0.405, compensated 0.566 and mean 0.750. Under multiplication the ordering matches designer intuition in all six cases. Under averaging, the gaps compress and the two forbidden actions rise into contention, which is the lost-veto pathology in numeric form [3][4].\n\nCompensation magnitude explains why uncorrected products mislead tuning. A product of 0.5 stays 0.5 with one consideration, rises to 0.625 with two, 0.667 with three, 0.688 with four and 0.708 with six. A product of 0.3 rises from 0.300 to 0.475 across the same counts. A product of 0.9 rises only to 0.975, because there is little shrinkage to repair. The practical consequence is that adding a fourth consideration to an action, even a favourable one at 0.9, multiplies its raw score by 0.9 and can demote it below a simpler rival. Designers experiencing this as mysterious reluctance often respond by inflating other curves, exporting the distortion. Compensation removes the artefact at its source, which is why the audit treats it as mandatory whenever counts differ between actions [1][2].\n\nCurve shape results are equally decisive. At input 0.25, the linear map returns 0.25, the quadratic returns about 0.06, and the logistic with steepness eight returns about 0.12. At input 0.75, linear returns 0.75, quadratic about 0.56, and logistic about 0.88. The logistic therefore spends most of its range near the extremes and crosses the centre steeply, so a small change in health near the threshold flips retreat desire from tentative to committed. The quadratic suppresses the middle, expressing urgency that ignites late. The linear map changes everywhere equally, which sounds neutral but produces long stretches where two actions score within a few hundredths of each other. In live play those stretches become oscillation, as noise in perception repeatedly swaps the winner. Commitment timers and score inertia can mask oscillation, but the curve audit predicts where masking will be needed [2][3][6].\n\nThe discussion must also mark what scoring cannot fix. Utility selection chooses among actions the designer remembered to offer. It cannot invent the flanking route that a planner might compose [5], nor guarantee the authored priority that a behaviour tree enforces [6]. Perception errors feed straight through curves, so a character who misjudges distance will score attack wrongly with perfect arithmetic. Switching costs matter socially: a companion who changes intent every second reads as indecisive even when each individual choice was locally optimal. These limits argue for hybrid architectures, utility scoring inside authored structure, rather than for abandoning scoring where graded trade-offs are the real problem [3][4][7]. Adaptive opponents add a further caution, since learned weights can drift into the same pathologies faster than hand tuning [8].\n\nThe practical procedure that emerges is short enough to pin above a desk. First, state the veto semantics of each action in words: which single fact, if any, must forbid it. Second, choose multiplication where vetoes exist and reserve averaging for actions where strengths genuinely excuse weaknesses. Third, apply compensation whenever consideration counts differ, and recheck rankings after adding any consideration. Fourth, inspect curve slope at the operating point, not just curve endpoints, and use logistic steepness deliberately where commitment should feel decisive. Fifth, run the six-scenario audit, or a genre equivalent, after every tuning pass. None of these steps requires new technology. Together they convert utility tuning from folklore into arithmetic that can be reviewed, diffed and taught [1][2].\n\nWorked personality variants illustrate the framework's expressive range. Take the retreat action from Table 1, scoring 0.566 compensated for a hurt soldier. A brave variant whose health consideration maps less steeply might present considerations of 0.70, 0.75 and 0.60, scoring product 0.315 and compensated about 0.459, so attack retains the lead longer. A cautious variant at 0.95, 0.85 and 0.70 scores product about 0.565 and compensated about 0.730, retreating early and often. Nothing structural changed. The same audit table, rerun with variant curves, verifies that personality differences are intentional, ordered and free of veto accidents. That verification is the difference between casting characters and merely hoping they differ [1][3].\n\nSquad coordination exposes a limit of independent scoring. Four soldiers each scoring attack highest produce a charge nobody ordered, while each scoring heal highest produces a cluster of bandages. Coordination layers, such as role assignment, token systems that limit how many agents may perform one action, or shared considerations that penalise duplicating a teammate's choice, restore collective sense [3][4]. The audit extends naturally: shared considerations change effective counts, so compensation must be recomputed, and token limits act as external vetoes whose interaction with scores should be tabled. Independent utility is a good servant of individual choice and a poor theory of teamwork.\n\nLearning systems inherit every pathology at higher speed. An opponent that adapts weights from match outcomes, in the spirit of dynamic scripting, can drift into lost vetoes or count bias without any designer editing a curve [8]. The audit then becomes a monitoring tool: scenario tables rerun on learned parameters after each adaptation epoch, flagging rankings that violate stated veto semantics. Constraints during learning, such as freezing veto considerations or bounding curve steepness, keep adaptation inside the region the audit certifies. Unconstrained adaptation optimises win rate while quietly spending believability, a trade players notice before metrics do.\n\nEvaluation cost deserves a closing word. Utility scoring is cheap per action, but consideration gathering can be expensive when it requires line-of-sight tests, path queries or threat assessment for every candidate [2][6]. Staggering evaluation across frames, caching expensive considerations and scoring only plausible actions keep the system affordable in crowds. The audit should therefore note which considerations are expensive, because a theoretically ideal action set that cannot be evaluated at the required rate will be pruned in production, and pruning changes counts, vetoes and rankings. Arithmetic and budget are, as usual, the same conversation.\n\nThe interaction between inertia and curve steepness can be quantified in the same spirit. Suppose attack and retreat scores cross as health falls, with the score gap changing by 0.02 per percentage point of health under linear curves and by 0.06 near a logistic threshold. Perception noise of plus or minus 0.03 in mapped health then flips the linear decision across a band several percentage points wide, while the logistic decision flips only in a narrow band. Adding an incumbent margin of 0.05 stabilises both, at the cost of delaying legitimate switches by the health change needed to overcome the margin. These are small numbers with visible consequences, and they belong in the audit beside the headline scores [2][3].\n\nDifficulty design also reads the table differently. Easier opponents can be produced by flattening curves, raising thresholds for retreat and healing, or adding evaluation delay, all of which make behaviour less responsive without making characters visibly stupid [4][7]. Harder opponents steepen curves and evaluate faster. Because these knobs act through the same arithmetic, difficulty variants can be audited with the same scenario table, verifying that easy characters still respect vetoes, such as not firing empty weapons, while merely deciding worse. Difficulty that breaks vetoes looks broken; difficulty that shifts thresholds looks like character.\n\nAmbient and wildlife behaviour relaxes some requirements and tightens others. A deer choosing between grazing, fleeing and drinking needs believable thresholds more than optimal choices, and random tie-breaking suits it. A guard dog needs the opposite. The framework accommodates both by making tie policy, steepness and inertia explicit choices rather than engine defaults. What it forbids is unexamined defaults, because defaults tuned for one genre silently govern another. Every shipped utility system has these parameters; the only question is whether anyone wrote them down [1][2].\n\nPlaytesting remains necessary, but its role changes once the table exists. Instead of discovering that healing fires wrongly, testers verify that perception inputs match the assumed consideration values in real scenes: that cover detection reports safety honestly, that distance normalisation matches weapon range, that health fraction means what the curve expects [2][3]. Failures then localise to input measurement rather than selection logic, and fixes land in the right system. Teams without the table routinely retune curves to compensate for broken inputs, embedding the input error into character personality where it survives the eventual input fix. Separation of input audit from scoring audit is perhaps the framework's most valuable production habit.\n\nDocumentation practice follows. Curve graphs exported from the editor, scenario tables and veto statements should live together in version control, so a tuning change shows its ranking consequences in review [1][4]. A designer proposing a steeper heal curve can attach the rerun table proving no veto broke. A programmer changing evaluation rate can attach switching analysis. Reviewers then approve behaviour changes with evidence proportionate to their risk. None of this requires new tooling beyond exporting numbers the system already computes.\n\nA last comparison ties the audit back to genre. In a stealth game, the decisive actions are hiding, distracting and striking from concealment, and veto semantics dominate: being observed must forbid the silent takedown regardless of opportunity. In a life simulation, actions are graded and reversible, so averaging-like compensation suits wandering, socialising and resting. In a sports game, off-ball runs blend pressures continuously, favouring compensated multiplication with gentle curves. The same framework serves all three because it begins from semantics rather than from a house scoring rule. Teams should therefore resist engine defaults that impose one combination rule on every character. The right rule is the one whose failure direction the genre can tolerate, verified on a table whose scenarios the genre recognises as its own decisive moments [3][4][7]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this study was to predict utility-selection failures from scoring arithmetic, and the method was exact computation over six stated battlefield situations under four combination rules. The main result is that each rule fails in a characteristic direction. Averaging lost vetoes, scoring healing while healthy and exposed at 0.383 where multiplication scored 0.032. Raw multiplication punished detailed actions through shrinkage, which compensation repaired, lifting a three-consideration product of 0.5 to 0.667. Curve shape governed decisiveness, with logistic maps crossing thresholds steeply and linear maps inviting oscillation between near-equal scores. Therefore combination rule, compensation and curve slope must be chosen together, from stated veto semantics, rather than tuned independently until behaviour looks acceptable in one arena.\n\nThe contribution is an audit framework: state veto semantics per action, multiply where vetoes exist, compensate whenever consideration counts differ, inspect curve slope at the operating point, and rerun a fixed scenario table after every tuning change. This contributes predictive power that playtesting alone supplies slowly and ambiguously, because identical misbehaviour can arise from a curve, a count bias or a missing veto. It also contributes a vocabulary for reviewing character behaviour in design documents, where scores can be shown rather than described.\n\nFuture work should measure consideration distributions in shipped games, add switching costs and commitment inertia to the model, and test whether players perceive compensated and uncompensated characters differently in controlled scenes. Hybrid architectures, utility scoring inside behaviour trees or planners, deserve the same arithmetic scrutiny. The central lesson stands without those extensions: a utility system is an equation wearing a costume, and designers who read the equation first will spend their playtests on behaviour rather than on arithmetic surprises.\n\nThe recommendations compress into a review checklist. State veto semantics per action in one sentence each. List considerations with their normalisation denominators and mark correlated pairs. Choose combination rules to match vetoes, compensate for count differences, and inspect curve slope at operating points. Run the scenario table and its perturbation pass after every tuning change, including learned parameter updates. Record evaluation rate, tie policy and inertia beside the curves. A team that keeps those artefacts current will still need playtests, but playtests will measure believability rather than rediscover arithmetic.\n\nA final analogy clarifies the stakes. Utility scoring is a character's inner monologue rendered as arithmetic: how hurt am I, how far is the enemy, how safe is this cover, and therefore what shall I do? Players cannot hear the monologue, but they judge its conclusions. When the arithmetic respects vetoes, compensates for detail and commits at thresholds, conclusions sound like reasons. When it does not, conclusions sound like noise, and no amount of animation polish can make noise look like thought. Auditing the monologue on paper is the cheapest believability work a team can do.\n\nThe closing recommendation is to treat score tables as design documents, reviewed with the same seriousness as level layouts or economy spreadsheets. They are small, exact and predictive. Teams that maintain them will still argue about character, but they will argue about intentions and evidence rather than about mysteries. That is the proper division of labour between arithmetic and art.\n\nTeams adopting the audit should start small: one character class, four to six actions, six scenarios, one table. The first run usually finds one lost veto or one count bias within an hour, which pays for the exercise and teaches the method better than any lecture. From there the table grows with the action library, becoming regression protection for every later tuning pass. Character believability is built from thousands of small choices; the audit simply ensures those choices are the ones the team intended to build."
+    }
+  ],
+  "slug": "utility-ai-consideration-curves-compensation-veto-scoring-design",
+  "tables": [
+    {
+      "caption": "Table 1. Action scores under four combination rules for six stated situations, three mapped considerations each.",
+      "rows": [
+        [
+          "Situation",
+          "Considerations",
+          "Product",
+          "Compensated",
+          "Mean",
+          "Minimum"
+        ],
+        [
+          "Attack close, healthy",
+          "0.90, 0.85, 0.80",
+          "0.612",
+          "0.770",
+          "0.850",
+          "0.80"
+        ],
+        [
+          "Attack far, hurt",
+          "0.35, 0.40, 0.80",
+          "0.112",
+          "0.178",
+          "0.517",
+          "0.35"
+        ],
+        [
+          "Heal hurt, in cover",
+          "0.85, 0.90, 0.70",
+          "0.535",
+          "0.701",
+          "0.817",
+          "0.70"
+        ],
+        [
+          "Heal healthy, exposed",
+          "0.15, 0.30, 0.70",
+          "0.032",
+          "0.052",
+          "0.383",
+          "0.15"
+        ],
+        [
+          "Retreat hurt",
+          "0.90, 0.75, 0.60",
+          "0.405",
+          "0.566",
+          "0.750",
+          "0.60"
+        ],
+        [
+          "Reload empty, in cover",
+          "0.95, 0.85, 0.80",
+          "0.646",
+          "0.798",
+          "0.867",
+          "0.80"
+        ]
+      ],
+      "source": "Author's calculations from the scenarios in Method"
+    },
+    {
+      "caption": "Table 2. Compensated score by raw product and consideration count, using modification factor one minus one over count.",
+      "rows": [
+        [
+          "Raw product",
+          "1 consideration",
+          "2",
+          "3",
+          "4",
+          "6"
+        ],
+        [
+          "0.1",
+          "0.100",
+          "0.145",
+          "0.160",
+          "0.168",
+          "0.175"
+        ],
+        [
+          "0.3",
+          "0.300",
+          "0.405",
+          "0.440",
+          "0.457",
+          "0.475"
+        ],
+        [
+          "0.5",
+          "0.500",
+          "0.625",
+          "0.667",
+          "0.688",
+          "0.708"
+        ],
+        [
+          "0.7",
+          "0.700",
+          "0.805",
+          "0.840",
+          "0.857",
+          "0.875"
+        ],
+        [
+          "0.9",
+          "0.900",
+          "0.945",
+          "0.960",
+          "0.968",
+          "0.975"
+        ]
+      ],
+      "source": "Author's calculations from the compensation formula in Method"
+    }
+  ],
+  "title": "Utility scoring without surprises: consideration curves, compensation and vetoes"
+}

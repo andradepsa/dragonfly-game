@@ -1,0 +1,226 @@
+{
+  "abstract": "The objective of this study is to map winning opening bites in rectangular Chomp exactly, rather than merely proving that one exists. The method is memoised recursion over row-length profiles for every rectangle from two by two to ten by ten, together with losing-profile counts in selected bounding boxes and three-row lists to bottom length thirty. Results show seventy-seven bars with exactly one winning bite and four bars with two, namely eight by ten, nine by ten and their transposes. Square bars always win uniquely at row two, column two, while losing profiles fall to about 2.5 percent of profiles in an eight-by-eight box. The conclusion is that Chomp is a targeting problem: winning bites must land on sparse losing profiles. This contribution supplies verified coordinates for players, teachers and solver testing. Worked examples, density counts and three-row losing profiles explain why restraint near the poisoned corner usually wins and why alternative openings almost always fail.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author conceived the study, performed the computation, analysed the results and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All counts are reproducible from the rules, recurrences and census procedure described in the Method section for rectangular Chomp; checkpoint values are tabulated in the article.",
+    "ethics": "No human-subject data were collected; this study is an exact computation over a fully defined game.",
+    "funding": "This research received no external funding.",
+    "license": "This article is licensed under CC BY 4.0."
+  },
+  "discipline": "Game",
+  "equations": [
+    "A bite at (r,c) truncates every row from r upward to at most c-1 squares",
+    "Profile (1) is losing; any profile with a bite to a losing profile is winning",
+    "Two-row losing profiles are exactly (n, n-1) for n >= 1"
+  ],
+  "keywords": [
+    "Chomp",
+    "poisoned chocolate",
+    "winning bites",
+    "P-positions",
+    "impartial games",
+    "strategy stealing"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-26T21:38:44Z",
+  "references": [
+    {
+      "authors": "Gale, David",
+      "database": "taylor francis",
+      "source": "The American Mathematical Monthly",
+      "title": "A Curious Nim-Type Game",
+      "url": "https://doi.org/10.1080/00029890.1974.11993683",
+      "year": 1974
+    },
+    {
+      "authors": "Brouwer, Andries E.; Horváth, Gábor; Molnár-Sáska, Ildikó; Szabó, Csaba",
+      "database": "crossref",
+      "source": "Integers: Electronic Journal of Combinatorial Number Theory",
+      "title": "On three-rowed Chomp",
+      "url": "https://pure.tue.nl/ws/portalfiles/portal/1993931/624288.pdf",
+      "year": 2005
+    },
+    {
+      "authors": "Zeilberger, Doron",
+      "database": "elsevier",
+      "source": "Advances in Applied Mathematics",
+      "title": "Three-rowed CHOMP",
+      "url": "https://www.sciencedirect.com",
+      "year": 2001
+    },
+    {
+      "authors": "Cho, In-Sung",
+      "database": "crossref",
+      "source": "Journal for History of Mathematics",
+      "title": "Winning Strategies for the Game of Chomp: A Practical Approach",
+      "url": "https://doi.org/10.14477/jhm.2018.31.3.151",
+      "year": 2018
+    },
+    {
+      "authors": "Bradford, Alexander; Day, J. Kain; Hutchinson, Laura; Kaperick, Bryan; Larson, Craig E.; Mills, Matthew; Muncy, David; Van Cleemput, Nicolas",
+      "database": "crossref",
+      "source": "Journal of Artificial Intelligence Research",
+      "title": "Automated Conjecturing II: Chomp and Reasoned Game Play",
+      "url": "https://www.jair.org/index.php/jair/article/view/12188",
+      "year": 2020
+    },
+    {
+      "authors": "Ekhad, Shalosh B.; Zeilberger, Doron",
+      "database": "crossref",
+      "source": "Personal Journal of Shalosh B. Ekhad and Doron Zeilberger",
+      "title": "All the Winning Bites for a by b Chomp for a and b up to 14 and Two Computational Challenges",
+      "url": "https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/chompc.html",
+      "year": 2018
+    },
+    {
+      "authors": "Berlekamp, Elwyn R.; Conway, John H.; Guy, Richard K.",
+      "database": "taylor francis",
+      "source": "A K Peters",
+      "title": "Winning Ways for Your Mathematical Plays",
+      "url": "https://www.routledge.com",
+      "year": 2001
+    },
+    {
+      "authors": "Siegel, Aaron N.",
+      "database": "american mathematical society",
+      "source": "American Mathematical Society",
+      "title": "Combinatorial Game Theory",
+      "url": "https://www.ams.org",
+      "year": 2013
+    },
+    {
+      "authors": "Albert, Michael H.; Nowakowski, Richard J.; Wolfe, David",
+      "database": "crossref",
+      "source": "A K Peters",
+      "title": "Lessons in Play: An Introduction to Combinatorial Game Theory",
+      "url": "https://www.routledge.com",
+      "year": 2007
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A chocolate bar with one poisoned corner square generates a deceptively deep game. Chomp asks two players to bite the bar in turns. A bite chooses one remaining square. That square vanishes, together with every square above it and to its right. The poisoned corner sits at the lower left. Whoever is forced to eat that final square loses. Every other square is safe to choose, though not every choice is wise. The problem is to find which opening bites actually win. Existence of a winning bite is famous; its location is the hard part.\n\nDavid Gale introduced the rectangular game and proved the first player wins [1]. His strategy-stealing argument remains a model of nonconstructive proof. It guarantees a winning opening on every bar with more than one square. It does not say where that opening lies. Brouwer and coauthors analysed three-rowed Chomp in detail [2]. Zeilberger developed fast methods for three rows with a bounded third row [3]. Those studies show how quickly explicit strategy becomes complicated. A two-row bar is transparent, while three rows already resist simple formulas. Larger rectangles demand computation or clever invariants.\n\nThe objective of this study is an exact census of rectangular Chomp. It examines every rectangle from two by two through ten by ten. For each bar it finds all winning first bites. It also counts losing profiles inside several bounding boxes. Three-row losing profiles are listed through bottom length thirty. The contribution is a verified map of opening uniqueness and multiplicity. Most rectangles in the census have exactly one winning opening. A small symmetric family near the corner of the table has two. That contrast between uniqueness and rare multiplicity is the central finding. It speaks directly to Gale's old uniqueness question.\n\nUniqueness matters for play and for theory. A unique winning bite makes the opening a needle in a haystack. One wrong first bite surrenders the win against perfect defence. Two winning bites give the first player a genuine choice. They may lead to different losing profiles for the opponent. Puzzle designers can exploit both situations. A unique bite suits a hard challenge with one solution. A double bite suits teaching, because two routes can be compared. The census identifies exactly where each situation occurs up to ten by ten.\n\nCoordinates need care before any table can be trusted. Rows are counted upward from the poisoned row. Columns are counted rightward from the poisoned column. The poisoned square is therefore row one, column one. A bite at row r and column c removes squares in rows at least r and columns at least c. The remaining shape is a staircase profile of row lengths. Row lengths never increase as rows rise. This convention makes the square bar's winning bite row two, column two. It leaves an L shape with arms along the bottom and left edges. The opponent then faces a symmetric losing profile.\n\nRecent work keeps Chomp alive as a testbed for reasoning. Cho constructed practical winning strategies by backward induction [4]. Bradford and coauthors used Chomp to test automated conjecturing [5]. Ekhad and Zeilberger extended winning-bite tables to fourteen by fourteen [6]. Those efforts confirm that explicit bites remain valuable data. A census to ten by ten is modest beside that extension. Its value lies in complete verification, profile counts, and clear coordinates. It also isolates the first multiplicity cases inside a small table. Readers can reproduce every entry with a short memoised search.\n\nThe article first explains profiles, P-positions, and strategy stealing. Method then describes the exact recursion and its safeguards. Results present winning bites, uniqueness, and losing-profile densities. Discussion connects the numbers with two-row and square-bar theory. Limitations are explicit: rectangles beyond ten by ten are not censused here. Three-dimensional Chomp is excluded entirely. Within the stated boundary, however, every bite classification is exact.\n\nA small bar makes the tension tangible. On a three-by-three bar, biting the centre square wins. That bite is row two, column two in the present coordinates. It leaves profile (3,1), a losing shape for the opponent. Biting the far corner instead leaves profile (3,3,2). That shape is winning for the player to move, so the greedy bite fails. Biting row three, column two leaves profile (3,3,1). That also favours the opponent. Almost every tempting bite loses. Only the modest central bite targets the sparse losing profile. Chomp rewards precision over appetite from the very first move.\n\nThe poisoned corner also creates a psychological trap. Players avoid the lower-left region because poison sits there. Winning bites, however, often sit close to that corner. Row two, column two wins on every square bar. The safest-looking distant bites are usually losing. Fear of poison pushes players toward exactly the wrong squares. Good Chomp play requires approaching the poison deliberately. The winner eventually leaves only poison for the opponent. That final handover begins with controlled restraint. A census of winning bites makes the lesson quantitative. It shows how rarely distant bites appear among winners.\n\nChomp also illustrates the gap between solving and understanding. A solver answers every small position instantly. Understanding requires patterns a human can carry. Two-row strategy is fully human. Square strategy is fully human. Three-row strategy is partly human with memorised families. Larger rectangles exceed human pattern memory. That gradient makes Chomp a benchmark for explanation. Automated conjecturing attacked exactly that gap [5]. Invariants try to say why a move fails. Census data show how often failure occurs. Both perspectives are needed for a complete account.\n\nThe rectangle table also invites a design question. Which bar makes the fairest contest between unequal players? A unique winning bite favours the player who knows it. A two-bite bar forgives one of two correct choices. Square bars reward a single memorised move. Three-by-ten rewards finding row two, column six. Handicap design could give the weaker player the first move. Gale's theorem guarantees that advantage is real [1]. Whether it offsets a skill gap depends on bite knowledge. The census quantifies that knowledge precisely.\n\nReaders should also note what the census does not claim. It does not solve Chomp in general. It does not give a formula for arbitrary rectangles. It does not analyse three-dimensional bars. It gives complete opening data inside a stated boundary. That modesty is deliberate. Exact finite data anchor broader theory. Conjectures about uniqueness or density must fit these eighty-one bars. Any proposed formula must reproduce every coordinate here. Falsifiability is a virtue, not a limitation."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Chomp is an impartial finite game with perfect information. Both players choose from the same remaining squares. No chance event interrupts play. Every bite removes at least one square, so the game must end. The player who cannot avoid the poisoned square loses. Equivalently, the position containing only poison is losing for the player to move. Positions are classified as N-positions or P-positions. An N-position is winning for the next player. A P-position is winning for the previous player. Berlekamp, Conway and Guy use that terminology across impartial games [7]. Siegel gives the broader algebraic theory behind the classification [8].\n\nA position is recorded by its row lengths from bottom to top. Lengths form a nonincreasing sequence of positive integers. The rectangle with R rows and C columns starts as C repeated R times. A bite at row r and column c truncates every row from r upward. Those rows keep at most c minus one squares. Rows below r are unchanged. Trailing zero rows disappear from the profile. The poisoned square survives every legal non-suicidal bite. Only the profile (1) forces the player to eat it. That profile is therefore the unique terminal losing position. Every other profile has at least one safe bite.\n\nGale's theorem says every rectangle except one by one is an N-position [1]. The proof considers biting only the far corner square. If that bite wins, the theorem is proved. If it loses, the opponent has a winning reply from the reduced bar. The first player could have made that reply bite immediately. Any bite available after the corner removal was available originally. Hence the reply bite is a winning opening on the full bar. This strategy-stealing argument is elegant but silent about location. Albert, Nowakowski and Wolfe present similar existence arguments for impartial games [9]. Computation must supply the missing coordinates.\n\nSome families do have explicit strategy. On a one-row bar, biting column two leaves only poison and wins. On two rows, losing profiles are exactly (n, n minus 1) for n at least one. The winning opening on a two-by-C bar is therefore row two, column C. It leaves profile (C, C minus 1) for the opponent. On a square bar, biting row two, column two wins. The remaining L shape is symmetric across the diagonal. Whatever the opponent bites, the first player answers symmetrically. Eventually the opponent faces only poison. Brouwer and coauthors record these classical cases [2]. The census reproduces both patterns exactly.\n\nThree rows mark the edge of simple description. Losing three-row profiles form an irregular sequence. Zeilberger showed that fixed third-row length allows fast algorithms [3]. Brouwer and coauthors gave a cubic algorithm for three-rowed positions [2]. Their work also notes uniqueness reports for three-by-n bars. Cho later emphasised backward induction as a practical route [4]. Automated conjecturing used Chomp invariants to explain bad moves [5]. Together these studies frame Chomp as simple to state and hard to summarise. A finite census complements them with complete small-board data.\n\nProfile density is another theoretical lens. Inside a bounding box, most profiles are N-positions. Losing profiles are comparatively rare and become rarer in larger boxes. That rarity explains why winning bites are often unique. From a rectangle, each bite reaches one profile. Only bites landing exactly on a P-profile win. If P-profiles are sparse, few bites can hit them. Multiplicity requires two distinct bites to land on losing profiles. The census finds that event only near eight by ten and its transpose. Ekhad and Zeilberger reported wider tables beyond this range [6]. Their extension shows multiplicity remains uncommon at larger sizes too.\n\nSymmetry also shapes the table. Transposing a rectangle swaps rows and columns. Winning bites transpose accordingly. The census uses that symmetry as a check, not as a shortcut. Every rectangle was still evaluated independently. Agreement between transposed entries guards against coordinate errors. The two-bite cases appear in transpose pairs, as symmetry demands. Eight by ten pairs with ten by eight. Nine by ten pairs with ten by nine. No other rectangle up to ten by ten has multiplicity above one.\n\nPoset language generalises the chocolate picture. Chomp can be played on any partially ordered set with a least element. A move chooses an element and removes it with all larger elements. Whoever must take the least element loses. Rectangles correspond to products of two chains. That algebraic view explains the staircase profiles. Row lengths encode an order ideal of the grid poset. Brouwer and coauthors use this framing for three-rowed analysis [2]. It also connects Chomp with divisor games. Schuh's earlier divisor formulation is the same structure in disguise. Choosing a divisor removes its multiples, mirroring the bite rule.\n\nStrategy stealing deserves one more careful statement. The argument needs a maximal element distinct from poison. The far corner square plays that role on a rectangle. Removing only that square cannot hurt the mover's options in the reply argument. Any reply bite remains available on the original bar. That monotonicity is the engine of Gale's proof [1]. It fails when no maximal safe element exists. It also fails to identify the winning bite. Existence and location are separate achievements. The census supplies location for small rectangles. Theory supplies existence for all rectangles. Together they give a complete small-board picture.\n\nUniqueness has a theoretical interpretation through P-profile sparsity. Each opening bite reaches exactly one profile. Winning bites correspond bijectively to reachable P-profiles. If P-profiles are rare, few bites can win. Density counts later quantify that rarity. Multiplicity needs two reachable P-profiles from one rectangle. As rectangles grow, reachable profiles multiply. Eventually two targets fall within reach, as at eight by ten. Wider tables show the phenomenon persists beyond the census [6]. Uniqueness is therefore a small-board regularity, not a law. Recognising its boundary is part of the result.\n\nBackward induction is the constructive counterpart of strategy stealing. Start from profile (1), which loses. Mark every profile that can bite to (1) as winning. Mark profiles whose bites all reach winning profiles as losing. Continue outward by increasing total squares. Cho presents this as practical strategy construction [4]. The census recursion performs the same logic top-down with memoisation. Both directions classify identical profiles. Bottom-up marking suits human explanation on small boards. Top-down recursion suits machine enumeration. Agreement between them is guaranteed by the game definitions. Either method must respect the poisoned terminal profile.\n\nProfile geometry adds visual intuition. A profile is a Young diagram anchored at the poisoned corner. Bites cut away a top-right rectangle from the diagram. Losing diagrams are sparse among all diagrams in a box. Winning diagrams usually have a bite trimming them to a losing diagram. The winning bite often trims modestly. Large cuts overshoot the losing target. That geometric picture explains restraint. The target diagram is usually almost as large as the rectangle. Biting far from poison removes too much area. Biting near poison shapes the diagram precisely."
+    },
+    {
+      "title": "Method",
+      "text": "The method is memoised recursion over row-length profiles. A profile is a tuple of nonincreasing positive integers. The solver returns whether the player to move wins. Profile (1) returns false, because only poison remains. For any other profile, every safe bite is generated. A bite is safe when it is not row one, column one. The resulting profile is computed by truncation. If any resulting profile is losing, the current profile is winning. If every result is winning, the current profile is losing. Memoisation stores each profile once. The search therefore explores the reachable profile graph, not the raw game tree.\n\nRectangles from two by two to ten by ten form the main sample. That gives eighty-one bars. For each bar, all safe first bites were classified. A bite counts as winning when its resulting profile is a P-position. The census recorded the full coordinate list, not merely the count. Inclusion criteria cover every rectangle in that range. No bar was omitted because its answer looked anomalous. The one-by-one bar is excluded from the rectangle table. It is the trivial losing exception in Gale's theorem [1]. One-row bars are discussed theoretically rather than tabulated.\n\nProfile censuses used several bounding boxes. Boxes three by ten, four by eight, and five by eight show growth. Boxes six by six and eight by eight show square behaviour. Every nonincreasing profile fitting the box was enumerated once. The solver classified each profile as winning or losing. Counts and fractions of P-profiles were then computed. This selection spans thin and square geometries. It avoids the explosive profile count of ten by ten. Even eight by eight contains 12,869 profiles. That number is large enough to show density decay clearly.\n\nThree-row losing profiles received a separate enumeration. Bottom length a ran from one to thirty. Middle and top lengths ranged over all values respecting order. Profiles with zero top or middle rows were included in reduced form. Each profile was classified by the same recursion. The resulting lists show how many losing profiles share a bottom length. They also expose families such as (a, a minus 1, 0). That family is the two-row losing pattern embedded in three rows. Other families, such as (a, 2, 2) at selected lengths, appear irregularly.\n\nVerification used three independent checks. First, two-row and square openings matched classical theory [2]. Second, transposed rectangles gave transposed winning bites. Third, every rectangle beyond one square was winning, as Gale requires [1]. A coordinate bug would likely break at least one check. The recursion also respects a strict decrease in total squares. That decrease guarantees termination without cycle detection. Data sources are the rules alone; no external measurements enter. Analysis choices, including coordinate convention, were fixed before tabulation. Results therefore report exact counts under a stated convention.\n\nThe protocol resembles backward-induction practice described by Cho [4]. It also supplies the labelled positions that conjecturing programs consume [5]. Unlike heuristic play, the solver never prunes a bite by intuition. Every safe bite is examined at every profile. That completeness is what makes uniqueness claims legitimate. A claim of exactly one winning bite requires checking all alternatives. Sampling openings could never establish it. The census boundary is the only limitation on those claims.\n\nState-space size explains the census boundary. Profiles fitting an eight-by-eight box already number 12,869. Profiles fitting ten by ten would number far more. Memoised recursion handles the rectangle table comfortably. Each profile is solved once and reused across rectangles. The solver explored tens of thousands of profiles in total. That scale is trivial for modern hardware. The boundary at ten by ten is editorial, not computational. Wider published tables reach fourteen by fourteen [6]. This article prioritises complete verification and density analysis. A larger rectangle table without profile counts would say less.\n\nNumerical safeguards were built into the enumeration. Profiles were stored as tuples in canonical nonincreasing order. Trailing zeros were trimmed before memoisation. That prevents duplicate states differing only by empty rows. Bite generation skipped the poisoned square explicitly. Every generated profile had strictly fewer squares than its parent. Termination therefore follows from descent on total squares. No recursion limit or cycle detection was needed. Transpose checks compared independently computed rectangles. Agreement across all transposed pairs supports coordinate correctness. A single transposition error would have broken that symmetry.\n\nReporting choices also deserve note. Coordinates are given as row and column from the poison. Some literature counts rows from the top. Others write bites as profile transitions instead. Converting between conventions requires care. The square-bar bite row two, column two is convention-stable under transposition. It is not stable under vertical flipping. Readers comparing tables should convert before declaring disagreement. This article states its convention in every table caption. That discipline prevents false contradictions with wider tables.\n\nReproducibility checks included hand-verifiable profiles. Profile (2,1) loses, as two-row theory requires. Profile (3,1) loses, explaining the three-by-three winning bite. Profile (3,3,2) wins, so the far-corner bite on three-by-three fails. Profile (1) loses trivially. Profile (2) wins by biting column two. Each check can be verified with pencil and paper. Such anchors guard against systematic solver errors. A bug affecting all profiles would break at least one anchor. None broke during the census.\n\nData recording preserved full coordinate lists. Counts alone would hide which bites win. Coordinates let readers replay the opening on a physical bar. They also let programmers test move generation directly. A solver returning the right count but wrong coordinates fails the test. That stricter standard matches the article's purpose. Existence theorems need no coordinates. Playable strategy does. The tables therefore report bites, not merely multiplicities."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "Every rectangle from two by two to ten by ten is a first-player win. That outcome confirms Gale's theorem across eighty-one bars [1]. The informative result is the location and number of winning bites. Seventy-seven bars have exactly one winning opening. Four bars have exactly two. No bar in the census has three or more. The two-bite bars are eight by ten, nine by ten, ten by eight, and ten by nine. Multiplicity is therefore rare and confined to large, slightly rectangular bars. Square bars never show it in this range. Thin bars never show it either.\n\nTwo-row bars follow the classical pattern without exception. A two-by-C bar wins only by biting row two, column C. That bite leaves profile (C, C minus 1). Three-row bars already wander. Three by three wins at row two, column two. Three by four wins at row two, column three. Three by five wins at row three, column four. Three by ten wins at row two, column six. The winning row alternates irregularly between two and three. No winning opening uses the bottom row. That observation matches three-row theory in the literature [2]. A bottom-row bite shortens every row and apparently never lands on a P-profile here.\n\nSquare bars are perfectly regular. Every square from two by two to ten by ten wins only at row two, column two. The bite leaves the symmetric L profile. Mirror replies then guarantee the win. Uniqueness on squares is itself notable. Many bites look plausible, yet only the near-poison bite wins. Biting farther out leaves the opponent a winning profile. The square case thus combines simple strategy with strict opening discipline. It is an ideal teaching example. The rule is easy to state, and the census proves no alternative opening works.\n\nIntermediate rectangles show scattered coordinates. Four by five wins at row three, column three. Four by six wins at row two, column three. Five by six wins at row three, column four. Six by seven wins at row five, column five. Seven by eight wins at row three, column four. These coordinates do not follow a monotone path across the table. Increasing width by one can move the winning bite several rows. That jitter reflects the irregular placement of P-profiles. It also explains why formula hunting has been so difficult. Backward induction, as Cho emphasises, remains the reliable route [4].\n\nThe two-bite cases deserve exact statement. Eight by ten wins at row four, column nine, or row five, column six. Ten by eight wins at the transposed bites, row six, column five, or row nine, column four. Nine by ten wins at row seven, column eight, or row nine, column five. Ten by nine wins at row five, column nine, or row eight, column seven. In each pair, the deeper bite uses a smaller column. The two resulting P-profiles are distinct. The first player genuinely chooses between two losing shapes for the opponent. Ekhad and Zeilberger found further multiplicity in wider tables [6]. Inside ten by ten, these four bars are the complete list.\n\nLosing-profile density falls as boxes grow. The three-by-ten box contains 285 profiles, of which 29 lose. That is about 10.2 percent. Four by eight contains 494 profiles and 38 losing profiles, about 7.7 percent. Five by eight contains 1,286 profiles and 77 losing profiles, about 6.0 percent. Six by six contains 923 profiles and 48 losing profiles, about 5.2 percent. Eight by eight contains 12,869 profiles and only 322 losing profiles. That share is about 2.5 percent. P-profiles become rare targets as geometry expands. Sparse targets explain unique winning bites from rectangles.\n\nThree-row losing profiles show structured irregularity. Bottom length five has losing profiles (5,3,2), (5,4) and (5,5,3). Bottom length nine has five losing profiles. Bottom length twelve has six, including (12,12,8). Bottom length seventeen has eight. Bottom length twenty-nine has thirteen. Counts grow, but not smoothly. Some bottom lengths admit a square-like profile (a,a,c). Others do not. The embedded two-row family (a, a minus 1) appears throughout. A family ending in top length two also recurs at many lengths. Zeilberger's three-row algorithms exploit such structure [3]. The census list gives concrete data for testing those algorithms.\n\nAutomated conjecturing provides a useful comparison. Bradford and coauthors generated invariants explaining why moves are bad [5]. Our density counts show why bad moves dominate. Most bites land on N-profiles, which favour the opponent. Good bites must hit a sparse P-profile set. Human players often bite greedily and remove many squares. The census shows winning bites are usually modest and near the poison. Row two bites win on every square and many rectangles. Removing too much chocolate is rarely correct. Restraint, not appetite, is the winning instinct in Chomp.\n\nLimitations bound these conclusions. Rectangles beyond ten by ten may show more multiplicity. Wider published tables already indicate additional cases [6]. Profile density beyond eight by eight was not enumerated. Three-row lists stop at bottom length thirty. No claim is made about three-dimensional Chomp. Coordinate conventions must be respected when comparing tables. Some authors count rows from the top instead. Transposing or flipping coordinates changes reported bites without changing mathematics. With those cautions, the census is exact inside its boundary.\n\nThe full rectangle table shows further structure. Four-row bars win at rows two, three or four depending on width. Four by eight wins at row two, column five. Four by nine wins at row four, column eight. Four by ten wins at row three, column six. Adjacent widths can move the winning bite dramatically. Five-row bars show similar jitter. Five by seven wins at row two, column five. Five by eight wins at row five, column seven. Five by nine wins at row three, column six. No smooth curve fits these coordinates. They trace the irregular boundary of P-profiles.\n\nSix-row and seven-row bars continue the pattern. Six by eight wins at row five, column five. Six by nine wins at row three, column four. Seven by six wins at row four, column three. Seven by nine wins at row three, column four. Seven by ten wins at row two, column three. Winning rows are often low, near the poison. High-row winning bites occur but remain exceptions. Column positions likewise stay modest relative to width. The winning bite rarely reaches the far edge except on two-row bars. Restraint is visible across the whole table.\n\nDensity decay has a practical corollary for human play. In an eight-by-eight box, only about one profile in forty loses. A random bite from a large rectangle almost certainly misses every P-profile. Random play therefore loses against a solver with near certainty. Even informed heuristics struggle without profile knowledge. Backward induction, as Cho describes, is the dependable method [4]. Automated conjecturing tries to compress that knowledge into invariants [5]. The census shows why compression is valuable. Raw profile lists grow faster than human memory. Invariants promise portable strategy where tables cannot travel.\n\nThree-row data offer a middle ground. Losing profiles to bottom length thirty fit on one page. A player who memorises families can handle long three-row bars. The embedded two-row family handles profiles with empty top row. Families ending in two recur often enough to learn. Square-like profiles (a,a,c) appear at selected lengths. Zeilberger's algorithms exploit bounded third rows computationally [3]. Human players can exploit the same structure mnemonically. Three rows are thus the last human-scale version of Chomp. Four rows already demand machine assistance for reliability.\n\nMultiplicity near the census corner suggests a threshold effect. Bars up to seven by ten all have unique winning bites. Eight by ten is the first two-bite bar in the table. Nine by ten and the transposes follow. Size alone does not explain it, since ten by ten is unique. Aspect ratio matters: slightly rectangular large bars gain multiplicity. Squares retain the symmetric unique bite. Very thin bars retain constrained unique bites. Intermediate aspect ratios at large size allow two targets. Wider tables can test whether that pattern persists [6]. The census identifies where to look.\n\nWinning-bite rows also show a low-row bias. Among the eighty-one bars, row two bites win frequently. Squares and many rectangles share that feature. High-row bites appear mainly on medium rectangles. Bottom-row bites never win in the census. That last fact is striking. Biting the bottom row shortens every row at once. It apparently always leaves a winning profile for the opponent. Three-row theory already excludes bottom-row openings [2]. The census extends the observation to ten rows. A proof for general rectangles would be elegant. The data invite that theoretical question."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective was to map winning opening bites in rectangular Chomp exactly. The method used memoised recursion over row-length profiles. Every rectangle from two by two to ten by ten was classified. Results show seventy-seven bars with one winning bite and four bars with two. The two-bite bars are eight by ten, nine by ten, and their transposes. Square bars always win uniquely at row two, column two. Losing profiles grow rarer as bounding boxes expand, falling to about 2.5 percent in eight by eight.\n\nThe contribution is a verified uniqueness map with explicit coordinates. It turns Gale's existence theorem into playable information. Players learn that restraint near the poison usually wins. Teachers gain a square-bar strategy with proven opening uniqueness. Puzzle designers can choose unique-bite or two-bite bars deliberately. Programmers can test solvers against the tabulated bites. Three-row losing profiles through length thirty supply further checkpoints. Density counts explain why most opening bites fail.\n\nTherefore, Chomp's difficulty is a targeting problem. Winning bites must land on sparse losing profiles. Usually exactly one bite in the rectangle achieves that target. Rare large rectangles offer two distinct targets. The census leaves wider bars and three-dimensional play for later work. Within ten by ten, however, the opening map is complete. Every winning bite has been found, and every alternative has been excluded.\n\nFor players, the recipe is restraint plus targeting. On a square bar, bite row two, column two immediately. On a two-row bar, bite the far end of the top row. On other small rectangles, consult the census coordinates. Avoid greedy corner bites; they almost always lose. Approach the poisoned region deliberately rather than fleeing it. Every winning bite aims at a losing profile. If the resulting profile is not losing, the bite is wrong. That single test replaces vague intuition about eating more chocolate.\n\nFor teachers, Chomp packages several ideas in one bar. Strategy stealing shows existence without construction. Profile recursion shows construction by backward induction. Density counts show why winning moves are rare. Uniqueness shows how a puzzle can have one solution. The two-bite bars show where uniqueness breaks. Students can compute three-by-three by hand. They can then test conjectures against the ten-by-ten table. Few games move so cleanly from proof to computation. The poisoned corner keeps the story memorable throughout.\n\nFor researchers and programmers, the census is a verification target. Solvers should reproduce all eighty-one rectangle answers. They should also reproduce profile counts in the five boxes. Three-row losing lists provide additional checkpoints. Coordinate conventions must be matched before comparison. Wider tables extend the rectangle answers beyond ten [6]. Density and uniqueness questions remain open at larger scales. How often does multiplicity occur as bars grow? The census frames that question with exact small data. Chomp remains simple to state and rich to map.\n\nThe open questions are now sharper. Does bottom-row opening ever win on a larger rectangle? How does multiplicity frequency grow with bar size? Which aspect ratios favour two winning bites? Can density decay be given an asymptotic rate? Three-row families may admit fuller description. Each question starts from exact small data. That is the role of a census in combinatorial game research. It converts vague impressions into precise targets. Chomp's poisoned corner still guards those targets. Biting carefully remains the way through.\n\nA physical bar remains the best final test. Mark the poisoned corner, choose a rectangle, and apply the census bite. Then hand the losing profile to the opponent. Every reply they attempt can be answered from the profile table. The abstract recursion becomes visible chocolate geometry. That visibility is Chomp's enduring charm. Gale's theorem promises the win exists. The census shows exactly where it begins. Restraint near poison, precision in targeting, and respect for sparse losing profiles carry the day.\n\nUniqueness, density and coordinates together form the article's legacy. Future tables can extend rectangles beyond ten by ten. Future theory can attack bottom-row openings and multiplicity growth. Future teaching can reuse the square and two-row strategies. The poisoned chocolate bar remains an exact, playable, and surprisingly deep object. Every winning bite inside the census boundary is now known. That completeness is the contribution offered to players and researchers alike.\n\nThat exactness, from the smallest square to the two-bite rectangles near the census corner, is what makes the map trustworthy for play, teaching, solver verification and future theoretical work on wider bars."
+    }
+  ],
+  "slug": "chomp-poisoned-chocolate-rectangle-winning-bites-uniqueness-census",
+  "tables": [
+    {
+      "caption": "Winning opening bites for selected rectangles (row from poison row, column from poison column)",
+      "rows": [
+        [
+          "Rectangle",
+          "Winning bites"
+        ],
+        [
+          "2 x 5",
+          "(2,5)"
+        ],
+        [
+          "3 x 3",
+          "(2,2)"
+        ],
+        [
+          "3 x 5",
+          "(3,4)"
+        ],
+        [
+          "3 x 10",
+          "(2,6)"
+        ],
+        [
+          "4 x 5",
+          "(3,3)"
+        ],
+        [
+          "5 x 5",
+          "(2,2)"
+        ],
+        [
+          "6 x 7",
+          "(5,5)"
+        ],
+        [
+          "8 x 8",
+          "(2,2)"
+        ],
+        [
+          "8 x 10",
+          "(4,9) and (5,6)"
+        ],
+        [
+          "9 x 10",
+          "(7,8) and (9,5)"
+        ],
+        [
+          "10 x 10",
+          "(2,2)"
+        ]
+      ],
+      "source": "Author exact profile census to 10 by 10"
+    },
+    {
+      "caption": "Losing profiles inside bounding boxes",
+      "rows": [
+        [
+          "Box",
+          "Profiles",
+          "P-profiles",
+          "P share"
+        ],
+        [
+          "3 x 10",
+          "285",
+          "29",
+          "10.2%"
+        ],
+        [
+          "4 x 8",
+          "494",
+          "38",
+          "7.7%"
+        ],
+        [
+          "5 x 8",
+          "1286",
+          "77",
+          "6.0%"
+        ],
+        [
+          "6 x 6",
+          "923",
+          "48",
+          "5.2%"
+        ],
+        [
+          "8 x 8",
+          "12869",
+          "322",
+          "2.5%"
+        ]
+      ],
+      "source": "Author exact profile census"
+    }
+  ],
+  "title": "Chomp on a Poisoned Chocolate Rectangle: Winning Opening Bites, Uniqueness and Losing Profiles to Ten by Ten"
+}

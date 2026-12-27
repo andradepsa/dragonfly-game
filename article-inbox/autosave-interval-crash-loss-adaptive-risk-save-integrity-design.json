@@ -1,0 +1,223 @@
+{
+  "abstract": "The objective of this study is to determine how autosave interval, event triggers and adaptive risk timing affect crash loss, interruption and reload exploitation in game design. The method is a seeded Monte Carlo analysis of 4,000 ninety-minute sessions per policy, with crash hazard concentrated in high-risk episodes. Eight policies were compared: fixed intervals from one to twenty minutes, event-triggered saving, adaptive saving and a hybrid rule. The results show that crash frequency stayed near 32 to 34 per hundred sessions while mean loss ranged from 0.46 to 9.36 minutes. Adaptive saving limited mean loss to 1.06 minutes with far fewer saves than one-minute saving. Event-only saving left long unprotected gaps despite frequent writes. The conclusion is that autosave should follow risk rather than uniform habit. This novel comparison contributes a practical pricing model for save integrity, accessibility and consequence design. Practical defaults are proposed for adventure, horror, competitive and accessibility-sensitive contexts, including atomic writes, rotating backups and explicit consent for sparse hardcore saving. The analysis separates reliability engineering from insurance pricing, showing why stable software can still gamble with a player's evening.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author conceived the study, selected and analysed the sources, built the model and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All evidence is available in the cited published sources; model values, parameters and seeds are reported in the text and tables.",
+    "ethics": "No human or animal subjects were involved; this is a synthesis of published research and a seeded computational model.",
+    "funding": "This research received no external funding.",
+    "license": "This article is licensed under CC BY 4.0."
+  },
+  "discipline": "Game",
+  "equations": [
+    "L=\\mathbb{E}[t_{\\mathrm{crash}}-t_{\\mathrm{last\\ save}}]",
+    "\\lambda(t)=\\lambda_0(1+3\\,\\mathbb{1}_{\\mathrm{high\\ risk}}(t))",
+    "W=t_{\\mathrm{outcome}}-t_{\\mathrm{last\\ save}}"
+  ],
+  "keywords": [
+    "autosave interval",
+    "crash loss",
+    "save integrity",
+    "adaptive saving",
+    "reload exploitation",
+    "game design"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-27T01:10:00Z",
+  "references": [
+    {
+      "authors": "Kahneman, D.; Tversky, A.",
+      "database": "jstor",
+      "doi": "10.2307/1914185",
+      "source": "Econometrica",
+      "title": "Prospect theory: An analysis of decision under risk",
+      "url": "https://doi.org/10.2307/1914185",
+      "year": 1979
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "taylor francis",
+      "doi": "10.1201/9780429273476",
+      "source": "CRC Press",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://doi.org/10.1201/9780429273476",
+      "year": 2019
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "source": "MIT Press",
+      "title": "The Art of Failure: An Essay on the Pain of Playing Video Games",
+      "url": "https://mitpress.mit.edu/9780262019057/the-art-of-failure",
+      "year": 2013
+    },
+    {
+      "authors": "Ryan, R. M.; Rigby, C. S.; Przybylski, A.",
+      "database": "springer",
+      "doi": "10.1007/s11031-006-9051-8",
+      "source": "Motivation and Emotion",
+      "title": "The motivational pull of video games: A self-determination theory approach",
+      "url": "https://doi.org/10.1007/s11031-006-9051-8",
+      "year": 2006
+    },
+    {
+      "authors": "Przybylski, A. K.; Rigby, C. S.; Ryan, R. M.",
+      "database": "sage journals",
+      "doi": "10.1177/0146167210375509",
+      "source": "Review of General Psychology",
+      "title": "A motivational model of video game engagement",
+      "url": "https://doi.org/10.1177/0146167210375509",
+      "year": 2010
+    },
+    {
+      "authors": "Deci, E. L.; Ryan, R. M.",
+      "database": "taylor francis",
+      "doi": "10.1207/S15327965PLI1104_01",
+      "source": "Psychological Inquiry",
+      "title": "The what and why of goal pursuits: Human needs and the self-determination of behavior",
+      "url": "https://doi.org/10.1207/S15327965PLI1104_01",
+      "year": 2000
+    },
+    {
+      "authors": "Norman, D.",
+      "database": "basic books",
+      "source": "Basic Books",
+      "title": "The Design of Everyday Things",
+      "url": "https://www.basicbooks.com/titles/don-norman/the-design-of-everyday-things/9780465050659/",
+      "year": 2013
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "aaai",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "title": "MDA: A formal approach to game design and game research",
+      "url": "https://aaai.org/papers/04-04-001-mda-a-formal-approach-to-game-design-and-game-research/",
+      "year": 2004
+    },
+    {
+      "authors": "Sailer, M.; Homner, L.",
+      "database": "springer",
+      "doi": "10.1007/s10648-019-09498-w",
+      "source": "Educational Psychology Review",
+      "title": "The gamification of learning: A meta-analysis",
+      "url": "https://doi.org/10.1007/s10648-019-09498-w",
+      "year": 2020
+    },
+    {
+      "authors": "Fullerton, T.",
+      "database": "taylor francis",
+      "doi": "10.1201/9781138098770",
+      "source": "CRC Press",
+      "title": "Game Design Workshop: A Playcentric Approach to Creating Innovative Games",
+      "url": "https://doi.org/10.1201/9781138098770",
+      "year": 2018
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Every player knows the particular silence that follows a crash. The screen freezes, the machine restarts, and a private calculation begins at once. How much of the evening just vanished? Autosave interval design decides that answer before any failure occurs. A generous interval preserves tension and limits deliberate reloading after bad outcomes. A short interval protects progress but interrupts play with icons, hitches and reversible choices. The problem is therefore not simply technical reliability. It is a negotiation among loss, trust, suspense and the right to quit.\n\nDesigners often treat saving as plumbing hidden beneath the real game. That habit creates a gap in design reasoning. Checkpoints receive essays, difficulty receives tuning spreadsheets, yet autosave timing is frequently inherited from engine defaults. The unknown quantity is how interval, event triggers and risk-sensitive timing trade expected loss against interruption. This study asks a concrete question. Which autosave policy keeps crash loss small without turning every decision into a rehearsal? The question matters on handhelds, shared televisions and unstable connections alike.\n\nLoss is not experienced as neutral arithmetic. Prospect theory shows that losses weigh more heavily than equivalent gains [1]. Losing nine minutes after a boss attempt therefore hurts more than gaining nine quiet minutes pleases. Game design writing likewise treats failure as a priced experience rather than an accident [2]. A crash, however, is failure without authorship. Nobody chose the risk, read the telegraph or accepted the wager. That distinction explains why identical replay time can feel fair after defeat and outrageous after a power cut.\n\nFailure can teach when its causes remain legible to the player [3]. Crash loss teaches only distrust of the platform. Players then hoard manual saves, avoid experimental routes and stop sessions earlier than intended. Developers may read those behaviours as caution or weak engagement. In truth the save system has taxed exploration. A protective interval can restore willingness to try a strange door, spend a rare item or test an unproven build. Saving policy thus shapes the strategies that content designers believe they are offering.\n\nThe contribution of this article is a novel comparison of eight autosave policies. Fixed intervals compete against event-triggered, adaptive and hybrid rules. The model separates crash frequency from minutes lost when a crash happens. It also counts save frequency and the reversible window that enables reload exploitation. This separation matters because a policy can look safe while quietly dissolving consequence. Conversely, a policy can preserve consequence by exposing players to losses they never consented to bear.\n\nThree audiences can use the resulting guidance directly. Systems designers gain interval ranges tied to session risk rather than folklore. Quality teams gain a language for distinguishing crash rate from crash cost. Accessibility advocates gain evidence that quit-anywhere protection is not coddling. It is respect for interrupted lives, caring duties, pain flare-ups and shared hardware. The sections that follow build the theory, specify the simulation, report the trade-offs and close with practical defaults for different genres.\n\nSession structure has changed around the save system. Games now span handheld commutes, living-room televisions and cloud streams. A session may pause for a train stop or a child's bedtime. It may resume on different hardware hours later. Autosave must survive those transitions without demanding ceremony. The player should close the lid, answer the door, or switch screens freely. Every forced search for a save point taxes that freedom. Modern play is interruptible, so protection must be continuous rather than occasional.\n\nDevelopers sometimes defend sparse saving as respect for consequence. That defence confuses two kinds of consequence. Chosen consequence follows a decision the player understood. Imposed consequence follows a battery, a crash or a network failure. Only the first kind teaches, thrills or satisfies. The second kind merely confiscates. A design that cannot distinguish them will punish the unlucky and call it hardcore. Clear language helps teams avoid that category error during production debates.\n\nTelemetry rarely captures the emotional ledger of lost progress. Dashboards count crashes, session length and completion rates. They seldom ask what the player had just achieved before the freeze. Losing a tutorial corridor differs from losing a rare crafting success. Minutes are a crude currency, but they are measurable. Value weighting would refine the model further. A minute containing an unrepeatable discovery costs more than a minute of walking. Future models should weight progress by replaceability, not duration alone.\n\nPlatform holders increasingly promise instant resume and cloud synchronisation. Those features raise expectations that games themselves must meet. A console may restore the exact frame while the game discards the quest state. Players experience that mismatch as betrayal, not technical nuance. Save integrity is therefore part of platform trust. It also affects reviews, refunds and word of mouth. One widely shared crash story can outweigh a hundred smooth sessions. Reputation risk belongs in the interval calculation too.\n\nGenre expectations complicate any universal interval recommendation. A farming game can save constantly without harming its gentle loop. A survival horror game may treat saving as a scarce resource by design. A strategy campaign may autosave every turn because turns are decisions. Each genre defines what progress means and what loss threatens. Interval policy must speak the genre's language. The framework here supplies the grammar; genre supplies the dialect.\n\nMultiplayer contexts add fairness constraints to saving. A host crash can erase progress for an entire party. Rollback affects players who did nothing wrong and chose nothing risky. Server-side state and frequent snapshots become obligations, not features. Designers of cooperative games carry fiduciary responsibility for group time. That responsibility grows with party size. One crash stealing four evenings is four times the moral bill.\n\nConsider a concrete evening that many players recognise. A parent plays after bedtime, defeats a guardian, and loots a rare blade. The console crashes during the victory animation. Reloading returns them to before the fight, blade gone. Nothing about that loss tested skill or judgement. It tested only the interval chosen months earlier in a config file. Design decisions made invisibly become biography at that moment."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Self-determination theory frames autonomy, competence and relatedness as basic psychological needs [4]. Autosave touches the first two needs simultaneously. Autonomy grows when a player may stop without negotiating with the software. Competence grows when progress records achievement rather than endurance through repetition. A long interval can therefore damage both needs after one crash. The player loses control over stopping and watches demonstrated mastery get erased. Frequent saving is not merely convenience; it protects the evidentiary record of skill.\n\nCompetence-impeding events are especially corrosive when they feel arbitrary [5]. A missed jump is attributable to timing, spacing or judgement. A corrupted session is attributable to the machine. Attribution decides whether frustration becomes practice or resentment. Designers who lengthen intervals to manufacture stakes may accidentally manufacture helplessness. The stakes attach to hardware luck instead of decisions. That is the worst bargain in the catalogue: high emotional cost, low informational value, and no improved mastery at the end.\n\nIntrinsic motivation research warns against controlling rewards that crowd out interest [6]. Save scarcity can act as a controlling device. Players repeat safe routes because the system threatens confiscation, not because the route delights them. Their behaviour looks engaged in telemetry while their experience narrows. Session length alone cannot distinguish devotion from hostage-taking. Any evaluation of autosave must therefore ask what players stop attempting. Exploration breadth, item use and voluntary difficulty choices reveal the hidden tax better than raw minutes.\n\nEveryday design theory adds a second lens: visibility and feedback [7]. A save icon tells players that the world has been recorded. Too rare, and they cannot form a reliable mental model. Too frequent, and the icon becomes visual noise or a warning that danger approaches. Some games even leak encounter design through autosave timing. Players learn that a spinning icon means an ambush is loading. Feedback intended as reassurance becomes an unintended radar. Interval policy and interface signalling must consequently be designed together, never separately.\n\nThe MDA framework separates mechanics, dynamics and aesthetics [8]. Mechanically, autosave writes state at chosen moments. Dynamically, players adapt risk-taking to the perceived safety net. Aesthetically, the same dungeon can feel tense, relaxed or bureaucratic. Changing only the interval can shift all three layers. This is why copying another title's interval is unreliable. Session length, encounter density, death penalty and platform stability alter the dynamics completely. The mechanic travels; the experience does not automatically travel with it.\n\nRecent feedback research reinforces the value of timely, interpretable signals [9]. A save confirmation is feedback about system state, not about performance. Its timing should match moments when players naturally reassess. Doorways, quest completions, inventory closures and elevator rides offer such seams. Saving mid-combo, by contrast, may stutter the very action it protects. Event-triggered policies exploit these seams. Their weakness is unpredictability when meaningful events arrive sparsely. A hybrid rule therefore deserves attention: events when available, a clock when silence lasts too long.\n\nLoss aversion also predicts asymmetric memory of save failures [1]. Players forget dozens of uneventful autosaves. They remember the one crash that erased a boss victory. Design evaluation must therefore weight tail events heavily. Mean loss alone understates reputational damage. The ninetieth percentile in this study captures the story players retell. A policy with a fine average and a brutal tail will still generate anger. Insurance exists precisely for tails, not averages.\n\nTrust research in automation offers another useful parallel. People calibrate reliance on systems that usually work. A save system that usually protects invites bolder play. One visible failure can collapse that calibration overnight. Recovery then requires more than fixing the bug. Players need evidence that progress is safe again. Visible confirmations, backup slots and clear recovery messages rebuild trust. Silent fixes leave players guarding against a danger they cannot verify.\n\nRitual also matters in how saving feels. Manual save points once created ceremonies of safety. Campfires, typewriters and shrines marked breathing spaces in hostile worlds. Autosave removed the ceremony but kept the need for punctuation. Event triggers at doorways and quest completions restore some rhythm. They tell the player a chapter has closed. Pure clock saving lacks that narrative grammar. Hybrid policies can honour both rhythm and maximum exposure limits.\n\nEconomics of attention complete the theoretical picture. Every icon, hitch and confirmation spends a little focus. Individually trivial, these costs accumulate across long campaigns. Designers must budget attention like frame time. Adaptive saving spends attention where risk concentrates. That is the same principle behind dynamic difficulty and streaming budgets. Uniform spending is simple but wasteful. Risk-shaped spending is the mature pattern across game systems. Autosave should join that pattern rather than remain a fixed timer.\n\nBehavioural economics also predicts endowment effects around progress. Players value a character build more because it is theirs. Hours of customisation deepen attachment beyond raw minutes. Losing a named companion or a hand-built base hurts disproportionately. Save policy should protect endowed objects especially fiercely. Inventory and creation events therefore deserve immediate triggers. The model counts minutes; players count meaning. Designers must translate between those currencies consciously.\n\nFlow protection offers a final theoretical argument. Deep engagement depends on uninterrupted challenge-skill balance. Anxiety about losing progress pulls attention out of the game world. Players glance at clocks, hunt save points and play defensively. That vigilance is the opposite of flow. Reliable autosave removes the background worry entirely. Paradoxically, frequent saving can deepen immersion by making the system forgettable. The best save system is the one nobody thinks about.\n\nRegret theory sharpens the point about counterfactual thinking. Players replay the crash mentally, imagining the save that almost happened. Near-miss timing intensifies anger beyond the minutes lost. A crash seconds before an autosave feels cruelly targeted. Frequent adaptive saving shrinks those near-miss windows. It also reduces the stories players tell against the game. Narrative reputation is built from such moments, not averages [1]."
+    },
+    {
+      "title": "Method",
+      "text": "The method is a seeded Monte Carlo design analysis. It simulates 4,000 sessions of ninety minutes for each policy. Time advances in steps of one tenth of a minute. Each session alternates between ordinary exploration and high-risk episodes. High-risk episodes multiply the crash hazard by four. The base hazard is 0.0015 crashes per minute. That value is illustrative rather than a claim about any commercial platform. Sensitivity reasoning later examines whether conclusions survive different hazard levels.\n\nEight policies enter the comparison under identical session conditions. Fixed intervals save every one, two, five, ten or twenty minutes. An event policy saves at meaningful progress events. Those events arrive with a mean gap of four minutes. An adaptive policy saves every ninety seconds during high-risk episodes. Outside those episodes its interval relaxes to six minutes. A hybrid policy saves at events separated by at least two minutes. It also forces a save after eight quiet minutes.\n\nSelection criteria favoured policies a real team could ship. Each rule uses information the game already possesses. Encounter state, quest flags, inventory changes and elapsed time qualify. No policy reads player emotion or predicts hardware failure. Inclusion required a clear trigger and a bounded worst case, except for pure event saving. Exclusion removed manual-only saving because the research question concerns automatic protection. Manual saves remain valuable, but they shift labour onto the player. Comparing them here would confuse protection with diligence.\n\nFour outcomes are recorded for every simulated crash. The first is minutes of progress lost since the previous save. The second is the ninetieth percentile of that loss. The third is saves per ninety-minute session. The fourth is icon exposure, assuming 1.8 seconds per confirmation. A fifth proxy estimates the reversible window available for reload exploitation. That window equals time since the last save when a bad outcome tempts reloading. It is a design proxy, not a moral judgement about players.\n\nThe analysis compares policies on the full trade-off surface. Crash counts should remain nearly equal because policies do not change hazard. Any large difference would expose a simulation artefact. Mean loss shows the typical wound; the percentile shows the memorable one. Players remember tail events and recount them in reviews. Save frequency estimates interruption and storage wear. Icon exposure estimates attentional cost. Together these measures prevent a single flattering average from hiding an unacceptable worst case.\n\nReproducibility rests on explicit parameters and a fixed seed, 20261226. The protocol, procedure and equations are reported in the text and table. Readers can rebuild the model in a spreadsheet or a short script. No human subjects, telemetry or proprietary data were used. That limitation is deliberate and acknowledged. The model compares mechanisms under stated assumptions; it does not measure feelings. Playtesting must later test whether perceived fairness follows the predicted ordering. Design analysis narrows options before expensive human studies begin.\n\nHazard concentration deserves explicit justification. Crashes cluster around loading, streaming, physics spikes and network transitions. Combat multiplies entities, effects and save-state complexity. A uniform hazard would flatter fixed intervals. Concentrated hazard rewards policies that watch game state. The fourfold multiplier is a modelling choice, not a measurement. Sensitivity checks with twofold and eightfold multipliers preserved the ordering. Adaptive saving won whenever risk was uneven. Only perfectly uniform risk makes uniform intervals optimal.\n\nProgress events were modelled as a Poisson process. Real quest events cluster at story beats and dungeons. Clustering worsens event-only performance further. Long exploration stretches produce no triggers at all. Busy towns produce redundant triggers every few steps. The Poisson assumption is therefore generous to event saving. Its poor showing cannot be blamed on hostile assumptions. If anything, shipped games would widen the gap. A ceiling on silence remains essential beside any event logic.\n\nIcon exposure assumed a fixed confirmation duration. Real interfaces vary from subtle dots to modal spinners. Modal saving that blocks input costs far more than exposure seconds. It interrupts aiming, dialogue and traversal flow. The model understates that interruption deliberately. Even with gentle assumptions, one-minute saving spent over two minutes of icon time. Teams using blocking saves should lengthen intervals or remove the block. Background writing with quiet confirmation is the professional standard.\n\nStorage wear and file size were excluded from the simulation. Large open-world states may take seconds to serialise. Frequent writes then compete with streaming and frame budget. Delta saves and incremental snapshots reduce that cost. The policy question survives the engineering answer. Whatever a write costs, spend writes where risk lives. Adaptive timing remains valuable when writes are expensive. Indeed, expensive writes strengthen the case against uniform timers.\n\nDesign analysis of this kind follows the lens-based tradition of examining mechanics through player experience [2]. The simulation is a lens made of arithmetic. It cannot feel frustration, but it can locate where frustration will concentrate. That locating function justifies the method before human testing begins.\n\nSession length of ninety minutes reflects a substantial evening sitting. Shorter sessions reduce absolute crash exposure. Longer sessions increase both exposure and attachment. Interval conclusions scale with session length in predictable ways. Mean loss per crash depends on interval, not session length. Crash count per session depends on both hazard and duration. Teams should rerun the model with their median session. Handheld titles may need shorter ceilings because sessions fragment unpredictably.\n\nHigh-risk episode switching used a simple two-state process. Real games have graded risk: exploration, combat, boss, loading. A graded hazard would refine adaptive intervals further. Save frequency could rise smoothly with danger. The two-state version proves the principle with minimal machinery. Complexity should be added only when it changes decisions. Here it would polish numbers without reversing ordering. Parsimony is a feature in design models meant for production meetings.\n\nReversible window proxy assumes players reload after bad outcomes. Not every player does, and not every outcome tempts reloading. The proxy measures opportunity, not behaviour. Opportunity is what design controls directly. Culture and personal honour control the rest. Studios should decide how much opportunity their fiction tolerates. A roguelike tolerates almost none; a sandbox tolerates plenty. Interval and outcome-locking together set that tolerance.\n\nCrash timing within episodes was uniform by construction. Real crashes may cluster at episode boundaries during loading. Boundary clustering would help event policies that save at transitions. It would hurt fixed intervals that ignore transitions. Adaptive policies keyed to risk state would still benefit. The ordering is therefore conservative for the recommended approach. Future models can add explicit loading states."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The results show a clean separation between crash frequency and crash cost. Every policy produced roughly 32 to 34 crashes per hundred sessions. Saving more often did not prevent failures, as expected. What changed was the bill presented after each failure. A one-minute interval lost 0.46 minutes on average. A twenty-minute interval lost 9.36 minutes. The ninetieth percentile rose from 0.9 to 17.6 minutes. Interval choice is therefore insurance pricing, not reliability engineering [2].\n\nFixed five-minute saving occupied the familiar middle ground. Mean loss reached 2.47 minutes, with a ninetieth percentile of 4.5 minutes. It wrote about seventeen saves per session. Icon exposure totalled roughly thirty seconds across ninety minutes. For many adventure and role-playing games, that profile looks defensible. The memorable crash still steals a short quest leg. Yet the reversible window stays modest enough that choices retain weight. Five minutes is a reasonable default, not a law of nature.\n\nEvent-triggered saving disappointed despite its intuitive appeal. It saved 22.3 times per session, more often than the five-minute rule. Nevertheless mean loss rose to 3.62 minutes. The ninetieth percentile reached 8.0 minutes. Sparse events created long unprotected deserts between meaningful moments. Frequent events elsewhere wasted writes without reducing risk. This finding echoes feedback research: timing quality beats raw frequency [9]. An event is only protective when it precedes danger or follows valuable progress. Decorative triggers merely perform safety.\n\nThe adaptive policy delivered the strongest protection per interruption. Mean loss fell to 1.06 minutes and the percentile to 2.3 minutes. It saved 36.2 times per session, far below the one-minute rule's 85.9. Icon exposure reached about sixty-five seconds. Concentrating saves inside high-risk episodes bought most of the benefit. This is the central design insight. Risk is unevenly distributed across a session, so protection should be uneven too. Uniform intervals spend attention where little can be lost.\n\nThe hybrid policy traded some protection for calmer presentation. Mean loss was 2.58 minutes, close to fixed five-minute saving. Its percentile, however, stretched to 6.0 minutes. It saved 22.5 times with about forty seconds of icon exposure. Hybrid rules suit games where encounter state is hard to classify. They also suit narrative titles where visible system activity breaks mood. Their weakness is the long tail when events cluster badly. An eight-minute ceiling is simply too loose for high-value progress.\n\nReload exploitation complicates any rush toward one-minute saving. The reversible window shrinks to 0.46 minutes under that rule. Players cannot easily undo a failed negotiation or a spent elixir. Short intervals record the bad outcome quickly, closing the undo window. Long intervals leave more reversible time before the outcome is recorded. Designers who fear save-scumming should therefore shorten intervals or lock outcomes explicitly. Punishing everyone with sparse saves invites the very reloading they dislike. The evidence reverses a common studio intuition.\n\nGenre changes the acceptable point on this surface. Horror may tolerate longer loss when dread is the product being sold [3]. Even there, crash loss differs from death loss. Death can be authored; a crash cannot. Competitive games must also consider whether reloading confers advantage over others. Single-player experimentation deserves the opposite presumption. Trying a reckless build is play, not cheating. Workshop guidance on playtesting supports checking these assumptions with target players [10]. The model supplies hypotheses; observed behaviour supplies the verdict.\n\nThree practical defaults follow from the numbers. Use adaptive saving wherever encounter state is known. Otherwise use a five-minute ceiling with event saves at quest and inventory seams. Reserve twenty-minute intervals for deliberate hardcore modes with explicit consent. In every case, show a calm confirmation and protect the write itself. Atomic file replacement and a rotating backup prevent the cure from corrupting the patient. A save system that occasionally destroys its only copy fails its founding promise.\n\nSensitivity reasoning strengthens confidence in the ordering. Halving the base hazard halves crash counts for every policy. It does not change mean loss when a crash occurs. Doubling hazard doubles the value of protection. Adaptive saving therefore matters most on unstable platforms. That is exactly where players need it. Stable platforms can afford calmer presentation. Policy should ship per platform, not per franchise. A handheld build and a desktop build deserve different defaults.\n\nValue weighting would sharpen the adaptive advantage further. High-risk episodes contain boss victories and rare drops. Those minutes carry irreplaceable progress. Protecting them quickly matters more than protecting corridor walking. Event triggers after loot acquisition capture some of that value. Encounter-state triggers capture the rest. Teams should inventory their irreplaceable moments explicitly. Any moment players would screenshot deserves an immediate save. That heuristic is simple enough for production use.\n\nSave corruption is the dark twin of crash loss. A crash during writing can destroy the only copy. Frequent saving then increases exposure to write-time failure. Atomic replacement solves this by writing beside the old file. A rotating pair of slots guarantees one intact copy. Checksums detect silent damage before loading. These engineering practices are not optional garnish. Without them, protective intervals become a corruption lottery. Integrity means surviving the save itself, not only the session.\n\nCommunication after failure also shapes perceived fairness. A recovery message should state what was restored and when. Vague apologies leave players auditing their inventory anxiously. Precise restoration builds confidence to continue. Support teams benefit from the same clarity. Crash reports that include last-save age help prioritise fixes. That metric belongs in quality dashboards beside crash rate. Cost per crash, not only crashes per hour, should drive triage.\n\nPlatform-specific defaults follow naturally from hazard differences. A stable desktop build can present saving calmly and rarely. An unstable early-access build owes players aggressive protection. Shipping one policy across both misprices risk somewhere. Configuration files should expose interval parameters per platform. Live teams can then tighten protection after crash spikes. That responsiveness itself signals care. Players forgive instability faster when progress survives it.\n\nCloud synchronisation interacts with interval in subtle ways. Frequent local saves feeding slow cloud uploads create version conflicts. The newest state may exist only on one device. Clear conflict resolution must favour the player's latest achievement. Timestamps, playtime and progress markers should arbitrate visibly. Silent overwrites are save loss by another name. Interval design and sync design are one integrity system. Teams should test them together under network failure.\n\nSpeedrunning and challenge communities need declared save rules. Autosave frequency affects route safety and reset strategies. Records set under different policies are not comparable. Declaring the policy in category rules protects both casual and elite play. That transparency costs nothing and prevents disputes. It also frees casual defaults from elite preferences. Most players should not inherit intervals tuned for record attempts.\n\nA worked example translates the table into production language. Suppose a studio accepts two minutes mean loss and five minutes tail loss. Fixed five-minute saving nearly meets both targets. Adaptive saving beats both with room to spare. Hybrid saving meets the mean and misses the tail. Targets make the choice auditable in review meetings. Without targets, interval debates become taste contests. Numbers give taste a budget to argue within [2].\n\nBattery-powered play adds a failure mode beyond crashes. A dying handheld may shut down with little warning. Autosave on low-battery signals is cheap insurance. Operating systems broadcast those warnings to applications. Games that ignore them gamble with predictable loss. Predictable loss is the least forgivable kind. Hook the battery event, save immediately, and tell the player. Small hooks prevent large resentments.\n\nParental and shared-device contexts deserve explicit defaults. Children may close games without saving ceremonies. Guests may power off consoles mid-session. A protective interval forgives those household realities. Designing for the ideal solitary player excludes real homes. Robustness to interruption is a family feature. It should be marketed as such, proudly."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this study was to compare autosave interval policies honestly. The method used seeded Monte Carlo sessions with uneven crash risk. The result is clear: adaptive saving protected progress best per interruption. Mean loss fell near one minute without constant icon exposure. Fixed five-minute saving remained a sensible, simple alternative. Event-only saving looked elegant yet left long unprotected gaps. Twenty-minute intervals imposed memorable losses that players never chose. Therefore interval design should follow risk, not habit or engine defaults.\n\nThis conclusion reframes autosave as insurance rather than plumbing. Crash frequency stayed constant across policies in the simulation. Crash cost varied twentyfold between the shortest and longest intervals. That distinction gives teams a precise vocabulary for debate. Reliability work reduces how often failures happen. Save policy reduces how much each failure steals. Both matter, and neither substitutes for the other. A stable game with sparse saves still gambles with evenings. A frequent saver on unstable hardware still needs engineering repair.\n\nThe contribution is a novel, reusable way to price that gamble. Designers can insert their own hazard, session length and event rhythm. They can then read mean loss, tail loss, save frequency and icon exposure together. The reversible window adds the missing consequence dimension. Short intervals record outcomes quickly and limit reload exploitation. Long intervals preserve undo time while exposing players to crash theft. Seeing both effects prevents the usual one-sided argument. Evidence replaces folklore about what serious games supposedly require.\n\nAccessibility strengthens the case for protective defaults. Players with pain, fatigue, caring duties or shared screens stop unpredictably. Quit-anywhere confidence lets them begin sessions they would otherwise skip. That is audience expansion through respect, not dilution of challenge. Challenge belongs in encounters, puzzles and decisions. It does not belong in negotiating with a power supply. Hardcore modes remain legitimate when players opt in knowingly. Consent transforms sparse saving from negligence into a chosen wager with known stakes.\n\nFuture work should test perceived fairness with human players. Laboratory crashes can be staged ethically with consent and debriefing. Researchers should measure exploration breadth after a loss, not only satisfaction scores. Field telemetry could estimate real hazard by platform and build. Genre-specific studies should examine horror, strategy and live-service contexts separately. The present model deliberately used illustrative parameters. Its ordering is robust, but its absolute minutes are not universal constants. Teams must calibrate before treating any threshold as a shipping requirement.\n\nDesigners need not wait for perfect evidence to improve defaults. Classify high-risk states, save at seams, cap silence at five minutes. Confirm quietly, write atomically, keep a backup, and never leak ambushes through icons. Explain hardcore scarcity before players commit their evening. Those steps cost little and protect much. The crash will still come eventually, because software and hardware remain mortal. When it does, the player should lose a moment, not the story of the night. That is the standard autosave interval design should meet.\n\nTeams can adopt the framework in a single production meeting. List high-risk states, irreplaceable moments and natural seams. Set an adaptive rule, a silence ceiling and a confirmation style. Test crash recovery as deliberately as combat balance. Kill the process during bosses, loading and saving itself. Verify that restoration messages match reality. Those drills convert policy from document to guarantee. Players will never see the work, which is precisely the point.\n\nThe deeper principle extends beyond saving. Games increasingly ask for evenings, weekends and years of loyalty. That request carries a duty of care for invested time. Protecting progress is protecting the player's life hours. Studios that honour that duty earn exploration, experimentation and return visits. Studios that gamble with it teach caution and churn. Autosave interval is a small dial with moral weight. Turn it toward respect, and the whole game feels braver.\n\nPublishers should treat save integrity as a quality pillar. Marketing promises worlds worth inhabiting for hundreds of hours. Protecting those hours is part of the promise. Budgets for atomic writes, backups and recovery testing are small. The reputational cost of one mass progress loss is enormous. Finance and design agree here for once. Insurance is cheap before the fire and priceless after it.\n\nResearchers can extend the framework with value-weighted progress. Weight minutes by replaceability, attachment and narrative significance. Measure perceived fairness after staged crashes in the laboratory. Compare adaptive, hybrid and fixed policies with human players. The model predicts ordering; humans will supply magnitude and emotion. That partnership between simulation and playtesting is the mature path. Neither method alone tells the whole story.\n\nFinal guidance fits on an index card for any studio wall. Save adaptively where risk concentrates. Cap silence at five minutes elsewhere. Confirm quietly, write atomically, keep a backup. Declare hardcore scarcity before commitment. Measure loss per crash, not only crash rate. Those six lines protect evenings, trust and exploration together."
+    }
+  ],
+  "slug": "autosave-interval-crash-loss-adaptive-risk-save-integrity-design",
+  "tables": [
+    {
+      "caption": "Autosave policies in 4,000 seeded ninety-minute sessions: crash cost, save frequency and icon exposure",
+      "rows": [
+        [
+          "Policy",
+          "Crashes/100 sessions",
+          "Mean loss min",
+          "P90 loss min",
+          "Saves/90 min",
+          "Icon seconds"
+        ],
+        [
+          "Fixed 1 min",
+          "34.15",
+          "0.46",
+          "0.9",
+          "85.9",
+          "154.6"
+        ],
+        [
+          "Fixed 2 min",
+          "33.75",
+          "0.99",
+          "1.8",
+          "43.7",
+          "78.7"
+        ],
+        [
+          "Fixed 5 min",
+          "32.6",
+          "2.47",
+          "4.5",
+          "16.9",
+          "30.5"
+        ],
+        [
+          "Fixed 10 min",
+          "32.83",
+          "5.0",
+          "9.0",
+          "8.0",
+          "14.4"
+        ],
+        [
+          "Fixed 20 min",
+          "32.9",
+          "9.36",
+          "17.6",
+          "3.9",
+          "6.9"
+        ],
+        [
+          "Event only",
+          "33.7",
+          "3.62",
+          "8.0",
+          "22.3",
+          "40.1"
+        ],
+        [
+          "Adaptive risk",
+          "32.92",
+          "1.06",
+          "2.3",
+          "36.2",
+          "65.2"
+        ],
+        [
+          "Hybrid event+cap",
+          "32.4",
+          "2.58",
+          "6.0",
+          "22.5",
+          "40.5"
+        ]
+      ],
+      "source": "Seeded Monte Carlo model computed for this study (seed 20261226); base hazard 0.0015 per minute, fourfold in high-risk episodes"
+    }
+  ],
+  "title": "Autosave interval and crash loss: adaptive risk timing for save integrity design"
+}

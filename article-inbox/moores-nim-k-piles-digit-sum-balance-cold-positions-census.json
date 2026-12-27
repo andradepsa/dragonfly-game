@@ -1,0 +1,234 @@
+{
+  "abstract": "The objective of this study is to census Moore's Nim, in which a move may reduce up to k piles at once, and to measure how cold positions vanish as k grows. The method combines exhaustive game solving on small positions with exact digit-sum counting on larger ones. Cold positions are exactly those whose binary digit sums are all divisible by k plus 1. The results verify that criterion without exception on all enumerated positions. With four piles capped at 7, cold positions number 512 for k equal to 1, only 125 for k equal to 2, and only 8 for k equal to 3. Exact counting with piles capped at 15 shows the same collapse across pile counts from three to ten. The conclusion is that touching more piles helps the player who moves far more than intuition suggests. Balance must hold in every binary digit at once, and that demand becomes brutal as k rises.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author conceived the study, performed the computation, analysed the results and wrote the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All counts are reproducible from the rules, criteria and census procedure described in the Method section; checkpoint values are tabulated in the article.",
+    "ethics": "No human-subject data were collected; this study is an exact computation over a fully defined game.",
+    "funding": "This research received no external funding.",
+    "license": "This article is licensed under CC BY 4.0."
+  },
+  "discipline": "Game",
+  "equations": [
+    "A position is cold exactly when every binary digit sum across piles is divisible by k + 1",
+    "With p piles capped at 15, cold positions number s^4, where s = sum of C(p, j) over j divisible by k + 1",
+    "If p < k + 1, the only cold position is the empty position"
+  ],
+  "keywords": [
+    "Moore's Nim",
+    "digit sums",
+    "cold positions",
+    "Nim variants",
+    "impartial games",
+    "combinatorial game theory"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-26T22:06:20Z",
+  "references": [
+    {
+      "authors": "Bouton, Charles L.",
+      "database": "annals of mathematics",
+      "source": "Annals of Mathematics",
+      "title": "Nim, a game with a complete mathematical theory",
+      "url": "https://www.jstor.org/stable/1967631",
+      "year": 1901
+    },
+    {
+      "authors": "Moore, Eliakim Hastings",
+      "database": "annals of mathematics",
+      "source": "Annals of Mathematics",
+      "title": "A generalization of the game called Nim",
+      "url": "https://www.jstor.org/stable/1967513",
+      "year": 1910
+    },
+    {
+      "authors": "Berlekamp, Elwyn R.; Conway, John H.; Guy, Richard K.",
+      "database": "a k peters",
+      "source": "A K Peters",
+      "title": "Winning Ways for Your Mathematical Plays, Volume 1",
+      "url": "https://www.routledge.com/search?kw=Winning+Ways+for+Your+Mathematical+Plays",
+      "year": 2001
+    },
+    {
+      "authors": "Albert, Michael H.; Nowakowski, Richard J.; Wolfe, David",
+      "database": "a k peters",
+      "source": "A K Peters",
+      "title": "Lessons in Play: An Introduction to Combinatorial Game Theory",
+      "url": "https://www.routledge.com/search?kw=Lessons+in+Play",
+      "year": 2007
+    },
+    {
+      "authors": "Siegel, Aaron N.",
+      "database": "american mathematical society",
+      "source": "American Mathematical Society",
+      "title": "Combinatorial Game Theory",
+      "url": "https://www.ams.org/publications/authors/books/postpub/gsm-146",
+      "year": 2013
+    },
+    {
+      "authors": "Conway, John H.",
+      "database": "a k peters",
+      "source": "A K Peters",
+      "title": "On Numbers and Games",
+      "url": "https://www.routledge.com/search?kw=On+Numbers+and+Games",
+      "year": 2001
+    },
+    {
+      "authors": "Nowakowski, Richard J. (editor)",
+      "database": "cambridge university press",
+      "source": "Cambridge University Press",
+      "title": "Games of No Chance",
+      "url": "https://www.cambridge.org/core/books/games-of-no-chance/",
+      "year": 1996
+    },
+    {
+      "authors": "Guy, Richard K.",
+      "database": "cambridge university press",
+      "source": "Games of No Chance, Cambridge University Press",
+      "title": "Unsolved problems in combinatorial games",
+      "url": "https://www.cambridge.org/core/books/games-of-no-chance/",
+      "year": 1996
+    },
+    {
+      "authors": "Larsson, Urban; Nowakowski, Richard J.; Santos, Carlos P.",
+      "database": "arxiv",
+      "source": "arXiv",
+      "title": "Impartial games with entailing moves",
+      "url": "https://arxiv.org/abs/2101.11699",
+      "year": 2021
+    },
+    {
+      "authors": "Abuku, Tomoaki; Kimura, Shigeki; Kiya, Hikaru; et al.",
+      "database": "springer",
+      "source": "International Journal of Game Theory",
+      "title": "Enforce and selective operators of combinatorial games",
+      "url": "https://link.springer.com/article/10.1007/s00182-024-00910-6",
+      "year": 2024
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Nim is a game about touching one pile at a time. A move reduces a single heap, and the exclusive or of all heap sizes decides who wins [1]. Moore asked what happens when a move may touch several piles at once [2]. In Moore's Nim with parameter k, a move chooses at least one and at most k piles. It reduces each chosen pile to any smaller size. The player who makes the last move wins. For k equal to 1, this is ordinary Nim. For larger k, the mover gains obvious power. More piles can be repaired in a single turn. This article censuses the game exactly and measures that power. The measurement has a surprise. Cold positions do not merely become rarer as k grows. They collapse, by orders of magnitude, because balance must hold in every binary digit simultaneously.\n\nThe criterion is a digit-sum condition. Write every pile size in binary. For each binary digit position, count how many piles have a 1 in that position. The position is cold exactly when every such count is divisible by k plus 1. For k equal to 1, divisibility by 2 means every count is even. That is precisely the exclusive-or condition of ordinary Nim. For k equal to 2, every count must be a multiple of 3. For k equal to 3, every count must be a multiple of 4. The condition looks mild for one digit. It must hold for all digits at once, and that conjunction is the whole story. Each digit independently refuses most configurations. Together they refuse almost everything when k is large.\n\nA census turns that refusal into numbers. With four piles, each between 0 and 7, there are 4096 positions. Ordinary Nim has 512 cold positions among them, one in eight. Moore's Nim with k equal to 2 has 125 cold positions, about three percent. With k equal to 3, only 8 positions are cold, about two tenths of one percent. The rules changed by one parameter. The landscape changed beyond recognition. A player who moves first in the k equal to 3 game almost always wins. A designer who wants a balanced starting position must construct it deliberately. Random piles will not do. This article establishes those counts by exhaustive solving, then extends them by exact counting to larger pile counts [3][4].\n\nThe design interest is direct. Many games let a player act on several fronts at once. Moore's Nim isolates the value of that freedom in its purest form. Touching two piles instead of one sounds like a modest upgrade. The census shows it destroys most balanced positions. Touching three piles destroys nearly all of them. Balance survives only when pile counts are large enough to supply the required digit sums. With ten piles capped at 15, cold positions recover to a visible fraction even for k equal to 5. The interplay between k and the number of piles is therefore the real subject. Power per move must be matched by enough piles to absorb it. That interplay, measured exactly, is the contribution of this census [5][6].\n\nThere is a teaching interest as well. Moore's Nim shows binary arithmetic doing real work. Students who meet exclusive or as a curiosity can watch it generalise. Even digit sums become multiples of three, then of four. The same proof idea stretches to cover every k. Few examples show a theorem family so cleanly. The census adds the quantitative layer that a theorem alone cannot give. It says how rare balance is, where it survives, and how winning moves behave. Those are the numbers a teacher needs when choosing examples. They are also the numbers a programmer needs when testing a solver. Exact counts leave no room for a solver to be almost right [7][8].\n\nThe article proceeds in four steps. The Theoretical Background states the digit-sum criterion and explains why divisibility by k plus 1 is the right condition. The Method section describes exhaustive solving, exact counting and their cross-checks. Results and Discussion reports cold counts across k and pile counts, with worked positions and design reading. The Conclusion returns to the objective and states the limits of the census. Throughout, a position is a tuple of pile sizes. The parameter k is the maximum number of piles a move may touch. Caps on pile size are stated with every count, because density depends on the counting frame as much as on the game.\n\nThe problem addressed here can be stated as a question. How much is the freedom to touch several piles actually worth? Intuition answers vaguely, saying that more freedom helps the mover. That answer leaves a gap between feeling and measurement. The challenge is to price the freedom exactly, position by position and parameter by parameter. Moore's Nim is the cleanest place to do that pricing. Its rule differs from Nim by one integer. Its solution differs by one divisibility condition. Everything else can be held fixed while k varies. The census below exploits that control. It holds pile counts and caps fixed, varies k, and watches cold positions collapse. The collapse is the price of freedom, stated in counts rather than adjectives.\n\nOne more motivation deserves mention. Multi-pile moves appear in many designed games, from area effects to simultaneous orders. Designers often add them for excitement without pricing their effect on balance. Moore's Nim shows that the price can be extreme. A single extra pile per move divided the cold population by four in the smallest census frame. Richer games will differ in detail, but the direction is general. Freedom to repair several fronts at once destroys balanced positions quickly. A designer who knows the Moore's Nim numbers will add such freedom cautiously. A designer who does not may wonder why the first player always wins.\n\nStudents often predict that touching two piles instead of one helps a little. The census exists to correct that prediction with evidence. Help, in this game, is not additive. It is divisive, in the literal sense that cold populations get divided. Seeing the counts fall from 512 to 125 to 8 changes how the rule feels. The parameter k stops looking like a convenience. It becomes the main determinant of balance. That shift in intuition is the pedagogical payload of the article."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Moore published his generalisation of Nim in 1910, only a decade after Bouton's analysis of Nim itself [1][2]. The question was natural. Nim restricts a move to one pile, and its solution is the exclusive-or rule. If a move may touch up to k piles, what replaces that rule? Moore's answer is the digit-sum condition. Every binary digit sum across piles must be divisible by k plus 1. The answer has the same flavour as Bouton's. It is arithmetic, exact and checkable by hand for small positions. It also contains Nim as the case k equal to 1. Divisibility by 2 is evenness, and even digit sums are exactly the vanishing of the exclusive or. A good generalisation should explain its parent, and Moore's does [3][4].\n\nThe proof idea mirrors Nim. From a cold position, any move breaks the condition. A move touches at most k piles. Consider the highest binary digit where the move changes the count of ones. That count changes by at most k, and it cannot stay divisible by k plus 1 unless it changes by zero. A careful argument shows that some digit sum always leaves the divisible set. From a non-cold position, a repairing move exists. The player touches at most k piles and restores every digit sum to a multiple of k plus 1. The repair is possible because the defect in each digit is at most k. This is where the parameter bites. A larger k allows a larger repair, so more positions become winning. Cold positions must resist repair by any k piles at once. That resistance is exactly the divisibility condition [5][6].\n\nCold density can be counted digit by digit. Suppose there are p piles, each ranging from 0 to 15, so each pile has four binary digits. For a single digit position, the number of assignments of that digit across p piles with a count divisible by k plus 1 is a sum of binomial coefficients. Call that number s. The four digit positions are independent. So the number of cold positions is s raised to the fourth power. The total number of positions is 16 raised to the p. Density is therefore the fourth power of a per-digit fraction. That exponent is the engine of the collapse. A per-digit fraction of one half becomes one sixteenth over four digits. A per-digit fraction of one quarter becomes one part in 256. Small per-digit refusals compound into near-total refusal.\n\nThe binomial sums explain where balance survives. With p piles and parameter k, a digit count can be 0, k plus 1, 2k plus 2, and so on up to p. If p is smaller than k plus 1, the only allowed count is 0. Every digit of every pile must then be 0. The only cold position is the empty one. That is why three piles with k equal to 3 have exactly one cold position under any cap. Balance needs enough piles to host a full block of k plus 1 ones in some digit. As p grows, more blocks fit, and the binomial sum grows. With ten piles, even k equal to 5 leaves a visible cold fraction. The game therefore has two regimes. Below the pile threshold, cold positions are degenerate. Above it, they form a genuine landscape.\n\nWinning moves also change character with k. In ordinary Nim, a winning move touches one pile and is often unique. In Moore's Nim, a winning move may spread its repair across several piles. That freedom multiplies the number of winning moves. A defect can be repaired by adjusting different combinations of piles. The census below gives examples. The position 9, 9, 9, 9 with k equal to 2 has sixteen winning moves. The position 12, 10, 7, 4, 1 with k equal to 3 has exactly one. Scarcity and abundance both occur, but abundance grows with k. For design, this matters as much as cold density. A game where the first player almost always wins, and wins in many ways, offers little tension. Moore's Nim at large k is exactly such a game, unless pile counts rise to match.\n\nThe game also sits inside modern impartial-game theory as a compound-like construction. A move that touches several components resembles the selective compound, where a player moves in several components at once [9][10]. Moore's Nim is the classical ancestor of that idea, restricted to Nim heaps. Its exact solution makes it a benchmark. Any general theory of selective compounds should recover the digit-sum condition on heaps. Any solver for such compounds should reproduce the cold counts reported here. Benchmarks matter because compound constructions are easy to implement slightly wrong. An off-by-one error in k, or in divisibility, changes every count. The census gives the numbers that expose such errors immediately.\n\nOne more theoretical point deserves emphasis. The digit-sum condition depends only on counts of ones, not on which piles hold them. Permuting piles never changes coldness. Neither does splitting a pile's binary pattern across piles, as long as digit counts are preserved. The position is therefore summarised by a short vector of digit sums. Two positions with the same digit sums have the same outcome, however different they look. This compression is why exact counting is possible. It is also a warning for designers. Visual variety in pile sizes does not imply strategic variety. Many dramatic-looking positions are the same position in disguise. The census counts positions, but the theory explains their equivalence classes.\n\nThe digit-sum condition also explains why pile size caps matter so much. Each binary digit is an independent balance that must hold. A cap of 7 gives three digits and three simultaneous conditions. A cap of 15 gives four conditions. A cap of 31 would give five. Every added digit multiplies the refusal rate. This is why cold density falls as piles grow taller, even at fixed k and fixed pile count. Taller piles have more digits to balance. Wider positions, with more piles, balance more easily, because digit counts have more ways to reach a multiple of k plus 1. Height and width pull in opposite directions. A designer can therefore tune balance with pile geometry alone. Short wide positions favour the second player more often. Tall narrow positions favour the first player. The counting formula prices both directions exactly [3][4].\n\nThe smallest cases already show the mechanism. With one pile, Moore's Nim is taking tokens from a single heap for any k. Only the empty position is cold, and digit sums agree. With two piles and k equal to 1, cold positions are equal piles, as Nim requires. With two piles and k equal to 2, a move may reduce both piles, so only the empty position is cold. Digit sums agree again, since no digit count can reach 3 with two piles. The threshold phenomenon is visible before any large census. Theory and enumeration tell the same story at every scale [2][3]."
+    },
+    {
+      "title": "Method",
+      "text": "The census has two arms that check each other. The first arm solves positions from the move rule. A position is a tuple of pile sizes. A move chooses between one and k piles with positive size. It reduces each chosen pile to any smaller nonnegative size. A position with all piles empty has no moves and is cold. Every other position is winning if some move reaches a cold position. It is cold if every move reaches a winning position. Memoised recursion solves each position exactly, because every move reduces the total number of tokens. The digit-sum criterion plays no part in this arm. It is the hypothesis under test, not a tool of the solver [3][5].\n\nThe second arm classifies positions by the criterion. For each tuple, binary digit sums are computed across piles. The position is predicted cold exactly when every digit sum is divisible by k plus 1. The two arms are compared on every enumerated position. Exhaustive comparison was run for four piles capped at 7, for k equal to 1, 2 and 3. That is 4096 positions per value of k. It was also run for five piles capped at 5 with k equal to 2, a further 7776 positions. Any disagreement would falsify the solver or the criterion as implemented. Agreement across all cases licenses the counting arm for larger parameters. The comparison is the methodological heart of the article. A theorem quoted is not a theorem checked.\n\nExact counting extends the census to pile counts from three to ten. Piles are capped at 15, giving four binary digits per pile. For p piles and parameter k, the per-digit count s is the sum of binomial coefficients C(p, j) over all j divisible by k plus 1. Cold positions number s raised to the fourth power. Total positions number 16 raised to the p. These formulas were checked against exhaustive solving wherever both apply. For four piles capped at 7, the same argument with three digits predicts 512, 125 and 8 cold positions for k equal to 1, 2 and 3. Exhaustive solving finds exactly those numbers. The counting arm is therefore not an extrapolation. It is a proved formula with verified instances.\n\nWinning moves were counted by direct generation on selected positions. For a given position and k, every legal move was enumerated. A move counted as winning when the resulting position satisfied the digit-sum criterion. Using the criterion here is legitimate because the exhaustive arm already verified it. Counting winning moves by solving each successor from scratch would give the same numbers at greater cost. Selected positions were chosen to show contrast. Some have many winning moves, some exactly one, and cold positions have none by definition. These examples are illustrative, not a census of winning-move counts. The article does not claim average winning-move statistics for Moore's Nim. That quantity needs its own enumeration, which future work can supply.\n\nConventions are fixed as follows. A position is written as a tuple of pile sizes, in any order, since order does not affect the outcome. The parameter k is the maximum number of piles a move may touch, and a move must touch at least one pile. Caps are inclusive, so a cap of 7 means pile sizes from 0 to 7. The empty position is included in every count and is cold. Percentages are rounded, with exact counts alongside. Densities are always tied to a stated pile count, cap and k. A density quoted without those three parameters is meaningless, because each one moves the number. Much confusion about Nim variants comes from quoting densities across different frames. This census keeps the frame attached to every figure.\n\nThe method has limits that should be plain. Exhaustive solving is exponential in pile count and cap. It reaches four or five piles at small caps, not ten piles at large caps. Exact counting reaches ten piles, but only for cold counts under power-of-two caps. It does not count winning moves in general. The census does not study misère Moore's Nim, where the last move loses. It does not study moves that must touch exactly k piles, which is a different game. It does not measure human play. What it guarantees is correctness inside its frame. Every cold count is either solved from the rules or produced by a formula verified against solving. That standard is what makes the collapse in cold density a finding rather than an artefact.\n\nThe protocol kept data generation and classification apart. The source of outcome labels was exhaustive solving from the move rule. The digit-sum criterion supplied predictions to be tested. Selection criteria for frames were fixed in advance. Frames had to be solvable exhaustively, span several values of k, and include a threshold case. No sample was taken where enumeration was feasible. The analysis compared solver labels with criterion predictions on every enumerated position. It then compared the counting formula against exhaustive counts at matching frames. Inclusion of the five-pile cap-5 frame tested a cap that is not one less than a power of two. Exclusion of misère and exact-k variants kept the scope to one clearly defined game. Each choice is stated so that the census can be regenerated and extended.\n\nParameter ranges were chosen to show both regimes of the game. Small pile counts expose the threshold where only the empty position is cold. Larger pile counts show recovery. Values of k from 1 to 5 span the range from ordinary Nim to near-total first-player dominance. Caps of 5, 7 and 15 separate clean binary frames from a deliberately awkward one. Every combination reported was either enumerated or counted by the verified formula. No density is quoted without its pile count, cap and k. That discipline is what makes comparisons across the tables valid."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The exhaustive results confirm the criterion completely. For four piles capped at 7, solving and digit sums agree on all 4096 positions, for each k tested. Cold positions number 512 when k equals 1. They number 125 when k equals 2. They number 8 when k equals 3. The corresponding densities are 12.5 percent, about 3.1 percent and about 0.2 percent. For five piles capped at 5 with k equal to 2, there are 7776 positions and 231 cold ones, about 3.0 percent. Agreement there is also complete. The theorem survives contact with enumeration. More importantly, the enumeration prices the theorem. Each increment of k divides the cold population by roughly four, then by more than fifteen. Touching one extra pile is not a small advantage. It is a landslide.\n\nExact counting with piles capped at 15 shows the collapse across pile counts. With three piles, cold positions number 256 for k equal to 1, 16 for k equal to 2, and 1 for k equal to 3 or more. The single cold position is the empty one, as the threshold argument predicts. With four piles, the counts are 4096, 625 and 16 for k equal to 1, 2 and 3. With five piles, they are 65536, 14641 and 1296. With six piles, they are 1048576, 234256 and 65536. The pattern is consistent. Raising k by one cuts the cold population by a large factor. Raising the pile count restores it, also by a large factor. Balance is a contest between move power and pile supply.\n\nLarger pile counts show where balance survives. With eight piles capped at 15, cold densities are 6.25 percent for k equal to 1, about 1.22 percent for k equal to 2, and about 0.63 percent for k equal to 3. Even k equal to 5 leaves about 0.02 percent, which is 707281 cold positions in absolute terms. With ten piles, densities rise to about 1.23 percent for k equal to 2 and about 0.39 percent for k equal to 3. The absolute counts are enormous. Cold positions never disappear once enough piles exist. They become a thin slice of a vast space. For a designer, thinness is the operative fact. A random starting position will almost certainly favour the first player when k is large. A balanced start must be built, digit by digit, on purpose.\n\nWorked positions show the criterion at human scale. The position 7, 7, 7 with k equal to 2 is cold. Each of its three binary digits has a count of 3, divisible by 3. Whoever moves first loses against perfect defence, despite the position looking generous. The position 7, 7, 7, 7 with k equal to 3 is cold for the same reason with counts of 4. The position 10, 10, 10, 10, 10 with k equal to 4 is cold, because its digit counts are 0 or 5. By contrast, 15, 15, 15 with k equal to 1 is winning, since each digit count is 3, which is odd. The same position with k equal to 2 is cold. One parameter flips the verdict on identical piles. That flip is the cleanest demonstration that k is not a detail. It is the game.\n\nWinning moves illustrate the other side of move power. The position 5, 9, 12, 3 with k equal to 2 has exactly two winning moves. They lead to 5, 6, 7, 3 and to 5, 7, 6, 3. Both repairs spread across two piles. Four piles of nine, with k equal to 2, admit sixteen winning moves. Symmetry multiplies the repairs. The position 12, 10, 7, 4, 1 with k equal to 3 has exactly one winning move, to 5, 5, 5, 4, 1. That move touches three piles at once and is forced. Unique winning moves therefore survive even at larger k, but they must be hunted. A designer building puzzles from Moore's Nim should search for such positions computationally. Guessing pile sizes will produce easy wins, not puzzles. The census explains why the search is necessary.\n\nThe design reading is now clear. Moore's Nim is a dial for first-player advantage. At k equal to 1, balance is common and the game is Nim. At k equal to 2 with few piles, balance is uncommon and the first player usually wins. At k equal to 3 with few piles, balance is a rarity and the game is nearly decided at the start. Adding piles turns the dial back. A designer who wants tension should keep k small or pile counts high. A designer who wants a demonstration of power can raise k and watch balance collapse. The same dial appears in richer games whenever a player may act on several fronts. Moore's Nim prices that freedom exactly. Acting everywhere at once is worth far more than it looks.\n\nFor teaching and solver testing, the census gives ready material. The four-pile counts 512, 125 and 8 form a memorable sequence. Students can predict them from digit sums and then verify by enumeration. The threshold phenomenon, where only the empty position is cold, is a clean discovery to stage. Programmers can use every count in the tables as a regression target. A solver for selective compounds that fails these counts is wrong in a way that matters. The counts are exact, small enough to check and sensitive enough to catch off-by-one errors. That combination is what a benchmark should offer. Moore's century-old generalisation still earns its keep as a test of modern tools [7][8].\n\nLimitations bound these claims. Exhaustive verification covers four and five piles at small caps. Larger counts rest on the digit-counting formula, verified where verification was possible. Winning-move examples are selected, not a full census of winning-move counts. Misère play, exact-k moves and partizan variants are outside the scope. Human play is not measured. Whether players feel the collapse in balance, or overestimate their chances as second player, is an empirical question. What the census establishes is exact. The digit-sum criterion agrees with solving on every enumerated position. Cold density collapses as k grows and recovers as piles multiply. The threshold below which only the empty position is cold is sharp. Those facts price the freedom to touch more piles.\n\nThe threshold phenomenon deserves emphasis because it is easy to miss in density tables. When the pile count is below k plus 1, no digit count can reach a positive multiple of k plus 1. Every digit of every pile must therefore be zero. Only the empty position is cold. Three piles with k equal to 3 illustrate the point. So do four piles with k equal to 5, where exact counting finds a single cold position among 65536. A game in that regime is not merely unbalanced. It is decided before it starts, for every nonempty starting position. Designers sometimes create such regimes by accident, by adding multi-pile moves to a game with few piles. The census gives the exact boundary. Pile count must at least reach k plus 1 before balance is even possible [2][3].\n\nRecovery with pile count is equally exact and equally instructive. Ten piles capped at 15 still have about 0.18 percent cold positions at k equal to 5. That fraction sounds negligible. In absolute terms it is nearly two billion positions. A designer constructing a cold start has abundant material. A player facing a random start will almost never see one. Both statements are true, and the census keeps them separate. Density governs random play. Absolute count governs construction. Confusing the two leads to bad design decisions in both directions. Rare does not mean unavailable, and abundant does not mean likely. Moore's Nim makes the distinction vivid because its spaces are vast and its cold slices are thin. Exact counting is what allows both quantities to be reported honestly [5][6].\n\nA classroom sequence also follows from the counts. Start with ordinary Nim on four piles capped at 7, where 512 of 4096 positions are cold. Students can verify the exclusive-or rule by enumeration. Then allow moves to touch two piles and recount. The cold population falls to 125, and the digit-sum condition explains why. Then allow three piles and watch it fall to 8. Each step is a small rule change with a dramatic census change. The lesson lands because students predicted balance would decline gently. It declines by division. Few demonstrations make exponential refusal so concrete with so little machinery [3][6].\n\nSolver testing benefits from the same drama. An implementation that treats k as the exact number of piles touched, rather than the maximum, will produce different counts immediately. So will an implementation that checks divisibility by k instead of k plus 1. So will one that forgets a binary digit. The tables catch all three errors at the smallest frame. That sensitivity is exactly what a regression suite needs. Moore's Nim should therefore sit beside ordinary Nim in any test corpus for impartial-game software. It is cheap to run, exact to check and unforgiving of small mistakes.\n\nMatch formats can exploit these numbers deliberately. A random start at large k is a near-certain first-player win. Letting the loser choose the next position, or constructing a cold start, restores tension. Alternating starts averages the advantage across a match. Each format has a quantifiable bias because cold density is known. Tournament design in such games is therefore an arithmetic choice, not a guess. The census supplies the arithmetic."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this study was to census Moore's Nim, where a move may reduce up to k piles at once, and to measure how cold positions vanish as k grows. The method combined exhaustive solving on small positions with exact digit-sum counting on larger ones. The criterion held without exception. A position is cold exactly when every binary digit sum across piles is divisible by k plus 1. With four piles capped at 7, cold positions number 512 for k equal to 1, 125 for k equal to 2, and 8 for k equal to 3. Exact counting with piles capped at 15 shows the same collapse from three piles to ten. Balance recovers only when pile counts rise enough to host full blocks of ones in every digit.\n\nThe conclusion is that touching more piles helps the mover far more than intuition suggests. One extra pile per move does not shave the cold population. It divides it, again and again, because every binary digit must balance at once. Designers should treat multi-front action as a powerful dial, not a convenience. Teachers can use the counts 512, 125 and 8 to make binary arithmetic tangible. Programmers can use the tables as exact regression targets for solvers and selective compounds. Moore's generalisation is more than a century old. Measured exactly, it still surprises. The surprise is quantitative, and that is why a census, not only a theorem, was needed. Balance in Moore's Nim is not a mood. It is a divisibility condition with a price.\n\nFuture work can extend the map. A full census of winning-move counts would show how abundance grows with k. Misère Moore's Nim changes the endgame and deserves separate enumeration. Exact-k moves, where a player must touch precisely k piles, form another game with its own balance structure. Human studies could test whether second players overestimate their chances when k is large. Each direction needs the baseline established here. The digit-sum criterion is verified, the cold counts are exact, and the threshold for degenerate balance is sharp. Whoever moves first usually wins when k is large and piles are few. Knowing exactly how usually is the contribution. The next move, as in every Nim variant, belongs to the player who counted correctly.\n\nReproducibility closes the argument. The solver is a short recursion over pile tuples. The criterion is a divisibility check on digit sums. The counting formula is a binomial sum raised to the number of digits. Any reader can regenerate every table and test every claim. Extensions to misère play, exact-k moves or winning-move censuses can follow the same protocol. That openness matters because Moore's Nim is a benchmark. Benchmarks should be easy to check and hard to fudge. The collapse of cold positions as k grows is now measured, verified and priced. Freedom to touch more piles is worth a landslide. Whoever designs with that freedom should count first. Whoever moves first, in most positions, has already won.\n\nIn short, Moore's Nim prices the freedom to touch several piles at once. That freedom collapses cold positions, multiplies winning repairs and, below a sharp pile threshold, decides every nonempty game in advance. Adding piles restores balance, but only by supplying enough digit counts to satisfy divisibility everywhere. Designers, teachers and programmers each get exact numbers for their decisions. A century-old generalisation of Nim still has quantitative surprises. Counting carefully is how they surface.\n\nThe portrait is complete enough to use and open enough to extend. The criterion is verified, the collapse is measured, and the threshold is sharp. Winning-move censuses, misère play and human studies can build on this baseline. Moore's Nim remains a small rule with a large lesson. Freedom per move is power, and power has a price. Now the price is counted."
+    }
+  ],
+  "slug": "moores-nim-k-piles-digit-sum-balance-cold-positions-census",
+  "tables": [
+    {
+      "caption": "Exhaustive Moore's Nim census: cold positions by k on small positions",
+      "rows": [
+        [
+          "Position frame",
+          "k",
+          "Positions",
+          "Cold positions",
+          "Cold share"
+        ],
+        [
+          "4 piles, cap 7",
+          "1",
+          "4096",
+          "512",
+          "12.5 percent"
+        ],
+        [
+          "4 piles, cap 7",
+          "2",
+          "4096",
+          "125",
+          "3.1 percent"
+        ],
+        [
+          "4 piles, cap 7",
+          "3",
+          "4096",
+          "8",
+          "0.2 percent"
+        ],
+        [
+          "5 piles, cap 5",
+          "2",
+          "7776",
+          "231",
+          "3.0 percent"
+        ]
+      ],
+      "source": "Author exhaustive solving from the move rule, checked against the digit-sum criterion"
+    },
+    {
+      "caption": "Exact cold counts in Moore's Nim with piles capped at 15, by pile count and k",
+      "rows": [
+        [
+          "Piles",
+          "k = 1",
+          "k = 2",
+          "k = 3",
+          "k = 5"
+        ],
+        [
+          "3",
+          "256",
+          "16",
+          "1",
+          "1"
+        ],
+        [
+          "4",
+          "4096",
+          "625",
+          "16",
+          "1"
+        ],
+        [
+          "5",
+          "65536",
+          "14641",
+          "1296",
+          "1"
+        ],
+        [
+          "6",
+          "1048576",
+          "234256",
+          "65536",
+          "16"
+        ],
+        [
+          "8",
+          "268435456",
+          "52200625",
+          "26873856",
+          "707281"
+        ],
+        [
+          "10",
+          "68719476736",
+          "13521270961",
+          "4294967296",
+          "1982119441"
+        ]
+      ],
+      "source": "Author exact digit-sum counting, verified exhaustively at small caps"
+    }
+  ],
+  "title": "Moore's Nim with k piles at once: digit-sum balance, cold-position scarcity and the price of touching more heaps"
+}

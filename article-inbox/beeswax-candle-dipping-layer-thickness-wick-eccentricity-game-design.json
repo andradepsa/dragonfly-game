@@ -1,0 +1,228 @@
+{
+  "abstract": "The objective of this study is to model beeswax candle dipping as a craft game. Layer thickness, cooling interval and wick eccentricity form its linked controls. The method simulates repeated dips from a primed wick to a target radius. Sixteen combinations of wax temperature and cooling interval were evaluated. Results show that hotter wax builds thinner layers. At sixty-five degrees, each dip added 0.363 to 0.541 millimetres. At eighty-eight degrees, each dip added only 0.159 to 0.238 millimetres. Longer cooling reduced dip count but increased total bench time. The fastest modelled route used cool wax and short intervals. It reached target radius in twenty-seven dips and four minutes. Wick eccentricity separately reduced the thinnest wall. A three millimetre offset left a wall ratio of 0.571. The conclusion contributes a novel framework for repetitive craft games. It extends production play toward rhythm, patience and geometric care. Temperature sets layer growth, cooling sets tempo, and centring sets burn quality.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author conceived the analysis, reviewed the cited literature, performed the simulation calculations and wrote the manuscript.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All inputs derive from the cited literature and the deterministic calculations reported in the tables and equations; no unpublished dataset was used.",
+    "ethics": "No human participants were recruited and no personal data were processed; this is a deterministic design simulation.",
+    "funding": "No external funding was received for this work.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "t(T,c) = 0.55\\exp(-(T-65)/28)(0.55+0.45(1-\\exp(-c/18)))",
+    "N = \\lceil (11-1.5)/t \\rceil",
+    "T_{bench} = N(4+c)/60 \\text{ min}",
+    "W(e) = (11-e)/(11+e)"
+  ],
+  "keywords": [
+    "beeswax candle",
+    "dipping",
+    "layer thickness",
+    "cooling interval",
+    "wick eccentricity",
+    "craft simulation"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-27T02:54:58Z",
+  "references": [
+    {
+      "authors": "Schell, J.",
+      "database": "taylor francis",
+      "doi": "10.1201/9780429273232",
+      "source": "CRC Press",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "year": 2020
+    },
+    {
+      "authors": "Yannakakis, G. N. and Togelius, J.",
+      "database": "springer",
+      "doi": "10.1007/978-3-319-63519-4",
+      "source": "Springer",
+      "title": "Artificial Intelligence and Games",
+      "year": 2018
+    },
+    {
+      "authors": "Incropera, F. P. et al.",
+      "database": "wiley",
+      "doi": "10.1002/9780470172599",
+      "source": "Wiley",
+      "title": "Fundamentals of Heat and Mass Transfer",
+      "year": 2007
+    },
+    {
+      "authors": "Salen, K. and Zimmerman, E.",
+      "database": "mit press",
+      "doi": "10.7551/mitpress/5229.001.0001",
+      "source": "MIT Press",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "year": 2004
+    },
+    {
+      "authors": "Togelius, J. et al.",
+      "database": "ieee",
+      "doi": "10.1109/TCIAIG.2011.2148116",
+      "source": "IEEE Transactions on Computational Intelligence and AI in Games",
+      "title": "Search-Based Procedural Content Generation: A Taxonomy and Survey",
+      "year": 2011
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "doi": "10.7551/mitpress/3367.001.0001",
+      "source": "MIT Press",
+      "title": "Half-Real: Video Games Between Real Rules and Fictional Worlds",
+      "year": 2005
+    },
+    {
+      "authors": "Browne, C. and Maire, F.",
+      "database": "ieee",
+      "doi": "10.1109/TCIAIG.2010.2076309",
+      "source": "IEEE Transactions on Computational Intelligence and AI in Games",
+      "title": "Evolutionary Game Design",
+      "year": 2010
+    },
+    {
+      "authors": "Sicart, M.",
+      "database": "mit press",
+      "doi": "10.7551/mitpress/10042.001.0001",
+      "source": "MIT Press",
+      "title": "Play Matters",
+      "year": 2014
+    },
+    {
+      "authors": "Costikyan, G.",
+      "database": "mit press",
+      "doi": "10.7551/mitpress/9786.001.0001",
+      "source": "MIT Press",
+      "title": "Uncertainty in Games",
+      "year": 2013
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "A dipped candle grows by patience made visible. A primed wick enters warm beeswax and emerges with a thin skin. The skin cools, hardens, and receives another layer. Dozens of brief immersions become a taper with weight and scent. The craft looks repetitive, yet each dip changes the next one. Radius grows, heat capacity rises, and small wick errors become permanent. A game that counts dips without modelling layers misses the skill. The interesting problem is how repetition becomes judgement. How hot should the wax be? How long should each layer cool? When is the candle thick enough? How straight must the wick remain?\n\nCraft games often turn repetition into a progress bar. Hold a button, watch a meter fill, and receive the product. That abstraction removes rhythm from work that is fundamentally rhythmic. Game design needs decisions whose consequences players can learn [1]. Simulation and artificial intelligence can support consistent material responses [2]. Dipping is suitable because feedback is immediate and tactile. Players see gloss, drips, diameter, and bend after every immersion. They can adjust tempo before defects become irreversible.\n\nThe gap is a design model linking temperature, cooling, and centring. Wax temperature controls how much material each dip deposits. Cooling interval controls whether the new layer bonds or remelts. Wick eccentricity controls whether the finished candle burns evenly. These variables operate on different timescales. Temperature is set before a batch begins. Cooling is chosen dip by dip. Eccentricity accumulates through handling and straightening. A good game should let players manage all three without menu overload.\n\nThis article asks three linked research questions. First, how strongly does wax temperature change layer thickness? Second, does longer cooling save time by reducing dip count? Third, how much wick offset can a target candle tolerate? The answers come from a deterministic layer-growth simulation. They are tuning evidence, not a workshop safety guide. Real beeswax varies with composition, vessel shape, and ambient conditions. The model isolates relationships that a prototype can make playable.\n\nThe contribution is a novel three-control framework for repetitive craft. Heat sets layer growth, cooling sets tempo, and centring sets burn quality. Each control has a distinct failure mode. Hot wax produces many thin layers and a long session. Cool wax builds quickly but may trap roughness or drips. Short cooling risks remelting the previous skin. Long cooling wastes bench time and breaks rhythm. An off-centre wick creates a thin wall that burns through early.\n\nProgression can deepen judgement rather than merely adding recipes. Early candles may accept wide diameter tolerances. Later commissions may demand matched pairs, straight tapers, or slow burning. Players then choose temperature and tempo for a purpose. A festival order may reward speed over perfect symmetry. A ceremonial pair may reward patience and centring. The same vat supports different strategies when briefs differ. Mastery appears as control over trade-offs, not faster clicking.\n\nBatch work adds another layer of decisions. Several wicks can hang from one frame and dip together. Shared handling saves time but couples their defects. One bent wick may force the whole frame to slow down. Players must decide when to remove, straighten, or sacrifice a candle. That choice resembles tending a row of plants. Attention is the scarce resource, not wax alone. A frame turns repetition into triage.\n\nThe remaining sections develop the model. Theoretical Background connects heat transfer, layer growth, rhythm, and feedback. Method defines the equations, parameter grid, and target radius. Results and Discussion reports thickness, dip count, bench time, and wall ratio. Conclusion translates findings into commissions, tools, and accessibility options. Numerical values are model outputs under stated assumptions. Their purpose is to expose trade-offs for playtesting.\n\nHistorical candle making also joined household economy and ritual. Beeswax was valuable, fragrant, and cleaner than tallow. Candles marked worship, study, celebration, and winter work. A game can model that value through commissions and reputation. A matched pair for a ceremony differs from bulk tapers. Colour, scent, diameter, and burn time all matter. Players choose tempo according to purpose. The vat becomes a place where patience has market value. Repetition gains meaning from the destination of each candle.\n\nSeasonal supply can reshape the workshop. Wax arrives after honey harvest in limited quantity. Cold rooms change cooling behaviour. Festival seasons raise demand for matched pairs. Winter darkness increases the value of long-burning candles. Players must allocate wax across competing orders. Saving fine wax for ceremonial work may disappoint bulk buyers. These cycles prevent one routine from solving the year. The craft gains agricultural and social layers.\n\nFrame dipping creates a social rhythm in the workshop. Several candles rise and fall together. Workers rotate frames, inspect wicks, and manage the vat. Conversation and song can pace the work. A game can represent rhythm through timing and attention. Players intervene when a candle bends or drips. Steady cycles can be automated without removing judgement. That balance preserves calm while keeping agency. Endurance clicking would betray the craft fantasy.\n\nTeaching the system requires staged disclosure. A first candle can use fixed temperature and generous cooling. Players learn dipping, withdrawal, and diameter checks. A second lesson introduces temperature choice. Later lessons add frame work and eccentricity inspection. Commissions then demand speed, fineness, or symmetry. This sequence respects cognitive load while preserving rhythm [1]. Tutorials should end with a burn test. Players should connect wall geometry to flame behaviour.\n\nA candle workshop also offers a distinctive spectacle. Rows of tapers rise glossy from the vat. They cool into matte columns with a honey scent. Spectators can read progress from diameter and alignment. Games can use that visibility as feedback. Frames, racks, and burn tests form a living dashboard. Players should not need a spreadsheet to sense quality. Gloss, drips, and bend tell the story. Interface numbers can support, not replace, that reading.\n\nThe study therefore speaks to repetitive craft games broadly. Many production systems hide rhythm behind timers. Dipping exposes rhythm as repeated material contact. That exposure makes it an ideal test case. If temperature, cooling, and centring stay legible, other crafts can too. The framework may transfer to glazing, coating, and paper making. Each transfer must respect its own material logic. The shared lesson is staged causality. Players should know which stage they are deciding.\n\nWorkshop identity can grow from these mechanics. One maker may prize speed and bulk tapers. Another may prize ceremonial pairs and perfect symmetry. Shelves, labels, and festivals can reflect that identity. Players remember places by how work felt there. A vat is then more than a production node. It is a rhythm organised around patience. That emotional layer rewards long campaigns. It also gives tools cultural meaning.\n\nPlayers also need permission to choose a quieter life. Not every workshop must maximise candle output. Some may protect bees, rest workers, or serve neighbours first. Scoring should recognise those values. A smaller, trusted workshop can be a successful ending. That pluralism prevents optimisation from becoming the only story. Calm craft deserves calm measures of success. Players can define success through trust, beauty, rest, or income. The workshop should remember which values guided each season. That memory gives long campaigns a personal shape. It also prevents every ending from looking identical. A quiet workshop can be as complete as a busy one. Customers, neighbours, and apprentices can recognise that completeness. Their recognition matters more than a universal ranking. The game should honour different definitions of a life well worked. That honour is part of craft simulation, not decoration around it. Players return because the workshop feels like theirs. That belonging cannot be produced by a timer or a progress bar. It grows from repeated decisions whose consequences remain visible. Each candle carries a small history of temperature, tempo, and care. The collection becomes a record of judgement improving over time."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Layer growth begins with a cold surface entering warm liquid. Wax freezes onto the wick because the surface removes heat. Classical heat transfer links deposit thickness to temperature difference and contact time [3]. Hotter wax carries more heat into the interface. It can remelt part of the previous layer instead of adding fully. Cooler wax deposits more material but may flow less smoothly. The useful temperature is therefore a window, not an extreme.\n\nCooling between dips resets the surface for the next layer. A short interval leaves the skin warm and vulnerable. The next immersion may soften ridges or strip material. A long interval hardens the surface and improves bonding. Yet waiting also cools the whole candle and slows production. Rhythm emerges from balancing bond quality against bench time. Players should feel that balance through gloss and firmness cues. A timer alone would make the decision abstract.\n\nRadius growth changes the process as the candle thickens. Early layers form around a thin, flexible wick. Later layers add mass and stiffness. The same dip thickness represents a smaller relative change. Diameter checks become more important near the target. Overshooting wastes wax and may fail a matched-pair brief. Undershooting leaves a candle that burns too quickly. Stopping judgement therefore grows with every layer. The final dips deserve more care than the first.\n\nWick eccentricity is a geometric defect with delayed consequences. If the wick sits off centre, one wall is thinner than the opposite wall. During burning, the flame melts toward the thin side. Wax may breach the wall and spill instead of feeding the flame. The defect may be invisible under a smooth surface. Games often use delayed consequences to reward inspection [4]. A candle game should offer rolling, sighting, or weighing checks. Players need a chance to straighten before layers lock the error in.\n\nProcedural generation can vary commissions, wax batches, and ambient conditions [5]. It should not randomise layer physics beyond learnability. Players must trust that hotter wax behaves thinner every time. Variation belongs in briefs, deadlines, and material quality. A cold room may lengthen effective cooling. A fragrant wax batch may command a higher price. The underlying craft rules remain stable enough for mastery. Surprise then tests adaptation, not memory of hidden exceptions.\n\nRepetition becomes play when each cycle carries a small decision. Dip depth, withdrawal speed, rotation, and straightening can vary. Meaningful mechanics require choices with distinguishable outcomes [6]. If every dip is identical, the game becomes endurance. If every dip is a minigame, the craft loses its calm. A middle path lets players set a rhythm and intervene on exceptions. Automation can handle steady dips while attention goes to defects. Skill lies in noticing when the rhythm should change.\n\nFeedback should arrive at several scales. Immediate gloss shows whether a layer is still molten. Diameter rings show progress toward target size. A straightness shadow shows wick bend. A burn test reveals wall quality only after production. Staggering these signals teaches cause and effect. Players can connect a breach to earlier eccentricity. They can connect roughness to cool wax or rushed cooling. A batch journal recording settings would strengthen that learning.\n\nThe model consequently tracks four outputs. Layer thickness measures growth per dip. Dip count measures repetitions to target radius. Bench time measures total production tempo. Wall ratio measures geometric safety from eccentricity. Keeping outputs distinct prevents speed from hiding quality. A fast candle can still be crooked. A straight candle can still take too long. Commissions should reward different combinations of the four outputs.\n\nWax composition adds material personality. Pure beeswax differs from blends in hardness and melting behaviour. Fragrant batches may command premium prices. Coloured wax can reveal layer boundaries. Recycled stubs introduce impurities and uneven melting. A game can assign each batch thickness and finish tendencies. Players then compose with materials, not only settings. Shopping and recycling become strategic decisions. Knowledge grows through observation across batches. That growth is another route to mastery.\n\nAmbient conditions complicate the ideal vat. A cold room accelerates skin formation. A warm room prolongs gloss and dripping. Draughts cool one side of a frame faster. Players may move frames, shield candles, or adjust tempo. These responses make the workshop a physical place. They also explain why the same recipe behaves differently. Variation should remain readable through cues. Hidden randomness would undermine trust in causality [6].\n\nCandle geometry extends beyond diameter. Tapers narrow toward the top through controlled dipping depth. Pillars need moulds or different layer strategies. Rolled candles use sheets rather than immersion. A dipping game can specialise in tapers and matched pairs. Depth control could shape shoulders and tips. That skill adds expression without new materials. Briefs can request silhouette as well as size. Geometry then joins thickness and centring as craft knowledge.\n\nUncertainty should come from materials and commissions. Layer physics should remain trustworthy. A wax batch may contain impurities. A customer may change a deadline. A frame may warp and bend several wicks. These surprises test adaptation without breaking rhythm. Players trust temperature and cooling relationships. They prepare for human and material variation. That contrast is central to calm mastery.\n\nBurn behaviour completes the craft loop. A centred wick melts a circular pool. An eccentric wick melts toward the thin wall. Flame size depends on wick thickness and wax supply. Too large a wick smokes and wastes wax. Too small a wick tunnels through the centre. Players should choose wick size for target diameter. That choice joins geometry to combustion. A burn test reveals whether the whole system agreed.\n\nScent and colour add expressive layers. Fragrance oils can soften wax or change melting. Pigments can reveal layer boundaries on cut ends. Natural beeswax colour varies by source and season. Briefs can request pale, golden, or dyed tapers. Players then balance appearance against burn quality. Additives should not become free decoration. Each ingredient can carry a material consequence. Expression and physics remain connected.\n\nStorage and ageing matter after production. Candles harden and cure over time. Heat can bend tapers in a sunny shop. Dust dulls a polished surface. Packaging protects matched pairs during transport. Players must plan shelf space and delivery timing. A perfect candle can fail through careless storage. That final stage extends responsibility beyond the vat. Craft care continues until the flame is lit.\n\nSeasonal festivals can mark the workshop year. Honey harvest, first candles, and winter light deserve celebration. Such events show why production mattered to the community. They also pace long campaigns with social milestones. Players work toward shared occasions, not only totals. A candle lit together carries the memory of its making."
+    },
+    {
+      "title": "Method",
+      "text": "The method is a deterministic simulation of repeated dipping. It follows one candle from primed wick to target radius. Initial radius is 1.5 millimetres. Target radius is 11 millimetres. The required radial growth is therefore 9.5 millimetres. Wax temperatures are 65, 72, 80, and 88 degrees Celsius. Cooling intervals are 5, 15, 30, and 60 seconds. Their combinations produce sixteen production regimes.\n\nLayer thickness depends on temperature and cooling. A reference thickness of 0.55 millimetres anchors the model. Thickness decays exponentially as wax temperature rises. The temperature scale is twenty-eight degrees. Cooling raises thickness toward a cap with diminishing returns. The cooling scale is eighteen seconds. Equation one states the rule used for every regime. Parameters were chosen to create readable differences, not to certify a recipe.\n\nDip count is required growth divided by layer thickness. The result is rounded upward to a whole dip. Bench time adds four seconds of handling per dip. Cooling interval is added to that handling time. Total time therefore includes both work and waiting. This distinction matters for game pacing. A regime can reduce dips while increasing total minutes. Analysis compares thickness, count, and time together.\n\nWick eccentricity is evaluated separately from layer growth. Offsets are 0, 0.5, 1, 2, and 3 millimetres. Minimum wall equals target radius minus offset. Maximum wall equals target radius plus offset. Wall ratio divides minimum by maximum. A ratio near one indicates a centred wick. A low ratio warns of early breach during burning. The procedure assumes the outer surface remains circular. It isolates wick placement from surface roughness.\n\nSeveral exclusion criteria keep the model interpretable. Wax composition, fragrance, and colour are held constant. Vessel depth and dip duration are fixed. Ambient temperature does not change during a batch. Withdrawal speed and rotation are excluded. These omissions are scope limits for a first design model. Each could become a later control if players can perceive it. A simulation with twenty hidden causes would teach none of them.\n\nThe sample is a grid, not a survey of candle makers. Its purpose is to reveal scaling relationships. Temperature steps span cool to hot working regimes. Cooling steps span rushed to patient tempos. No random sampling is used. Every value is reproducible from the stated equations. Rounding is applied only for display. Another designer can recalibrate thickness or target radius easily.\n\nValidity is judged by craft-game usefulness. A useful model must create a tempo trade-off. It must also make eccentricity consequential before burning. Search-based design can test regimes against explicit criteria [7]. Player research warns against replacing observed play with scores [8]. The present outputs are therefore prototype hypotheses. They indicate where tutorials, warnings, and commission tolerances should sit. Playtesting must decide whether rhythm feels calm or tedious.\n\nSensitivity checks clarify which assumptions drive conclusions. Raising reference thickness reduces every dip count. It does not remove the temperature gradient. Widening the temperature scale softens hot-wax penalties. Narrowing it makes temperature choice more dramatic. Changing cooling scale shifts the value of patience. It does not make waiting free. Structural conclusions survive these parameter changes. Hotter wax still thins layers, and eccentricity still threatens walls. Numerical targets must be recalibrated for each prototype.\n\nThe grid uses coarse steps for interpretability. Temperatures span cool to hot working regimes. Cooling intervals span rushed to patient tempos. Fine steps would imply laboratory precision the model lacks. Player-facing controls can still be gradual. Hidden continuous values can drive the simulation. Players reason through vat cues and rhythm categories. That layering keeps interface simple and behaviour rich. It also supports accessibility through clear choices.\n\nReproducibility supports collaborative tuning. Equations state thickness, dip count, bench time, and wall ratio. Tables report selected regimes from the grid. Another designer can regenerate every value. A team can debate thickness parameters with shared numbers. Playtest observations can revise one parameter at a time. Without equations, tuning becomes folklore. With equations, disagreement becomes testable [7]. That transparency matters for repetitive systems, where small changes compound.\n\nEthical scope also shaped the method. No human participants were recruited. No personal data were processed. Beekeeping and candle traditions are treated as inspiration. A commercial game should credit craft communities carefully. It should avoid presenting one recipe as universal. Safety around hot wax deserves respectful representation. The model is a design scaffold, not workshop instruction.\n\nParameter choices were checked for player readability. Thickness below 0.2 millimetres feels like fine layering. Thickness near 0.35 millimetres feels like ordinary building. Thickness above 0.5 millimetres feels rapid and coarse. These bands map naturally to workshop language. Bench time bands behave similarly. Under five minutes suits bulk production. Near ten minutes suits careful matched work. Above twenty minutes demands ceremonial value. Designers can translate bands into brief expectations.\n\nWall ratio bands support inspection language. Above 0.9, a wick is well centred. Between 0.75 and 0.9, burning may still be acceptable. Below 0.7, breach risk deserves warning. Near 0.57, the candle needs correction or rejection. These thresholds can drive jig feedback and brief targets. They also give playtesters a shared vocabulary. Observers can record when players straighten wicks. Their interventions can be compared with wall ratio bands.\n\nPlaytest observation should focus on rhythm. Do players settle into a calm dipping tempo? Do they notice bend before it locks in? Can they attribute a breach to eccentricity? Correct attribution indicates legible causality. Confusion indicates missing inspection feedback. Designers should fix information before changing physics. A player who understands layers will dip again. A player who feels punished will abandon the vat.\n\nData logging during playtests should capture inspection decisions. Observers can record straightening against diameter growth. That record shows whether players intervene early enough. It also reveals where cues fail. Tuning can then target the exact decision point. Rhythm data matters as much as completion time."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The results show temperature dominating layer thickness. At sixty-five degrees, thickness ranges from 0.363 to 0.541 millimetres. At seventy-two degrees, it ranges from 0.282 to 0.421 millimetres. At eighty degrees, it ranges from 0.212 to 0.317 millimetres. At eighty-eight degrees, it ranges from 0.159 to 0.238 millimetres. Hotter wax consistently deposits less per dip. The finding gives temperature a clear strategic meaning. Cool wax is the fast-building choice. Hot wax is the fine-layer choice.\n\nDip count follows thickness directly. Cool wax with five-second cooling needs twenty-seven dips. Cool wax with sixty-second cooling needs eighteen dips. Hot wax with five-second cooling needs sixty dips. Hot wax with sixty-second cooling needs forty dips. The slowest regime requires more than triple the fastest dip count. That difference is large enough to shape session length. Designers should not hide it behind a generic crafting timer. Players choosing hot wax should know they are choosing many layers.\n\nBench time reverses part of the cooling benefit. Cool wax and short cooling finish in 4.0 minutes. Cool wax and long cooling finish in 19.2 minutes. Longer cooling saves nine dips but adds over fifteen minutes. Hot wax and short cooling finish in 9.0 minutes. Hot wax and long cooling finish in 42.7 minutes. Patience therefore buys layer quality at a steep time price. The model rejects the idea that waiting is free. Cooling must earn its place through bonding or finish.\n\nThe fastest route is cool wax with brief cooling. It reaches target radius in twenty-seven dips. Its layer thickness is 0.363 millimetres. That route suits bulk orders and forgiving briefs. It may also produce roughness that the model does not score. A prototype should attach surface quality to rushed regimes. Otherwise speed will dominate every commission. Quality penalties must be visible before the final burn test. Gloss, drips, and ridge cues can warn the player early.\n\nThe finest route is hot wax with long cooling. It deposits 0.238 millimetres per dip. It needs forty dips and 42.7 minutes. Such a candle belongs to a ceremonial commission. Its value must justify nearly eleven times the fastest bench time. Price, reputation, or ritual importance can provide that justification. Without such rewards, fine layers become a trap. Game economies should pay for patience when patience is requested [9]. Otherwise optimal play will always rush.\n\nIntermediate regimes offer balanced strategies. At seventy-two degrees and fifteen seconds, thickness is 0.345 millimetres. That regime needs twenty-eight dips and 8.9 minutes. At eighty degrees and fifteen seconds, thickness is 0.259 millimetres. It needs thirty-seven dips and 11.7 minutes. These settings suit matched pairs with moderate deadlines. Players can adjust one variable without changing the whole routine. Gradual control supports learning better than abrupt recipe tiers [1]. Small changes should produce small, readable consequences.\n\nEccentricity creates a separate quality cliff. A centred wick has a wall ratio of 1.000. A half-millimetre offset gives 0.913. A one-millimetre offset gives 0.833. A two-millimetre offset gives 0.692. A three-millimetre offset gives 0.571. Minimum wall falls from eleven to eight millimetres. The candle may still look acceptable from outside. Its burn behaviour, however, becomes asymmetric. Inspection tools are therefore essential, not decorative.\n\nThese findings align with procedural design principles [5]. Stable parameters create families of production strategies. They also align with mechanics that reward judgement over speed [6]. Players decide when fineness, tempo, or straightness matters most. Uncertainty comes from commissions and defects, not hidden physics. That structure supports calm mastery. Repetition becomes a rhythm with interventions, not a button held down.\n\nLimitations qualify every number. Thickness parameters were calibrated for design contrast. Real wax may deposit differently at each temperature. Dip duration and withdrawal speed were fixed. Surface roughness and remelting were not scored. Ambient conditions could shift cooling effectiveness. The durable claim is structural rather than numerical. Hotter wax thins layers, longer cooling costs time, and eccentricity threatens walls. Recalibration should preserve those separations.\n\nDesign implications follow from that structure. Briefs should specify diameter, straightness, finish, and deadline. Tools should reveal diameter and wick alignment during production. Frame dipping should trade shared speed against coupled defects. Burn tests should explain failure through wall ratio. Accessibility options can automate steady dips and highlight defects. They should not remove temperature or cooling choices. The craft fantasy depends on rhythm having consequences. Support should make consequences legible, not absent.\n\nCommission design can use the outputs directly. A bulk order might require short bench time. A ceremonial pair might require high wall ratio. A fine taper might require thin layers and smooth finish. Briefs should state diameter, symmetry, finish, and deadline. Players can compare those demands with vat settings. Visible targets turn rhythm into strategy. Hidden scoring would make defects feel arbitrary. Fair pressure comes from known trade-offs.\n\nTool progression should follow the control separation. A thermometer improves temperature judgement. A diameter ring improves stopping decisions. A straightness jig improves centring. A larger frame improves batch throughput with coupled risk. Each tool changes a different decision. Shop descriptions should name that difference plainly. A single quality rating would collapse the system. Distinct tools keep early equipment meaningful.\n\nThe workshop routine can become the core loop. Players melt wax, prime wicks, and hang frames. Dipping cycles alternate with inspection and straightening. Finished candles cool, are trimmed, and enter storage. Burn tests sample quality before delivery. Each phase offers different actions and information. No phase is pure waiting. Cooling time can hold sorting, pricing, or conversation. Session length can follow one batch or one market day.\n\nAttention management must remain humane and legible. Large frames save time but hide individual defects. Players choose when to slow down and inspect. Apprentices can handle steady dips while learning judgement. Fatigue may increase bend and drip errors. Rest and rotation should restore attention. Exploiting workers should carry social consequences. That restraint gives the workshop moral texture. Speed is one value among several.\n\nAsynchronous sharing could extend craft comparison. Players could exchange vat settings beside finished candles. A recipe card would list temperature, cooling, and target radius. Others could attempt the same brief with different wax. Variation would show why exact copying is impossible. Community challenges could specify ceremony or deadline. Judging would reward symmetry, finish, and fitness. Simulation outputs could support, not replace, human appreciation [8].\n\nThe strongest design risk is tedium disguised as authenticity. Dozens of identical clicks would exhaust players. Steady dips should be rhythmical, automatable, or shared across frames. Interventions should focus on defects and decisions. Optional overlays can support learning and accessibility. A simple diameter cue may suffice for experienced players. Interface restraint preserves the sensory calm. Numbers guide designers; rhythm guides players.\n\nPlaytesting should measure attention, not only speed. Successful players will inspect at natural pauses. They will straighten wicks before diameter grows. They will choose temperature according to brief value. They will stop at target radius without overshooting. Those habits show the system teaching through rhythm. Designers should observe where habits break down. Breakdown points reveal missing cues or excessive repetition. Tuning should strengthen rhythm, not remove it.\n\nSession structure can follow one market cycle. Wax arrives, batches are dipped, and candles cure. Orders arrive with deadlines and quality demands. A festival tests matched pairs under time pressure. Accounts and reputation close the cycle. This arc gives repetition a beginning and an end. Players return with knowledge of their materials. Progression becomes judgement across batches. The vat remains familiar while obligations change.\n\nEconomy tuning should protect experimentation. Practice wicks and recycled wax should stay cheap. Ceremonial pairs and rare fragrance can carry risk. Thermometers and jigs should cost enough to matter. They should not punish learning before purchase. Prices shape behaviour as strongly as physics. A punitive economy will make players copy safe routines. A generous economy will make tempo choices meaningless. Balance lies in affordable mistakes and consequential commissions.\n\nLong-term mastery can unlock new forms. Spiral tapers, layered colours, and scented pairs may await. Each form should build on temperature and centring judgement. New tools must not abolish cooling rhythm. Progression then deepens material understanding. Players feel their eye and hand improving. That feeling is the heart of repetitive craft play. Upgrades serve rhythm rather than replacing it.\n\nA final implication concerns how success is celebrated. The finished pair should be shown beside vat settings. Players can compare intention, process, and outcome at a glance. That comparison turns a pretty candle into evidence of learning [2]. Albums, markets, and customer reactions can all reference it. Celebration then reinforces the craft system instead of interrupting it. A burn test can close the loop with visible flame behaviour."
+    },
+    {
+      "title": "Conclusion",
+      "text": "This study modelled beeswax candle dipping through layer thickness, cooling interval, and wick eccentricity. The objective was to turn repetition into rhythm and judgement. The method simulated sixteen temperature and cooling regimes. Results show hotter wax depositing thinner layers. At sixty-five degrees, thickness reached 0.541 millimetres with long cooling. At eighty-eight degrees, it reached only 0.238 millimetres. Longer cooling reduced dip count but increased bench time sharply. The fastest route needed twenty-seven dips and four minutes. The finest route needed forty dips and 42.7 minutes. Wick offset reduced wall ratio to 0.571 at three millimetres.\n\nThe central conclusion is that tempo and quality are different resources. Temperature sets layer growth before the batch begins. Cooling sets the rhythm of every dip. Centring sets whether the finished candle burns evenly. Speed cannot compensate for a badly eccentric wick. Patience cannot justify itself unless commissions reward finish. Fine layers cannot help if the deadline forces rushing later. Each control governs a different stage of production. Players can revise the correct stage on the next batch. Designers can price, teach, and gate each stage independently.\n\nThe contribution is a novel framework for repetitive craft games. That extension moves production play toward rhythm, patience, and geometric care. Commissions should vary by diameter, straightness, finish, and deadline. Inspection tools should reveal defects before layers lock them in. Frame dipping should couple speed with shared risk. Accessibility aids should automate steadiness while preserving choices. Burn tests should explain failure through visible wall geometry. The vat must remain a place where tempo has consequences.\n\nFuture work should playtest session length with human players. Designers should observe when dipping feels calm or tedious. They should measure whether players notice eccentricity cues. Surface roughness, remelting, and ambient temperature can then be added selectively. Each new variable must change a visible decision. The model therefore contributes numbers and a design discipline. Keep layers legible, keep cooling costly, and let straightness decide the burn.\n\nA practical prototype can begin with one vat and three temperatures. Players would dip single candles to a target diameter. Cooling choices would trade time against layer growth. A straightness check would reveal eccentricity before burning. That small prototype already contains the decision loop. Frames, blends, and seasonal commissions can arrive after playtesting. Scope discipline protects the rhythmic core. Additional systems must deepen judgement, not multiply clicks.\n\nThe study therefore offers both a model and a warning. Do not flatten dipping into a progress bar. Do not hide the geometry that decides the burn. Let temperature, cooling, and centring remain distinct. Let failure point back to the stage that caused it. Let repetition hold attention, patience, and care. That balance is the candle, and it is also the game.\n\nDesigners should also protect the pleasure of calm. Wax gloss fades, frames rise, and rows of tapers cool. Quiet beats make finished candles feel earned. Scoring should leave room for scent, colour, and ceremony. Bench time cannot capture a well-made pair. Indices guide tuning without becoming the whole value.\n\nIn short, dipping teaches staged causality through repeated layers. Temperature opens growth, cooling sets tempo, and centring secures the burn. A game built on those distinctions can be calm and exacting. It can welcome beginners while rewarding expert patience. The flame remains the moment where geometry becomes light. That moment deserves the whole system behind it.\n\nFuture prototypes should also test sensory accessibility. Quality cues must not depend on colour alone. Diameter rings, labels, and plain-language warnings can support more players. Straightness previews can use shape as well as hue. These aids widen participation without flattening the craft. A candle game should invite many hands to the vat. Material judgement grows stronger when feedback is inclusive. Calm repetition should remain welcoming, not exclusionary."
+    }
+  ],
+  "slug": "beeswax-candle-dipping-layer-thickness-wick-eccentricity-game-design",
+  "tables": [
+    {
+      "caption": "Layer thickness, dip count and bench time by wax temperature and cooling interval",
+      "headers": [
+        "Wax (C)",
+        "Cooling (s)",
+        "Thickness (mm)",
+        "Dips",
+        "Bench time (min)"
+      ],
+      "rows": [
+        [
+          "65",
+          "5",
+          "0.363",
+          "27",
+          "4.0"
+        ],
+        [
+          "65",
+          "60",
+          "0.541",
+          "18",
+          "19.2"
+        ],
+        [
+          "72",
+          "15",
+          "0.345",
+          "28",
+          "8.9"
+        ],
+        [
+          "80",
+          "15",
+          "0.259",
+          "37",
+          "11.7"
+        ],
+        [
+          "88",
+          "5",
+          "0.159",
+          "60",
+          "9.0"
+        ],
+        [
+          "88",
+          "60",
+          "0.238",
+          "40",
+          "42.7"
+        ]
+      ],
+      "source": "Author's deterministic simulation described in the Method section"
+    },
+    {
+      "caption": "Minimum wall and wall ratio by wick eccentricity at eleven millimetre radius",
+      "headers": [
+        "Offset (mm)",
+        "Minimum wall (mm)",
+        "Maximum wall (mm)",
+        "Wall ratio"
+      ],
+      "rows": [
+        [
+          "0",
+          "11.0",
+          "11.0",
+          "1.000"
+        ],
+        [
+          "0.5",
+          "10.5",
+          "11.5",
+          "0.913"
+        ],
+        [
+          "1",
+          "10.0",
+          "12.0",
+          "0.833"
+        ],
+        [
+          "2",
+          "9.0",
+          "13.0",
+          "0.692"
+        ],
+        [
+          "3",
+          "8.0",
+          "14.0",
+          "0.571"
+        ]
+      ],
+      "source": "Author's deterministic simulation described in the Method section"
+    }
+  ],
+  "title": "Beeswax Candle Dipping Layer Thickness, Cooling Interval and Wick Eccentricity in Game Design"
+}

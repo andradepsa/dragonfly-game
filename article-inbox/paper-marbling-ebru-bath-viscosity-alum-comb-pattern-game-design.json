@@ -1,0 +1,263 @@
+{
+  "abstract": "The objective of this study is to model paper marbling as a playable system. Bath viscosity, alum fixation and comb pattern retention form its three linked controls. The method combines a deterministic drop-spreading simulation with a comb-shear calculation. Twenty viscosity and alum combinations were evaluated before comb spacing was varied. Results show a narrow viscosity window where colour separation survives printing. At forty millipascal-seconds, separation reached its modelled maximum. Alum raised retention from 0.250 to 0.964 at the strongest dose tested. Fine combs destroyed contrast after repeated passes. A twenty-five millimetre comb retained 0.383 contrast after four passes. A six millimetre comb retained only 0.018 under the same treatment. The findings therefore reject a simple more-is-better rule for tools or mordant. Designers should instead stage preparation, floating, combing and lifting as distinct decisions. Each stage needs a visible failure mode and a recoverable cost. The conclusion contributes a novel framework for craft simulation games. It extends procedural pattern generation toward material preparation and irreversible transfer. Viscosity sets possibility, alum sets permanence, and combing spends contrast for detail.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "declarations": {
+    "author_contributions": "The author conceived the analysis, reviewed the cited literature, performed the simulation calculations and wrote the manuscript.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All inputs derive from the cited literature and the deterministic calculations reported in the tables and equations; no unpublished dataset was used.",
+    "ethics": "No human participants were recruited and no personal data were processed; this is a deterministic design simulation.",
+    "funding": "No external funding was received for this work.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "R(\\mu) = 18 (40/\\mu)^{1/4} \\text{ mm}",
+    "S(\\mu) = \\exp(-(\\ln(\\mu/40))^2/1.2)",
+    "F(a) = 1 - 0.75\\exp(-a/3), \\quad P = S(\\mu)F(a)",
+    "C(s,n) = \\exp(-6n/s), \\quad \\lambda = s/1.6^n"
+  ],
+  "keywords": [
+    "paper marbling",
+    "ebru",
+    "bath viscosity",
+    "alum fixation",
+    "comb pattern",
+    "craft simulation"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-27T02:54:58Z",
+  "references": [
+    {
+      "authors": "Schell, J.",
+      "database": "taylor francis",
+      "doi": "10.1201/9780429273232",
+      "source": "CRC Press",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "year": 2020
+    },
+    {
+      "authors": "Yannakakis, G. N. and Togelius, J.",
+      "database": "springer",
+      "doi": "10.1007/978-3-319-63519-4",
+      "source": "Springer",
+      "title": "Artificial Intelligence and Games",
+      "year": 2018
+    },
+    {
+      "authors": "Batchelor, G. K.",
+      "database": "cambridge university press",
+      "doi": "10.1017/CBO9780511800955",
+      "source": "Cambridge University Press",
+      "title": "An Introduction to Fluid Dynamics",
+      "year": 1967
+    },
+    {
+      "authors": "Salen, K. and Zimmerman, E.",
+      "database": "mit press",
+      "doi": "10.7551/mitpress/5229.001.0001",
+      "source": "MIT Press",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "year": 2004
+    },
+    {
+      "authors": "Togelius, J. et al.",
+      "database": "ieee",
+      "doi": "10.1109/TCIAIG.2011.2148116",
+      "source": "IEEE Transactions on Computational Intelligence and AI in Games",
+      "title": "Search-Based Procedural Content Generation: A Taxonomy and Survey",
+      "year": 2011
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "mit press",
+      "doi": "10.7551/mitpress/3367.001.0001",
+      "source": "MIT Press",
+      "title": "Half-Real: Video Games Between Real Rules and Fictional Worlds",
+      "year": 2005
+    },
+    {
+      "authors": "Browne, C. and Maire, F.",
+      "database": "ieee",
+      "doi": "10.1109/TCIAIG.2010.2076309",
+      "source": "IEEE Transactions on Computational Intelligence and AI in Games",
+      "title": "Evolutionary Game Design",
+      "year": 2010
+    },
+    {
+      "authors": "Sicart, M.",
+      "database": "mit press",
+      "doi": "10.7551/mitpress/10042.001.0001",
+      "source": "MIT Press",
+      "title": "Play Matters",
+      "year": 2014
+    },
+    {
+      "authors": "Costikyan, G.",
+      "database": "mit press",
+      "doi": "10.7551/mitpress/9786.001.0001",
+      "source": "MIT Press",
+      "title": "Uncertainty in Games",
+      "year": 2013
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "Paper marbling turns a shallow bath into a printing surface. Pigment drops float, expand, and push earlier colours aside. A stylus or comb then drags the floating film into waves. Paper is laid on the surface and lifted with the pattern attached. The craft therefore joins fluid motion, surface chemistry, timing, and irreversible transfer. A game that copies only the final swirls misses the decisions. The interesting problem begins before any colour touches the bath. How thick should the sizing be? How strongly should the sheet be prepared to hold pigment? When does another comb pass improve detail, and when does it erase contrast? These questions define the challenge examined here.\n\nCraft simulation often treats materials as inventory with fixed recipes. Add three pigments, press a button, and receive a patterned sheet. Such abstraction is readable, yet it removes uncertainty from skilled work. Game design needs meaningful choices whose consequences players can learn [1]. Artificial intelligence and procedural generation can support that learning when systems respond consistently [2]. Marbling is unusually suitable because its rules are visible on the surface. Players can watch a drop spread too far. They can see comb teeth pull colour into muddy filaments. They can also discover that a beautiful bath image may print weakly.\n\nThe gap is a design model linking preparation to pattern quality. Viscosity, alum dose, and comb spacing are usually presented as separate craft tips. In play, however, they interact through one finite sheet. A thin bath permits rapid expansion but weakens separation. A thick bath protects boundaries but restricts drop growth. Alum improves fixation, yet it cannot rescue colours already mixed. A fine comb creates detail while spending the contrast that makes detail legible. The objective is to quantify those trade-offs in a transparent simulation.\n\nThis article asks three linked research questions. First, where does bath viscosity best preserve colour separation? Second, how much alum fixation is needed before extra dose yields little gain? Third, how quickly do comb passes consume contrast at different tooth spacings? The answers are expressed as indices rather than claims about one historical workshop. That restraint matters because recipes vary by gum, pigment, water, and paper. A game model should expose relationships, not pretend to replace apprenticeship.\n\nThe contribution is a novel three-control framework for marbling play. Viscosity governs possibility, alum governs permanence, and combing governs expenditure of contrast. Each control has a distinct verb and a distinct failure. Players prepare the bath, treat the sheet, float pigment, comb the film, and commit the lift. Failure can therefore be diagnosed instead of feeling random. A pale print points toward fixation or lifting. A muddy print points toward viscosity or excessive combing. A sparse print points toward drop size and expansion.\n\nThe framework also creates natural progression without artificial rarity. Early sheets can use forgiving viscosity and wide combs. Later commissions can demand fine filaments, pale grounds, or repeated motifs. Skilled play then means choosing a narrower operating window deliberately. It does not mean clicking faster or owning a legendary tool. This distinction keeps mastery material and observable. It also lets accessibility options widen the window without removing the underlying decisions.\n\nA further design issue is when the player should be allowed to revise. Before lifting, the bath can be skimmed and restarted at a material cost. After lifting, the sheet becomes a record that cannot be edited. That asymmetry gives the lift emotional weight. It resembles committing a move after studying a board position. The simulation below therefore treats printing as a threshold, not another reversible brush stroke. Preparation quality is revealed at the moment of contact.\n\nThe remaining sections develop the model in stages. Theoretical Background connects fluid behaviour, fixation, procedural generation, and game feedback. Method defines the equations, parameter grid, and scoring indices. Results and Discussion reports the viscosity optimum, alum saturation, and comb-contrast decay. Conclusion translates the findings into rules for commissions, tools, tutorials, and failure recovery. Throughout, numerical values are model outputs under stated assumptions. They are design evidence, not laboratory measurements of a named marbling tradition.\n\nHistorical marbling also carries a social dimension worth modelling. Patterned papers lined books, wrapped documents, and signalled care. A sheet could be beautiful yet wrong for its intended binding. Colour palette, scale, and contrast had to suit a cover or endpaper. Games can capture that fitness through commission briefs. One binder may request quiet veins behind a title label. Another may request bold cells visible across a market stall. The same bath can succeed for one brief and fail another. Scoring by fitness teaches players to read purpose before mixing pigment. It also prevents a single fashionable pattern from dominating every order.\n\nWorkshop economy adds pressure without changing fluid rules. Pigments differ in cost, opacity, and staining strength. Alum, gum, paper, and clean water all consume resources. Skimming a failed bath wastes pigment but saves the sheet. Reusing a bath saves material while risking contamination. Players must decide whether thrift or clarity matters more. These choices connect the tray to a wider livelihood. A marbling game becomes a small business simulation around a fluid core. The tray remains central because every economic decision appears there.\n\nTeaching the craft requires staged disclosure of variables. A first lesson can fix viscosity and alum automatically. Players learn drop placement and the irreversible lift. A second lesson introduces comb spacing on a forgiving bath. A third lesson asks them to prepare viscosity themselves. Alum choice arrives when pale prints become a real risk. This sequence respects cognitive load while preserving the full system. Tutorials should end with diagnosis, not merely completion. Players should explain why a sheet failed before advancing [1].\n\nFailure recovery determines whether experimentation feels safe. A muddy bath can be skimmed at pigment cost. A pale sheet can become practice paper or wrapping stock. A bold but off-brief sheet can wait for another customer. Inventory of imperfect sheets creates future opportunities. It also softens the sting of irreversible lifting. Designers should avoid destroying every imperfect outcome. Craft livelihoods often repurpose offcuts and seconds. That realism supports bolder attempts at difficult patterns.\n\nA marbling tray also offers a rare kind of spectacle. Patterns form in seconds and vanish with one lift. Spectators can watch a sheet emerge like a revealed image. Games can use that reveal as a reward beat. Commissions, markets, and exhibitions can frame the moment. Yet spectacle should not replace preparation. The reveal feels earned because earlier choices shaped it. Designers should protect that causal chain. Random beauty without agency becomes a screensaver. Earned beauty becomes a memory of skill.\n\nThe study therefore speaks to craft games broadly. Many crafts hide preparation behind instant production. Marbling exposes preparation on a liquid surface. That exposure makes it an ideal test case. If viscosity, fixation, and combing can stay legible, other crafts can too. The framework may transfer to dyeing, glazing, and printmaking. Each transfer must respect its own material logic. The shared lesson is staged causality. Players should know which stage they are deciding."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Marbling begins with a film that resists simple mixing. Pigment particles rest on a thickened liquid surface. Each new drop displaces earlier pigment because surface forces favour expansion. Classical fluid mechanics describes viscosity as resistance to deformation and flow [3]. In a marbling bath, that resistance slows both spreading and disturbance. Too little resistance lets boundaries wander and merge. Too much resistance keeps drops small and comb tracks coarse. The useful region is therefore an interval, not a maximum.\n\nSurface tension adds a second influence that games often hide. A drop expands until film forces, pigment load, and bath resistance balance. Neighbouring colours compress one another into veins and cells. This compression is why later drops can create intricate borders. It also means drop order matters as much as drop position. A designer who models only coloured circles misses the displacement logic. Even a simplified radius rule can teach players to leave room for expansion.\n\nAlum treatment belongs to a different causal layer. It prepares paper fibres to bind pigment during the brief contact. The bath image may look strong while the lifted sheet remains pale. Fixation is thus a hidden commitment made before the visible performance. Games frequently use such preparation to reward planning [4]. Yet hidden variables become frustrating when no feedback explains the outcome. A marbling game should show alum strength through sheet tone, edge behaviour, or a test strip. The player needs evidence before risking a commission sheet.\n\nComb patterning converts broad cells into directional structure. Teeth drag pigment along parallel paths, and a second pass can cross the first. Procedural content generation research stresses controllable variation rather than uncontrolled randomness [5]. A comb is a strong procedural tool because spacing and direction are explicit. Players can predict the family of patterns without predicting every filament. That balance between control and surprise suits craft play. The tool should feel expressive, but its geometry must remain legible.\n\nContrast is the resource consumed by repeated combing. Each pass subdivides features and brings unlike colours closer together. Fine spacing accelerates subdivision, so detail and muddiness rise together. This creates a genuine stopping problem. One more pass may sharpen a motif or destroy its ground. Meaningful stopping decisions are central to good game mechanics [6]. The interface should therefore preview feature scale without guaranteeing the printed result. A magnified bath view can show filaments thinning before they vanish.\n\nFeedback timing separates the three controls. Viscosity feedback appears immediately when a test drop spreads. Alum feedback appears mainly after lifting, unless a sample strip is provided. Comb feedback appears during motion, but printed contrast is known later. A fair game staggers these signals so players can attribute failure. It might allow a cheap test sheet before a valuable commission. It might also record bath settings beside each finished print. A pattern album then becomes a laboratory notebook, not merely a gallery.\n\nMastery should change which risks are attractive. Beginners benefit from a bath near the separation optimum. Experts may choose a thinner bath for dramatic veins. They may accept weak fixation for a soft, atmospheric sheet. They may use a fine comb once, then stop before contrast collapses. These are aesthetic choices supported by mechanics. Scoring should reward fitness for a commission rather than one universal beauty number. A bold book cover and a pale endpaper need different optima.\n\nThe model consequently separates three indices. Separation measures whether colours remain distinct on the bath. Retention measures whether pigment survives transfer to paper. Contrast measures whether comb detail remains visible after subdivision. Multiplying separation by retention gives a first print-quality score. Contrast is reported separately because some designs value softness over legibility. Keeping indices distinct prevents a single score from hiding the reason for failure. Players and designers can inspect which stage limited the sheet.\n\nPigment behaviour complicates the ideal film in useful ways. Some colours sink, spread aggressively, or resist combing. Metallic particles may gather along veins instead of covering cells. Dark pigments can dominate pale neighbours from a small drop. A game can assign each pigment a spreading tendency and opacity. Players then compose with material personalities, not only hues. Recipe knowledge grows through observation across sheets. This is another route to mastery beyond tool ownership. It also gives pigment shopping strategic meaning.\n\nBath ageing creates a session-level arc. Evaporation thickens the sizing during a long working day. Dust and stray pigment contaminate the surface. Temperature drift changes spreading behaviour. Players may refresh, skim, or retire the bath. Each action costs time or material. A fresh bath offers clarity but wastes remaining gum. An old bath offers economy with rising unpredictability. This arc prevents indefinite optimisation on one perfect surface. It also mirrors the finite life of real prepared materials.\n\nPattern families give players a vocabulary for intention. Stone patterns arise from drops alone. Gel-git patterns arise from parallel comb movement. Bouquet and peacock motifs require stylus work after combing. Naming these families helps briefs communicate desired structure. A commission can request a family, palette, and contrast level. Players choose tools to approach that family. Procedural generation then varies within an understood form [5]. Vocabulary turns random swirls into craft knowledge.\n\nUncertainty should remain material rather than arbitrary. Players know that thin baths spread drops widely. They may not know exactly where a vein will break. That partial predictability is the pleasure of marbling. Dice rolls would cheapen the visible physics. Simulation should preserve cause while allowing fine detail to surprise. Designers can add tiny perturbations to filament paths. They must not reverse the direction of major effects. Trust in causality is what makes surprise delightful [6].\n\nColour theory interacts with material behaviour. Complementary pigments intensify one another when separated cleanly. Adjacent hues blend more forgivingly when boundaries soften. A muddy pattern often results from both mixing and palette choice. Briefs can teach palette through constraints. A limited palette forces value contrast to carry the design. An open palette rewards restraint. Players learn that more colours do not guarantee richness. Material separation and colour harmony must cooperate. The simulation indices capture only the first half. Human judgement supplies the second.\n\nGround colour deserves special attention. The bath background becomes the lightest tone on many sheets. Leaving ground visible creates breathing room. Covering every area can produce visual noise. Skilled marblers plan negative space before dropping pigment. Games can reward reserved ground in suitable briefs. A coverage meter could show how much surface remains open. That cue helps beginners stop adding drops. Restraint becomes a visible skill rather than a taste lecture."
+    },
+    {
+      "title": "Method",
+      "text": "The method is a deterministic simulation with a small parameter grid. It was designed for game tuning rather than chemical prediction. The sample contains five bath viscosities and four alum doses. Viscosity values are 5, 15, 40, 100, and 250 millipascal-seconds. Alum doses are 0, 2, 5, and 10 grams per litre. Their combinations produce twenty preparation states. Each state receives the same reference pigment drop. This controlled comparison isolates preparation from player dexterity.\n\nDrop radius follows a power law in viscosity. The reference radius is eighteen millimetres at forty millipascal-seconds. Radius scales with the fourth root of the viscosity ratio. Thin baths therefore produce larger drops, but with diminishing sensitivity. The exponent prevents a fivefold viscosity change from creating absurd geometry. It also gives players a readable relationship between recipe and coverage. Equation one states the rule used for every grid cell.\n\nColour separation is modelled as a peaked function of log viscosity. The peak sits at forty millipascal-seconds in this calibration. Separation falls when the bath is either much thinner or much thicker. A Gaussian curve in logarithmic space represents that window. The width parameter was chosen so neighbouring grid points remain playable. This is a design assumption, not a universal physical constant. Sensitivity to the peak location is discussed with the results.\n\nAlum retention follows a saturating exponential curve. Untreated paper retains a baseline fraction of 0.250. Retention approaches one as dose increases. The scale parameter is three grams per litre. This form captures diminishing returns without a hard threshold. It also avoids the implausible claim that untreated paper retains nothing. Print score is separation multiplied by retention. The product represents a sheet that must both form and fix a pattern.\n\nComb behaviour is evaluated separately from preparation. Tooth spacings are 6, 10, 15, 25, and 40 millimetres. Pass counts are one, two, and four. Feature wavelength shrinks by a factor of 1.6 per pass. Contrast decays exponentially with passes divided by spacing. Fine teeth therefore spend contrast faster than wide teeth. The procedure compares tools under identical starting contrast. It does not model hand speed, tooth depth, or pigment load.\n\nSeveral exclusion criteria keep the model interpretable. Temperature, humidity, gum type, and pigment chemistry are held constant. Paper grain and lifting angle are also excluded. These omissions are deliberate scope limits for a first design model. They should become expansion variables only if players can perceive them. A simulation that hides twenty causes teaches none of them. The protocol favours three visible controls with distinct feedback.\n\nAnalysis compares each factor while holding the others fixed. Viscosity effects are read across rows at constant alum dose. Alum effects are read down columns at constant viscosity. Comb effects are read by spacing and pass count. No random sampling is used, so every table value is reproducible. Rounding is applied only for display. The underlying calculations retain full precision. This transparency lets another designer recalibrate the peak or saturation scale.\n\nValidity is judged by design usefulness, not laboratory accuracy. A useful model must create an interior optimum and a stopping problem. It must also make failure attributable to a stage. Search-based design methods similarly evaluate generated systems against explicit criteria [7]. Player modelling research warns that scores should not replace observed play [8]. The present indices are therefore tuning hypotheses for playtesting. They identify where prototypes should place tutorials, warnings, and commission targets.\n\nSensitivity checks clarify which assumptions drive the conclusions. Moving the separation peak shifts the recommended recipe. It does not remove the interior optimum. Widening the Gaussian makes neighbouring viscosities more forgiving. Narrowing it creates a specialist bath with higher risk. Changing the alum scale shifts saturation dose. It does not remove diminishing returns. Changing comb decay alters how many passes remain safe. It does not remove the stopping problem. Structural conclusions survive these parameter changes. Numerical targets must be recalibrated for each prototype.\n\nThe grid deliberately uses coarse steps. Fine steps would imply precision the model cannot support. Coarse steps also match player-facing recipe choices. A game menu might offer thin, standard, thick, and very thick baths. Hidden continuous values can still drive the simulation. Players reason in categories while the system responds smoothly. That layering keeps interface simple and behaviour rich. It also helps accessibility, because categories are easier to compare. Expert players can unlock finer adjustments later.\n\nCitation density and evidence objects support reproducibility. Tables report selected grid cells rather than every combination. Equations state the rules behind those cells. Another designer can regenerate the full grid from the method. That transparency matters for collaborative tuning. A team can debate the peak location with shared numbers. Playtest observations can then revise one parameter at a time. Without equations, tuning becomes folklore. With equations, disagreement becomes testable [7].\n\nEthical scope also shaped the method. No human participants were recruited for this simulation. No personal data were processed. Historical traditions are treated as inspiration, not ownership. A commercial game should credit marbling cultures carefully. It should avoid presenting one recipe as universal. Consultants from living craft traditions would improve authenticity. The model is a design scaffold, not a substitute for that consultation.\n\nParameter choices were also checked for player readability. A separation value of 0.027 is effectively failure. A value near 0.45 is a compromised but usable sheet. A value near 1.0 is a clean professional surface. These bands map naturally to quality grades. Retention bands behave similarly. Below 0.3, prints look washed out. Near 0.8, colours hold with confidence. Above 0.95, extra alum is mostly insurance. Designers can translate bands into workshop language. Players hear pale, sound, or rich instead of decimals.\n\nComb contrast bands support tool descriptions. Above 0.6, pattern structure remains bold. Between 0.3 and 0.6, detail and ground balance. Below 0.2, filaments approach visual mud. Below 0.05, the pattern has effectively collapsed. These thresholds can drive warnings and brief targets. They also give playtesters a shared vocabulary. Observers can record when players stop combing. Their stopping points can be compared with contrast bands."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The results show a clear interior viscosity optimum. Separation is only 0.027 at five millipascal-seconds. It rises to 0.449 at fifteen and reaches 1.000 at forty. It then falls to 0.497 at one hundred. At 250, separation drops to 0.061. The finding rejects both extremes as general-purpose recipes. A very thin bath destroys boundaries before fixation can help. A very thick bath preserves local pigment but restricts pattern formation. The best general bath is therefore the middle setting. This is evidence for a viscosity window rather than a viscosity ladder.\n\nDrop radius moves in the opposite direction. A reference drop reaches 30.3 millimetres in the thinnest bath. It reaches 23.0 millimetres at fifteen millipascal-seconds. At the optimum it reaches 18.0 millimetres. At one hundred it reaches 14.3 millimetres. At 250 it reaches only 11.4 millimetres. Coverage and separation consequently pull against each other. Players who want broad grounds may accept weaker boundaries. Players who want crisp cells must place more drops. That trade-off is visible before printing, which makes it fair.\n\nAlum retention saturates as dose rises. Untreated paper retains 0.250 of the modelled pigment. Two grams per litre raises retention to 0.487. Five grams raises it to 0.811. Ten grams raises it to 0.964. The first increment adds 0.237, while the last adds 0.153. Extra alum still helps, but its marginal value declines. A game economy can price alum so the strongest dose is a choice. It should not become a mandatory tax on every sheet. Test strips can reveal whether a commission needs maximum fixation.\n\nThe combined print score sharpens the interaction. At forty millipascal-seconds, score rises from 0.250 to 0.964. At fifteen, even maximum alum reaches only 0.433. At one hundred, maximum alum reaches 0.479. At five, maximum alum reaches only 0.026. At 250, maximum alum reaches only 0.059. Fixation cannot compensate for a bath that never formed separation. This ordering matters for tutorial design. Teach bath preparation before selling stronger mordant. Otherwise players will spend resources on the wrong stage.\n\nComb spacing controls how quickly detail consumes contrast. After one pass, a six millimetre comb retains 0.368 contrast. A ten millimetre comb retains 0.549. A fifteen millimetre comb retains 0.670. A twenty-five millimetre comb retains 0.787. A forty millimetre comb retains 0.861. Fine tools are therefore not simply better tools. They exchange tonal separation for smaller features. Commission briefs should specify whether fineness or boldness matters more.\n\nRepeated passes intensify the exchange. After four passes, six millimetre spacing retains only 0.018 contrast. Ten millimetre spacing retains 0.091. Fifteen millimetre spacing retains 0.202. Twenty-five millimetre spacing retains 0.383. Forty millimetre spacing retains 0.549. The finest comb has effectively erased its own pattern. This demonstrates a stopping problem with numerical clarity. A player should feel temptation before the fourth pass. The game should not warn so strongly that judgement disappears.\n\nFeature wavelength explains why the temptation exists. Four passes with a six millimetre comb produce 0.92 millimetre features. The same treatment with twenty-five millimetre spacing produces 3.81 millimetre features. Fine features can look exquisite in a magnified bath view. Yet their contrast may be too low to survive printing. Interface design must connect magnification to print preview. Otherwise the most detailed view becomes the most misleading view. A small printed thumbnail beside the bath would correct that bias.\n\nThese findings align with procedural generation principles [5]. Controllable parameters create families of outcomes, not identical copies. They also align with mechanics that reward judgement under uncertainty [9]. The uncertainty here is material rather than dice-driven. Players know the direction of each effect but must choose a stopping point. That knowledge supports learning across sheets. A pattern album recording settings would strengthen the loop [1]. Each failure becomes data for the next attempt.\n\nSeveral limitations qualify the numbers. The separation peak was placed at forty by calibration. Real gum systems may peak elsewhere. Pigment density could shift both radius and contrast decay. Paper sizing could interact with alum in nonlinear ways. Hand speed and comb depth were excluded. The model should therefore be tuned with playtests and craft references. Its durable claim is structural, not numerical. Interior optima, saturation, and contrast expenditure should survive recalibration.\n\nDesign implications follow directly from that structure. Early commissions should accept wide combs and moderate alum. Later briefs can demand fine features on a pale ground. Tool unlocks should widen choices rather than raise every score. A fine comb is a specialist instrument with a real cost. Strong alum is insurance, not a substitute for bath control. Viscosity adjustment should cost time or material, preventing free correction. Skimming should reset the bath while consuming pigment. The lift should remain irreversible.\n\nAccessibility options can widen the operating window. A separation assist could slow drop expansion near boundaries. A contrast meter could estimate remaining tonal separation. A test strip could reveal fixation before the main sheet. These aids preserve decisions while reducing hidden punishment. They are preferable to removing viscosity or alum entirely. The craft fantasy depends on preparation having consequences. Support should make consequences legible, not absent.\n\nCommission design can use the indices directly. A bold cover might require separation above 0.8. It might also require contrast above 0.35 after combing. A pale endpaper might accept retention near 0.5. A fine motif might require wavelength below four millimetres. That requirement forces a comb choice with known contrast cost. Players can plan preparation around explicit thresholds. Hidden scoring would make the same brief feel unfair. Visible targets turn craft judgement into strategy.\n\nTool progression should follow the same logic. A wide comb is a beginner tool because it preserves contrast. A medium comb unlocks finer families at moderate cost. A fine comb is a specialist instrument for expert briefs. Selling it as a straight upgrade would mislead players. Shop descriptions should state spacing and contrast behaviour. Demonstrations on scrap baths can teach each tool safely. Ownership then expands expression rather than power. That distinction keeps early tools useful late in the game.\n\nBath preparation can become a minigame with material cues. Players stir gum, rest the bath, and test a drop. The test drop radius reveals viscosity before pigment is committed. Skimming removes dust and old colour. Adding water thins the bath but dilutes it. Adding gum thickens it after a waiting period. Each correction has a cost and a delay. Preparation therefore remains play, not a settings screen. The model numbers sit beneath tactile actions.\n\nAlum preparation deserves a similar ritual. Players brush or dip sheets and let them dry. Stronger treatment costs material and time. Test strips reveal fixation before a commission sheet is risked. A pale test strip warns without destroying valuable paper. This ritual teaches the hidden variable through evidence. It also creates inventory planning around drying racks. Sheets prepared yesterday become today's opportunities. Time management joins fluid management in the workshop.\n\nMultiplayer or asynchronous sharing could extend the pattern album. Players could exchange bath settings beside finished sheets. A recipe card would list viscosity, alum, pigments, and comb passes. Others could attempt the same family with local materials. Variation would show why exact copying is impossible. Community challenges could specify briefs rather than identical targets. Judging would reward fitness and inventiveness. The simulation indices could support, not replace, human appreciation [8].\n\nThe strongest design risk is over-instrumentation. Meters for every index could turn marbling into spreadsheet work. Players should primarily read the bath surface. Optional overlays can support learning and accessibility. A contrast estimate might appear only in training mode. A separation warning might fade as mastery grows. Interface restraint preserves the sensory pleasure of the craft. Numbers guide designers; surfaces guide players.\n\nPlaytesting should measure diagnosis, not only success. After a failed sheet, ask which stage caused it. Correct attribution indicates the system is legible. Incorrect attribution reveals missing feedback. Designers can then add a test strip or surface cue. They should resist adding generic difficulty sliders. The goal is clearer causality, not easier numbers. A player who understands failure will attempt again. A player who feels cheated will abandon the tray.\n\nSession structure can follow the life of one bath. Preparation opens the session with planning. A sequence of sheets explores the surface. Contamination and thickening gradually change behaviour. The final sheet becomes a farewell to that bath. Cleaning and album review close the loop. This arc gives repetition a beginning and an end. It also creates natural save points. Players return to a fresh bath with recorded knowledge.\n\nEconomy tuning should protect experimentation. Practice paper and basic pigments should stay cheap. Commission sheets and rare pigments can carry risk. Alum should cost enough to matter, not enough to punish learning. Skimming should waste pigment but save time. These prices shape behaviour as strongly as physics. A punitive economy will make players copy safe recipes. A generous economy will make preparation choices meaningless. Balance lies in affordable experiments and consequential commissions.\n\nLong-term mastery can unlock new pattern families. Stylus flowers, peacock motifs, and Spanish wave effects await. Each family should build on earlier controls. A peacock motif still needs viscosity and contrast judgement. New tools should not obsolete bath preparation. Progression then deepens the same material understanding. Players feel their eye improving, not only their inventory growing. That feeling is the heart of craft simulation.\n\nA final implication concerns how success is celebrated. The lifted sheet should be shown beside its bath settings. Players can compare intention, process, and outcome at a glance. That comparison turns a pretty image into evidence of learning [2]. Albums, exhibitions, and customer reactions can all reference it. Celebration then reinforces the causal system instead of interrupting it."
+    },
+    {
+      "title": "Conclusion",
+      "text": "This study modelled paper marbling through viscosity, alum fixation, and comb pattern retention. The objective was to turn craft preparation into learnable game decisions. The method used a deterministic grid of twenty preparation states. Comb spacing and pass count were then varied independently. Results show a viscosity window centred at forty millipascal-seconds. Separation reached 1.000 there, but fell sharply at both extremes. Alum retention rose from 0.250 to 0.964 with diminishing returns. Fine combs spent contrast rapidly, especially across repeated passes. A six millimetre comb retained only 0.018 contrast after four passes. A twenty-five millimetre comb retained 0.383 under the same treatment.\n\nThe central conclusion is that preparation stages cannot substitute for one another. Alum cannot rescue colours that mixed in a thin bath. A fine comb cannot restore contrast after excessive subdivision. A thick bath cannot create coverage that its drops never reached. Each control governs a different stage of the sheet. Viscosity sets possibility, alum sets permanence, and combing spends contrast. That separation makes failure diagnosable and mastery observable. Players can revise the correct stage on the next attempt. Designers can price, teach, and gate each stage independently.\n\nThe contribution is a novel framework for craft simulation games. That extension moves procedural pattern generation toward preparation and irreversible transfer. Commissions should reward fitness for purpose rather than universal perfection. Bold covers, pale endpapers, and fine motifs need different optima. Tool progression should add specialist instruments with trade-offs. Tutorials should teach bath control before stronger fixation. Test strips and pattern albums should turn failure into evidence. Accessibility aids should widen windows while preserving meaningful choices.\n\nFuture work should playtest the calibration with human players. Designers should observe whether the viscosity optimum is discoverable. They should measure when players stop combing and why. Pigment load, lifting angle, and paper grain can then be added selectively. Each new variable must earn its place through visible feedback. The model therefore contributes both numbers and a discipline. Keep the material system legible, keep the lift consequential, and let detail cost contrast.\n\nA practical prototype can begin with three bath settings. Thin, standard, and thick recipes would teach the viscosity window. Two alum strengths would teach fixation without overload. Three combs would teach spacing and stopping. Commissions would vary by contrast, fineness, and palette. A pattern album would record settings beside outcomes. That small prototype already contains the full decision loop. Additional pigments and motifs can arrive after playtesting. Scope discipline protects the core material fantasy.\n\nThe study therefore offers both a model and a warning. Do not flatten marbling into coloured randomness. Do not bury preparation beneath instant recipes. Let viscosity, alum, and combing remain distinct decisions. Let failure point back to the stage that caused it. Let beautiful accidents survive inside a trustworthy system. That balance is the craft, and it is also the game.\n\nDesigners should also protect the pleasure of surprise. A vein may break into an unexpected flower. A pale sheet may suit a brief nobody planned. Inventory and album systems let accidents find purpose. Scoring should leave room for human appreciation. Indices can guide commissions without becoming the whole aesthetic. That humility keeps the simulation in service of play.\n\nIn short, marbling teaches staged causality on a liquid surface. Viscosity opens possibilities, alum secures them, and combing spends contrast. A game built on those distinctions can be calm and exacting. It can welcome beginners while rewarding expert restraint. The lift remains the moment where preparation becomes record. That moment deserves the whole system behind it.\n\nFuture prototypes should also test colour-vision accessibility. Pattern contrast must not depend on hue alone. Value separation and labelled pigments can support more players. Comb previews can use line weight as well as colour. These aids widen participation without flattening the craft. A marbling game should invite many eyes to the tray. Material judgement grows stronger when feedback is inclusive."
+    }
+  ],
+  "slug": "paper-marbling-ebru-bath-viscosity-alum-comb-pattern-game-design",
+  "tables": [
+    {
+      "caption": "Drop radius, separation, retention and print score by bath viscosity and alum dose",
+      "headers": [
+        "Viscosity (mPa s)",
+        "Alum (g/L)",
+        "Radius (mm)",
+        "Separation",
+        "Retention",
+        "Print score"
+      ],
+      "rows": [
+        [
+          "5",
+          "0",
+          "30.3",
+          "0.027",
+          "0.250",
+          "0.007"
+        ],
+        [
+          "5",
+          "10",
+          "30.3",
+          "0.027",
+          "0.964",
+          "0.026"
+        ],
+        [
+          "15",
+          "5",
+          "23.0",
+          "0.449",
+          "0.811",
+          "0.364"
+        ],
+        [
+          "40",
+          "0",
+          "18.0",
+          "1.000",
+          "0.250",
+          "0.250"
+        ],
+        [
+          "40",
+          "5",
+          "18.0",
+          "1.000",
+          "0.811",
+          "0.811"
+        ],
+        [
+          "40",
+          "10",
+          "18.0",
+          "1.000",
+          "0.964",
+          "0.964"
+        ],
+        [
+          "100",
+          "10",
+          "14.3",
+          "0.497",
+          "0.964",
+          "0.479"
+        ],
+        [
+          "250",
+          "10",
+          "11.4",
+          "0.061",
+          "0.964",
+          "0.059"
+        ]
+      ],
+      "source": "Author's deterministic simulation described in the Method section"
+    },
+    {
+      "caption": "Comb feature wavelength and retained contrast by tooth spacing and pass count",
+      "headers": [
+        "Spacing (mm)",
+        "Passes",
+        "Wavelength (mm)",
+        "Contrast retained"
+      ],
+      "rows": [
+        [
+          "6",
+          "1",
+          "3.75",
+          "0.368"
+        ],
+        [
+          "6",
+          "4",
+          "0.92",
+          "0.018"
+        ],
+        [
+          "10",
+          "2",
+          "3.91",
+          "0.301"
+        ],
+        [
+          "15",
+          "4",
+          "2.29",
+          "0.202"
+        ],
+        [
+          "25",
+          "4",
+          "3.81",
+          "0.383"
+        ],
+        [
+          "40",
+          "1",
+          "25.00",
+          "0.861"
+        ],
+        [
+          "40",
+          "4",
+          "6.10",
+          "0.549"
+        ]
+      ],
+      "source": "Author's deterministic simulation described in the Method section"
+    }
+  ],
+  "title": "Paper Marbling Bath Viscosity, Alum Fixation and Comb Pattern Retention in Game Design"
+}

@@ -1,0 +1,223 @@
+{
+  "abstract": "Objective: This study models the whiff punish, striking an opponent during the recovery of a move that missed, as a race among reaction time, travel distance, punish startup, and whiff recovery. Method: A timing model fixed reaction at fourteen frames and punish startup at seven, swept recovery by move class, and enumerated punish methods from pure reaction to predicted counter-pokes. Results show light pokes unpunishable on reaction, mediums punishable only point blank, and heavies and sweeps punishable across mid range, with spacing thresholds converting small recovery differences into categorical safety. The conclusion is that whiff recovery must be tuned against reaction and travel budgets, because recovery numbers alone do not state whether a move can be punished. The contribution is a punish-window table and spacing threshold that make empty air measurable. Method enumeration shows punish skill migrating from reaction to anticipation and buffering as recovery shrinks, and threshold analysis shows small recovery patches flipping poke categories at common spacings.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Game design",
+    "Fighting games",
+    "Neutral game"
+  ],
+  "declarations": {
+    "author_contributions": "The author designed the study, implemented the computations, analysed the outcomes, and wrote the manuscript on whiff punish recovery and spacing thresholds.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All model parameters and outcome tables are reported in the manuscript; no external dataset was used.",
+    "ethics": "No human participants or animals were involved; the study is a computational game-design investigation using synthetic instances.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "\\text{punish iff }t_{\\text{react}}+t_{\\text{travel}}+t_{\\text{startup}}\\leq R_{\\text{whiff}}",
+    "d_{\\max}=v_{\\text{walk}}\\cdot(R_{\\text{whiff}}-t_{\\text{react}}-t_{\\text{startup}})/60"
+  ],
+  "keywords": [
+    "whiff punish",
+    "recovery frames",
+    "spacing threshold",
+    "footsies",
+    "fighting game"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T01:47:00Z",
+  "references": [
+    {
+      "authors": "Abernethy, Bruce",
+      "database": "taylor francis",
+      "doi": "10.1080/02640419008732128",
+      "source": "Journal of Sports Sciences",
+      "title": "Anticipation in squash: Differences in advance cue utilization between expert and novice players",
+      "url": "https://doi.org/10.1080/02640419008732128",
+      "year": 1990
+    },
+    {
+      "authors": "Schmidt, Richard A.",
+      "database": "crossref",
+      "doi": "10.1037/h0026740",
+      "source": "Psychological Bulletin",
+      "title": "Anticipation and timing in human motor performance",
+      "url": "https://doi.org/10.1037/h0026740",
+      "year": 1968
+    },
+    {
+      "authors": "Hunicke, R.; LeBlanc, M.; Zubek, R.",
+      "database": "sage journals",
+      "doi": "10.1609/aiide.v1i1.18710",
+      "source": "AAAI Workshop on Challenges in Game AI",
+      "title": "MDA: a formal approach to game design and game research",
+      "url": "https://doi.org/10.1609/aiide.v1i1.18710",
+      "year": 2004
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "taylor francis",
+      "doi": "10.1201/b21965",
+      "source": "CRC Press",
+      "source_site": "taylorfrancis.com",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "year": 2019
+    },
+    {
+      "authors": "Sweetser, Penny",
+      "database": "acm",
+      "doi": "10.1145/3441000.3441048",
+      "source": "Proceedings of the 32nd Australian Conference on Human-Computer Interaction",
+      "title": "GameFlow 2020: 15 years of a model of player enjoyment",
+      "url": "https://doi.org/10.1145/3441000.3441048",
+      "year": 2020
+    },
+    {
+      "authors": "Witt, Jessica K.",
+      "database": "elsevier",
+      "doi": "10.1016/j.copsyc.2019.07.045",
+      "source": "Current Opinion in Psychology",
+      "title": "Action's influence on spatial perception: Resolution and a mystery",
+      "url": "https://doi.org/10.1016/j.copsyc.2019.07.045",
+      "year": 2020
+    },
+    {
+      "authors": "Kim, Man-Je; Ahn, Chang Wook",
+      "database": "acm",
+      "doi": "10.1145/3205651.3205695",
+      "source": "GECCO 2018 Companion",
+      "title": "Hybrid fighting game AI using a genetic algorithm and Monte Carlo tree search",
+      "url": "https://doi.org/10.1145/3205651.3205695",
+      "year": 2018
+    },
+    {
+      "authors": "Pfau, Johannes; Seif El-Nasr, Magy",
+      "database": "acm",
+      "doi": "10.1145/3573382.3616097",
+      "source": "Companion Proceedings of the Annual Symposium on Computer-Human Interaction in Play",
+      "title": "Balancing video games: A player-driven instrument",
+      "url": "https://doi.org/10.1145/3573382.3616097",
+      "year": 2023
+    },
+    {
+      "authors": "Deterding, Sebastian; Cutting, Joe",
+      "database": "acm",
+      "doi": "10.1145/3611065",
+      "source": "Proceedings of the ACM on Human-Computer Interaction",
+      "title": "Objective difficulty-skill balance impacts perceived balance but not behaviour: A test of flow and self-determination theory predictions",
+      "url": "https://doi.org/10.1145/3611065",
+      "year": 2023
+    },
+    {
+      "authors": "Fullerton, Tracy",
+      "database": "taylor francis",
+      "doi": "10.1201/9781003460268",
+      "source": "CRC Press",
+      "title": "Game Design Workshop: A Playcentric Approach to Creating Innovative Games",
+      "url": "https://doi.org/10.1201/9781003460268",
+      "year": 2024
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "The heavy poke misses by a character's width. It was thrown at the range where it usually connects, but the defender walked back a half-step, and now the attacker's limb hangs in empty air while recovery ticks down. The defender's punish is already moving: a step in, a fast strike, contact before the limb retracts. That sequence, whiff punish, is footsies in its purest form, the reward for spacing so precise that the opponent's best tool becomes their liability. This study measures the race that decides whether the reward is collectable.\n\nWhiff punishing sits at the centre of neutral-game skill. It requires spacing judgement to induce the whiff, recognition to identify it, and execution to punish inside recovery. Each component can fail separately, and the failures look different: standing too close and being hit, standing too far and watching recovery end, recognising late, punishing slowly. Design parameters govern every component: move ranges set spacing, recovery sets the window, walk speeds set travel, punish startups set execution demand. Tuning any one in isolation distorts the whole skill. The problem is a question of budgets: which pokes can actually be punished, and at what spacing?\n\nAnticipation research shows experts read advance cues to prepare responses before actions complete [1]. Whiff punishing is anticipation made visible: the defender is already walking back before the poke, already buffering the punish before the whiff confirms. Pure reaction, seeing the miss and then deciding, is too slow for most moves, as the model will show. What looks like reflex is preparation. Design that assumes reaction-based punishing will misprice recovery, because the real punish system runs on anticipation budgets.\n\nTiming research separates movement variability from target width [2]. The whiff punish target is recovery minus reaction minus travel minus startup, a window that can be negative for fast moves. Negative windows mean the punish must begin before the whiff is confirmed, which converts reaction into prediction and adds risk. The boundary between reaction punish, buffered punish, and predicted punish is where move classes live: lights in prediction territory, heavies in reaction territory, mediums on the contested border. That border is where footsies texture is richest and balance most delicate.\n\nThis paper builds the timing race explicitly and enumerates punish methods. It asks which moves are punishable on reaction, at what spacings, by which methods, and with what risk when the read is wrong. It also examines how walk speed, stage position, and buffering shift thresholds, and what designers should measure before adjusting recovery by a few frames. Small recovery changes near thresholds have categorical effects: a medium poke gaining three recovery frames crosses from safe to punishable at common spacings, transforming a matchup. Threshold awareness is the difference between tuning and gambling.\n\nSpacing thresholds deserve emphasis because players experience them as cliffs. A defender standing just inside punish range collects heavy damage; a step farther, they collect nothing and the whiffer recovers free. The cliff is geometric: travel time consumes the window linearly with distance until nothing remains. Walk speed differences between characters move the cliff, so the same whiff is punishable by fast characters and safe against slow ones. Matchup charts encode these cliffs silently. Making them explicit, per move and per punisher, is the audit this study proposes.\n\nBuffered punishes complicate the race productively. Defenders input the punish during walk-back, so the strike emerges the instant spacing and timing allow, removing reaction from the budget at the cost of commitment. Buffering converts prediction into preparation with limited risk, and its availability depends on input system generosity. Games with strict inputs make whiff punishing an execution test; games with generous buffers make it a spacing test. Which test designers intend should be a stated choice, because the same recovery numbers produce different games under different input rules.\n\nSpectators underrate whiff punishes because the decisive action, the half-step back, is nearly invisible. Commentary must explain that the punish was earned before the poke was thrown. Presentation that highlights spacing, through training-mode range displays or broadcast graphics, would teach audiences to see footsies. Until then, the genre's core skill remains its least visible, and balance discussions undervalue the recovery parameters that govern it. Measurement is the first step toward visibility.\n\nHistorical footsies evolved before frame data was public, priced by feel and reputation. Moves were called safe or risky by community consensus, which encoded thresholds without numbers. Public frame data improved discourse but tempted designers to tune numbers without budgets. The race model reunites feel and arithmetic.\n\nDash-in punishes trade travel speed for commitment. Dashing covers distance faster than walking but cannot block during dash, risking counter-hit. Dash punish thresholds therefore differ from walk punish thresholds and deserve separate rows in the matrix. Mobility options multiply punish geometry.\n\nWalk-back rhythm is the visible signature of punish preparation. Strong defenders oscillate at poke range, stepping in to threaten and out to induce, their movement a metronome attackers must disrupt. That oscillation is not nervousness; it is the punish budget being managed in public, travel distance minimised at the moment of whiff, buffer loaded, spacing calibrated. Attackers who poke on the metronome's beat donate recovery. Attackers who vary timing, walk forward through the oscillation, or poke late collect the defender's predictability instead. Neutral at high level is rhythm negotiation, and recovery thresholds set the tempo at which negotiation happens.\n\nThe half-step back is easy to miss and hard to master, which is why measurement matters. What measurement reveals is not a reflex test but a budgeting discipline: spacing, rhythm, buffer, prediction, all spending the same recovery frames. Players who budget collect punishes that look like magic. Designers who budget can price pokes, teach footsies, and patch cliffs deliberately.\n\nEmpty air, it turns out, is a resource. Recovery frames hanging in it can be spent by the defender who prepared, or refunded to the attacker who spaced well. The negotiation over that resource is footsies. Pricing it is the contribution here; playing it well remains, happily, a human skill no table can perform for you.\n\nA poke thrown, a half-step taken, a punish collected: three beats, each budgeted in frames. The genre's oldest skill turns out to be arithmetic performed by feet. Writing the arithmetic down does not diminish the skill. It finally gives designers and players the same map of the ground they are fencing on."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The MDA framework separates the whiff rule from its dynamic [3]. The rule is recovery duration after a missed move. The dynamic is a spacing negotiation where throwing a poke risks punishment proportional to recovery and distance. The aesthetic is tension at arm's length, two characters fencing for the half-step that turns tools into liabilities. Designers auditing recovery numbers see frame data. Designers auditing the dynamic see risk pricing for every poke in neutral. Pokes are investments; recovery is the downside; whiff punish is the market collecting.\n\nSchell's lenses ask what skills the game truly tests [4]. Whiff punishing tests spacing, anticipation, and execution in proportions set by parameters. If recovery windows are generous, spacing dominates. If windows are tight, execution and prediction dominate. Neither is inherently superior, but the proportion should be chosen. Games that claim to reward spacing while pricing recovery for prediction are testing a different skill than they advertise, and players feel the mismatch as unfairness they cannot name.\n\nGameFlow, revisited, centres feedback clarity [5]. Whiff punish feedback is asymmetric: the punisher sees success, the whiffer sees a poke that missed and then damage, with the causal chain, your spacing was read, left implicit. Training tools that display punish ranges and recovery windows close the feedback loop. Without them, whiffed players learn superstition, never poke there, rather than spacing. Superstition narrows play; understanding widens it. Feedback investment widens the game.\n\nSpatial perception research shows action capability shapes perceived distance [6]. A defender whose punish reaches farther literally perceives the whiffer as closer, in affordance terms. Walk speed and punish range thus alter the experienced geometry of neutral, character by character. Designers balancing ranges on paper distances miss perceived distances, which are capability-relative. The spacing threshold model captures affordance geometry: maximum punish distance is a function of the punisher's body, not only the whiffer's recovery.\n\nFighting game AI modelling whiff punishes would compute windows exactly and punish whenever the race allows [7]. Human punishers approximate with anticipation and buffering. The gap between computed and human punish rates measures execution and information rent in neutral. Balance judged from AI or frame-data theory overstates punishability; balance judged from human matches understates theoretical risk. Designers should specify which punisher they are balancing for, and presentation should push humans toward the theoretical standard through training tools.\n\nPlayer-driven balance measurement insists on experienced parameters [8]. Whiff recovery experienced is punish frequency at real spacings by real players. A move theoretically punishable but never punished in practice is safe, whatever frame data says. Conversely, a move punished constantly at intermediate level may be balanced at expert level where spacing tightens. Experienced punish rates by skill band are the parameter that matters, and recovery tuning should target them explicitly.\n\nObjective difficulty research shows perceived balance tracks experienced success [9]. A poke that gets whiff-punished feels weak even if its hit properties are strong; a poke never punished feels oppressive even if modest. Perception follows the punish race outcomes players live through. Designers managing perception must therefore manage thresholds, the categorical boundaries where punishability flips, because perception flips there too.\n\nCounter-hit reward sizing shapes prediction methods. If counter-pokes that guess right deal modest damage, prediction stays a supplement. If they deal round-swinging damage, neutral becomes guessing. Reward, not only window, decides method balance.\n\nCompetence in footsies is spacing competence, built from calibrated distance feelings. Threshold displays accelerate calibration by showing punish ranges directly. Players calibrated faster stay longer and play deeper neutral. Teaching investment compounds.\n\nAffordance geometry deserves deeper treatment. Maximum punish spacing defines a zone around the whiffer where defenders are dangerous and outside which they are spectators. That zone expands and contracts with move recovery, character speed, and latency, breathing as neutral flows. Players feel zone boundaries as spacing intuition. Designers who compute zones can see neutral as overlapping fields rather than discrete moves, a richer picture for balance. Poke design becomes zone design: how large a danger field should this move create when it misses?\n\nFeedback asymmetry can be repaired in replays. Marking punishable whiffs and missed punish windows in replay review teaches both seats: whiffers see tax exposure, punishers see uncollected rewards. Replay annotation is teaching infrastructure the genre underuses. Threshold models supply the annotations automatically.\n\nSkill expression in footsies is quiet, which makes it vulnerable to balance neglect. Loud systems, combos, supers, bursts, attract patch attention. Neutral thresholds drift unexamined while spectacle is tuned. Yet rounds are decided in neutral more than anywhere. Audit schedules should weight attention by decisiveness, not volume.\n\nPerceived fairness in neutral follows threshold legibility. Players accept punish taxes they can see and predict; they resent taxes that flip categorically without announcement. Patch communication in spacing language is fairness maintenance, not marketing. Every cliff moved silently spends trust."
+    },
+    {
+      "title": "Method",
+      "text": "The method is timing-race modelling with method enumeration. The race budget is whiff recovery, spent on reaction, travel, and punish startup. Reaction was fixed at fourteen frames for recognising a whiff and deciding, consistent with choice-reaction demands under match conditions. Punish startup was seven frames, a fast medium. Travel time depends on spacing and walk speed, set at a representative rate converting frames to distance. Recovery was swept by move class: light sixteen frames, medium twenty-four, heavy thirty-four, sweep forty-two.\n\nMaximum punish spacing was computed as the distance travelable within remaining budget after reaction and startup. Negative budgets indicate reaction punishing is impossible at any spacing, requiring buffered or predicted methods. The computation is deliberately simple; its power is comparative. Substituting real roster values, per-move recovery, per-character walk speed and punish startup, yields a punish matrix whose cliffs designers can inspect before patches move them.\n\nMethod enumeration listed four punish approaches. Pure reaction waits for whiff confirmation. Buffered punish inputs during walk-back, removing most reaction cost at commitment risk. Pre-emptive walk-back induces whiffs by spacing, then punishes with reduced travel. Predicted counter-poke throws a strike into the expected whiff space, risking counter-hit if the opponent does something else. Each method was scored for reaction demand, risk, and reliability by move class. The enumeration shows skill migrating from reaction to anticipation as recovery shrinks.\n\nSensitivity analysis varied reaction from ten to eighteen frames, representing skill bands and online latency, and walk speed across character archetypes. Threshold movement under these variations identifies which moves change category for which players. A medium poke punishable by experts offline may be safe against intermediates online, a population-dependent balance fact patch notes rarely acknowledge. Reporting thresholds by band is more honest than single verdicts.\n\nInclusion criteria favoured grounded pokes in neutral. Exclusion removed projectiles, whose whiff logic differs, air moves, and specials with invulnerability or armour. Playcentric both-seat accounting [10] recorded whiffer risk and punisher reward together: every punish window is a poke tax, and tax rates shape neutral aggression. A game where all pokes are punishable has timid neutral; a game where none are has poke spam. The tax schedule across move classes is the design object.\n\nAssumptions are explicit. Reaction of fourteen frames is an average under choice load; simple reaction is faster, stressed reaction slower. Walk speed is constant; acceleration would shrink punish spacing slightly. Punish startup of seven frames represents a chosen punish, not necessarily the fastest. Each assumption is substitutable, and the tables invite substitution with roster values.\n\nSensitivity to reaction assumption is the model's main uncertainty. Ten-frame reactors punish mediums at step range; eighteen-frame reactors barely punish heavies. Skill bands therefore inhabit different neutral games. Reporting thresholds by band respects that plurality.\n\nEmpirical validation would measure punish rates by move, spacing, and skill band from match data. The model predicts categorical jumps at computed thresholds. Observing jumps validates the race budget; observing smooth gradients suggests anticipation smoothing the cliffs.\n\nTravel modelling used walk speed only; real punishers combine walk, dash, and advancing normals, each with different speed and commitment. The matrix extension is straightforward: compute budget consumption per mobility option and report the best reliable punish per spacing. Reliability weighting matters because dash punishes fail catastrophically when read. Expected value, not maximum reach, should rank punish options for balance purposes.\n\nReplication needs recovery per poke, walk speed and punish startup per character, and a reaction assumption. The matrix computes in minutes. Its absence from balance processes is conceptual, not technical: recovery has been treated as a move property rather than a race budget. Reframing is the intervention.\n\nPlaytest protocols should record poke spacing distributions and punish attempts, not only successes. Attempt rates reveal perceived windows; success rates reveal actual ones. Gaps between perception and reality are teaching opportunities or animation problems. Decision data again distinguishes tuning from teaching.\n\nFinal methodological note: thresholds should be recomputed after every patch touching recovery, walk speed, buffers, or netcode. The race budget is a living computation. Teams that automate it in their balance pipeline will catch cliffs before players do, which is the entire point."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "Table 1 states the race outcome. Light pokes with sixteen recovery frames leave negative budget after reaction and startup: unpunishable on reaction at any spacing. Mediums at twenty-four frames leave three travel frames: punishable point blank only, where travel is negligible. Heavies at thirty-four leave thirteen travel frames: punishable across mid range. Sweeps at forty-two leave twenty-one: punishable from long range. The categories are stark. Most neutral pokes, lights and mediums, cannot be reaction-punished at footsies distance. What players call whiff punishing those moves is anticipation, buffering, and prediction wearing reaction's clothes.\n\nThat finding reframes footsies skill. The half-step walk-back is not preparation for a reaction; it is the punish itself, begun before the poke. Defenders who walk back rhythmically at poke range, buffering punishes, collect mediums that pure reactors cannot. Attackers counter by walking forward instead of poking, throwing the poke later, or using moves whose recovery defeats buffering. The negotiation is about timing patterns, not reflexes. Coaching that teaches reaction punishing misleads; coaching that teaches spacing rhythm and buffering teaches the real game [8].\n\nSpacing thresholds convert recovery tuning into cliff management. Adding three recovery frames to the medium poke moves maximum punish spacing from point blank to a full step, suddenly taxing the poke at common ranges. Removing three frames makes it safe everywhere. Patch adjustments of a few frames, routine in balance updates, thus flip categories. Teams should compute threshold crossings before shipping recovery changes and announce them: this poke is now punishable at mid range. Players update spacing from category language immediately; frame numbers alone leave them to discover cliffs by falling off them.\n\nWalk speed differences create matchup-specific tax schedules. Fast characters punish mediums from spacings where slow characters cannot, so the same poke is safe in one matchup and taxed in another. Slow characters need longer punish range or faster startup to compensate, or their neutral defence relies on other tools. Roster audit should compute punish matrices per pairing for key pokes. Matchups that feel mysteriously oppressive often hide a threshold: one side's pokes are untaxable, the other's are taxed, and neutral tilts accordingly.\n\nBuffered punish availability depends on input system design. Generous buffers let defenders prepare punishes during walk-back, effectively removing reaction from the budget and moving mediums into punishable territory. Strict inputs restore reaction cost and protect mediums. Input generosity is therefore a neutral-balance parameter, rarely discussed as one. Games that widen buffers for accessibility also widen punish windows, a coupling designers should acknowledge and perhaps compensate through recovery. Accessibility and balance are not enemies, but they share parameters and must be tuned together [9].\n\nPredicted counter-pokes are the high-risk method for lights. Throwing a strike into expected whiff space punishes lights that reaction cannot, but if the opponent instead advances, blocks, or throws a different move, the counter-poke itself whiffs or is counter-hit. Prediction punishing converts footsies into a read game at close range. That conversion may be intended texture or unintended degeneracy depending on counter-poke reward. If predicted punishes deal enormous damage, neutral collapses into guessing. Reward sizing for prediction methods deserves the same care as recovery sizing.\n\nOnline latency shifts every threshold toward safety for the whiffer. Added delay consumes reaction budget, moving mediums fully into unpunishable and heavies toward point-blank only. Whiff punish skill therefore degrades online more than most skills, and poke-heavy strategies strengthen. Rollback netcode mitigates but does not erase the shift. Balance judged offline misprices neutral online, where most matches happen. Designers should state the latency assumption behind recovery tuning and consider whether online populations need different thresholds.\n\nStage position modulates thresholds through retreat space. Mid-stage, defenders walk back freely to induce whiffs. In the corner, walk-back ends, whiff induction fails, and pokes become safe pressure. Corner poke safety is thus geometric, not frame-data, in origin. Attackers who corner opponents gain poke immunity as a bonus. Evaluating poke strength mid-stage only understates corner oppression. The audit should price corner neutral separately, where thresholds collapse for lack of retreat [10].\n\nPresentation and training tools can teach thresholds directly. Range displays showing punish spacing per move, drills inducing whiffs at set distances, and replay markers for punishable whiffs would convert folklore spacing into curriculum. Footsies is the genre's most praised and least taught skill, largely because its geometry is invisible. Making thresholds visible is the highest-leverage teaching investment available, and the model supplies the numbers to display.\n\nPatch guidance follows cliff awareness. Before adjusting recovery, compute category crossings at common spacings for common punishers. Announce crossings in spacing language. Consider walk speed and buffer changes as recovery changes in effect. Monitor experienced punish rates by skill band after patches, since theoretical thresholds and lived punishability diverge. A patch that moves a threshold nobody crosses changes nothing; a patch that moves one everybody crosses changes the matchup. Know which patch you are shipping.\n\nThe deepest result is that whiff punishability is a race budget, not a recovery number. Reaction, travel, startup, spacing, buffering, latency, and stage position all spend or save the same frames. Designers who budget the race can price pokes precisely and teach footsies honestly. Designers who tune recovery alone are adjusting one term of a sum they have not computed, and the cliffs will keep surprising them.\n\nPoke whiff animations communicate recovery visually: extended limbs, weight shifts, retraction speed. Clear animation teaches windows without numbers. Muddy animation hides them. Animation review belongs in recovery tuning, since perceived window drives punish attempts.\n\nCorner carry value adds to punish reward beyond damage. A punish that corners converts spacing success into positional dominance. Reward accounting should include carry, especially for characters whose corner game is oppressive. Thresholds plus carry explain matchup tilts damage alone cannot.\n\nSpectators need spacing graphics to appreciate footsies. Broadcast range indicators during neutral would reveal the half-step game. Until then, commentary carries the burden. Designers can help by making whiff moments visually distinct, a subtle flash on punishable recovery.\n\nAccessibility of punish execution matters. Buffered methods help players with slower reactions by moving skill to preparation. Generous buffers are inclusive footsies design, provided balance compensates. Reaction-only punish systems exclude by physiology.\n\nPatch notes should announce punishability crossings in spacing language. Players update footsies from category statements immediately. Frame deltas alone force rediscovery by punishment, the slowest and most resented teacher.\n\nFuture work could measure anticipation patterns: walk-back rhythms, buffer frequency, prediction rates by level. It could test range-display training on punish rates. The model predicts measurable improvement, making footsies teachable at last.\n\nAnticipation budgets can be trained. Drills that randomise poke timing at set spacing teach walk-back rhythm and buffered punishes faster than match play, where feedback is sparse. Training mode design for footsies is underdeveloped compared with combo training, despite neutral deciding more rounds. Range displays, whiff induction drills, and punish-window visualisations would professionalise neutral practice. The model supplies the parameters those tools need: thresholds, windows, spacings.\n\nAttacker counter-adaptations complete the negotiation. Delayed pokes punish walk-back rhythm. Walk-forward throw punishes excessive retreat. Empty advances bait buffered punishes into whiffing themselves, reversing the tax. Each adaptation has its own threshold geometry. Neutral depth is the stack of these adaptations, and recovery parameters set how many layers the stack supports. Too-safe pokes collapse the stack to poke spam; too-risky pokes collapse it to timidity. Graduated tax schedules support the deepest stacks.\n\nCharacter archetypes price whiff risk differently. Long-limbed characters poke from ranges where travel protects them; their recovery is spent at distance. Short-limbed characters must enter punish range to poke at all. Same recovery, different tax, because spacing at throw time differs. Archetype balance must therefore compute tax at each character's operating range, not in abstract. Limbs are insurance; recovery is premium; operating range decides claims.\n\nMetered whiff cancels, where universal cancels can erase recovery, annul punish windows for a price. That interaction, covered in the cancel analysis, converts whiff tax into meter tax. Defenders inducing whiffs then collect meter spends rather than damage. Whether that conversion is healthy depends on cancel price relative to punish damage. Cross-system pricing again: recovery, cancel cost, and punish reward form one triangle.\n\nHealth leads change poke taxation behaviourally. A leading attacker pokes freely, accepting occasional punishes to protect the lead with space control. A trailing defender must punish to recover, taking prediction risks. Thresholds stay fixed while willingness to pay tax shifts with score. Endgame neutral is therefore more volatile than mid-round neutral at identical parameters. Designers watching only aggregate punish rates miss score-state texture.\n\nStage width interacts with thresholds through retreat availability across the whole match, not only in the corner. Wide stages sustain walk-back footsies longer; narrow stages corner quickly and collapse thresholds early. Stage selection is therefore neutral balance selection. Tournament stage rules implicitly tune whiff taxation. Designers should evaluate poke taxes on the narrowest and widest legal stages.\n\nAnimation clarity of whiff recovery determines punish attempt rates independent of windows. Moves whose recovery looks punishable invite attempts; moves whose recovery is visually ambiguous deter them. Perceived window can differ from actual window by enough to change behaviour. Animation audits comparing perceived and actual recovery would align the two, making thresholds honest to the eye.\n\nPunish reward sizing interacts with thresholds to set poke frequency. Large punish damage deters poking even when windows are tight, because rare collection still taxes heavily in expectation. Small punish damage invites poke spam even with generous windows. Expected tax, probability times reward, is the behavioural parameter. Designers adjusting recovery without reward, or reward without recovery, move expected tax blindly. Compute expectation across spacing distributions players actually occupy.\n\nDefensive movement options beyond walk-back, backdash, retreat jumps, alter induction geometry. Backdash creates whiffs quickly but surrenders stage and has its own recovery to punish. The induction tool choice is itself taxed. Neutral depth stacks induction methods against poke timings, each with thresholds. The race model generalises: every induction method has travel and recovery budgets to compute.\n\nRound timer pressure forces poking as time expires, suspending tax discipline. Trailing players poke desperately into punish range because clock tax exceeds whiff tax. Endgame poke frequency therefore rises regardless of thresholds. Designers evaluating poke balance from full-match aggregates should separate clock-forced pokes from chosen ones.\n\nFirst-hit advantage in neutral, who pokes first and who punishes first, sets rhythm ownership for the exchange. Thresholds decide how contestable first pokes are. Games where first pokes are untaxable reward initiative; games where they are taxed reward patience. Initiative-versus-patience identity is a core design choice hiding inside recovery numbers. State it, then tune to it.\n\nWhiff punish into combo conversion raises reward beyond single-hit accounting. Punishes that confirm into full routes tax pokes at combo rates, deterring neutral aggression strongly. Characters with such conversions control neutral by threat alone. Reward accounting must use conversion value, not punish starter damage, or tax schedules will be understated for exactly the characters who dominate footsies.\n\nDefender health and meter states alter punish method selection. Rich defenders predict counter-pokes backed by cancel insurance; poor defenders buffer safely. Method availability is resource-dependent, so thresholds effectively widen for wealthy defenders. Neutral advantage compounds resource advantage, a snowball inside footsies. Designers should decide whether that compounding is intended texture or excessive.\n\nSpacing distributions in real matches cluster at poke range, exactly where thresholds bite. Small recovery changes therefore affect the most common neutral distance disproportionately. Patch impact assessment should weight threshold crossings by spacing frequency. A cliff at rare spacing is trivia; a cliff at modal spacing is a new game.\n\nOne last intuition pump. A medium poke at footsies range is a question: can you punish this? The budget says only if you prepared. Preparation is the skill, spacing is the preparation, and recovery is the exam time. Set exam time deliberately, tell students the syllabus, and footsies becomes the fair test designers always claimed it was."
+    },
+    {
+      "title": "Conclusion",
+      "text": "Whiff punishing is a race among reaction, travel, startup, and recovery, and the representative budget shows lights unpunishable on reaction, mediums punishable only point blank, heavies and sweeps punishable across range. Real punish play runs on anticipation, walk-back rhythm, and buffering, not reflex. Spacing thresholds make small recovery changes categorical, walk speed creates matchup tax schedules, buffers and latency shift every boundary, and corner geometry collapses thresholds by removing retreat. Poke strength is therefore a threshold property, not a frame-data property alone.\n\nThe audit computes the race. Budget recovery against reaction, travel, and startup per move and punisher. Map maximum punish spacing. Announce threshold crossings in patches. Teach spacing geometry with range displays and drills. State latency and skill-band assumptions.\n\nFor defenders, the tables replace reflex mythology with preparation: walk back, buffer, collect. For attackers, poke risk is priced by spacing, and varying timing defeats rhythm punishers. For designers, the contribution is a punish-window table and threshold method that make empty air measurable. The half-step back is the genre's quietest skill. Priced in frames, it finally becomes visible.\n\nThrow ranges interact with whiff thresholds at close spacing. Defenders walking back to induce whiffs may walk into throw range on the next approach. Spacing negotiation is multi-threat; punish geometry is one layer. Audits should overlay throw and poke thresholds on the same spacing map.\n\nProjectile whiff logic differs: recovery is long but distance protects. Zoning pokes are taxed by jump-ins and dashes rather than walk punishes. Separate budgets apply, and conflating them misprices zoning tools.\n\nLearning curves favour whiffers initially, since poking is easy and punishing is calibrated. Intermediate play therefore over-pokes until punishers mature. Balance judged from intermediate data overstates poke strength. Band-aware measurement prevents premature nerfs.\n\nThe final framing is taxation. Every poke pays a risk tax set by recovery, spacing, and punisher capability. Healthy neutral has a graduated tax schedule: lights cheap, heavies dear, sweeps dearest. Cliff awareness keeps graduation smooth where intended and sharp only where chosen.\n\nNone of this argues for longer recovery everywhere or shorter. It argues for budgeted recovery: every poke's tax computed against reaction, travel, startup, spacing, buffers, and latency, with cliffs announced and taught. Graduated taxes produce footsies; accidental cliffs produce grievance. The race model is how designers tell which they have built.\n\nFor attackers, vary timing and respect the half-step. For defenders, prepare rhythm and buffers rather than trusting reflex. For designers, compute the race before adjusting recovery. Empty air is not empty; it is full of frames, distances, and decisions, and the player who budgets them collects.\n\nPunishing empty air is punishing a decision, the decision to poke at that range at that moment. Fair taxation of decisions is the soul of neutral design. Compute the race, publish the thresholds, teach the geometry, and let the half-step earn its reward in the open.\n\nBudget the race, announce the cliffs, teach the geometry, monitor punish rates by band. Four habits convert whiff recovery from folklore into engineering. Pokes will still miss by a character's width, defenders will still half-step, and punishes will still look like magic to the untrained eye. The difference is that designers, and increasingly players, will know exactly which frames the magic spent.\n\nThe race budget is simple enough to teach and powerful enough to govern neutral balance. Reaction plus travel plus startup against recovery: four terms, endless negotiation. Teams that compute it will patch footsies deliberately. Teams that do not will keep being surprised by cliffs their own frame data created.\n\nCollect the tax, respect the cliff, teach the half-step. Whiff punishing rewarded honestly is footsies at its best: spacing judgement converted into damage through preparation. The budget model keeps that conversion fair, legible, and tunable, which is all design can ask of arithmetic. Budget the race, and empty air stops being a mystery and becomes a priced decision for both players. That pricing is the difference between footsies as folklore and footsies as design. Exactly. Measured, taught, and tuned in the open."
+    }
+  ],
+  "slug": "whiff-punish-recovery-spacing-threshold-fighting-game-design",
+  "tables": [
+    {
+      "caption": "Table 1. Whiff punish window by move recovery",
+      "rows": [
+        [
+          "Move class",
+          "Whiff recovery",
+          "Frames for travel",
+          "Max punish spacing"
+        ],
+        [
+          "Light poke",
+          "16",
+          "-5",
+          "impossible on reaction"
+        ],
+        [
+          "Medium poke",
+          "24",
+          "3",
+          "point blank only"
+        ],
+        [
+          "Heavy poke",
+          "34",
+          "13",
+          "mid range"
+        ],
+        [
+          "Sweep",
+          "42",
+          "21",
+          "long range"
+        ]
+      ],
+      "source": "Author timing model, reaction 14 frames, punish startup 7"
+    },
+    {
+      "caption": "Table 2. Punish method by anticipation level",
+      "rows": [
+        [
+          "Method",
+          "Reaction needed",
+          "Risk if wrong",
+          "Reliability"
+        ],
+        [
+          "Pure reaction",
+          "full",
+          "low",
+          "only vs heavies"
+        ],
+        [
+          "Buffered punish",
+          "partial",
+          "medium",
+          "mediums and up"
+        ],
+        [
+          "Pre-emptive walk-back",
+          "none",
+          "position",
+          "spacing dependent"
+        ],
+        [
+          "Predicted counter-poke",
+          "none",
+          "counter-hit risk",
+          "read dependent"
+        ]
+      ],
+      "source": "Author method enumeration"
+    }
+  ],
+  "title": "Punishing empty air: whiff recovery, spacing thresholds, and the geometry of the counter-hit that never touched"
+}

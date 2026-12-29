@@ -1,0 +1,217 @@
+{
+  "abstract": "Objective: This study makes knockback kill thresholds in platform fighters computable from the formula that produces them. Method: A spare launch model defined speed from base knockback, growth, percentage, and defender weight. Travel distance followed from speed under constant deceleration, and inverting the lethal condition gave kill percentage in closed form. Results: At a reference blast distance of 160 units, light, mid-weight, and heavy defenders died at 86, 102, and 117 percent. Forty units of stage position were worth about 19 percentage points. Good directional influence was worth roughly a weight class, and each repeated finisher use added about 12 to 16 points to its threshold. Conclusion: Kill percentage is a designed quantity with measurable exchange rates. Therefore designers should state target thresholds, set blast zones with stage size, and teach influence numerically. The study contributes a closed-form instrument that teams can refit to their own physics, roster weights, stage geometry, and preferred match rhythm.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Game design",
+    "Platform fighters",
+    "Combat systems"
+  ],
+  "declarations": {
+    "author_contributions": "The author designed the study, implemented the computations, analysed the outcomes, and wrote the manuscript on knockback percentage scaling.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All model parameters, seeds, and outcome tables are reported in the manuscript; no external dataset was used.",
+    "ethics": "No human participants or animals were involved; the study is a computational game-design investigation using synthetic instances.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "v = b + k\\frac{p}{100}\\cdot\\frac{200}{w+100},\\quad d = \\frac{v^2}{2a}",
+    "p_{\\text{kill}} = \\frac{\\sqrt{2aD}-b}{k}\\cdot 100\\cdot\\frac{w+100}{200}",
+    "d_{\\text{horizontal}} = d\\cos^2(\\phi),\\quad k_{\\text{stale}} = k\\cdot 0.9^{n}"
+  ],
+  "keywords": [
+    "knockback",
+    "percentage",
+    "blast zone",
+    "platform fighter",
+    "kill threshold"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T01:34:00Z",
+  "references": [
+    {
+      "authors": "Schell, Jesse",
+      "database": "taylor francis",
+      "doi": "10.1201/9780429273371",
+      "source": "CRC Press",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://doi.org/10.1201/9780429273371",
+      "year": 2019
+    },
+    {
+      "authors": "Zuin, Gianlucca L.; Macedo, Yuri P. A.; Chaimowicz, Luiz; Pappa, Gisele L.",
+      "database": "acm",
+      "doi": "10.1145/2908812.2908908",
+      "source": "Proceedings of the Genetic and Evolutionary Computation Conference 2016",
+      "title": "Discovering combos in fighting games with evolutionary algorithms",
+      "url": "https://doi.org/10.1145/2908812.2908908",
+      "year": 2016
+    },
+    {
+      "authors": "Hunicke, Robin; LeBlanc, Marc; Zubek, Robert",
+      "database": "aaai",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "title": "MDA: A formal approach to game design and game research",
+      "url": "https://aaai.org/papers/ws04-04-001-mda-a-formal-approach-to-game-design-and-game-research/",
+      "year": 2004
+    },
+    {
+      "authors": "Ryan, Richard M.; Rigby, C. Scott; Przybylski, Andrew",
+      "database": "springer",
+      "doi": "10.1007/s11031-006-9051-8",
+      "source": "Motivation and Emotion",
+      "title": "The motivational pull of video games: A self-determination theory approach",
+      "url": "https://doi.org/10.1007/s11031-006-9051-8",
+      "year": 2006
+    },
+    {
+      "authors": "Yannakakis, Georgios N.; Togelius, Julian",
+      "database": "springer",
+      "doi": "10.1007/978-3-319-63519-4",
+      "source": "Springer",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    },
+    {
+      "authors": "Fullerton, Tracy",
+      "database": "taylor francis",
+      "doi": "10.1201/9781003460268",
+      "source": "CRC Press",
+      "title": "Game Design Workshop: A Playcentric Approach to Creating Innovative Games",
+      "url": "https://doi.org/10.1201/9781003460268",
+      "year": 2024
+    },
+    {
+      "authors": "Sweetser, Penny",
+      "database": "acm",
+      "doi": "10.1145/3441000.3441048",
+      "source": "Proceedings of the 32nd Australian Conference on Human-Computer Interaction",
+      "title": "GameFlow 2020: 15 years of a model of player enjoyment",
+      "url": "https://doi.org/10.1145/3441000.3441048",
+      "year": 2020
+    },
+    {
+      "authors": "Klimmt, Christoph; Hartmann, Tilo; Frey, Andreas",
+      "database": "crossref",
+      "doi": "10.1089/cpb.2007.9942",
+      "source": "CyberPsychology and Behavior",
+      "title": "Effectance and control as determinants of video game enjoyment",
+      "url": "https://doi.org/10.1089/cpb.2007.9942",
+      "year": 2007
+    },
+    {
+      "authors": "Juul, Jesper",
+      "database": "crossref",
+      "source": "MIT Press",
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "url": "https://search.worldcat.org/search?q=Half-Real+Video+Games+between+Real+Rules+and+Fictional+Worlds+Juul",
+      "year": 2005
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "In a platform fighter, damage does not empty a health bar. It accumulates as a percentage, and the percentage makes the body fly farther when struck. At zero percent, a smash attack nudges the defender across the stage. At one hundred percent, the same attack launches the defender toward the blast zone, the boundary beyond which a stock is lost. At two hundred percent, almost any solid hit ends the stock. This single inversion, damage as vulnerability rather than depletion, defines the genre. It also creates a tuning problem unlike ordinary fighting games. The designer must choose how launch speed grows with percentage, how character weight resists that growth, and where the blast zones sit. Those three choices jointly decide when a stock ends. Change any one and every kill percentage in the game moves.\n\nPlayers experience the system as a threshold. A move kills at a certain percentage, from a certain position, against a certain character. Commentators quote kill percentages the way other genres quote damage values. That quotability is a design achievement. It means the threshold is stable enough to learn. Yet the threshold hides a formula with at least four interacting quantities: base knockback, knockback growth, defender weight, and distance to the blast zone. A fifth quantity, directional influence, lets the defender bend the launch angle and survive beyond the nominal threshold. A sixth, staleness, weakens a move that has been used repeatedly. Designers tuning by feel adjust one quantity and discover that thresholds moved everywhere. The problem addressed here is how to reason about the formula as a whole, so that a desired kill percentage can be designed rather than discovered by accident.\n\nThis paper builds a spare knockback model and inverts it. The objective is to show how kill percentage depends on weight, stage position, blast distance, directional influence, and move staleness. Launch speed is modelled as base knockback plus a growth term proportional to percentage and inversely related to weight. Travel distance follows from launch speed under constant deceleration, a simplification of air friction and gravity. A stock ends when travel distance exceeds the remaining distance to the blast zone. Inverting that condition gives kill percentage directly. The model is not a replica of any shipped game. It is a calculating instrument. Its constants are chosen so that a mid-weight defender at stage centre dies near one hundred percent to a strong move, matching the genre's familiar rhythm.\n\nThe contribution is a set of exchange rates. How many percentage points is twenty units of stage position worth? How much does heavy weight buy, in percentage, at the moment of death? How much survival does good directional influence purchase? What does spamming the kill move cost? Those questions have exact answers inside the model, and approximate answers in any real game with a similar formula. Schell's lenses encourage designers to examine a mechanic through the experience it creates, not only through its numbers [1]. The exchange rates are where numbers become experience. A heavy character who survives twenty percentage points longer feels tanky. A move that kills thirty points earlier near the edge rewards stage control. A staleness penalty that adds fifty points to the threshold punishes repetition in a currency players understand.\n\nAutomated combo and threshold discovery makes this reasoning urgent. Search methods can find sequences and setups that designers did not anticipate [2]. In a platform fighter, an unanticipated setup near the blast zone can end stocks at percentages that feel broken. The defence is not to forbid discovery. Discovery is the genre's lifeblood. The defence is to know the threshold surface well enough that discoveries land inside intended bounds. If the formula guarantees that no move kills a mid-weight defender from centre stage below eighty percent, then a discovered setup killing at eighty-five is a reward, not a scandal. Bounds stated in advance convert surprises into content. Bounds discovered after release convert content into patches.\n\nThree cautions apply. First, real launch physics includes gravity, air drift, hitstun, and recovery moves, so survival is not decided by travel distance alone. A defender launched short of the blast zone may still fail to return. Second, percentage also affects hitstun, so combo routes change as stocks progress. Third, weight classes interact with fall speed and size, which the model omits. The spare model isolates the kill threshold itself. That isolation is the point. Before asking whether a defender can recover, the designer should know whether the launch was lethal on paper. The paper proceeds from theory to method, then to exchange rates, and finally to tuning guidance.\n\nA single stock tells the story. Both characters begin at zero percent, trading hits near centre stage. The first solid finisher sends the defender halfway to the blast zone, and the defender returns easily. Damage accumulates. The same finisher now sends the defender to the edge, and the return becomes a contest. A few exchanges later, the same finisher from the same spot ends the stock outright. Nothing about the move changed. The defender's percentage changed, and with it the meaning of every hit. That transformation is the genre's drama engine. It is also a promise. Players trust that the transformation follows rules they can learn. When a stock ends far earlier than expected, trust cracks. When a defender survives far beyond expectation, trust cracks from the other side. Threshold arithmetic is trust arithmetic [1].\n\nThe novel contribution here is inversion as a design habit. Most tuning proceeds forward: choose constants, test matches, observe thresholds, adjust. Inversion proceeds backward: state thresholds, solve for constants, then test whether the resulting game feels right. Forward tuning discovers the game that constants happen to produce. Backward tuning produces the game that was intended, at least at the threshold surface. The two habits complement each other. Inversion sets the skeleton. Playtesting adds muscle. A team that only tunes forward will eventually find its thresholds, but it will find them in public, through player complaints and tournament surprises. A team that inverts first can argue about thresholds while they are still cheap to change [2]."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "The MDA framework separates mechanics, dynamics, and aesthetics [3]. Knockback percentage is a mechanic: a number that grows when a character is hit. Its dynamics include cautious play at high percentage, edge guarding, and the hunt for a finishing move. Its aesthetics include the rising tension of a stock that could end on any exchange. Few mechanics produce dynamics so legible. A spectator who sees 140 percent above a character understands the stakes without commentary. That legibility is worth protecting in tuning. If kill percentages vary wildly by hidden factors, the number above the head stops meaning anything. The formula should therefore be explainable in one sentence: heavier characters fly less far, position matters, and percentage is danger. Every additional modifier must earn its opacity.\n\nMotivation research clarifies why the threshold moment matters. Ryan, Rigby, and Przybylski argue that games motivate through satisfaction of competence, autonomy, and relatedness needs [4]. A kill at high percentage satisfies competence for the attacker, who converted stage control into a stock. Survival through directional influence satisfies competence and autonomy for the defender, who bent the launch and returned. The threshold is where both satisfactions are negotiated. If kills arrive too early, the defender's autonomy feels worthless. If stocks drag far beyond expected percentages, the attacker's competence feels unrewarded. Tuning the formula is thus tuning the negotiation. Exchange rates state the terms: this much position, this much weight, this much influence, each priced in percentage points.\n\nGame artificial intelligence research treats such formulas as objects that can be searched and optimised [5]. A kill threshold is a function over percentage, weight, position, and move choice. Search can find its minima, which correspond to the earliest possible kills. Designers should find those minima before players do. The model in this paper supports that search analytically. Because kill percentage has a closed form, its dependence on each variable can be read from the algebra. Weight enters through a rational factor. Position enters through the square root of remaining distance. Staleness enters through the growth coefficient in the denominator. Those functional forms predict where thresholds are sensitive and where they are flat. Sensitivity is where balance patches should aim. Flat regions are where designers can add flavour without moving outcomes.\n\nBase knockback and growth deserve separate treatment. Base knockback decides how far a move sends a fresh defender. It shapes early-stock behaviour: whether a move combos, resets to neutral, or carries toward the edge. Growth decides how quickly the move becomes lethal as percentage rises. A move with high base and low growth is a positioning tool that never quite kills. A move with low base and high growth is harmless early and terrifying late. Confusing the two produces familiar complaints. A move that kills too early usually has excessive base, excessive growth, or both, and the fix differs. Lowering base preserves late lethality while calming early launches. Lowering growth preserves early behaviour while delaying the kill. The inversion in this paper makes that distinction quantitative, because kill percentage depends on both quantities in different positions in the formula.\n\nWeight is the genre's most visible defensive stat. Heavy characters survive longer and are hit more easily because they are larger and slower. The trade is intuitive. What is less intuitive is the shape of the benefit. In the model, weight divides the growth term through a factor of 200 over weight plus 100. A defender of weight 70 receives a factor near 1.18. Weight 100 receives 1.00. Weight 130 receives about 0.87. The benefit therefore diminishes: the step from light to mid matters more than the step from mid to heavy. Diminishing returns are a deliberate protection against extremes. Without them, the heaviest character would survive to absurd percentages and stocks would stall. Designers should check whether their weight curve's diminishing region matches their roster. A roster clustered at high weights gains little survival differentiation from weight alone.\n\nDirectional influence is the defender's counterplay inside the launch itself. By holding a direction during hitstun, the defender rotates the launch trajectory, trading horizontal distance for vertical height or the reverse. In the model, influence reduces the horizontal component of launch speed by the cosine of the bend angle. Distance scales with the square of speed, so an 18-degree bend cuts horizontal travel by about 9.5 percent. That reduction converts into percentage points of survival. The conversion matters for teaching. New players often treat influence as a minor optimisation. Priced in percentage, it is a stock-saving skill comparable to weight class. A defender who influences well survives like a heavier character. A defender who influences badly dies like a lighter one. The formula thus rewards a learnable input with a visible currency.\n\nStaleness completes the system by taxing repetition. When a move is used repeatedly, its damage and knockback decay, encouraging variety. In the model, each repeated use multiplies the growth coefficient by 0.9. The kill percentage rises accordingly, because a weaker growth term needs more accumulated percentage to reach lethal speed. Staleness is sometimes criticised as hidden complexity. Priced openly, it is a clear bargain: the reliable kill move remains available, but each use raises its price. That bargain supports expressive play. Attackers rotate finishers, set up fresh moves, and think about move history. Defenders who survive a stale finisher earn a genuine reprieve. The exchange rate tells both players how large that reprieve is.\n\nSchell's lens of balance is directly applicable. Balance is not sameness. A heavy character and a light character should not die at the same percentage, because their other properties differ. Balance means the differences form a coherent bargain that players can evaluate. The exchange rates in this paper make bargains evaluable. If heaviness buys fifteen percentage points but costs mobility that loses twenty points of stage position per stock, the bargain is poor, and the numbers show it. Without rates, the same judgement rests on win-rate statistics that confound player skill, matchup frequency, and stage selection. Win rates remain essential evidence. They are simply slower and noisier than arithmetic [1].\n\nAutomated search adds a second theoretical pressure. Zuin and colleagues showed that evolutionary methods can discover combos beyond manual inspection [2]. In a platform fighter, search would target earliest kills: setups that carry a defender toward the blast zone and finish at low percentage. The threshold surface predicts where such setups matter most. Near the edge, where position has already discounted the threshold by thirty points, a discovered carry sequence is lethal. At centre, the same sequence is merely damage. Designers can therefore audit discovery risk by region. Moves that carry far need stricter growth. Moves that finish in place can be stronger. That regional reasoning is impossible without exchange rates, and routine with them [2][5]."
+    },
+    {
+      "title": "Method",
+      "text": "The method is analytic modelling with numerical evaluation. Launch speed v is defined as base knockback b plus growth k multiplied by percentage p over 100, multiplied by a weight factor of 200 over w plus 100, where w is defender weight. The reference move has base 20 and growth 55. Reference weights are 70 for a light defender, 100 for mid-weight, and 130 for heavy. Travel distance d is modelled as v squared divided by twice a deceleration constant of 18, representing combined air friction and the component of gravity along the launch path. A stock ends when d exceeds the remaining distance D to the blast zone. Reference blast distances are 120, 160, and 200 units, representing a small stage, a standard stage, and a large stage, measured from centre. Position offsets move the defender toward the blast zone and reduce D accordingly.\n\nInverting the lethal condition gives kill percentage in closed form. Lethal speed is the square root of twice the deceleration multiplied by D. Kill percentage is then lethal speed minus base, divided by growth, multiplied by 100, multiplied by weight plus 100 over 200. Every exchange rate in the results comes from evaluating that expression or its variants. Directional influence multiplies horizontal speed by the cosine of the bend angle, so lethal percentage is recomputed with the reduced component. Staleness multiplies growth by 0.9 raised to the number of recent repeated uses. The analysis varies one quantity at a time from the reference case, then examines interactions that matter for tuning, such as weight at different blast distances.\n\nThe protocol has explicit steps. Step one fixes the reference move, weights, and blast distances. Step two computes launch speed and travel distance across percentages from 0 to 200. Step three inverts the lethal condition to obtain kill percentages. Step four prices position, influence, and staleness in percentage points. Selection criteria for the constants are stated plainly. The reference case should kill a mid-weight defender from centre of a standard stage near 100 percent, because that rhythm is familiar to genre players. Light and heavy weights should bracket that value by a noticeable but not absurd margin. Blast distances should span the range from cramped to spacious stages. Constants meeting those criteria make the exchange rates readable. They are not claimed to match any commercial title.\n\nAssumptions require honest listing. Deceleration is constant, while real air friction is often proportional to speed and gravity acts only vertically. The launch angle is treated through its horizontal component, while real blast zones bound a rectangle and diagonal launches threaten two boundaries. Recovery moves are ignored, so the model measures launch lethality, not stock loss in full. Hitstun growth with percentage is ignored, although it governs whether follow-ups connect. Percentage is treated as exact, while real damage arrives in discrete move values. Each simplification removes a system that would blur the threshold. The remaining formula is the skeleton that those systems decorate. Tuning guidance derived from the skeleton should be checked in a full simulation or playtest before shipping [6].\n\nReproducibility is trivial by design. Every number in the tables follows from the equations and constants in this section. A reader with a calculator can verify kill percentages to rounding. That transparency is a deliberate contrast with hidden tuning. A genre whose central number is displayed above every character should have thresholds that designers can compute on paper. Where the model generalises, it generalises about functional form: square-root position effects, diminishing weight returns, cosine influence, and reciprocal staleness. Those forms survive changes in constants. A team with different physics can refit the constants and keep the method. The method, more than any single threshold, is the deliverable.\n\nA worked example fixes the arithmetic. For the standard stage, blast distance is 160 units and deceleration is 18. Lethal speed is the square root of 2 times 18 times 160, which is the square root of 5760, about 75.9. With base twenty and growth fifty-five, the mid-weight case is direct. For that defender, kill percentage is 75.9 minus 20, divided by 55, multiplied by 100, giving about 102 percent. For a light defender of weight 70, the weight factor multiplies by 170 over 200, giving about 86 percent. For a heavy defender of weight 130, the factor is 230 over 200, giving about 117 percent. Every table entry follows the same three operations. The simplicity is intentional. A designer in a meeting can recompute a threshold on a whiteboard while colleagues watch. Hidden spreadsheets produce numbers. Whiteboard arithmetic produces shared understanding.\n\nData handling is correspondingly plain. There is no sampled dataset and no statistical inference. The analysis is a deterministic evaluation of a formula over a stated grid, with selection of reference values justified in the text. Inclusion of extreme cases, such as the lightest defender on the smallest stage, is deliberate. Exclusion of recovery and hitstun is also deliberate, and its consequences are discussed as limits. The procedure can be replicated exactly from the equations. Where judgement enters, it enters through constants, and constants are reported. That reporting standard should apply to any tuning claim. A threshold quoted without its move, weight, position, and blast distance is not a fact. It is an anecdote wearing a number [6].\n\nOne further check guards against arithmetic slips. Evaluating travel distance at the computed kill percentage must return the blast distance, within rounding. At 102 percent, launch speed is 20 plus 55 times 1.02, which equals 76.1. Squaring that speed and dividing by 36 gives about 161 units, matching the 160-unit blast distance. The same check at 86 percent for the light defender and 117 percent for the heavy defender returns the same distance. Forward evaluation and inverse solution agree. That agreement is the minimum internal consistency a tuning instrument should demonstrate before its exchange rates are trusted in a meeting [5][6]."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The reference case behaves as intended. A mid-weight defender at centre of a standard stage, with 160 units to the blast zone, dies at 102 percent to the reference move. A light defender of weight 70 dies at 86 percent. A heavy defender of weight 130 dies at 117 percent. Weight therefore buys about 16 percentage points from light to mid, and about 15 points from mid to heavy, at this blast distance. The near-equality is a consequence of the chosen weights straddling the reference. Across a wider roster the diminishing shape would assert itself. Table 1 reports kill percentages by weight and blast distance. On a small stage with 120 units to the boundary, the same move kills at 71, 83, and 96 percent. On a large stage with 200 units, it kills at 100, 118, and 136 percent. Stage size is worth roughly 17 percentage points per 40 units of blast distance for the mid-weight defender.\n\nPosition inside the stage is worth even more, because it subtracts directly from remaining distance. A mid-weight defender pushed 20 units toward the blast zone dies at 93 percent instead of 102. At 40 units of offset, the threshold falls to 83 percent. At 60 units, it falls to 73 percent. Each 20 units of stage control is worth about 9 to 10 percentage points. That exchange rate explains the genre's central dynamic. Attackers fight for position not only to land hits, but to make the next hit lethal sooner. Defenders at high percentage fight to regain centre, because centre is literally worth percentage points of life. Stage control and damage are convertible currencies, and the formula sets the exchange rate. Designers who enlarge stages without adjusting blast zones are quietly raising every kill percentage in the game.\n\nLaunch speed and travel distance grow nonlinearly, which shapes how danger feels. For the mid-weight defender, launch speed rises from 20 at zero percent to 47.5 at 50, 75 at 100, 102.5 at 150, and 130 at 200. Travel distance rises from about 11 units to 63, 156, 292, and 469. Distance more than doubles between 50 and 100 percent, and nearly doubles again by 150. The defender's experience matches that curve. Early hits feel manageable. Middle percentages feel dangerous near edges. High percentages feel lethal everywhere. The nonlinearity is a feature. It creates a long early stock where experimentation is cheap, and a sharp late stock where every exchange matters. Linear distance growth would flatten that arc and make early percentage feel as threatening as late percentage.\n\nDirectional influence purchases survival at a rate comparable to weight. Bending the launch by 10 degrees reduces horizontal travel by about 3.0 percent. An 18-degree bend reduces it by about 9.5 percent. A 25-degree bend reduces it by about 17.9 percent. Converted at the reference threshold, good influence is worth roughly a weight class. That pricing has teaching implications. A tutorial that presents influence as advanced trivia undersells a stock-saving input. A training mode that displays survival percentage with and without influence would make the value concrete. Sweetser's review of enjoyment models emphasises feedback that supports player goals [7]. Few feedback displays could be clearer than showing the percentage at which a launch becomes lethal, and how influence moves that line.\n\nStaleness prices repetition steeply. With fresh growth of 55, the reference kill is 102 percent. After one repeated use, growth falls to 49.5 and the kill rises to 113 percent. After two uses, growth is 44.6 and the kill is 125 percent. After three, 40.1 and 139 percent. After four, 36.1 and 155 percent. Each spam of the finisher adds roughly 12 to 16 percentage points to its own threshold. That is a strong variety incentive, arguably stronger than many designers intend. A defender who survives two stale finishers has gained more than a weight class of reprieve. Attackers must rotate moves or accept rapidly rising prices. Whether that price is fair depends on how many alternative finishers the character has. A character with one kill move is taxed for having a narrow kit. Staleness tuning is therefore roster tuning, not only move tuning.\n\nInteractions between variables carry further lessons. Weight matters more on large stages in absolute percentage, because the weight factor multiplies a larger required speed. Position matters more at high percentage, because distance grows with speed squared and each unit of remaining distance is crossed faster. Influence matters most near the threshold, where a small distance reduction flips death into survival. Far below the threshold, influence is cosmetic. Far above it, influence is futile. That concentration of value near the threshold is exactly where skilled play lives. Klimmt, Hartmann, and Frey link enjoyment to effectance, the feeling of causing intended outcomes [8]. Influence near the threshold is pure effectance: one input, visibly bending a trajectory, deciding a stock. Designers should protect that moment from randomness and from unclear animation.\n\nTuning guidance follows. First, state target kill percentages for reference matchups before choosing constants. Second, set blast zones and stage size together, because their difference is the real variable. Third, check the lightest character on the smallest stage, where thresholds collapse earliest. Fourth, price staleness against the number of finishers each character owns. Fifth, teach directional influence with numbers, not adjectives. Juul's account of rules beneath fiction is relevant here [9]. The percentage above the head is a rule made visible. Its thresholds should be equally visible, at least to designers and ideally, through training tools, to players. Hidden thresholds do not create depth. They create folklore, and folklore favours veterans who had time to memorise what the game refused to state.\n\nLimitations remain. Recovery, gravity, and air drift decide many real stocks that launch distance alone would call safe or lethal. Diagonal launches threaten corner blast zones in ways the one-dimensional model ignores. Hitstun scaling changes which moves can be landed at high percentage. Character size changes how easily finishers connect. None of those systems repeals the exchange rates. They add noise around thresholds whose location the formula still governs. A team that knows its thresholds can absorb that noise. A team that does not will attribute every surprising death to the wrong system, and patch accordingly. Measurement first, folklore second, is the ordering this paper recommends.\n\nThe results show a threshold surface with three distinct regimes. Below about 60 percent, the reference move cannot kill from centre on any tested stage, even against the light defender. Between about 70 and 120 percent, position and weight decide outcomes, and skilled play has maximum leverage. Above about 140 percent, the reference move kills from almost anywhere, and the stock survives only through avoidance or staleness. Those regimes map onto match rhythm. Early stock is exploration. Middle stock is negotiation. Late stock is execution. A healthy game spends meaningful time in the middle regime, where decisions matter most. If thresholds collapse so that stocks jump from exploration to execution, matches feel abrupt. If thresholds stretch so that execution never arrives, matches feel endless. The formula lets designers place regime boundaries deliberately [1][7].\n\nEvidence from the position exchange rate deserves a second look. We found that 60 units of offset discount the threshold by 29 percentage points. That discount exceeds the entire light-to-heavy weight range at the same blast distance, which spans 31 points. In other words, where a defender stands matters about as much as what body they inhabit. That finding elevates stage control from a tactical preference to a statistical equal of character selection. It also warns against stage designs with extreme geometry. A stage whose platforms sit close to blast zones hands attackers a permanent discount. A stage with vast safe centre ground taxes every finisher. Stage legality debates in competitive play are, whether participants say so or not, debates about these exchange rates [3][8].\n\nRoster implications follow. Light characters need compensating tools because their thresholds arrive early: faster movement to regain centre, stronger recovery to survive launches, or finishers that kill opponents equally early. Heavy characters need the opposite audit. Their survival advantage is real but diminishing, while their size makes them easier to carry toward the edge, where position discounts erase the advantage. A heavy character pushed 40 units off centre dies at a percentage close to a mid-weight character at centre. Bulk that cannot hold ground is bulk wasted. Designers should therefore evaluate weight together with ground-holding tools, not as an isolated survivability stat [4][5].\n\nSpectator legibility is a final consideration. Broadcasts display percentage prominently because it predicts danger. That prediction works when thresholds cluster in a learnable band. If one character dies at 60 percent to a common move and another survives to 180, the displayed number stops carrying a common meaning. Commentators must memorise exceptions, and casual viewers lose the thread. The model suggests a legibility budget: keep reference thresholds within a band that a viewer can internalise, and let position and influence create variation inside the band. Variation with visible causes entertains. Variation from hidden constants confuses. The percentage number is a contract with the audience as much as with the players [9]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this study was to make knockback kill thresholds computable from the formula that produces them. The method inverted a spare launch model in which speed grows with percentage, weight resists growth, and travel distance follows from speed under deceleration. The results price the main variables in percentage points. At the reference blast distance, light, mid-weight, and heavy defenders die at 86, 102, and 117 percent. Forty units of stage position are worth about 19 percentage points. Good directional influence is worth roughly a weight class. Each repeated use of a finisher adds about 12 to 16 points to its own kill threshold. The conclusion is that kill percentage is a designed quantity with exchange rates, not an emergent mystery.\n\nTherefore designers should state target thresholds, set blast zones with stage size, check extreme matchups, and teach influence numerically. The contribution is a closed-form instrument that any team can refit to its own physics. Future work should add recovery, diagonal blast zones, hitstun scaling, and playtest measurement of perceived fairness at predicted thresholds. Percentage is the genre's public number. Its consequences should be public arithmetic. When players can learn what 100 percent means, from centre and from the edge, for light and heavy bodies alike, the formula stops being hidden machinery and becomes part of the game they are actually playing.\n\nThe practical workflow is short. State the kill percentage a reference finisher should achieve against a mid-weight defender at centre. Solve for growth given base, blast distance, and deceleration. Check the lightest defender on the smallest stage and the heaviest on the largest. Price position, influence, and staleness in percentage points, and decide whether those prices match the intended game. Then playtest, watching specifically for deaths that surprise either player. Surprise is data. It marks a place where the threshold surface and player expectation diverge. Adjust constants, stage geometry, or teaching until surprise becomes rare and instructive.\n\nPlatform fighters ask players to trust a number. The number rises with every hit, and everyone watching understands that rising means danger. That trust is the genre's foundation, and it is maintained by arithmetic that designers can state, invert, and defend. Knockback growth, weight, blast distance, position, influence, and staleness are not six separate tuning knobs. They are one threshold surface, priced in a single currency. This study has shown how to read that surface. Teams that read it before shipping will still be surprised by their players. They will not be surprised by their own formula.\n\nThe three quantities players quote most, kill percentage, weight class, and stage position, turn out to be one quantity in three costumes. Percentage is accumulated danger. Weight is resistance to that danger. Position is danger already partly realised. A formula that prices all three in the same currency lets designers, players, and spectators share one mental model. Sharing that model is what makes a stock's final seconds readable to everyone in the room. The defender at 110 percent near the edge, the attacker hunting one clean finisher, and the crowd rising before the hit lands are all reading the same arithmetic. Good knockback design writes that arithmetic clearly enough for all three to read it at speed."
+    }
+  ],
+  "slug": "knockback-percent-scaling-weight-blast-zone-platform-fighter-design",
+  "tables": [
+    {
+      "caption": "Table 1. Kill percentage by defender weight and blast distance for the reference move",
+      "rows": [
+        [
+          "Blast distance (units)",
+          "Light weight 70",
+          "Mid weight 100",
+          "Heavy weight 130"
+        ],
+        [
+          "120",
+          "71",
+          "83",
+          "96"
+        ],
+        [
+          "160",
+          "86",
+          "102",
+          "117"
+        ],
+        [
+          "200",
+          "100",
+          "118",
+          "136"
+        ]
+      ],
+      "source": "Author analytic model, base 20, growth 55, deceleration 18"
+    },
+    {
+      "caption": "Table 2. Exchange rates priced in percentage points at the reference threshold",
+      "rows": [
+        [
+          "Change",
+          "Kill percentage",
+          "Difference (points)"
+        ],
+        [
+          "Centre, standard stage",
+          "102",
+          "reference"
+        ],
+        [
+          "Pushed 20 units toward blast zone",
+          "93",
+          "-9"
+        ],
+        [
+          "Pushed 40 units toward blast zone",
+          "83",
+          "-19"
+        ],
+        [
+          "Pushed 60 units toward blast zone",
+          "73",
+          "-29"
+        ],
+        [
+          "Finisher used once before (stale)",
+          "113",
+          "+11"
+        ],
+        [
+          "Finisher used twice before",
+          "125",
+          "+23"
+        ],
+        [
+          "Finisher used four times before",
+          "155",
+          "+53"
+        ]
+      ],
+      "source": "Author analytic model, mid-weight defender unless stated"
+    }
+  ],
+  "title": "Percentage is danger: knockback growth, weight, blast zones, and kill thresholds"
+}

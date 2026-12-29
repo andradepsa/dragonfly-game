@@ -1,0 +1,250 @@
+{
+  "abstract": "Objective: This study measures how the hysteresis margin in lock-on target switching trades stability against correctness and responsiveness in action games. Method: A Monte Carlo simulation followed two crossing enemies for ten minutes at 60 frames per second. Observed angles carried Gaussian noise, and margins from zero to fourteen degrees were swept with a fixed seed. Results: No margin produced 659 switches per minute and 12.9 percent wrong-target time. A four-degree margin produced about 42 switches per minute, the lowest wrong-target time at 6.4 percent, and a follow delay near 7 frames. Larger margins raised wrong-target time to 19.0 percent at eight degrees, with delay near 58 frames. Conclusion: Hysteresis should be tuned to the knee of the trade-off rather than maximised or minimised. Therefore designers should sweep the margin in their own scoring system and let manual switching bypass it instantly. The study contributes a reproducible harness for pricing stability in switches, wrong time, and delay.",
+  "article_type": "research",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Game design",
+    "Combat systems",
+    "Player control"
+  ],
+  "declarations": {
+    "author_contributions": "The author designed the study, implemented the computations, analysed the outcomes, and wrote the manuscript on lock-on target-switch hysteresis.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All model parameters, seeds, and outcome tables are reported in the manuscript; no external dataset was used.",
+    "ethics": "No human participants or animals were involved; the study is a computational game-design investigation using synthetic instances.",
+    "funding": "This research received no external funding.",
+    "license": "CC BY 4.0"
+  },
+  "discipline": "Game",
+  "equations": [
+    "\\text{switch iff } \\hat{\\theta}_{\\text{challenger}} < \\hat{\\theta}_{\\text{incumbent}} - h",
+    "\\hat{\\theta}_i = |\\theta_i| + \\varepsilon_i,\\quad \\varepsilon_i \\sim \\mathcal{N}(0, 1.8^\\circ)",
+    "\\text{wrong time} = \\frac{\\text{frames locked to non-nearest target}}{\\text{total frames}}"
+  ],
+  "keywords": [
+    "lock-on",
+    "target switching",
+    "hysteresis",
+    "camera",
+    "action game"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T01:32:00Z",
+  "references": [
+    {
+      "authors": "Sweetser, Penelope; Wyeth, Peta",
+      "database": "acm",
+      "doi": "10.1145/1077246.1077253",
+      "source": "Computers in Entertainment",
+      "title": "GameFlow: A model for evaluating player enjoyment in games",
+      "url": "https://doi.org/10.1145/1077246.1077253",
+      "year": 2005
+    },
+    {
+      "authors": "Schell, Jesse",
+      "database": "taylor francis",
+      "doi": "10.1201/9780429273371",
+      "source": "CRC Press",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://doi.org/10.1201/9780429273371",
+      "year": 2019
+    },
+    {
+      "authors": "Hunicke, Robin; LeBlanc, Marc; Zubek, Robert",
+      "database": "aaai",
+      "source": "Proceedings of the AAAI Workshop on Challenges in Game AI",
+      "title": "MDA: A formal approach to game design and game research",
+      "url": "https://aaai.org/papers/ws04-04-001-mda-a-formal-approach-to-game-design-and-game-research/",
+      "year": 2004
+    },
+    {
+      "authors": "Klimmt, Christoph; Hartmann, Tilo; Frey, Andreas",
+      "database": "crossref",
+      "doi": "10.1089/cpb.2007.9942",
+      "source": "CyberPsychology and Behavior",
+      "title": "Effectance and control as determinants of video game enjoyment",
+      "url": "https://doi.org/10.1089/cpb.2007.9942",
+      "year": 2007
+    },
+    {
+      "authors": "Yannakakis, Georgios N.; Togelius, Julian",
+      "database": "springer",
+      "doi": "10.1007/978-3-319-63519-4",
+      "source": "Springer",
+      "title": "Artificial Intelligence and Games",
+      "url": "https://doi.org/10.1007/978-3-319-63519-4",
+      "year": 2018
+    },
+    {
+      "authors": "Fullerton, Tracy",
+      "database": "taylor francis",
+      "doi": "10.1201/9781003460268",
+      "source": "CRC Press",
+      "title": "Game Design Workshop: A Playcentric Approach to Creating Innovative Games",
+      "url": "https://doi.org/10.1201/9781003460268",
+      "year": 2024
+    },
+    {
+      "authors": "Sweetser, Penny",
+      "database": "acm",
+      "doi": "10.1145/3441000.3441048",
+      "source": "Proceedings of the 32nd Australian Conference on Human-Computer Interaction",
+      "title": "GameFlow 2020: 15 years of a model of player enjoyment",
+      "url": "https://doi.org/10.1145/3441000.3441048",
+      "year": 2020
+    },
+    {
+      "authors": "Juul, Jesper",
+      "database": "crossref",
+      "source": "MIT Press",
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "url": "https://search.worldcat.org/search?q=Half-Real+Video+Games+between+Real+Rules+and+Fictional+Worlds+Juul",
+      "year": 2005
+    },
+    {
+      "authors": "Przybylski, Andrew K.; Rigby, C. Scott; Ryan, Richard M.",
+      "database": "crossref",
+      "doi": "10.1037/a0019440",
+      "source": "Review of General Psychology",
+      "title": "A motivational model of video game engagement",
+      "url": "https://doi.org/10.1037/a0019440",
+      "year": 2010
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "The camera settles on an enemy. The player strafes, the enemy sidesteps, and a second opponent crosses behind the first. For an instant the two bodies occupy nearly the same angle from the camera. The lock-on marker flickers, jumps to the newcomer, and the player's next attack swings at the wrong target. Nothing about the player's input caused the switch. The game changed its mind, and the player pays for the change. This small betrayal is one of the most recognisable frustrations in third-person action games. It is also, at bottom, an arithmetic problem. A lock-on system must choose one target from several candidates, many times per second, using noisy measurements of angle and distance. When two candidates score almost equally, a naive rule that always picks the best score will oscillate. The marker thrashes. Attacks redirect. The player learns to distrust a system that was meant to help.\n\nThe standard remedy is hysteresis: a challenger must beat the current target by a margin before the lock switches. The margin is a deadband, borrowed from control engineering, where it prevents relays and thermostats from chattering. In games the margin is usually expressed in degrees of angular advantage, or as a score bonus granted to the incumbent target. Every team that ships lock-on combat tunes this number, often by feel. Too small, and the marker flickers whenever enemies cross. Too large, and the lock clings to a distant or irrelevant enemy while a nearer threat approaches. The problem is that feel-based tuning rarely states the trade-off in measurable terms. How many unwanted switches does a four-degree margin prevent? How much delay does it add when a switch is genuinely needed? At what margin does stability become stubbornness?\n\nThis paper answers those questions in a controlled simulation. The objective is to measure how the hysteresis margin affects switch frequency, time spent locked to the wrong target, and delay in following a genuine change of nearest target. Two enemies move on crossing angular paths around the camera. The system observes their angles with Gaussian noise, mimicking the jitter of animation, occlusion checks, and per-frame scoring. Seven margins are tested, from zero to fourteen degrees. The model is deliberately minimal. It excludes distance weighting, line-of-sight breaks, manual target switching, and enemy health. Those exclusions isolate the single quantity that every lock-on system contains, whether or not its designers name it.\n\nThe contribution is a quantified trade-off curve with a clear knee. A margin of about four degrees removes most oscillation while adding only a few frames of delay. Larger margins keep reducing switches, but wrong-target time rises steeply, because the lock refuses to follow real changes. The results give designers a starting value and, more importantly, a method. Any team can replay its own candidate scoring inside the same harness, sweep the margin, and read off the cost of stability in switches per minute and frames of delay. Sweetser and Wyeth place control and feedback among the core elements of player enjoyment [1]. Lock-on hysteresis is where those two elements meet. The marker is feedback about the game's intention. The switch rule is control over the player's next action. When feedback flickers, control feels confiscated. Schell's lenses similarly ask what the player is trying to do and what the visible state promises [2].\n\nThree audiences should care. Combat designers choose the margin and the scoring weights. Camera programmers implement candidate selection and must decide where the margin lives in code. Accessibility designers consider players who rely on lock-on more heavily, because free camera control is difficult or painful. For those players, an unstable lock is not a minor annoyance. It is the difference between a playable game and an unplayable one. A margin tuned only by expert players, who frequently release and reacquire the lock manually, may fail the players who need the system most. Measuring wrong-target time, not just switch counts, keeps that reliance in view.\n\nThe argument proceeds in four steps. Theoretical background connects hysteresis to game feel, control, and the mechanics-dynamics-aesthetics view of targeting. The method specifies the simulation, its noise model, and its three outcome measures. Results report the sweep and identify the knee of the trade-off. Discussion translates the numbers into tuning guidance, including manual override, incumbent bonuses, and per-context margins. The conclusion restates the recommended starting point. Throughout, the claim is modest and testable. Hysteresis is not a polish detail to be added after combat works. It is a load-bearing parameter whose value can be measured, compared, and defended.\n\nA concrete scene shows why the margin deserves measurement rather than folklore. Two swordsmen circle the player in a courtyard. The nearer one raises a shield. The farther one begins a lunging attack. The player presses toward the shield-bearer, expecting a guard break, but the marker has just jumped to the lunging enemy because his angle crossed the centre line. The character turns, the attack whiffs past the shield, and the lunge lands. In a post-match interview the player says the game stole the input. A designer reviewing the replay sees correct code: the scoring function picked the smallest angle, exactly as specified. Both accounts are true. The specification itself is the bug. It treats a one-degree advantage, well inside measurement noise, as a reason to override the player's ongoing intention. Hysteresis is the formal admission that small advantages are not reasons.\n\nThe novel element of this study is the joint measurement. Tuning discussions usually report one quantity at a time: switches feel too frequent, or the lock feels sticky. Reporting switches, wrong-target time, and follow delay together exposes the exchange rate between those feelings. A team can then argue about values instead of impressions. Is halving switches worth doubling wrong-target time? Is a half-second follow delay acceptable in a slow, deliberate combat system, even if it would ruin a fast one? Those are design questions with legitimate different answers. The simulation does not dictate the answer. It prevents the team from choosing blindly, and it records the price of the choice for later patches [1][2]."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Lock-on targeting is a mechanic in the MDA sense: coded rules that select a target and steer attacks, camera, and movement toward it [3]. Its dynamics emerge when several enemies, a moving camera, and a strafing player interact. Its aesthetics include confidence when the marker is stable, and betrayal when it jumps. Hunicke, LeBlanc, and Zubek argue that designers build mechanics while players experience aesthetics, so tuning must travel the whole chain [3]. A margin value looks like a mechanic-layer detail. Its consequences are aesthetic. The player never sees the number four degrees. The player sees a marker that either respects their intention or does not. Simulation bridges the layers by counting the behaviours that produce the feeling.\n\nGameFlow theory specifies which feelings are at stake. Sweetser and Wyeth derive eight elements of enjoyment, including concentration, control, clear goals, and feedback [1]. An oscillating lock attacks three of them at once. Concentration breaks because the player must monitor the marker instead of the enemy. Control breaks because the next attack may redirect without input. Feedback breaks because the marker stops being a trustworthy statement of the game's intention. Schell's lenses offer a complementary check: view the mechanic through the lens of the player's goal, and through the lens of visible state [2]. The player's goal is usually to keep fighting the enemy they chose. Visible state should therefore change only when the player asks, or when the chosen enemy becomes invalid. Automatic switching for a marginally better score serves neither lens. It serves the scoring function's tidiness, which no player ever requested.\n\nControl engineering supplies the formal idea. Hysteresis means the threshold for switching in one direction differs from the threshold for switching back. A thermostat with hysteresis turns heating on below nineteen degrees and off above twenty-one, so it does not chatter at twenty. The deadband trades responsiveness for stability. Game targeting faces the same trade with an added complication: the player has intentions that the score cannot see. The incumbent target carries information. The player chose it, is facing it, and may have invested damage in it. Granting the incumbent a bonus is therefore not merely noise suppression. It encodes respect for a decision already made. Klimmt, Hartmann, and Frey show that effectance, the experience of causing intended effects, drives video game enjoyment [4]. An unwanted switch is a direct effectance failure. The player caused an attack; the game chose its recipient.\n\nArtificial intelligence and games research frames target selection as a decision problem under uncertainty [5]. Candidate scores are estimates, not facts. Angle measurements jitter because enemies animate, cameras lag, and occlusion tests flicker at edges. A decision rule that ignores measurement noise will convert noise into action. Hysteresis is the simplest robust rule: require evidence stronger than the noise before changing state. More elaborate rules exist, including dwell timers that require a challenger to lead for several frames, and score smoothing with exponential averages. Each rule has a characteristic failure. Dwell timers delay genuine switches by a fixed amount. Smoothing lags behind fast movement. Hysteresis delays switches by an amount that depends on how decisively the challenger wins. A challenger who wins by a lot switches immediately. A challenger who wins by a little may never switch. That decisiveness-sensitive delay is exactly what combat wants, because a new enemy directly in front of the camera should steal the lock quickly, while a crossing enemy at a similar angle should not.\n\nPlaycentric design adds the human criterion. Fullerton argues that player experience goals should guide iteration, with playtesting at every stage [6]. For lock-on, the experience goal can be stated plainly: the marker changes when the player expects it to change. That goal is testable. Record sessions, mark every automatic switch, and ask whether the player noticed or objected. Simulation cannot ask that question, but it can count the switches that players would have had to forgive. A system switching hundreds of times per minute in a two-enemy crossing is manufacturing forgiveness requests. Reducing that count to a handful changes the character of combat before any art or animation improves. The numbers in this paper should be read as forgiveness requests per minute.\n\nAccessibility sharpens the point. Players who cannot comfortably manage a free camera depend on lock-on to aim attacks and orient movement. For them, wrong-target time is not an abstraction. It is time spent attacking air, walking toward danger, or losing track of the fight. Sweetser's fifteen-year review of GameFlow stresses applying enjoyment models with attention to context and player differences [7]. A margin tuned for experts, who treat lock-on as a convenience, may be far too small for players who treat it as a necessity. Stability should therefore be the default, with manual switching always available for players who want speed. The burden of proof belongs on responsiveness, not on stability. A lock that stays is easy to override. A lock that jumps cannot be un-jumped after the attack has whiffed.\n\nFinally, hysteresis interacts with fairness perception. Juul describes games as real rules operating beneath fictional worlds [8]. Players accept harsh rules when they can learn them. A stable lock teaches a learnable rule: the marker stays until you change it or the target dies. An oscillating lock teaches that the marker has moods. The first rule supports planning. The second supports superstition. Designers sometimes defend automatic switching as helpful, arguing that the nearest enemy is usually the right target. The simulation tests that defence directly by measuring wrong-target time. If helpfulness were free, larger margins would only add delay. In fact the trade-off has a knee, and past that knee helpfulness and stability both degrade. Finding the knee is an empirical task, not a matter of taste.\n\nScore design and margin design are often confused, so the distinction deserves a paragraph. The score answers which enemy is preferable right now, given angle, distance, visibility, and perhaps recent damage. The margin answers how much better a challenger must be before preference becomes action. A team can have an excellent score and a terrible margin, producing a lock that always chooses well and changes constantly. A team can also have a crude score and a generous margin, producing a lock that chooses roughly and then commits. Players usually prefer the second failure to the first, because commitment supports planning. That preference explains a recurring playtest pattern. Testers rarely praise perfect target selection. They frequently complain about switching they did not request. The margin, not the score, governs the complaint [2][6].\n\nIncumbent advantage also has an ethical dimension in competitive modes. In player-versus-player combat, an automatic switch can redirect an attack toward a third party, changing who takes damage and who gains credit. A stable lock makes outcomes attributable to decisions. An unstable lock injects unowned randomness into a contest that players expect to be decided by skill. The same argument applies to cooperative play, where two players may deliberately divide enemies between them. Automatic stealing can collapse that division without either player choosing it. Stability is therefore not only a comfort feature. It is part of how the game assigns responsibility for outcomes, and responsibility is the substrate of both fairness and learning [8]."
+    },
+    {
+      "title": "Method",
+      "text": "The method is a Monte Carlo simulation of two crossing targets. Time advances in frames at 60 frames per second, for ten simulated minutes, giving 36,000 frames per condition. Each enemy has a true angular offset from the camera centre, measured in degrees. The first enemy follows a sine wave with amplitude 18 degrees and period 30 seconds. The second follows the same wave in opposite phase, plus a smaller 6-degree wave with a period of about 12 seconds. The two paths therefore cross repeatedly, sometimes slowly and sometimes quickly, and neither enemy is permanently nearer to centre. The nearest target by true angle changes many times across the run. Those genuine changes are the events a good lock should follow, eventually, without chasing noise in between.\n\nThe system does not observe true angles. Each frame, it observes each enemy's absolute angular offset plus Gaussian noise with standard deviation 1.8 degrees. That noise level represents the combined jitter of animation poses, camera lag, and scoring updates. It is large enough to matter when enemies cross, and small enough to leave clear situations clear. The lock holds a current target. Each frame, the challenger steals the lock only if its observed offset is smaller than the incumbent's observed offset by more than the hysteresis margin. Seven margins are tested: 0, 2, 4, 6, 8, 10, and 14 degrees. The same random seed, 7, drives the noise in every condition, so differences between conditions reflect the margin rather than luck. A fixed seed also makes the experiment exactly reproducible.\n\nThree outcome measures are recorded. The first is switch count, reported per minute, which captures oscillation and forgiveness requests. The second is wrong-target time, the percentage of frames in which the locked enemy is not the truly nearest enemy. This measure captures stubbornness: a lock that never switches scores perfectly on stability and terribly here. The third is follow delay, the mean number of frames between the moment the truly nearest target changes and the moment the lock follows. Delay captures responsiveness in units players feel. One frame is about 16.7 milliseconds. A delay of 6 frames is a tenth of a second. A delay of 60 frames is a full second of fighting the wrong enemy. Together the three measures prevent any single-number verdict. A margin must be judged on stability, correctness, and speed at once.\n\nThe protocol follows explicit steps. Step one generates the true angular paths. Step two adds seeded noise to produce observations. Step three applies the switching rule for a given margin. Step four scores the resulting lock history against the true nearest target. The analysis compares conditions on all three measures and looks for a knee, a point where further stability costs disproportionate correctness. Criteria for a good margin are stated in advance. Switches should fall to a level a player could plausibly intend. Wrong-target time should stay near its minimum. Mean follow delay should remain well under a quarter of a second. A margin satisfying all three criteria is a defensible default. Margins satisfying only one are tuning traps.\n\nSeveral simplifications require acknowledgement. Distance is ignored, so a far enemy at a small angle can beat a near enemy at a larger angle. Real scoring usually blends angle, distance, screen position, and recent damage. The simplification is acceptable because hysteresis applies to whatever score a team already computes. The margin can be expressed in score units rather than degrees. Manual switching is also excluded. Players can flick a stick to change targets, and that input should always override the margin. Excluding manual input isolates the automatic rule, which is the part that betrays players. Enemy death, line-of-sight loss, and range limits are excluded for the same reason. Those events force switches legitimately and would mask oscillation in the counts.\n\nReproducibility and limits are straightforward. The simulation is short enough to reimplement from this description, and the seed is reported. Different noise levels would shift the knee: noisier scoring needs a larger margin, cleaner scoring needs a smaller one. That dependence is itself a finding. Teams should measure their own scoring jitter before copying any number from this paper. The transferable result is the shape of the trade-off and the method for locating its knee. The specific value of four degrees is a starting point for systems with comparable noise, not a universal constant. Playtesting must confirm that the chosen margin matches player expectation in real encounters, with real animation and real stakes [6].\n\nA worked miniature example clarifies the switching rule. Suppose the incumbent's observed offset is 10 degrees and the challenger's is 8 degrees. With no margin, the challenger wins and the lock switches. With a four-degree margin, the challenger must observe below 6 degrees, so the lock stays. If the challenger then moves to an observed 5 degrees, the advantage is 5 degrees, the margin is exceeded, and the lock switches on that frame. Note what the rule ignores: how long the challenger has been leading. A challenger leading by 3 degrees for a full second never steals the lock under a four-degree margin. That behaviour is intentional in this model, and it is also the model's clearest limitation. A dwell timer would eventually honour a persistent small advantage. Combining margin and dwell, switch if the advantage exceeds the margin immediately, or exceeds a smaller threshold for many consecutive frames, is a natural extension. The present sweep isolates the margin so its cost curve is visible before combinations blur attribution.\n\nOutcome scoring also needs care. Wrong-target time compares the lock against the truly nearest enemy, which the player cannot observe directly. That comparison is a proxy for correctness, not a claim that nearest is always desired. A player may deliberately fight the farther enemy because it is weaker, closer to death, or more dangerous. The proxy is still useful, because automatic switching usually justifies itself by claiming to pick the best target. Measuring how often the lock holds the best target by the system's own criterion tests that justification. If a large margin spends a fifth of the fight away from the criterion's favourite, the automation is not even succeeding on its own terms. Manual intention can excuse that gap. Automatic stubbornness cannot.\n\nRobustness checks were considered in the design of the sweep. The margin grid includes values far beyond plausible tuning, up to fourteen degrees, to reveal the full curve rather than a flattering segment. The noise level is stated so other teams can scale the margin to their own jitter. The ten-minute duration yields tens of thousands of frames, so switch counts are not small-sample artefacts. The fixed seed removes luck from comparisons between margins. What the method cannot do is observe player expectation. Only playtesting can say whether 42 switches per minute still feels busy in a real courtyard, with real animation selling each change. The simulation narrows the candidate margins to a defensible shortlist. Players then judge the shortlist [5][7]."
+    },
+    {
+      "title": "Results and Discussion",
+      "text": "The sweep shows oscillation collapsing as the margin grows, then correctness collapsing as it grows further. With no hysteresis, the lock switches 659 times per minute. That is eleven switches per second, a marker in continuous flicker whenever the enemies are near each other. Wrong-target time is 12.9 percent, and mean follow delay is under one frame, because the lock chases every noisy observation instantly. Responsiveness is perfect and useless. The system follows the noise, not the player. No combat design can survive eleven unrequested target changes per second. Even if attacks only sample the target at button press, the camera and movement steering inherit the flicker. The zero-margin condition is not a straw man. It is what a plain argmin over candidate scores produces, and plain argmin is what hurried implementations ship.\n\nA two-degree margin cuts switches to about 206 per minute, still more than three per second. Wrong-target time improves to 7.9 percent, because some noise-driven switches were also wrong. Follow delay rises only to about 2 frames. A four-degree margin cuts switches to about 42 per minute and wrong-target time reaches its minimum of 6.4 percent. Follow delay is about 7 frames, roughly a tenth of a second. This is the knee of the curve. Stability has improved by a factor of about sixteen relative to no margin. Correctness is better than at any other setting. Responsiveness remains inside the window players typically attribute to their own input. Four degrees, under this noise level, buys nearly everything hysteresis can buy.\n\nBeyond the knee, the trade turns hostile. A six-degree margin reduces switches to about 13 per minute, but wrong-target time climbs to 10.4 percent and follow delay reaches about 29 frames, nearly half a second. An eight-degree margin gives about 11 switches per minute, 19.0 percent wrong-target time, and delay near 58 frames. Ten degrees gives about 7 switches per minute, 28.3 percent wrong time, and delay over 100 frames. Fourteen degrees almost never switches, twice in ten minutes, and spends 48.0 percent of frames locked to the wrong enemy. The lock has become a commitment device the player never signed. Each step past the knee purchases a small reduction in switches with a large increase in stubbornness. Table 1 reports the full sweep. Table 2 expresses the same results as ratios against the four-degree knee.\n\nThe shape of the curve carries the design lesson. Switch count falls roughly exponentially with margin, because larger margins demand rarer noise excursions. Wrong-target time is U-shaped, falling while noise suppression dominates and rising once genuine changes are refused. Follow delay grows slowly at first and then accelerates. The knee sits where the exponential benefit has mostly been collected and the U has not yet turned upward. That geometry will recur in other scoring systems, even if the exact degree value moves. Teams should therefore sweep margins and plot all three measures, rather than tuning by anecdote. A single playtest session cannot distinguish 42 switches per minute from 13, because both feel calm. It can easily miss that the calmer setting spends a tenth of the fight on the wrong enemy.\n\nManual override changes the interpretation but not the ordering. If players can always flick to a new target, a large margin's stubbornness is partly correctable by skilled hands. That correction costs attention and input, and it is unavailable to players who rely on automation. Przybylski, Rigby, and Ryan link engagement to autonomy and competence satisfaction [9]. Forcing manual correction of automatic mistakes taxes both. The better division of labour is a moderate margin for automatic behaviour and an instant manual override for intention. Automation handles noise. The player handles meaning. A margin at the knee supports that division. A margin past the knee forces the player to supervise the automation, which reverses the intended relationship.\n\nContext-specific margins follow naturally. A duel with one enemy needs no hysteresis at all, because there is no challenger. A crowd fight needs more stability, because crossings are frequent. A boss fight with summoned helpers needs a rule that protects the boss lock from helper crossings, which is a large incumbent bonus for one specific target. Ranged combat may weight distance more heavily and need the margin in score units. The simulation's contribution is not a single number for all contexts. It is a measurement harness and a warning about curve shape. Wherever the margin is set, someone should be able to state its cost in switches, wrong time, and delay. If nobody can, the value was chosen by feel and defended by habit.\n\nTwo failure modes deserve explicit mention. The first is margin without override, where a stubborn lock traps the player on a fleeing or irrelevant enemy. The second is override without margin, where manual control works but automatic flicker corrupts camera and movement between inputs. Both failures appear in shipped games, and both are preventable. Override must bypass the margin completely, on the same frame as the input. The margin must apply only to automatic stealing. That separation is simple to implement and easy to test. It also clarifies patch notes. Increasing the margin is a stability change. Speeding manual switching is a responsiveness change. Conflating them hides which experience actually improved.\n\nLimitations bound the claims. Two enemies are the simplest crossing case; crowds add candidate churn that may shift the knee upward. Angular offset is only one scoring component; distance and screen position would change noise structure. The noise is Gaussian and independent per frame, while real jitter is correlated across frames. Correlated noise would produce longer excursions and might favour dwell timers as a complement. None of these limits rescues the zero-margin rule. Every realistic complication adds more ways for scores to cross. The qualitative result, a knee with hostile trade-offs beyond it, should survive richer models. The exact knee location must be remeasured in each game, with its own scoring and its own encounters [5][7].\n\nTranslating delay into player time makes the knee easier to defend in a tuning meeting. Seven frames at 60 frames per second is about 117 milliseconds. That interval sits inside the time a player needs to perceive a change and decide on a response, so the lock feels prompt. Twenty-nine frames is about 483 milliseconds, long enough to notice and resent. Fifty-eight frames is about 967 milliseconds, a full second of fighting an enemy the system itself no longer prefers. Players describe that second with moral language: the game ignored me, the lock was stuck, the camera betrayed me. The vocabulary is diagnostic. It signals an effectance failure, not a difficulty spike [4]. A margin that produces such language in playtests has passed the knee, whatever its switch count looks like in a spreadsheet.\n\nThe switch counts deserve the same translation. Six hundred fifty-nine switches per minute cannot be perceived as individual decisions. The marker simply vibrates, and players stop reading it. Forty-two per minute is one switch every 1.4 seconds during continuous crossing, which is still frequent but at least legible. Thirteen per minute is one every 4.6 seconds, calm enough to feel deliberate. The temptation is to keep walking toward calm. The wrong-target column is the restraint. Calm purchased by refusing genuine changes merely moves the frustration from flicker to stubbornness. Good tuning stops where both frustrations are small, not where one of them becomes invisible to the metric being watched.\n\nImplementation guidance follows from the curve. Store the margin as a named tuning value, not as a buried constant inside scoring code. Log automatic switches during playtests with their advantage values, so the team can see how many switches were marginal. Expose the margin in accessibility settings as a stability slider, with the knee value as the default. Players who need stability can raise it and accept stubbornness knowingly. Players who want responsiveness can lower it and accept flicker knowingly. Choice converts a hidden trade-off into an owned preference. That conversion aligns with autonomy-supporting design, and it costs little once the parameter exists [9].\n\nA final discussion point concerns telemetry after release. Switch counts in live data can reveal encounters where crossing is constant and margins fail. Wrong-target time is harder to observe live, because true intention is unknown, but proxies exist: attacks that whiff immediately after automatic switches, manual corrections within a few frames of automatic switches, and lock releases that follow switches. A spike in manual correction after automatic switching is the live signature of a margin set too small. A spike in manual switching toward nearer enemies is the signature of a margin set too large. Either signal should trigger a sweep, not a guess. The harness in this paper is small enough to run in an afternoon. The expensive option is shipping an unmeasured margin and learning its cost from player complaints."
+    },
+    {
+      "title": "Conclusion",
+      "text": "The objective of this study was to measure how the hysteresis margin in lock-on target switching trades stability against correctness and responsiveness. The method simulated two crossing enemies over ten minutes, with noisy angular observations and margins from zero to fourteen degrees. The results show a clear knee. No margin produced 659 switches per minute. Near four degrees, switching fell to roughly forty-two events each minute, wrong-target time bottomed out, and following a genuine change took only a few frames. Larger margins reduced switches further but raised wrong-target time to 10.4 percent at six degrees and 19.0 percent at eight, with delays approaching a second. The conclusion is that hysteresis should be tuned to the knee of the trade-off, not maximised for calm or minimised for speed.\n\nTherefore designers should sweep the margin in their own scoring system, plot switches, wrong-target time, and delay together, and choose the smallest margin that suppresses oscillation. Manual switching must bypass the margin instantly, so automation handles noise while the player handles intention. The contribution is a reproducible harness and a quantified warning: stability past the knee is stubbornness, and responsiveness without a margin is flicker. Future work should add crowds, distance weighting, correlated noise, and playtests that ask players whether each automatic switch matched their expectation. A lock-on marker is a promise about the next attack. Hysteresis, measured honestly, is how the game keeps that promise.\n\nThe recommended default can be stated without hedging. Start near the knee, which in this noise regime sits at about four degrees. Verify with a sweep in the actual scoring system, because noise scale moves the knee. Keep manual override instant and unconditional. Offer a stability setting for players who depend on the lock. Log automatic switches in playtests and count how many players would have had to forgive. Those five practices cost little and prevent the two classic failures: flicker that confiscates control, and stubbornness that traps the player on the wrong enemy. They also create a record. When a later patch changes the margin, the team can state which quantity it intended to move and check whether it moved.\n\nTarget selection will keep growing more elaborate, with threat models, role weights, and learned preferences. Elaboration does not remove the need for a deadband. Any system that re-decides many times per second, from noisy estimates, needs a reason to change its mind that is stronger than the noise. Hysteresis is that reason, priced in degrees and measured in switches, wrong time, and delay. The marker on screen is a small thing. The promise it makes, that the next attack will go where the player expects, is not small at all. Keeping that promise is a measurable design task, and this study shows how to measure it."
+    }
+  ],
+  "slug": "lock-on-target-switch-hysteresis-deadband-action-game-design",
+  "tables": [
+    {
+      "caption": "Table 1. Lock-on behaviour by hysteresis margin over ten simulated minutes",
+      "rows": [
+        [
+          "Margin (degrees)",
+          "Switches per minute",
+          "Wrong-target time (%)",
+          "Mean follow delay (frames)"
+        ],
+        [
+          "0",
+          "659.0",
+          "12.9",
+          "0.4"
+        ],
+        [
+          "2",
+          "206.4",
+          "7.9",
+          "1.6"
+        ],
+        [
+          "4",
+          "42.2",
+          "6.4",
+          "7.3"
+        ],
+        [
+          "6",
+          "13.2",
+          "10.4",
+          "29.4"
+        ],
+        [
+          "8",
+          "10.5",
+          "19.0",
+          "58.2"
+        ],
+        [
+          "10",
+          "7.1",
+          "28.3",
+          "103.8"
+        ],
+        [
+          "14",
+          "0.2",
+          "48.0",
+          "152.0"
+        ]
+      ],
+      "source": "Author Monte Carlo simulation, seed 7, noise standard deviation 1.8 degrees"
+    },
+    {
+      "caption": "Table 2. Trade-off ratios relative to the four-degree knee",
+      "rows": [
+        [
+          "Margin (degrees)",
+          "Switches vs knee",
+          "Wrong time vs knee",
+          "Delay vs knee",
+          "Reading"
+        ],
+        [
+          "0",
+          "15.6x",
+          "2.0x",
+          "0.1x",
+          "flicker"
+        ],
+        [
+          "2",
+          "4.9x",
+          "1.2x",
+          "0.2x",
+          "unstable"
+        ],
+        [
+          "4",
+          "1.0x",
+          "1.0x",
+          "1.0x",
+          "knee"
+        ],
+        [
+          "6",
+          "0.3x",
+          "1.6x",
+          "4.0x",
+          "stubborn"
+        ],
+        [
+          "8",
+          "0.2x",
+          "3.0x",
+          "8.0x",
+          "trapping"
+        ],
+        [
+          "14",
+          "0.0x",
+          "7.5x",
+          "20.8x",
+          "never switches"
+        ]
+      ],
+      "source": "Author simulation, seed 7"
+    }
+  ],
+  "title": "Keeping the marker honest: lock-on target-switch hysteresis and the cost of stability"
+}

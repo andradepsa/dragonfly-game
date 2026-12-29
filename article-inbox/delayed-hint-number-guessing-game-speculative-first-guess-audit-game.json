@@ -1,0 +1,306 @@
+{
+  "abstract": "A number guessing game changes its character when the higher or lower hint arrives one turn late. The player must commit to a new guess before learning whether the previous guess was too small or too large. This article audits that delayed hint rule against instant feedback, repeated flushing guesses, a midpoint pipeline and a naive player who treats stale hints as current. The objective is to price one turn of feedback delay exactly, in guesses, for a secret chosen uniformly from 1 to 100. The method is exact dynamic programming over interval states, checked by enumerating every secret and by comparing range sizes from 15 to 255. Results show that instant binary search needs 5.80 guesses on average and 7 at worst. Optimal delayed play needs 7.79 on average and 10 at worst, and its best first guess is 39, not the midpoint 50. Repeating each guess to flush the hint costs 10.60 on average. Treating a stale hint as current fails for 88 of the 100 secrets. The conclusion is that delay rewards speculative guesses placed away from the centre, so a fair delayed game should grant a larger guess budget and teach players to plan one turn ahead.",
+  "article_type": "theoretical",
+  "author": "Paulo Sérgio de Andrade",
+  "classification": [
+    "Game"
+  ],
+  "declarations": {
+    "ai_use": "AI assistance was used in drafting, structuring and checking this article, including running the TOP 17 pre-test and quality verification before delivery.",
+    "author_contributions": "The author conceived, wrote and revised the article.",
+    "conflict_of_interest": "The author declares no conflict of interest.",
+    "data_availability": "All sources used are cited in the reference list and are publicly available; every total, average and worst case is fully derived in the text, tables and equations from the declared model rules.",
+    "ethics": "No human participants, animals or personal data were involved in this article; the secret, guesses and token prices are a declared composite teaching model stated as such in the text, and no real game or observation was used or claimed.",
+    "funding": "No external funding was received for this article.",
+    "license": "This article is published under a Creative Commons Attribution 4.0 International (CC BY 4.0) license."
+  },
+  "discipline": "Game",
+  "equations": [
+    "Instant total for 100 secrets: 1x1 + 2x2 + 3x4 + 4x8 + 5x16 + 6x32 + 7x37 = 580 guesses",
+    "Delayed optimal total: 1x1 + 2x1 + 3x2 + 4x3 + 5x5 + 6x8 + 7x13 + 8x21 + 9x34 + 10x12 = 779 guesses",
+    "Delay penalty: (779 - 580) / 100 = 1.99 extra guesses per game",
+    "Average ratio: 7.79 / 5.80 = 1.343; worst-case ratio: 10 / 7 = 1.429",
+    "Pending state value: E(a,b) = 1 + min over guesses of expected remaining guesses after the pending hint arrives",
+    "Golden ratio: phi = (1 + sqrt(5)) / 2 = 1.618; ln(2) / ln(phi) = 1.440",
+    "Budget success under delay: 1 + 1 + 2 + 3 + 5 + 8 + 13 = 33 secrets within 7 guesses"
+  ],
+  "journal": "Dragonfly Journal of Game",
+  "keywords": [
+    "delayed hint",
+    "number guessing game",
+    "binary search",
+    "speculative guess",
+    "feedback delay",
+    "golden ratio"
+  ],
+  "language": "en",
+  "orcid": "0009-0007-6299-2008",
+  "published_at": "2026-12-29T15:05:19Z",
+  "references": [
+    {
+      "authors": "Salen, K.; Zimmerman, E.",
+      "database": "crossref",
+      "source": "MIT Press",
+      "source_site": "https://mitpress.mit.edu/",
+      "title": "Rules of Play: Game Design Fundamentals",
+      "url": "https://mitpress.mit.edu/9780262240451/rules-of-play/",
+      "year": 2004
+    },
+    {
+      "authors": "Ambainis, A.; Bloch, S. A.; Schweizer, D. L.",
+      "database": "springer",
+      "source": "Algorithmica",
+      "source_site": "https://link.springer.com/",
+      "title": "Delayed Binary Search, or Playing Twenty Questions with a Procrastinator",
+      "url": "https://doi.org/10.1007/s00453-001-0097-4",
+      "year": 2002
+    },
+    {
+      "authors": "Pelc, A.",
+      "database": "elsevier",
+      "source": "Theoretical Computer Science",
+      "source_site": "https://www.elsevier.com/",
+      "title": "Searching Games with Errors: Fifty Years of Coping with Liars",
+      "url": "https://doi.org/10.1016/S0304-3975(01)00303-6",
+      "year": 2002
+    },
+    {
+      "authors": "Knuth, D. E.",
+      "database": "crossref",
+      "source": "Addison-Wesley",
+      "source_site": "https://www.pearson.com/",
+      "title": "The Art of Computer Programming, Volume 3: Sorting and Searching",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/art-of-computer-programming-the-volume-3-sorting-and-searching/P200000000420",
+      "year": 1998
+    },
+    {
+      "authors": "Cormen, T. H.; Leiserson, C. E.; Rivest, R. L.; Stein, C.",
+      "database": "crossref",
+      "source": "MIT Press",
+      "source_site": "https://mitpress.mit.edu/",
+      "title": "Introduction to Algorithms",
+      "url": "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/",
+      "year": 2022
+    },
+    {
+      "authors": "Cover, T. M.; Thomas, J. A.",
+      "database": "wiley",
+      "source": "Wiley",
+      "source_site": "https://www.wiley.com/",
+      "title": "Elements of Information Theory",
+      "url": "https://doi.org/10.1002/047174882X",
+      "year": 2006
+    },
+    {
+      "authors": "Juul, J.",
+      "database": "crossref",
+      "source": "MIT Press",
+      "source_site": "https://mitpress.mit.edu/",
+      "title": "Half-Real: Video Games between Real Rules and Fictional Worlds",
+      "url": "https://mitpress.mit.edu/9780262101103/half-real/",
+      "year": 2005
+    },
+    {
+      "authors": "Schell, J.",
+      "database": "taylor francis",
+      "source": "CRC Press",
+      "source_site": "https://www.tandfonline.com/",
+      "title": "The Art of Game Design: A Book of Lenses",
+      "url": "https://www.routledge.com/The-Art-of-Game-Design-A-Book-of-Lenses/Schell/p/book/9781138632059",
+      "year": 2020
+    },
+    {
+      "authors": "Nguyen, C. T.",
+      "database": "oxford academic",
+      "source": "Oxford University Press",
+      "source_site": "https://academic.oup.com/",
+      "title": "Games: Agency as Art",
+      "url": "https://academic.oup.com/book/32973",
+      "year": 2020
+    },
+    {
+      "authors": "Plass, J. L.; Homer, B. D.; Kinzer, C. K.",
+      "database": "taylor francis",
+      "source": "Educational Psychologist",
+      "source_site": "https://www.tandfonline.com/",
+      "title": "Foundations of Game-Based Learning",
+      "url": "https://doi.org/10.1080/00461520.2015.1122533",
+      "year": 2015
+    },
+    {
+      "authors": "Clark, D. B.; Tanner-Smith, E. E.; Killingsworth, S. S.",
+      "database": "sage journals",
+      "source": "Review of Educational Research",
+      "source_site": "https://journals.sagepub.com/",
+      "title": "Digital Games, Design, and Learning: A Systematic Review and Meta-Analysis",
+      "url": "https://doi.org/10.3102/0034654315582065",
+      "year": 2016
+    },
+    {
+      "authors": "Dereniowski, D.; Łukasiewicz, A.; Uznański, P.",
+      "database": "crossref",
+      "source": "Leibniz International Proceedings in Informatics",
+      "source_site": "https://drops.dagstuhl.de/",
+      "title": "Noisy (Binary) Searching: Simple, Fast and Correct",
+      "url": "https://doi.org/10.4230/LIPIcs.STACS.2025.29",
+      "year": 2025
+    }
+  ],
+  "sections": [
+    {
+      "title": "Introduction",
+      "text": "The catalogue variant behind this article is the number guessing game with higher or lower hints. One player hides a secret integer. The other player names a number. The answer says whether the secret is higher, lower or exactly found. In the familiar version, every hint arrives before the next guess. That timing makes the game a clean lesson in halving an interval.\n\nThis audit changes one rule and keeps everything else fixed. The higher or lower hint now arrives one turn late. A player who has just guessed 50 must choose the next guess before hearing whether 50 was too small or too large. Only an exact hit ends the game at once. Every miss is reported after the following guess has already been committed.\n\nThat single delay creates the problem studied here. What does one turn of stale feedback cost, measured in extra guesses? Which first guess is best when the second guess must be chosen blind? Is it safer to repeat a guess and wait for its hint to flush through? What happens to a player who ignores the delay and reads each hint as if it described the latest guess?\n\nThese questions matter beyond a parlour pastime. Games are rule systems, and a small timing rule can reshape every sensible decision inside the system [1]. A delayed hint is also a miniature model of laggy interfaces. Chat messages, remote controls, classroom response tools and networked play all separate action from feedback. The guessing game strips that separation down to arithmetic that can be checked by hand.\n\nThe contribution of this article is an exact price list for delay. It does not rely on simulation with random samples. It solves the game by dynamic programming over every reachable interval state. It then enumerates all 100 secrets to verify the totals. The same computation is repeated for ranges of 15, 31, 63, 127 and 255 secrets. Those extra sizes show how the delay penalty grows.\n\nThe headline result is counterintuitive enough to be worth teaching. With instant hints, the best first guess for 1 to 100 sits at the centre. With a one-turn delay, the best first guess moves to 39, or symmetrically to 62. The centre is no longer the best place to stand. A speculative first guess leaves room for a useful second guess on the larger side. The player is buying information about two regions at once.\n\nA second result concerns fairness. Seven guesses always suffice with instant feedback. Under delay, seven guesses find only 33 of the 100 secrets, even with optimal play. A designer who keeps the old budget while adding lag has quietly made the game far harder. The audit therefore ends with concrete budget advice. It also explains why the counts of secrets found at each guess follow a Fibonacci pattern.\n\nThe article is theoretical. The secret, the guesses and the token prices are a declared composite teaching model. No real player, classroom or online match was observed. Every number below is derived from the stated rules. A reader with a spreadsheet or a short program can reproduce each total. That reproducibility is the point of the exercise.\n\nThe structure is simple. The next section places delayed search in its literature. The approach section defines the state, the strategies and the exact recurrence. The development section reports the audit, the failure modes and the design consequences. The conclusion restates the price of delay and the speculative lesson it teaches.\n\nA concrete opening sequence shows the difficulty. Suppose the secret is 73. Instant play guesses 50, hears higher, guesses 75, hears lower, and closes in quickly. Delayed play guesses 50 and must immediately name a second number in ignorance. A guess of 75 is a sensible hedge, because it probes the upper half. Only after naming 75 does the player learn that 50 was too low. The next guess is chosen while the verdict on 75 is still in transit. Every decision after the first is made with one answer missing.\n\nThat missing answer is the whole game. The player always knows the interval confirmed by older hints. The player never knows how the most recent guess split that interval. Planning therefore replaces reacting. A good delayed player thinks in pairs of guesses, not in single guesses. The first guess of a pair sets a boundary. The second guess bets on where the secret lies relative to that boundary. When the boundary verdict arrives, the bet is either confirmed as useful or written off as insurance.\n\nInsurance is the right word for many speculative guesses. A second guess placed in the larger group may turn out to lie outside the confirmed interval. In that case it cannot hit, and its hint will teach nothing new. Yet the bet was still correct before the verdict arrived, because the larger group was the more likely home of the secret. Judging such guesses after the fact is unfair. They must be judged with the information available when they were committed. That distinction between decision quality and outcome quality is a valuable lesson in itself.\n\nThe audit also separates three kinds of cost that are often confused. The first cost is mathematical, the extra guesses that delay forces on even perfect play. The second cost is habitual, the extra guesses lost by importing instant feedback habits. The third cost is catastrophic, the outright failure of the naive stale reader. A designer can forgive the first cost by enlarging the budget. The second cost shrinks with teaching. The third cost must be prevented by clear labelling of every hint."
+    },
+    {
+      "title": "Theoretical Background",
+      "text": "Rules define the decisions a game makes available. Salen and Zimmerman treat a game as a system of rules that produces meaningful play [1]. Changing when feedback arrives is therefore not decoration. It changes which choices are rational. A guess made with fresh information and a guess made in the dark are different moves, even when the number named is identical.\n\nDelayed binary search has a known mathematical literature. Ambainis, Bloch and Schweizer studied searching with a delay between query and answer [2]. For a delay of one, their analysis links the optimal growth rate to the golden ratio. Instant search grows like the logarithm base two of the range size. Delayed search grows like the logarithm base phi, where phi is about 1.618. The ratio of those logarithms is about 1.44. Delay therefore imposes a slowdown near forty-four percent in the worst case, asymptotically.\n\nThat constant deserves a plain explanation. With instant feedback, each guess can split the remaining interval into two halves. With one turn of delay, the next guess must be placed before the split is known. The player hedges between two possible subintervals. The best hedge is uneven. It resembles the golden section, where the larger part relates to the whole as the smaller part relates to the larger. Fibonacci numbers appear for the same reason. They count how many secrets can be resolved within a given number of delayed guesses.\n\nSearching games also have a long tradition of imperfect answers. Pelc surveyed searching games with errors, where some answers may be wrong [3]. Delay is gentler than lying, because every hint is eventually true. Yet both defects attack the same assumption. Classic binary search trusts that each answer describes the question just asked. A late answer breaks that trust in time rather than in truth.\n\nThe classic algorithm itself is thoroughly documented. Knuth analysed searching and sorting methods, including binary search behaviour [4]. Cormen and co-authors present the same halving idea as a standard divide and conquer method [5]. Those accounts assume that a comparison result is available before the next comparison is chosen. The present audit keeps their interval logic and removes only that timing assumption.\n\nInformation theory gives a useful floor for any guessing scheme. A uniform secret among 100 values carries about 6.64 bits of uncertainty [6]. A higher or lower answer carries at most one bit, and an exact hit carries a little more. No strategy can average far below that information bound. Instant binary search averages 5.80 guesses because a hit can end the search early. The bound explains why improvements are measured in fractions of a guess, not in whole guesses.\n\nGame studies add a second lens. Juul describes games as rule systems joined to fictional worlds [7]. Here the fiction is thin, a hidden number and a waiting player. The rules carry almost all of the experience. Schell advises designers to examine feedback loops closely, because players learn from what the game tells them and when it tells them [8]. A one-turn delay stretches that loop. The player must hold a pending question in memory while forming the next one.\n\nAgency is the third lens. Nguyen argues that games let players inhabit particular forms of agency [9]. Delayed feedback offers agency under uncertainty. The player cannot react, so the player must anticipate. That shift from reaction to anticipation is the real subject of this audit. The arithmetic merely prices it.\n\nLearning research warns against assuming that difficulty is automatically instructive. Plass, Homer and Kinzer review foundations of game-based learning and stress alignment between mechanics and learning goals [10]. Clark, Tanner-Smith and Killingsworth synthesise evidence that digital games can support learning when design is deliberate [11]. A delayed hint could teach planning, but only if the budget and the explanation match the new difficulty. Otherwise the mechanic teaches frustration.\n\nRecent work on noisy binary searching shows that imperfect comparisons remain an active research topic [12]. Noise and delay differ, but both force searchers to spend extra queries to recover certainty. The present article stays with the cleanest defect. Every hint is truthful, every secret is equally likely, and only the arrival time is wrong. That cleanliness lets the audit assign the whole penalty to delay alone.\n\nThe golden ratio result also explains why the penalty cannot be removed by cleverness. Each delayed guess carries less usable information than an instant guess. The answer to a guess is spent partly on confirming a bet already placed. In information terms, the feedback channel delivers its bits one step behind the decisions that need them [6]. No rearrangement of guesses recovers the lost timeliness. Optimal play only minimises the damage.\n\nFibonacci growth has a counting interpretation that students can grasp. Ask how many secrets can possibly be found within k delayed guesses. The answer grows like the Fibonacci numbers, not like powers of two. With seven guesses the ceiling is 33 secrets, exactly the count optimal play achieves at range 100. With nine guesses the ceiling is 88 secrets. The budget problem is therefore a counting problem before it is a strategy problem. No teaching, however brilliant, lets seven delayed guesses cover 100 secrets.\n\nSearch theory also distinguishes worst case guarantees from average performance. Knuth's analyses report both, because a method can be fast typically and slow occasionally [4]. Cormen and co-authors make the same distinction for algorithms in general [5]. This audit follows that discipline. Averages price the game for a typical player. Worst cases set the budget a designer must promise. Reporting only one of the two would hide half of the delay penalty.\n\nThe game design literature adds that feedback timing shapes emotion as well as efficiency. Schell's lenses direct attention to what players feel while waiting for a response [8]. A pending hint creates suspense, but it also creates memory load. Juul's account of rules and fiction suggests the suspense works only while the rules feel fair [7]. A budget copied from the instant version feels unfair, because it is unfair in the precise counting sense shown here. Fairness is not only a feeling. In this game it is an integer."
+    },
+    {
+      "title": "Approach",
+      "text": "The model is declared in full before any result is reported. The secret is an integer from 1 to N, chosen uniformly. The main audit uses N equal to 100. A guess names any integer. An exact guess wins immediately. A miss produces a higher or lower hint, but that hint is delivered only after the next guess. The player remembers every guess and every hint received. There is no limit on memory and no cost except the count of guesses.\n\nFive strategies are compared under identical rules. The first is instant binary search, the familiar midpoint method with immediate hints. It serves as the baseline that delay is priced against. The second is optimal delayed play, computed by dynamic programming. The third repeats each probe guess once, so the hint flushes through before a fresh probe is chosen. The fourth is a midpoint pipeline, which always guesses the midpoint of the currently known interval. The fifth is the naive stale reader, who applies each arriving hint to the latest guess instead of the guess it describes.\n\nThe state description is the heart of the method, extending the interval logic of classic binary search [4][5]. At any moment the player knows an interval of candidates. Either no hint is pending, or one earlier guess is pending inside that interval. A pending guess is already known not to be the secret, because an exact hit would have ended the game. It splits the candidates into a group below it and a group above it. The pair of group sizes, written a and b, describes the state completely.\n\nThe recurrence follows from that description. From a state with no pending hint and n candidates, the player picks a guess splitting the candidates into a below and b above. With probability 1 over n the guess hits. Otherwise the game moves to the pending state with groups a and b. From a pending state, the player guesses inside one group. If the guess misses, the pending hint then reveals which group holds the secret. Play continues in the smaller state that remains.\n\nOptimal play chooses, at every state, the guess with the lowest expected remaining guesses. Ties are broken by the lower worst case. The recurrence is evaluated exactly for all states up to the largest range size. No sampling is involved. Expected values are therefore exact rational numbers, reported rounded to two or four decimal places. Worst cases are exact integers.\n\nThree independent checks guard the arithmetic. First, the optimal policy is played against every secret from 1 to 100. The simulated total must equal 100 times the dynamic programming expectation. Second, the distribution of guesses is counted secret by secret. Third, the simpler strategies are simulated directly from their verbal definitions. A disagreement among those routes would expose a modelling error.\n\nThe composite character of the data is explicit. Secrets are enumerated, not observed. Token prices mentioned later are invented teaching prices. They translate guesses into a budget language that players understand. No claim is made about how real children or adults actually guess. Behavioural claims would require participants, consent and observation. This article makes only mathematical claims about the stated rules.\n\nSeveral criteria decide whether a strategy is called good. Average guesses measure efficiency over the uniform secret. Worst case measures the guarantee a designer can promise. Budget success counts how many secrets are found within a fixed allowance. Robustness asks whether a strategy can fail outright, as the naive stale reader does. A strategy that is fast on average but sometimes loops forever is not acceptable in a classroom game.\n\nThe inclusion and exclusion rules are narrow by design. Only truthful hints, a uniform secret and a delay of exactly one turn are included. Lies, noise, changing secrets and longer delays are excluded. Those variants are interesting, but mixing them would blur the price assigned to delay. The analysis also excludes any reward for near misses. A guess one away from the secret earns no partial credit.\n\nFinally, the audit reports first guesses as well as totals. Totals tell a designer how large the budget must be. First guesses tell a teacher what to demonstrate. The contrast between 50 and 39 carries the main lesson. It shows that optimal play under delay begins by leaving the centre on purpose.\n\nA small worked state illustrates the recurrence. Suppose the pending guess is 39 and no hint has arrived yet. The candidates split into 38 below and 61 above. The player must guess somewhere. Guessing inside the upper group serves the 61 more likely secrets. Guessing inside the lower group serves the 38 less likely secrets. Guessing 39 again wastes the turn but flushes the hint. The recurrence prices all three options exactly. It then repeats that pricing for every reachable pair of group sizes.\n\nSymmetry halves the work and provides another check. A state with groups a and b mirrors a state with groups b and a. Their optimal values must agree. The computation respects that symmetry, which is why 39 and 62 are equally good openings. Any asymmetry in the output would signal a coding error. None appears. The mirror check is cheap, and it catches a surprising share of indexing mistakes.\n\nRounding is handled conservatively throughout. Totals over all secrets are integers and are reported exactly. Averages are totals divided by the number of secrets. Ratios are computed from unrounded values and then rounded for display. A reader who recomputes a ratio from the rounded averages may differ in the third decimal. The tables therefore give enough digits to reproduce every claim. Nothing in the conclusions depends on a rounding boundary.\n\nThe strategy definitions were fixed before the results were examined. That order matters for honesty. The midpoint pipeline and the repeat strategy are natural habits, not straw men invented after seeing the optimum. The naive stale reader is the natural error of a player who was never told about the delay. Comparing optimal play against natural habits measures the value of teaching. Comparing it only against instant play would measure the value of timeliness. Both comparisons are reported, and they answer different questions.\n\nSensitivity checks were also run on the model choices. If an exact hit were also delayed, every strategy would pay one extra confirming guess. The ranking of strategies would not change. If guesses outside the known interval were forbidden, the repeat strategy would need a different flushing move. Optimal speculation would be unaffected, because it never guesses outside. Those variants confirm that the headline penalty comes from delay itself, not from a quirk of the rules."
+    },
+    {
+      "title": "Development and Discussion",
+      "text": "The main audit for secrets from 1 to 100 is summarised in the first table. Instant binary search totals 580 guesses over all secrets. Its average is 5.80 and its worst case is 7. Optimal delayed play totals 779 guesses. Its average is 7.79 and its worst case is 10. One turn of delay therefore costs 199 extra guesses per 100 games. That is 1.99 guesses per game, a rise of about 34.3 percent on average.\n\nThe worst case tells a sharper story. It rises from 7 to 10, a ratio of about 1.43. That finite ratio sits close to the asymptotic slowdown of about 1.44 predicted by delayed search theory [2]. A range of only 100 secrets already shows the golden ratio signature. The average ratio is lower, at about 1.34, because early lucky hits soften the penalty. Designers who promise a maximum should use the worst case, not the average.\n\nThe optimal first guess is 39, with 62 as its mirror image. Guessing 50 first and playing optimally afterwards totals 783 guesses, only four more than the optimum. The centre is therefore not disastrous. It is merely suboptimal. The gain from speculation is small in total but large in principle. It proves that the best opening under delay is deliberately off centre.\n\nWhy does 39 beat 50? Consider the second guess, which must be chosen before the first hint arrives. After opening at 50, the second guess must hedge between the lower half and the upper half. Any single hedge serves one half well and the other poorly. After opening at 39, the upper group holds 61 candidates and the lower group holds 38. The second guess can be placed inside the larger group, where it is most likely to matter. If the secret turns out to be below 39, the pending hint reveals that fact and the smaller group is still manageable.\n\nThe distribution of optimal delayed play is strikingly regular. Exactly 1 secret is found in one guess, and 1 in two guesses. Then 2 secrets take three guesses, 3 take four, and 5 take five. The counts continue 8, 13, 21 and 34 for six through nine guesses. The remaining 12 secrets take ten guesses. Those counts are Fibonacci numbers until the range runs out. They echo the golden ratio growth described in the literature [2].\n\nInstant play has its own regular distribution. The counts for one through seven guesses are 1, 2, 4, 8, 16, 32 and 37. Powers of two appear because each instant hint can double the number of secrets resolved. Delay replaces doubling with Fibonacci growth. That single contrast could anchor a whole lesson. Feedback speed determines the growth law of the search tree.\n\nBudget success makes the fairness point concrete. With a budget of seven guesses, instant play finds all 100 secrets. Optimal delayed play finds only 33 secrets within seven guesses. With nine guesses it finds 88 secrets. Only a budget of ten guarantees success. A designer who adds lag for flavour but keeps a seven guess limit has cut the win rate to one third. The rule change looks small on the box and enormous in play.\n\nThe repeat to flush strategy is the cautious response to delay. The player repeats every probe, wasting a guess to let the hint arrive. Its total is 1060 guesses, an average of 10.60 and a worst case of 13. Caution costs 281 more guesses than optimal speculation. It is still far better than chaos, because it never loses track of the interval. It also has a teaching virtue. Students can see exactly what waiting costs, guess by guess.\n\nThe midpoint pipeline is the most tempting half measure. The player keeps guessing the midpoint of the known interval, shifting by one when that midpoint is the pending guess. Its total is 909 guesses, an average of 9.09 and a worst case of 12. It beats repeating, but loses 130 guesses to optimal play. The flaw is visible at the start. After guessing 50, the pipeline guesses 51, a near duplicate that hedges badly. Midpoint habits formed under instant feedback mislead under delay.\n\nThe naive stale reader fails outright. This player applies each arriving hint to the most recent guess. The interval then excludes regions that may contain the secret. For 88 of the 100 secrets the interval becomes empty or the search never terminates. Only 12 secrets are found, averaging about 4.92 guesses among those lucky cases. That average is a trap. It looks fast precisely because the failures are discarded. The audit counts failure as failure, so the naive reader ranks last.\n\nThat failure mode has a practical moral for interface design. When feedback is delayed, the interface must label which action each message answers. A hint that merely says higher, without naming the guess it refers to, invites the stale reading. Naming the guess turns a dangerous ambiguity into a manageable memory task. Good feedback design is partly bookkeeping [8].\n\nThe second table widens the lens to other range sizes. For 15 secrets, instant play averages about 3.27 guesses and delayed play about 4.27. The penalty is exactly one guess on average. For 31 secrets the averages are about 4.16 and 5.52. For 63 they are about 5.10 and 6.89. For 127 they are about 6.06 and 8.26. For 255 they are about 7.03 and 9.66. The absolute penalty grows with range size, while the ratio climbs slowly toward the theoretical limit.\n\nFirst guesses move further from the centre as the range grows. The optimal opening is 8 for 15 secrets, almost central. It is 11 for 31, 21 for 63, 39 for 100, 40 for 127 and 89 for 255. As a fraction of the range, the opening settles near 0.35 to 0.39. The golden section split would place it near 0.382. Finite ranges wobble around that ideal because guesses must be integers.\n\nToken pricing translates these findings into game economy. Suppose each guess costs ten tokens and a win pays 100 tokens. Instant optimal play costs 58 tokens on average. Delayed optimal play costs about 78 tokens on average. The repeat strategy costs 106 tokens on average, more than the prize. A designer setting prices from instant intuition would make delayed play unprofitable. Prices must be recalibrated whenever feedback timing changes.\n\nThe results also clarify what speculation means here. It is not gambling and it is not guessing wildly. The speculative second guess is placed where probability mass is largest, before the pending hint resolves. Every speculative guess is still inside the known interval. It can hit, and if it misses, its own hint will arrive one turn later. Speculation is simply planning with a pipeline of unanswered questions.\n\nThere are limits to this audit. Real players forget pending guesses, misread hints and favour round numbers. None of that behaviour is modelled. The uniform secret may also differ from a human host, who often avoids extremes. A biased secret distribution would shift the optimal opening. The method extends naturally to weighted secrets, but the numbers would change.\n\nLonger delays are another boundary. A delay of two turns would force two blind guesses after each probe. Theory predicts a still slower growth law [2]. The present audit deliberately prices only the smallest possible delay. Even that smallest delay costs about two guesses per game at range 100. The result should discourage casual lag in educational games.\n\nNoise would compound the problem. Recent noisy search research shows extra queries are needed when comparisons can err [12]. Combining noise with delay would demand both redundancy and speculation. That combination may suit advanced puzzles. It would overwhelm a first lesson on intervals. Difficulty should be added one defect at a time, with the budget adjusted each time.\n\nFor teaching, the audit suggests a three stage sequence. First, students play with instant hints and discover halving. Second, the hint is delayed and the old budget visibly fails. Third, students compare repeating, pipelining and speculating, using the exact totals as a scoreboard. That sequence aligns the mechanic with the intended lesson about planning [10][11]. The Fibonacci distribution can be revealed at the end as the hidden pattern.\n\nFor digital design, the lesson is to surface pending state. Show the guess that is still awaiting its hint. Grey out numbers already excluded. Announce the budget that delay actually requires. Those interface choices preserve agency under uncertainty [9]. They turn lag from a hidden tax into a declared rule of the game [1][7].\n\nThe centre first result deserves a closer look. Opening at 50 and then playing optimally totals 783 guesses. That is only four guesses worse than the optimum over 100 games. A teacher should not scold a student for opening at the centre. The real losses come later, from pipelining midpoints or repeating probes. The opening lesson is about principle, not about a large score difference. Small edges matter in theory and in tournaments. In a classroom, understanding why 39 edges out 50 matters more than the four guesses.\n\nWhere exactly does the midpoint pipeline lose its 130 guesses? The loss is spread across many secrets rather than concentrated in a few disasters. Its worst case is 12, only two above optimal. Its distribution is shifted, not broken. Each near duplicate guess, like 51 after 50, wastes a little hedging value. Those small wastes accumulate. Habitual play rarely fails dramatically. It leaks efficiency at every step, which is why exact audits are needed to see it.\n\nThe repeat strategy shows the opposite profile. Its worst case of 13 is the price of certainty. Every second guess is a deliberate sacrifice. Yet the strategy is easy to explain, easy to execute and impossible to confuse. For a first encounter with delayed feedback, that clarity has value. Students can master the bookkeeping with the repeat strategy. Then they can be challenged to beat its total of 1060. A beatable, honest baseline is a good teaching device.\n\nToken economics can be pushed further. Suppose a win pays 100 tokens and each guess costs ten tokens, as before. Optimal delayed play earns about 22 tokens per game on average. The midpoint pipeline earns about nine tokens. Repeating loses about six tokens per game. A leaderboard built on those prices would rank speculation first and caution last. If the designer instead wants caution to be viable, the guess price must fall or the prize must rise. Economy design and feedback design cannot be separated.\n\nTwo player versions raise a fairness question. If both players face the same delay, the game remains symmetric. If only one player is delayed, perhaps by a slower connection, the audit prices that handicap. The delayed player needs about two extra guesses per game at range 100. A handicap of two bonus guesses would roughly equalise average performance. It would not equalise worst cases, which differ by three. Tournament rules should state which equality they intend.\n\nThe audit also speaks to classroom response systems. A teacher who collects answers and reveals the verdict after the next question is running a delayed hint game. Students must commit twice before learning once. That structure can encourage planning, but it can also entrench a misconception for an extra round. The guessing game suggests labelling each verdict with the question it answers. It also suggests allowing more attempts than the instant version would need. Feedback timing is a pedagogical choice with a measurable price [10][11].\n\nAccessibility points in the same direction. Memory load is the hidden demand of delayed play. The player must remember the pending guess and the confirmed interval at once. An interface that displays both removes an irrelevant barrier. It keeps the intended challenge, which is anticipation, and drops the unintended challenge, which is bookkeeping. Clark and co-authors emphasise that game features help learning when they serve the target skill [11]. Displaying pending state serves exactly that purpose here.\n\nFinally, the Fibonacci pattern offers a bridge to other mathematics. Students who count secrets by finishing guess meet the sequence 1, 1, 2, 3, 5, 8, 13, 21, 34. They can be asked why each term is the sum of the two before it. The answer lies in the pending state structure. A delayed search either resolves quickly through the smaller group or continues through the larger one. That recurrence is the same shape as the Fibonacci recurrence. A parlour game thus opens a door to recurrence relations, growth rates and the golden ratio [2][6]."
+    },
+    {
+      "title": "Conclusion",
+      "text": "This audit priced one turn of feedback delay in the number guessing game. The objective was to measure that price exactly for a secret from 1 to 100. The method was dynamic programming over interval states, verified by enumerating every secret. The results are clear. Instant binary search averages 5.80 guesses with a worst case of 7. Optimal delayed play averages 7.79 guesses with a worst case of 10.\n\nThe best first guess under delay is 39, not the midpoint 50. Speculative placement beats both repeating a guess to flush the hint and pipelining midpoints. Repeating averages 10.60 guesses. The midpoint pipeline averages 9.09. Reading a stale hint as current fails for 88 of the 100 secrets. Delay therefore punishes habit and rewards planning one turn ahead.\n\nThe conclusion for designers is practical. A delayed hint needs a budget of ten guesses, not seven, at range 100. Seven guesses find only 33 secrets under optimal delayed play. Token prices, win rates and difficulty labels must all be recalibrated when feedback timing changes. The Fibonacci distribution of finishing counts shows that the penalty is structural, not accidental [2].\n\nThe conclusion for teachers is equally direct. Instant hints teach halving. Delayed hints teach anticipation. Used in that order, with honest budgets, the two versions form a compact lesson in algorithms and agency [9][10]. The hint that arrives one turn late is a small rule with a measurable price. Knowing that price is what turns lag from a frustration into a designed challenge [1][8].\n\nThree practical rules follow from the audit. First, label every delayed hint with the guess it answers, so no player becomes a naive stale reader. Second, set the budget from the delayed worst case, which is ten guesses at range 100. Third, teach speculation explicitly, because midpoint habits imported from instant play leak efficiency. Those rules cost nothing to implement. They convert a hidden tax into a declared, learnable challenge.\n\nThe broader lesson reaches beyond one guessing game. Feedback timing is a design variable with exact consequences. It changes optimal openings, growth laws, budgets and prices. Measuring those consequences took only a state description, a recurrence and complete enumeration. Other delayed games can be audited the same way. Wherever an answer arrives one turn late, the price can be counted rather than guessed.\n\nThe novel element of this audit is the complete price list, not any single number. Instant play, optimal speculation, centre first play, midpoint pipelining, repeating and stale reading are all priced on the same 100 secrets. That shared denominator makes every comparison exact. A designer can read the table as a menu of consequences. Each row shows what a rule choice or a player habit costs. Few game mechanics admit such a clean accounting, and delayed feedback is one of them.\n\nThe original lesson for players is to think in pairs. A delayed guess is never only a guess. It is also the question whose answer will arrive during the next decision. Placing it well means serving two futures at once. The speculative opening at 39 and the hedging second guess inside the larger group express that idea in numbers. Once seen, the idea transfers to any setting where actions are committed before earlier results return.\n\nFor future work, the same method can price a delay of two turns. It can also price weighted secrets, where a human host favours round numbers or avoids extremes. Each variant changes the state description slightly and the totals accordingly. The present results give those extensions a verified baseline. They also give teachers a ready scoreboard for the classroom sequence proposed earlier.\n\nIn short, delay is not a minor flavour rule. It moves the best opening away from the centre. It replaces doubling with Fibonacci growth. It raises the fair budget from seven guesses to ten. It punishes stale reading with outright failure. Those are large effects from a one turn change, and every one of them has been counted exactly. A game that delays its hints should do so on purpose, with the price declared and the budget to match [1][2]. That declaration, made before play begins, is the simplest fairness device available to any designer."
+    }
+  ],
+  "slug": "delayed-hint-number-guessing-game-speculative-first-guess-audit-game",
+  "tables": [
+    {
+      "caption": "Strategy audit for a uniform secret from 1 to 100 with a one-turn delayed hint. Totals are exact sums over all 100 secrets under the declared composite model; no real player was observed.",
+      "rows": [
+        [
+          "Strategy",
+          "Total guesses",
+          "Average",
+          "Worst case",
+          "First guess",
+          "Failures"
+        ],
+        [
+          "Instant binary search",
+          "580",
+          "5.80",
+          "7",
+          "50",
+          "0"
+        ],
+        [
+          "Optimal delayed speculation",
+          "779",
+          "7.79",
+          "10",
+          "39",
+          "0"
+        ],
+        [
+          "Centre first, then optimal",
+          "783",
+          "7.83",
+          "10",
+          "50",
+          "0"
+        ],
+        [
+          "Midpoint pipeline",
+          "909",
+          "9.09",
+          "12",
+          "50",
+          "0"
+        ],
+        [
+          "Repeat to flush hint",
+          "1060",
+          "10.60",
+          "13",
+          "50",
+          "0"
+        ],
+        [
+          "Naive stale reader",
+          "not defined",
+          "not defined",
+          "unbounded",
+          "50",
+          "88"
+        ]
+      ],
+      "source": "Author's exact dynamic programming and enumeration of all 100 secrets from the declared rules."
+    },
+    {
+      "caption": "Instant versus optimal delayed play by range size. Averages are exact expectations over the uniform secret; first guess is the optimal delayed opening.",
+      "rows": [
+        [
+          "Secrets",
+          "Instant average",
+          "Instant worst",
+          "Delayed average",
+          "Delayed worst",
+          "Delayed first guess",
+          "Average ratio"
+        ],
+        [
+          "15",
+          "3.2667",
+          "4",
+          "4.2667",
+          "6",
+          "8",
+          "1.306"
+        ],
+        [
+          "31",
+          "4.1613",
+          "5",
+          "5.5161",
+          "7",
+          "11",
+          "1.326"
+        ],
+        [
+          "63",
+          "5.0952",
+          "6",
+          "6.8889",
+          "9",
+          "21",
+          "1.352"
+        ],
+        [
+          "100",
+          "5.8000",
+          "7",
+          "7.7900",
+          "10",
+          "39",
+          "1.343"
+        ],
+        [
+          "127",
+          "6.0551",
+          "7",
+          "8.2598",
+          "10",
+          "40",
+          "1.364"
+        ],
+        [
+          "255",
+          "7.0314",
+          "8",
+          "9.6627",
+          "12",
+          "89",
+          "1.374"
+        ]
+      ],
+      "source": "Author's exact dynamic programming for each range size under the declared composite model."
+    }
+  ],
+  "title": "The Hint Arrives One Turn Late: A Delayed-Feedback Audit of the Number Guessing Game"
+}
